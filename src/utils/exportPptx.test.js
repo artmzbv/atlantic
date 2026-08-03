@@ -1,0 +1,339 @@
+import fs from 'fs';
+import path from 'path';
+import JSZip from 'jszip';
+import bindings from '../data/bindings';
+import kenya from '../data/countries/KEN.json';
+import { buildContent } from './content';
+import { exportSheet } from './exportPptx';
+import {
+  layoutTreemap,
+  treemapCellPresentation,
+} from './sheetChart';
+
+const C = 'http://schemas.openxmlformats.org/drawingml/2006/chart';
+const CX = 'http://schemas.microsoft.com/office/drawing/2014/chartex';
+const X = 'http://schemas.openxmlformats.org/spreadsheetml/2006/main';
+const A = 'http://schemas.openxmlformats.org/drawingml/2006/main';
+const P = 'http://schemas.openxmlformats.org/presentationml/2006/main';
+const R = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships';
+const EMU_PER_PX = 9525;
+
+const xml = (value) => new DOMParser().parseFromString(value, 'application/xml');
+
+const blobToArrayBuffer = (blob) => new Promise((resolve, reject) => {
+  const reader = new FileReader();
+  reader.onload = () => resolve(reader.result);
+  reader.onerror = () => reject(reader.error);
+  reader.readAsArrayBuffer(blob);
+});
+
+const points = (series) => {
+  const cache = series.getElementsByTagNameNS(C, 'numCache')[0];
+  return Array.from(cache.getElementsByTagNameNS(C, 'pt')).map((point) => ({
+    index: Number(point.getAttribute('idx')),
+    value: Number(point.getElementsByTagNameNS(C, 'v')[0].textContent),
+  }));
+};
+
+const shapeText = (slide, name) => {
+  const shape = Array.from(slide.getElementsByTagNameNS(P, 'sp'))
+    .find((node) => node.getElementsByTagNameNS(P, 'cNvPr')[0]
+      ?.getAttribute('name') === name);
+  return Array.from(shape.getElementsByTagNameNS(A, 't'))
+    .map((node) => node.textContent)
+    .join('');
+};
+
+test('exports all country points, matching axis and an internal workbook', async () => {
+  const source = fs.readFileSync(path.join(process.cwd(), 'public', 'sheet', 'template.pptx'));
+  const kenyaMap = fs.readFileSync(
+    path.join(process.cwd(), 'public', 'africa_map', 'KEN.png')
+  );
+  global.fetch = jest.fn(async (url) => {
+    const payload = String(url).includes('/africa_map/') ? kenyaMap : source;
+    return {
+      ok: true,
+      arrayBuffer: async () => Uint8Array.from(payload),
+    };
+  });
+
+  const kenyaForExport = {
+    ...kenya,
+    data: { code: kenya.code, name: kenya.name },
+  };
+  const content = buildContent(kenyaForExport, bindings);
+  const blob = await exportSheet(
+    {
+      ...kenyaForExport,
+      text: content.text,
+      charts: content.charts,
+      images: content.images,
+    },
+    '/sheet/template.pptx'
+  );
+  const zip = await JSZip.loadAsync(await blobToArrayBuffer(blob));
+  const chart = xml(await zip.file('ppt/charts/chart2.xml').async('string'));
+  const series = Array.from(chart.getElementsByTagNameNS(C, 'ser'));
+  const legend = chart.getElementsByTagNameNS(C, 'legend')[0];
+  const manualLegendLayout = legend
+    .getElementsByTagNameNS(C, 'manualLayout')[0];
+
+  expect(points(series[0])).toEqual([
+    { index: 0, value: 0.076 },
+    { index: 1, value: 0.049 },
+    { index: 2, value: 0.057 },
+    { index: 3, value: 0.047 },
+    { index: 4, value: 0.049 },
+  ]);
+  expect(points(series[1]).map((point) => point.index)).toEqual([4, 5, 6]);
+  expect(points(series[2]).map((point) => point.index)).toEqual([4, 5, 6, 7, 8, 9]);
+  expect(manualLegendLayout).toBeTruthy();
+
+  const valueAxis = chart.getElementsByTagNameNS(C, 'valAx')[0];
+  expect(Number(valueAxis.getElementsByTagNameNS(C, 'min')[0].getAttribute('val'))).toBe(0);
+  expect(Number(valueAxis.getElementsByTagNameNS(C, 'max')[0].getAttribute('val'))).toBe(0.08);
+  expect(Number(valueAxis.getElementsByTagNameNS(C, 'majorUnit')[0].getAttribute('val'))).toBe(0.01);
+
+  const rels = xml(await zip.file('ppt/charts/_rels/chart2.xml.rels').async('string'));
+  const relationship = Array.from(rels.getElementsByTagName('Relationship'))
+    .find((node) => node.getAttribute('Id') === 'rId3');
+  expect(relationship.getAttribute('Type')).toMatch(/\/package$/);
+  expect(relationship.getAttribute('Target')).toBe('../embeddings/chart2_data.xlsx');
+
+  const workbook = await JSZip.loadAsync(
+    await zip.file('ppt/embeddings/chart2_data.xlsx').async('arraybuffer')
+  );
+  const sheet = xml(await workbook.file('xl/worksheets/sheet1.xml').async('string'));
+  const cells = Array.from(sheet.getElementsByTagNameNS(X, 'c'));
+  const valueByAddress = Object.fromEntries(cells.map((cell) => {
+    const value = cell.getElementsByTagNameNS(X, 'v')[0]
+      || cell.getElementsByTagNameNS(X, 't')[0];
+    return [cell.getAttribute('r'), value?.textContent];
+  }));
+  expect(valueByAddress.B2).toBe('0.076');
+  expect(valueByAddress.C8).toBe('0.04743');
+  expect(valueByAddress.D11).toBe('0.05');
+
+  const slide = xml(await zip.file('ppt/slides/slide1.xml').async('string'));
+  expect(shapeText(slide, 'TextBox 3616')).toBe('КЕНИЯ: ');
+  expect(shapeText(slide, 'TextBox 3646')).toBe('3,2');
+  expect(shapeText(slide, 'TextBox 3654')).toBe('41/55');
+  expect(shapeText(slide, 'TextBox 3639')).toBe('7/55');
+  expect(shapeText(slide, 'TextBox 31')).toBe('4,0');
+  expect(shapeText(slide, 'TextBox 33')).toBe('2024 г.');
+  expect(shapeText(slide, 'TextBox 24')).toBe('-6%');
+  expect(shapeText(slide, 'TextBox 35')).toBe('2025 г.');
+  expect(shapeText(slide, 'TextBox 50')).toBe(
+    'Среднегодовой темп роста в 2021 -2025 гг. составил 5,5%.'
+    + 'В 2025 г. рост ускорился с 4,7% г./г. до 5,0% г./г. благодаря '
+    + 'восстановлению промышленности и услуг. Более слабая динамика '
+    + 'сельского хозяйства сдержала результат.'
+    + 'АфБР ожидает 4,6% г./г. в 2026 г. и 4,7% г./г. в 2027 г. '
+    + 'Услуги и промышленность сохранят устойчивость, а сельское хозяйство '
+    + 'будет восстанавливаться постепенно на фоне высоких цен на нефть '
+    + 'и перебоев в поставках.'
+  );
+
+  const growthShape = Array.from(slide.getElementsByTagNameNS(P, 'sp'))
+    .find((node) => node.getElementsByTagNameNS(P, 'cNvPr')[0]
+      ?.getAttribute('name') === 'TextBox 50');
+  const growthParagraphs = Array.from(growthShape.getElementsByTagNameNS(A, 'p'));
+  const linkedRun = Array.from(growthParagraphs[1].getElementsByTagNameNS(A, 'r'))
+    .find((run) => run.getElementsByTagNameNS(A, 't')[0]?.textContent === 'ускорился');
+  const hyperlink = linkedRun.getElementsByTagNameNS(A, 'hlinkClick')[0];
+  const hyperlinkId = hyperlink.getAttributeNS(R, 'id');
+  const slideRels = xml(
+    await zip.file('ppt/slides/_rels/slide1.xml.rels').async('string')
+  );
+  const hyperlinkRel = Array.from(slideRels.getElementsByTagName('Relationship'))
+    .find((node) => node.getAttribute('Id') === hyperlinkId);
+  expect(hyperlinkRel.getAttribute('Target')).toBe(
+    'https://www.afdb.org/en/countries-east-africa-kenya/kenya-economic-outlook'
+  );
+
+  const exportedMap = await zip.file('ppt/media/image11.png').async('uint8array');
+  expect(Buffer.from(exportedMap).equals(kenyaMap)).toBe(true);
+});
+
+test('exports the resources chart with country commodities and ranks', async () => {
+  const source = fs.readFileSync(path.join(process.cwd(), 'public', 'sheet', 'template.pptx'));
+  global.fetch = jest.fn(async () => ({
+    ok: true,
+    arrayBuffer: async () => Uint8Array.from(source),
+  }));
+
+  const kenyaForExport = {
+    ...kenya,
+    data: { code: kenya.code, name: kenya.name },
+  };
+  const content = buildContent(kenyaForExport, bindings);
+  const blob = await exportSheet(
+    {
+      ...kenyaForExport,
+      text: content.text,
+      charts: content.charts,
+      images: content.images,
+    },
+    '/sheet/template.pptx'
+  );
+  const zip = await JSZip.loadAsync(await blobToArrayBuffer(blob));
+
+  const chart = xml(await zip.file('ppt/charts/chart5.xml').async('string'));
+  const category = chart.getElementsByTagNameNS(C, 'cat')[0];
+  const labels = Array.from(category.getElementsByTagNameNS(C, 'pt'))
+    .map((point) => point.getElementsByTagNameNS(C, 'v')[0].textContent);
+  expect(labels).toEqual(kenya.charts['p1-Chart 49'].categories);
+
+  const slide = await zip.file('ppt/slides/slide1.xml').async('string');
+  const expectedRanks = [
+    'p1-TextBox 4#2', 'p1-TextBox 8', 'p1-TextBox 9', 'p1-TextBox 10',
+    'p1-TextBox 11#2', 'p1-TextBox 12#2', 'p1-TextBox 13',
+    'p1-TextBox 14#2', 'p1-TextBox 15#2', 'p1-TextBox 16#2',
+  ].map((id) => kenya.text[id][0][0]).filter(Boolean);
+  expectedRanks.forEach((rank) => {
+    // у подставленного текста появляется xml:space, поэтому тег не буквальный
+    expect(slide).toContain(`>${rank}</a:t>`);
+  });
+});
+
+test('exports the country treemap hierarchy, labels, colors and workbook', async () => {
+  const source = fs.readFileSync(path.join(process.cwd(), 'public', 'sheet', 'template.pptx'));
+  const sourceZip = await JSZip.loadAsync(source);
+  const sourceSlide = xml(await sourceZip.file('ppt/slides/slide1.xml').async('string'));
+  const sourceChartName = Array.from(sourceSlide.getElementsByTagNameNS(P, 'cNvPr'))
+    .find((node) => node.getAttribute('name') === 'Диаграмма 36');
+  let sourceChartFrame = sourceChartName;
+  while (sourceChartFrame && sourceChartFrame.localName !== 'graphicFrame') {
+    sourceChartFrame = sourceChartFrame.parentNode;
+  }
+  const sourceTransform = sourceChartFrame.getElementsByTagNameNS(P, 'xfrm')[0];
+  const sourceOffset = sourceTransform.getElementsByTagNameNS(A, 'off')[0];
+  const sourceExtent = sourceTransform.getElementsByTagNameNS(A, 'ext')[0];
+  const chartBox = {
+    x: Number(sourceOffset.getAttribute('x')),
+    y: Number(sourceOffset.getAttribute('y')),
+    w: Number(sourceExtent.getAttribute('cx')),
+    h: Number(sourceExtent.getAttribute('cy')),
+  };
+  global.fetch = jest.fn(async () => ({
+    ok: true,
+    arrayBuffer: async () => Uint8Array.from(source),
+  }));
+
+  const blob = await exportSheet(kenya, '/sheet/template.pptx');
+  const zip = await JSZip.loadAsync(await blobToArrayBuffer(blob));
+  const chart = xml(await zip.file('ppt/charts/chartEx1.xml').async('string'));
+  const stringLevels = Array.from(chart.getElementsByTagNameNS(CX, 'strDim')[0]
+    .getElementsByTagNameNS(CX, 'lvl'));
+  const levelPoints = (level) => Array.from(level.getElementsByTagNameNS(CX, 'pt'))
+    .map((point) => ({
+      index: Number(point.getAttribute('idx')),
+      value: point.textContent,
+    }));
+
+  const treemap = kenya.charts['p1-Диаграмма 36'];
+  expect(levelPoints(stringLevels[0]).map((point) => point.value)).toEqual(
+    treemap.nodes.map((node) => node.path[node.path.length - 1])
+  );
+  expect(levelPoints(stringLevels[1])).toEqual([{ index: 5, value: 'Услуги' }]);
+
+  const numberLevel = chart.getElementsByTagNameNS(CX, 'numDim')[0]
+    .getElementsByTagNameNS(CX, 'lvl')[0];
+  expect(levelPoints(numberLevel).map((point) => Number(point.value))).toEqual(
+    treemap.nodes.map((node) => node.value)
+  );
+
+  const visibility = chart.getElementsByTagNameNS(CX, 'visibility')[0];
+  expect(visibility.getAttribute('categoryName')).toBe('1');
+  expect(visibility.getAttribute('value')).toBe('1');
+  expect(chart.getElementsByTagNameNS(CX, 'dataPt')).toHaveLength(13);
+
+  const rels = xml(await zip.file('ppt/charts/_rels/chartEx1.xml.rels').async('string'));
+  const relationship = Array.from(rels.getElementsByTagName('Relationship'))
+    .find((node) => node.getAttribute('Id') === 'rId1');
+  expect(relationship.getAttribute('Type')).toMatch(/\/package$/);
+  expect(relationship.getAttribute('Target')).toBe('../embeddings/chartEx1_data.xlsx');
+
+  const workbook = await JSZip.loadAsync(
+    await zip.file('ppt/embeddings/chartEx1_data.xlsx').async('arraybuffer')
+  );
+  const sheet = xml(await workbook.file('xl/worksheets/sheet1.xml').async('string'));
+  const cells = Array.from(sheet.getElementsByTagNameNS(X, 'c'));
+  const valueByAddress = Object.fromEntries(cells.map((cell) => {
+    const value = cell.getElementsByTagNameNS(X, 'v')[0]
+      || cell.getElementsByTagNameNS(X, 't')[0];
+    return [cell.getAttribute('r'), value?.textContent];
+  }));
+  expect(valueByAddress.B2).toBe('Сельское хозяйство');
+  expect(valueByAddress.A7).toBe('Услуги');
+  expect(valueByAddress.C2).toBe(String(treemap.nodes[0].value));
+
+  const slide = await zip.file('ppt/slides/slide1.xml').async('string');
+  if (process.env.PPTX_QA_OUT) {
+    fs.writeFileSync(
+      process.env.PPTX_QA_OUT,
+      Buffer.from(new Uint8Array(await blobToArrayBuffer(blob)))
+    );
+  }
+  expect(slide).not.toContain('Банки и страхование');
+  expect(slide).toContain('Структура добавленной стоимости, 2022');
+  expect(slide).toContain('Источник: Африканский банк развития');
+
+  const slideXml = xml(slide);
+  const generatedShapes = Array.from(slideXml.getElementsByTagNameNS(P, 'sp'))
+    .filter((shape) => shape.getElementsByTagNameNS(P, 'cNvPr')[0]
+      ?.getAttribute('name')?.startsWith('DashboardTreemap'));
+  const generatedCells = generatedShapes.filter((shape) => shape
+    .getElementsByTagNameNS(P, 'cNvPr')[0].getAttribute('name')
+    .startsWith('DashboardTreemap Cell'));
+  const generatedLabels = generatedShapes.filter((shape) => shape
+    .getElementsByTagNameNS(P, 'cNvPr')[0].getAttribute('name')
+    .startsWith('DashboardTreemap Label'));
+  const generatedGroups = generatedShapes.filter((shape) => shape
+    .getElementsByTagNameNS(P, 'cNvPr')[0].getAttribute('name')
+    .startsWith('DashboardTreemap Group'));
+  const expectedLayout = layoutTreemap(
+    treemap.nodes,
+    chartBox.w / EMU_PER_PX,
+    chartBox.h / EMU_PER_PX
+  );
+  expect(generatedCells).toHaveLength(expectedLayout.cells.length);
+  expect(generatedLabels).toHaveLength(
+    expectedLayout.cells.filter((cell) => treemapCellPresentation(cell).lines.length).length
+  );
+  expect(generatedGroups).toHaveLength(
+    expectedLayout.groups.filter((group) => group.headerHeight > 0).length
+  );
+  expect(slide).not.toContain('name="Диаграмма 36"');
+
+  generatedCells.forEach((shape, index) => {
+    const expected = expectedLayout.cells[index];
+    const transform = shape.getElementsByTagNameNS(A, 'xfrm')[0];
+    const offset = transform.getElementsByTagNameNS(A, 'off')[0];
+    const extent = transform.getElementsByTagNameNS(A, 'ext')[0];
+    expect(Number(offset.getAttribute('x'))).toBe(
+      Math.round(chartBox.x + expected.rect.x * EMU_PER_PX)
+    );
+    expect(Number(offset.getAttribute('y'))).toBe(
+      Math.round(chartBox.y + expected.rect.y * EMU_PER_PX)
+    );
+    expect(Number(extent.getAttribute('cx'))).toBe(
+      Math.max(Math.round(expected.rect.w * EMU_PER_PX), 1)
+    );
+    expect(Number(extent.getAttribute('cy'))).toBe(
+      Math.max(Math.round(expected.rect.h * EMU_PER_PX), 1)
+    );
+    const fill = shape.getElementsByTagNameNS(A, 'srgbClr')[0].getAttribute('val');
+    expect(`#${fill}`).toBe(expected.color || '#80B5DC');
+  });
+
+  generatedLabels.forEach((shape) => {
+    const run = shape.getElementsByTagNameNS(A, 'rPr')[0];
+    expect(run.getAttribute('b')).toBe('0');
+    expect(run.getElementsByTagNameNS(A, 'srgbClr')[0].getAttribute('val')).toBe('FFFFFF');
+  });
+  const sourceRun = Array.from(slideXml.getElementsByTagNameNS(A, 'r'))
+    .find((run) => run.getElementsByTagNameNS(A, 't')[0]?.textContent
+      === 'Источник: Африканский банк развития');
+  expect(sourceRun.getElementsByTagNameNS(A, 'rPr')[0].getAttribute('i')).toBe('1');
+});

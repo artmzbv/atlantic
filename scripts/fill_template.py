@@ -1,0 +1,1639 @@
+"""Выгрузка листа страны в PPTX: исходный файл заполняется как шаблон.
+
+Оформление, мастер-слайды, картинки и стили остаются нетронутыми — меняются
+только тексты прогонов и данные диаграмм. Ровно та же модель контента,
+по которой рисуется веб-версия, поэтому лист и выгрузка не расходятся.
+
+Запуск:
+    python scripts/fill_template.py SYC
+    python scripts/fill_template.py SYC --out "Сейшелы_лист.pptx"
+"""
+import argparse
+import io
+import json
+import math
+import os
+import posixpath
+import shutil
+import sys
+import tempfile
+import zipfile
+
+from lxml import etree
+from pptx import Presentation
+from pptx.opc.constants import RELATIONSHIP_TYPE as RT
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from extract_layout import A, C, CX, MC, P, R, ROOT, make_id, xfrm_of  # noqa: E402
+
+TEMPLATE = os.path.join(ROOT, 'Мадагаскар_лист_v3.pptx')
+COUNTRIES_DIR = os.path.join(ROOT, 'src', 'data', 'countries')
+MAPS_DIR = os.path.join(ROOT, 'public', 'africa_map')
+
+# Листы страны. Совпадает с PAGES в src/utils/constants/constants.js:
+# третий слайд шаблона — спецификация форматов блоков, не контент.
+PAGES = (1, 2)
+NO_WRAP_HEADER_IDS = {
+    'p1-TextBox 3638',
+    'p1-TextBox 3657',
+    'p1-TextBox 3663',
+    'p1-TextBox 3646',
+    'p1-TextBox 3668',
+    'p1-TextBox 3642',
+    'p1-TextBox 31',
+    'p1-TextBox 24',
+    'p1-TextBox 33',
+    'p1-TextBox 35',
+}
+
+# Страна, с листа которой снят шаблон: только для неё содержимое шаблона —
+# её собственные данные. Совпадает с TEMPLATE_COUNTRY в constants.js.
+TEMPLATE_COUNTRY = 'MDG'
+
+LAYOUT = os.path.join(ROOT, 'src', 'data', 'sheet', 'layout.json')
+X = 'http://schemas.openxmlformats.org/spreadsheetml/2006/main'
+PACKAGE_REL = (
+    'http://schemas.openxmlformats.org/officeDocument/2006/relationships/package'
+)
+BASE_WORKBOOK = 'ppt/embeddings/Microsoft_Excel_Worksheet.xlsx'
+EMU_PER_PX = 9525
+TREEMAP_SHAPE_PREFIX = 'DashboardTreemap'
+
+# Заголовок листа. Повторяет TITLE_ID из src/utils/constants/constants.js:
+# название страны с двоеточием подставляется само, как в шаблоне.
+TITLE_ID = 'p1-TextBox 3616'
+
+# Блок «Ресурсы»: надписи мест позиционируются по строкам графика.
+# Значения повторяют RESOURCE_* из src/utils/constants/constants.js.
+RESOURCE_CHART_ID = 'p1-Chart 49'
+RESOURCE_RANK_IDS = [
+    'p1-TextBox 4#2', 'p1-TextBox 8', 'p1-TextBox 9', 'p1-TextBox 10',
+    'p1-TextBox 11#2', 'p1-TextBox 12#2', 'p1-TextBox 13',
+    'p1-TextBox 14#2', 'p1-TextBox 15#2', 'p1-TextBox 16#2',
+]
+RESOURCE_PLOT_TOP = 14   # px листа до первой полосы
+RESOURCE_PLOT_BOTTOM = 29  # px под подписи оси
+
+
+def resource_chart_box():
+    """Рамка графика ресурсов из макета, в px листа."""
+    with open(LAYOUT, encoding='utf-8') as f:
+        layout = json.load(f)
+    for sheet in layout['sheets']:
+        for el in sheet['elements']:
+            if el['id'] == RESOURCE_CHART_ID:
+                return el['box']
+    return None
+
+
+def align_resource_rank(node, index, rows, chart_box):
+    """Ставит надпись места напротив своей полосы.
+
+    Число ресурсов у стран разное, а надписи в шаблоне расставлены руками
+    под десять строк — без пересчёта они уезжают от полос. Формула общая
+    с веб-версией: строки делят область построения на равные полосы.
+    """
+    if not chart_box or index >= rows:
+        return
+    xfrm = node.find(f'{{{P}}}spPr/{{{A}}}xfrm')
+    off = xfrm.find(f'{{{A}}}off') if xfrm is not None else None
+    ext = xfrm.find(f'{{{A}}}ext') if xfrm is not None else None
+    if off is None or ext is None:
+        return
+    _, chart_y, _, chart_h = chart_box
+    band = (chart_h - RESOURCE_PLOT_TOP - RESOURCE_PLOT_BOTTOM) / rows
+    center_px = chart_y + RESOURCE_PLOT_TOP + band * (index + 0.5)
+    height = int(ext.get('cy'))
+    off.set('y', str(round(center_px * EMU_PER_PX - height / 2)))
+HEADER_MAP_ID = 'p1-Picture 9'
+TREEMAP_ID = 'p1-Диаграмма 36'
+TREEMAP_LEGACY_OVERLAYS = {
+    'p1-TextBox 14',
+    'p1-TextBox 15',
+    'p1-TextBox 16',
+    'p1-Прямоугольник 45',
+    'p1-TextBox 20',
+    'p1-TextBox 21',
+    'p1-TextBox 22',
+    'p1-TextBox 28',
+    'p1-TextBox 30',
+    'p1-TextBox 32',
+    'p1-TextBox 34',
+    'p1-TextBox 36',
+    'p1-TextBox 38',
+    'p1-TextBox 39',
+    'p1-TextBox 40',
+    'p1-TextBox 42',
+    'p1-TextBox 43',
+}
+
+
+def _treemap_squarify(items, x, y, width, height):
+    queue = [
+        {**item, 'order': item.get('order', index)}
+        for index, item in enumerate(items)
+        if math.isfinite(item['value']) and item['value'] > 0
+    ]
+    queue.sort(key=lambda item: (-item['value'], item['order']))
+    total = sum(item['value'] for item in queue)
+    if not total or width <= 0 or height <= 0:
+        return []
+
+    area = width * height
+    scale = area / total
+    box = {'x': x, 'y': y, 'w': width, 'h': height}
+    horizontal = width >= height
+    side = height if horizontal else width
+    output = []
+
+    def worst(row, row_scale):
+        values = [item['value'] * row_scale for item in row]
+        row_sum = sum(values)
+        return max(
+            (side * side * max(values)) / (row_sum * row_sum),
+            (row_sum * row_sum) / (side * side * min(values)),
+        )
+
+    while queue:
+        row = [queue.pop(0)]
+        row_scale = scale
+        while queue and worst(row, row_scale) >= worst(
+                [*row, queue[0]], row_scale):
+            row.append(queue.pop(0))
+
+        row_sum = sum(item['value'] * row_scale for item in row)
+        thickness = row_sum / side
+        offset = box['y'] if horizontal else box['x']
+        placed_box = dict(box)
+
+        for item in row:
+            length = (item['value'] * row_scale) / thickness
+            rect = (
+                {
+                    'x': placed_box['x'], 'y': offset,
+                    'w': thickness, 'h': length,
+                }
+                if horizontal else
+                {
+                    'x': offset, 'y': placed_box['y'],
+                    'w': length, 'h': thickness,
+                }
+            )
+            output.append({**item, 'rect': rect})
+            offset += length
+
+        if horizontal:
+            box = {
+                'x': box['x'] + thickness,
+                'y': box['y'],
+                'w': box['w'] - thickness,
+                'h': box['h'],
+            }
+        else:
+            box = {
+                'x': box['x'],
+                'y': box['y'] + thickness,
+                'w': box['w'],
+                'h': box['h'] - thickness,
+            }
+        area = box['w'] * box['h']
+        remaining = sum(item['value'] for item in queue)
+        scale = area / remaining if remaining else scale
+
+    return output
+
+
+def _inset_rect(rect, inset):
+    return {
+        'x': rect['x'] + inset,
+        'y': rect['y'] + inset,
+        'w': max(rect['w'] - inset * 2, 0),
+        'h': max(rect['h'] - inset * 2, 0),
+    }
+
+
+def _layout_treemap(nodes, width, height, parent_label='banner'):
+    roots = []
+    groups_by_name = {}
+    for order, node in enumerate(nodes or []):
+        path = [part for part in (node.get('path') or []) if part]
+        try:
+            value = float(node.get('value'))
+        except (TypeError, ValueError):
+            continue
+        if not path or not math.isfinite(value):
+            continue
+        leaf = {
+            'name': path[-1],
+            'value': value,
+            'color': node.get('color'),
+            'order': order,
+        }
+        if len(path) == 1:
+            roots.append({**leaf, 'type': 'leaf'})
+            continue
+        group_name = path[0]
+        if group_name not in groups_by_name:
+            group = {
+                'name': group_name,
+                'type': 'group',
+                'value': 0,
+                'children': [],
+                'order': order,
+            }
+            groups_by_name[group_name] = group
+            roots.append(group)
+        group = groups_by_name[group_name]
+        group['value'] += value
+        group['children'].append(leaf)
+
+    groups, cells = [], []
+    for root in _treemap_squarify(roots, 0, 0, width, height):
+        if root['type'] == 'leaf':
+            cells.append({**root, 'group': None})
+            continue
+        outer = _inset_rect(root['rect'], 0.75)
+        # Полосу с названием группы не рисуем там, где шаблон просит
+        # parentLabelLayout="overlapping": у диаграммы долга группу подписывает
+        # отдельная надпись «Двусторонние». То же правило в веб-отрисовке.
+        header_height = (
+            min(15, max(11, outer['h'] * 0.14))
+            if parent_label != 'overlapping'
+            and outer['h'] >= 34 and outer['w'] >= 62 else 0
+        )
+        groups.append({
+            'name': root['name'],
+            'rect': outer,
+            'headerHeight': header_height,
+            'value': root['value'],
+        })
+        content = {
+            'x': outer['x'],
+            'y': outer['y'] + header_height,
+            'w': outer['w'],
+            'h': max(outer['h'] - header_height, 0),
+        }
+        for leaf in _treemap_squarify(
+                root['children'], content['x'], content['y'],
+                content['w'], content['h']):
+            cells.append({**leaf, 'group': root['name']})
+    return groups, cells
+
+
+def _treemap_font_size(width, height):
+    return max(5.4, min(
+        11,
+        math.sqrt(max(width * height, 0)) / 10,
+        width / 9,
+        height / 5,
+    ))
+
+
+def _wrap_treemap_label(name, width, height, font_size):
+    max_chars = max(math.floor((width - 8) / (font_size * 0.54)), 4)
+    max_lines = max(
+        min(math.floor((height - 15) / (font_size * 1.12)), 3),
+        0,
+    )
+    if not max_lines:
+        return []
+    lines, current = [], ''
+    for word in str(name).split():
+        candidate = f'{current} {word}' if current else word
+        if len(candidate) <= max_chars:
+            current = candidate
+            continue
+        if current:
+            lines.append(current)
+        current = (
+            word if len(word) <= max_chars
+            else f'{word[:max(max_chars - 1, 1)]}…'
+        )
+    if current:
+        lines.append(current)
+    if len(lines) > max_lines:
+        visible = lines[:max_lines]
+        visible[-1] = f'{visible[-1][:max(max_chars - 1, 1)]}…'
+        return visible
+    return lines
+
+
+def _treemap_cell_presentation(cell):
+    width = max(cell['rect']['w'], 0)
+    height = max(cell['rect']['h'], 0)
+    # Math.round из браузера для неотрицательных долей.
+    percent = f'{math.floor(cell["value"] * 100 + 0.5)}%'
+    font_size = _treemap_font_size(width, height)
+    lines = _wrap_treemap_label(
+        f'{cell["name"]}, {percent}', width, height, font_size
+    )
+    if not lines and width >= 25 and height >= 16:
+        lines = [percent]
+    return {
+        'width': width,
+        'height': height,
+        'fontSize': font_size,
+        'lines': lines,
+    }
+
+
+def _append_geometry(shape_properties, box):
+    transform = etree.SubElement(shape_properties, f'{{{A}}}xfrm')
+    etree.SubElement(
+        transform, f'{{{A}}}off',
+        x=str(round(box['x'])), y=str(round(box['y']))
+    )
+    etree.SubElement(
+        transform, f'{{{A}}}ext',
+        cx=str(max(round(box['w']), 1)),
+        cy=str(max(round(box['h']), 1)),
+    )
+    geometry = etree.SubElement(
+        shape_properties, f'{{{A}}}prstGeom', prst='rect'
+    )
+    etree.SubElement(geometry, f'{{{A}}}avLst')
+
+
+def _append_no_line(shape_properties):
+    line = etree.SubElement(shape_properties, f'{{{A}}}ln')
+    etree.SubElement(line, f'{{{A}}}noFill')
+
+
+def _rect_shape(shape_id, name, box, color):
+    shape = etree.Element(f'{{{P}}}sp')
+    non_visual = etree.SubElement(shape, f'{{{P}}}nvSpPr')
+    etree.SubElement(
+        non_visual, f'{{{P}}}cNvPr', id=str(shape_id), name=name
+    )
+    etree.SubElement(non_visual, f'{{{P}}}cNvSpPr')
+    etree.SubElement(non_visual, f'{{{P}}}nvPr')
+    properties = etree.SubElement(shape, f'{{{P}}}spPr')
+    _append_geometry(properties, box)
+    fill = etree.SubElement(properties, f'{{{A}}}solidFill')
+    etree.SubElement(fill, f'{{{A}}}srgbClr', val=color.lstrip('#'))
+    _append_no_line(properties)
+    return shape
+
+
+def _append_run_properties(parent, font_size, color):
+    properties = etree.SubElement(
+        parent, f'{{{A}}}rPr',
+        lang='ru-RU',
+        sz=str(max(round(font_size * 75), 100)),
+        b='0',
+        dirty='0',
+    )
+    fill = etree.SubElement(properties, f'{{{A}}}solidFill')
+    etree.SubElement(fill, f'{{{A}}}srgbClr', val=color.lstrip('#'))
+    etree.SubElement(properties, f'{{{A}}}latin', typeface='Arial')
+    etree.SubElement(properties, f'{{{A}}}ea', typeface='Arial')
+    etree.SubElement(properties, f'{{{A}}}cs', typeface='Arial')
+
+
+def _text_shape(shape_id, name, box, lines, color='#FFFFFF',
+                font_size=8, align='l', anchor='t', line_height=1.12):
+    shape = etree.Element(f'{{{P}}}sp')
+    non_visual = etree.SubElement(shape, f'{{{P}}}nvSpPr')
+    etree.SubElement(
+        non_visual, f'{{{P}}}cNvPr', id=str(shape_id), name=name
+    )
+    etree.SubElement(non_visual, f'{{{P}}}cNvSpPr', txBox='1')
+    etree.SubElement(non_visual, f'{{{P}}}nvPr')
+    properties = etree.SubElement(shape, f'{{{P}}}spPr')
+    _append_geometry(properties, box)
+    etree.SubElement(properties, f'{{{A}}}noFill')
+    _append_no_line(properties)
+
+    body = etree.SubElement(shape, f'{{{P}}}txBody')
+    etree.SubElement(
+        body, f'{{{A}}}bodyPr',
+        wrap='none', rtlCol='0', anchor=anchor,
+        lIns='0', tIns='0', rIns='0', bIns='0',
+        horzOverflow='clip', vertOverflow='clip',
+    )
+    etree.SubElement(body, f'{{{A}}}lstStyle')
+    paragraph = etree.SubElement(body, f'{{{A}}}p')
+    paragraph_properties = etree.SubElement(
+        paragraph, f'{{{A}}}pPr',
+        algn=align, marL='0', marR='0', indent='0',
+    )
+    spacing = etree.SubElement(paragraph_properties, f'{{{A}}}lnSpc')
+    etree.SubElement(
+        spacing, f'{{{A}}}spcPct',
+        val=str(round(line_height * 100000))
+    )
+    before = etree.SubElement(paragraph_properties, f'{{{A}}}spcBef')
+    etree.SubElement(before, f'{{{A}}}spcPts', val='0')
+    after = etree.SubElement(paragraph_properties, f'{{{A}}}spcAft')
+    etree.SubElement(after, f'{{{A}}}spcPts', val='0')
+
+    for index, line in enumerate(lines):
+        if index:
+            br = etree.SubElement(paragraph, f'{{{A}}}br')
+            _append_run_properties(br, font_size, color)
+        run = etree.SubElement(paragraph, f'{{{A}}}r')
+        _append_run_properties(run, font_size, color)
+        etree.SubElement(run, f'{{{A}}}t').text = line
+    end = etree.SubElement(
+        paragraph, f'{{{A}}}endParaRPr',
+        lang='ru-RU',
+        sz=str(max(round(font_size * 75), 100)),
+        b='0',
+        dirty='0',
+    )
+    fill = etree.SubElement(end, f'{{{A}}}solidFill')
+    etree.SubElement(fill, f'{{{A}}}srgbClr', val=color.lstrip('#'))
+    etree.SubElement(end, f'{{{A}}}latin', typeface='Arial')
+    etree.SubElement(end, f'{{{A}}}ea', typeface='Arial')
+    etree.SubElement(end, f'{{{A}}}cs', typeface='Arial')
+    return shape
+
+
+def _replace_treemap_with_shapes(graphic_frame, data):
+    transform = graphic_frame.find(f'{{{P}}}xfrm')
+    offset = None if transform is None else transform.find(f'{{{A}}}off')
+    extent = None if transform is None else transform.find(f'{{{A}}}ext')
+    if offset is None or extent is None:
+        return
+
+    replace_target = graphic_frame
+    while replace_target.getparent() is not None \
+            and replace_target.getparent().tag.split('}')[-1] \
+            not in ('spTree', 'grpSp'):
+        replace_target = replace_target.getparent()
+    container = replace_target.getparent()
+    if container is None or container.tag.split('}')[-1] not in ('spTree', 'grpSp'):
+        return
+
+    origin = {'x': float(offset.get('x')), 'y': float(offset.get('y'))}
+    size = {'w': float(extent.get('cx')), 'h': float(extent.get('cy'))}
+    for item in list(container):
+        if item.tag != f'{{{P}}}sp':
+            continue
+        props = item.find(f'{{{P}}}nvSpPr/{{{P}}}cNvPr')
+        if props is not None and props.get('name', '').startswith(
+                TREEMAP_SHAPE_PREFIX):
+            container.remove(item)
+
+    root = graphic_frame.getroottree().getroot()
+    ids = [
+        int(item.get('id'))
+        for item in root.iter(f'{{{P}}}cNvPr')
+        if (item.get('id') or '').isdigit()
+    ]
+    shape_id = max(ids, default=0) + 1
+
+    def next_id():
+        nonlocal shape_id
+        value = shape_id
+        shape_id += 1
+        return value
+
+    def to_emu(box):
+        return {
+            'x': origin['x'] + box['x'] * EMU_PER_PX,
+            'y': origin['y'] + box['y'] * EMU_PER_PX,
+            'w': box['w'] * EMU_PER_PX,
+            'h': box['h'] * EMU_PER_PX,
+        }
+
+    groups, cells = _layout_treemap(
+        data.get('nodes') or [],
+        size['w'] / EMU_PER_PX,
+        size['h'] / EMU_PER_PX,
+        data.get('parentLabel', 'banner'),
+    )
+    shapes = []
+    if not cells:
+        shapes.append(_text_shape(
+            next_id(), f'{TREEMAP_SHAPE_PREFIX} Empty',
+            {'x': origin['x'], 'y': origin['y'], **size},
+            ['Нет отраслевых данных'],
+            color='#6D7D88', font_size=9,
+            align='ctr', anchor='ctr', line_height=1,
+        ))
+    else:
+        for index, group in enumerate(groups):
+            if group['headerHeight'] <= 0:
+                continue
+            font_size = max(5.4, min(
+                9.3,
+                group['headerHeight'] * 0.62,
+                group['rect']['w'] / 18,
+            ))
+            shapes.append(_text_shape(
+                next_id(),
+                f'{TREEMAP_SHAPE_PREFIX} Group {index + 1}',
+                to_emu({
+                    'x': group['rect']['x'] + 4,
+                    'y': group['rect']['y'],
+                    'w': max(group['rect']['w'] - 8, 1),
+                    'h': max(group['headerHeight'], 1),
+                }),
+                [group['name']],
+                color='#4190CB', font_size=font_size, line_height=1,
+            ))
+
+        for index, cell in enumerate(cells):
+            color = str(cell.get('color') or '').upper()
+            if len(color) != 7 or not color.startswith('#') \
+                    or any(char not in '0123456789ABCDEF' for char in color[1:]):
+                color = '#80B5DC'
+            presentation = _treemap_cell_presentation(cell)
+            shapes.append(_rect_shape(
+                next_id(),
+                f'{TREEMAP_SHAPE_PREFIX} Cell {index + 1}',
+                to_emu(cell['rect']),
+                color,
+            ))
+            if not presentation['lines']:
+                continue
+            shapes.append(_text_shape(
+                next_id(),
+                f'{TREEMAP_SHAPE_PREFIX} Label {index + 1}',
+                to_emu({
+                    'x': cell['rect']['x'] + 4.5,
+                    'y': cell['rect']['y'] + 4,
+                    'w': max(presentation['width'] - 9, 1),
+                    'h': max(presentation['height'] - 8, 1),
+                }),
+                presentation['lines'],
+                color='#FFFFFF',
+                font_size=presentation['fontSize'],
+            ))
+
+    insertion = container.index(replace_target)
+    for shape in shapes:
+        container.insert(insertion, shape)
+        insertion += 1
+    container.remove(replace_target)
+
+
+def layout_ids():
+    """Каркас листа и его оформление — по разметке из extract_layout.
+
+    Каркас (рубрики, разделители, подвал) остаётся всегда. Оформление —
+    выноски, стрелки, маркеры легенды: текста в них нет, очищать нечего,
+    поэтому у страны без контента их убирают со слайда целиком. В XML у таких
+    фигур есть пустой txBody, и отличить их там от текстового блока нельзя.
+    """
+    with open(LAYOUT, encoding='utf-8') as f:
+        layout = json.load(f)
+
+    structural, decoration = set(), set()
+    for sheet in layout['sheets']:
+        for el in sheet['elements']:
+            if el.get('structural'):
+                structural.add(el['id'])
+            elif el['kind'] not in ('chart', 'image') \
+                    and not (el.get('text') or {}).get('paragraphs'):
+                decoration.add(el['id'])
+    return structural, decoration
+
+
+def blank_node(node, tag, slide, is_decoration=False):
+    """Блок без содержимого страны: текст пустеет, диаграмма теряет значения,
+    картинка убирается со слайда. Рамки и стили остаются."""
+    # картинки, выноски диаграмм, стрелки и маркеры — оформление чужих данных
+    if tag in ('pic', 'cxnSp') or is_decoration:
+        node.getparent().remove(node)
+        return
+
+    tx_body = node.find(f'{{{P}}}txBody')
+    if tx_body is not None:
+        for paragraph in tx_body.findall(f'{{{A}}}p'):
+            for run in paragraph:
+                if run.tag not in (f'{{{A}}}r', f'{{{A}}}fld'):
+                    continue
+                text = run.find(f'{{{A}}}t')
+                if text is not None:
+                    text.text = ''
+
+    if tag != 'graphicFrame':
+        return
+
+    data = node.find(f'.//{{{A}}}graphicData')
+    rid = None
+    for sub in data.iter():
+        if sub.get(f'{{{R}}}id'):
+            rid = sub.get(f'{{{R}}}id')
+            break
+    if not rid:
+        return
+
+    # обычные диаграммы и treemap лежат в разных пространствах имён,
+    # поэтому ищем по имени узла; чистим только листья
+    part = slide.part.related_part(rid)
+    root = getattr(part, '_element', None)
+
+    # у treemap (chartEx) python-pptx не разбирает XML — работаем с блобом
+    is_blob = root is None
+    if is_blob:
+        root = etree.fromstring(part.blob)
+
+    for el in root.iter():
+        name = el.tag.split('}')[-1]
+        if name in ('v', 'pt') and len(el) == 0:
+            el.text = ''
+
+    if is_blob:
+        part._blob = etree.tostring(root, xml_declaration=True,
+                                    encoding='UTF-8', standalone=True)
+
+
+def load_country(code):
+    """Контент страны — тот же JSON, что читает веб-версия."""
+    path = os.path.join(COUNTRIES_DIR, f'{code}.json')
+    with open(path, encoding='utf-8') as f:
+        content = json.load(f)
+    content.setdefault('text', {})
+    content.setdefault('charts', {})
+    content.setdefault('images', {})
+    content.setdefault('name', code)
+
+    # Название берём из справочника data.xlsx — он же источник для дропдауна,
+    # иначе лист и выгрузка назовут страну по-разному.
+    listing = os.path.join(COUNTRIES_DIR, 'list.json')
+    if os.path.exists(listing):
+        with open(listing, encoding='utf-8') as f:
+            for item in json.load(f):
+                if item['code'] == code:
+                    content['name'] = item['name']
+                    break
+
+    map_path = os.path.join(MAPS_DIR, f'{code}.png')
+    if not os.path.isfile(map_path):
+        raise FileNotFoundError(f'не найдена карта страны: {map_path}')
+    content['images'].setdefault(HEADER_MAP_ID, {'path': map_path})
+
+    return content
+
+
+def set_paragraphs(tx_body, paragraphs, slide):
+    """Замена текста по абзацам и прогонам. Стили прогонов сохраняются.
+
+    Наравне с прогонами a:r обрабатываются поля a:fld (TxLink): так набраны
+    места «73-е» в блоке ресурсов — внутри поля те же rPr и a:t.
+    """
+    own = tx_body.findall(f'{{{A}}}p')
+    for index, paragraph in enumerate(own):
+        if index >= len(paragraphs):
+            break
+        runs = [el for el in paragraph
+                if el.tag in (f'{{{A}}}r', f'{{{A}}}fld')
+                and el.find(f'{{{A}}}t') is not None]
+        texts = paragraphs[index]
+        for run_index, run in enumerate(runs):
+            node = run.find(f'{{{A}}}t')
+            if run_index < len(texts):
+                replacement = texts[run_index]
+                if isinstance(replacement, dict):
+                    node.text = str(replacement.get('t') or '')
+                    size = replacement.get('sz')
+                    if size:
+                        run_props = run.find(f'{{{A}}}rPr')
+                        if run_props is not None:
+                            # content/layout хранит px при 96 dpi; OOXML — 1/100 pt
+                            run_props.set('sz', str(round(float(size) * 75)))
+                    href = replacement.get('href')
+                    if href:
+                        run_props = run.find(f'{{{A}}}rPr')
+                        hyperlink = (
+                            run_props.find(f'{{{A}}}hlinkClick')
+                            if run_props is not None else None
+                        )
+                        if hyperlink is not None:
+                            rid = slide.part.relate_to(
+                                str(href), RT.HYPERLINK, is_external=True
+                            )
+                            hyperlink.set(f'{{{R}}}id', rid)
+                else:
+                    node.text = str(replacement)
+            else:
+                paragraph.remove(run)
+
+
+def _column_name(number):
+    name = ''
+    while number > 0:
+        number, remainder = divmod(number - 1, 26)
+        name = chr(65 + remainder) + name
+    return name
+
+
+def _set_formula(reference, formula):
+    if reference is None:
+        return
+    node = reference.find(f'{{{C}}}f')
+    if node is not None:
+        node.text = formula
+
+
+def _set_chart_formulas(series_nodes, data, sheet_name='data'):
+    categories = data.get('categories') or []
+    last_row = max(len(categories) + 1, 2)
+    escaped = sheet_name.replace("'", "''")
+    sheet = f"'{escaped}'"
+
+    for index, ser in enumerate(series_nodes):
+        column = _column_name(index + 2)
+        tx_ref = ser.find(f'{{{C}}}tx/{{{C}}}strRef')
+        _set_formula(tx_ref, f'{sheet}!${column}$1')
+
+        cat = ser.find(f'{{{C}}}cat')
+        cat_ref = None if cat is None else cat.find(f'{{{C}}}strRef')
+        if cat is not None and cat_ref is None:
+            cat_ref = cat.find(f'{{{C}}}numRef')
+        _set_formula(cat_ref, f'{sheet}!$A$2:$A${last_row}')
+
+        val_ref = ser.find(f'{{{C}}}val/{{{C}}}numRef')
+        _set_formula(val_ref, f'{sheet}!${column}$2:${column}${last_row}')
+
+
+def _pick_step(value_range):
+    if not value_range:
+        return 1
+    rough = value_range / 8
+    magnitude = 10 ** math.floor(math.log10(rough))
+    normalized = rough / magnitude
+    nice = next((candidate for candidate in (1, 2, 2.5, 5, 10)
+                 if normalized <= candidate), 10)
+    return nice * magnitude
+
+
+def _nice_scale(values, axis):
+    numbers = [
+        value for value in values
+        if isinstance(value, (int, float))
+        and not isinstance(value, bool)
+        and not math.isnan(value)
+    ]
+    if not numbers:
+        return None
+
+    data_max = max(numbers + [0])
+    data_min = min(numbers + [0])
+    if data_max == 0 and data_min == 0:
+        return None
+
+    step = axis.get('val_unit') or _pick_step(data_max - data_min)
+    pinned_max = axis.get('val_max')
+    if pinned_max is None or pinned_max < data_max:
+        pinned_max = None
+    pinned_min = axis.get('val_min')
+    if pinned_min is None or pinned_min > data_min:
+        pinned_min = None
+
+    maximum = pinned_max if pinned_max is not None \
+        else math.ceil(data_max / step) * step
+    minimum = pinned_min if pinned_min is not None \
+        else math.floor(data_min / step) * step
+    return minimum, maximum, step
+
+
+def _chart_scale_values(root, data):
+    grouping = root.find(f'.//{{{C}}}grouping')
+    stacked = grouping is not None \
+        and grouping.get('val') in ('stacked', 'percentStacked')
+    series = data.get('series') or []
+    if not stacked:
+        return [
+            value
+            for item in series
+            for value in (item.get('values') or [])
+        ]
+
+    count = max(
+        [len(data.get('categories') or [])]
+        + [len(item.get('values') or []) for item in series]
+    )
+    return [
+        sum((item.get('values') or [])[index]
+            if index < len(item.get('values') or [])
+            and (item.get('values') or [])[index] is not None
+            else 0
+            for item in series)
+        for index in range(count)
+    ]
+
+
+def _numeric_attr(parent, name):
+    node = parent.find(f'{{{C}}}{name}')
+    if node is None or node.get('val') in (None, ''):
+        return None
+    try:
+        return float(node.get('val'))
+    except ValueError:
+        return None
+
+
+def _set_numeric_attr(parent, name, value):
+    node = parent.find(f'{{{C}}}{name}')
+    if node is None:
+        node = etree.SubElement(parent, f'{{{C}}}{name}')
+    node.set('val', f'{value:.12g}')
+
+
+def _set_value_axis_scale(root, data):
+    values = _chart_scale_values(root, data)
+    for axis in root.iter(f'{{{C}}}valAx'):
+        scaling = axis.find(f'{{{C}}}scaling')
+        if scaling is None:
+            continue
+        scale = _nice_scale(values, {
+            'val_min': _numeric_attr(scaling, 'min'),
+            'val_max': _numeric_attr(scaling, 'max'),
+            'val_unit': _numeric_attr(axis, 'majorUnit'),
+        })
+        if scale is None:
+            continue
+        minimum, maximum, step = scale
+        _set_numeric_attr(scaling, 'min', minimum)
+        _set_numeric_attr(scaling, 'max', maximum)
+        _set_numeric_attr(axis, 'majorUnit', step)
+
+
+def _is_missing(value):
+    return value is None or (
+        isinstance(value, float) and math.isnan(value)
+    )
+
+
+def _prune_stale_labels(ser, values):
+    labels = ser.find(f'{{{C}}}dLbls')
+    if labels is None:
+        return
+    for label in list(labels.findall(f'{{{C}}}dLbl')):
+        idx = label.find(f'{{{C}}}idx')
+        try:
+            index = int(idx.get('val')) if idx is not None else -1
+        except (TypeError, ValueError):
+            index = -1
+        if index < 0 or index >= len(values) or _is_missing(values[index]):
+            labels.remove(label)
+
+
+LABEL_FLAGS = ('showVal', 'showCatName', 'showSerName', 'showPercent')
+
+
+def _labels_enabled(labels):
+    return any(
+        (labels.find(f'{{{C}}}{name}') is not None)
+        and labels.find(f'{{{C}}}{name}').get('val') == '1'
+        for name in LABEL_FLAGS
+    )
+
+
+def _set_label_format(labels, format_code):
+    if not format_code:
+        return
+    number_format = labels.find(f'{{{C}}}numFmt')
+    if number_format is None:
+        number_format = etree.Element(f'{{{C}}}numFmt')
+        index = next((
+            position for position, node in enumerate(labels)
+            if node.tag not in (f'{{{C}}}dLbl', f'{{{C}}}delete')
+        ), len(labels))
+        labels.insert(index, number_format)
+    number_format.set('formatCode', format_code)
+    number_format.set('sourceLinked', '0')
+
+
+def _upsert_label_delete(labels, index):
+    label = next((
+        item for item in labels.findall(f'{{{C}}}dLbl')
+        if item.find(f'{{{C}}}idx') is not None
+        and item.find(f'{{{C}}}idx').get('val') == str(index)
+    ), None)
+    if label is None:
+        label = etree.Element(f'{{{C}}}dLbl')
+        etree.SubElement(label, f'{{{C}}}idx', val=str(index))
+        position = next((
+            offset for offset, node in enumerate(labels)
+            if node.tag != f'{{{C}}}dLbl'
+        ), len(labels))
+        labels.insert(position, label)
+
+    # PowerPoint хранит скрытую подпись как минимальный dLbl: idx + delete.
+    # delete вместе со старым manualLayout повреждает диаграмму.
+    for node in list(label):
+        if node.tag != f'{{{C}}}idx':
+            label.remove(node)
+    deleted = etree.SubElement(label, f'{{{C}}}delete')
+    deleted.set('val', '1')
+
+
+def _sync_data_labels(root, series_nodes, data):
+    axis_format = root.find(f'.//{{{C}}}valAx/{{{C}}}numFmt')
+    axis_format = None if axis_format is None \
+        else axis_format.get('formatCode')
+    labeled_series = []
+    data_series = data.get('series') or []
+
+    for series_index, ser in enumerate(series_nodes):
+        labels = ser.find(f'{{{C}}}dLbls')
+        if labels is None:
+            labeled_series.append(False)
+            continue
+
+        enabled = _labels_enabled(labels)
+        labeled_series.append(enabled)
+        if not enabled:
+            for label in labels.findall(f'{{{C}}}dLbl'):
+                labels.remove(label)
+            continue
+
+        series_format = ser.findtext(
+            f'.//{{{C}}}val/{{{C}}}numRef/'
+            f'{{{C}}}numCache/{{{C}}}formatCode'
+        )
+        _set_label_format(
+            labels,
+            series_format if series_format and series_format != 'General'
+            else axis_format
+        )
+
+        values = data_series[series_index].get('values') or []
+        for index, value in enumerate(values):
+            if _is_missing(value):
+                continue
+            duplicate = any(
+                labeled_series[other_index]
+                and index < len(data_series[other_index].get('values') or [])
+                and (data_series[other_index].get('values') or [])[index]
+                == value
+                for other_index in range(series_index)
+            )
+            if duplicate:
+                _upsert_label_delete(labels, index)
+
+
+def _sync_chart_layout(root):
+    legend = root.find(f'.//{{{C}}}legend')
+    layout = None if legend is None else legend.find(f'{{{C}}}layout')
+    if layout is not None and layout.find(f'{{{C}}}manualLayout') is not None:
+        legend.remove(layout)
+
+    if root.find(f'.//{{{C}}}lineChart') is None:
+        return
+    chart = root.find(f'{{{C}}}chart')
+    if chart is None:
+        return
+    blanks = chart.find(f'{{{C}}}dispBlanksAs')
+    if blanks is None:
+        blanks = etree.Element(f'{{{C}}}dispBlanksAs')
+        show_labels = chart.find(f'{{{C}}}showDLblsOverMax')
+        chart.insert(
+            chart.index(show_labels) if show_labels is not None else len(chart),
+            blanks
+        )
+    blanks.set('val', 'span')
+
+
+def _fill_cx_level(level, values, compress_repeats=False):
+    level.set('ptCount', str(len(values)))
+    for point in level.findall(f'{{{CX}}}pt'):
+        level.remove(point)
+
+    ext = level.find(f'{{{CX}}}extLst')
+    insert_at = level.index(ext) if ext is not None else len(level)
+    previous = None
+    for index, value in enumerate(values):
+        missing = value is None or value == ''
+        repeated = compress_repeats and value == previous
+        if not missing and not repeated:
+            point = etree.Element(f'{{{CX}}}pt', idx=str(index))
+            point.text = str(value)
+            level.insert(insert_at, point)
+            insert_at += 1
+        previous = None if missing else value
+
+
+def _set_cx_formula(dimension, formula):
+    if dimension is None:
+        return
+    node = dimension.find(f'{{{CX}}}f')
+    if node is not None:
+        node.text = formula
+
+
+def _set_treemap(root, data):
+    nodes = []
+    for node in data.get('nodes') or []:
+        path = [part for part in (node.get('path') or []) if part]
+        try:
+            value = float(node.get('value'))
+        except (TypeError, ValueError):
+            continue
+        if path and math.isfinite(value) and value >= 0:
+            nodes.append({**node, 'path': path, 'value': value})
+
+    data_node = root.find(f'.//{{{CX}}}chartData/{{{CX}}}data')
+    string_dimension = None if data_node is None \
+        else data_node.find(f'{{{CX}}}strDim')
+    number_dimension = None if data_node is None \
+        else data_node.find(f'{{{CX}}}numDim')
+    number_level = None if number_dimension is None \
+        else number_dimension.find(f'{{{CX}}}lvl')
+    series = root.find(f'.//{{{CX}}}series')
+    if string_dimension is None or number_dimension is None \
+            or number_level is None or series is None:
+        raise ValueError('в шаблоне treemap отсутствуют chartEx data/series')
+
+    levels = string_dimension.findall(f'{{{CX}}}lvl')
+    while len(levels) < 2:
+        string_dimension.append(etree.Element(f'{{{CX}}}lvl'))
+        levels = string_dimension.findall(f'{{{CX}}}lvl')
+    for level in levels[2:]:
+        string_dimension.remove(level)
+
+    leaves = [node['path'][-1] for node in nodes]
+    parents = [
+        ' / '.join(node['path'][:-1]) if len(node['path']) > 1 else None
+        for node in nodes
+    ]
+    _fill_cx_level(levels[0], leaves)
+    _fill_cx_level(levels[1], parents, compress_repeats=True)
+    _fill_cx_level(number_level, [node['value'] for node in nodes])
+    number_level.set('formatCode', '0%')
+
+    last_row = max(len(nodes) + 1, 2)
+    _set_cx_formula(string_dimension, f"'data'!$A$2:$B${last_row}")
+    _set_cx_formula(number_dimension, f"'data'!$C$2:$C${last_row}")
+
+    tx_data = series.find(f'{{{CX}}}tx/{{{CX}}}txData')
+    _set_cx_formula(tx_data, "'data'!$C$1")
+    tx_value = None if tx_data is None else tx_data.find(f'{{{CX}}}v')
+    if tx_value is not None:
+        tx_value.text = 'Доля ВВП'
+
+    for point in series.findall(f'{{{CX}}}dataPt'):
+        series.remove(point)
+    before = next((
+        index for index, item in enumerate(series)
+        if item.tag in {
+            f'{{{CX}}}dataLabels', f'{{{CX}}}dataId',
+            f'{{{CX}}}layoutPr', f'{{{CX}}}axisId', f'{{{CX}}}extLst'
+        }
+    ), len(series))
+    for index, node in enumerate(nodes):
+        color = str(node.get('color') or '').replace('#', '').upper()
+        if len(color) != 6 or any(c not in '0123456789ABCDEF' for c in color):
+            continue
+        point = etree.Element(f'{{{CX}}}dataPt', idx=str(index))
+        shape = etree.SubElement(point, f'{{{CX}}}spPr')
+        fill = etree.SubElement(shape, f'{{{A}}}solidFill')
+        etree.SubElement(fill, f'{{{A}}}srgbClr', val=color)
+        series.insert(before, point)
+        before += 1
+
+    labels = series.find(f'{{{CX}}}dataLabels')
+    if labels is None:
+        labels = etree.Element(f'{{{CX}}}dataLabels', pos='bestFit')
+        before = next((
+            index for index, item in enumerate(series)
+            if item.tag in {
+                f'{{{CX}}}dataId', f'{{{CX}}}layoutPr',
+                f'{{{CX}}}axisId', f'{{{CX}}}extLst'
+            }
+        ), len(series))
+        series.insert(before, labels)
+    else:
+        # Положение подписи берётся из шаблона (у диаграммы долга — inEnd).
+        # Содержимое блока не пересобираем: рядом лежат оформление текста,
+        # разделитель и cx:dataLabelHidden, который прячет названия групп.
+        labels.set('pos', labels.get('pos') or 'bestFit')
+
+    number_format = labels.find(f'{{{CX}}}numFmt')
+    if number_format is None:
+        number_format = etree.Element(f'{{{CX}}}numFmt')
+        labels.insert(0, number_format)
+    number_format.set('formatCode', '0%')
+    number_format.set('sourceLinked', '0')
+
+    visibility = labels.find(f'{{{CX}}}visibility')
+    if visibility is None:
+        visibility = etree.Element(f'{{{CX}}}visibility')
+        separator = labels.find(f'{{{CX}}}separator')
+        index = list(labels).index(separator) if separator is not None else len(labels)
+        labels.insert(index, visibility)
+    visibility.set('seriesName', '0')
+    visibility.set('categoryName', '1')
+    visibility.set('value', '1')
+
+    parent_layout = series.find(
+        f'{{{CX}}}layoutPr/{{{CX}}}parentLabelLayout'
+    )
+    # «overlapping» оставляем как есть: так помечена диаграмма долга, у которой
+    # группу подписывает отдельная надпись на слайде. Остальным ставим полосу —
+    # старые подписи Мадагаскара удаляются, и без неё группы остались бы
+    # без названий. То же правило в src/utils/exportPptx.js и в веб-отрисовке.
+    if parent_layout is not None and parent_layout.get('val') != 'overlapping':
+        parent_layout.set('val', 'banner')
+
+
+def set_chart(part, data):
+    """Обновляет кэши, формулы, шкалу и валидные ручные подписи диаграммы."""
+    root = getattr(part, '_element', None)
+    is_blob = root is None
+    if is_blob:
+        root = etree.fromstring(part.blob)
+
+    if data.get('nodes') is not None:
+        _set_treemap(root, data)
+        if is_blob:
+            part._blob = etree.tostring(
+                root, xml_declaration=True, encoding='UTF-8', standalone=True
+            )
+        return
+
+    categories = data.get('categories')
+    series_data = data.get('series') or []
+    series_nodes = list(root.iter(f'{{{C}}}ser'))
+
+    if len(series_data) > len(series_nodes):
+        raise ValueError(
+            f'в шаблоне {len(series_nodes)} рядов, а в данных '
+            f'{len(series_data)}; добавьте ряд в шаблон'
+        )
+
+    for series_index, ser in enumerate(series_nodes):
+        if series_index >= len(series_data):
+            ser.getparent().remove(ser)
+            continue
+
+        next_series = series_data[series_index]
+        values = next_series.get('values')
+        if values is not None:
+            pts = ser.find(f'{{{C}}}val//{{{C}}}numCache')
+            if pts is not None:
+                _fill_cache(pts, values)
+            _prune_stale_labels(ser, values)
+        if categories is not None:
+            cache = ser.find(f'{{{C}}}cat//{{{C}}}strCache')
+            if cache is not None:
+                _fill_cache(cache, categories)
+        name = next_series.get('name')
+        if name:
+            cache = ser.find(f'{{{C}}}tx//{{{C}}}strCache')
+            if cache is not None:
+                _fill_cache(cache, [name])
+            direct = ser.find(f'{{{C}}}tx/{{{C}}}v')
+            if direct is not None:
+                direct.text = name
+
+    active_series = series_nodes[:len(series_data)]
+    _set_chart_formulas(active_series, data)
+    _set_value_axis_scale(root, data)
+    _sync_data_labels(root, active_series, data)
+    _sync_chart_layout(root)
+
+
+def _fill_cache(cache, values):
+    count = cache.find(f'{{{C}}}ptCount')
+    if count is None:
+        count = etree.Element(f'{{{C}}}ptCount')
+        first_point = cache.find(f'{{{C}}}pt')
+        cache.insert(
+            cache.index(first_point) if first_point is not None else len(cache),
+            count
+        )
+    count.set('val', str(len(values)))
+
+    for point in cache.findall(f'{{{C}}}pt'):
+        cache.remove(point)
+
+    ext = cache.find(f'{{{C}}}extLst')
+    insert_at = cache.index(ext) if ext is not None else len(cache)
+    for index, value in enumerate(values):
+        if _is_missing(value):
+            continue
+        point = etree.Element(f'{{{C}}}pt', idx=str(index))
+        node = etree.SubElement(point, f'{{{C}}}v')
+        node.text = str(value)
+        cache.insert(insert_at, point)
+        insert_at += 1
+
+
+def walk(nodes, slide, content, ctx, prefix='', chart_workbooks=None,
+         image_replacements=None):
+    """Тот же обход, что в extract_layout: id объектов обязаны совпадать."""
+    if chart_workbooks is None:
+        chart_workbooks = []
+    if image_replacements is None:
+        image_replacements = []
+    for i, node in enumerate(nodes):
+        tag = node.tag.split('}')[1]
+
+        if tag == 'AlternateContent':
+            choice = node.find(f'{{{MC}}}Choice')
+            if choice is not None:
+                walk(
+                    list(choice), slide, content, ctx, prefix,
+                    chart_workbooks, image_replacements
+                )
+            continue
+
+        if tag == 'grpSp':
+            if xfrm_of(node) is None:
+                continue
+            children = [c for c in node if c.tag.split('}')[1] not in ('nvGrpSpPr', 'grpSpPr')]
+            walk(
+                children, slide, content, ctx, prefix,
+                chart_workbooks, image_replacements
+            )
+            continue
+
+        if tag not in ('sp', 'pic', 'cxnSp', 'graphicFrame'):
+            continue
+        if xfrm_of(node) is None:
+            continue
+
+        ident = make_id(node, ctx, prefix, i)
+        treemap_chart = (content.get('charts') or {}).get(TREEMAP_ID)
+        has_fresh_treemap = (
+            treemap_chart is not None
+            and treemap_chart.get('nodes') is not None
+        )
+        if has_fresh_treemap and ident in TREEMAP_LEGACY_OVERLAYS:
+            node.getparent().remove(node)
+            continue
+
+        # ничего своего для этого блока нет — оставляем его пустым
+        if content.get('blank_empty') \
+                and ident not in content['structural'] \
+                and ident not in content['text'] \
+                and ident not in content['charts'] \
+                and ident not in content['images']:
+            blank_node(node, tag, slide, ident in content['decoration'])
+            continue
+
+        paragraphs = content['text'].get(ident)
+        if paragraphs:
+            tx_body = node.find(f'{{{P}}}txBody')
+            if tx_body is not None:
+                set_paragraphs(tx_body, paragraphs, slide)
+                if ident in RESOURCE_RANK_IDS:
+                    align_resource_rank(
+                        node,
+                        RESOURCE_RANK_IDS.index(ident),
+                        content.get('resource_rows', 0),
+                        content.get('resource_chart_box'),
+                    )
+                if ident in NO_WRAP_HEADER_IDS:
+                    body_pr = tx_body.find(f'{{{A}}}bodyPr')
+                    if body_pr is not None:
+                        body_pr.set('wrap', 'none')
+
+        image_data = content['images'].get(ident)
+        if image_data and tag == 'pic':
+            blip = node.find(f'.//{{{A}}}blip')
+            rid = blip.get(f'{{{R}}}embed') if blip is not None else None
+            if rid:
+                part = slide.part.related_part(rid)
+                image_replacements.append((
+                    str(part.partname).lstrip('/'),
+                    image_data['path'],
+                ))
+
+        chart_data = content['charts'].get(ident)
+        if chart_data and tag == 'graphicFrame':
+            data = node.find(f'.//{{{A}}}graphicData')
+            rid = None
+            for sub in data.iter():
+                if sub.get(f'{{{R}}}id'):
+                    rid = sub.get(f'{{{R}}}id')
+                    break
+            if rid:
+                part = slide.part.related_part(rid)
+                set_chart(part, chart_data)
+                chart_workbooks.append((
+                    str(part.partname).lstrip('/'),
+                    chart_data
+                ))
+                if ident == TREEMAP_ID and chart_data.get('nodes') is not None:
+                    _replace_treemap_with_shapes(node, chart_data)
+
+
+def _string_cell(address, value):
+    cell = etree.Element(f'{{{X}}}c', r=address, t='inlineStr')
+    inline = etree.SubElement(cell, f'{{{X}}}is')
+    text = etree.SubElement(inline, f'{{{X}}}t')
+    text.text = str(value)
+    return cell
+
+
+def _number_cell(address, value):
+    cell = etree.Element(f'{{{X}}}c', r=address)
+    node = etree.SubElement(cell, f'{{{X}}}v')
+    node.text = str(value)
+    return cell
+
+
+def _fill_workbook_sheet(root, data):
+    sheet_data = root.find(f'.//{{{X}}}sheetData')
+    if sheet_data is None:
+        raise ValueError('во встроенной книге отсутствует sheetData')
+    for row in list(sheet_data):
+        sheet_data.remove(row)
+
+    if data.get('nodes') is not None:
+        nodes = data.get('nodes') or []
+        header = etree.SubElement(sheet_data, f'{{{X}}}row', r='1')
+        header.append(_string_cell('A1', 'Раздел'))
+        header.append(_string_cell('B1', 'Отрасль'))
+        header.append(_string_cell('C1', 'Доля ВВП'))
+
+        for index, node in enumerate(nodes):
+            row_number = index + 2
+            path = [part for part in (node.get('path') or []) if part]
+            row = etree.SubElement(
+                sheet_data, f'{{{X}}}row', r=str(row_number)
+            )
+            if len(path) > 1:
+                row.append(_string_cell(
+                    f'A{row_number}', ' / '.join(path[:-1])
+                ))
+            row.append(_string_cell(
+                f'B{row_number}', path[-1] if path else ''
+            ))
+            value = node.get('value')
+            if not _is_missing(value):
+                row.append(_number_cell(f'C{row_number}', value))
+
+        dimension = root.find(f'{{{X}}}dimension')
+        if dimension is not None:
+            dimension.set('ref', f'A1:C{max(len(nodes) + 1, 1)}')
+        return
+
+    categories = data.get('categories') or []
+    series = data.get('series') or []
+    header = etree.SubElement(sheet_data, f'{{{X}}}row', r='1')
+    header.append(_string_cell('A1', 'Категория'))
+    for index, item in enumerate(series):
+        header.append(_string_cell(
+            f'{_column_name(index + 2)}1',
+            item.get('name') or f'Ряд {index + 1}'
+        ))
+
+    for index, category in enumerate(categories):
+        row_number = index + 2
+        row = etree.SubElement(sheet_data, f'{{{X}}}row', r=str(row_number))
+        row.append(_string_cell(f'A{row_number}', category))
+        for series_index, item in enumerate(series):
+            values = item.get('values') or []
+            value = values[index] if index < len(values) else None
+            if _is_missing(value):
+                continue
+            row.append(_number_cell(
+                f'{_column_name(series_index + 2)}{row_number}',
+                value
+            ))
+
+    dimension = root.find(f'{{{X}}}dimension')
+    if dimension is not None:
+        last_column = _column_name(max(len(series) + 1, 1))
+        dimension.set(
+            'ref',
+            f'A1:{last_column}{max(len(categories) + 1, 1)}'
+        )
+
+
+def _replace_zip_entries(source, replacements, additions=None):
+    output = io.BytesIO()
+    additions = additions or {}
+    with zipfile.ZipFile(output, 'w', zipfile.ZIP_DEFLATED) as target:
+        for info in source.infolist():
+            if info.filename in additions:
+                continue
+            payload = replacements.get(info.filename, source.read(info.filename))
+            target.writestr(info, payload)
+        for name, payload in additions.items():
+            target.writestr(name, payload)
+    return output.getvalue()
+
+
+def replace_pptx_images(pptx_path, image_replacements):
+    """Подменяет изображения, сохраняя рамку и настройки объекта шаблона."""
+    if not image_replacements:
+        return
+
+    with zipfile.ZipFile(pptx_path, 'r') as source:
+        names = set(source.namelist())
+        replacements = {}
+        for target, image_path in image_replacements:
+            if target not in names:
+                raise FileNotFoundError(
+                    f'в PPTX не найдено изображение шаблона: {target}'
+                )
+            with open(image_path, 'rb') as stream:
+                replacements[target] = stream.read()
+        rebuilt = _replace_zip_entries(source, replacements)
+
+    output_dir = os.path.dirname(os.path.abspath(pptx_path))
+    fd, temporary = tempfile.mkstemp(
+        prefix='pptx-map-', suffix='.pptx', dir=output_dir
+    )
+    os.close(fd)
+    try:
+        with open(temporary, 'wb') as stream:
+            stream.write(rebuilt)
+        os.replace(temporary, pptx_path)
+    finally:
+        if os.path.exists(temporary):
+            os.remove(temporary)
+
+
+def _build_workbook(base_bytes, data):
+    with zipfile.ZipFile(io.BytesIO(base_bytes), 'r') as source:
+        workbook_path = 'xl/workbook.xml'
+        rels_path = 'xl/_rels/workbook.xml.rels'
+        workbook = etree.fromstring(source.read(workbook_path))
+        rels = etree.fromstring(source.read(rels_path))
+
+        sheet = workbook.find(f'.//{{{X}}}sheet')
+        if sheet is None:
+            raise ValueError('во встроенной книге отсутствует лист')
+        sheet.set('name', 'data')
+        sheet_rid = sheet.get(f'{{{R}}}id')
+        relationship = next((
+            rel for rel in rels
+            if rel.get('Id') == sheet_rid
+        ), None)
+        if relationship is None:
+            raise ValueError('не найдена связь рабочего листа встроенной книги')
+
+        target = relationship.get('Target').lstrip('/')
+        sheet_path = target if target.startswith('xl/') \
+            else posixpath.normpath(posixpath.join('xl', target))
+        sheet_root = etree.fromstring(source.read(sheet_path))
+        _fill_workbook_sheet(sheet_root, data)
+
+        replacements = {
+            workbook_path: etree.tostring(
+                workbook, xml_declaration=True, encoding='UTF-8',
+                standalone=True
+            ),
+            sheet_path: etree.tostring(
+                sheet_root, xml_declaration=True, encoding='UTF-8',
+                standalone=True
+            ),
+        }
+        return _replace_zip_entries(source, replacements)
+
+
+def _ensure_xlsx_content_type(content_types):
+    namespace = 'http://schemas.openxmlformats.org/package/2006/content-types'
+    exists = any(
+        node.get('Extension', '').lower() == 'xlsx'
+        for node in content_types.findall(f'{{{namespace}}}Default')
+    )
+    if not exists:
+        etree.SubElement(
+            content_types,
+            f'{{{namespace}}}Default',
+            Extension='xlsx',
+            ContentType=(
+                'application/vnd.openxmlformats-officedocument.'
+                'spreadsheetml.sheet'
+            )
+        )
+
+
+def attach_chart_workbooks(pptx_path, chart_workbooks):
+    """Заменяет внешние ссылки графиков собственными книгами внутри PPTX."""
+    if not chart_workbooks:
+        return
+
+    with zipfile.ZipFile(pptx_path, 'r') as source:
+        if BASE_WORKBOOK not in source.namelist():
+            return
+        base_bytes = source.read(BASE_WORKBOOK)
+        replacements = {}
+        additions = {}
+
+        for chart_path, data in chart_workbooks:
+            chart_file = posixpath.basename(chart_path)
+            chart_stem = os.path.splitext(chart_file)[0]
+            embedding_file = f'{chart_stem}_data.xlsx'
+            embedding_path = f'ppt/embeddings/{embedding_file}'
+            additions[embedding_path] = _build_workbook(base_bytes, data)
+
+            chart = etree.fromstring(source.read(chart_path))
+            external_data = chart.find(f'.//{{{C}}}externalData')
+            if external_data is None:
+                external_data = chart.find(f'.//{{{CX}}}externalData')
+            if external_data is None:
+                continue
+            rid = external_data.get(f'{{{R}}}id')
+            rels_path = (
+                f'{posixpath.dirname(chart_path)}/_rels/{chart_file}.rels'
+            )
+            rels = etree.fromstring(source.read(rels_path))
+            relationship = next((
+                rel for rel in rels
+                if rel.get('Id') == rid
+            ), None)
+            if relationship is None:
+                continue
+            relationship.set('Type', PACKAGE_REL)
+            relationship.set('Target', f'../embeddings/{embedding_file}')
+            relationship.attrib.pop('TargetMode', None)
+            replacements[rels_path] = etree.tostring(
+                rels, xml_declaration=True, encoding='UTF-8',
+                standalone=True
+            )
+
+        types_path = '[Content_Types].xml'
+        content_types = etree.fromstring(source.read(types_path))
+        _ensure_xlsx_content_type(content_types)
+        replacements[types_path] = etree.tostring(
+            content_types, xml_declaration=True, encoding='UTF-8',
+            standalone=True
+        )
+        rebuilt = _replace_zip_entries(source, replacements, additions)
+
+    output_dir = os.path.dirname(os.path.abspath(pptx_path))
+    fd, temporary = tempfile.mkstemp(
+        prefix='pptx-export-', suffix='.pptx', dir=output_dir
+    )
+    os.close(fd)
+    try:
+        with open(temporary, 'wb') as stream:
+            stream.write(rebuilt)
+        os.replace(temporary, pptx_path)
+    finally:
+        if os.path.exists(temporary):
+            os.remove(temporary)
+
+
+def drop_extra_slides(prs, keep):
+    """В выгрузке остаются только листы страны.
+
+    Третий слайд шаблона — спецификация форматов блоков, а не контент,
+    поэтому в файл для страны он не идёт. Часть слайда становится
+    несвязанной и в сохранённый пакет не попадает.
+    """
+    slide_ids = prs.slides._sldIdLst
+    for index, slide_id in reversed(list(enumerate(slide_ids))):
+        if index + 1 in keep:
+            continue
+        prs.part.drop_rel(slide_id.rId)
+        slide_ids.remove(slide_id)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('code', help='код страны, как в src/data/countries')
+    parser.add_argument('--template', default=TEMPLATE)
+    parser.add_argument('--out', default=None)
+    parser.add_argument('--all-slides', action='store_true',
+                        help='оставить в файле все слайды шаблона, включая спецификацию')
+    args = parser.parse_args()
+
+    content = load_country(args.code)
+    # содержимое шаблона принадлежит только своей стране
+    content['blank_empty'] = args.code != TEMPLATE_COUNTRY
+    content['structural'], content['decoration'] = layout_ids()
+    content['resource_chart_box'] = resource_chart_box()
+    content['resource_rows'] = len(
+        (content['charts'].get(RESOURCE_CHART_ID) or {}).get('categories') or []
+    )
+
+    # то же правило, что в src/data/bindings.js: название страны в заголовке
+    # появляется само. Свой заголовок в файле страны его перекрывает.
+    if args.code != TEMPLATE_COUNTRY:
+        content['text'].setdefault(
+            TITLE_ID,
+            [[f'{content["name"].upper()}: ', '']],
+        )
+    out_path = args.out or os.path.join(ROOT, f'{content["name"]}_лист.pptx')
+
+    shutil.copyfile(args.template, out_path)
+    prs = Presentation(out_path)
+    chart_workbooks = []
+    image_replacements = []
+
+    for index, slide in enumerate(prs.slides):
+        if index + 1 not in PAGES:
+            continue
+        sp_tree = slide.shapes._spTree
+        children = [c for c in sp_tree if c.tag.split('}')[1] not in ('nvGrpSpPr', 'grpSpPr')]
+        walk(
+            children, slide, content, {}, f'p{index + 1}-',
+            chart_workbooks, image_replacements
+        )
+
+    if not args.all_slides:
+        drop_extra_slides(prs, PAGES)
+
+    prs.save(out_path)
+    replace_pptx_images(out_path, image_replacements)
+    attach_chart_workbooks(out_path, chart_workbooks)
+    print(f'{content["name"]}: подставлено текстов {len(content["text"])}, '
+          f'диаграмм {len(content["charts"])}, слайдов {len(prs.slides)}')
+    print(f'  {out_path}')
+
+
+if __name__ == '__main__':
+    main()

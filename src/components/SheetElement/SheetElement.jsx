@@ -1,0 +1,145 @@
+import React from 'react';
+import SheetText from '../SheetText/SheetText';
+import SheetChart from '../SheetChart/SheetChart';
+import './SheetElement.css';
+
+// Диспетчер: один объект листа → нужный примитив.
+// Геометрия у всех одна и та же — абсолютные пиксели исходного макета.
+const SheetElement = ({ element }) => {
+  const [x, y, w, h] = element.box;
+  const style = {
+    left: x,
+    top: y,
+    width: w,
+    height: h,
+    transform: element.rot ? `rotate(${element.rot}deg)` : undefined,
+  };
+
+  // Место под контент, которого у страны ещё нет.
+  if (element.blank) {
+    return <div className="sheet-el sheet-el_blank" style={style} />;
+  }
+
+  switch (element.kind) {
+    case 'image': {
+      const image = element.image || {};
+      const src = image.svg || image.src;
+      const url = image.url || (src ? `${process.env.PUBLIC_URL}/sheet/${src}` : null);
+      if (!url) return null;
+      const crop = image.crop;
+
+      // без обрезки картинка просто растягивается по рамке, как в PowerPoint
+      if (!crop) {
+        return <img className="sheet-el sheet-el_image" style={style} src={url} alt="" />;
+      }
+
+      // srcRect: рамка показывает кусок исходника — считаем размер и сдвиг
+      const scaleX = 1 / (1 - crop.l - crop.r);
+      const scaleY = 1 / (1 - crop.t - crop.b);
+      return (
+        <div className="sheet-el sheet-el_crop" style={style}>
+          <img
+            className="sheet-el__source"
+            src={url}
+            alt=""
+            style={{
+              width: w * scaleX,
+              height: h * scaleY,
+              left: -crop.l * w * scaleX,
+              top: -crop.t * h * scaleY,
+            }}
+          />
+        </div>
+      );
+    }
+
+    case 'line': {
+      // соединительная линия: горизонталь, вертикаль или диагональ
+      const isDiagonal = w > 1 && h > 1;
+      if (!isDiagonal) {
+        return (
+          <div
+            className="sheet-el"
+            style={{
+              ...style,
+              width: Math.max(w, element.line?.w || 1),
+              height: Math.max(h, element.line?.w || 1),
+              background: element.line?.color || '#000',
+            }}
+          />
+        );
+      }
+      return (
+        <svg className="sheet-el" style={style} viewBox={`0 0 ${w} ${h}`}>
+          <line
+            x1={element.flipH ? w : 0}
+            y1={element.flipV ? h : 0}
+            x2={element.flipH ? 0 : w}
+            y2={element.flipV ? 0 : h}
+            stroke={element.line?.color || '#000'}
+            strokeWidth={element.line?.w || 1}
+          />
+        </svg>
+      );
+    }
+
+    case 'chart': {
+      // Заголовок рисуется поверх диаграммы отдельной фигурой, поэтому сам
+      // график начинается под ним — иначе легенда и линии лезут на заголовок.
+      const overlayTop = Math.max(
+        0,
+        ...(element.chart?.shapes || [])
+          .filter((shape) => shape.box[1] < 0.3)
+          .map((shape) => (shape.box[1] + shape.box[3]) * h)
+      );
+
+      return (
+        <div className="sheet-el" style={style}>
+          <div style={{ position: 'absolute', top: overlayTop, left: 0 }}>
+            <SheetChart chart={element.chart} width={w} height={h - overlayTop} />
+          </div>
+
+          {/* Фигуры, нарисованные поверх диаграммы прямо в PowerPoint:
+              так сделан заголовок «Темпы роста ВВП и прогнозы».
+              Координаты — доли от размера диаграммы. */}
+          {(element.chart?.shapes || []).map((shape, index) => (
+            <div
+              // порядок фигур фиксирован макетом, индекс безопасен
+              key={index}
+              className="sheet-el__overlay"
+              style={{
+                left: shape.box[0] * w,
+                top: shape.box[1] * h,
+                width: shape.box[2] * w,
+                height: shape.box[3] * h,
+              }}
+            >
+              <SheetText text={shape.text} />
+            </div>
+          ))}
+        </div>
+      );
+    }
+
+    case 'text':
+    case 'shape':
+    default:
+      return (
+        <div
+          className="sheet-el"
+          style={{
+            ...style,
+            background: element.fill,
+            border: element.line
+              ? `${element.line.w}px ${element.line.dash ? 'dashed' : 'solid'} ${element.line.color}`
+              : undefined,
+            borderRadius: element.geom === 'roundRect' ? 4 : undefined,
+          }}
+        >
+          {element.text && <SheetText text={element.text} elementId={element.id} />}
+        </div>
+      );
+  }
+};
+
+export default SheetElement;

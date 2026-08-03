@@ -1,0 +1,50 @@
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Ширина под лист A3: дальше растягивать бессмысленно, текст мельчает. */
+.app__content {
+  width: 100%;
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: var(--gap-l) var(--gap-m) var(--gap-xl);
+}
+
+.app__notice {
+  margin: 0 0 var(--gap-m);
+  padding: var(--gap-s) var(--gap-m);
+  border-radius: var(--radius);
+  background: var(--color-accent-soft);
+  color: var(--color-accent);
+  font-size: var(--font-size-s);
+}
+
+/* В режиме правки лист ужимается, справа встаёт панель. */
+.app__work {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--gap-m);
+}
+
+.app__sheet {
+  flex: 1;
+  min-width: 0;
+}
+
+.app__work_editing {
+  max-width: none;
+}
+
+@media (max-width: 1000px) {
+  .app__work_editing {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 760px) {
+  .app__content {
+    padding: var(--gap-m) var(--gap-s) var(--gap-l);
+  }
+}

@@ -1,0 +1,43 @@
+import React, { useState } from 'react';
+import { downloadSheet } from '../../utils/exportPptx';
+import { useSheet } from '../../contexts/SheetContext';
+import './ExportButton.css';
+
+// Выгрузка листа в PPTX прямо из браузера: шаблон лежит рядом с сайтом,
+// подстановка идёт по тому же контенту, которым нарисован лист на экране.
+const ExportButton = () => {
+  const { country, content } = useSheet();
+  const [isBusy, setIsBusy] = useState(false);
+  const [error, setError] = useState('');
+
+  const handleClick = async () => {
+    setIsBusy(true);
+    setError('');
+    try {
+      // в файл уходит ровно то, что нарисовано на листе: ручной контент
+      // вместе с посчитанными привязками, а не только файл страны
+      const sheet = {
+        ...country,
+        text: content.text,
+        charts: content.charts,
+        images: content.images,
+      };
+      await downloadSheet(sheet, `${process.env.PUBLIC_URL}/sheet/template.pptx`);
+    } catch (err) {
+      setError(`Не удалось собрать файл: ${err.message}`);
+    } finally {
+      setIsBusy(false);
+    }
+  };
+
+  return (
+    <div className="export">
+      {error && <span className="export__error">{error}</span>}
+      <button className="export__button" type="button" onClick={handleClick} disabled={isBusy}>
+        {isBusy ? 'Собираю…' : 'Скачать PPTX'}
+      </button>
+    </div>
+  );
+};
+
+export default ExportButton;

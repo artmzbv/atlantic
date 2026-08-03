@@ -1,0 +1,25 @@
+.export {
+  display: flex;
+  align-items: center;
+  gap: var(--gap-s);
+}
+
+.export__button {
+  padding: 8px var(--gap-m);
+  border: 1px solid var(--color-ink);
+  border-radius: var(--radius);
+  background: var(--color-ink);
+  color: #fff;
+  cursor: pointer;
+}
+
+.export__button:disabled {
+  opacity: .6;
+  cursor: default;
+}
+
+.export__error {
+  max-width: 220px;
+  font-size: var(--font-size-xs);
+  color: var(--color-accent);
+}

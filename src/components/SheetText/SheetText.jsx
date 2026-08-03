@@ -1,0 +1,93 @@
+import React from 'react';
+import { TITLE_ID } from '../../utils/constants/constants';
+import './SheetText.css';
+
+const SheetRun = ({ run, elementId }) => {
+  const style = {
+    fontSize: run.sz,
+    fontWeight: run.b ? 700 : 400,
+    fontStyle: run.i ? 'italic' : undefined,
+    textDecoration: run.u ? 'underline' : 'none',
+    color: run.color,
+    fontFamily: run.font,
+    // PowerPoint uses slightly tighter Arial metrics than Chromium.
+    // Keep explicit tracking from the source file; otherwise apply a
+    // small proportional correction so browser line breaks match PPTX.
+    letterSpacing:
+      run.spc ??
+      (elementId !== TITLE_ID && run.font?.toLowerCase() === 'arial'
+        ? `${-run.sz * 0.02}px`
+        : undefined),
+  };
+
+  if (run.href) {
+    return (
+      <a
+        href={run.href}
+        target="_blank"
+        rel="noreferrer noopener"
+        style={style}
+      >
+        {run.t}
+      </a>
+    );
+  }
+
+  return <span style={style}>{run.t}</span>;
+};
+
+// Текстовый блок листа: абзацы и прогоны со стилями из PowerPoint.
+// Размеры уже переведены в пиксели, поэтому ничего не пересчитываем.
+const SheetText = ({ text, elementId }) => (
+  <div
+    className="sheet-text"
+    style={{
+      justifyContent: text.anchor,
+      padding: `${text.pad[1]}px ${text.pad[2]}px ${text.pad[3]}px ${text.pad[0]}px`,
+      whiteSpace: text.wrap ? 'pre-wrap' : 'pre',
+    }}
+  >
+    {text.paragraphs.map((paragraph, index) => (
+      // порядок абзацев фиксирован макетом, поэтому индекс здесь безопасен
+      <p
+        key={index}
+        className="sheet-text__p"
+        style={{
+          textAlign: paragraph.align,
+          lineHeight: paragraph.lineSpacing || undefined,
+          marginTop: paragraph.spaceBefore || undefined,
+          marginBottom: paragraph.spaceAfter || undefined,
+          paddingLeft: paragraph.bullet ? paragraph.marginLeft : undefined,
+          position: paragraph.bullet ? 'relative' : undefined,
+        }}
+      >
+        {paragraph.bullet && paragraph.runs[0] && (
+          <span
+            aria-hidden="true"
+            style={{
+              position: 'absolute',
+              left: 0,
+              top: 0,
+              width: paragraph.marginLeft,
+              fontSize: paragraph.runs[0].sz,
+              fontWeight: paragraph.runs[0].b ? 700 : 400,
+              fontFamily: paragraph.runs[0].font,
+              color: paragraph.runs[0].color,
+            }}
+          >
+            {paragraph.bullet}
+          </span>
+        )}
+        {paragraph.runs.map((run, runIndex) => (
+          <SheetRun
+            key={runIndex}
+            run={run}
+            elementId={elementId}
+          />
+        ))}
+      </p>
+    ))}
+  </div>
+);
+
+export default SheetText;

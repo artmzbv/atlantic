@@ -1,0 +1,1014 @@
+"""Извлечение макета листа из PPTX.
+
+Разбирает исходный бриф и раскладывает его в JSON, по которому React рисует
+точную копию листа: абсолютная геометрия, стили текста, данные диаграмм.
+Картинки выгружаются в public/sheet.
+
+Запуск:
+    python scripts/extract_layout.py "путь/к/Мадагаскар_лист_v3.pptx"
+
+Пересобирать после каждого изменения шаблона в PowerPoint.
+"""
+import json
+import os
+import re
+import shutil
+import sys
+
+from lxml import etree
+from pptx import Presentation
+
+EMU_IN = 914400.0
+DPI = 96.0  # лист раскладывается в пикселях при 96 dpi, дальше масштабируется CSS
+PT_PX = DPI / 72.0
+
+A = 'http://schemas.openxmlformats.org/drawingml/2006/main'
+C = 'http://schemas.openxmlformats.org/drawingml/2006/chart'
+CX = 'http://schemas.microsoft.com/office/drawing/2014/chartex'
+CDR = 'http://schemas.openxmlformats.org/drawingml/2006/chartDrawing'
+R = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships'
+SVG_URI = '{96DAC541-7B7A-43D3-8B79-37D633B846F1}'
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+OUT_DATA = os.path.join(ROOT, 'src', 'data', 'sheet')
+OUT_IMG = os.path.join(ROOT, 'public', 'sheet')
+
+DEFAULT_SIZE_PT = 24.05  # из p:defaultTextStyle исходного файла
+
+# Значения новой шапки должны оставаться в одну строку даже для крупных стран:
+# например, территория Алжира — 2382, номинальный ВВП Кении — 136.
+NO_WRAP_HEADER_IDS = {
+    'p1-TextBox 3638',
+    'p1-TextBox 3657',
+    'p1-TextBox 3663',
+    'p1-TextBox 3646',
+    'p1-TextBox 3668',
+    'p1-TextBox 3642',
+    'p1-TextBox 31',
+    'p1-TextBox 24',
+    'p1-TextBox 33',
+    'p1-TextBox 35',
+}
+
+
+# ---------------------------------------------------------------- цвета темы
+
+def parse_theme(prs):
+    """Палитра темы: schemeClr → HEX."""
+    theme = prs.slide_masters[0].part.part_related_by(
+        'http://schemas.openxmlformats.org/officeDocument/2006/relationships/theme'
+    )
+    root = theme._element if hasattr(theme, '_element') else None
+    if root is None:
+        from lxml import etree
+        root = etree.fromstring(theme.blob)
+
+    scheme = root.find(f'.//{{{A}}}clrScheme')
+    colors = {}
+    for child in scheme:
+        key = child.tag.split('}')[1]
+        srgb = child.find(f'{{{A}}}srgbClr')
+        sys_clr = child.find(f'{{{A}}}sysClr')
+        if srgb is not None:
+            colors[key] = '#' + srgb.get('val').upper()
+        elif sys_clr is not None:
+            colors[key] = '#' + (sys_clr.get('lastClr') or '000000').upper()
+
+    # PowerPoint меняет местами dk1/lt1 при обращении по tx1/bg1
+    alias = {
+        'tx1': colors.get('dk1', '#000000'),
+        'bg1': colors.get('lt1', '#FFFFFF'),
+        'tx2': colors.get('dk2', '#000000'),
+        'bg2': colors.get('lt2', '#FFFFFF'),
+    }
+    colors.update(alias)
+
+    fonts = {}
+    font_scheme = root.find(f'.//{{{A}}}fontScheme')
+    if font_scheme is not None:
+        for kind in ('major', 'minor'):
+            el = font_scheme.find(f'{{{A}}}{kind}Font/{{{A}}}latin')
+            if el is not None:
+                fonts[kind] = el.get('typeface')
+    return colors, fonts
+
+
+def _apply_lum(hex_color, lum_mod, lum_off):
+    """lumMod/lumOff темы — осветление и затемнение базового цвета."""
+    import colorsys
+
+    r = int(hex_color[1:3], 16) / 255
+    g = int(hex_color[3:5], 16) / 255
+    b = int(hex_color[5:7], 16) / 255
+    h, l, s = colorsys.rgb_to_hls(r, g, b)
+    if lum_mod is not None:
+        l *= lum_mod
+    if lum_off is not None:
+        l += lum_off
+    l = max(0.0, min(1.0, l))
+    r, g, b = colorsys.hls_to_rgb(h, l, s)
+    return '#%02X%02X%02X' % (round(r * 255), round(g * 255), round(b * 255))
+
+
+def color_from(el, theme_colors):
+    """Цвет из srgbClr/schemeClr с учётом lumMod/lumOff/alpha."""
+    if el is None:
+        return None
+    srgb = el.find(f'{{{A}}}srgbClr')
+    scheme = el.find(f'{{{A}}}schemeClr')
+    src = srgb if srgb is not None else scheme
+    if src is None:
+        return None
+
+    if src is srgb:
+        base = '#' + src.get('val').upper()
+    else:
+        base = theme_colors.get(src.get('val'), '#000000')
+
+    lum_mod = src.find(f'{{{A}}}lumMod')
+    lum_off = src.find(f'{{{A}}}lumOff')
+    base = _apply_lum(
+        base,
+        int(lum_mod.get('val')) / 100000 if lum_mod is not None else None,
+        int(lum_off.get('val')) / 100000 if lum_off is not None else None,
+    )
+
+    alpha = src.find(f'{{{A}}}alpha')
+    if alpha is not None:
+        a = int(alpha.get('val')) / 100000
+        return base + '%02X' % round(a * 255)
+    return base
+
+
+def fill_of(sp_pr, theme_colors):
+    if sp_pr is None:
+        return None
+    if sp_pr.find(f'{{{A}}}noFill') is not None:
+        return None
+    solid = sp_pr.find(f'{{{A}}}solidFill')
+    return color_from(solid, theme_colors)
+
+
+def line_of(sp_pr, theme_colors):
+    if sp_pr is None:
+        return None
+    ln = sp_pr.find(f'{{{A}}}ln')
+    if ln is None or ln.find(f'{{{A}}}noFill') is not None:
+        return None
+    color = color_from(ln.find(f'{{{A}}}solidFill'), theme_colors)
+    if color is None:
+        return None
+    width = int(ln.get('w') or 9525) / 12700.0  # EMU → pt
+    dash = ln.find(f'{{{A}}}prstDash')
+    return {
+        'color': color,
+        'w': round(width * PT_PX, 2),
+        'dash': dash.get('val') if dash is not None else None,
+    }
+
+
+# ----------------------------------------------------------------- текст
+
+ALIGN = {'l': 'left', 'ctr': 'center', 'r': 'right', 'just': 'justify'}
+ANCHOR = {'t': 'flex-start', 'ctr': 'center', 'b': 'flex-end'}
+
+
+def run_style(r, p, tx_body, theme_colors, theme_fonts, font_scale):
+    """Эффективные свойства прогона: rPr → pPr/defRPr → lstStyle → дефолт."""
+    chain = []
+    rpr = r.find(f'{{{A}}}rPr')
+    is_hyperlink = (
+        rpr is not None
+        and rpr.find(f'{{{A}}}hlinkClick') is not None
+    )
+    if rpr is not None:
+        chain.append(rpr)
+    ppr = p.find(f'{{{A}}}pPr')
+    if ppr is not None and ppr.find(f'{{{A}}}defRPr') is not None:
+        chain.append(ppr.find(f'{{{A}}}defRPr'))
+    lst = tx_body.find(f'{{{A}}}lstStyle')
+    if lst is not None:
+        lvl = lst.find(f'{{{A}}}lvl1pPr')
+        if lvl is not None and lvl.find(f'{{{A}}}defRPr') is not None:
+            chain.append(lvl.find(f'{{{A}}}defRPr'))
+
+    def first(attr):
+        for el in chain:
+            val = el.get(attr)
+            if val is not None:
+                return val
+        return None
+
+    size = first('sz')
+    size_pt = int(size) / 100.0 if size else DEFAULT_SIZE_PT
+    size_pt *= font_scale
+
+    color = None
+    for el in chain:
+        color = color_from(el.find(f'{{{A}}}solidFill'), theme_colors)
+        if color:
+            break
+
+    font = None
+    for el in chain:
+        latin = el.find(f'{{{A}}}latin')
+        if latin is not None:
+            font = latin.get('typeface')
+            break
+    if font in ('+mn-lt', None):
+        font = theme_fonts.get('minor')
+    elif font == '+mj-lt':
+        font = theme_fonts.get('major')
+
+    spc = first('spc')
+
+    return {
+        't': r.find(f'{{{A}}}t').text or '',
+        'sz': round(size_pt * PT_PX, 2),
+        'b': first('b') == '1',
+        'i': first('i') == '1',
+        'u': is_hyperlink or first('u') not in (None, 'none'),
+        'color': (
+            theme_colors.get('hlink', '#AD1B66')
+            if is_hyperlink
+            else color or theme_colors.get('tx1', '#000000')
+        ),
+        'font': font,
+        'spc': round(int(spc) / 100.0 * PT_PX, 2) if spc else None,
+    }
+
+
+def text_of(tx_body, theme_colors, theme_fonts):
+    if tx_body is None:
+        return None
+    body_pr = tx_body.find(f'{{{A}}}bodyPr')
+
+    font_scale = 1.0
+    line_reduce = 0.0
+    if body_pr is not None:
+        norm = body_pr.find(f'{{{A}}}normAutofit')
+        if norm is not None:
+            font_scale = int(norm.get('fontScale') or 100000) / 100000
+            line_reduce = int(norm.get('lnSpcReduction') or 0) / 100000
+
+    paragraphs = []
+    for p in tx_body.findall(f'{{{A}}}p'):
+        # Текст лежит в прогонах a:r и в полях a:fld. Поле — это связка
+        # с внешним источником (TxLink на ячейку Excel), но внутри у него
+        # те же rPr и a:t: так набраны места «73-е» в блоке ресурсов.
+        # Обходим детей по порядку, чтобы прогоны и поля не перемешались.
+        runs = [
+            run_style(r, p, tx_body, theme_colors, theme_fonts, font_scale)
+            for r in p
+            if r.tag in (f'{{{A}}}r', f'{{{A}}}fld')
+            and r.find(f'{{{A}}}t') is not None
+        ]
+        ppr = p.find(f'{{{A}}}pPr')
+        align = ppr.get('algn') if ppr is not None else None
+        line_spacing = None
+        space_before = 0
+        space_after = 0
+        bullet = None
+        margin_left = 0
+        if ppr is not None:
+            ln_spc = ppr.find(f'{{{A}}}lnSpc/{{{A}}}spcPct')
+            if ln_spc is not None:
+                line_spacing = int(ln_spc.get('val')) / 100000 - line_reduce
+            bef = ppr.find(f'{{{A}}}spcBef/{{{A}}}spcPts')
+            if bef is not None:
+                space_before = int(bef.get('val')) / 100.0 * PT_PX
+            aft = ppr.find(f'{{{A}}}spcAft/{{{A}}}spcPts')
+            if aft is not None:
+                space_after = int(aft.get('val')) / 100.0 * PT_PX
+            bullet_node = ppr.find(f'{{{A}}}buChar')
+            if bullet_node is not None:
+                bullet = bullet_node.get('char')
+                margin_left = int(ppr.get('marL') or 0) / EMU_IN * DPI
+
+        paragraphs.append({
+            'align': ALIGN.get(align, 'left'),
+            'runs': runs,
+            'lineSpacing': round(line_spacing, 3) if line_spacing else None,
+            'spaceBefore': round(space_before, 1),
+            'spaceAfter': round(space_after, 1),
+            'bullet': bullet,
+            'marginLeft': round(margin_left, 1),
+        })
+
+    ins = {'l': 91440, 't': 45720, 'r': 91440, 'b': 45720}
+    anchor = 't'
+    wrap = True
+    if body_pr is not None:
+        for key, attr in (('l', 'lIns'), ('t', 'tIns'), ('r', 'rIns'), ('b', 'bIns')):
+            if body_pr.get(attr) is not None:
+                ins[key] = int(body_pr.get(attr))
+        anchor = body_pr.get('anchor') or 't'
+        wrap = body_pr.get('wrap') != 'none'
+
+    return {
+        'paragraphs': paragraphs,
+        'anchor': ANCHOR.get(anchor, 'flex-start'),
+        'pad': [round(ins[k] / EMU_IN * DPI, 1) for k in ('l', 't', 'r', 'b')],
+        'wrap': wrap,
+    }
+
+
+# ---------------------------------------------------------------- диаграммы
+
+def _pts(el):
+    """Точки ряда: c:pt val, отсортированные по idx."""
+    if el is None:
+        return []
+    out = {}
+    for pt in el.findall(f'.//{{{C}}}pt'):
+        v = pt.find(f'{{{C}}}v')
+        out[int(pt.get('idx'))] = v.text if v is not None else None
+    if not out:
+        return []
+    return [out.get(i) for i in range(max(out) + 1)]
+
+
+def _flag(el, name):
+    node = el.find(f'{{{C}}}{name}')
+    return node is not None and node.get('val') in ('1', 'true')
+
+
+def _label_font(holder, theme_colors):
+    """Шрифт подписи: c:txPr/…/a:defRPr или c:tx/c:rich/…/a:defRPr."""
+    if holder is None:
+        return None
+    def_rpr = holder.find(f'.//{{{A}}}defRPr')
+    if def_rpr is None:
+        return None
+    size = def_rpr.get('sz')
+    return {
+        'sz': round(int(size) / 100.0 * PT_PX, 2) if size else None,
+        'b': def_rpr.get('b') == '1',
+        'color': color_from(def_rpr.find(f'{{{A}}}solidFill'), theme_colors),
+    }
+
+
+def labels_of(d_lbls, theme_colors):
+    """Подписи данных: общие настройки ряда и правки отдельных точек."""
+    if d_lbls is None:
+        return None
+
+    pos = d_lbls.find(f'{{{C}}}dLblPos')
+    num_fmt = d_lbls.find(f'{{{C}}}numFmt')
+    out = {
+        'showVal': _flag(d_lbls, 'showVal'),
+        'showCat': _flag(d_lbls, 'showCatName'),
+        'showPercent': _flag(d_lbls, 'showPercent'),
+        'showSer': _flag(d_lbls, 'showSerName'),
+        'position': pos.get('val') if pos is not None else None,
+        'numFmt': num_fmt.get('formatCode') if num_fmt is not None else None,
+        'font': _label_font(d_lbls.find(f'{{{C}}}txPr'), theme_colors),
+        'points': {},
+    }
+
+    # PowerPoint позволяет двигать подписи мышью — это manualLayout
+    for d_lbl in d_lbls.findall(f'{{{C}}}dLbl'):
+        idx = d_lbl.find(f'{{{C}}}idx')
+        if idx is None:
+            continue
+        entry = {}
+        if _flag(d_lbl, 'delete'):
+            entry['delete'] = True
+        layout = d_lbl.find(f'{{{C}}}layout/{{{C}}}manualLayout')
+        if layout is not None:
+            dx = layout.find(f'{{{C}}}x')
+            dy = layout.find(f'{{{C}}}y')
+            if dx is not None:
+                entry['dx'] = float(dx.get('val'))
+            if dy is not None:
+                entry['dy'] = float(dy.get('val'))
+        rich = d_lbl.find(f'{{{C}}}tx/{{{C}}}rich')
+        if rich is not None:
+            runs = [r.find(f'{{{A}}}t').text or '' for r in rich.findall(f'.//{{{A}}}r')]
+            if runs:
+                entry['text'] = ''.join(runs)
+            font = _label_font(rich, theme_colors)
+            if font:
+                entry['font'] = font
+        if entry:
+            out['points'][int(idx.get('val'))] = entry
+
+    return out
+
+
+def user_shapes_of(part, theme_colors, theme_fonts):
+    """Фигуры, нарисованные поверх диаграммы (c:userShapes).
+
+    В PowerPoint их кладут прямо на график — так сделан заголовок
+    «Темпы роста ВВП и прогнозы, % г./г.». Лежат они отдельной частью
+    ppt/drawings, а координаты заданы долями от размера диаграммы.
+    """
+    for rel in part.rels.values():
+        if 'chartUserShapes' not in rel.reltype:
+            continue
+
+        root = etree.fromstring(rel.target_part.blob)
+        shapes = []
+        for anchor in root.iter(f'{{{CDR}}}relSizeAnchor'):
+            frm, to = anchor.find(f'{{{CDR}}}from'), anchor.find(f'{{{CDR}}}to')
+            if frm is None or to is None:
+                continue
+
+            def coord(node, name):
+                el = node.find(f'{{{CDR}}}{name}')
+                return float(el.text) if el is not None and el.text else 0.0
+
+            x1, y1 = coord(frm, 'x'), coord(frm, 'y')
+            x2, y2 = coord(to, 'x'), coord(to, 'y')
+
+            sp = anchor.find(f'{{{CDR}}}sp')
+            tx_body = sp.find(f'{{{CDR}}}txBody') if sp is not None else None
+            text = text_of(tx_body, theme_colors, theme_fonts) if tx_body is not None else None
+            if text and any(p['runs'] for p in text['paragraphs']):
+                shapes.append({
+                    'box': [round(x1, 4), round(y1, 4), round(x2 - x1, 4), round(y2 - y1, 4)],
+                    'text': text,
+                })
+        return shapes or None
+    return None
+
+
+def _tick_mark(ax):
+    """Деления оси: out — наружу, in — внутрь, none — без делений."""
+    node = ax.find(f'{{{C}}}majorTickMark')
+    return node.get('val') if node is not None else 'none'
+
+
+def chart_of(part, theme_colors, theme_fonts=None):
+    """Классическая диаграмма (c:chartSpace)."""
+    root = part._element
+    plot_area = root.find(f'.//{{{C}}}plotArea')
+
+    kinds = {
+        'barChart': 'bar', 'bar3DChart': 'bar', 'lineChart': 'line',
+        'pieChart': 'pie', 'doughnutChart': 'doughnut',
+        'scatterChart': 'scatter', 'areaChart': 'area',
+    }
+    plot = None
+    kind = None
+    for child in plot_area:
+        tag = child.tag.split('}')[1]
+        if tag in kinds:
+            plot, kind = child, kinds[tag]
+            break
+    if plot is None:
+        return None
+
+    bar_dir = plot.find(f'{{{C}}}barDir')
+    grouping = plot.find(f'{{{C}}}grouping')
+    hole = plot.find(f'{{{C}}}holeSize')
+    gap = plot.find(f'{{{C}}}gapWidth')
+    overlap = plot.find(f'{{{C}}}overlap')
+
+    series = []
+    cats = []
+    for ser in plot.findall(f'{{{C}}}ser'):
+        name_el = ser.find(f'{{{C}}}tx//{{{C}}}v')
+        vals = _pts(ser.find(f'{{{C}}}val'))
+        ser_cats = _pts(ser.find(f'{{{C}}}cat'))
+        if ser_cats and not cats:
+            cats = ser_cats
+
+        # У столбчатых и круговых цвет серии — заливка, у линейных его нет:
+        # там цветом задана сама линия (spPr/ln), а заливка пустая.
+        sp_pr = ser.find(f'{{{C}}}spPr')
+        color = fill_of(sp_pr, theme_colors)
+        if not color and sp_pr is not None:
+            ln = sp_pr.find(f'{{{A}}}ln')
+            if ln is not None:
+                color = color_from(ln.find(f'{{{A}}}solidFill'), theme_colors)
+        if not color:
+            # запасной вариант — цвет маркера
+            marker = ser.find(f'{{{C}}}marker/{{{C}}}spPr')
+            color = fill_of(marker, theme_colors)
+        points = {}
+        for dpt in ser.findall(f'{{{C}}}dPt'):
+            idx = dpt.find(f'{{{C}}}idx')
+            pt_color = fill_of(dpt.find(f'{{{C}}}spPr'), theme_colors)
+            if idx is not None and pt_color:
+                points[int(idx.get('val'))] = pt_color
+
+        # формат ячеек источника — им PowerPoint подписывает точки,
+        # если у подписи не задан свой numFmt
+        fmt_node = ser.find(f'{{{C}}}val//{{{C}}}formatCode')
+
+        series.append({
+            'name': name_el.text if name_el is not None else '',
+            'format': fmt_node.text if fmt_node is not None else None,
+            'values': [float(v) if v not in (None, '') else None for v in vals],
+            'color': color,
+            'points': points,
+            'labels': labels_of(ser.find(f'{{{C}}}dLbls'), theme_colors),
+        })
+
+    legend = root.find(f'.//{{{C}}}legend')
+    legend_info = None
+    if legend is not None:
+        pos = legend.find(f'{{{C}}}legendPos')
+        legend_info = {
+            'pos': pos.get('val') if pos is not None else 'r',
+            'font': _label_font(legend.find(f'{{{C}}}txPr'), theme_colors),
+        }
+
+        # Легенду можно перетащить мышью: тогда рядом с legendPos лежит
+        # manualLayout с долями от размера диаграммы, и она главнее.
+        # Без этого легенда «Темпы роста ВВП» уезжает наверх, а в шаблоне
+        # она справа от графика.
+        manual = legend.find(f'{{{C}}}layout/{{{C}}}manualLayout')
+        if manual is not None:
+            box = {}
+            for key in ('x', 'y', 'w', 'h'):
+                node = manual.find(f'{{{C}}}{key}')
+                if node is not None:
+                    box[key] = float(node.get('val'))
+            if len(box) == 4:
+                legend_info['box'] = box
+
+    # подписи всей диаграммы, если заданы не на ряде, а на области построения
+    plot_labels = labels_of(plot.find(f'{{{C}}}dLbls'), theme_colors)
+
+    val_ax = plot_area.find(f'{{{C}}}valAx')
+    axis = {}
+    if val_ax is not None:
+        axis['valVisible'] = not _flag(val_ax, 'delete')
+        axis['valGrid'] = val_ax.find(f'{{{C}}}majorGridlines') is not None
+        fmt = val_ax.find(f'{{{C}}}numFmt')
+        axis['valFormat'] = fmt.get('formatCode') if fmt is not None else None
+        axis['valFont'] = _label_font(val_ax.find(f'{{{C}}}txPr'), theme_colors)
+        # явная шкала, если её задали руками; иначе считается как в PowerPoint
+        for key, tag in (('valMin', 'min'), ('valMax', 'max')):
+            node = val_ax.find(f'{{{C}}}scaling/{{{C}}}{tag}')
+            if node is not None:
+                axis[key] = float(node.get('val'))
+        unit = val_ax.find(f'{{{C}}}majorUnit')
+        if unit is not None:
+            axis['valUnit'] = float(unit.get('val'))
+        # линия оси и деления: в шаблоне ось значений серая, с делениями наружу
+        axis['valLine'] = line_of(val_ax.find(f'{{{C}}}spPr'), theme_colors)
+        axis['valTick'] = _tick_mark(val_ax)
+
+    cat_ax = plot_area.find(f'{{{C}}}catAx')
+    if cat_ax is not None:
+        axis['catVisible'] = not _flag(cat_ax, 'delete')
+        axis['catFont'] = _label_font(cat_ax.find(f'{{{C}}}txPr'), theme_colors)
+        axis['catLine'] = line_of(cat_ax.find(f'{{{C}}}spPr'), theme_colors)
+        axis['catTick'] = _tick_mark(cat_ax)
+
+    return {
+        'kind': kind,
+        'barDir': bar_dir.get('val') if bar_dir is not None else None,
+        'grouping': grouping.get('val') if grouping is not None else None,
+        'holeSize': int(hole.get('val')) if hole is not None else None,
+        'gapWidth': int(gap.get('val')) if gap is not None else None,
+        'overlap': int(overlap.get('val')) if overlap is not None else None,
+        'categories': cats,
+        'series': series,
+        'legend': legend_info,
+        'shapes': user_shapes_of(part, theme_colors, theme_fonts or {}),
+        'labels': plot_labels,
+        'axis': axis,
+        'font': _label_font(root.find(f'{{{C}}}txPr'), theme_colors),
+    }
+
+
+def chartex_of(part, theme_colors):
+    """Современная диаграмма (cx:chartSpace) — в этом брифе это treemap."""
+    from lxml import etree
+
+    root = getattr(part, '_element', None)
+    if root is None:  # chartex приходит нетипизированной частью — разбираем сами
+        root = etree.fromstring(part.blob)
+    layout = root.find(f'.//{{{CX}}}series/{{{CX}}}layoutId')
+    kind = layout.get('val') if layout is not None else 'treemap'
+
+    data = root.find(f'.//{{{CX}}}chartData/{{{CX}}}data')
+    levels = []   # lvl0 — листья, lvl1 — родительские категории (разрежённый)
+    values = {}
+    if data is not None:
+        str_dim = data.find(f'{{{CX}}}strDim')
+        if str_dim is not None:
+            for lvl in str_dim.findall(f'{{{CX}}}lvl'):
+                levels.append({
+                    int(pt.get('idx')): pt.text for pt in lvl.findall(f'{{{CX}}}pt')
+                })
+        num_dim = data.find(f'{{{CX}}}numDim')
+        if num_dim is not None:
+            for lvl in num_dim.findall(f'{{{CX}}}lvl'):
+                for pt in lvl.findall(f'{{{CX}}}pt'):
+                    values[int(pt.get('idx'))] = float(pt.text)
+
+    # цвет задаётся точке данных, а не ряду
+    colors = {}
+    series = root.find(f'.//{{{CX}}}series')
+    if series is not None:
+        for dp in series.findall(f'{{{CX}}}dataPt'):
+            color = fill_of(dp.find(f'{{{CX}}}spPr'), theme_colors)
+            if color:
+                colors[int(dp.get('idx'))] = color
+
+    # В многоуровневых категориях PowerPoint записывает родителя только у
+    # первого элемента группы. Пустые точки ниже означают «тот же родитель»,
+    # а не отсутствие иерархии. Без forward-fill часть листьев ошибочно
+    # поднималась в корень, из-за чего treemap в вебе распадался на группы.
+    resolved_levels = []
+    for level in levels:
+        resolved = {}
+        current = None
+        for idx in sorted(values):
+            if idx in level:
+                current = level[idx]
+            if current:
+                resolved[idx] = current
+        resolved_levels.append(resolved)
+
+    nodes = []
+    for idx in sorted(values):
+        path = [lvl.get(idx) for lvl in reversed(resolved_levels)]
+        nodes.append({
+            'path': [p for p in path if p],
+            'value': values[idx],
+            'color': colors.get(idx),
+        })
+
+    # Как подписывается родительская категория: banner — полосой над группой,
+    # overlapping — поверх её ячеек, none — никак. В этом брифе обе treemap
+    # обходятся без полосы: у структуры ВВП названия групп вынесены
+    # отдельными надписями, у долга — надписью «Двусторонние» над блоком.
+    parent_label = root.find(f'.//{{{CX}}}parentLabelLayout')
+
+    return {
+        'kind': kind,
+        'nodes': nodes,
+        'parentLabel': parent_label.get('val') if parent_label is not None else 'banner',
+    }
+
+
+# ---------------------------------------------------------------- картинки
+
+def save_image(el, slide_part, seen):
+    blip = el.find(f'.//{{{A}}}blip')
+    if blip is None:
+        return None
+
+    # srcRect — обрезка исходника рамкой (доли от 100000)
+    crop = None
+    src_rect = el.find(f'.//{{{A}}}srcRect')
+    if src_rect is not None and src_rect.attrib:
+        crop = {
+            side: int(src_rect.get(side, 0)) / 100000.0
+            for side in ('l', 't', 'r', 'b')
+        }
+
+    out = {}
+    embed = blip.get(f'{{{R}}}embed')
+    if embed:
+        part = slide_part.related_part(embed)
+        name = os.path.basename(part.partname)
+        if name not in seen:
+            with open(os.path.join(OUT_IMG, name), 'wb') as f:
+                f.write(part.blob)
+            seen.add(name)
+        out['src'] = name
+
+    svg_ext = blip.find(f'.//{{{A}}}ext[@uri="{SVG_URI}"]')
+    if svg_ext is not None:
+        svg_blip = svg_ext.find(f'.//*[@{{{R}}}embed]')
+        if svg_blip is not None:
+            part = slide_part.related_part(svg_blip.get(f'{{{R}}}embed'))
+            name = os.path.basename(part.partname)
+            if name not in seen:
+                with open(os.path.join(OUT_IMG, name), 'wb') as f:
+                    f.write(part.blob)
+                seen.add(name)
+            out['svg'] = name
+
+    if crop and any(crop.values()):
+        out['crop'] = {k: round(v, 5) for k, v in crop.items()}
+    return out or None
+
+
+# ---------------------------------------------------------------- обход
+
+def group_transform(xfrm):
+    off = xfrm.find(f'{{{A}}}off')
+    ext = xfrm.find(f'{{{A}}}ext')
+    ch_off = xfrm.find(f'{{{A}}}chOff')
+    ch_ext = xfrm.find(f'{{{A}}}chExt')
+    ox, oy = int(off.get('x')), int(off.get('y'))
+    cx, cy = int(ext.get('cx')), int(ext.get('cy'))
+    cox, coy = int(ch_off.get('x')), int(ch_off.get('y'))
+    ccx, ccy = int(ch_ext.get('cx')), int(ch_ext.get('cy'))
+    sx = cx / ccx if ccx else 1
+    sy = cy / ccy if ccy else 1
+    return lambda x, y, w, h: (ox + (x - cox) * sx, oy + (y - coy) * sy, w * sx, h * sy)
+
+
+P = 'http://schemas.openxmlformats.org/presentationml/2006/main'
+MC = 'http://schemas.openxmlformats.org/markup-compatibility/2006'
+
+
+def name_of(node):
+    nv = node.find(f'.//{{{P}}}cNvPr')
+    return nv.get('name') if nv is not None else ''
+
+
+def xfrm_of(node):
+    """Геометрия узла: p:spPr/a:xfrm, для graphicFrame — p:xfrm."""
+    xfrm = node.find(f'{{{P}}}spPr/{{{A}}}xfrm')
+    if xfrm is None:
+        xfrm = node.find(f'{{{P}}}grpSpPr/{{{A}}}xfrm')
+    if xfrm is None:
+        xfrm = node.find(f'{{{P}}}xfrm')
+    if xfrm is None:
+        return None
+    off = xfrm.find(f'{{{A}}}off')
+    ext = xfrm.find(f'{{{A}}}ext')
+    if off is None or ext is None:
+        return None
+    return xfrm, (
+        int(off.get('x')), int(off.get('y')),
+        int(ext.get('cx')), int(ext.get('cy')),
+    )
+
+
+def make_id(node, ctx, prefix, position):
+    """Идентификатор объекта — имя фигуры из PowerPoint.
+
+    Имя переживает копирование листа в файл другой страны, поэтому контент
+    привязывается к нему, а не к позиции в дереве (порядок фигур в копиях
+    расходится). Если имена всё же совпали, добавляется номер.
+    """
+    name = name_of(node) or f'shape{position}'
+    key = f'{prefix}{name}'
+    seen = ctx.setdefault('ids', {})
+    seen[key] = seen.get(key, 0) + 1
+    return key if seen[key] == 1 else f'{key}#{seen[key]}'
+
+
+def walk(nodes, slide, ctx, tf=None, prefix=''):
+    """Обход дерева фигур прямо по XML: сохраняет порядок отрисовки
+    и видит mc:AlternateContent, который python-pptx пропускает."""
+    out = []
+    for i, node in enumerate(nodes):
+        tag = node.tag.split('}')[1]
+
+        if tag == 'AlternateContent':
+            # современные объекты (treemap) лежат в mc:Choice
+            choice = node.find(f'{{{MC}}}Choice')
+            if choice is not None:
+                out += walk(list(choice), slide, ctx, tf, prefix)
+            continue
+
+        if tag == 'grpSp':
+            geom = xfrm_of(node)
+            if geom is None:
+                continue
+            inner = group_transform(geom[0])
+            combined = (lambda a, b: (lambda x, y, w, h: b(*a(x, y, w, h))))(inner, tf) if tf else inner
+            children = [c for c in node if c.tag.split('}')[1] not in ('nvGrpSpPr', 'grpSpPr')]
+            out += walk(children, slide, ctx, combined, prefix)
+            continue
+
+        if tag not in ('sp', 'pic', 'cxnSp', 'graphicFrame'):
+            continue
+
+        geom = xfrm_of(node)
+        if geom is None:
+            continue
+        xfrm, (x, y, w, h) = geom
+        if tf:
+            x, y, w, h = tf(x, y, w, h)
+        if x + w < 0 or y + h < 0 or x > ctx['sheet_w'] or y > ctx['sheet_h']:
+            continue  # мусор за пределами листа
+
+        sp_pr = node.find(f'{{{P}}}spPr')
+        el = {
+            'id': make_id(node, ctx, prefix, i),
+            'name': name_of(node),
+            'box': [
+                round(x / EMU_IN * DPI, 2), round(y / EMU_IN * DPI, 2),
+                round(w / EMU_IN * DPI, 2), round(h / EMU_IN * DPI, 2),
+            ],
+        }
+
+        rot = xfrm.get('rot')
+        if rot:
+            el['rot'] = int(rot) / 60000.0
+
+        fill = fill_of(sp_pr, ctx['colors'])
+        line = line_of(sp_pr, ctx['colors'])
+        if fill:
+            el['fill'] = fill
+        if line:
+            el['line'] = line
+
+        if tag == 'pic':
+            el['kind'] = 'image'
+            el['image'] = None if ctx.get('skip_images') \
+                else save_image(node, slide.part, ctx['seen'])
+        elif tag == 'cxnSp':
+            el['kind'] = 'line'
+            el['flipH'] = xfrm.get('flipH') == '1'
+            el['flipV'] = xfrm.get('flipV') == '1'
+        elif tag == 'graphicFrame':
+            el['kind'] = 'chart'
+            data = node.find(f'.//{{{A}}}graphicData')
+            uri = data.get('uri') if data is not None else ''
+            rid = None
+            for sub in data.iter():
+                if sub.get(f'{{{R}}}id'):
+                    rid = sub.get(f'{{{R}}}id')
+                    break
+            if rid is None:
+                continue
+            part = slide.part.related_part(rid)
+            el['chart'] = chartex_of(part, ctx['colors']) if 'chartex' in uri \
+                else chart_of(part, ctx['colors'], ctx['fonts'])
+        else:
+            el['kind'] = 'shape'
+            prst = node.find(f'{{{P}}}spPr/{{{A}}}prstGeom')
+            if prst is not None:
+                el['geom'] = prst.get('prst')
+
+        text = text_of(node.find(f'{{{P}}}txBody'), ctx['colors'], ctx['fonts'])
+        if text and any(p['runs'] for p in text['paragraphs']):
+            if el['id'] in NO_WRAP_HEADER_IDS:
+                text['wrap'] = False
+            el['text'] = text
+            if el['kind'] == 'shape' and not fill and not line:
+                el['kind'] = 'text'
+        elif el['kind'] == 'shape' and not fill and not line:
+            continue  # пустой невидимый шейп
+
+        if is_structural(el, ctx):
+            el['structural'] = True
+
+        out.append(el)
+    return out
+
+
+def background_of(slide, colors):
+    """Цвет фона слайда.
+
+    Фон задаётся на самом слайде, иначе наследуется от макета и мастера.
+    Полупрозрачная заливка (у первого листа — F0F0F0 при 60%) в PowerPoint
+    ложится на белую подложку, поэтому смешиваем её с белым: браузеру нужен
+    итоговый цвет, а не пара «цвет + альфа».
+    """
+    for source in (slide, slide.slide_layout, slide.slide_layout.slide_master):
+        bg = source.element.find(f'{{{P}}}cSld/{{{P}}}bg')
+        if bg is None:
+            continue
+
+        solid = bg.find(f'.//{{{A}}}solidFill')
+        if solid is None:
+            # фон-картинка (blipFill) — не цвет, оставляем белую подложку
+            return '#FFFFFF'
+
+        color = color_from(solid, colors)
+        if not color:
+            return '#FFFFFF'
+        if len(color) == 7:
+            return color
+
+        # color_from вернул цвет с альфой (#RRGGBBAA) — смешиваем с белым
+        alpha = int(color[7:9], 16) / 255.0
+        rgb = [int(color[i:i + 2], 16) for i in (1, 3, 5)]
+        mixed = [round(part * alpha + 255 * (1 - alpha)) for part in rgb]
+        return '#{:02X}{:02X}{:02X}'.format(*mixed)
+
+    return '#FFFFFF'
+
+
+def is_structural(el, ctx):
+    """Каркас листа против контента страны.
+
+    Каркас одинаков для всех стран: рубрики («Финансы», «Энергетика»),
+    заголовки разделов («Технологическое лидерство»), подвал с логотипом.
+    Контент — тексты, цифры, диаграммы и карты конкретной страны: у страны
+    без заполненного контента он не показывается, иначе чужие данные
+    читались бы как её собственные.
+    """
+    x, y, w, h = el['box']
+
+    # подвал листа целиком: логотип центра и год — там нет данных страны
+    footer_top = ctx['sheet_h'] / EMU_IN * DPI - 80
+    if y > footer_top:
+        return True
+
+    if el['kind'] == 'line':
+        # Разделители секций длинные, вертикальные — сетка KPI в шапке.
+        # Короткие горизонтали и диагонали — выноски диаграмм и стрелки
+        # между цифрами: это оформление данных Мадагаскара.
+        if w > 1 and h > 1:
+            return False
+        return w <= 1 or w >= 200
+
+    # Иконки блоков — часть оформления и одинаковы у всех стран.
+    # Карты и фотографии заметно крупнее и остаются контентом страны.
+    if el['kind'] == 'image':
+        return w <= 50 and h <= 50
+
+    text = el.get('text')
+    if not text:
+        # крупные подложки секций — каркас, мелкие плашки (маркеры легенды
+        # у карты) относятся к контенту
+        return el['kind'] == 'shape' and (w >= 200 or h >= 200)
+
+    run = next((r for p in text['paragraphs'] for r in p['runs']), None)
+    if run is None:
+        return True
+    size = run.get('sz') or 0
+
+    # заголовок раздела: крупный серый капс
+    if run.get('color') == '#BFBFBF' and size >= 15:
+        return True
+
+    # рубрика: плашка с заливкой; мелкие подписи внутри диаграмм не в счёт
+    if el.get('fill') and size >= 12:
+        return True
+
+    # Подпись блока: короткий текст без цифр — «ВВП по ППС», «Территория»,
+    # «Источник: ВОЗ», единицы измерения у осей. Такие надписи одинаковы для
+    # всех стран, поэтому остаются и на незаполненном листе. У данных страны
+    # почти всегда есть цифры; исключение — рейтинг вроде «BBB»: латиница
+    # без пробелов, это значение, а не подпись.
+    filled = [p for p in text['paragraphs'] if p['runs']]
+    plain = ' '.join(r['t'] for p in filled for r in p['runs']).strip()
+
+    # Новая шапка — правый блок до первого горизонтального разделителя.
+    # Каркас здесь: подписи показателей и единицы (12 pt), пояснение «X/55»
+    # (10,7 pt) и строка «Источник: …» — они одинаковы у всех стран.
+    # Данные страны: числа, рейтинг «BBB», год под значением и агентство
+    # рейтинга («Fitch», «S&P», «Moody’s») — всё мелким кеглем, до 10 pt.
+    if x >= 520 and y < 410:
+        is_numeric_value = re.match(r'^[+-]?\d', plain)
+        is_rating_value = re.fullmatch(r'[A-Z]{2,4}', plain)
+        is_small_value = size < 10 and not plain.startswith('Источник')
+        if not is_numeric_value and not is_rating_value and not is_small_value:
+            return True
+
+    if filled and len(filled) <= 2 and len(plain) <= 35 and not re.search(r'\d', plain):
+        is_value = ' ' not in plain and not re.search(r'[А-Яа-яЁё]', plain)
+        return not is_value
+
+    return False
+
+
+def main(path):
+    os.makedirs(OUT_DATA, exist_ok=True)
+    if os.path.isdir(OUT_IMG):
+        shutil.rmtree(OUT_IMG)
+    os.makedirs(OUT_IMG, exist_ok=True)
+
+    prs = Presentation(path)
+    colors, fonts = parse_theme(prs)
+    ctx = {
+        'colors': colors,
+        'fonts': fonts,
+        'seen': set(),
+        'sheet_w': prs.slide_width,
+        'sheet_h': prs.slide_height,
+    }
+
+    sheet = {
+        'w': round(prs.slide_width / EMU_IN * DPI, 2),
+        'h': round(prs.slide_height / EMU_IN * DPI, 2),
+        'theme': {'colors': colors, 'fonts': fonts},
+        'sheets': [],
+    }
+
+    for index, slide in enumerate(prs.slides):
+        if index > 1:  # третий слайд — спецификация форматов, не контент
+            break
+        sp_tree = slide.shapes._spTree
+        children = [c for c in sp_tree if c.tag.split('}')[1] not in ('nvGrpSpPr', 'grpSpPr')]
+        sheet['sheets'].append({
+            'index': index + 1,
+            'bg': background_of(slide, ctx['colors']),
+            # префикс страницы: id объектов внутри слайда позиционные и совпадают
+            'elements': walk(children, slide, ctx, prefix=f'p{index + 1}-'),
+        })
+
+    # шаблон кладём рядом с сайтом: из него браузер собирает выгрузку PPTX,
+    # поэтому он обязан быть тем же файлом, из которого снят макет
+    shutil.copyfile(path, os.path.join(OUT_IMG, 'template.pptx'))
+
+    out_file = os.path.join(OUT_DATA, 'layout.json')
+    with open(out_file, 'w', encoding='utf-8') as f:
+        json.dump(sheet, f, ensure_ascii=False, indent=1)
+
+    total = sum(len(s['elements']) for s in sheet['sheets'])
+    print(f'Лист {sheet["w"]:.0f}x{sheet["h"]:.0f} px, {len(sheet["sheets"])} стр., {total} объектов')
+    print(f'  {out_file}')
+    print(f'  картинок: {len(ctx["seen"])} → {OUT_IMG}')
+    print(f'  шаблон для выгрузки: {os.path.join(OUT_IMG, "template.pptx")}')
+
+
+if __name__ == '__main__':
+    main(sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, 'Мадагаскар_лист_v3.pptx'))

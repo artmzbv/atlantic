@@ -1,0 +1,31 @@
+.sheet-el {
+  position: absolute;
+  box-sizing: border-box;
+}
+
+/* PowerPoint растягивает картинку по рамке, а не вписывает */
+.sheet-el_image {
+  object-fit: fill;
+}
+
+.sheet-el_crop {
+  overflow: hidden;
+}
+
+.sheet-el__source {
+  position: absolute;
+  max-width: none;
+}
+
+/* Пустое место под контент страны, который ещё не заполнен. */
+.sheet-el_blank {
+  border: 1px dashed #D6DBE1;
+  border-radius: 2px;
+  background: #FBFCFD;
+}
+
+/* Фигура, нарисованная поверх диаграммы в PowerPoint. */
+.sheet-el__overlay {
+  position: absolute;
+  pointer-events: none;
+}

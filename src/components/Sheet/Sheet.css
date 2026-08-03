@@ -1,0 +1,42 @@
+.sheet {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+}
+
+/* Рамка текстового блока в режиме правки. */
+.sheet__hit {
+  position: absolute;
+  padding: 0;
+  border: 1px dashed rgba(27, 42, 59, .35);
+  border-radius: 2px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.sheet__hit:hover {
+  border-color: var(--color-ink-muted);
+  background: rgba(27, 42, 59, .07);
+}
+
+/* Блок с правкой помечен, чтобы было видно, что уже трогали. */
+.sheet__hit_changed {
+  border-color: rgba(46, 139, 122, .8);
+  background: rgba(46, 139, 122, .1);
+}
+
+.sheet__hit_selected,
+.sheet__hit_selected:hover {
+  border: 2px solid var(--color-accent);
+  background: rgba(200, 16, 46, .1);
+}
+
+/* Фон приходит из макета: это заливка слайда, у страниц она разная. */
+.sheet__page {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: 0 0;
+}

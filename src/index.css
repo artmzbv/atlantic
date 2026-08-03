@@ -1,0 +1,62 @@
+/* Дизайн-токены проекта. Все размеры и цвета — только отсюда. */
+
+:root {
+  /* палитра */
+  --color-bg: #F5F6F8;
+  --color-surface: #FFFFFF;
+  --color-ink: #1B2A3B;
+  --color-ink-muted: #6B7A8D;
+  --color-line: #E3E7EC;
+  --color-accent: #C8102E;
+  --color-accent-soft: #FCEAED;
+
+  /* палитра серий на графиках — та же уходит в PPTX (utils/constants/palette.js) */
+  --series-1: #1B4F72;
+  --series-2: #E7B43C;
+  --series-3: #2E8B7A;
+  --series-4: #C8102E;
+  --series-5: #7D5BA6;
+  --series-6: #4C6A81;
+
+  /* типографика */
+  --font-main: 'Inter', 'Segoe UI', Arial, sans-serif;
+  --font-size-xs: 12px;
+  --font-size-s: 14px;
+  --font-size-m: 16px;
+  --font-size-l: 20px;
+  --font-size-xl: 28px;
+  --line-height-tight: 1.2;
+  --line-height-base: 1.5;
+
+  /* сетка и отступы */
+  --gap-xs: 4px;
+  --gap-s: 8px;
+  --gap-m: 16px;
+  --gap-l: 24px;
+  --gap-xl: 40px;
+  --content-max: 1360px;
+  --radius: 10px;
+  --shadow-card: 0 1px 3px rgba(27, 42, 59, .08), 0 8px 24px rgba(27, 42, 59, .04);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-main);
+  font-size: var(--font-size-m);
+  line-height: var(--line-height-base);
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+select,
+input {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}

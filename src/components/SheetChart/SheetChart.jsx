@@ -1,0 +1,667 @@
+import React from 'react';
+import {
+  BarChart,
+  Bar,
+  LineChart,
+  Line,
+  PieChart,
+  Pie,
+  Cell,
+  XAxis,
+  YAxis,
+  CartesianGrid,
+  Legend,
+  LabelList,
+} from 'recharts';
+import {
+  toRows,
+  toSlices,
+  seriesKey,
+  seriesColor,
+  makeFormatter,
+  barSize,
+  layoutTreemap,
+  treemapCellPresentation,
+  treemapGroupFontSize,
+  labelText,
+  labelOffset,
+  hasLabels,
+  niceScale,
+} from '../../utils/sheetChart';
+import './SheetChart.css';
+
+// Диаграмма листа: тип, ряды, цвета, подписи и легенда берутся из PowerPoint.
+// Ничего не додумывается — если в оригинале подписи выключены, их не будет.
+// Анимации и подсказки не нужны: это копия печатного листа.
+
+const DEFAULT_LABEL_SIZE = 8;
+
+// Линия оси и деления берутся из шаблона: в оригинале ось значений серая
+// (tx1 с осветлением, 0,5 pt) и с делениями наружу, ось категорий — без делений.
+const axisLineProps = (line) => (line ? { stroke: line.color, strokeWidth: line.w } : false);
+
+const tickLineProps = (line, mark) => (
+  mark && mark !== 'none' && line ? { stroke: line.color, strokeWidth: line.w } : false
+);
+
+const axisTick = (font) => ({
+  fontSize: font?.sz || 8,
+  fill: font?.color || '#595959',
+  fontFamily: 'Arial',
+});
+
+// Состав легенды. У круговых в легенде категории, у остальных — ряды.
+// В накопительной диаграмме со столбцами PowerPoint перечисляет ряды сверху
+// вниз, то есть в обратном порядке; у горизонтальной (barDir="bar") порядок
+// прямой — так в блоке торговли легенда начинается с «Экспорт».
+const legendPayload = (chart, stacked) => {
+  if (chart.kind === 'doughnut' || chart.kind === 'pie') {
+    return toSlices(chart).map((slice) => ({
+      value: slice.name,
+      type: 'square',
+      id: slice.name,
+      color: slice.color,
+    }));
+  }
+
+  const items = chart.series.map((series, index) => ({
+    value: series.name,
+    type: 'square',
+    id: seriesKey(index),
+    color: seriesColor(series, index),
+  }));
+  return stacked && chart.barDir !== 'bar' ? items.reverse() : items;
+};
+
+// В линейном графике шаблон PowerPoint использует не стандартные квадраты,
+// а короткие образцы линий и ставит легенду вертикально внутри поля графика.
+const PowerPointLineLegend = ({ payload = [], font }) => (
+  <ul
+    className="sheet-chart__line-legend"
+    style={{
+      fontSize: font?.sz || 8,
+      color: font?.color || '#595959',
+    }}
+  >
+    {payload.map((entry) => (
+      <li key={entry.id || entry.value}>
+        <svg aria-hidden="true" viewBox="0 0 30 8">
+          <line x1="1" y1="4" x2="29" y2="4" stroke={entry.color} strokeWidth="1.5" />
+        </svg>
+        <span>{String(entry.value).replace(/\s*\(/, '\n(')}</span>
+      </li>
+    ))}
+  </ul>
+);
+
+// Значения, по которым строится шкала: у накопительных — суммы по категории.
+const scaleValues = (chart, stacked) => {
+  if (!stacked) return chart.series.flatMap((series) => series.values);
+  return (chart.categories || []).map((category, index) =>
+    chart.series.reduce((sum, series) => sum + (series.values[index] || 0), 0)
+  );
+};
+
+// Многострочная подпись: PowerPoint переносит категорию и значение построчно.
+const LabelLines = ({ x, y, lines, font, anchor = 'middle' }) => (
+  <text
+    x={x}
+    y={y}
+    textAnchor={anchor}
+    fontSize={font?.sz || DEFAULT_LABEL_SIZE}
+    fontWeight={font?.b ? 700 : 400}
+    fill={font?.color || '#404040'}
+    fontFamily="Arial"
+  >
+    {lines.map((line, index) => (
+      // строки подписи заданы порядком, одинаковый текст встречается — ключ по позиции
+      <tspan key={index} x={x} dy={index === 0 ? 0 : (font?.sz || DEFAULT_LABEL_SIZE) * 1.15}>
+        {line}
+      </tspan>
+    ))}
+  </text>
+);
+
+const readableTextColor = () => '#FFFFFF';
+
+const SheetChart = ({ chart, width, height }) => {
+  const treemapUid = React.useId().replace(/:/g, '');
+  if (!chart) return null;
+
+  const format = makeFormatter(chart.axis?.valFormat);
+  const rows = toRows(chart);
+  const valTick = axisTick(chart.axis?.valFont || chart.font);
+  const catTick = axisTick(chart.axis?.catFont || chart.font);
+  const legendFont = chart.legend?.font;
+  const isStacked = chart.grouping === 'stacked' || chart.grouping === 'percentStacked';
+  const horizontal = chart.barDir === 'bar';
+  const lineLegendBox = chart.kind === 'line' ? chart.legend?.box : null;
+
+  // Легенда PowerPoint: положение, кегль и цвет как в оригинале.
+  // У накопительных диаграмм порядок в легенде обратный порядку рядов.
+  // Для линейного графика применяем manualLayout из PPTX: легенда специально
+  // размещена поверх правой части области построения.
+  const legend = chart.legend && !lineLegendBox && (
+    <Legend
+      layout={chart.legend.pos === 'r' || chart.legend.pos === 'l'
+        ? 'vertical' : 'horizontal'}
+      align={
+        ({ r: 'right', l: 'left', t: 'center', b: 'center' }[chart.legend.pos] || 'center')
+      }
+      verticalAlign={({ t: 'top', b: 'bottom' }[chart.legend.pos] || 'middle')}
+      iconSize={legendFont?.sz || 7}
+      formatter={(value) => (
+        <span style={{ color: legendFont?.color || '#595959' }}>{value}</span>
+      )}
+      payload={legendPayload(chart, isStacked)}
+      wrapperStyle={{
+        fontSize: legendFont?.sz || 8,
+        fontFamily: 'Arial',
+        lineHeight: 1.35,
+      }}
+    />
+  );
+
+  // Manual layout легенды в PPTX — это свободно расположенный объект поверх
+  // области построения. Если оставить его компонентом Recharts Legend,
+  // библиотека резервирует под него ширину слева и сжимает сам график.
+  const lineLegendOverlay = lineLegendBox && (
+    <div
+      className="sheet-chart__line-legend-overlay"
+      style={{
+        left: lineLegendBox.x * width,
+        top: lineLegendBox.y * height,
+        width: lineLegendBox.w * width,
+        height: lineLegendBox.h * height,
+      }}
+    >
+      <PowerPointLineLegend
+        payload={legendPayload(chart, isStacked)}
+        font={legendFont}
+      />
+    </div>
+  );
+
+  if (chart.kind === 'treemap') {
+    const { groups, cells } = layoutTreemap(chart.nodes, width, height, chart.parentLabel);
+    if (!cells.length) {
+      return (
+        <svg
+          className="sheet-chart sheet-chart_treemap"
+          width={width}
+          height={height}
+          role="img"
+          aria-label="Нет отраслевых данных"
+        >
+          <rect width={width} height={height} fill="transparent" />
+          <text
+            x={width / 2}
+            y={height / 2}
+            textAnchor="middle"
+            dominantBaseline="middle"
+            fill="#6D7D88"
+            fontFamily="Arial"
+            fontSize={9}
+          >
+            Нет отраслевых данных
+          </text>
+        </svg>
+      );
+    }
+    return (
+      <svg
+        className="sheet-chart sheet-chart_treemap"
+        width={width}
+        height={height}
+        viewBox={`0 0 ${width} ${height}`}
+        role="img"
+        aria-label="Структура ВВП по отраслям"
+      >
+        {groups.map((group) => (
+          <g key={`group-${group.name}`}>
+            <rect
+              x={group.rect.x}
+              y={group.rect.y}
+              width={group.rect.w}
+              height={group.rect.h}
+              fill="transparent"
+              stroke="none"
+            />
+            {group.headerHeight > 0 && (
+              <text
+                x={group.rect.x + 4}
+                y={group.rect.y + group.headerHeight - 3.5}
+                fill="#4190CB"
+                fontFamily="Arial"
+                fontSize={treemapGroupFontSize(group)}
+                fontWeight={400}
+              >
+                {group.name}
+              </text>
+            )}
+          </g>
+        ))}
+
+        {cells.map((cell, index) => {
+          const color = cell.color || '#80B5DC';
+          const {
+            cellWidth,
+            cellHeight,
+            percent,
+            fontSize,
+            lines,
+          } = treemapCellPresentation(cell);
+          const clipId = `treemap-${treemapUid}-${index}`;
+
+          return (
+            <g key={`${cell.group || 'root'}-${cell.name}-${index}`}>
+              <title>
+                {`${cell.group ? `${cell.group} / ` : ''}${cell.name}: ${percent}`}
+              </title>
+              <defs>
+                <clipPath id={clipId}>
+                  <rect
+                    x={cell.rect.x + 1}
+                    y={cell.rect.y + 1}
+                    width={Math.max(cellWidth - 2, 0)}
+                    height={Math.max(cellHeight - 2, 0)}
+                  />
+                </clipPath>
+              </defs>
+              <rect
+                x={cell.rect.x}
+                y={cell.rect.y}
+                width={cellWidth}
+                height={cellHeight}
+                fill={color}
+                stroke="none"
+              />
+              {lines.length > 0 && (
+                <text
+                  className="sheet-chart__treemap-label"
+                  x={cell.rect.x + 4.5}
+                  y={cell.rect.y + 4 + fontSize}
+                  fill={readableTextColor(color)}
+                  fontFamily="Arial"
+                  fontSize={fontSize}
+                  fontWeight={400}
+                  clipPath={`url(#${clipId})`}
+                >
+                  {lines.map((line, lineIndex) => (
+                    <tspan
+                      key={lineIndex}
+                      x={cell.rect.x + 4.5}
+                      dy={lineIndex === 0 ? 0 : fontSize * 1.12}
+                      fontWeight={400}
+                    >
+                      {line}
+                    </tspan>
+                  ))}
+                </text>
+              )}
+            </g>
+          );
+        })}
+      </svg>
+    );
+  }
+
+  if (chart.kind === 'doughnut' || chart.kind === 'pie') {
+    const slices = toSlices(chart);
+    const labels = chart.series[0]?.labels || chart.labels;
+    const total = slices.reduce((sum, slice) => sum + (slice.value || 0), 0);
+    const outer = Math.min(width, height) / 2 - (hasLabels(labels) ? 16 : 0);
+    const inner = chart.kind === 'doughnut' ? (outer * (chart.holeSize || 50)) / 100 : 0;
+
+    // подписи выносятся за кольцо и сдвигаются так же, как в PowerPoint
+    const renderLabel = ({ cx, cy, midAngle, outerRadius, index }) => {
+      const slice = slices[index];
+      const lines = labelText({
+        labels: {
+          ...labels,
+          numFmt: labels?.numFmt || chart.series[0]?.format || chart.axis?.valFormat,
+        },
+        category: slice.name,
+        value: slice.value,
+        percent: total ? slice.value / total : undefined,
+        index,
+      });
+      if (!lines) return null;
+
+      const radian = -midAngle * (Math.PI / 180);
+      const manual = labels?.points?.[index];
+      // без ручного сдвига подпись выносится наружу, со сдвигом — считается
+      // от середины сектора, как это делает PowerPoint для bestFit
+      const radius = manual && (manual.dx || manual.dy)
+        ? (inner + outerRadius) / 2
+        : outerRadius + 10;
+      const { dx, dy } = labelOffset(labels, index, width, height);
+      const x = cx + Math.cos(radian) * radius + dx;
+      const y = cy + Math.sin(radian) * radius + dy;
+
+      return (
+        <LabelLines
+          x={x}
+          y={y}
+          lines={lines}
+          font={labels?.points?.[index]?.font || labels?.font}
+          anchor={manual && (manual.dx || manual.dy)
+            ? 'middle'
+            : (Math.cos(radian) >= 0 ? 'start' : 'end')}
+        />
+      );
+    };
+
+    return (
+      <PieChart width={width} height={height}>
+        {legend}
+        <Pie
+          data={slices}
+          dataKey="value"
+          nameKey="name"
+          cx="50%"
+          cy="50%"
+          innerRadius={inner}
+          outerRadius={outer}
+          startAngle={90}
+          endAngle={-270}
+          isAnimationActive={false}
+          stroke="none"
+          label={hasLabels(labels) ? renderLabel : false}
+          labelLine={false}
+        >
+          {slices.map((slice) => (
+            <Cell key={slice.name} fill={slice.color} />
+          ))}
+        </Pie>
+      </PieChart>
+    );
+  }
+
+  // Формат подписи. «General» в PowerPoint означает «как в исходной таблице»,
+  // сам по себе он ничего не форматирует: с ним доля 0,042 превращается в «0»
+  // вместо «4,2%». В таком случае берём формат соседнего ряда, где он задан
+  // явно, и только потом формат оси.
+  const explicitFormat = chart.series
+    .map((item) => item.format)
+    .find((fmt) => fmt && fmt !== 'General');
+
+  const labelFormat = (series) => {
+    const own = series.format && series.format !== 'General' ? series.format : null;
+    return own || explicitFormat || chart.axis?.valFormat;
+  };
+
+  // Расстановка подписей у линий.
+  //
+  // На одном графике подписи легко наезжают друг на друга и на ось значений:
+  // ряды идут близко, а на стыке факта и прогноза точки просто совпадают.
+  // Поэтому для каждой подписи перебираем места вокруг точки — сверху, снизу,
+  // по бокам, по диагоналям — и берём первое, которое влезает в поле графика
+  // и не пересекается с уже поставленными. Порядок мест повторяет привычку
+  // PowerPoint: сначала над точкой, потом под ней.
+  //
+  // Место каждой подписи запоминается по её точке: recharts дёргает отрисовку
+  // подписи несколько раз за проход, и без этого повторный вызов видел бы
+  // место занятым самим собой и уводил подпись в сторону.
+  const placed = [];
+  const chosen = new Map();
+
+  const PAD = 3;
+  const plotBounds = {
+    left: (chart.axis?.valVisible === false ? 0 : 26) + PAD,
+    right: width - PAD,
+    top: PAD,
+    bottom: height - 16,
+  };
+
+  const overlaps = (a, b) => !(a.x + a.w <= b.x || b.x + b.w <= a.x
+    || a.y + a.h <= b.y || b.y + b.h <= a.y);
+
+  const insideBounds = (r) => r.x >= plotBounds.left && r.x + r.w <= plotBounds.right
+    && r.y >= plotBounds.top && r.y + r.h <= plotBounds.bottom;
+
+  // Место подписи: прямоугольник и точка привязки текста.
+  const placement = (px, py, w, h) => [
+    { x: px - w / 2, y: py - PAD - h, anchor: 'middle' },          // над точкой
+    { x: px - w / 2, y: py + PAD, anchor: 'middle' },              // под точкой
+    { x: px + PAD, y: py - h / 2, anchor: 'start' },               // справа
+    { x: px - PAD - w, y: py - h / 2, anchor: 'end' },             // слева
+    { x: px + PAD, y: py - PAD - h, anchor: 'start' },             // справа сверху
+    { x: px - PAD - w, y: py - PAD - h, anchor: 'end' },           // слева сверху
+    { x: px + PAD, y: py + PAD, anchor: 'start' },                 // справа снизу
+    { x: px - PAD - w, y: py + PAD, anchor: 'end' },               // слева снизу
+  ];
+
+  const putLabel = (key, px, py, lines, font) => {
+    const known = chosen.get(key);
+    if (known) return known;
+
+    const size = font?.sz || DEFAULT_LABEL_SIZE;
+    const longest = Math.max(...lines.map((line) => String(line).length));
+    const w = longest * size * 0.55;
+    const h = lines.length * size * 1.2;
+
+    const spots = placement(px, py, w, h);
+    const free = spots.find((spot) => {
+      const rect = { x: spot.x, y: spot.y, w, h };
+      return insideBounds(rect) && !placed.some((other) => overlaps(rect, other));
+    });
+
+    // ничего не подошло — ставим над точкой, как в PowerPoint по умолчанию
+    const spot = free || spots[0];
+    placed.push({ x: spot.x, y: spot.y, w, h });
+
+    const anchorX = spot.anchor === 'middle' ? spot.x + w / 2
+      : (spot.anchor === 'start' ? spot.x : spot.x + w);
+    const result = { x: anchorX, y: spot.y + size, anchor: spot.anchor };
+    chosen.set(key, result);
+    return result;
+  };
+
+  // Стык факта и прогноза: в этом году у рядов одно и то же значение,
+  // и подпись задваивается. Оставляем её только у первого ряда — проверяем
+  // по данным, а не по ходу отрисовки, чтобы результат не зависел от того,
+  // сколько раз recharts перерисует подпись.
+  const isDuplicateLabel = (seriesIndex, index, value) =>
+    chart.series.some((other, i) => i < seriesIndex
+      && hasLabels(other.labels)
+      && other.values[index] === value);
+
+  // Подписи столбцов и точек линии: значение из ряда плюс ручной сдвиг.
+  const renderSeriesLabels = (series, seriesIndex) => {
+    if (!hasLabels(series.labels)) return null;
+    return (
+      <LabelList
+        dataKey={seriesKey(seriesIndex)}
+        content={(props) => {
+          const { x, y, width: barWidth, height: barHeight, value, index } = props;
+
+          // пропуск в ряду (прогноз начинается не с первого года) —
+          // подписи быть не должно, иначе на разрыве рисуется ноль
+          if (value === null || value === undefined) return null;
+
+          const lines = labelText({
+            // формат подписи не задан — берётся формат оси, как в PowerPoint
+            labels: {
+              ...series.labels,
+              numFmt: series.labels.numFmt || labelFormat(series),
+            },
+            category: chart.categories?.[index],
+            value,
+            seriesName: series.name,
+            index,
+          });
+          if (!lines) return null;
+
+          if (isDuplicateLabel(seriesIndex, index, value)) return null;
+
+          // У линий подпись ставится в свободное место вокруг точки,
+          // у столбчатых — как в PowerPoint, от края столбца.
+          if (chart.kind === 'line') {
+            const font = series.labels.points?.[index]?.font || series.labels.font;
+            const { dx: ox, dy: oy } = labelOffset(series.labels, index, width, height);
+            const spot = putLabel(`${seriesIndex}:${index}`, x + ox, y + oy, lines, font);
+            return (
+              <LabelLines x={spot.x} y={spot.y} lines={lines} font={font} anchor={spot.anchor} />
+            );
+          }
+
+          const { dx, dy } = labelOffset(series.labels, index, width, height);
+          const inside = series.labels.position === 'ctr'
+            || series.labels.position === 'inEnd'
+            || isStacked;
+          // outEnd у горизонтальной полосы — подпись СПРАВА от столбика,
+          // за его краем, как это рисует PowerPoint (блок «Ресурсы»)
+          const cx = horizontal && !inside
+            ? x + (barWidth || 0) + 4 + dx
+            : x + (barWidth || 0) / 2 + dx;
+          const cy = inside || horizontal
+            ? y + (barHeight || 0) / 2 + (series.labels.font?.sz || DEFAULT_LABEL_SIZE) / 3 + dy
+            : y - 4 + dy;
+
+          return (
+            <LabelLines
+              x={cx}
+              y={cy}
+              lines={lines}
+              font={series.labels.points?.[index]?.font || series.labels.font}
+              anchor={horizontal && !inside ? 'start' : 'middle'}
+            />
+          );
+        }}
+      />
+    );
+  };
+
+  // Отступы области построения, если заданы (блок «Ресурсы»): полосы должны
+  // лечь в ту же сетку, по которой расставлены надписи мест.
+  const insets = chart.plotInsets;
+  const common = {
+    width,
+    height,
+    margin: { top: insets ? insets.top : 6, right: 6, bottom: 0, left: 0 },
+  };
+
+  const scale = niceScale(scaleValues(chart, isStacked), chart.axis || {});
+  const valueAxisProps = scale
+    ? { domain: [scale.min, scale.max], ticks: scale.ticks, allowDataOverflow: true, interval: 0 }
+    : {};
+
+  if (chart.kind === 'line') {
+    return (
+      <div className="sheet-chart__line-wrap" style={{ width, height }}>
+        <LineChart {...common} data={rows}>
+          {chart.axis?.valGrid && <CartesianGrid stroke="#D9D9D9" vertical={false} />}
+          <XAxis
+            dataKey="label"
+            tick={catTick}
+            tickLine={tickLineProps(chart.axis?.catLine, chart.axis?.catTick)}
+            axisLine={axisLineProps(chart.axis?.catLine) || { stroke: '#D9D9D9' }}
+          />
+          {chart.axis?.valVisible !== false && (
+            <YAxis
+              {...valueAxisProps}
+              tick={valTick}
+              tickLine={tickLineProps(chart.axis?.valLine, chart.axis?.valTick)}
+              axisLine={axisLineProps(chart.axis?.valLine)}
+              tickFormatter={format}
+              width={26}
+            />
+          )}
+          {chart.series.map((series, index) => (
+            <Line
+              key={seriesKey(index)}
+              dataKey={seriesKey(index)}
+              name={series.name}
+              stroke={seriesColor(series, index)}
+              strokeWidth={1.5}
+              dot={{ r: 2, strokeWidth: 0, fill: seriesColor(series, index) }}
+              isAnimationActive={false}
+              connectNulls
+            >
+              {renderSeriesLabels(series, index)}
+            </Line>
+          ))}
+        </LineChart>
+        {lineLegendOverlay}
+      </div>
+    );
+  }
+
+  // PowerPoint откладывает категории горизонтальной диаграммы снизу вверх
+  const plotRows = horizontal ? [...rows].reverse() : rows;
+  // область построения без осей и полей — из неё считается ширина столбца
+  const valueAxisSize = chart.axis?.valVisible === false ? 0 : 30;
+  const plotSize = horizontal
+    ? height - 18
+    : width - valueAxisSize - (chart.legend?.pos === 'r' ? 90 : 12);
+  const size = barSize(plotSize, rows.length, chart.gapWidth);
+
+  return (
+    <BarChart {...common} data={plotRows} layout={horizontal ? 'vertical' : 'horizontal'}>
+      {chart.axis?.valGrid && (
+        <CartesianGrid stroke="#D9D9D9" vertical={horizontal} horizontal={!horizontal} />
+      )}
+      {horizontal ? (
+        <>
+          <XAxis
+            {...valueAxisProps}
+            type="number"
+            tick={valTick}
+            tickLine={false}
+            axisLine={false}
+            tickFormatter={format}
+          />
+          <YAxis
+            type="category"
+            dataKey="label"
+            tick={catTick}
+            tickLine={false}
+            axisLine={false}
+            width={64}
+          />
+        </>
+      ) : (
+        <>
+          {chart.axis?.catVisible !== false && (
+            <XAxis
+          dataKey="label"
+          tick={catTick}
+          tickLine={tickLineProps(chart.axis?.catLine, chart.axis?.catTick)}
+          axisLine={axisLineProps(chart.axis?.catLine) || { stroke: '#D9D9D9' }}
+        />
+          )}
+          {chart.axis?.valVisible !== false && (
+            <YAxis
+              {...valueAxisProps}
+              tick={valTick}
+              tickLine={false}
+              axisLine={false}
+              tickFormatter={format}
+              width={30}
+            />
+          )}
+        </>
+      )}
+      {legend}
+      {chart.series.map((series, index) => (
+        <Bar
+          key={seriesKey(index)}
+          dataKey={seriesKey(index)}
+          name={series.name}
+          fill={seriesColor(series, index)}
+          barSize={size}
+          stackId={isStacked ? 'stack' : undefined}
+          isAnimationActive={false}
+        >
+          {Object.keys(series.points || {}).map((pointIndex) => (
+            <Cell key={pointIndex} fill={series.points[pointIndex]} />
+          ))}
+          {renderSeriesLabels(series, index)}
+        </Bar>
+      ))}
+    </BarChart>
+  );
+};
+
+export default SheetChart;

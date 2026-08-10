@@ -14,6 +14,7 @@ import {
   LabelList,
 } from 'recharts';
 import {
+  GLYPH_WIDTH,
   toRows,
   toSlices,
   seriesKey,
@@ -25,7 +26,10 @@ import {
   treemapGroupFontSize,
   labelText,
   labelOffset,
+  clipLabel,
+  fitsInsideSegment,
   hasLabels,
+  legendLayout,
   niceScale,
 } from '../../utils/sheetChart';
 import './SheetChart.css';
@@ -122,13 +126,89 @@ const LabelLines = ({ x, y, lines, font, anchor = 'middle' }) => (
   </text>
 );
 
+// Подпись категории в одну строку с многоточием — так её рисует PowerPoint.
+const ClippedTick = ({ x, y, payload, font, width }) => (
+  <text
+    x={x}
+    y={y}
+    dy={(font.fontSize || 8) * 0.36}
+    textAnchor="end"
+    fontSize={font.fontSize}
+    fill={font.fill}
+    fontFamily={font.fontFamily}
+  >
+    {clipLabel(payload.value, width, font.fontSize)}
+  </text>
+);
+
 const readableTextColor = () => '#FFFFFF';
+
+// Кегль легенды подбирается по измеренным пунктам: оценка ширины текста по
+// числу знаков в браузере промахивается на десяток процентов, и шесть
+// коротких названий партнёров зря переносились на вторую строку.
+const useLegendFontSize = (ref, box, base, key) => {
+  const [layout, setLayout] = React.useState({ fontSize: base, columns: 1, inline: false });
+  const size = layout.fontSize;
+  const width = box?.w;
+  const height = box?.h;
+
+  React.useLayoutEffect(() => {
+    // сменилась страна или размер блока — меряем заново от шаблонного кегля
+    setLayout({ fontSize: base, columns: 1, inline: false });
+  }, [base, key, width, height]);
+
+  React.useLayoutEffect(() => {
+    const node = ref.current;
+    if (!node || !width || !height) return;
+    const items = Array.from(node.children);
+    if (!items.length) return;
+
+    const current = parseFloat(getComputedStyle(node).fontSize) || base;
+    const gap = parseFloat(getComputedStyle(node).columnGap) || 0;
+    // ширины линейны по кеглю — приводим замер к шаблонному кеглю
+    // Ширина колонки уже задана раскладкой, поэтому пункт растянут: меряем
+    // само содержимое диапазоном, иначе замер зависел бы от прошлой
+    // раскладки и сходился к минимальному кеглю.
+    const widths = items.map((item) => {
+      const range = document.createRange();
+      range.selectNodeContents(item);
+      const content = range.getBoundingClientRect().width;
+      range.detach();
+      return ((content + gap) * base) / current;
+    });
+    const next = legendLayout(widths, { w: width, h: height }, base);
+    if (Math.abs(next.fontSize - size) > 0.05
+      || next.columns !== layout.columns || next.inline !== layout.inline) {
+      setLayout(next);
+    }
+  }, [ref, base, key, width, height, size, layout.columns, layout.inline]);
+
+  return layout;
+};
 
 const SheetChart = ({ chart, width, height }) => {
   const treemapUid = React.useId().replace(/:/g, '');
+  const legendRef = React.useRef(null);
+
+  // Легенда с ручной раскладкой в ВЕРХНЕЙ части рамки: recharts умеет только
+  // top/bottom/left/right, поэтому она рисуется оверлеем, а кегль под неё
+  // подбирается замером. Хуки обязаны идти до любых ранних возвратов.
+  const barLegendBox = chart?.barDir === 'bar' && chart.legend?.box
+    && chart.legend.box.y < 0.5 ? chart.legend.box : null;
+  const barLegendEntries = barLegendBox
+    ? legendPayload(chart, chart.grouping === 'stacked' || chart.grouping === 'percentStacked')
+    : null;
+  const barLegend = useLegendFontSize(
+    legendRef,
+    barLegendBox && { w: barLegendBox.w * width, h: barLegendBox.h * height },
+    chart?.legend?.font?.sz || 8,
+    barLegendEntries?.map((entry) => entry.value).join('|')
+  );
+
   if (!chart) return null;
 
-  const format = makeFormatter(chart.axis?.valFormat);
+  // формат оси: страна может переопределить его в данных (ресурсы: «0%»)
+  const format = makeFormatter(chart.valNumFmt || chart.axis?.valFormat);
   const rows = toRows(chart);
   const valTick = axisTick(chart.axis?.valFont || chart.font);
   const catTick = axisTick(chart.axis?.catFont || chart.font);
@@ -141,7 +221,9 @@ const SheetChart = ({ chart, width, height }) => {
   // У накопительных диаграмм порядок в легенде обратный порядку рядов.
   // Для линейного графика применяем manualLayout из PPTX: легенда специально
   // размещена поверх правой части области построения.
-  const legend = chart.legend && !lineLegendBox && (
+  const legend = chart.legend && !lineLegendBox && !(
+    horizontal && chart.legend?.box && chart.legend.box.y < 0.5
+  ) && (
     <Legend
       layout={chart.legend.pos === 'r' || chart.legend.pos === 'l'
         ? 'vertical' : 'horizontal'}
@@ -160,6 +242,31 @@ const SheetChart = ({ chart, width, height }) => {
         lineHeight: 1.35,
       }}
     />
+  );
+
+  const barLegendOverlay = barLegendBox && (
+    <div
+      ref={legendRef}
+      className="sheet-chart__bar-legend-overlay"
+      style={{
+        left: barLegendBox.x * width,
+        top: barLegendBox.y * height,
+        width: barLegendBox.w * width,
+        height: barLegendBox.h * height,
+        fontSize: barLegend.fontSize,
+        color: legendFont?.color || '#595959',
+        // в строку пункты идут по своей ширине, колонками — поровну
+        '--legend-basis': barLegend.inline ? 'auto' : `calc(100% / ${barLegend.columns})`,
+        gap: barLegend.inline ? `0 ${barLegend.fontSize * 0.5}px` : 0,
+      }}
+    >
+      {barLegendEntries.map((entry) => (
+        <span key={entry.id || entry.value} className="sheet-chart__bar-legend-item">
+          <i style={{ background: entry.color }} />
+          {entry.value}
+        </span>
+      ))}
+    </div>
   );
 
   // Manual layout легенды в PPTX — это свободно расположенный объект поверх
@@ -493,7 +600,10 @@ const SheetChart = ({ chart, width, height }) => {
           });
           if (!lines) return null;
 
-          if (isDuplicateLabel(seriesIndex, index, value)) return null;
+          // дедупликация нужна только линиям — на стыке факта и прогноза
+          // значение совпадает. В накопительной полосе одинаковые доли
+          // (уголь и ГЭС по 37%) — это разные сегменты со своими подписями.
+          if (chart.kind === 'line' && isDuplicateLabel(seriesIndex, index, value)) return null;
 
           // У линий подпись ставится в свободное место вокруг точки,
           // у столбчатых — как в PowerPoint, от края столбца.
@@ -510,6 +620,13 @@ const SheetChart = ({ chart, width, height }) => {
           const inside = series.labels.position === 'ctr'
             || series.labels.position === 'inEnd'
             || isStacked;
+
+          // подпись внутри сегмента, который её уже, не рисуется: у долей
+          // в пару процентов проценты соседей налезали бы друг на друга
+          const segment = horizontal ? barWidth : barHeight;
+          const fontSize = series.labels.font?.sz || DEFAULT_LABEL_SIZE;
+          if (inside && isStacked
+            && !fitsInsideSegment(segment || 0, lines[0], fontSize)) return null;
           // outEnd у горизонтальной полосы — подпись СПРАВА от столбика,
           // за его краем, как это рисует PowerPoint (блок «Ресурсы»)
           const cx = horizontal && !inside
@@ -535,14 +652,65 @@ const SheetChart = ({ chart, width, height }) => {
 
   // Отступы области построения, если заданы (блок «Ресурсы»): полосы должны
   // лечь в ту же сетку, по которой расставлены надписи мест.
+  // Под подписи категорий отводим столько же, сколько отвёл PowerPoint:
+  // если в шаблоне задана ручная рамка области построения — ровно её отступ,
+  // иначе столько, сколько просит самая длинная подпись (так PowerPoint
+  // размещает ось сам), но не больше 45% ширины графика.
+  const categoryWidth = chart.plot?.x
+    ? Math.round(chart.plot.x * width)
+    : Math.min(
+      Math.round(width * 0.45),
+      Math.round(GLYPH_WIDTH * (catTick.fontSize || 8) * (chart.categories || [])
+        .reduce((max, name) => Math.max(max, String(name).length), 0)) + 10
+    );
+
   const insets = chart.plotInsets;
+  // Справа оставляем столько же, сколько отвёл PowerPoint ручной рамкой:
+  // иначе последняя подпись оси («100%») центрируется по краю рисунка
+  // и обрезается наполовину.
+  const plotRight = chart.plot?.w !== undefined && chart.plot?.x !== undefined
+    ? Math.max(Math.round((1 - chart.plot.x - chart.plot.w) * width), 6)
+    : 6;
   const common = {
     width,
     height,
-    margin: { top: insets ? insets.top : 6, right: 6, bottom: 0, left: 0 },
+    margin: {
+      top: insets ? insets.top : 6,
+      right: insets?.right ?? plotRight,
+      bottom: 0,
+      left: 0,
+    },
   };
 
-  const scale = niceScale(scaleValues(chart, isStacked), chart.axis || {});
+  // подписи справа от полос требуют запаса шкалы, иначе упрутся в край
+  const outsideLabels = horizontal && !isStacked && chart.series.some(
+    (series) => series.labels?.showVal
+      && series.labels.position !== 'ctr'
+      && series.labels.position !== 'inEnd'
+  );
+  // У стопроцентного стека шкала по определению 0–100%: в шаблоне граница
+  // не задана, и лишняя миллионная от округления долей уводила ось на 120%.
+  const scaleAxis = chart.grouping === 'percentStacked'
+    ? { ...chart.axis, valMin: 0, valMax: 1 }
+    : (chart.axis || {});
+  // Место под подпись за краем полосы: сама подпись плюс отступ от полосы,
+  // в долях области построения. Без этого «83,0%» у ЮАР доезжало
+  // до колонки мест в блоке «Ресурсы».
+  const labelReserve = () => {
+    const plotWidth = width - categoryWidth - (insets?.right ?? plotRight);
+    if (plotWidth <= 0) return 0.2;
+    const format = makeFormatter(chart.valNumFmt || chart.axis?.valFormat);
+    const longest = chart.series.reduce((max, series) => Math.max(
+      max,
+      ...series.values.map((value) => String(format(value) ?? '').length)
+    ), 0);
+    const fontSize = chart.series[0]?.labels?.font?.sz || DEFAULT_LABEL_SIZE;
+    return Math.min((GLYPH_WIDTH * fontSize * longest + 6) / plotWidth, 0.4);
+  };
+  const scale = niceScale(
+    scaleValues(chart, isStacked), scaleAxis,
+    outsideLabels ? labelReserve() : false
+  );
   const valueAxisProps = scale
     ? { domain: [scale.min, scale.max], ticks: scale.ticks, allowDataOverflow: true, interval: 0 }
     : {};
@@ -554,6 +722,7 @@ const SheetChart = ({ chart, width, height }) => {
           {chart.axis?.valGrid && <CartesianGrid stroke="#D9D9D9" vertical={false} />}
           <XAxis
             dataKey="label"
+            interval={0}
             tick={catTick}
             tickLine={tickLineProps(chart.axis?.catLine, chart.axis?.catTick)}
             axisLine={axisLineProps(chart.axis?.catLine) || { stroke: '#D9D9D9' }}
@@ -592,33 +761,47 @@ const SheetChart = ({ chart, width, height }) => {
   const plotRows = horizontal ? [...rows].reverse() : rows;
   // область построения без осей и полей — из неё считается ширина столбца
   const valueAxisSize = chart.axis?.valVisible === false ? 0 : 30;
+  const legendInsetTop = barLegendBox
+    ? (barLegendBox.y + barLegendBox.h) * height + 2
+    : 0;
   const plotSize = horizontal
-    ? height - 18
+    ? height - 18 - legendInsetTop
     : width - valueAxisSize - (chart.legend?.pos === 'r' ? 90 : 12);
   const size = barSize(plotSize, rows.length, chart.gapWidth);
 
-  return (
-    <BarChart {...common} data={plotRows} layout={horizontal ? 'vertical' : 'horizontal'}>
+  const barChart = (
+    <BarChart
+      {...common}
+      height={height - legendInsetTop}
+      data={plotRows}
+      layout={horizontal ? 'vertical' : 'horizontal'}
+    >
       {chart.axis?.valGrid && (
         <CartesianGrid stroke="#D9D9D9" vertical={horizontal} horizontal={!horizontal} />
       )}
       {horizontal ? (
         <>
+          {/* линии и деления осей — из шаблона: у ресурсов ось X с
+              делениями наружу, вертикальная линия у категорий */}
           <XAxis
             {...valueAxisProps}
             type="number"
             tick={valTick}
-            tickLine={false}
-            axisLine={false}
+            tickLine={tickLineProps(chart.axis?.valLine, chart.axis?.valTick)}
+            axisLine={axisLineProps(chart.axis?.valLine)}
             tickFormatter={format}
+            height={insets ? insets.bottom : undefined}
           />
           <YAxis
             type="category"
             dataKey="label"
-            tick={catTick}
-            tickLine={false}
-            axisLine={false}
-            width={64}
+            interval={0}
+            tick={chart.axis?.catVisible === false
+              ? false
+              : <ClippedTick font={catTick} width={categoryWidth - 12} />}
+            tickLine={tickLineProps(chart.axis?.catLine, chart.axis?.catTick)}
+            axisLine={axisLineProps(chart.axis?.catLine)}
+            width={chart.axis?.catVisible === false ? 4 : categoryWidth}
           />
         </>
       ) : (
@@ -626,6 +809,7 @@ const SheetChart = ({ chart, width, height }) => {
           {chart.axis?.catVisible !== false && (
             <XAxis
           dataKey="label"
+          interval={0}
           tick={catTick}
           tickLine={tickLineProps(chart.axis?.catLine, chart.axis?.catTick)}
           axisLine={axisLineProps(chart.axis?.catLine) || { stroke: '#D9D9D9' }}
@@ -661,6 +845,18 @@ const SheetChart = ({ chart, width, height }) => {
         </Bar>
       ))}
     </BarChart>
+  );
+
+  if (!barLegendBox) return barChart;
+
+  // легенда-оверлей сверху, график — в нижней части рамки
+  return (
+    <div className="sheet-chart__bar-wrap" style={{ width, height }}>
+      {barLegendOverlay}
+      <div style={{ position: 'absolute', left: 0, top: legendInsetTop }}>
+        {barChart}
+      </div>
+    </div>
   );
 };
 

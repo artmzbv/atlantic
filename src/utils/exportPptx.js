@@ -5,11 +5,15 @@ import {
   RESOURCE_PLOT,
   RESOURCE_RANK_IDS,
   TEMPLATE_COUNTRY,
+  TRADE_TOTALS,
   TREEMAP_ID,
   TREEMAP_LEGACY_OVERLAYS,
 } from './constants/constants';
 import {
+  GLYPH_WIDTH,
+  labelColorOn,
   layoutTreemap,
+  legendLayout,
   niceScale,
   treemapCellPresentation,
   treemapGroupFontSize,
@@ -48,8 +52,14 @@ const NO_WRAP_HEADER_IDS = new Set([
 ]);
 const MIME = 'application/vnd.openxmlformats-officedocument.presentationml.presentation';
 const PACKAGE_REL = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships/package';
+const HYPERLINK_REL = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink';
+const PACKAGE_REL_NS = 'http://schemas.openxmlformats.org/package/2006/relationships';
 const BASE_WORKBOOK = 'ppt/embeddings/Microsoft_Excel_Worksheet.xlsx';
 const EMU_PER_PX = 9525;
+const PX_PER_FONT_UNIT = 75; // sz="700" в XML — это 9,33 px листа
+// Маркер с отступами занимает у PowerPoint около 2,2 кегля — снято с
+// выгрузки: при меньшей оценке шестой партнёр не влезал в легенду.
+const LEGEND_MARKER = 2.2;
 const TREEMAP_SHAPE_PREFIX = 'DashboardTreemap';
 
 const children = (node, ns, name) =>
@@ -364,10 +374,109 @@ const paragraphRuns = (paragraph) =>
       && child(node, NS.a, 't')
   );
 
+// Маркер абзаца из контента: в шаблоне его может не быть. Так размечается
+// описание энергосектора — текст приходит из таблицы абзацами, а буллиты
+// к ним добавляет импорт.
+const setBullet = (paragraph, bullet, marginLeft) => {
+  const doc = paragraph.ownerDocument;
+  let props = child(paragraph, NS.a, 'pPr');
+  if (!props) {
+    props = doc.createElementNS(NS.a, 'a:pPr');
+    paragraph.insertBefore(props, paragraph.firstChild);
+  }
+  ['buNone', 'buChar', 'buFont'].forEach((name) => {
+    children(props, NS.a, name).forEach((node) => props.removeChild(node));
+  });
+
+  if (!bullet) {
+    props.appendChild(doc.createElementNS(NS.a, 'a:buNone'));
+    return;
+  }
+
+  const margin = Math.round(Number(marginLeft || 0) * EMU_PER_PX);
+  props.setAttribute('marL', String(margin));
+  props.setAttribute('indent', String(-margin));
+  const font = doc.createElementNS(NS.a, 'a:buFont');
+  font.setAttribute('typeface', 'Arial');
+  font.setAttribute('pitchFamily', '34');
+  font.setAttribute('charset', '0');
+  props.appendChild(font);
+  const character = doc.createElementNS(NS.a, 'a:buChar');
+  character.setAttribute('char', String(bullet));
+  props.appendChild(character);
+};
+
+// Копия прогона под лишний кусок текста: стиль берётся у соседа,
+// ссылка живёт в своём прогоне и на соседний не переносится.
+const cloneRun = (run) => {
+  const clone = run.cloneNode(true);
+  const props = child(clone, NS.a, 'rPr');
+  if (props) {
+    children(props, NS.a, 'hlinkClick').forEach((link) => props.removeChild(link));
+  }
+  return clone;
+};
+
+// Подчёркивание и цвет прогона из контента: у ссылки на глаголе их в шаблоне
+// нет, а на листе ссылки подчёркнуты и выделены цветом.
+const setRunStyle = (run, value) => {
+  if (value.u === undefined && value.color === undefined) return;
+  let props = child(run, NS.a, 'rPr');
+  if (!props) {
+    props = run.ownerDocument.createElementNS(NS.a, 'a:rPr');
+    props.setAttribute('lang', 'ru-RU');
+    props.setAttribute('dirty', '0');
+    run.insertBefore(props, run.firstChild);
+  }
+  if (value.u !== undefined) props.setAttribute('u', value.u ? 'sng' : 'none');
+  if (value.color) {
+    children(props, NS.a, 'solidFill').forEach((node) => props.removeChild(node));
+    const fill = props.ownerDocument.createElementNS(NS.a, 'a:solidFill');
+    const srgb = props.ownerDocument.createElementNS(NS.a, 'a:srgbClr');
+    srgb.setAttribute('val', String(value.color).replace('#', '').toUpperCase());
+    fill.appendChild(srgb);
+    // заливка идёт перед шрифтами и ссылкой
+    props.insertBefore(fill, props.firstChild);
+  }
+};
+
+const setHyperlink = (run, href, onHyperlink) => {
+  let props = child(run, NS.a, 'rPr');
+  if (!props) {
+    props = run.ownerDocument.createElementNS(NS.a, 'a:rPr');
+    props.setAttribute('lang', 'ru-RU');
+    props.setAttribute('dirty', '0');
+    run.insertBefore(props, run.firstChild);
+  }
+  let hyperlink = child(props, NS.a, 'hlinkClick');
+  if (!hyperlink) {
+    // hlinkClick идёт последним среди свойств прогона
+    hyperlink = props.ownerDocument.createElementNS(NS.a, 'a:hlinkClick');
+    props.appendChild(hyperlink);
+  }
+  const rId = onHyperlink(hyperlink.getAttributeNS(NS.r, 'id'), href);
+  if (rId) hyperlink.setAttributeNS(NS.r, 'r:id', rId);
+};
+
 const setParagraphs = (txBody, paragraphs, onHyperlink) => {
   children(txBody, NS.a, 'p').forEach((paragraph, index) => {
     if (index >= paragraphs.length) return;
-    const texts = paragraphs[index];
+    let texts = paragraphs[index];
+    if (texts && !Array.isArray(texts) && texts.runs) {
+      setBullet(paragraph, texts.bullet, texts.marginLeft);
+      texts = texts.runs;
+    }
+
+    // текста больше, чем прогонов в шаблоне: дописываем копии последнего,
+    // иначе хвост абзаца молча потерялся бы в выгрузке
+    const existing = paragraphRuns(paragraph);
+    for (let extra = existing.length; extra > 0 && extra < texts.length; extra += 1) {
+      const last = existing[existing.length - 1];
+      const clone = cloneRun(last);
+      last.parentNode.insertBefore(clone, last.nextSibling);
+      existing.push(clone);
+    }
+
     paragraphRuns(paragraph).forEach((run, runIndex) => {
       if (runIndex < texts.length) {
         const replacement = texts[runIndex];
@@ -387,12 +496,8 @@ const setParagraphs = (txBody, paragraphs, onHyperlink) => {
             runProperties.setAttribute('sz', String(Math.round(Number(value.sz) * 75)));
           }
         }
-        if (value.href) {
-          const runProperties = child(run, NS.a, 'rPr');
-          const hyperlink = runProperties && child(runProperties, NS.a, 'hlinkClick');
-          const rId = hyperlink?.getAttributeNS(NS.r, 'id');
-          if (rId) onHyperlink(rId, value.href);
-        }
+        setRunStyle(run, value);
+        if (value.href) setHyperlink(run, value.href, onHyperlink);
       } else {
         paragraph.removeChild(run);
       }
@@ -558,23 +663,101 @@ const setNumericAttribute = (parent, name, value) => {
   node.setAttribute('val', String(Number(Number(value).toPrecision(12))));
 };
 
-const setValueAxisScale = (doc, data) => {
+// Доля области построения под подпись за краем полосы — копия labelReserve
+// из SheetChart.jsx: у графика ресурсов справа стоит колонка мест, и без
+// запаса «83,0%» у ЮАР наезжало на «1-е».
+const labelReserve = (doc, data, box) => {
+  if (!box) return 0.2;
+  const longestName = (data.categories || []).reduce(
+    (max, name) => Math.max(max, String(name).length), 0
+  );
+  const categoryWidth = Math.min(box[2] * 0.45, GLYPH_WIDTH * 9.33 * longestName + 10);
+  const plotWidth = box[2] - categoryWidth - RESOURCE_PLOT.right;
+  if (plotWidth <= 0) return 0.2;
+
+  const formatCode = doc.getElementsByTagNameNS(NS.c, 'valAx')[0]
+    ?.getElementsByTagNameNS(NS.c, 'numFmt')[0]?.getAttribute('formatCode') || '';
+  const size = doc.getElementsByTagNameNS(NS.c, 'dLbls')[0]
+    ?.getElementsByTagNameNS(NS.a, 'defRPr')[0]?.getAttribute('sz');
+  const fontPx = size ? Number(size) / PX_PER_FONT_UNIT : 8;
+  const longest = (data.series || []).reduce((max, series) => Math.max(
+    max,
+    ...(series.values || [])
+      .filter((value) => value !== null && value !== undefined)
+      .map((value) => labelWidth(value, formatCode, fontPx))
+  ), 0);
+  return Math.min((longest + 6) / plotWidth, 0.4);
+};
+
+// Рамка области построения у графика ресурсов: слева подписи, справа —
+// колонка мест. Без неё PowerPoint растягивает полосы на всю ширину блока.
+const RESOURCE_PLOT_LEFT = 0.24;
+
+const setResourcePlotArea = (doc, box) => {
+  const plot = doc.getElementsByTagNameNS(NS.c, 'plotArea')[0];
+  if (!plot || !box) return;
+  const [, , width, height] = box;
+  let layout = child(plot, NS.c, 'layout');
+  if (!layout) {
+    layout = doc.createElementNS(NS.c, 'c:layout');
+    plot.insertBefore(layout, plot.firstChild);
+  }
+  while (layout.firstChild) layout.removeChild(layout.firstChild);
+
+  const manual = doc.createElementNS(NS.c, 'c:manualLayout');
+  layout.appendChild(manual);
+  const append = (name, value) => {
+    const node = doc.createElementNS(NS.c, `c:${name}`);
+    node.setAttribute('val', value);
+    manual.appendChild(node);
+  };
+  append('layoutTarget', 'inner');
+  append('xMode', 'edge');
+  append('yMode', 'edge');
+  append('x', RESOURCE_PLOT_LEFT.toFixed(6));
+  append('y', (RESOURCE_PLOT.top / height).toFixed(6));
+  append('w', ((width * (1 - RESOURCE_PLOT_LEFT) - RESOURCE_PLOT.right) / width).toFixed(6));
+  append('h', ((height - RESOURCE_PLOT.top - RESOURCE_PLOT.bottom) / height).toFixed(6));
+};
+
+const setValueAxisScale = (doc, data, box) => {
   const values = chartScaleValues(doc, data);
+  // подписи за краем горизонтальной полосы просят запас шкалы —
+  // правило то же, что в веб-отрисовке
+  const barDir = doc.getElementsByTagNameNS(NS.c, 'barDir')[0]?.getAttribute('val');
+  const grouping = doc.getElementsByTagNameNS(NS.c, 'grouping')[0]?.getAttribute('val');
+  const outsideLabels = barDir === 'bar' && grouping !== 'stacked'
+    && Array.from(doc.getElementsByTagNameNS(NS.c, 'dLblPos'))
+      .some((node) => node.getAttribute('val') === 'outEnd');
   Array.from(doc.getElementsByTagNameNS(NS.c, 'valAx')).forEach((axis) => {
     const scaling = child(axis, NS.c, 'scaling');
     if (!scaling) return;
 
+    // У стопроцентного стека шкала по определению 0–100%: в шаблоне граница
+    // не задана, и лишняя миллионная от округления долей уводила ось на 120%.
+    const percent = grouping === 'percentStacked';
     const scale = niceScale(values, {
-      valMin: numericAttribute(scaling, 'min'),
-      valMax: numericAttribute(scaling, 'max'),
+      valMin: percent ? 0 : numericAttribute(scaling, 'min'),
+      valMax: percent ? 1 : numericAttribute(scaling, 'max'),
       valUnit: numericAttribute(axis, 'majorUnit'),
-    });
+    }, outsideLabels ? labelReserve(doc, data, box) : false);
     if (!scale) return;
 
     setNumericAttribute(scaling, 'min', scale.min);
     setNumericAttribute(scaling, 'max', scale.max);
     if (scale.ticks.length > 1) {
       setNumericAttribute(axis, 'majorUnit', scale.ticks[1] - scale.ticks[0]);
+    }
+
+    // страна может переопределить формат делений оси (ресурсы: «0%»)
+    if (data.valNumFmt) {
+      let numberFormat = child(axis, NS.c, 'numFmt');
+      if (!numberFormat) {
+        numberFormat = axis.ownerDocument.createElementNS(NS.c, 'c:numFmt');
+        axis.insertBefore(numberFormat, child(axis, NS.c, 'majorTickMark'));
+      }
+      numberFormat.setAttribute('formatCode', data.valNumFmt);
+      numberFormat.setAttribute('sourceLinked', '0');
     }
   });
 };
@@ -674,6 +857,11 @@ const syncDataLabels = (doc, seriesNodes, data) => {
       seriesFormat && seriesFormat !== 'General' ? seriesFormat : axisFormat
     );
 
+    // Одинаковые значения гасятся только у линий: там подписи стоят в одной
+    // точке (стык факта и прогноза). В стеке равные доли лежат на разных
+    // сегментах, и убирать вторую нельзя.
+    if (!doc.getElementsByTagNameNS(NS.c, 'lineChart').length) return;
+
     const values = data.series?.[seriesIndex]?.values || [];
     values.forEach((value, index) => {
       if (value === null || value === undefined || Number.isNaN(value)) return;
@@ -684,6 +872,122 @@ const syncDataLabels = (doc, seriesNodes, data) => {
       );
       if (duplicate) upsertLabelDelete(labels, index);
     });
+  });
+};
+
+// Подписи для рядов, подставленных из данных страны. В шаблоне показ
+// подписей расставлен по рядам руками (у нулевых источников их нет, цвет
+// текста подобран под заливку). Стоит составу рядов измениться, как эта
+// разметка относится уже к другим рядам — часть значений пропадает с полосы.
+const rebuildSeriesLabels = (seriesNodes, data, shifted) => {
+  if (!shifted) return;
+  const source = seriesNodes
+    .map((ser) => child(ser, NS.c, 'dLbls'))
+    .find((labels) => labels && labelsEnabled(labels));
+  if (!source) return;
+
+  seriesNodes.forEach((ser, index) => {
+    const color = labelColorOn(data.series?.[index]?.color);
+    if (!color) return;
+    const existing = child(ser, NS.c, 'dLbls');
+    if (existing) ser.removeChild(existing);
+
+    const labels = source.cloneNode(true);
+    children(labels, NS.c, 'dLbl').forEach((label) => labels.removeChild(label));
+    // цвет текста в шаблоне схемный (bg1 — белый, tx1 — чёрный),
+    // поэтому заливка заменяется целиком
+    Array.from(labels.getElementsByTagNameNS(NS.a, 'solidFill')).forEach((fill) => {
+      while (fill.firstChild) fill.removeChild(fill.firstChild);
+      const srgb = fill.ownerDocument.createElementNS(NS.a, 'a:srgbClr');
+      srgb.setAttribute('val', color.replace('#', ''));
+      fill.appendChild(srgb);
+    });
+    ser.insertBefore(labels, child(ser, NS.c, 'cat') || child(ser, NS.c, 'val'));
+  });
+};
+
+// Ширина подписи значения в px — по формату из шаблона.
+const labelWidth = (value, formatCode, fontPx) => {
+  const code = formatCode || '';
+  const decimals = code.includes('.')
+    ? code.split('.')[1].split('%')[0].replace(/[^0#]/g, '').length
+    : 0;
+  const number = code.includes('%') ? value * 100 : value;
+  const text = number.toFixed(decimals) + (code.includes('%') ? '%' : '');
+  return GLYPH_WIDTH * fontPx * text.length;
+};
+
+// Гасит подписи долей, которые уже своего сегмента — правило
+// fitsInsideSegment из веб-версии.
+const hideTightLabels = (doc, seriesNodes, data, box) => {
+  const bars = doc.getElementsByTagNameNS(NS.c, 'barChart')[0];
+  const horizontal = bars && child(bars, NS.c, 'barDir')?.getAttribute('val') === 'bar';
+  const stacked = bars && child(bars, NS.c, 'grouping')?.getAttribute('val') === 'stacked';
+  const seriesData = data.series || [];
+  if (!horizontal || !stacked || !box || !seriesData.length) return;
+
+  const plot = manualLayoutOf(doc.getElementsByTagNameNS(NS.c, 'plotArea')[0]);
+  const plotWidth = box[2] * (plot ? manualValue(plot, 'w') : 1);
+  const totals = (seriesData[0].values || []).map((_, index) =>
+    seriesData.reduce((sum, series) => sum + (Number(series.values?.[index]) || 0), 0));
+
+  seriesNodes.forEach((ser, seriesIndex) => {
+    const labels = child(ser, NS.c, 'dLbls');
+    if (!labels || !labelsEnabled(labels)) return;
+    const size = labels.getElementsByTagNameNS(NS.a, 'defRPr')[0]?.getAttribute('sz');
+    const fontPx = size ? Number(size) / PX_PER_FONT_UNIT : 8;
+    const formatCode = child(labels, NS.c, 'numFmt')?.getAttribute('formatCode') || '';
+
+    (seriesData[seriesIndex].values || []).forEach((value, index) => {
+      if (value === null || value === undefined || !totals[index]) return;
+      const segment = (plotWidth * value) / totals[index];
+      if (segment < 0.8 * labelWidth(value, formatCode, fontPx)) {
+        upsertLabelDelete(labels, index);
+      }
+    });
+  });
+};
+
+const manualLayoutOf = (node) => {
+  const layout = node && child(node, NS.c, 'layout');
+  return layout ? child(layout, NS.c, 'manualLayout') : null;
+};
+
+const manualValue = (manual, name) =>
+  Number(child(manual, NS.c, name)?.getAttribute('val') || 0);
+
+// Возвращает в легенду записи, скрытые в шаблоне: скрытие привязано к
+// позиции ряда (так убраны партнёры с нулевыми долями), а у страны на этих
+// местах стоят свои данные — иначе полоса есть, а записи в легенде нет.
+const showLegendEntries = (doc, count) => {
+  const legend = doc.getElementsByTagNameNS(NS.c, 'legend')[0];
+  if (!legend) return;
+  children(legend, NS.c, 'legendEntry').forEach((entry) => {
+    const index = child(entry, NS.c, 'idx');
+    const deleted = child(entry, NS.c, 'delete');
+    if (!index || !deleted) return;
+    if (Number(index.getAttribute('val')) < count) legend.removeChild(entry);
+  });
+};
+
+// Кегль легенды с ручной раскладкой подгоняется под имена рядов: в шаблоне
+// названия источников короткие, а из данных приходят длинные русские.
+const fitLegend = (doc, data, box) => {
+  const legend = doc.getElementsByTagNameNS(NS.c, 'legend')[0];
+  const manual = manualLayoutOf(legend);
+  const names = (data.series || []).map((series) => series.name);
+  if (!manual || !box || !names.length || names.some((name) => !name)) return;
+
+  const legendBox = { w: manualValue(manual, 'w') * box[2], h: manualValue(manual, 'h') * box[3] };
+  Array.from(legend.getElementsByTagNameNS(NS.a, 'defRPr')).forEach((node) => {
+    const fontPx = Number(node.getAttribute('sz') || 700) / PX_PER_FONT_UNIT;
+    // в выгрузке измерить пункты нечем, поэтому ширина оценивается по числу
+    // знаков — та же оценка, что и в подписях внутри сегментов
+    const widths = names.map(
+      (name) => (LEGEND_MARKER + GLYPH_WIDTH * String(name).length) * fontPx
+    );
+    const fitted = legendLayout(widths, legendBox, fontPx).fontSize;
+    node.setAttribute('sz', String(Math.max(Math.round(fitted * PX_PER_FONT_UNIT), 100)));
   });
 };
 
@@ -857,7 +1161,28 @@ const setTreemap = (doc, data) => {
 // Данные ряда: кэши пересоздаются, формулы указывают на новую встроенную книгу,
 // шкала повторяет niceScale из веб-версии. Цвета и валидные ручные подписи
 // остаются шаблонными.
-const setChart = (doc, data) => {
+// Цвет ряда из данных страны: при пропуске нулевых рядов цвет закреплён
+// за источником, а не за позицией — иначе уголь получит цвет газа.
+// Восемь знаков — цвет с прозрачностью (последняя пара как в CSS),
+// так задан пятый партнёр в графиках торговли.
+const setSeriesFill = (ser, color) => {
+  const hex = String(color).replace('#', '').toUpperCase();
+  if (!/^[0-9A-F]{6}([0-9A-F]{2})?$/.test(hex)) return;
+  const spPr = child(ser, NS.c, 'spPr');
+  const fill = spPr && child(spPr, NS.a, 'solidFill');
+  if (!fill) return;
+  while (fill.firstChild) fill.removeChild(fill.firstChild);
+  const clr = fill.ownerDocument.createElementNS(NS.a, 'a:srgbClr');
+  clr.setAttribute('val', hex.slice(0, 6));
+  if (hex.length === 8) {
+    const alpha = fill.ownerDocument.createElementNS(NS.a, 'a:alpha');
+    alpha.setAttribute('val', String(Math.round((parseInt(hex.slice(6), 16) / 255) * 100000)));
+    clr.appendChild(alpha);
+  }
+  fill.appendChild(clr);
+};
+
+const setChart = (doc, data, box, id) => {
   if (data.nodes) {
     setTreemap(doc, data);
     return;
@@ -905,12 +1230,18 @@ const setChart = (doc, data) => {
       const direct = tx && child(tx, NS.c, 'v');
       if (direct) direct.textContent = next.name;
     }
+    if (next.color) setSeriesFill(ser, next.color);
   });
 
   const activeSeries = seriesNodes.slice(0, seriesData.length);
+  rebuildSeriesLabels(activeSeries, data, seriesData.length !== seriesNodes.length);
   setChartFormulas(activeSeries, data);
-  setValueAxisScale(doc, data);
+  setValueAxisScale(doc, data, box);
   syncDataLabels(doc, activeSeries, data);
+  hideTightLabels(doc, activeSeries, data, box);
+  showLegendEntries(doc, seriesData.length);
+  fitLegend(doc, data, box);
+  if (id === RESOURCE_CHART_ID) setResourcePlotArea(doc, box);
   syncChartLayout(doc);
 };
 
@@ -1126,6 +1457,12 @@ const walk = (nodes, prefix, seen, content, onChart, onImage, onHyperlink) => {
           const rows = content.charts?.[RESOURCE_CHART_ID]?.categories?.length || 0;
           alignResourceRank(node, rankIndex, rows);
         }
+        const totals = TRADE_TOTALS.find((item) => item.totals === id);
+        if (totals) {
+          alignTradeTotals(
+            node, totals.chart, content.charts?.[totals.chart]?.categories?.length || 0
+          );
+        }
       }
     }
 
@@ -1144,7 +1481,7 @@ const walk = (nodes, prefix, seen, content, onChart, onImage, onHyperlink) => {
           return Boolean(rId);
         });
       }
-      if (rId) onChart(rId, chartData);
+      if (rId) onChart(rId, chartData, elementBox(id), id);
       if (id === TREEMAP_ID && chartData.nodes) {
         replaceTreemapWithShapes(node, chartData);
       }
@@ -1152,10 +1489,18 @@ const walk = (nodes, prefix, seen, content, onChart, onImage, onHyperlink) => {
   });
 };
 
-// Рамка графика ресурсов из макета — по ней позиционируются надписи мест.
-const RESOURCE_CHART_BOX = layout.sheets
+// Рамка объекта из макета: по ней считаются раскладка легенды
+// и позиции надписей мест в блоке «Ресурсы».
+const elementBox = (id) => layout.sheets
   .flatMap((sheet) => sheet.elements)
-  .find((element) => element.id === RESOURCE_CHART_ID)?.box || null;
+  .find((element) => element.id === id)?.box || null;
+
+const RESOURCE_CHART_BOX = elementBox(RESOURCE_CHART_ID);
+
+// Ручная рамка области построения из макета (доли рамки графика).
+const chartPlot = (id) => layout.sheets
+  .flatMap((sheet) => sheet.elements)
+  .find((element) => element.id === id)?.chart?.plot || null;
 
 // Ставит надпись места напротив своей полосы: строки делят область
 // построения на равные полосы. Формула общая с веб-версией и fill_template.
@@ -1171,6 +1516,59 @@ const alignResourceRank = (node, index, rows) => {
   const centerPx = chartY + RESOURCE_PLOT.top + band * (index + 0.5);
   const height = Number(ext.getAttribute('cy'));
   off.setAttribute('y', String(Math.round(centerPx * EMU_PER_PX - height / 2)));
+};
+
+// Строки колонки объёмов ставим по полосам графика торговли: высота блока
+// в шаблоне под число групп не подогнана, и к нижним полосам числа уезжают
+// на пол-строки. Область построения задана в шаблоне ручной рамкой.
+const alignTradeTotals = (node, chartId, rows) => {
+  const box = elementBox(chartId);
+  const plot = chartPlot(chartId);
+  if (!box || !plot || !rows) return;
+
+  const spPr = child(node, NS.p, 'spPr');
+  const xfrm = spPr && child(spPr, NS.a, 'xfrm');
+  const off = xfrm && child(xfrm, NS.a, 'off');
+  const ext = xfrm && child(xfrm, NS.a, 'ext');
+  if (!off || !ext) return;
+
+  const [, chartY, , chartH] = box;
+  const band = ((plot.h || 1) * chartH) / rows;
+  off.setAttribute('y', String(Math.round((chartY + (plot.y || 0) * chartH) * EMU_PER_PX)));
+  ext.setAttribute('cy', String(Math.round(band * rows * EMU_PER_PX)));
+
+  const txBody = child(node, NS.p, 'txBody');
+  if (!txBody) return;
+  // текст прижимаем к верху: строка занимает ровно полосу
+  const bodyPr = child(txBody, NS.a, 'bodyPr');
+  if (bodyPr) {
+    bodyPr.setAttribute('anchor', 't');
+    bodyPr.setAttribute('tIns', '0');
+    bodyPr.setAttribute('bIns', '0');
+  }
+  children(txBody, NS.a, 'p').forEach((paragraph) => {
+    let props = child(paragraph, NS.a, 'pPr');
+    if (!props) {
+      props = paragraph.ownerDocument.createElementNS(NS.a, 'a:pPr');
+      paragraph.insertBefore(props, paragraph.firstChild);
+    }
+    ['lnSpc', 'spcBef', 'spcAft'].forEach((name) => {
+      children(props, NS.a, name).forEach((old) => props.removeChild(old));
+    });
+    const doc = props.ownerDocument;
+    const line = doc.createElementNS(NS.a, 'a:lnSpc');
+    const points = doc.createElementNS(NS.a, 'a:spcPts');
+    points.setAttribute('val', String(Math.round(band * 75)));
+    line.appendChild(points);
+    props.appendChild(line);
+    ['spcBef', 'spcAft'].forEach((name) => {
+      const spacing = doc.createElementNS(NS.a, `a:${name}`);
+      const zero = doc.createElementNS(NS.a, 'a:spcPts');
+      zero.setAttribute('val', '0');
+      spacing.appendChild(zero);
+      props.appendChild(spacing);
+    });
+  });
 };
 
 const parse = (xml) => new DOMParser().parseFromString(xml, 'application/xml');
@@ -1276,19 +1674,33 @@ export const exportSheet = async (country, templateUrl) => {
     // диаграммы лежат отдельными частями — правим их после обхода слайда
     const chartEdits = [];
     const imageEdits = [];
-    walk(nodes, `p${page}-`, {}, content, (rId, data) => {
+    walk(nodes, `p${page}-`, {}, content, (rId, data, box, id) => {
       const target = rels[rId];
-      if (target) chartEdits.push({ target, data });
+      if (target) chartEdits.push({ target, data, box, id });
     }, (rId, data) => {
       const target = rels[rId];
       if (target) imageEdits.push({ target, data });
     }, (rId, href) => {
-      const relationship = Array.from(relsDoc.getElementsByTagName('Relationship'))
-        .find((node) => node.getAttribute('Id') === rId);
+      const relationships = Array.from(relsDoc.getElementsByTagName('Relationship'));
+      const relationship = relationships.find((node) => node.getAttribute('Id') === rId);
       if (relationship) {
         relationship.setAttribute('Target', href);
         relationship.setAttribute('TargetMode', 'External');
+        return rId;
       }
+
+      // Ссылки в шаблоне не было — заводим связь слайда сами, иначе
+      // подчёркнутый глагол в выгрузке никуда не ведёт.
+      const used = new Set(relationships.map((node) => node.getAttribute('Id')));
+      let next = relationships.length + 1;
+      while (used.has(`rId${next}`)) next += 1;
+      const created = relsDoc.createElementNS(PACKAGE_REL_NS, 'Relationship');
+      created.setAttribute('Id', `rId${next}`);
+      created.setAttribute('Type', HYPERLINK_REL);
+      created.setAttribute('Target', href);
+      created.setAttribute('TargetMode', 'External');
+      relsDoc.documentElement.appendChild(created);
+      return `rId${next}`;
     });
 
     for (const edit of chartEdits) {
@@ -1296,7 +1708,7 @@ export const exportSheet = async (country, templateUrl) => {
       if (!chartFile) continue;
       const chartDoc = parse(await chartFile.async('string'));
       if (edit.data) {
-        setChart(chartDoc, edit.data);
+        setChart(chartDoc, edit.data, edit.box, edit.id);
         await attachChartWorkbook(zip, edit.target, chartDoc, edit.data);
       } else {
         blankChart(chartDoc);

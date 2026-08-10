@@ -1,3 +1,5 @@
+import { hasLabels, labelColorOn } from './sheetChart';
+
 // Подстановка контента страны в макет листа.
 //
 // Порядок разрешения значения — от частного к общему:
@@ -24,9 +26,18 @@ const applyRun = (run, replacement) => {
 const applyParagraph = (paragraph, replacement) => {
   if (replacement === undefined || replacement === null) return paragraph;
 
-  const runs = Array.isArray(replacement) ? replacement : [replacement];
+  // Абзац приходит массивом прогонов, а если контенту нужно поменять и его
+  // оформление — объектом {runs, bullet, marginLeft}. Так описание
+  // энергосектора получает маркеры, которых в шаблоне нет.
+  const properties = !Array.isArray(replacement) && replacement.runs
+    ? { bullet: replacement.bullet, marginLeft: replacement.marginLeft ?? paragraph.marginLeft }
+    : null;
+  const source = properties ? replacement.runs : replacement;
+
+  const runs = Array.isArray(source) ? source : [source];
   return {
     ...paragraph,
+    ...(properties || {}),
     runs: paragraph.runs
       .map((run, index) => (index < runs.length ? applyRun(run, runs[index]) : null))
       .filter(Boolean)
@@ -63,16 +74,43 @@ const applyChart = (chart, replacement) => {
     return { ...chart, nodes: replacement.nodes || chart.nodes };
   }
 
+  if (!replacement.series) {
+    return {
+      ...chart,
+      valNumFmt: replacement.valNumFmt ?? chart.valNumFmt,
+      categories: replacement.categories || chart.categories,
+    };
+  }
+
+  // Ряды страны заменяют шаблонные целиком: если их меньше, лишние
+  // шаблонные не рисуются (в структуре генерации остаются только
+  // ненулевые источники). Цвет при этом идёт из данных — он закреплён
+  // за источником, а не за местом ряда в шаблоне.
+  const shifted = replacement.series.length !== chart.series.length;
+  // Показ подписей в шаблоне расставлен по рядам вручную (у нулевых их нет).
+  // Когда состав рядов меняется, эта разметка относится уже к другим
+  // источникам, поэтому берётся у первого ряда с подписями, а цвет текста
+  // считается от заливки — иначе часть значений пропадает с полосы.
+  const labelSource = shifted
+    ? chart.series.find((series) => hasLabels(series.labels))?.labels
+    : null;
+
   return {
     ...chart,
+    valNumFmt: replacement.valNumFmt ?? chart.valNumFmt,
     categories: replacement.categories || chart.categories,
-    series: chart.series.map((series, index) => {
-      const next = replacement.series?.[index];
-      if (!next) return series;
+    series: replacement.series.map((next, index) => {
+      const base = chart.series[index] || chart.series[0] || {};
+      const color = next.color ?? base.color;
+      const labels = labelSource
+        ? { ...labelSource, font: { ...labelSource.font, color: labelColorOn(color) }, points: {} }
+        : base.labels;
       return {
-        ...series,
-        name: next.name ?? series.name,
-        values: next.values ?? series.values,
+        ...base,
+        name: next.name ?? base.name,
+        values: next.values ?? base.values,
+        color,
+        labels,
       };
     }),
   };

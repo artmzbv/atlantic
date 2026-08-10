@@ -5,6 +5,7 @@ import { applyContent, blankElement, hasContentFor } from '../../utils/content';
 import {
   RESOURCE_CHART_ID,
   RESOURCE_PLOT,
+  TRADE_TOTALS,
   RESOURCE_RANK_IDS,
   TEMPLATE_COUNTRY,
   TREEMAP_ID,
@@ -42,6 +43,28 @@ const alignResourceRanks = (elements) => {
   });
 };
 
+// Строки в колонке объёмов ставим по строкам графика: в шаблоне высота
+// блока под них не подогнана, и к нижним полосам числа уезжают на пол-строки.
+const alignTradeTotals = (elements) => {
+  const byId = new Map(elements.map((element) => [element.id, element]));
+
+  TRADE_TOTALS.forEach(({ chart: chartId, totals: totalsId }) => {
+    const chart = byId.get(chartId);
+    const totals = byId.get(totalsId);
+    const rows = chart?.chart?.categories?.length;
+    const plot = chart?.chart?.plot;
+    if (!rows || !plot || !totals?.text) return;
+
+    const [, chartY, , chartH] = chart.box;
+    const pitch = (plot.h * chartH) / rows;
+    const [x, , w] = totals.box;
+    totals.box = [x, chartY + plot.y * chartH, w, plot.h * chartH];
+    totals.text = { ...totals.text, rowPitch: pitch };
+  });
+
+  return elements;
+};
+
 const Sheet = ({ page, children }) => {
   const { content, country, isEditing, selectedId, setSelectedId, edits } = useSheet();
   const holderRef = useRef(null);
@@ -74,19 +97,19 @@ const Sheet = ({ page, children }) => {
     // Для остальных незаполненный блок остаётся пустым, иначе на листе
     // окажутся чужие цифры под их названием.
     if (country.code === TEMPLATE_COUNTRY) {
-      return alignResourceRanks(
+      return alignTradeTotals(alignResourceRanks(
         sourceElements.map((element) => applyContent(element, content))
-      );
+      ));
     }
 
     // blankElement отдаёт null для оформления чужих данных — его не рисуем
-    return alignResourceRanks(
+    return alignTradeTotals(alignResourceRanks(
       sourceElements
         .map((element) => (
           hasContentFor(element, content) ? applyContent(element, content) : blankElement(element)
         ))
         .filter(Boolean)
-    );
+    ));
   }, [page, content, country]);
 
   // Правится текст: блоки листа, у которых он есть в шаблоне.

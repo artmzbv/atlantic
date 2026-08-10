@@ -54,9 +54,18 @@ const SheetText = ({ text, elementId }) => (
         className="sheet-text__p"
         style={{
           textAlign: paragraph.align,
-          lineHeight: paragraph.lineSpacing || undefined,
-          marginTop: paragraph.spaceBefore || undefined,
-          marginBottom: paragraph.spaceAfter || undefined,
+          // rowPitch: строка занимает ровно полосу графика (колонки объёмов
+          // в блоке торговли), поэтому высота задаётся жёстко, а отбивки
+          // шаблона не нужны — иначе к нижним полосам числа уезжают
+          height: text.rowPitch ? `${text.rowPitch}px` : undefined,
+          display: text.rowPitch ? 'flex' : undefined,
+          alignItems: text.rowPitch ? 'center' : undefined,
+          justifyContent: text.rowPitch
+            ? ({ right: 'flex-end', center: 'center' }[paragraph.align] || 'flex-start')
+            : undefined,
+          lineHeight: text.rowPitch ? 1.2 : (paragraph.lineSpacing || undefined),
+          marginTop: text.rowPitch ? 0 : (paragraph.spaceBefore || undefined),
+          marginBottom: text.rowPitch ? 0 : (paragraph.spaceAfter || undefined),
           paddingLeft: paragraph.bullet ? paragraph.marginLeft : undefined,
           position: paragraph.bullet ? 'relative' : undefined,
         }}

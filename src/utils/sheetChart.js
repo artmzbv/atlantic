@@ -82,10 +82,77 @@ export const labelOffset = (labels, index, width, height) => {
 export const hasLabels = (labels) =>
   Boolean(labels && (labels.showVal || labels.showCat || labels.showPercent || labels.showSer));
 
+// Кегль легенды под шаблонный бокс. PowerPoint кладёт пункты подряд и
+// переносит строку по факту, поэтому раскладка считается так же: пункт
+// занимает свою ширину, а не колонку по самому длинному названию — иначе
+// шесть коротких партнёров зря разъезжались на две строки.
+export const GLYPH_WIDTH = 0.53; // средняя ширина знака Arial в долях кегля
+const LEGEND_LINE_HEIGHT = 1.5; // строка легенды в PowerPoint выше кегля
+const LEGEND_MIN_SIZE = 4; // мельче легенда нечитаема даже на A3
+
+// widths — ширины пунктов при кегле fontSize (с зазором между ними).
+// PowerPoint сначала пробует уложить легенду одной строкой подряд, а если
+// не выходит — раскладывает колонками по самому длинному названию и лишние
+// строки просто обрезает по высоте бокса. Кегль подбирается под ту же
+// раскладку: иначе в выгрузке пропадали последний партнёр и источник.
+// Запас 2% по ширине — на округление ширин браузером, 5% по высоте —
+// PowerPoint режет строку, которая упирается в край.
+export const legendLayout = (widths, box, fontSize) => {
+  if (!widths.length || !box?.w || !box?.h) return { fontSize, columns: 1, inline: false };
+
+  const total = widths.reduce((sum, width) => sum + width, 0);
+  const longest = Math.max(...widths);
+  for (let size = fontSize; size >= LEGEND_MIN_SIZE; size -= 0.05) {
+    const scale = size / fontSize;
+    const inline = total * scale <= box.w * 0.98;
+    const columns = inline
+      ? widths.length
+      : Math.max(1, Math.floor((box.w * 0.98) / (longest * scale)));
+    const rows = Math.ceil(widths.length / columns);
+    if (rows * LEGEND_LINE_HEIGHT * size <= box.h * 0.95) {
+      // inline — пункты идут подряд по своей ширине; иначе колонки одинаковой
+      // ширины, и тогда ширина колонки посчитана по самому длинному названию
+      return { fontSize: Number(size.toFixed(2)), columns, inline };
+    }
+  }
+  return { fontSize: LEGEND_MIN_SIZE, columns: 1, inline: false };
+};
+
+// Подпись категории по ширине оси: PowerPoint не переносит её на вторую
+// строку, а обрезает и ставит многоточие. Recharts переносит, и у длинных
+// названий товарных групп строки соседних полос налезают друг на друга.
+export const clipLabel = (text, width, fontSize) => {
+  const value = String(text ?? '');
+  const glyph = GLYPH_WIDTH * (fontSize || 8);
+  const fits = Math.floor(width / glyph);
+  if (!Number.isFinite(fits) || fits >= value.length) return value;
+  return fits > 1 ? `${value.slice(0, fits - 1).trimEnd()}…` : '';
+};
+
+// Влезает ли подпись внутрь сегмента накопительной полосы. Узкие доли в
+// шаблоне гасились вручную, но состав рядов у стран разный, поэтому решает
+// ширина самого сегмента: иначе соседние проценты наезжают друг на друга.
+export const fitsInsideSegment = (segmentPx, text, fontSize) =>
+  segmentPx >= 0.8 * GLYPH_WIDTH * (fontSize || 8) * String(text).length;
+
+// Цвет подписи внутри сегмента: на тёмной заливке белый, на светлой чёрный.
+// В шаблоне это расставлено руками по рядам, но состав рядов у стран разный
+// (нулевые источники выпадают), поэтому цвет считается от самой заливки.
+export const labelColorOn = (fill) => {
+  const hex = String(fill || '').replace('#', '');
+  if (!/^[0-9a-fA-F]{6}$/.test(hex)) return null;
+  const channel = (offset) => {
+    const value = parseInt(hex.slice(offset, offset + 2), 16) / 255;
+    return value <= 0.03928 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4;
+  };
+  const luminance = 0.2126 * channel(0) + 0.7152 * channel(2) + 0.0722 * channel(4);
+  return luminance > 0.4 ? '#000000' : '#FFFFFF';
+};
+
 // Шкала значений «как в PowerPoint»: шаг из ряда 1/2/2.5/5×10ⁿ,
 // максимум округляется вверх до шага. Без этого recharts даёт свои деления
 // (2 800 с шагом 700 там, где в оригинале 3 000 с шагом 500).
-export const niceScale = (values, axis = {}) => {
+export const niceScale = (values, axis = {}, headroom = false) => {
   const numbers = values.filter((value) => typeof value === 'number' && !Number.isNaN(value));
   if (!numbers.length) return null;
 
@@ -98,11 +165,26 @@ export const niceScale = (values, axis = {}) => {
   // Границы шкалы берутся из шаблона, но данные страны могут в них не влезть:
   // ось «Темпы роста ВВП» зафиксирована на 5%, а у Кении факт 2021 года — 7,6%.
   // В таком случае шкалу раздвигаем, иначе линия уходит за пределы графика.
-  const pinnedMax = axis.valMax !== undefined && axis.valMax >= dataMax ? axis.valMax : null;
-  const pinnedMin = axis.valMin !== undefined && axis.valMin <= dataMin ? axis.valMin : null;
+  // Границу шаблона держим с допуском: доли структуры генерации сходятся
+  // в 100% лишь до пятого знака, и лишняя стотысячная поднимала ось до 120%.
+  const slack = Math.abs(axis.valMax || axis.valMin || dataMax || 1) * 1e-4;
+  const pinnedMax = axis.valMax !== undefined && axis.valMax >= dataMax - slack
+    ? axis.valMax : null;
+  const pinnedMin = axis.valMin !== undefined && axis.valMin <= dataMin + slack
+    ? axis.valMin : null;
 
-  const max = pinnedMax !== null ? pinnedMax : Math.ceil(dataMax / step) * step;
+  let max = pinnedMax !== null ? pinnedMax : Math.ceil(dataMax / step) * step;
   const min = pinnedMin !== null ? pinnedMin : Math.floor(dataMin / step) * step;
+
+  // Запас справа для подписи за краем полосы. headroom — доля ширины
+  // области построения, которую подпись занимает: шкала растягивается,
+  // пока самая длинная полоса не перестанет доходить до этой зоны.
+  // Так «4,9%» даёт ось до 6%, а «83,0%» — до 100%, и подпись не налезает
+  // на колонку мест. Явно заданный в шаблоне максимум не трогаем.
+  if (headroom && pinnedMax === null) {
+    const reserve = typeof headroom === 'number' ? headroom : 0.45 * (step / max);
+    for (let i = 0; i < 4 && dataMax > max * (1 - reserve); i += 1) max += step;
+  }
 
   const ticks = [];
   for (let value = min; value <= max + step / 1000; value += step) {

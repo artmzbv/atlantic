@@ -56,15 +56,39 @@ def normalize(name):
 def main():
     wb = openpyxl.load_workbook(SOURCE, read_only=True, data_only=True)
     ws = wb.worksheets[0]
-    rows = list(ws.iter_rows(min_row=2, values_only=True))
+    rows = list(ws.iter_rows(values_only=True))
     wb.close()
+
+    # Колонки ищутся по заголовку, а не по позиции: в таблицу дописываются
+    # новые столбцы (так появился name_ABR между name_WB и name_ru),
+    # и на позициях названия начинают разъезжаться.
+    header = [str(c).strip() if c is not None else '' for c in rows[0]]
+    column = {name: index for index, name in enumerate(header)}
+    missing = [c for c in ('name_IMF', 'name_WB', 'name_ru') if c not in column]
+    if missing:
+        print('В таблице нет колонок:', ', '.join(missing))
+        sys.exit(1)
+
+    def cell(row, name):
+        index = column[name]
+        return row[index] if index < len(row) else None
 
     countries = []
     unknown = []
+    excluded = []
 
-    for row in rows:
-        _, name_imf, name_wb, name_ru = (list(row) + [None] * 4)[:4]
+    for row in rows[1:]:
+        name_imf = cell(row, 'name_IMF')
+        name_wb = cell(row, 'name_WB')
+        name_ru = cell(row, 'name_ru')
         if not name_imf and not name_wb:
+            continue
+
+        # Без русского названия страна не попадает в дашборд: показывать
+        # её в дропдауне нечем. Так из рассмотрения вышла Западная Сахара —
+        # её строку убрали из таблицы целиком.
+        if not str(name_ru or '').strip():
+            excluded.append(str(name_imf or name_wb).strip())
             continue
 
         code = ISO3.get(normalize(name_imf or '')) or ISO3.get(normalize(name_wb or ''))
@@ -90,6 +114,8 @@ def main():
 
     without_wb = [c['name'] for c in countries if not c['nameWb']]
     print(f'Стран: {len(countries)} → {OUT}')
+    if excluded:
+        print(f'  исключены (нет русского названия): {", ".join(excluded)}')
     if without_wb:
         print(f'  без названия во Всемирном банке: {", ".join(without_wb)}')
 

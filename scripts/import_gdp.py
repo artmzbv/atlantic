@@ -22,7 +22,9 @@
     python scripts/import_gdp.py --only MDG,KEN
 """
 import argparse
+import decimal
 import json
+import math
 import os
 import re
 import sys
@@ -45,8 +47,44 @@ TREEMAP_TITLE_ID = 'p1-TextBox 11'
 TREEMAP_SOURCE_ID = 'p1-Прямоугольник 39'
 GROWTH_BULLETS_ID = 'p1-TextBox 50'
 DEBT_TREEMAP_ID = 'p1-Chart 1'
-TRADE_CHART_ID = 'p1-Chart 13'
+# Торговля: два процентных стека по товарным группам. Прежний график
+# топ-10 партнёров (Chart 13) из шаблона убран — его ключ вычищается.
+TRADE_LEGACY_CHART_ID = 'p1-Chart 13'
+TRADE_CHARTS = {
+    'import': ('p1-Диаграмма 47', 'p1-TextBox 3625'),
+    'export': ('p1-Диаграмма 48', 'p1-TextBox 3627'),
+}
+TRADE_OTHERS = 'Прочие'
+# Подписи над графиками: год общий для обеих сторон, как в шаблоне.
+TRADE_YEAR = '2024'
+TRADE_TITLES = {
+    'p1-TextBox 3609': f'Импорт, {TRADE_YEAR} г. в млн долл. США ',
+    'p1-TextBox 3611': f'Экспорт, {TRADE_YEAR} г. в млн долл. США ',
+}
+# Пятый партнёр: в шаблоне этот ряд малиновый, а на полосе он должен быть
+# светлым — тот же голубой, что у четвёртого, с прозрачностью 20%.
+TRADE_FIFTH_COLOR = '#C0DAEECC'
+TRADE_GROUPS = 10   # товарных групп по каждой стороне
+TRADE_FLOW_PARTNERS = 5  # партнёров в колонках import_p1..p5
 RESOURCE_CHART_ID = 'p1-Chart 49'
+GENERATION_CHART_ID = 'p1-Chart 3'
+
+# Структура генерации электроэнергии: колонки data.xlsx в порядке рядов
+# шаблона. Цвет берётся из самого шаблона (chart_series_colors), другой
+# палитры у листа нет. Ряд с нулевой или пустой долей не попадает ни в
+# график, ни в легенду, поэтому цвет закрепляется за источником, а не за
+# позицией ряда — иначе уголь получит цвет газа.
+GENERATION_SOURCES = [
+    'Газ',
+    'Уголь',
+    'Нефтепродукты и прочее ископаемое топливо',
+    'Ветроэнергетика',
+    'Биоэнергетика',
+    'Солнечная энергетика',
+    'Гидроэнергетика',
+    'Атомная энергетика',
+    'Прочие возобновляемые источники',
+]
 
 # Места в мире по ресурсам: десять отдельных надписей справа от графика,
 # сверху вниз — от первого ресурса к десятому. Суффиксы #2 — от совпадения
@@ -58,16 +96,16 @@ RESOURCE_RANK_IDS = [
 ]
 RESOURCE_COUNT = 10
 
-# Торговля: девять партнёров плюс «Другие». В шаблоне категории отложены
-# снизу вверх, поэтому первым идёт «Другие», а первый партнёр оказывается
-# наверху — порядок в данных обратный номерам колонок.
-TRADE_PARTNERS = 9
-
-# В data.xlsx колонка четвёртой страны названа с опечаткой — без номера.
-# Держим псевдоним здесь, чтобы импорт не падал; в самой таблице заголовок
-# стоит поправить на top_4_country.
-TRADE_COUNTRY_ALIASES = {4: 'top__country'}
 DEBT_CAPTION_ID = 'p1-TextBox 4'
+
+# Примечание под блоком «Финансы» одинаково для всех стран, но в шаблоне
+# набрано обычным текстом, поэтому у стран, кроме Мадагаскара, блок пустел.
+DEBT_NOTE = {
+    'p1-TextBox 56': [[
+        'Прим: Кредиты от международных организаций, как правило, '
+        'низкорисковые и предоставляются по льготным ставкам'
+    ]],
+}
 
 # Структура внешнего долга: кто кредитор и сколько это в долях ВВП.
 # Группа в первом уровне пути, конкретный кредитор — во втором; у безымянных
@@ -148,6 +186,47 @@ HEADER_YEARS = {
     'p1-TextBox 35': 'tr_b_year',
 }
 
+# Знаменатель мест: столько стран в брифе (Западная Сахара из рассмотрения
+# исключена). В шаблоне местами остался прежний «/55», поэтому подпись под
+# шапкой пересобирается вместе с самими местами.
+RANK_TOTAL = 54
+RANK_LEGEND_ID = 'p1-Прямоугольник 39#3'
+RANK_LEGEND = {
+    RANK_LEGEND_ID: [[f'X/{RANK_TOTAL} – ', 'рейтинг среди стран Африки']],
+}
+
+# Блок «Энергетика»: три плитки с показателем, местом в рейтинге и годом.
+ENERGY_VALUES = {
+    'p1-TextBox 46':   ('el_access', PERCENT),  # доступ к э/э, % населения
+    'p1-TextBox 3596': ('el_firms',  PERCENT),  # компании с перебоями, %
+    'p1-TextBox 3602': ('el_losses', PERCENT),  # потери в сетях, % выработки
+}
+
+ENERGY_RANKS = {
+    'p1-TextBox 3586': 'el_rank',
+    'p1-TextBox 3598': 'el_firms_rank',
+    'p1-TextBox 3604': 'el_losses_rank',
+}
+
+# Год доступа к электроэнергии в таблице не хранится — он один для всех стран.
+ENERGY_ACCESS_YEAR = 2024
+ENERGY_YEARS = {
+    'p1-TextBox 3588': None,
+    'p1-TextBox 3595': 'el_firms_year',
+    'p1-TextBox 3601': 'el_losses_year',
+}
+
+# Описание сектора справа от плиток: абзацы из el_text идут буллитами,
+# ссылка el_text_link навешивается на первый глагол — как в тезисах роста.
+ENERGY_TEXT_ID = 'p1-TextBox 3651'
+ENERGY_TEXT_MAX_SIZE = 12.0  # 9 pt — кегль блока в шаблоне
+ENERGY_TEXT_MIN_SIZE = 5.33  # 4 pt — предел читаемости на A3
+BULLET_CHAR = '•'
+LINK_COLOR = '#AD1B66'  # цвет ссылок на листе
+BULLET_MARGIN = 18.0  # отступ маркера, как у тезисов под графиком роста
+TEXT_DENSITY = 0.86   # площадь на знак в долях кегля², снято с выгрузки
+TEXT_TAIL = 40        # неполная строка в конце каждого абзаца, знаков
+
 # ID прежней и новой шапки и динамических тезисов очищаются перед
 # перегенерацией. После перестановки
 # объектов PowerPoint старый ID может уже принадлежать другому элементу, поэтому
@@ -163,6 +242,13 @@ HEADER_GENERATED_IDS = {
     'p1-TextBox 3611',
     GROWTH_BULLETS_ID,
     DEBT_CAPTION_ID,
+    RANK_LEGEND_ID,
+    *DEBT_NOTE.keys(),
+    *TRADE_TITLES.keys(),
+    ENERGY_TEXT_ID,
+    *ENERGY_VALUES.keys(),
+    *ENERGY_RANKS.keys(),
+    *ENERGY_YEARS.keys(),
     *RESOURCE_RANK_IDS,
     *HEADER_VALUES.keys(),
     *HEADER_RANKS.keys(),
@@ -255,10 +341,17 @@ def is_missing(value):
 
 
 def format_header_value(value, rule, suffix=''):
-    """Показатель шапки по правилу точности из HEADER_VALUES."""
+    """Показатель шапки по правилу точности из HEADER_VALUES.
+
+    Половина округляется вверх, как в Excel: у Python round() правило
+    «к чётному», и доступ к э/э 42,5% превращался в «42%» вместо «43%».
+    """
     size = abs(value)
     digits = next(d for threshold, d in rule if size >= threshold)
-    return f'{value:.{digits}f}'.replace('.', ',') + suffix
+    rounded = decimal.Decimal(str(value)).quantize(
+        decimal.Decimal(1).scaleb(-digits), rounding=decimal.ROUND_HALF_UP
+    )
+    return f'{rounded:.{digits}f}'.replace('.', ',') + suffix
 
 
 def split_runs(text, count):
@@ -269,12 +362,12 @@ def split_runs(text, count):
     return [text]
 
 
-def split_rank_runs(value, count):
-    """Заменить только место страны, сохранив постоянный знаменатель /55."""
+def split_rank_runs(value, count, total=RANK_TOTAL):
+    """Заменить только место страны, знаменатель — число стран в брифе."""
     rank = str(int(float(value)))
     if count >= 2:
-        return [rank, '/55']
-    return [f'{rank}/55']
+        return [rank, f'/{total}']
+    return [f'{rank}/{total}']
 
 
 def split_year_runs(value, count):
@@ -328,14 +421,30 @@ def build_header(record, runs):
             continue
         text[ident] = [split_year_runs(raw, runs.get(ident, 1))]
 
+    text.update(RANK_LEGEND)
     return text
 
 
+# Первый глагол тезиса — на нём стоит ссылка на источник. Морфологии здесь
+# нет, различаем по окончаниям: возвратные и личные формы почти не совпадают
+# с существительными. Тезисы роста начинаются с прошедшего времени, описания
+# энергосектора — с настоящего («сектор характеризуется…»).
 FIRST_VERB = re.compile(
-    r'\b(?:замедлился|ускорился|сократилась|составил|выросла|нет|'
-    r'[А-Яа-яЁё-]+(?:лся|лась|лось|лись|ла|ло|ли|л))\b',
+    r'(?<![\w-])(?:замедлился|ускорился|сократилась|составил|выросла|нет'
+    r'|[а-яё][а-яё-]{2,}(?:ется|ится|ются|атся|ятся|лся|лась|лось|лись'
+    r'|ает|яет|ует|еет|ают|яют|уют|еют|ила|ило|или|ала|ало|али'
+    r'|ял|яла|яло|яли|ил|ал))(?![\w-])',
     re.IGNORECASE,
 )
+
+# Существительные с глагольными окончаниями, встречающиеся раньше самого
+# глагола: «потенциал страны», «до начала реформы», «показатели сектора».
+NOT_VERB = {
+    'потенциал', 'материал', 'капитал', 'канал', 'персонал', 'минерал',
+    'портал', 'терминал', 'интервал', 'финал', 'филиал', 'мемориал',
+    'квартал', 'арсенал', 'журнал', 'сигнал', 'идеал', 'провал',
+    'начала', 'начало', 'зеркало', 'число', 'дело', 'тело', 'село',
+}
 
 
 def format_cagr(value):
@@ -351,11 +460,16 @@ def format_cagr(value):
 def linked_first_verb(text, href):
     """Разделить тезис на прогоны и навесить ссылку только на первый глагол."""
     text = str(text or '').strip()
-    match = FIRST_VERB.search(text)
+    match = next(
+        (found for found in FIRST_VERB.finditer(text)
+         if found.group(0).lower() not in NOT_VERB),
+        None,
+    )
     if match is None:
         return [text]
 
-    linked = {'t': match.group(0)}
+    # вид ссылки — как у тезисов под графиком роста: подчёркнутая и малиновая
+    linked = {'t': match.group(0), 'u': True, 'color': LINK_COLOR}
     href = str(href or '').strip()
     if href.lower().startswith(('http://', 'https://')):
         linked['href'] = href
@@ -379,6 +493,118 @@ def style_runs(runs, size):
         else:
             styled.append({'t': str(run), 'sz': size})
     return styled
+
+
+def chart_series_colors(chart_id):
+    """Цвета рядов диаграммы из макета — палитра листа задана шаблоном."""
+    with open(LAYOUT, encoding='utf-8') as f:
+        layout = json.load(f)
+    for sheet in layout['sheets']:
+        for el in sheet['elements']:
+            if el['id'] == chart_id and el.get('chart'):
+                return [s.get('color') for s in el['chart']['series']]
+    return []
+
+
+def energy_text_geometry():
+    """Рамка блока описания и число прогонов в каждом его абзаце."""
+    with open(LAYOUT, encoding='utf-8') as f:
+        layout = json.load(f)
+    for sheet in layout['sheets']:
+        for el in sheet['elements']:
+            if el['id'] != ENERGY_TEXT_ID:
+                continue
+            paragraphs = (el.get('text') or {}).get('paragraphs') or []
+            return el['box'], len(paragraphs), [len(p['runs']) for p in paragraphs]
+    return None, 0, []
+
+
+def build_energy(record, runs):
+    """Три плитки блока «Энергетика»: показатель, место в рейтинге, год."""
+    text = {}
+
+    for ident, (column, rule) in ENERGY_VALUES.items():
+        raw = record.get(column)
+        if is_missing(raw):
+            text[ident] = [['—']]
+            continue
+        try:
+            value = float(raw)
+        except (TypeError, ValueError):
+            text[ident] = [['—']]
+            continue
+        formatted = format_header_value(value, rule, '%')
+        text[ident] = [split_runs(formatted, runs.get(ident, 1))]
+
+    for ident, column in ENERGY_RANKS.items():
+        raw = record.get(column)
+        text[ident] = [['—']] if is_missing(raw) else [
+            split_rank_runs(raw, runs.get(ident, 1))
+        ]
+
+    for ident, column in ENERGY_YEARS.items():
+        raw = ENERGY_ACCESS_YEAR if column is None else record.get(column)
+        text[ident] = [['']] if is_missing(raw) else [
+            split_year_runs(raw, runs.get(ident, 1))
+        ]
+
+    return text
+
+
+def energy_font_size(parts, box):
+    """Кегль, при котором описание сектора умещается в свой блок.
+
+    Тексты по странам расходятся втрое (900–2700 знаков), а блок один и тот
+    же, поэтому кегль считается от площади. Плотность — знаков на площадь
+    кегля в квадрате — снята с готовой вёрстки: перенос по словам и отбивка
+    абзацев съедают больше места, чем даёт произведение ширины знака на
+    межстрочный интервал. Неполная строка в конце абзаца учитывается
+    добавкой в TEXT_TAIL знаков.
+    """
+    _, _, width, height = box
+    length = sum(len(part) for part in parts) + len(parts) * TEXT_TAIL
+    if not length:
+        return ENERGY_TEXT_MAX_SIZE
+    size = math.sqrt((width - BULLET_MARGIN) * height / (TEXT_DENSITY * length))
+    return round(min(ENERGY_TEXT_MAX_SIZE, max(ENERGY_TEXT_MIN_SIZE, size)), 2)
+
+
+def build_energy_text(record, box, paragraph_count, run_counts):
+    """Описание энергосектора справа: абзацы буллитами, ссылка на глаголе.
+
+    Текст кладётся только в те абзацы шаблона, где есть прогоны: пустые
+    абзацы служат отбивкой, и вставить в них нечего. Если абзацев в данных
+    больше, чем таких мест, хвост дописывается в последний — иначе часть
+    текста молча пропала бы.
+    """
+    raw = record.get('el_text')
+    if is_missing(raw):
+        return {ENERGY_TEXT_ID: [[] for _ in range(paragraph_count)]}
+
+    parts = [part.strip() for part in str(raw).split('\n') if part.strip()]
+    places = [index for index, count in enumerate(run_counts) if count]
+    if len(parts) > len(places):
+        head, tail = parts[:len(places)], parts[len(places):]
+        head[-1] = ' '.join([head[-1], *tail])
+        parts = head
+
+    size = energy_font_size(parts, box)
+    paragraphs = [[] for _ in range(paragraph_count)]
+    for order, (index, part) in enumerate(zip(places, parts)):
+        # ссылка ведёт на страновую страницу Africa Energy Portal и стоит
+        # на первом глаголе, как в тезисах под графиком роста
+        runs = (
+            linked_first_verb(part, record.get('el_text_link'))
+            if order == 0 else [part]
+        )
+        paragraphs[index] = {
+            'runs': style_runs(runs, size),
+            # подпись источника идёт последней и маркером не выделяется
+            'bullet': None if part.startswith('Источник') else BULLET_CHAR,
+            'marginLeft': BULLET_MARGIN,
+        }
+
+    return {ENERGY_TEXT_ID: paragraphs}
 
 
 def build_growth_bullets(record):
@@ -538,47 +764,109 @@ def build_debt_caption(record):
     return {DEBT_CAPTION_ID: [[уровень], ['Риск невыплаты - ', риск]]}
 
 
-def build_trade_chart(record):
-    """Экспорт и импорт по крупнейшим торговым партнёрам, млн долл. США."""
-    def имя(number):
-        value = record.get(f'top_{number}_country')
-        if is_missing(value):
-            value = record.get(TRADE_COUNTRY_ALIASES.get(number, ''))
-        return None if is_missing(value) else str(value).strip()
+def trade_partner_colors(record, palette):
+    """Цвет за страной, а не за позицией ряда.
 
-    def число(column):
-        value = record.get(column)
-        if is_missing(value):
-            return None
-        try:
-            return round(float(value), 3)
-        except (TypeError, ValueError):
-            return None
+    Списки партнёров у импорта и экспорта расходятся (у Мадагаскара в
+    экспорте нет Индии), и при раскраске по позиции Китай на одном графике
+    оказывался бы одного цвета, а на другом — другого. Порядок рядов при
+    этом остаётся табличным: меняется только заливка.
+    """
+    colors, free = {}, list(palette)
+    for side in ('import', 'export'):
+        for number in range(1, TRADE_FLOW_PARTNERS + 1):
+            raw = record.get(f'{side}_p{number}')
+            if is_missing(raw):
+                continue
+            name = str(raw).strip()
+            if name in colors or not free:
+                continue
+            colors[name] = free.pop(0)
+    return colors
 
-    categories, exports, imports = [], [], []
-    for number in range(TRADE_PARTNERS, 0, -1):
-        name = имя(number)
-        if not name:
+
+def build_trade_flow(record, side, partner_colors, others_color, partners):
+    """Импорт или экспорт по товарным группам: доли партнёров в группе.
+
+    Колонки таблицы: `{side}_p1..p5` — партнёры (ряды), `{side}_c1..c10` —
+    товарные группы (категории), `{side}_cN_pM` — доля партнёра в группе,
+    `{side}_cN_other` — все остальные, `{side}_cN_total` — объём группы
+    в млн долл. Доли по группе нормируются: в таблице импорт лежит долями,
+    а экспорт процентами, и общий знаменатель убирает это расхождение.
+    """
+    names = []
+    for number in range(1, TRADE_FLOW_PARTNERS + 1):
+        raw = record.get(f'{side}_p{number}')
+        names.append(None if is_missing(raw) else str(raw).strip())
+
+    # партнёров в шаблоне может быть меньше, чем в таблице: лишние уходят
+    # в «Прочие», иначе ряд было бы некуда положить
+    shown = [name for name in names[:max(partners - 1, 0)] if name]
+    categories, values, totals = [], [[] for _ in shown], []
+    others = []
+
+    for group in range(1, TRADE_GROUPS + 1):
+        title = record.get(f'{side}_c{group}')
+        if is_missing(title):
             continue
-        categories.append(name)
-        exports.append(число(f'top_{number}_export'))
-        imports.append(число(f'top_{number}_import'))
+        shares = []
+        for number in range(1, TRADE_FLOW_PARTNERS + 1):
+            raw = record.get(f'{side}_c{group}_p{number}')
+            try:
+                shares.append(0.0 if is_missing(raw) else float(raw))
+            except (TypeError, ValueError):
+                shares.append(0.0)
+        rest_raw = record.get(f'{side}_c{group}_other')
+        try:
+            rest = 0.0 if is_missing(rest_raw) else float(rest_raw)
+        except (TypeError, ValueError):
+            rest = 0.0
+
+        total = sum(shares) + rest
+        if not total:
+            continue
+        categories.append(str(title).strip())
+        for position, _ in enumerate(shown):
+            values[position].append(round(shares[position] / total, 6))
+        # партнёры, для которых в шаблоне нет ряда, считаются прочими
+        rest += sum(shares[len(shown):])
+        others.append(round(rest / total, 6))
+
+        volume = record.get(f'{side}_c{group}_total')
+        totals.append(None if is_missing(volume) else float(volume))
 
     if not categories:
-        return None
+        return None, None
 
-    # «Другие» отложены первыми: у горизонтальной диаграммы это нижняя полоса
-    categories.insert(0, 'Другие')
-    exports.insert(0, число('others_export'))
-    imports.insert(0, число('others_import'))
+    # у горизонтального стека PowerPoint откладывает категории снизу вверх
+    categories.reverse()
+    for row in values:
+        row.reverse()
+    others.reverse()
 
-    return {
-        'categories': categories,
-        'series': [
-            {'name': 'Экспорт', 'values': exports},
-            {'name': 'Импорт', 'values': imports},
-        ],
-    }
+    series = [
+        {'name': name, 'values': row, 'color': partner_colors.get(name)}
+        for name, row in zip(shown, values)
+    ]
+    series.append({
+        'name': TRADE_OTHERS,
+        'values': others,
+        'color': others_color,
+    })
+
+    chart = {'categories': categories, 'series': series}
+    # Колонка объёмов справа читается сверху вниз, а категории после разворота
+    # идут снизу вверх — поэтому числа остаются в исходном порядке таблицы,
+    # от крупнейшей группы к мелкой.
+    numbers = [[format_trade_total(value)] for value in totals]
+    return chart, numbers
+
+
+def format_trade_total(value):
+    """Объём товарной группы: млн долл. США целыми, как в шаблоне."""
+    if value is None:
+        return ''
+    return f'{decimal.Decimal(str(value)).quantize(decimal.Decimal(1), rounding=decimal.ROUND_HALF_UP):f}'
 
 
 def build_resources(record):
@@ -616,6 +904,9 @@ def build_resources(record):
         chart = {
             'categories': list(reversed(названия)),
             'series': [{'name': 'Share in %', 'values': list(reversed(доли))}],
+            # ось целыми процентами: шаблонный формат 0.0% оставляем только
+            # подписям полос («4,9%»), деления оси читаются как «0% … 7%»
+            'valNumFmt': '0%',
         }
 
     text = {}
@@ -626,6 +917,121 @@ def build_resources(record):
         text[ident] = [['']]
 
     return chart, text
+
+
+def color_luminance(color):
+    """Относительная яркость цвета (sRGB), 0 — чёрный, 1 — белый."""
+    value = str(color or '').lstrip('#')
+    if len(value) < 6:
+        return 0.0
+    channels = []
+    for offset in (0, 2, 4):
+        part = int(value[offset:offset + 2], 16) / 255
+        channels.append(
+            part / 12.92 if part <= 0.03928 else ((part + 0.055) / 1.055) ** 2.4
+        )
+    return 0.2126 * channels[0] + 0.7152 * channels[1] + 0.0722 * channels[2]
+
+
+def _rgb(color):
+    value = str(color).lstrip('#')
+    return tuple(int(value[offset:offset + 2], 16) for offset in (0, 2, 4))
+
+
+def _mix(first, second, weight):
+    """Промежуточный оттенок между двумя цветами шкалы."""
+    left, right = _rgb(first), _rgb(second)
+    return '#%02X%02X%02X' % tuple(
+        round(a + (b - a) * weight) for a, b in zip(left, right)
+    )
+
+
+# Ступени шкалы генерации: из палитры листа берём синие оттенки (у серых
+# синий канал почти равен красному) и отбрасываем те, что по яркости
+# сливаются с предыдущей ступенью.
+RAMP_MIN_BLUE = 30      # насколько синий канал должен превышать красный
+RAMP_MIN_STEP = 0.008   # минимальная разница яркости между ступенями
+
+
+def generation_scale(palette):
+    """Шкала оттенков листа от тёмного к светлому."""
+    blues = sorted(
+        (color for color in palette
+         if color and _rgb(color)[2] - _rgb(color)[0] >= RAMP_MIN_BLUE),
+        key=color_luminance,
+    )
+    scale = []
+    for color in blues:
+        if not scale or color_luminance(color) - color_luminance(scale[-1]) >= RAMP_MIN_STEP:
+            scale.append(color)
+    return scale
+
+
+def generation_ramp(palette, count):
+    """Оттенки для полосы генерации — от тёмного к светлому.
+
+    В шаблоне ряды раскрашены по источникам, и у страны с другим их набором
+    полоса выходила пёстрой. Берём ту же палитру листа, выстраиваем её по
+    яркости и раздаём ненулевым источникам с равным шагом: первый сегмент
+    самый тёмный, последний самый светлый — как на листе Мадагаскара,
+    с которого снят шаблон (у него пять источников и пять ступеней шкалы).
+    Источников бывает больше, чем ступеней, — тогда между соседними
+    ступенями берутся промежуточные оттенки, иначе сегменты сливались бы.
+    """
+    scale = generation_scale(palette)
+    if not scale or count <= 0:
+        return []
+    if count == 1:
+        return [scale[0]]
+
+    step = (len(scale) - 1) / (count - 1)
+    ramp = []
+    for index in range(count):
+        position = index * step
+        low = min(int(position), len(scale) - 1)
+        high = min(low + 1, len(scale) - 1)
+        weight = position - low
+        ramp.append(scale[low] if weight < 1e-6 else _mix(scale[low], scale[high], weight))
+    return ramp
+
+
+def build_generation(record, country_name, colors):
+    """Структура генерации электроэнергии: доли источников в сумме 100%.
+
+    Значения в таблице уже лежат долями (0.37 → «37%» форматом 0%).
+    Нулевые и пустые источники не попадают ни в график, ни в легенду.
+    Доли нормируются: в таблице они сходятся с точностью до 1e-5, и лишняя
+    стотысячная выносила шкалу за шаблонные 100% — на целые деления оси
+    в PowerPoint это давало 120%.
+    """
+    shares = []
+    for index, column in enumerate(GENERATION_SOURCES):
+        raw = record.get(column)
+        if is_missing(raw):
+            continue
+        try:
+            value = float(raw)
+        except (TypeError, ValueError):
+            continue
+        if value <= 0:
+            continue
+        shares.append((column, value))
+
+    total = sum(value for _, value in shares)
+    if not shares or not total:
+        return None
+
+    ramp = generation_ramp(colors, len(shares))
+    series = [
+        {
+            'name': column,
+            'values': [round(value / total, 6)],
+            'color': ramp[index] if index < len(ramp) else None,
+        }
+        for index, (column, value) in enumerate(shares)
+    ]
+    # единственная категория не показывается (ось категорий скрыта)
+    return {'categories': [country_name], 'series': series}
 
 
 def build_treemap(record):
@@ -660,6 +1066,21 @@ def main():
 
     table = read_table()
     runs = first_paragraph_runs()
+    energy_box, energy_paragraphs, energy_runs = energy_text_geometry()
+    generation_colors = chart_series_colors(GENERATION_CHART_ID)
+    # у графиков торговли своё число рядов: экспорт в шаблоне на один ряд
+    # короче импорта, и лишний партнёр уходит в «Прочие»
+    # Палитра партнёров берётся у графика импорта — там рядов больше;
+    # пятый цвет заменён на светлый по просьбе к вёрстке листа.
+    import_colors = chart_series_colors(TRADE_CHARTS['import'][0])
+    trade_palette = import_colors[:TRADE_FLOW_PARTNERS]
+    if len(trade_palette) > 4:
+        trade_palette[4] = TRADE_FIFTH_COLOR
+    trade_others_color = import_colors[-1] if import_colors else None
+    trade_rows = {
+        side: len(chart_series_colors(chart_id))
+        for side, (chart_id, _) in TRADE_CHARTS.items()
+    }
     with open(LIST, encoding='utf-8') as f:
         countries = json.load(f)
 
@@ -708,12 +1129,42 @@ def main():
         if treemap and not treemap['empty']:
             text.update(TREEMAP_TEXT)
         text.update(build_header(record or {}, runs))
+        text.update(build_energy(record or {}, runs))
+        text.update(build_energy_text(
+            record or {}, energy_box, energy_paragraphs, energy_runs
+        ))
         text.update(build_growth_bullets(record or {}))
         text.update(build_debt_caption(record or {}))
+        text.update(DEBT_NOTE)
         charts[DEBT_TREEMAP_ID] = build_debt_treemap(record or {})
-        trade = build_trade_chart(record or {})
-        if trade:
-            charts[TRADE_CHART_ID] = trade
+
+        # прежний график торговли убран из шаблона — ключ не должен пережить
+        # перегенерацию, иначе останется висеть в файле страны
+        charts.pop(TRADE_LEGACY_CHART_ID, None)
+        for side, (chart_id, totals_id) in TRADE_CHARTS.items():
+            flow, numbers = build_trade_flow(
+                record or {}, side,
+                trade_partner_colors(record or {}, trade_palette),
+                trade_others_color, trade_rows[side],
+            )
+            if flow:
+                charts[chart_id] = flow
+                text[totals_id] = numbers
+            else:
+                charts.pop(chart_id, None)
+                text.pop(totals_id, None)
+        # подписи над графиками появляются только вместе с самими графиками
+        for ident, title in TRADE_TITLES.items():
+            text.pop(ident, None)
+        if any(charts.get(chart_id) for chart_id, _ in TRADE_CHARTS.values()):
+            text.update({ident: [[title]] for ident, title in TRADE_TITLES.items()})
+        generation = build_generation(
+            record or {}, country['name'], generation_colors
+        )
+        if generation:
+            charts[GENERATION_CHART_ID] = generation
+        else:
+            charts.pop(GENERATION_CHART_ID, None)
         resources_chart, resources_text = build_resources(record or {})
         text.update(resources_text)
         if resources_chart:

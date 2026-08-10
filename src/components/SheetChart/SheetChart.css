@@ -61,3 +61,35 @@
   min-width: 0;
   white-space: pre-line;
 }
+
+/* Горизонтальная диаграмма с легендой-оверлеем в верхней части рамки. */
+.sheet-chart__bar-wrap {
+  position: relative;
+}
+
+.sheet-chart__bar-legend-overlay {
+  position: absolute;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  font-family: Arial, sans-serif;
+  /* строки должны умещаться в шаблонный бокс легенды */
+  line-height: 1.2;
+  pointer-events: none;
+}
+
+/* пункты идут подряд или колонками одинаковой ширины — как в PowerPoint */
+.sheet-chart__bar-legend-item {
+  flex: 0 0 var(--legend-basis, 33.33%);
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.sheet-chart__bar-legend-item i {
+  flex: none;
+  width: 0.75em;
+  height: 0.75em;
+}

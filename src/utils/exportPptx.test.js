@@ -2,10 +2,12 @@ import fs from 'fs';
 import path from 'path';
 import JSZip from 'jszip';
 import bindings from '../data/bindings';
+import layout from '../data/sheet/layout.json';
 import kenya from '../data/countries/KEN.json';
 import { buildContent } from './content';
 import { exportSheet } from './exportPptx';
 import {
+  labelColorOn,
   layoutTreemap,
   treemapCellPresentation,
 } from './sheetChart';
@@ -19,6 +21,19 @@ const R = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships';
 const EMU_PER_PX = 9525;
 
 const xml = (value) => new DOMParser().parseFromString(value, 'application/xml');
+
+// Часть диаграммы ищем по содержимому: PowerPoint перенумеровывает
+// chartN.xml при каждой правке шаблона, и номера в тестах сразу устаревают.
+const findChartPart = async (zip, needle) => {
+  const names = Object.keys(zip.files)
+    .filter((name) => /^ppt\/charts\/chart\d+\.xml$/.test(name));
+  for (const name of names) {
+    // eslint-disable-next-line no-await-in-loop
+    const content = await zip.file(name).async('string');
+    if (content.includes(needle)) return name;
+  }
+  throw new Error(`нет части с «${needle}»`);
+};
 
 const blobToArrayBuffer = (blob) => new Promise((resolve, reject) => {
   const reader = new FileReader();
@@ -72,7 +87,9 @@ test('exports all country points, matching axis and an internal workbook', async
     '/sheet/template.pptx'
   );
   const zip = await JSZip.loadAsync(await blobToArrayBuffer(blob));
-  const chart = xml(await zip.file('ppt/charts/chart2.xml').async('string'));
+  const chartPath = await findChartPart(zip, 'Темпы роста ВВП (факт)');
+  const chartBase = chartPath.split('/').pop().replace('.xml', '');
+  const chart = xml(await zip.file(chartPath).async('string'));
   const series = Array.from(chart.getElementsByTagNameNS(C, 'ser'));
   const legend = chart.getElementsByTagNameNS(C, 'legend')[0];
   const manualLegendLayout = legend
@@ -94,14 +111,14 @@ test('exports all country points, matching axis and an internal workbook', async
   expect(Number(valueAxis.getElementsByTagNameNS(C, 'max')[0].getAttribute('val'))).toBe(0.08);
   expect(Number(valueAxis.getElementsByTagNameNS(C, 'majorUnit')[0].getAttribute('val'))).toBe(0.01);
 
-  const rels = xml(await zip.file('ppt/charts/_rels/chart2.xml.rels').async('string'));
+  const rels = xml(await zip.file(`ppt/charts/_rels/${chartBase}.xml.rels`).async('string'));
   const relationship = Array.from(rels.getElementsByTagName('Relationship'))
     .find((node) => node.getAttribute('Id') === 'rId3');
   expect(relationship.getAttribute('Type')).toMatch(/\/package$/);
-  expect(relationship.getAttribute('Target')).toBe('../embeddings/chart2_data.xlsx');
+  expect(relationship.getAttribute('Target')).toBe(`../embeddings/${chartBase}_data.xlsx`);
 
   const workbook = await JSZip.loadAsync(
-    await zip.file('ppt/embeddings/chart2_data.xlsx').async('arraybuffer')
+    await zip.file(`ppt/embeddings/${chartBase}_data.xlsx`).async('arraybuffer')
   );
   const sheet = xml(await workbook.file('xl/worksheets/sheet1.xml').async('string'));
   const cells = Array.from(sheet.getElementsByTagNameNS(X, 'c'));
@@ -114,11 +131,15 @@ test('exports all country points, matching axis and an internal workbook', async
   expect(valueByAddress.C8).toBe('0.04743');
   expect(valueByAddress.D11).toBe('0.05');
 
-  const slide = xml(await zip.file('ppt/slides/slide1.xml').async('string'));
+  const slideXml = await zip.file('ppt/slides/slide1.xml').async('string');
+  const slide = xml(slideXml);
   expect(shapeText(slide, 'TextBox 3616')).toBe('КЕНИЯ: ');
   expect(shapeText(slide, 'TextBox 3646')).toBe('3,2');
-  expect(shapeText(slide, 'TextBox 3654')).toBe('41/55');
-  expect(shapeText(slide, 'TextBox 3639')).toBe('7/55');
+  expect(shapeText(slide, 'TextBox 3654')).toBe('41/54');
+  expect(shapeText(slide, 'TextBox 3639')).toBe('7/54');
+  // знаменатель мест и подпись под шапкой считают одни и те же страны
+  expect(slideXml).toContain('X/54 – ');
+  expect(slideXml).not.toContain('/55');
   expect(shapeText(slide, 'TextBox 31')).toBe('4,0');
   expect(shapeText(slide, 'TextBox 33')).toBe('2024 г.');
   expect(shapeText(slide, 'TextBox 24')).toBe('-6%');
@@ -151,7 +172,17 @@ test('exports all country points, matching axis and an internal workbook', async
     'https://www.afdb.org/en/countries-east-africa-kenya/kenya-economic-outlook'
   );
 
-  const exportedMap = await zip.file('ppt/media/image11.png').async('uint8array');
+  // Картинку ищем по связи фигуры: при правке шаблона PowerPoint
+  // перенумеровывает media, и путь в тесте сразу устаревает.
+  const mapShape = Array.from(slide.getElementsByTagNameNS(P, 'pic'))
+    .find((node) => node.getElementsByTagNameNS(P, 'cNvPr')[0]
+      ?.getAttribute('name') === 'Picture 9');
+  const mapId = mapShape.getElementsByTagNameNS(A, 'blip')[0].getAttributeNS(R, 'embed');
+  const mapTarget = Array.from(slideRels.getElementsByTagName('Relationship'))
+    .find((node) => node.getAttribute('Id') === mapId)
+    .getAttribute('Target')
+    .replace('../', 'ppt/');
+  const exportedMap = await zip.file(mapTarget).async('uint8array');
   expect(Buffer.from(exportedMap).equals(kenyaMap)).toBe(true);
 });
 
@@ -178,7 +209,7 @@ test('exports the resources chart with country commodities and ranks', async () 
   );
   const zip = await JSZip.loadAsync(await blobToArrayBuffer(blob));
 
-  const chart = xml(await zip.file('ppt/charts/chart5.xml').async('string'));
+  const chart = xml(await zip.file(await findChartPart(zip, 'Share in %')).async('string'));
   const category = chart.getElementsByTagNameNS(C, 'cat')[0];
   const labels = Array.from(category.getElementsByTagNameNS(C, 'pt'))
     .map((point) => point.getElementsByTagNameNS(C, 'v')[0].textContent);
@@ -336,4 +367,225 @@ test('exports the country treemap hierarchy, labels, colors and workbook', async
     .find((run) => run.getElementsByTagNameNS(A, 't')[0]?.textContent
       === 'Источник: Африканский банк развития');
   expect(sourceRun.getElementsByTagNameNS(A, 'rPr')[0].getAttribute('i')).toBe('1');
+});
+
+test('exports only non-zero generation sources, with own colors and labels', async () => {
+  const source = fs.readFileSync(path.join(process.cwd(), 'public', 'sheet', 'template.pptx'));
+  global.fetch = jest.fn(async () => ({
+    ok: true,
+    arrayBuffer: async () => Uint8Array.from(source),
+  }));
+
+  const kenyaForExport = {
+    ...kenya,
+    data: { code: kenya.code, name: kenya.name },
+  };
+  const content = buildContent(kenyaForExport, bindings);
+  const blob = await exportSheet(
+    {
+      ...kenyaForExport,
+      text: content.text,
+      charts: content.charts,
+      images: content.images,
+    },
+    '/sheet/template.pptx'
+  );
+  const zip = await JSZip.loadAsync(await blobToArrayBuffer(blob));
+
+  const expected = kenya.charts['p1-Chart 3'].series;
+  const chart = xml(await zip.file(await findChartPart(zip, 'Гидроэнергетика')).async('string'));
+  const series = Array.from(chart.getElementsByTagNameNS(C, 'ser'));
+  // нулевые источники (у Кении — газ и уголь) не выгружаются вовсе
+  expect(series).toHaveLength(expected.length);
+
+  series.forEach((node, index) => {
+    const name = node.getElementsByTagNameNS(C, 'tx')[0]
+      .getElementsByTagNameNS(C, 'v')[0].textContent;
+    expect(name).toBe(expected[index].name);
+    expect(points(node)).toEqual([{ index: 0, value: expected[index].values[0] }]);
+
+    // цвет закреплён за источником: при пропусках позиции рядов съезжают
+    const fill = node.getElementsByTagNameNS(C, 'spPr')[0]
+      .getElementsByTagNameNS(A, 'srgbClr')[0].getAttribute('val');
+    expect(`#${fill}`).toBe(expected[index].color);
+
+    // подпись показывается у всех рядов, кроме слишком узкого сегмента
+    const labels = node.getElementsByTagNameNS(C, 'dLbls')[0];
+    expect(labels.getElementsByTagNameNS(C, 'showVal')[0].getAttribute('val')).toBe('1');
+    const share = expected[index].values[0];
+    const hidden = Array.from(labels.getElementsByTagNameNS(C, 'dLbl'))
+      .some((label) => label.getElementsByTagNameNS(C, 'delete').length);
+    expect(hidden).toBe(share < 0.04);
+
+    // текст подписи читаем на своей заливке
+    const labelColor = labels.getElementsByTagNameNS(A, 'srgbClr')[0].getAttribute('val');
+    expect(labelColor).toBe(labelColorOn(expected[index].color).replace('#', ''));
+  });
+
+  // доли нормированы, поэтому шкала остаётся шаблонной — до 100%
+  const scaling = chart.getElementsByTagNameNS(C, 'valAx')[0]
+    .getElementsByTagNameNS(C, 'scaling')[0];
+  expect(scaling.getElementsByTagNameNS(C, 'max')[0].getAttribute('val')).toBe('1');
+  expect(expected.reduce((sum, series) => sum + series.values[0], 0)).toBeCloseTo(1, 4);
+
+  // легенда с ручной раскладкой уменьшается, чтобы влезли все названия
+  const legend = chart.getElementsByTagNameNS(C, 'legend')[0];
+  const size = Number(legend.getElementsByTagNameNS(A, 'defRPr')[0].getAttribute('sz'));
+  expect(size).toBeLessThan(700);
+  expect(legend.getElementsByTagNameNS(C, 'manualLayout')).toHaveLength(1);
+});
+
+test('exports energy tiles and the sector note with a bullet and a link', async () => {
+  const source = fs.readFileSync(path.join(process.cwd(), 'public', 'sheet', 'template.pptx'));
+  global.fetch = jest.fn(async () => ({
+    ok: true,
+    arrayBuffer: async () => Uint8Array.from(source),
+  }));
+
+  const kenyaForExport = {
+    ...kenya,
+    data: { code: kenya.code, name: kenya.name },
+  };
+  const content = buildContent(kenyaForExport, bindings);
+  const blob = await exportSheet(
+    {
+      ...kenyaForExport,
+      text: content.text,
+      charts: content.charts,
+      images: content.images,
+    },
+    '/sheet/template.pptx'
+  );
+  const zip = await JSZip.loadAsync(await blobToArrayBuffer(blob));
+  const slide = await zip.file('ppt/slides/slide1.xml').async('string');
+
+  // плитки: показатель, место среди 54 стран, год
+  expect(shapeText(xml(slide), 'TextBox 46')).toBe(kenya.text['p1-TextBox 46'][0][0]);
+  expect(shapeText(xml(slide), 'TextBox 3586')).toContain('/54');
+  expect(shapeText(xml(slide), 'TextBox 3588')).toContain('2024');
+
+  // описание сектора: маркеры, которых в шаблоне нет, и ссылка на глаголе
+  const note = Array.from(xml(slide).getElementsByTagNameNS(P, 'sp'))
+    .find((node) => node.getElementsByTagNameNS(P, 'cNvPr')[0]
+      ?.getAttribute('name') === 'TextBox 3651');
+  const paragraphs = Array.from(note.getElementsByTagNameNS(A, 'p'));
+  const filled = paragraphs.filter((paragraph) =>
+    Array.from(paragraph.getElementsByTagNameNS(A, 't'))
+      .some((node) => node.textContent.trim()));
+  const bulleted = filled.filter((paragraph) =>
+    paragraph.getElementsByTagNameNS(A, 'buChar').length);
+  // текст описания идёт буллитами, кроме подписи источника, если она есть
+  const withSource = filled.filter((paragraph) =>
+    Array.from(paragraph.getElementsByTagNameNS(A, 't'))
+      .some((node) => node.textContent.startsWith('Источник')));
+  expect(bulleted).toHaveLength(filled.length - withSource.length);
+  withSource.forEach((paragraph) => {
+    expect(paragraph.getElementsByTagNameNS(A, 'buNone')).toHaveLength(1);
+  });
+
+  const linkRun = Array.from(note.getElementsByTagNameNS(A, 'r'))
+    .find((run) => run.getElementsByTagNameNS(A, 'hlinkClick').length);
+  expect(linkRun.getElementsByTagNameNS(A, 't')[0].textContent).toBe('придерживается');
+  const properties = linkRun.getElementsByTagNameNS(A, 'rPr')[0];
+  expect(properties.getAttribute('u')).toBe('sng');
+
+  // связь слайда заводится сама: в шаблоне этой ссылки нет
+  const rels = await zip.file('ppt/slides/_rels/slide1.xml.rels').async('string');
+  const rId = linkRun.getElementsByTagNameNS(A, 'hlinkClick')[0].getAttributeNS(R, 'id');
+  expect(rels).toContain(`Id="${rId}"`);
+  expect(rels).toContain('africa-energy-portal.org/aep/country/kenya');
+});
+
+test('exports both trade flows with partner shares and group volumes', async () => {
+  const source = fs.readFileSync(path.join(process.cwd(), 'public', 'sheet', 'template.pptx'));
+  global.fetch = jest.fn(async () => ({
+    ok: true,
+    arrayBuffer: async () => Uint8Array.from(source),
+  }));
+
+  const kenyaForExport = {
+    ...kenya,
+    data: { code: kenya.code, name: kenya.name },
+  };
+  const content = buildContent(kenyaForExport, bindings);
+  const blob = await exportSheet(
+    {
+      ...kenyaForExport,
+      text: content.text,
+      charts: content.charts,
+      images: content.images,
+    },
+    '/sheet/template.pptx'
+  );
+  const zip = await JSZip.loadAsync(await blobToArrayBuffer(blob));
+
+  const flows = [
+    ['p1-Диаграмма 47', 'p1-TextBox 3625'],
+    ['p1-Диаграмма 48', 'p1-TextBox 3627'],
+  ];
+  for (const [chartId, totalsId] of flows) {
+    const expected = kenya.charts[chartId];
+    // товарные группы импорта и экспорта пересекаются, поэтому часть
+    // ищем по категории, которой нет у второго графика
+    const other = flows.find(([id]) => id !== chartId)[0];
+    const unique = expected.categories.find(
+      (name) => !kenya.charts[other].categories.includes(name)
+    );
+    // eslint-disable-next-line no-await-in-loop
+    const part = await findChartPart(zip, unique);
+    // eslint-disable-next-line no-await-in-loop
+    const chart = xml(await zip.file(part).async('string'));
+    const series = Array.from(chart.getElementsByTagNameNS(C, 'ser'));
+    expect(series).toHaveLength(expected.series.length);
+
+    // ось стопроцентного стека не выходит за 100%, как бы ни сошлись доли
+    const scaling = chart.getElementsByTagNameNS(C, 'valAx')[0]
+      .getElementsByTagNameNS(C, 'scaling')[0];
+    expect(scaling.getElementsByTagNameNS(C, 'max')[0].getAttribute('val')).toBe('1');
+
+    // доли партнёров в каждой товарной группе дают ровно 100%
+    expected.categories.forEach((_, index) => {
+      const total = expected.series.reduce((sum, one) => sum + one.values[index], 0);
+      expect(total).toBeCloseTo(1, 4);
+    });
+
+    series.forEach((node, index) => {
+      const name = node.getElementsByTagNameNS(C, 'tx')[0]
+        .getElementsByTagNameNS(C, 'v')[0].textContent;
+      expect(name).toBe(expected.series[index].name);
+
+      // пятый партнёр залит голубым с прозрачностью 20%
+      const color = expected.series[index].color;
+      if (color?.length === 9) {
+        const fill = node.getElementsByTagNameNS(C, 'spPr')[0]
+          .getElementsByTagNameNS(A, 'srgbClr')[0];
+        expect(`#${fill.getAttribute('val')}`).toBe(color.slice(0, 7));
+        const alpha = Math.round((parseInt(color.slice(7), 16) / 255) * 100000);
+        expect(fill.getElementsByTagNameNS(A, 'alpha')[0].getAttribute('val'))
+          .toBe(String(alpha));
+      }
+    });
+
+    // объёмы групп стоят справа, столько же строк, сколько полос
+    const totals = kenya.text[totalsId];
+    expect(totals).toHaveLength(expected.categories.length);
+    const slide = xml(await zip.file('ppt/slides/slide1.xml').async('string')); // eslint-disable-line no-await-in-loop
+    expect(shapeText(slide, totalsId.replace('p1-', ''))).toBe(
+      totals.map((paragraph) => paragraph[0]).join('')
+    );
+
+    // строки колонки стоят по полосам: шаг строки равен полосе графика
+    const totalsShape = Array.from(slide.getElementsByTagNameNS(P, 'sp'))
+      .find((node) => node.getElementsByTagNameNS(P, 'cNvPr')[0]
+        ?.getAttribute('name') === totalsId.replace('p1-', ''));
+    const chartElement = layout.sheets
+      .flatMap((sheet) => sheet.elements)
+      .find((element) => element.id === chartId);
+    const band = (chartElement.chart.plot.h * chartElement.box[3])
+      / expected.categories.length;
+    Array.from(totalsShape.getElementsByTagNameNS(A, 'lnSpc')).forEach((line) => {
+      expect(Number(line.getElementsByTagNameNS(A, 'spcPts')[0].getAttribute('val')))
+        .toBe(Math.round(band * 75));
+    });
+  }
 });

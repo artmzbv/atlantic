@@ -9,6 +9,7 @@
     python scripts/fill_template.py SYC --out "Сейшелы_лист.pptx"
 """
 import argparse
+import copy
 import io
 import json
 import math
@@ -71,18 +72,95 @@ RESOURCE_RANK_IDS = [
     'p1-TextBox 11#2', 'p1-TextBox 12#2', 'p1-TextBox 13',
     'p1-TextBox 14#2', 'p1-TextBox 15#2', 'p1-TextBox 16#2',
 ]
-RESOURCE_PLOT_TOP = 14   # px листа до первой полосы
-RESOURCE_PLOT_BOTTOM = 29  # px под подписи оси
+# Ручной рамки области построения у графика ресурсов нет, поэтому отступы
+# сняты с выгрузки: по ним полосы идут с шагом 17,7 px.
+RESOURCE_PLOT_TOP = 15.4   # px листа до первой полосы
+RESOURCE_PLOT_BOTTOM = 26.9  # px под подписи оси
+RESOURCE_PLOT_RIGHT = 52  # px до колонки мест справа
 
 
-def resource_chart_box():
-    """Рамка графика ресурсов из макета, в px листа."""
+def element_box(ident):
+    """Рамка объекта из макета, в px листа."""
     with open(LAYOUT, encoding='utf-8') as f:
         layout = json.load(f)
     for sheet in layout['sheets']:
         for el in sheet['elements']:
-            if el['id'] == RESOURCE_CHART_ID:
+            if el['id'] == ident:
                 return el['box']
+    return None
+
+
+def resource_chart_box():
+    """Рамка графика ресурсов из макета, в px листа."""
+    return element_box(RESOURCE_CHART_ID)
+
+
+# Колонки объёмов справа от графиков торговли: строки должны стоять
+# напротив своих полос. Совпадает с TRADE_TOTALS в constants.js.
+TRADE_TOTALS = (
+    ('p1-Диаграмма 47', 'p1-TextBox 3625'),
+    ('p1-Диаграмма 48', 'p1-TextBox 3627'),
+)
+
+
+def align_trade_totals(node, chart_id, rows):
+    """Раскладывает строки колонки объёмов по полосам графика.
+
+    Высота блока в шаблоне под число групп не подогнана, поэтому к нижним
+    полосам числа уезжают на пол-строки. Область построения графика задана
+    ручной рамкой — по ней и считается шаг строки.
+    """
+    box = element_box(chart_id)
+    plot = chart_plot(chart_id)
+    if not box or not plot or not rows:
+        return
+
+    _, chart_y, _, chart_h = box
+    band = plot.get('h', 1) * chart_h / rows
+    top = chart_y + plot.get('y', 0) * chart_h
+
+    xfrm = node.find(f'{{{P}}}spPr/{{{A}}}xfrm')
+    off = xfrm.find(f'{{{A}}}off') if xfrm is not None else None
+    ext = xfrm.find(f'{{{A}}}ext') if xfrm is not None else None
+    if off is None or ext is None:
+        return
+    off.set('y', str(round(top * EMU_PER_PX)))
+    ext.set('cy', str(round(band * rows * EMU_PER_PX)))
+
+    body = node.find(f'{{{P}}}txBody')
+    if body is None:
+        return
+    # текст прижимаем к верху: строка занимает ровно полосу
+    body_pr = body.find(f'{{{A}}}bodyPr')
+    if body_pr is not None:
+        body_pr.set('anchor', 't')
+        body_pr.set('tIns', '0')
+        body_pr.set('bIns', '0')
+    for paragraph in body.findall(f'{{{A}}}p'):
+        props = paragraph.find(f'{{{A}}}pPr')
+        if props is None:
+            props = etree.Element(f'{{{A}}}pPr')
+            paragraph.insert(0, props)
+        for tag in ('lnSpc', 'spcBef', 'spcAft'):
+            node_to_drop = props.find(f'{{{A}}}{tag}')
+            if node_to_drop is not None:
+                props.remove(node_to_drop)
+        line = etree.SubElement(props, f'{{{A}}}lnSpc')
+        etree.SubElement(line, f'{{{A}}}spcPts', val=str(round(band * 75)))
+        before = etree.SubElement(props, f'{{{A}}}spcBef')
+        etree.SubElement(before, f'{{{A}}}spcPts', val='0')
+        after = etree.SubElement(props, f'{{{A}}}spcAft')
+        etree.SubElement(after, f'{{{A}}}spcPts', val='0')
+
+
+def chart_plot(ident):
+    """Ручная рамка области построения из макета (доли рамки графика)."""
+    with open(LAYOUT, encoding='utf-8') as f:
+        layout = json.load(f)
+    for sheet in layout['sheets']:
+        for el in sheet['elements']:
+            if el['id'] == ident and el.get('chart'):
+                return el['chart'].get('plot')
     return None
 
 
@@ -669,6 +747,81 @@ def load_country(code):
     return content
 
 
+def _set_bullet(paragraph, bullet, margin_left):
+    """Маркер абзаца из контента: в шаблоне его может не быть.
+
+    Так размечается описание энергосектора — текст приходит из таблицы
+    абзацами, а буллиты к ним добавляет импорт.
+    """
+    props = paragraph.find(f'{{{A}}}pPr')
+    if props is None:
+        props = etree.Element(f'{{{A}}}pPr')
+        paragraph.insert(0, props)
+    for tag in ('buNone', 'buChar', 'buFont'):
+        node = props.find(f'{{{A}}}{tag}')
+        if node is not None:
+            props.remove(node)
+
+    if not bullet:
+        etree.SubElement(props, f'{{{A}}}buNone')
+        return
+
+    margin = int(round(float(margin_left or 0) * EMU_PER_PX))
+    props.set('marL', str(margin))
+    props.set('indent', str(-margin))
+    etree.SubElement(props, f'{{{A}}}buFont', typeface='Arial', pitchFamily='34',
+                     charset='0')
+    etree.SubElement(props, f'{{{A}}}buChar', char=str(bullet))
+
+
+def _clone_run(run):
+    """Копия прогона под лишний кусок текста: стиль берётся у соседа."""
+    clone = copy.deepcopy(run)
+    # ссылка живёт в своём прогоне, копировать её на соседний нельзя
+    props = clone.find(f'{{{A}}}rPr')
+    if props is not None:
+        for link in props.findall(f'{{{A}}}hlinkClick'):
+            props.remove(link)
+    return clone
+
+
+def _set_run_style(run, replacement):
+    """Подчёркивание и цвет прогона из контента: у ссылки на глаголе их
+    в шаблоне нет, а на листе ссылки подчёркнуты и выделены цветом."""
+    underline = replacement.get('u')
+    color = replacement.get('color')
+    if underline is None and color is None:
+        return
+    props = run.find(f'{{{A}}}rPr')
+    if props is None:
+        props = etree.Element(f'{{{A}}}rPr', lang='ru-RU', dirty='0')
+        run.insert(0, props)
+    if underline is not None:
+        props.set('u', 'sng' if underline else 'none')
+    if color:
+        for fill in props.findall(f'{{{A}}}solidFill'):
+            props.remove(fill)
+        fill = etree.Element(f'{{{A}}}solidFill')
+        etree.SubElement(fill, f'{{{A}}}srgbClr',
+                         val=str(color).replace('#', '').upper())
+        # заливка идёт перед шрифтами и ссылкой
+        props.insert(0, fill)
+
+
+def _set_hyperlink(run, href, slide):
+    """Ссылка на прогоне: в шаблоне её может не быть, тогда создаём."""
+    props = run.find(f'{{{A}}}rPr')
+    if props is None:
+        props = etree.Element(f'{{{A}}}rPr', lang='ru-RU', dirty='0')
+        run.insert(0, props)
+    hyperlink = props.find(f'{{{A}}}hlinkClick')
+    if hyperlink is None:
+        # hlinkClick идёт последним среди свойств прогона
+        hyperlink = etree.SubElement(props, f'{{{A}}}hlinkClick')
+    rid = slide.part.relate_to(str(href), RT.HYPERLINK, is_external=True)
+    hyperlink.set(f'{{{R}}}id', rid)
+
+
 def set_paragraphs(tx_body, paragraphs, slide):
     """Замена текста по абзацам и прогонам. Стили прогонов сохраняются.
 
@@ -683,6 +836,16 @@ def set_paragraphs(tx_body, paragraphs, slide):
                 if el.tag in (f'{{{A}}}r', f'{{{A}}}fld')
                 and el.find(f'{{{A}}}t') is not None]
         texts = paragraphs[index]
+        if isinstance(texts, dict):
+            _set_bullet(paragraph, texts.get('bullet'), texts.get('marginLeft'))
+            texts = texts.get('runs') or []
+
+        # текста больше, чем прогонов в шаблоне: дописываем копии последнего,
+        # иначе хвост абзаца молча потерялся бы в выгрузке
+        while runs and len(runs) < len(texts):
+            clone = _clone_run(runs[-1])
+            runs[-1].addnext(clone)
+            runs.append(clone)
         for run_index, run in enumerate(runs):
             node = run.find(f'{{{A}}}t')
             if run_index < len(texts):
@@ -695,18 +858,10 @@ def set_paragraphs(tx_body, paragraphs, slide):
                         if run_props is not None:
                             # content/layout хранит px при 96 dpi; OOXML — 1/100 pt
                             run_props.set('sz', str(round(float(size) * 75)))
+                    _set_run_style(run, replacement)
                     href = replacement.get('href')
                     if href:
-                        run_props = run.find(f'{{{A}}}rPr')
-                        hyperlink = (
-                            run_props.find(f'{{{A}}}hlinkClick')
-                            if run_props is not None else None
-                        )
-                        if hyperlink is not None:
-                            rid = slide.part.relate_to(
-                                str(href), RT.HYPERLINK, is_external=True
-                            )
-                            hyperlink.set(f'{{{R}}}id', rid)
+                        _set_hyperlink(run, href, slide)
                 else:
                     node.text = str(replacement)
             else:
@@ -761,7 +916,7 @@ def _pick_step(value_range):
     return nice * magnitude
 
 
-def _nice_scale(values, axis):
+def _nice_scale(values, axis, headroom=False):
     numbers = [
         value for value in values
         if isinstance(value, (int, float))
@@ -777,17 +932,33 @@ def _nice_scale(values, axis):
         return None
 
     step = axis.get('val_unit') or _pick_step(data_max - data_min)
+    # Границу шаблона держим с допуском: доли структуры генерации сходятся
+    # в 100% лишь до пятого знака, и лишняя стотысячная поднимала ось до 120%.
+    slack = abs(axis.get('val_max') or axis.get('val_min') or data_max or 1) * 1e-4
     pinned_max = axis.get('val_max')
-    if pinned_max is None or pinned_max < data_max:
+    if pinned_max is None or pinned_max < data_max - slack:
         pinned_max = None
     pinned_min = axis.get('val_min')
-    if pinned_min is None or pinned_min > data_min:
+    if pinned_min is None or pinned_min > data_min + slack:
         pinned_min = None
 
     maximum = pinned_max if pinned_max is not None \
         else math.ceil(data_max / step) * step
     minimum = pinned_min if pinned_min is not None \
         else math.floor(data_min / step) * step
+
+    # Запас справа для подписи за краем полосы. headroom — доля ширины
+    # области построения, которую занимает подпись: шкала растягивается,
+    # пока полоса не перестанет доходить до этой зоны. Так «4,9%» даёт ось
+    # до 6%, а «83,0%» — до 100%, и подпись не налезает на колонку мест.
+    # Правило то же, что в niceScale (src/utils/sheetChart.js).
+    if headroom and pinned_max is None:
+        reserve = headroom if isinstance(headroom, float) else 0.45 * step / maximum
+        for _ in range(4):
+            if data_max <= maximum * (1 - reserve):
+                break
+            maximum += step
+
     return minimum, maximum, step
 
 
@@ -834,23 +1005,118 @@ def _set_numeric_attr(parent, name, value):
     node.set('val', f'{value:.12g}')
 
 
-def _set_value_axis_scale(root, data):
+# Область построения графика ресурсов: слева подписи ресурсов, справа —
+# колонка мест. Без явной рамки PowerPoint растягивает полосы почти на всю
+# ширину блока, и подпись доли наезжает на место.
+RESOURCE_PLOT_LEFT = 0.24  # доля рамки под подписи ресурсов
+
+
+def _set_resource_plot_area(root, box):
+    """Фиксирует рамку области построения у графика ресурсов."""
+    plot = root.find(f'.//{{{C}}}plotArea')
+    if plot is None or not box:
+        return
+    _, _, width, height = box
+    layout = plot.find(f'{{{C}}}layout')
+    if layout is None:
+        layout = etree.Element(f'{{{C}}}layout')
+        plot.insert(0, layout)
+    for node in list(layout):
+        layout.remove(node)
+
+    manual = etree.SubElement(layout, f'{{{C}}}manualLayout')
+    etree.SubElement(manual, f'{{{C}}}layoutTarget', val='inner')
+    etree.SubElement(manual, f'{{{C}}}xMode', val='edge')
+    etree.SubElement(manual, f'{{{C}}}yMode', val='edge')
+    values = {
+        'x': RESOURCE_PLOT_LEFT,
+        'y': RESOURCE_PLOT_TOP / height,
+        'w': (width * (1 - RESOURCE_PLOT_LEFT) - RESOURCE_PLOT_RIGHT) / width,
+        'h': (height - RESOURCE_PLOT_TOP - RESOURCE_PLOT_BOTTOM) / height,
+    }
+    for name, value in values.items():
+        etree.SubElement(manual, f'{{{C}}}{name}', val=f'{value:.6f}')
+
+
+def _label_reserve(root, data, box):
+    """Доля области построения под подпись за краем полосы.
+
+    Ширина области у графика ресурсов известна: слева подписи категорий,
+    справа — колонка мест. Копия labelReserve из SheetChart.jsx.
+    """
+    if not box:
+        return 0.2
+    plot_width = box[2] - _category_width(data, box[2]) - RESOURCE_PLOT_RIGHT
+    if plot_width <= 0:
+        return 0.2
+    number_format = root.find(f'.//{{{C}}}valAx/{{{C}}}numFmt')
+    format_code = number_format.get('formatCode') if number_format is not None else ''
+    font_px = 8.0
+    font = root.find(f'.//{{{C}}}dLbls//{{{A}}}defRPr')
+    if font is not None and font.get('sz'):
+        font_px = float(font.get('sz')) / PX_PER_FONT_UNIT
+    longest = max(
+        (_label_width(value, format_code, font_px)
+         for series in (data.get('series') or [])
+         for value in (series.get('values') or [])
+         if not _is_missing(value)),
+        default=0,
+    )
+    return min((longest + 6) / plot_width, 0.4)
+
+
+def _category_width(data, width):
+    """Сколько занимают подписи категорий — как в веб-версии."""
+    longest = max(
+        (len(str(name)) for name in (data.get('categories') or [])), default=0
+    )
+    return min(width * 0.45, LEGEND_GLYPH * 9.33 * longest + 10)
+
+
+def _set_value_axis_scale(root, data, box=None):
     values = _chart_scale_values(root, data)
+    # подписи за краем горизонтальной полосы просят запас шкалы —
+    # правило то же, что в веб-отрисовке и браузерном экспорте
+    bar_dir = root.find(f'.//{{{C}}}barDir')
+    grouping = root.find(f'.//{{{C}}}grouping')
+    outside_labels = (
+        bar_dir is not None and bar_dir.get('val') == 'bar'
+        and (grouping is None or grouping.get('val') != 'stacked')
+        and any(node.get('val') == 'outEnd'
+                for node in root.iter(f'{{{C}}}dLblPos'))
+    )
+    reserve = _label_reserve(root, data, box) if outside_labels else False
     for axis in root.iter(f'{{{C}}}valAx'):
         scaling = axis.find(f'{{{C}}}scaling')
         if scaling is None:
             continue
+        # У стопроцентного стека шкала по определению 0–100%: в шаблоне
+        # граница не задана, и лишняя миллионная от округления долей
+        # уводила ось на 120%.
+        percent = grouping is not None and grouping.get('val') == 'percentStacked'
         scale = _nice_scale(values, {
-            'val_min': _numeric_attr(scaling, 'min'),
-            'val_max': _numeric_attr(scaling, 'max'),
+            'val_min': 0 if percent else _numeric_attr(scaling, 'min'),
+            'val_max': 1 if percent else _numeric_attr(scaling, 'max'),
             'val_unit': _numeric_attr(axis, 'majorUnit'),
-        })
+        }, headroom=reserve)
         if scale is None:
             continue
         minimum, maximum, step = scale
         _set_numeric_attr(scaling, 'min', minimum)
         _set_numeric_attr(scaling, 'max', maximum)
         _set_numeric_attr(axis, 'majorUnit', step)
+
+        # страна может переопределить формат делений оси (ресурсы: «0%»)
+        val_fmt = data.get('valNumFmt')
+        if val_fmt:
+            number_format = axis.find(f'{{{C}}}numFmt')
+            if number_format is None:
+                number_format = etree.Element(f'{{{C}}}numFmt')
+                tick = axis.find(f'{{{C}}}majorTickMark')
+                index = list(axis).index(tick) if tick is not None else len(axis)
+                axis.insert(index, number_format)
+            number_format.set('formatCode', val_fmt)
+            number_format.set('sourceLinked', '0')
 
 
 def _is_missing(value):
@@ -923,6 +1189,70 @@ def _upsert_label_delete(labels, index):
     deleted.set('val', '1')
 
 
+def _label_color_on(fill):
+    """Цвет подписи внутри сегмента: на тёмной заливке белый, на светлой
+    чёрный. Копия labelColorOn из src/utils/sheetChart.js."""
+    hex_color = str(fill or '').replace('#', '')
+    if len(hex_color) != 6:
+        return None
+
+    def channel(offset):
+        value = int(hex_color[offset:offset + 2], 16) / 255
+        return value / 12.92 if value <= 0.03928 \
+            else ((value + 0.055) / 1.055) ** 2.4
+
+    luminance = (
+        0.2126 * channel(0) + 0.7152 * channel(2) + 0.0722 * channel(4)
+    )
+    return '000000' if luminance > 0.4 else 'FFFFFF'
+
+
+def _rebuild_series_labels(series_nodes, data, shifted):
+    """Подписи для рядов, подставленных из данных страны.
+
+    В шаблоне показ подписей расставлен по рядам руками: у нулевых
+    источников их нет, у остальных цвет текста подобран под заливку.
+    Стоит составу рядов измениться (нулевые источники выпадают), как эта
+    разметка начинает относиться к чужим рядам — часть значений пропадает
+    с полосы. Поэтому подписи берутся у первого ряда шаблона, где они
+    включены, а цвет считается от заливки, как в веб-версии.
+    """
+    if not shifted:
+        return
+
+    series_data = data.get('series') or []
+    source = next((
+        ser.find(f'{{{C}}}dLbls') for ser in series_nodes
+        if ser.find(f'{{{C}}}dLbls') is not None
+        and _labels_enabled(ser.find(f'{{{C}}}dLbls'))
+    ), None)
+    if source is None:
+        return
+
+    for ser, next_series in zip(series_nodes, series_data):
+        color = _label_color_on(next_series.get('color'))
+        if color is None:
+            continue
+        labels = ser.find(f'{{{C}}}dLbls')
+        if labels is not None:
+            ser.remove(labels)
+        labels = copy.deepcopy(source)
+        for point in labels.findall(f'{{{C}}}dLbl'):
+            labels.remove(point)
+        # цвет текста в шаблоне схемный (bg1 — белый, tx1 — чёрный),
+        # поэтому заливка заменяется целиком
+        for fill in labels.findall(f'{{{C}}}txPr//{{{A}}}solidFill'):
+            for node in list(fill):
+                fill.remove(node)
+            etree.SubElement(fill, f'{{{A}}}srgbClr', val=color)
+        anchor = ser.find(f'{{{C}}}cat')
+        if anchor is None:
+            anchor = ser.find(f'{{{C}}}val')
+        ser.insert(
+            ser.index(anchor) if anchor is not None else len(ser), labels
+        )
+
+
 def _sync_data_labels(root, series_nodes, data):
     axis_format = root.find(f'.//{{{C}}}valAx/{{{C}}}numFmt')
     axis_format = None if axis_format is None \
@@ -953,6 +1283,12 @@ def _sync_data_labels(root, series_nodes, data):
             else axis_format
         )
 
+        # Одинаковые значения гасятся только у линий: там подписи стоят в
+        # одной точке (стык факта и прогноза). В стеке равные доли лежат
+        # на разных сегментах, и убирать вторую нельзя.
+        if root.find(f'.//{{{C}}}lineChart') is None:
+            continue
+
         values = data_series[series_index].get('values') or []
         for index, value in enumerate(values):
             if _is_missing(value):
@@ -968,11 +1304,148 @@ def _sync_data_labels(root, series_nodes, data):
                 _upsert_label_delete(labels, index)
 
 
-def _sync_chart_layout(root):
+# Маркер с отступами занимает у PowerPoint около 2,2 кегля — снято с
+# выгрузки: при меньшей оценке шестой партнёр не влезал в легенду.
+LEGEND_MARKER = 2.2
+LEGEND_GLYPH = 0.53  # средняя ширина знака Arial в долях кегля
+LEGEND_LINE_HEIGHT = 1.5  # строка легенды в PowerPoint выше кегля
+LEGEND_MIN_SIZE = 4.0  # мельче легенда нечитаема даже на A3
+PX_PER_FONT_UNIT = 75  # sz="700" в XML — это 9.33 px листа
+
+
+def _legend_font_size(names, box_w, box_h, font_px):
+    """Кегль легенды, при котором в бокс влезают все пункты.
+
+    Копия legendLayout из src/utils/sheetChart.js: PowerPoint кладёт пункты
+    подряд и переносит строку по факту, поэтому считается суммарная ширина,
+    а не колонка по самому длинному названию. Иначе шесть коротких названий
+    партнёров зря разъезжались бы на две строки.
+    """
+    if not names or not box_w or not box_h:
+        return font_px
+
+    widths = [
+        (LEGEND_MARKER + LEGEND_GLYPH * len(str(name))) * font_px for name in names
+    ]
+    total, longest = sum(widths), max(widths)
+    size = font_px
+    while size >= LEGEND_MIN_SIZE:
+        scale = size / font_px
+        # сперва одна строка подряд, иначе колонки по самому длинному пункту
+        if total * scale <= box_w * 0.98:
+            columns = len(names)
+        else:
+            columns = max(1, int(box_w * 0.98 / (longest * scale)))
+        rows = math.ceil(len(names) / columns)
+        # запас по высоте: PowerPoint режет строку, которая упирается в край
+        if rows * LEGEND_LINE_HEIGHT * size <= box_h * 0.95:
+            return size
+        size -= 0.05
+    return LEGEND_MIN_SIZE
+
+
+def _label_width(value, format_code, font_px):
+    """Ширина подписи значения в px — по формату из шаблона."""
+    code = format_code or ''
+    decimals = 0
+    if '.' in code:
+        decimals = len(code.split('.', 1)[1].split('%')[0].rstrip('_-" '))
+    number = value * 100 if '%' in code else value
+    text = f'{number:.{decimals}f}' + ('%' if '%' in code else '')
+    return LEGEND_GLYPH * font_px * len(text)
+
+
+def _hide_tight_labels(root, series_nodes, data, box):
+    """Гасит подписи долей, которые уже своего сегмента.
+
+    Копия правила fitsInsideSegment из веб-версии: в шаблоне такие подписи
+    убраны руками, но состав рядов у стран разный, поэтому решает ширина
+    самого сегмента — иначе проценты соседних долей налезают друг на друга.
+    """
+    series_data = data.get('series') or []
+    horizontal = root.find(f'.//{{{C}}}barChart/{{{C}}}barDir[@val="bar"]')
+    stacked = root.find(f'.//{{{C}}}barChart/{{{C}}}grouping[@val="stacked"]')
+    if horizontal is None or stacked is None or not box or not series_data:
+        return
+
+    plot = root.find(f'.//{{{C}}}plotArea/{{{C}}}layout/{{{C}}}manualLayout')
+    plot_w = box[2] * (_manual_value(plot, 'w') if plot is not None else 1)
+    totals = [
+        sum(
+            value for series in series_data
+            for value in [(series.get('values') or [0] * 99)[index]]
+            if isinstance(value, (int, float))
+        )
+        for index in range(len(series_data[0].get('values') or []))
+    ]
+
+    for ser, next_series in zip(series_nodes, series_data):
+        labels = ser.find(f'{{{C}}}dLbls')
+        if labels is None or not _labels_enabled(labels):
+            continue
+        font_px = 8.0
+        font = labels.find(f'{{{C}}}txPr//{{{A}}}defRPr')
+        if font is not None and font.get('sz'):
+            font_px = float(font.get('sz')) / PX_PER_FONT_UNIT
+        number_format = labels.find(f'{{{C}}}numFmt')
+        format_code = number_format.get('formatCode') \
+            if number_format is not None else ''
+
+        for index, value in enumerate(next_series.get('values') or []):
+            if _is_missing(value) or not totals[index]:
+                continue
+            segment = plot_w * value / totals[index]
+            width = _label_width(value, format_code, font_px)
+            if segment < 0.8 * width:
+                _upsert_label_delete(labels, index)
+
+
+def _show_legend_entries(root, count):
+    """Возвращает в легенду записи, скрытые в шаблоне.
+
+    Скрытие привязано к позиции ряда: в шаблоне так убраны партнёры с
+    нулевыми долями. У страны на этих местах стоят свои данные, и запись
+    легенды должна вернуться — иначе полоса на графике есть, а в легенде
+    её нет.
+    """
     legend = root.find(f'.//{{{C}}}legend')
-    layout = None if legend is None else legend.find(f'{{{C}}}layout')
-    if layout is not None and layout.find(f'{{{C}}}manualLayout') is not None:
-        legend.remove(layout)
+    if legend is None:
+        return
+    for entry in legend.findall(f'{{{C}}}legendEntry'):
+        index = entry.find(f'{{{C}}}idx')
+        deleted = entry.find(f'{{{C}}}delete')
+        if deleted is None or index is None:
+            continue
+        if int(index.get('val')) < count:
+            legend.remove(entry)
+
+
+def _fit_legend(root, data, box):
+    """Подгоняет кегль легенды с ручной раскладкой под имена рядов."""
+    legend = root.find(f'.//{{{C}}}legend')
+    manual = None if legend is None \
+        else legend.find(f'{{{C}}}layout/{{{C}}}manualLayout')
+    names = [series.get('name') for series in (data.get('series') or [])]
+    if manual is None or not box or not all(names):
+        return
+
+    box_w = _manual_value(manual, 'w') * box[2]
+    box_h = _manual_value(manual, 'h') * box[3]
+    for size in legend.findall(f'{{{C}}}txPr//{{{A}}}defRPr'):
+        font_px = float(size.get('sz') or 700) / PX_PER_FONT_UNIT
+        fitted = _legend_font_size(names, box_w, box_h, font_px)
+        size.set('sz', str(max(int(round(fitted * PX_PER_FONT_UNIT)), 100)))
+
+
+def _manual_value(manual, name):
+    node = manual.find(f'{{{C}}}{name}')
+    return float(node.get('val')) if node is not None else 0.0
+
+
+def _sync_chart_layout(root):
+    # Ручное положение легенды сохраняем: веб рисует её по тому же
+    # manualLayout из шаблона (так легенда генерации стоит над полосой,
+    # а не справа от неё), поэтому обе выгрузки обязаны его оставлять.
 
     if root.find(f'.//{{{C}}}lineChart') is None:
         return
@@ -1132,7 +1605,29 @@ def _set_treemap(root, data):
         parent_layout.set('val', 'banner')
 
 
-def set_chart(part, data):
+def _set_series_fill(ser, color):
+    """Цвет ряда из данных: при пропуске нулевых рядов цвет закреплён
+    за источником, а не за позицией — иначе уголь получит цвет газа.
+
+    Восемь знаков — цвет с прозрачностью (последняя пара как в CSS),
+    так задан пятый партнёр в графиках торговли.
+    """
+    hex_color = str(color).replace('#', '').upper()
+    if len(hex_color) not in (6, 8):
+        return
+    sp_pr = ser.find(f'{{{C}}}spPr')
+    fill = sp_pr.find(f'{{{A}}}solidFill') if sp_pr is not None else None
+    if fill is None:
+        return
+    for node in list(fill):
+        fill.remove(node)
+    srgb = etree.SubElement(fill, f'{{{A}}}srgbClr', val=hex_color[:6])
+    if len(hex_color) == 8:
+        alpha = round(int(hex_color[6:], 16) / 255 * 100000)
+        etree.SubElement(srgb, f'{{{A}}}alpha', val=str(alpha))
+
+
+def set_chart(part, data, box=None, ident=None):
     """Обновляет кэши, формулы, шкалу и валидные ручные подписи диаграммы."""
     root = getattr(part, '_element', None)
     is_blob = root is None
@@ -1181,11 +1676,22 @@ def set_chart(part, data):
             direct = ser.find(f'{{{C}}}tx/{{{C}}}v')
             if direct is not None:
                 direct.text = name
+        color = next_series.get('color')
+        if color:
+            _set_series_fill(ser, color)
 
     active_series = series_nodes[:len(series_data)]
+    _rebuild_series_labels(
+        active_series, data, len(series_data) != len(series_nodes)
+    )
     _set_chart_formulas(active_series, data)
-    _set_value_axis_scale(root, data)
+    _set_value_axis_scale(root, data, box)
     _sync_data_labels(root, active_series, data)
+    _hide_tight_labels(root, active_series, data, box)
+    _show_legend_entries(root, len(series_data))
+    _fit_legend(root, data, box)
+    if ident == RESOURCE_CHART_ID:
+        _set_resource_plot_area(root, box)
     _sync_chart_layout(root)
 
 
@@ -1280,6 +1786,14 @@ def walk(nodes, slide, content, ctx, prefix='', chart_workbooks=None,
                         content.get('resource_rows', 0),
                         content.get('resource_chart_box'),
                     )
+                for chart_id, totals_id in TRADE_TOTALS:
+                    if ident != totals_id:
+                        continue
+                    align_trade_totals(
+                        node, chart_id,
+                        len((content['charts'].get(chart_id) or {})
+                            .get('categories') or []),
+                    )
                 if ident in NO_WRAP_HEADER_IDS:
                     body_pr = tx_body.find(f'{{{A}}}bodyPr')
                     if body_pr is not None:
@@ -1306,7 +1820,7 @@ def walk(nodes, slide, content, ctx, prefix='', chart_workbooks=None,
                     break
             if rid:
                 part = slide.part.related_part(rid)
-                set_chart(part, chart_data)
+                set_chart(part, chart_data, element_box(ident), ident)
                 chart_workbooks.append((
                     str(part.partname).lstrip('/'),
                     chart_data

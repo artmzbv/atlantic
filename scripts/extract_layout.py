@@ -559,8 +559,23 @@ def chart_of(part, theme_colors, theme_fonts=None):
         axis['catLine'] = line_of(cat_ax.find(f'{{{C}}}spPr'), theme_colors)
         axis['catTick'] = _tick_mark(cat_ax)
 
+    # Ручная рамка области построения: по ней веб-версия отводит столько же
+    # места под подписи категорий, сколько отвёл PowerPoint.
+    plot_layout = root.find(
+        f'.//{{{C}}}plotArea/{{{C}}}layout/{{{C}}}manualLayout'
+    )
+    plot = None
+    if plot_layout is not None:
+        plot = {}
+        for name in ('x', 'y', 'w', 'h'):
+            node = plot_layout.find(f'{{{C}}}{name}')
+            if node is not None:
+                plot[name] = float(node.get('val'))
+        plot = plot or None
+
     return {
         'kind': kind,
+        'plot': plot,
         'barDir': bar_dir.get('val') if bar_dir is not None else None,
         'grouping': grouping.get('val') if grouping is not None else None,
         'holeSize': int(hole.get('val')) if hole is not None else None,

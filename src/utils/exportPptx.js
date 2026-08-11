@@ -1,6 +1,8 @@
 import JSZip from 'jszip';
 import layout from '../data/sheet/layout.json';
 import {
+  ALIGN_TOP_TO,
+  NO_WRAP_IDS,
   RESOURCE_CHART_ID,
   RESOURCE_PLOT,
   RESOURCE_RANK_IDS,
@@ -812,6 +814,10 @@ const upsertLabelDelete = (labels, index) => {
 
 const setLabelFormat = (labels, formatCode) => {
   if (!formatCode) return;
+  // Явный формат подписей из шаблона не перебивается: у бублика инвесторов
+  // ряд хранит доли с форматом 0.00%, а подписи нарочно округлены до 0%.
+  const existing = child(labels, NS.c, 'numFmt');
+  if (existing && existing.getAttribute('sourceLinked') === '0') return;
   let numFmt = child(labels, NS.c, 'numFmt');
   if (!numFmt) {
     numFmt = labels.ownerDocument.createElementNS(NS.c, 'c:numFmt');
@@ -944,6 +950,25 @@ const hideTightLabels = (doc, seriesNodes, data, box) => {
       if (segment < 0.8 * labelWidth(value, formatCode, fontPx)) {
         upsertLabelDelete(labels, index);
       }
+    });
+  });
+};
+
+// Доля сектора, начиная с которой у бублика подписывается значение —
+// правило то же, что в веб-версии: подписи мелких соседних секторов
+// неизбежно наезжают друг на друга.
+const PIE_LABEL_MIN_SHARE = 0.03;
+
+const hideSmallPieLabels = (doc, data) => {
+  if (!doc.getElementsByTagNameNS(NS.c, 'doughnutChart').length
+    && !doc.getElementsByTagNameNS(NS.c, 'pieChart').length) return;
+  const seriesNodes = Array.from(doc.getElementsByTagNameNS(NS.c, 'ser'));
+  seriesNodes.forEach((ser, seriesIndex) => {
+    const labels = child(ser, NS.c, 'dLbls');
+    if (!labels || !labelsEnabled(labels)) return;
+    (data.series?.[seriesIndex]?.values || []).forEach((value, index) => {
+      if (value === null || value === undefined) return;
+      if (Number(value) <= PIE_LABEL_MIN_SHARE + 1e-9) upsertLabelDelete(labels, index);
     });
   });
 };
@@ -1239,6 +1264,7 @@ const setChart = (doc, data, box, id) => {
   setValueAxisScale(doc, data, box);
   syncDataLabels(doc, activeSeries, data);
   hideTightLabels(doc, activeSeries, data, box);
+  hideSmallPieLabels(doc, data);
   showLegendEntries(doc, seriesData.length);
   fitLegend(doc, data, box);
   if (id === RESOURCE_CHART_ID) setResourcePlotArea(doc, box);
@@ -1444,6 +1470,23 @@ const walk = (nodes, prefix, seen, content, onChart, onImage, onHyperlink) => {
       return;
     }
 
+    if (NO_WRAP_IDS.includes(id)) {
+      const noWrapBody = child(node, NS.p, 'txBody');
+      const noWrapPr = noWrapBody && child(noWrapBody, NS.a, 'bodyPr');
+      if (noWrapPr) noWrapPr.setAttribute('wrap', 'none');
+    }
+
+    const alignTo = ALIGN_TOP_TO.find((item) => item.id === id);
+    if (alignTo) {
+      const anchorBox = elementBox(alignTo.target);
+      const spPrAlign = child(node, NS.p, 'spPr');
+      const xfrmAlign = spPrAlign && child(spPrAlign, NS.a, 'xfrm');
+      const offAlign = xfrmAlign && child(xfrmAlign, NS.a, 'off');
+      if (anchorBox && offAlign) {
+        offAlign.setAttribute('y', String(Math.round(anchorBox[1] * EMU_PER_PX)));
+      }
+    }
+
     if (paragraphs) {
       const txBody = child(node, NS.p, 'txBody');
       if (txBody) {
@@ -1545,6 +1588,9 @@ const alignTradeTotals = (node, chartId, rows) => {
     bodyPr.setAttribute('anchor', 't');
     bodyPr.setAttribute('tIns', '0');
     bodyPr.setAttribute('bIns', '0');
+    // у Египта объёмы пятизначные, а правый бокс в шаблоне с переносом:
+    // «9 980» разваливалось на «998» и «0» в соседних строках
+    bodyPr.setAttribute('wrap', 'none');
   }
   children(txBody, NS.a, 'p').forEach((paragraph) => {
     let props = child(paragraph, NS.a, 'pPr');

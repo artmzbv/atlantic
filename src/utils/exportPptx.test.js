@@ -589,3 +589,52 @@ test('exports both trade flows with partner shares and group volumes', async () 
     });
   }
 });
+
+test('exports the investors doughnut with translated names and whole percents', async () => {
+  const source = fs.readFileSync(path.join(process.cwd(), 'public', 'sheet', 'template.pptx'));
+  global.fetch = jest.fn(async () => ({
+    ok: true,
+    arrayBuffer: async () => Uint8Array.from(source),
+  }));
+
+  const kenyaForExport = {
+    ...kenya,
+    data: { code: kenya.code, name: kenya.name },
+  };
+  const content = buildContent(kenyaForExport, bindings);
+  const blob = await exportSheet(
+    {
+      ...kenyaForExport,
+      text: content.text,
+      charts: content.charts,
+      images: content.images,
+    },
+    '/sheet/template.pptx'
+  );
+  const zip = await JSZip.loadAsync(await blobToArrayBuffer(blob));
+
+  const expected = kenya.charts['p1-Диаграмма 45'];
+  const chart = xml(await zip.file(await findChartPart(zip, 'Доля в общем объеме ПИИ')).async('string'));
+  const category = chart.getElementsByTagNameNS(C, 'cat')[0];
+  const names = Array.from(category.getElementsByTagNameNS(C, 'pt'))
+    .map((point) => point.getElementsByTagNameNS(C, 'v')[0].textContent);
+  expect(names).toEqual(expected.categories);
+  expect(names[names.length - 1]).toBe('Другие страны');
+
+  const series = chart.getElementsByTagNameNS(C, 'ser')[0];
+  expect(points(series).map((point) => point.value)).toEqual(expected.series[0].values);
+  // доли инвесторов дают ровно 100%
+  expect(expected.series[0].values.reduce((sum, value) => sum + value, 0)).toBeCloseTo(1, 4);
+
+  // подписи нарочно целыми процентами: явный формат шаблона не перебивается
+  const labels = series.getElementsByTagNameNS(C, 'dLbls')[0];
+  expect(labels.getElementsByTagNameNS(C, 'numFmt')[0].getAttribute('formatCode')).toBe('0%');
+
+  // доли не больше 3% не подписываются — их подписи наезжали бы друг на друга
+  const hidden = Array.from(labels.getElementsByTagNameNS(C, 'dLbl'))
+    .filter((label) => label.getElementsByTagNameNS(C, 'delete').length)
+    .map((label) => Number(label.getElementsByTagNameNS(C, 'idx')[0].getAttribute('val')));
+  expected.series[0].values.forEach((value, index) => {
+    expect(hidden.includes(index)).toBe(value <= 0.03);
+  });
+});

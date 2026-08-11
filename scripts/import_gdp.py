@@ -67,6 +67,73 @@ TRADE_FIFTH_COLOR = '#C0DAEECC'
 TRADE_GROUPS = 10   # товарных групп по каждой стороне
 TRADE_FLOW_PARTNERS = 5  # партнёров в колонках import_p1..p5
 RESOURCE_CHART_ID = 'p1-Chart 49'
+
+# Бублик «Основные инвесторы»: пять стран-инвесторов и «Другие страны».
+# Цвета точек закреплены в шаблоне за позициями, поэтому порядок долей
+# сохраняется табличным (inv_1 — крупнейший инвестор).
+INVESTORS_CHART_ID = 'p1-Диаграмма 45'
+INVESTORS_OTHERS = 'Другие страны'
+INVESTORS_COUNT = 5
+
+# Подпись под бубликом. В шаблоне «Основные инвесторы в Мадагаскар…», но
+# название страны в винительном падеже не просклонять автоматически,
+# поэтому подпись общая, без страны.
+INVESTORS_CAPTION = {
+    'p1-TextBox 3674': [['Основные инвесторы ', 'в 2024 г., доля в %']],
+}
+
+# Инвесторы в таблице названы по номенклатуре МВФ (английской), а на листе
+# подписи русские. Новое имя без перевода не роняет импорт: страна попадает
+# в бублик с английским названием, а скрипт сообщает, что словарь пора
+# пополнить.
+INVESTOR_NAMES = {
+    'Algeria': 'Алжир',
+    'Australia': 'Австралия',
+    'Azerbaijan, Republic of': 'Азербайджан',
+    'Belgium': 'Бельгия',
+    'Bermuda': 'Бермуды',
+    'Botswana': 'Ботсвана',
+    'Brazil': 'Бразилия',
+    'British Virgin Islands': 'Брит. Виргинские о-ва',
+    'Burkina Faso': 'Буркина-Фасо',
+    'Canada': 'Канада',
+    'Cayman Islands': 'Каймановы о-ва',
+    "China, People's Republic of": 'Китай',
+    "Côte d'Ivoire": 'Кот-д’Ивуар',
+    'Denmark': 'Дания',
+    'France': 'Франция',
+    'Germany': 'Германия',
+    'Greece': 'Греция',
+    "Hong Kong Special Administrative Region, People's Republic of China":
+        'Гонконг',
+    'India': 'Индия',
+    'Indonesia': 'Индонезия',
+    'Ireland': 'Ирландия',
+    'Italy': 'Италия',
+    'Kenya': 'Кения',
+    'Korea, Republic of': 'Южная Корея',
+    'Kuwait': 'Кувейт',
+    'Luxembourg': 'Люксембург',
+    'Mali': 'Мали',
+    'Mauritius': 'Маврикий',
+    'Morocco': 'Марокко',
+    'Netherlands, The': 'Нидерланды',
+    'Nigeria': 'Нигерия',
+    'Norway': 'Норвегия',
+    'Not Specified (including Confidential)': 'Не указано',
+    'Portugal': 'Португалия',
+    'Senegal': 'Сенегал',
+    'Singapore': 'Сингапур',
+    'South Africa': 'ЮАР',
+    'Spain': 'Испания',
+    'Switzerland': 'Швейцария',
+    'Thailand': 'Таиланд',
+    'Togo': 'Того',
+    'Türkiye, Republic of': 'Турция',
+    'United Arab Emirates': 'ОАЭ',
+    'United Kingdom': 'Великобритания',
+    'United States': 'США',
+}
 GENERATION_CHART_ID = 'p1-Chart 3'
 
 # Структура генерации электроэнергии: колонки data.xlsx в порядке рядов
@@ -97,6 +164,35 @@ RESOURCE_RANK_IDS = [
 RESOURCE_COUNT = 10
 
 DEBT_CAPTION_ID = 'p1-TextBox 4'
+
+# Блок «Политика»: колонка politics хранит три строки вида «Метка: значение».
+# Метки уже набраны в шаблоне жирным, подставляются только значения; глава
+# правительства разложен на имя и роль в скобках — так свёрстан шаблон.
+POLITICS_ID = 'p1-TextBox 3692'
+POLITICS_BOX_LINES = 10   # строк, помещающихся в блок шаблона
+POLITICS_FONT = 12.0      # кегль шаблона, px
+POLITICS_MIN_FONT = 9.33
+POLITICS_CHARS_PER_LINE = 32  # ширина блока в знаках при кегле шаблона
+
+# Способ прихода к власти: в таблице именительный падеж («военный захват»),
+# на листе фраза «Пришел к власти через …» — винительный. Значений немного,
+# склонение задано словарём; незнакомое значение попадает на лист после
+# двоеточия, без склонения, и перечисляется в консоли.
+ENTRY_ACCUSATIVE = {
+    'военный захват': 'военный захват',
+    'военный переворот': 'военный переворот',
+    'конкурентные выборы': 'конкурентные выборы',
+    'неконкурентные выборы': 'неконкурентные выборы',
+    'победа в вооруженном конфликте': 'победу в вооруженном конфликте',
+    'наследование престола': 'наследование престола',
+    'назначение президентом': 'назначение Президентом',
+    'назначение через процесс оон': 'назначение в рамках процесса ООН',
+    'политический преемник': 'политическую преемственность',
+}
+
+# Плитка «N% территорий эффективно управляется государством».
+TERRITORY_ID = 'p1-TextBox 3691'
+TERRITORY_CAPTION = 'территорий эффективно управляется государством'
 
 # Примечание под блоком «Финансы» одинаково для всех стран, но в шаблоне
 # набрано обычным текстом, поэтому у стран, кроме Мадагаскара, блок пустел.
@@ -243,7 +339,10 @@ HEADER_GENERATED_IDS = {
     GROWTH_BULLETS_ID,
     DEBT_CAPTION_ID,
     RANK_LEGEND_ID,
+    POLITICS_ID,
+    TERRITORY_ID,
     *DEBT_NOTE.keys(),
+    *INVESTORS_CAPTION.keys(),
     *TRADE_TITLES.keys(),
     ENERGY_TEXT_ID,
     *ENERGY_VALUES.keys(),
@@ -605,6 +704,110 @@ def build_energy_text(record, box, paragraph_count, run_counts):
         }
 
     return {ENERGY_TEXT_ID: paragraphs}
+
+
+def _years_word(count):
+    """«1 год», «3 года», «5 лет» — по правилам русского счёта."""
+    tail, hundred = count % 10, count % 100
+    if tail == 1 and hundred != 11:
+        return 'год'
+    if tail in (2, 3, 4) and hundred not in (12, 13, 14):
+        return 'года'
+    return 'лет'
+
+
+def _politics_date(value):
+    """Дата прихода к посту: строка из таблицы или дата Excel."""
+    if hasattr(value, 'strftime'):
+        return value.strftime('%d.%m.%Y')
+    return str(value).strip()
+
+
+POLITICS_UNKNOWN_ENTRIES = set()
+
+
+def build_politics(record):
+    """Блок «Политика»: лидер, срок, способ прихода, следующие выборы.
+
+    Абзацы шаблона: метка «Фактический лидер», пост с именем, «На посту
+    с … (N лет)», способ прихода, пустой, метка «Следующие выборы» и две
+    строки дат. Метки повторяются текстом, чтобы стиль остался шаблонным.
+    """
+    leader = record.get('pol_leader')
+    post = record.get('pol_post')
+    date = record.get('pol_post_date')
+    years = record.get('pol_post_years')
+    entry = record.get('pol_post_entry')
+    elections = record.get('pol_post_elections')
+    if all(is_missing(value) for value in (leader, post, date, entry, elections)):
+        return None
+
+    parts = []
+    if not is_missing(post):
+        text = str(post).strip()
+        parts.append(text[:1].upper() + text[1:])
+    if not is_missing(leader):
+        parts.append(str(leader).strip())
+    who = ' '.join(parts)
+
+    tenure = ''
+    if not is_missing(date):
+        tenure = f'На посту с {_politics_date(date)} г.'
+        if not is_missing(years):
+            try:
+                count = int(float(years))
+                tenure += f' ({count} {_years_word(count)})'
+            except (TypeError, ValueError):
+                pass
+
+    came = ''
+    if not is_missing(entry):
+        value = str(entry).strip()
+        accusative = ENTRY_ACCUSATIVE.get(value.lower())
+        if accusative:
+            came = f'Пришел к власти через {accusative}'
+        else:
+            came = f'Пришел к власти: {value}'
+            POLITICS_UNKNOWN_ENTRIES.add(value)
+
+    votes = [line.strip() for line in str(elections or '').split('\n') if line.strip()]
+    if len(votes) > 2:
+        votes = [votes[0], '; '.join(votes[1:])]
+    while len(votes) < 2:
+        votes.append('')
+
+    # длинные строки переносятся — кегль уменьшается, чтобы блок не разъехался
+    lines = 8
+    for value in (who, tenure, came, *votes):
+        lines += max(0, -(-len(value) // POLITICS_CHARS_PER_LINE) - 1)
+    size = POLITICS_FONT if lines <= POLITICS_BOX_LINES else max(
+        POLITICS_MIN_FONT, round(POLITICS_FONT * POLITICS_BOX_LINES / lines, 2)
+    )
+
+    def run(text):
+        return [{'t': text, 'sz': size}]
+
+    return {
+        POLITICS_ID: [
+            run('Фактический лидер'), run(who), run(tenure), run(came), [],
+            run('Следующие выборы'), run(votes[0]), run(votes[1]),
+        ],
+    }
+
+
+def build_territory(record):
+    """Плитка «N% территорий эффективно управляется государством»."""
+    raw = record.get('pol_territory')
+    if is_missing(raw):
+        return None
+    try:
+        value = float(raw)
+    except (TypeError, ValueError):
+        return None
+    percent = decimal.Decimal(str(value)).quantize(
+        decimal.Decimal(1), rounding=decimal.ROUND_HALF_UP
+    )
+    return {TERRITORY_ID: [[f'{percent}%'], [TERRITORY_CAPTION]]}
 
 
 def build_growth_bullets(record):
@@ -1034,6 +1237,52 @@ def build_generation(record, country_name, colors):
     return {'categories': [country_name], 'series': series}
 
 
+def build_investors(record, untranslated):
+    """Бублик «Основные инвесторы»: пять стран и «Другие страны».
+
+    Доли в таблице лежат процентами (36.021), в шаблоне — долями с форматом
+    0%. Сумма нормируется на 100%: хвост «Другие страны» в таблице посчитан
+    как остаток и несёт погрешность округления.
+    """
+    slices = []
+    for number in range(1, INVESTORS_COUNT + 1):
+        name_raw = record.get(f'inv_{number}')
+        share_raw = record.get(f'sh_inv_{number}')
+        if is_missing(name_raw) or is_missing(share_raw):
+            continue
+        try:
+            share = float(share_raw)
+        except (TypeError, ValueError):
+            continue
+        if share <= 0:
+            continue
+        name = str(name_raw).strip()
+        translated = INVESTOR_NAMES.get(name)
+        if translated is None:
+            untranslated.add(name)
+            translated = name
+        slices.append((translated, share))
+
+    others_raw = record.get('sh_others')
+    try:
+        others = 0.0 if is_missing(others_raw) else float(others_raw)
+    except (TypeError, ValueError):
+        others = 0.0
+    if others > 0:
+        slices.append((INVESTORS_OTHERS, others))
+
+    total = sum(share for _, share in slices)
+    if not slices or not total:
+        return None
+
+    return {
+        'categories': [name for name, _ in slices],
+        'series': [{
+            'values': [round(share / total, 6) for _, share in slices],
+        }],
+    }
+
+
 def build_treemap(record):
     """Одинаковая иерархия отраслей для каждой страны.
 
@@ -1068,6 +1317,7 @@ def main():
     runs = first_paragraph_runs()
     energy_box, energy_paragraphs, energy_runs = energy_text_geometry()
     generation_colors = chart_series_colors(GENERATION_CHART_ID)
+    investors_untranslated = set()
     # у графиков торговли своё число рядов: экспорт в шаблоне на один ряд
     # короче импорта, и лишний партнёр уходит в «Прочие»
     # Палитра партнёров берётся у графика импорта — там рядов больше;
@@ -1134,6 +1384,12 @@ def main():
             record or {}, energy_box, energy_paragraphs, energy_runs
         ))
         text.update(build_growth_bullets(record or {}))
+        politics = build_politics(record or {})
+        if politics:
+            text.update(politics)
+        territory = build_territory(record or {})
+        if territory:
+            text.update(territory)
         text.update(build_debt_caption(record or {}))
         text.update(DEBT_NOTE)
         charts[DEBT_TREEMAP_ID] = build_debt_treemap(record or {})
@@ -1158,6 +1414,13 @@ def main():
             text.pop(ident, None)
         if any(charts.get(chart_id) for chart_id, _ in TRADE_CHARTS.values()):
             text.update({ident: [[title]] for ident, title in TRADE_TITLES.items()})
+        investors = build_investors(record or {}, investors_untranslated)
+        if investors:
+            charts[INVESTORS_CHART_ID] = investors
+            text.update(INVESTORS_CAPTION)
+        else:
+            charts.pop(INVESTORS_CHART_ID, None)
+
         generation = build_generation(
             record or {}, country['name'], generation_colors
         )
@@ -1182,6 +1445,13 @@ def main():
         written.append(country['name'])
 
     print(f'Записано стран: {len(written)}')
+    if investors_untranslated:
+        print('  инвесторы без перевода (пополните INVESTOR_NAMES):',
+              ', '.join(sorted(investors_untranslated)))
+    if POLITICS_UNKNOWN_ENTRIES:
+        print('  способы прихода к власти без склонения '
+              '(пополните ENTRY_ACCUSATIVE):',
+              ', '.join(sorted(POLITICS_UNKNOWN_ENTRIES)))
     print(f'  график роста ВВП: {gdp_written}')
     print(f'  структура ВВП: {treemap_written} '
           f'(с данными: {treemap_with_data})')

@@ -4,6 +4,8 @@ import { useSheet } from '../../contexts/SheetContext';
 import { applyContent, blankElement, hasContentFor } from '../../utils/content';
 import {
   RESOURCE_CHART_ID,
+  ALIGN_TOP_TO,
+  NO_WRAP_IDS,
   RESOURCE_PLOT,
   TRADE_TOTALS,
   RESOURCE_RANK_IDS,
@@ -45,6 +47,28 @@ const alignResourceRanks = (elements) => {
 
 // Строки в колонке объёмов ставим по строкам графика: в шаблоне высота
 // блока под них не подогнана, и к нижним полосам числа уезжают на пол-строки.
+// Подписи из ALIGN_TOP_TO прижимаются к верху блока-ориентира: шрифты и
+// отступы у пар одинаковые, поэтому выравнивание боксов выравнивает текст.
+const alignTops = (elements) => {
+  const byId = new Map(elements.map((element) => [element.id, element]));
+  ALIGN_TOP_TO.forEach(({ id, target }) => {
+    const element = byId.get(id);
+    const anchor = byId.get(target);
+    if (!element || !anchor) return;
+    const [x, , w, h] = element.box;
+    element.box = [x, anchor.box[1], w, h];
+  });
+  return elements;
+};
+
+// Блоки из NO_WRAP_IDS показываются в одну строку: бокс в шаблоне узкий,
+// и «Источник: МВФ» рвался на две.
+const unwrapNoWrap = (elements) => elements.map((element) => (
+  NO_WRAP_IDS.includes(element.id) && element.text
+    ? { ...element, text: { ...element.text, wrap: false } }
+    : element
+));
+
 const alignTradeTotals = (elements) => {
   const byId = new Map(elements.map((element) => [element.id, element]));
 
@@ -97,19 +121,19 @@ const Sheet = ({ page, children }) => {
     // Для остальных незаполненный блок остаётся пустым, иначе на листе
     // окажутся чужие цифры под их названием.
     if (country.code === TEMPLATE_COUNTRY) {
-      return alignTradeTotals(alignResourceRanks(
+      return alignTops(unwrapNoWrap(alignTradeTotals(alignResourceRanks(
         sourceElements.map((element) => applyContent(element, content))
-      ));
+      ))));
     }
 
     // blankElement отдаёт null для оформления чужих данных — его не рисуем
-    return alignTradeTotals(alignResourceRanks(
+    return alignTops(unwrapNoWrap(alignTradeTotals(alignResourceRanks(
       sourceElements
         .map((element) => (
           hasContentFor(element, content) ? applyContent(element, content) : blankElement(element)
         ))
         .filter(Boolean)
-    ));
+    ))));
   }, [page, content, country]);
 
   // Правится текст: блоки листа, у которых он есть в шаблоне.

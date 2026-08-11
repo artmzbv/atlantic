@@ -40,6 +40,9 @@ import './SheetChart.css';
 
 const DEFAULT_LABEL_SIZE = 8;
 
+// Доля сектора, начиная с которой у бублика подписывается значение.
+const PIE_LABEL_MIN_SHARE = 0.03;
+
 // Линия оси и деления берутся из шаблона: в оригинале ось значений серая
 // (tx1 с осветлением, 0,5 pt) и с делениями наружу, ось категорий — без делений.
 const axisLineProps = (line) => (line ? { stroke: line.color, strokeWidth: line.w } : false);
@@ -146,42 +149,41 @@ const readableTextColor = () => '#FFFFFF';
 // Кегль легенды подбирается по измеренным пунктам: оценка ширины текста по
 // числу знаков в браузере промахивается на десяток процентов, и шесть
 // коротких названий партнёров зря переносились на вторую строку.
+// Замер двухфазный и одноразовый: сначала легенда рисуется шаблонным кеглем
+// («measure»), в layout-эффекте до отрисовки кадра пункты измеряются и
+// раскладка ставится окончательно («done»). Повторных замеров нет — иначе
+// смена раскладки меняла зазоры, зазоры меняли замер, и у Кабо-Верде цикл
+// упирался в «Maximum update depth exceeded».
 const useLegendFontSize = (ref, box, base, key) => {
-  const [layout, setLayout] = React.useState({ fontSize: base, columns: 1, inline: false });
-  const size = layout.fontSize;
+  const initial = { fontSize: base, columns: 1, inline: false, phase: 'measure' };
+  const [layout, setLayout] = React.useState(initial);
   const width = box?.w;
   const height = box?.h;
 
   React.useLayoutEffect(() => {
     // сменилась страна или размер блока — меряем заново от шаблонного кегля
-    setLayout({ fontSize: base, columns: 1, inline: false });
+    setLayout({ fontSize: base, columns: 1, inline: false, phase: 'measure' });
   }, [base, key, width, height]);
 
   React.useLayoutEffect(() => {
+    if (layout.phase !== 'measure') return;
     const node = ref.current;
     if (!node || !width || !height) return;
     const items = Array.from(node.children);
     if (!items.length) return;
 
-    const current = parseFloat(getComputedStyle(node).fontSize) || base;
-    const gap = parseFloat(getComputedStyle(node).columnGap) || 0;
-    // ширины линейны по кеглю — приводим замер к шаблонному кеглю
-    // Ширина колонки уже задана раскладкой, поэтому пункт растянут: меряем
-    // само содержимое диапазоном, иначе замер зависел бы от прошлой
-    // раскладки и сходился к минимальному кеглю.
+    // Пункт растянут своей колонкой, поэтому меряется само содержимое
+    // диапазоном; зазор между пунктами добавляется оценкой — в момент
+    // замера он нулевой.
     const widths = items.map((item) => {
       const range = document.createRange();
       range.selectNodeContents(item);
       const content = range.getBoundingClientRect().width;
       range.detach();
-      return ((content + gap) * base) / current;
+      return content + base * 0.5;
     });
-    const next = legendLayout(widths, { w: width, h: height }, base);
-    if (Math.abs(next.fontSize - size) > 0.05
-      || next.columns !== layout.columns || next.inline !== layout.inline) {
-      setLayout(next);
-    }
-  }, [ref, base, key, width, height, size, layout.columns, layout.inline]);
+    setLayout({ ...legendLayout(widths, { w: width, h: height }, base), phase: 'done' });
+  }, [layout.phase, ref, width, height, base]);
 
   return layout;
 };
@@ -420,9 +422,25 @@ const SheetChart = ({ chart, width, height }) => {
     const outer = Math.min(width, height) / 2 - (hasLabels(labels) ? 16 : 0);
     const inner = chart.kind === 'doughnut' ? (outer * (chart.holeSize || 50)) / 100 : 0;
 
-    // подписи выносятся за кольцо и сдвигаются так же, как в PowerPoint
+    // Подписи выносятся за кольцо. Доли не больше 3% не подписываются:
+    // их подписи неизбежно наезжали бы друг на друга. Занятые места
+    // запоминаются, и подпись, попавшая на соседнюю, сдвигается дальше
+    // по окружности — цифры не пересекаются ни между собой, ни с кольцом.
+    const placedLabels = [];
+    // легенда — тоже занятое место: у Мадагаскара «36%» въезжало в неё
+    if (chart.legend?.box) {
+      const box = chart.legend.box;
+      placedLabels.push({
+        left: box.x * width - 2,
+        right: (box.x + box.w) * width + 2,
+        top: box.y * height - 2,
+        bottom: (box.y + box.h) * height + 2,
+      });
+    }
     const renderLabel = ({ cx, cy, midAngle, outerRadius, index }) => {
       const slice = slices[index];
+      const share = total ? slice.value / total : 0;
+      if (share <= PIE_LABEL_MIN_SHARE + 1e-9) return null;
       const lines = labelText({
         labels: {
           ...labels,
@@ -430,21 +448,49 @@ const SheetChart = ({ chart, width, height }) => {
         },
         category: slice.name,
         value: slice.value,
-        percent: total ? slice.value / total : undefined,
+        percent: share,
         index,
       });
       if (!lines) return null;
 
       const radian = -midAngle * (Math.PI / 180);
-      const manual = labels?.points?.[index];
-      // без ручного сдвига подпись выносится наружу, со сдвигом — считается
-      // от середины сектора, как это делает PowerPoint для bestFit
-      const radius = manual && (manual.dx || manual.dy)
-        ? (inner + outerRadius) / 2
-        : outerRadius + 10;
-      const { dx, dy } = labelOffset(labels, index, width, height);
-      const x = cx + Math.cos(radian) * radius + dx;
-      const y = cy + Math.sin(radian) * radius + dy;
+      const radius = outerRadius + 10;
+      let x = cx + Math.cos(radian) * radius;
+      let y = cy + Math.sin(radian) * radius;
+
+      const fontSize = labels?.font?.sz || DEFAULT_LABEL_SIZE;
+      const side = Math.cos(radian) >= 0 ? 1 : -1;
+      const anchor = side > 0 ? 'start' : 'end';
+      // жирный Arial шире обычного примерно на пятую часть
+      const glyph = labels?.font?.b ? 0.64 : GLYPH_WIDTH;
+      const textWidth = glyph * fontSize * lines[0].length + 2;
+
+      // Подпись прижимается внутрь рамки графика: svg обрезает всё снаружи,
+      // и у Египта «13%» слева уходило за край вместе с цифрами.
+      const clamp = () => {
+        if (anchor === 'start') x = Math.min(x, width - textWidth - 1);
+        if (anchor === 'end') x = Math.max(x, textWidth + 1);
+        y = Math.min(Math.max(y, fontSize), height - 2);
+      };
+      const box = () => ({
+        left: anchor === 'start' ? x : x - textWidth,
+        right: anchor === 'start' ? x + textWidth : x,
+        top: y - fontSize,
+        bottom: y + 2,
+      });
+      const overlaps = (a, b) => a.left < b.right && b.left < a.right
+        && a.top < b.bottom && b.top < a.bottom;
+
+      clamp();
+      for (let attempt = 0; attempt < 40
+        && placedLabels.some((prev) => overlaps(prev, box())); attempt += 1) {
+        // вниз в нижней половине, вверх в верхней — дальше по окружности
+        y += (y >= cy ? 1 : -1) * 3;
+        const chord = radius * radius - (y - cy) * (y - cy);
+        x = chord > 0 ? cx + side * Math.sqrt(chord) : cx + side * 4;
+        clamp();
+      }
+      placedLabels.push(box());
 
       return (
         <LabelLines
@@ -452,9 +498,7 @@ const SheetChart = ({ chart, width, height }) => {
           y={y}
           lines={lines}
           font={labels?.points?.[index]?.font || labels?.font}
-          anchor={manual && (manual.dx || manual.dy)
-            ? 'middle'
-            : (Math.cos(radian) >= 0 ? 'start' : 'end')}
+          anchor={anchor}
         />
       );
     };

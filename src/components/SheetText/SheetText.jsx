@@ -36,6 +36,15 @@ const SheetRun = ({ run, elementId }) => {
   return <span style={style}>{run.t}</span>;
 };
 
+// Пустой абзац-отбивка занимает строку, как в PowerPoint: кегль берётся
+// у ближайшего непустого абзаца, иначе отбивки схлопывались и блок
+// «Политика» стоял плотнее, чем в выгрузке.
+const emptyParagraphHeight = (paragraphs, index) => {
+  const around = [...paragraphs.slice(0, index).reverse(), ...paragraphs.slice(index + 1)];
+  const donor = around.find((paragraph) => paragraph.runs?.length);
+  return (donor?.runs[0]?.sz || 12) * 1.2;
+};
+
 // Текстовый блок листа: абзацы и прогоны со стилями из PowerPoint.
 // Размеры уже переведены в пиксели, поэтому ничего не пересчитываем.
 const SheetText = ({ text, elementId }) => (
@@ -54,10 +63,14 @@ const SheetText = ({ text, elementId }) => (
         className="sheet-text__p"
         style={{
           textAlign: paragraph.align,
+          minHeight: paragraph.runs.length
+            ? undefined
+            : emptyParagraphHeight(text.paragraphs, index),
           // rowPitch: строка занимает ровно полосу графика (колонки объёмов
           // в блоке торговли), поэтому высота задаётся жёстко, а отбивки
           // шаблона не нужны — иначе к нижним полосам числа уезжают
           height: text.rowPitch ? `${text.rowPitch}px` : undefined,
+          whiteSpace: text.rowPitch ? 'nowrap' : undefined,
           display: text.rowPitch ? 'flex' : undefined,
           alignItems: text.rowPitch ? 'center' : undefined,
           justifyContent: text.rowPitch

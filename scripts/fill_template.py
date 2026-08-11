@@ -34,6 +34,16 @@ MAPS_DIR = os.path.join(ROOT, 'public', 'africa_map')
 # Листы страны. Совпадает с PAGES в src/utils/constants/constants.js:
 # третий слайд шаблона — спецификация форматов блоков, не контент.
 PAGES = (1, 2)
+# Подписи, которым нельзя переноситься, хотя их бокс в шаблоне узкий:
+# «Источник: МВФ» под бубликом инвесторов рвался на две строки. Правило
+# работает и без подстановки текста — блок структурный.
+NO_WRAP_IDS = {'p1-TextBox 3675'}
+
+# Подписи, выравниваемые по верху другого блока: «Источник: МВФ» под
+# бубликом должен стоять на одной линии с «Источник: World Mining Data».
+# Совпадает с ALIGN_TOP_TO в constants.js.
+ALIGN_TOP_TO = {'p1-TextBox 3675': 'p1-TextBox 7'}
+
 NO_WRAP_HEADER_IDS = {
     'p1-TextBox 3638',
     'p1-TextBox 3657',
@@ -136,6 +146,9 @@ def align_trade_totals(node, chart_id, rows):
         body_pr.set('anchor', 't')
         body_pr.set('tIns', '0')
         body_pr.set('bIns', '0')
+        # у Египта объёмы пятизначные, а правый бокс в шаблоне с переносом:
+        # «9 980» разваливалось на «998» и «0» в соседних строках
+        body_pr.set('wrap', 'none')
     for paragraph in body.findall(f'{{{A}}}p'):
         props = paragraph.find(f'{{{A}}}pPr')
         if props is None:
@@ -1153,6 +1166,12 @@ def _labels_enabled(labels):
 def _set_label_format(labels, format_code):
     if not format_code:
         return
+    # Явный формат подписей из шаблона не перебивается: у бублика
+    # инвесторов ряд хранит доли с форматом 0.00%, а подписи нарочно
+    # округлены до целых (0%).
+    existing = labels.find(f'{{{C}}}numFmt')
+    if existing is not None and existing.get('sourceLinked') == '0':
+        return
     number_format = labels.find(f'{{{C}}}numFmt')
     if number_format is None:
         number_format = etree.Element(f'{{{C}}}numFmt')
@@ -1442,6 +1461,30 @@ def _manual_value(manual, name):
     return float(node.get('val')) if node is not None else 0.0
 
 
+# Доля сектора, начиная с которой у бублика подписывается значение.
+PIE_LABEL_MIN_SHARE = 0.03
+
+
+def _hide_small_pie_labels(root, data):
+    """Гасит подписи долей бублика не больше 3%.
+
+    Правило то же, что в веб-версии: у мелких соседних секторов подписи
+    неизбежно наезжают друг на друга, а само значение читается из легенды.
+    """
+    if root.find(f'.//{{{C}}}doughnutChart') is None             and root.find(f'.//{{{C}}}pieChart') is None:
+        return
+    for ser, series_data in zip(
+            root.iter(f'{{{C}}}ser'), data.get('series') or []):
+        labels = ser.find(f'{{{C}}}dLbls')
+        if labels is None or not _labels_enabled(labels):
+            continue
+        for index, value in enumerate(series_data.get('values') or []):
+            if _is_missing(value):
+                continue
+            if float(value) <= PIE_LABEL_MIN_SHARE + 1e-9:
+                _upsert_label_delete(labels, index)
+
+
 def _sync_chart_layout(root):
     # Ручное положение легенды сохраняем: веб рисует её по тому же
     # manualLayout из шаблона (так легенда генерации стоит над полосой,
@@ -1688,6 +1731,7 @@ def set_chart(part, data, box=None, ident=None):
     _set_value_axis_scale(root, data, box)
     _sync_data_labels(root, active_series, data)
     _hide_tight_labels(root, active_series, data, box)
+    _hide_small_pie_labels(root, data)
     _show_legend_entries(root, len(series_data))
     _fit_legend(root, data, box)
     if ident == RESOURCE_CHART_ID:
@@ -1773,6 +1817,17 @@ def walk(nodes, slide, content, ctx, prefix='', chart_workbooks=None,
                 and ident not in content['images']:
             blank_node(node, tag, slide, ident in content['decoration'])
             continue
+
+        if ident in NO_WRAP_IDS:
+            no_wrap_body = node.find(f'{{{P}}}txBody/{{{A}}}bodyPr')
+            if no_wrap_body is not None:
+                no_wrap_body.set('wrap', 'none')
+
+        if ident in ALIGN_TOP_TO:
+            anchor_box = element_box(ALIGN_TOP_TO[ident])
+            offset = node.find(f'{{{P}}}spPr/{{{A}}}xfrm/{{{A}}}off')
+            if anchor_box and offset is not None:
+                offset.set('y', str(round(anchor_box[1] * EMU_PER_PX)))
 
         paragraphs = content['text'].get(ident)
         if paragraphs:

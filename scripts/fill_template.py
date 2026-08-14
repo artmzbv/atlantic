@@ -113,6 +113,140 @@ TRADE_TOTALS = (
 )
 
 
+# Подписи-итоги над столбцами калорийности. Совпадает с COLUMN_TOTALS
+# в constants.js: в шаблоне блоки стоят на высоте столбцов Мадагаскара,
+# и у страны с другим рационом цифра оказывается внутри столбца.
+# Подпись под заголовком блока опускается, если заголовок занял больше
+# одной строки. Совпадает с TEXT_BELOW в constants.js.
+TEXT_BELOW = (
+    ('p2-TextBox 25', 'p2-TextBox 63'),
+)
+GLYPH_WIDTH = 0.53       # средняя ширина знака Arial в долях кегля
+GLYPH_WIDTH_BOLD = 0.64  # жирный Arial шире примерно на пятую часть
+
+
+def push_below(node, anchor_id, content):
+    """Опускает блок под заголовок, если тот перенёсся на вторую строку."""
+    box = element_box(anchor_id)
+    if not box:
+        return
+
+    paragraphs = content['text'].get(anchor_id) or template_paragraphs(anchor_id)
+    text = ''.join(
+        run['t'] if isinstance(run, dict) else str(run)
+        for paragraph in (paragraphs or []) for run in paragraph
+    )
+    size, bold = template_run_style(anchor_id)
+    if not text or not size:
+        return
+
+    room = box[2] - 19.2  # внутренние поля блока в PowerPoint
+    glyph = GLYPH_WIDTH_BOLD if bold else GLYPH_WIDTH
+    lines = max(math.ceil(glyph * size * len(text) / room), 1) if room > 0 else 1
+    if lines < 2:
+        return
+
+    offset = node.find(f'{{{P}}}spPr/{{{A}}}xfrm/{{{A}}}off')
+    if offset is None:
+        return
+    shift = (lines - 1) * size * 1.2
+    offset.set('y', str(round(int(offset.get('y')) + shift * EMU_PER_PX)))
+
+
+def template_paragraphs(ident):
+    """Абзацы блока из макета — строками прогонов."""
+    with open(LAYOUT, encoding='utf-8') as f:
+        layout = json.load(f)
+    for sheet in layout['sheets']:
+        for el in sheet['elements']:
+            if el['id'] != ident:
+                continue
+            return [
+                [run.get('t', '') for run in paragraph.get('runs') or []]
+                for paragraph in ((el.get('text') or {}).get('paragraphs') or [])
+            ]
+    return None
+
+
+def template_run_style(ident):
+    """Кегль и жирность первого прогона блока в макете."""
+    with open(LAYOUT, encoding='utf-8') as f:
+        layout = json.load(f)
+    for sheet in layout['sheets']:
+        for el in sheet['elements']:
+            if el['id'] != ident:
+                continue
+            for paragraph in ((el.get('text') or {}).get('paragraphs') or []):
+                for run in paragraph.get('runs') or []:
+                    return float(run.get('sz') or 0), bool(run.get('b'))
+    return None, False
+
+
+COLUMN_TOTALS = (
+    ('p2-TextBox 1#2', 'p2-Диаграмма 4', 0),
+    ('p2-TextBox 1#3', 'p2-Диаграмма 4', 1),
+)
+COLUMN_TOTAL_GAP = 3.0  # px листа между вершиной столбца и подписью
+
+
+def align_column_total(node, chart_id, index, chart_data):
+    """Ставит подпись-итог над вершиной своего столбца."""
+    box = element_box(chart_id)
+    plot = chart_plot(chart_id)
+    categories = (chart_data or {}).get('categories') or []
+    if not box or not plot or index >= len(categories):
+        return
+
+    def total_at(position):
+        # у столбца Африки ряд короче: значения второй категории у него нет
+        result = 0.0
+        for series in (chart_data.get('series') or []):
+            values = series.get('values') or []
+            value = values[position] if position < len(values) else None
+            if isinstance(value, (int, float)) and not isinstance(value, bool):
+                result += value
+        return result
+
+    totals = [total_at(position) for position in range(len(categories))]
+    # шкалу считаем той же формулой и от тех же границ шаблона, что и график
+    axis = chart_axis(chart_id) or {}
+    scale = _nice_scale(totals, {
+        'val_min': axis.get('valMin'),
+        'val_max': axis.get('valMax'),
+        'val_unit': axis.get('valUnit'),
+    })
+    if not scale or not scale[1]:
+        return
+    maximum = scale[1]
+
+    chart_x, chart_y, chart_w, chart_h = box
+    center = chart_x + (plot.get('x', 0)
+                        + plot.get('w', 1) * (index + 0.5) / len(categories)) * chart_w
+    top = chart_y + (plot.get('y', 0)
+                     + plot.get('h', 1) * (1 - totals[index] / maximum)) * chart_h
+
+    xfrm = node.find(f'{{{P}}}spPr/{{{A}}}xfrm')
+    off = xfrm.find(f'{{{A}}}off') if xfrm is not None else None
+    ext = xfrm.find(f'{{{A}}}ext') if xfrm is not None else None
+    if off is None or ext is None:
+        return
+    width = int(ext.get('cx')) / EMU_PER_PX
+    height = int(ext.get('cy')) / EMU_PER_PX
+    off.set('x', str(round((center - width / 2) * EMU_PER_PX)))
+    off.set('y', str(round((top - height - COLUMN_TOTAL_GAP) * EMU_PER_PX)))
+
+    # текст в шаблоне прижат влево, и подпись вставала не по центру столбца
+    body = node.find(f'{{{P}}}txBody')
+    if body is None:
+        return
+    for paragraph in body.findall(f'{{{A}}}p'):
+        props = paragraph.find(f'{{{A}}}pPr')
+        if props is None:
+            props = etree.Element(f'{{{A}}}pPr')
+            paragraph.insert(0, props)
+        props.set('algn', 'ctr')
+
+
 def align_trade_totals(node, chart_id, rows):
     """Раскладывает строки колонки объёмов по полосам графика.
 
@@ -164,6 +298,17 @@ def align_trade_totals(node, chart_id, rows):
         etree.SubElement(before, f'{{{A}}}spcPts', val='0')
         after = etree.SubElement(props, f'{{{A}}}spcAft')
         etree.SubElement(after, f'{{{A}}}spcPts', val='0')
+
+
+def chart_axis(ident):
+    """Настройки осей диаграммы из макета — границы и шаг шкалы."""
+    with open(LAYOUT, encoding='utf-8') as f:
+        layout = json.load(f)
+    for sheet in layout['sheets']:
+        for el in sheet['elements']:
+            if el['id'] == ident and el.get('chart'):
+                return el['chart'].get('axis')
+    return None
 
 
 def chart_plot(ident):
@@ -699,6 +844,14 @@ def blank_node(node, tag, slide, is_decoration=False):
                 text = run.find(f'{{{A}}}t')
                 if text is not None:
                     text.text = ''
+
+    # Диаграмма без данных страны убирается со слайда целиком: очищенные
+    # значения PowerPoint всё равно рисует осями и подписями, а веб-версия
+    # показывает на этом месте пустой блок. У Гвинеи-Бисау так оставалась
+    # пустая шкала ресурсов «0,0% … 120,0%».
+    if tag == 'graphicFrame':
+        node.getparent().remove(node)
+        return
 
     if tag != 'graphicFrame':
         return
@@ -1332,7 +1485,7 @@ LEGEND_MIN_SIZE = 4.0  # мельче легенда нечитаема даже
 PX_PER_FONT_UNIT = 75  # sz="700" в XML — это 9.33 px листа
 
 
-def _legend_font_size(names, box_w, box_h, font_px):
+def _legend_font_size(names, box_w, box_h, font_px, strict_width=False):
     """Кегль легенды, при котором в бокс влезают все пункты.
 
     Копия legendLayout из src/utils/sheetChart.js: PowerPoint кладёт пункты
@@ -1351,13 +1504,19 @@ def _legend_font_size(names, box_w, box_h, font_px):
     while size >= LEGEND_MIN_SIZE:
         scale = size / font_px
         # сперва одна строка подряд, иначе колонки по самому длинному пункту
-        if total * scale <= box_w * 0.98:
+        inline = total * scale <= box_w * 0.98
+        if inline:
             columns = len(names)
         else:
             columns = max(1, int(box_w * 0.98 / (longest * scale)))
         rows = math.ceil(len(names) / columns)
+        # пункт шире своей колонки PowerPoint переносит на вторую строку,
+        # и нижние пункты уходят за край бокса — у вертикальной легенды
+        # круговых это критично, поэтому там ширина обязательна
+        too_wide = strict_width and not inline \
+            and longest * scale > box_w * 0.98 / columns
         # запас по высоте: PowerPoint режет строку, которая упирается в край
-        if rows * LEGEND_LINE_HEIGHT * size <= box_h * 0.95:
+        if not too_wide and rows * LEGEND_LINE_HEIGHT * size <= box_h * 0.95:
             return size
         size -= 0.05
     return LEGEND_MIN_SIZE
@@ -1419,40 +1578,88 @@ def _hide_tight_labels(root, series_nodes, data, box):
                 _upsert_label_delete(labels, index)
 
 
-def _show_legend_entries(root, count):
+def _show_legend_entries(root, count, data=None):
     """Возвращает в легенду записи, скрытые в шаблоне.
 
     Скрытие привязано к позиции ряда: в шаблоне так убраны партнёры с
     нулевыми долями. У страны на этих местах стоят свои данные, и запись
     легенды должна вернуться — иначе полоса на графике есть, а в легенде
-    её нет.
+    её нет. Ряд без имени в легенде не показывается: в графике калорийности
+    столбец Африки — служебный ряд, и запись выглядела бы пустым квадратом.
     """
     legend = root.find(f'.//{{{C}}}legend')
     if legend is None:
         return
+    names = [series.get('name') for series in ((data or {}).get('series') or [])]
+    # PowerPoint нумерует записи легенды в порядке показа, а у накопительных
+    # столбцов он обратный порядку рядов: idx 0 — это последний ряд.
+    bar_dir = root.find(f'.//{{{C}}}barDir')
+    grouping = root.find(f'.//{{{C}}}grouping')
+    reversed_order = (
+        bar_dir is not None and bar_dir.get('val') == 'col'
+        and grouping is not None and grouping.get('val') in ('stacked', 'percentStacked')
+    )
+    shown = list(reversed(names)) if reversed_order else names
     for entry in legend.findall(f'{{{C}}}legendEntry'):
         index = entry.find(f'{{{C}}}idx')
         deleted = entry.find(f'{{{C}}}delete')
         if deleted is None or index is None:
             continue
-        if int(index.get('val')) < count:
+        position = int(index.get('val'))
+        # ряд без имени остаётся скрытым: в графике калорийности столбец
+        # Африки — служебный, его запись была бы пустым квадратом
+        if position < len(shown) and not str(shown[position] or '').strip():
+            continue
+        if position < count:
             legend.remove(entry)
 
 
+def _legend_box_width(names, box_x, box_w, chart_w, font_px):
+    """Ширина бокса легенды, при которой имя встаёт в одну строку.
+
+    Копия fitLegendBox из src/utils/sheetChart.js: в шаблоне бокс подогнан
+    под названия Мадагаскара, а у других стран они длиннее. PowerPoint бокс
+    не расширяет — он переносит название на вторую строку и режет пункты,
+    не влезшие по высоте (так пропадали «Другие страны»).
+    """
+    longest = max(
+        (LEGEND_MARKER + LEGEND_GLYPH * len(str(name))) * font_px for name in names
+    )
+    room = max(1 - box_x - 0.015, box_w)   # до правого края рамки
+    return min(max(box_w, longest / chart_w), room)
+
+
 def _fit_legend(root, data, box):
-    """Подгоняет кегль легенды с ручной раскладкой под имена рядов."""
+    """Подгоняет бокс и кегль легенды с ручной раскладкой под имена пунктов."""
     legend = root.find(f'.//{{{C}}}legend')
     manual = None if legend is None \
         else legend.find(f'{{{C}}}layout/{{{C}}}manualLayout')
-    names = [series.get('name') for series in (data.get('series') or [])]
-    if manual is None or not box or not all(names):
+    # у круговых в легенде стоят категории, а не ряды
+    is_pie = root.find(f'.//{{{C}}}doughnutChart') is not None \
+        or root.find(f'.//{{{C}}}pieChart') is not None
+    names = list(data.get('categories') or []) if is_pie \
+        else [series.get('name') for series in (data.get('series') or [])]
+    if manual is None or not box or not names or not all(names):
         return
 
-    box_w = _manual_value(manual, 'w') * box[2]
+    sizes = legend.findall(f'{{{C}}}txPr//{{{A}}}defRPr')
+    font_px = float(sizes[0].get('sz') or 700) / PX_PER_FONT_UNIT if sizes else 9.33
+    width = _manual_value(manual, 'w')
+    # бокс расширяется только у круговых: у полосовых легенда стоит над
+    # графиком, и веб рисует её строго по шаблонной рамке
+    if is_pie:
+        width = _legend_box_width(
+            names, _manual_value(manual, 'x'), width, box[2], font_px
+        )
+        width_node = manual.find(f'{{{C}}}w')
+        if width_node is not None:
+            width_node.set('val', f'{width:.6f}')
+
+    box_w = width * box[2]
     box_h = _manual_value(manual, 'h') * box[3]
-    for size in legend.findall(f'{{{C}}}txPr//{{{A}}}defRPr'):
-        font_px = float(size.get('sz') or 700) / PX_PER_FONT_UNIT
-        fitted = _legend_font_size(names, box_w, box_h, font_px)
+    for size in sizes:
+        size_px = float(size.get('sz') or 700) / PX_PER_FONT_UNIT
+        fitted = _legend_font_size(names, box_w, box_h, size_px, is_pie)
         size.set('sz', str(max(int(round(fitted * PX_PER_FONT_UNIT)), 100)))
 
 
@@ -1483,6 +1690,79 @@ def _hide_small_pie_labels(root, data):
                 continue
             if float(value) <= PIE_LABEL_MIN_SHARE + 1e-9:
                 _upsert_label_delete(labels, index)
+
+
+PIE_LABEL_MARGIN = 11.0  # px листа от края кольца до подписи
+
+
+def _pie_label_offsets(values, box, plot, hole):
+    """Сдвиги подписей круговой: доли страны → позиция за краем кольца.
+
+    В шаблоне подписи растащены мышью под доли Мадагаскара, и у другой
+    страны те же сдвиги уносят процент в чужой сектор. PowerPoint сам умеет
+    ставить подпись бублика только внутри кольца, где на тёмной заливке
+    чёрный текст не читается, поэтому сдвиги считаются заново — от середины
+    кольца наружу по углу своего сектора, как их рисует веб-версия.
+    """
+    total = sum(float(v) for v in values if not _is_missing(v))
+    if not total or not box:
+        return []
+
+    width, height = box[2], box[3]
+    if plot:
+        size = min(plot.get('w', 1) * width, plot.get('h', 1) * height)
+    else:
+        size = min(width, height)
+    outer = size / 2
+    middle = (outer + outer * (hole or 50) / 100) / 2
+    shift = outer + PIE_LABEL_MARGIN - middle
+
+    offsets = []
+    passed = 0.0
+    for value in values:
+        share = 0.0 if _is_missing(value) else float(value) / total
+        # сектора идут от 12 часов по часовой стрелке
+        angle = math.radians(90 - (passed + share / 2) * 360)
+        passed += share
+        offsets.append({
+            'x': math.cos(angle) * shift / width,
+            'y': -math.sin(angle) * shift / height,
+        })
+    return offsets
+
+
+def _set_pie_label_offsets(root, data, box, plot):
+    """Проставляет подписям круговой сдвиги, посчитанные по её долям."""
+    if root.find(f'.//{{{C}}}doughnutChart') is None \
+            and root.find(f'.//{{{C}}}pieChart') is None:
+        return
+    hole_node = root.find(f'.//{{{C}}}holeSize')
+    hole = float(hole_node.get('val')) if hole_node is not None else 50.0
+    for ser, series_data in zip(
+            root.iter(f'{{{C}}}ser'), data.get('series') or []):
+        labels = ser.find(f'{{{C}}}dLbls')
+        if labels is None or not _labels_enabled(labels):
+            continue
+        offsets = _pie_label_offsets(
+            series_data.get('values') or [], box, plot, hole
+        )
+        for label in labels.findall(f'{{{C}}}dLbl'):
+            index_node = label.find(f'{{{C}}}idx')
+            if index_node is None:
+                continue
+            index = int(index_node.get('val'))
+            if index >= len(offsets):
+                continue
+            layout = label.find(f'{{{C}}}layout')
+            if layout is None:
+                continue
+            manual = layout.find(f'{{{C}}}manualLayout')
+            if manual is None:
+                continue
+            for name, value in (('x', offsets[index]['x']), ('y', offsets[index]['y'])):
+                node = manual.find(f'{{{C}}}{name}')
+                if node is not None:
+                    node.set('val', f'{value:.6f}')
 
 
 def _sync_chart_layout(root):
@@ -1670,6 +1950,28 @@ def _set_series_fill(ser, color):
         etree.SubElement(srgb, f'{{{A}}}alpha', val=str(alpha))
 
 
+def _set_point_fills(ser, points):
+    """Цвета отдельных точек ряда из данных.
+
+    В шаблоне заливка точки закреплена за позицией (у графика воды так
+    выделен столбец страны), а у страны порядок столбцов свой — поэтому
+    цвета приходят вместе с данными.
+    """
+    if not points:
+        return
+    existing = {}
+    for node in ser.findall(f'{{{C}}}dPt'):
+        index = node.find(f'{{{C}}}idx')
+        if index is not None:
+            existing[index.get('val')] = node
+
+    for position, color in points.items():
+        point = existing.get(str(position))
+        if point is None:
+            continue
+        _set_series_fill(point, color)
+
+
 def set_chart(part, data, box=None, ident=None):
     """Обновляет кэши, формулы, шкалу и валидные ручные подписи диаграммы."""
     root = getattr(part, '_element', None)
@@ -1722,6 +2024,7 @@ def set_chart(part, data, box=None, ident=None):
         color = next_series.get('color')
         if color:
             _set_series_fill(ser, color)
+        _set_point_fills(ser, next_series.get('points'))
 
     active_series = series_nodes[:len(series_data)]
     _rebuild_series_labels(
@@ -1731,8 +2034,9 @@ def set_chart(part, data, box=None, ident=None):
     _set_value_axis_scale(root, data, box)
     _sync_data_labels(root, active_series, data)
     _hide_tight_labels(root, active_series, data, box)
+    _set_pie_label_offsets(root, data, box, chart_plot(ident) if ident else None)
     _hide_small_pie_labels(root, data)
-    _show_legend_entries(root, len(series_data))
+    _show_legend_entries(root, len(series_data), data)
     _fit_legend(root, data, box)
     if ident == RESOURCE_CHART_ID:
         _set_resource_plot_area(root, box)
@@ -1840,6 +2144,16 @@ def walk(nodes, slide, content, ctx, prefix='', chart_workbooks=None,
                         RESOURCE_RANK_IDS.index(ident),
                         content.get('resource_rows', 0),
                         content.get('resource_chart_box'),
+                    )
+                for below_id, anchor_id in TEXT_BELOW:
+                    if ident == below_id:
+                        push_below(node, anchor_id, content)
+                for totals_id, chart_id, index in COLUMN_TOTALS:
+                    if ident != totals_id:
+                        continue
+                    align_column_total(
+                        node, chart_id, index,
+                        content['charts'].get(chart_id),
                     )
                 for chart_id, totals_id in TRADE_TOTALS:
                     if ident != totals_id:

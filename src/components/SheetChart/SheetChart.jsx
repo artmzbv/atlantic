@@ -15,6 +15,7 @@ import {
 } from 'recharts';
 import {
   GLYPH_WIDTH,
+  LEGEND_MARKER,
   toRows,
   toSlices,
   seriesKey,
@@ -28,6 +29,7 @@ import {
   labelOffset,
   clipLabel,
   fitsInsideSegment,
+  fitLegendBox,
   hasLabels,
   legendLayout,
   niceScale,
@@ -71,12 +73,16 @@ const legendPayload = (chart, stacked) => {
     }));
   }
 
-  const items = chart.series.map((series, index) => ({
-    value: series.name,
-    type: 'square',
-    id: seriesKey(index),
-    color: seriesColor(series, index),
-  }));
+  // ряд без имени в легенду не попадает: у графика калорийности столбец
+  // Африки — служебный ряд, его запись выглядела бы пустым квадратом
+  const items = chart.series
+    .map((series, index) => ({
+      value: series.name,
+      type: 'square',
+      id: seriesKey(index),
+      color: seriesColor(series, index),
+    }))
+    .filter((item) => String(item.value || '').trim());
   return stacked && chart.barDir !== 'bar' ? items.reverse() : items;
 };
 
@@ -144,6 +150,30 @@ const ClippedTick = ({ x, y, payload, font, width }) => (
   </text>
 );
 
+// Подпись категории с переносами: в шаблоне «Африка южнее Сахары» разбита
+// на две строки, а recharts рисует tick одной строкой и перенос теряется.
+const MultilineTick = ({ x, y, payload, font }) => {
+  const lines = String(payload?.value ?? '').split('\n');
+  const size = font.fontSize || 8;
+  return (
+    <text
+      x={x}
+      y={y}
+      textAnchor="middle"
+      fontSize={size}
+      fill={font.fill}
+      fontFamily={font.fontFamily}
+    >
+      {lines.map((line, index) => (
+        // строки заданы порядком, одинаковый текст встречается — ключ по позиции
+        <tspan key={index} x={x} dy={index === 0 ? size * 0.95 : size * 1.15}>
+          {line}
+        </tspan>
+      ))}
+    </text>
+  );
+};
+
 const readableTextColor = () => '#FFFFFF';
 
 // Кегль легенды подбирается по измеренным пунктам: оценка ширины текста по
@@ -188,7 +218,7 @@ const useLegendFontSize = (ref, box, base, key) => {
   return layout;
 };
 
-const SheetChart = ({ chart, width, height }) => {
+const SheetChart = ({ chart, width, height, inset = 0 }) => {
   const treemapUid = React.useId().replace(/:/g, '');
   const legendRef = React.useRef(null);
 
@@ -218,12 +248,92 @@ const SheetChart = ({ chart, width, height }) => {
   const isStacked = chart.grouping === 'stacked' || chart.grouping === 'percentStacked';
   const horizontal = chart.barDir === 'bar';
   const lineLegendBox = chart.kind === 'line' ? chart.legend?.box : null;
+  // Легенда круговых стоит в боксе шаблона (расширенном под длинные имена),
+  // а не «как получится» справа: иначе веб и выгрузка расходятся.
+  const isPie = chart.kind === 'doughnut' || chart.kind === 'pie';
+  const pieLegendNames = isPie ? toSlices(chart).map((slice) => slice.name) : null;
+  const pieLegendBox = isPie && chart.legend?.box
+    ? fitLegendBox(pieLegendNames, chart.legend.box, legendFont?.sz || 8, width)
+    : null;
+  // кегль подбирается той же формулой, что и в выгрузке: у длинных названий
+  // («Брит. Виргинские о-ва») он уменьшается, чтобы имя встало в строку
+  const pieLegendFont = pieLegendBox
+    ? legendLayout(
+      pieLegendNames.map(
+        (name) => (LEGEND_MARKER + GLYPH_WIDTH * String(name).length) * (legendFont?.sz || 8)
+      ),
+      { w: pieLegendBox.w * width, h: pieLegendBox.h * height },
+      legendFont?.sz || 8,
+      true
+    ).fontSize
+    : null;
+
+  // Вертикальные столбцы: область построения берётся из ручной рамки
+  // шаблона, а не оценивается по ширине осей. Иначе столбцы выходят другой
+  // ширины и подписи-итоги, посчитанные по рамке, не попадают на вершины.
+  const columnPlot = chart.barDir !== 'bar' && chart.plot ? {
+    left: Math.round(chart.plot.x * width),
+    top: Math.round(chart.plot.y * height),
+    bottom: Math.round((1 - chart.plot.y - chart.plot.h) * height),
+    width: chart.plot.w * width,
+  } : null;
+  // PowerPoint выводит метки оси за левый край области построения, браузер
+  // же обрезает их по ширине оси: если шаблонной полосы не хватает,
+  // отдаём под метки ровно столько, сколько им нужно
+  if (columnPlot) {
+    const axisFormat = makeFormatter(chart.valNumFmt || chart.axis?.valFormat);
+    const stacked = chart.grouping === 'stacked' || chart.grouping === 'percentStacked';
+    const scale = niceScale(scaleValues(chart, stacked), chart.axis || {});
+    // ширину меряем по делениям шкалы: «100%» длиннее любого значения ряда
+    const longest = (scale?.ticks || []).reduce(
+      (max, tick) => Math.max(max, String(axisFormat(tick) ?? '').length), 0
+    );
+    const fontSize = chart.axis?.valFont?.sz || chart.font?.sz || 8;
+    columnPlot.left = Math.max(
+      columnPlot.left,
+      // цифры и «%» в Arial шире средней буквы, поэтому запас щедрый
+      Math.ceil(GLYPH_WIDTH * fontSize * longest) + 10
+    );
+  }
+
+  // Легенда вертикальных столбцов рисуется оверлеем: компонент recharts
+  // резервирует под себя ширину внутри графика, из-за чего область
+  // построения становится у́же шаблонной и столбцы сужаются.
+  const columnLegendBox = columnPlot && chart.legend && chart.legend.pos === 'r'
+    ? {
+      left: (chart.plot.x + chart.plot.w) * width + 6,
+      top: columnPlot.top,
+      width: Math.max(width - (chart.plot.x + chart.plot.w) * width - 6, 10),
+      height: chart.plot.h * height,
+    }
+    : null;
+
+  const columnLegendOverlay = columnLegendBox && (
+    <div
+      className="sheet-chart__pie-legend-overlay"
+      style={{
+        left: columnLegendBox.left,
+        top: columnLegendBox.top,
+        width: columnLegendBox.width,
+        height: columnLegendBox.height,
+        fontSize: legendFont?.sz || 8,
+        color: legendFont?.color || '#595959',
+      }}
+    >
+      {legendPayload(chart, isStacked).map((entry) => (
+        <span key={entry.id || entry.value} className="sheet-chart__pie-legend-item">
+          <i style={{ background: entry.color }} />
+          {entry.value}
+        </span>
+      ))}
+    </div>
+  );
 
   // Легенда PowerPoint: положение, кегль и цвет как в оригинале.
   // У накопительных диаграмм порядок в легенде обратный порядку рядов.
   // Для линейного графика применяем manualLayout из PPTX: легенда специально
   // размещена поверх правой части области построения.
-  const legend = chart.legend && !lineLegendBox && !(
+  const legend = chart.legend && !lineLegendBox && !pieLegendBox && !columnLegendBox && !(
     horizontal && chart.legend?.box && chart.legend.box.y < 0.5
   ) && (
     <Legend
@@ -271,6 +381,27 @@ const SheetChart = ({ chart, width, height }) => {
     </div>
   );
 
+  const pieLegendOverlay = pieLegendBox && (
+    <div
+      className="sheet-chart__pie-legend-overlay"
+      style={{
+        left: pieLegendBox.x * width,
+        top: pieLegendBox.y * height,
+        width: pieLegendBox.w * width,
+        height: pieLegendBox.h * height,
+        fontSize: pieLegendFont,
+        color: legendFont?.color || '#595959',
+      }}
+    >
+      {legendPayload(chart, isStacked).map((entry) => (
+        <span key={entry.id || entry.value} className="sheet-chart__pie-legend-item">
+          <i style={{ background: entry.color }} />
+          {entry.value}
+        </span>
+      ))}
+    </div>
+  );
+
   // Manual layout легенды в PPTX — это свободно расположенный объект поверх
   // области построения. Если оставить его компонентом Recharts Legend,
   // библиотека резервирует под него ширину слева и сжимает сам график.
@@ -292,7 +423,10 @@ const SheetChart = ({ chart, width, height }) => {
   );
 
   if (chart.kind === 'treemap') {
-    const { groups, cells } = layoutTreemap(chart.nodes, width, height, chart.parentLabel);
+    // плитки раскладываются в рамке с полем — так же их вписывает PowerPoint
+    const { groups, cells } = layoutTreemap(
+      chart.nodes, width - inset * 2, height - inset * 2, chart.parentLabel
+    );
     if (!cells.length) {
       return (
         <svg
@@ -326,91 +460,93 @@ const SheetChart = ({ chart, width, height }) => {
         role="img"
         aria-label="Структура ВВП по отраслям"
       >
-        {groups.map((group) => (
-          <g key={`group-${group.name}`}>
-            <rect
-              x={group.rect.x}
-              y={group.rect.y}
-              width={group.rect.w}
-              height={group.rect.h}
-              fill="transparent"
-              stroke="none"
-            />
-            {group.headerHeight > 0 && (
-              <text
-                x={group.rect.x + 4}
-                y={group.rect.y + group.headerHeight - 3.5}
-                fill="#4190CB"
-                fontFamily="Arial"
-                fontSize={treemapGroupFontSize(group)}
-                fontWeight={400}
-              >
-                {group.name}
-              </text>
-            )}
-          </g>
-        ))}
-
-        {cells.map((cell, index) => {
-          const color = cell.color || '#80B5DC';
-          const {
-            cellWidth,
-            cellHeight,
-            percent,
-            fontSize,
-            lines,
-          } = treemapCellPresentation(cell);
-          const clipId = `treemap-${treemapUid}-${index}`;
-
-          return (
-            <g key={`${cell.group || 'root'}-${cell.name}-${index}`}>
-              <title>
-                {`${cell.group ? `${cell.group} / ` : ''}${cell.name}: ${percent}`}
-              </title>
-              <defs>
-                <clipPath id={clipId}>
-                  <rect
-                    x={cell.rect.x + 1}
-                    y={cell.rect.y + 1}
-                    width={Math.max(cellWidth - 2, 0)}
-                    height={Math.max(cellHeight - 2, 0)}
-                  />
-                </clipPath>
-              </defs>
+        <g transform={inset ? `translate(${inset}, ${inset})` : undefined}>
+          {groups.map((group) => (
+            <g key={`group-${group.name}`}>
               <rect
-                x={cell.rect.x}
-                y={cell.rect.y}
-                width={cellWidth}
-                height={cellHeight}
-                fill={color}
+                x={group.rect.x}
+                y={group.rect.y}
+                width={group.rect.w}
+                height={group.rect.h}
+                fill="transparent"
                 stroke="none"
               />
-              {lines.length > 0 && (
+              {group.headerHeight > 0 && (
                 <text
-                  className="sheet-chart__treemap-label"
-                  x={cell.rect.x + 4.5}
-                  y={cell.rect.y + 4 + fontSize}
-                  fill={readableTextColor(color)}
+                  x={group.rect.x + 4}
+                  y={group.rect.y + group.headerHeight - 3.5}
+                  fill="#4190CB"
                   fontFamily="Arial"
-                  fontSize={fontSize}
+                  fontSize={treemapGroupFontSize(group)}
                   fontWeight={400}
-                  clipPath={`url(#${clipId})`}
                 >
-                  {lines.map((line, lineIndex) => (
-                    <tspan
-                      key={lineIndex}
-                      x={cell.rect.x + 4.5}
-                      dy={lineIndex === 0 ? 0 : fontSize * 1.12}
-                      fontWeight={400}
-                    >
-                      {line}
-                    </tspan>
-                  ))}
+                  {group.name}
                 </text>
               )}
             </g>
-          );
-        })}
+          ))}
+
+          {cells.map((cell, index) => {
+            const color = cell.color || '#80B5DC';
+            const {
+              cellWidth,
+              cellHeight,
+              percent,
+              fontSize,
+              lines,
+            } = treemapCellPresentation(cell);
+            const clipId = `treemap-${treemapUid}-${index}`;
+
+            return (
+              <g key={`${cell.group || 'root'}-${cell.name}-${index}`}>
+                <title>
+                  {`${cell.group ? `${cell.group} / ` : ''}${cell.name}: ${percent}`}
+                </title>
+                <defs>
+                  <clipPath id={clipId}>
+                    <rect
+                      x={cell.rect.x + 1}
+                      y={cell.rect.y + 1}
+                      width={Math.max(cellWidth - 2, 0)}
+                      height={Math.max(cellHeight - 2, 0)}
+                    />
+                  </clipPath>
+                </defs>
+                <rect
+                  x={cell.rect.x}
+                  y={cell.rect.y}
+                  width={cellWidth}
+                  height={cellHeight}
+                  fill={color}
+                  stroke="none"
+                />
+                {lines.length > 0 && (
+                  <text
+                    className="sheet-chart__treemap-label"
+                    x={cell.rect.x + 4.5}
+                    y={cell.rect.y + 4 + fontSize}
+                    fill={readableTextColor(color)}
+                    fontFamily="Arial"
+                    fontSize={fontSize}
+                    fontWeight={400}
+                    clipPath={`url(#${clipId})`}
+                  >
+                    {lines.map((line, lineIndex) => (
+                      <tspan
+                        key={lineIndex}
+                        x={cell.rect.x + 4.5}
+                        dy={lineIndex === 0 ? 0 : fontSize * 1.12}
+                        fontWeight={400}
+                      >
+                        {line}
+                      </tspan>
+                    ))}
+                  </text>
+                )}
+              </g>
+            );
+          })}
+        </g>
       </svg>
     );
   }
@@ -419,7 +555,18 @@ const SheetChart = ({ chart, width, height }) => {
     const slices = toSlices(chart);
     const labels = chart.series[0]?.labels || chart.labels;
     const total = slices.reduce((sum, slice) => sum + (slice.value || 0), 0);
-    const outer = Math.min(width, height) / 2 - (hasLabels(labels) ? 16 : 0);
+    // Кольцо вписывается в область построения из шаблона — так его строит
+    // и PowerPoint. Без этого веб рисовал бублик по всей рамке и он выходил
+    // крупнее, чем в выгрузке.
+    const plot = chart.plot;
+    const pieBox = plot ? {
+      cx: (plot.x + plot.w / 2) * width,
+      cy: (plot.y + plot.h / 2) * height,
+      size: Math.min(plot.w * width, plot.h * height),
+    } : null;
+    const outer = pieBox
+      ? pieBox.size / 2
+      : Math.min(width, height) / 2 - (hasLabels(labels) ? 16 : 0);
     const inner = chart.kind === 'doughnut' ? (outer * (chart.holeSize || 50)) / 100 : 0;
 
     // Подписи выносятся за кольцо. Доли не больше 3% не подписываются:
@@ -428,8 +575,8 @@ const SheetChart = ({ chart, width, height }) => {
     // по окружности — цифры не пересекаются ни между собой, ни с кольцом.
     const placedLabels = [];
     // легенда — тоже занятое место: у Мадагаскара «36%» въезжало в неё
-    if (chart.legend?.box) {
-      const box = chart.legend.box;
+    if (pieLegendBox || chart.legend?.box) {
+      const box = pieLegendBox || chart.legend.box;
       placedLabels.push({
         left: box.x * width - 2,
         right: (box.x + box.w) * width + 2,
@@ -504,28 +651,31 @@ const SheetChart = ({ chart, width, height }) => {
     };
 
     return (
-      <PieChart width={width} height={height}>
-        {legend}
-        <Pie
-          data={slices}
-          dataKey="value"
-          nameKey="name"
-          cx="50%"
-          cy="50%"
-          innerRadius={inner}
-          outerRadius={outer}
-          startAngle={90}
-          endAngle={-270}
-          isAnimationActive={false}
-          stroke="none"
-          label={hasLabels(labels) ? renderLabel : false}
-          labelLine={false}
-        >
-          {slices.map((slice) => (
-            <Cell key={slice.name} fill={slice.color} />
-          ))}
-        </Pie>
-      </PieChart>
+      <div className="sheet-chart__pie-wrap" style={{ width, height }}>
+        {pieLegendOverlay}
+        <PieChart width={width} height={height}>
+          {legend}
+          <Pie
+            data={slices}
+            dataKey="value"
+            nameKey="name"
+            cx={pieBox ? pieBox.cx : '50%'}
+            cy={pieBox ? pieBox.cy : '50%'}
+            innerRadius={inner}
+            outerRadius={outer}
+            startAngle={90}
+            endAngle={-270}
+            isAnimationActive={false}
+            stroke="none"
+            label={hasLabels(labels) ? renderLabel : false}
+            labelLine={false}
+          >
+            {slices.map((slice) => (
+              <Cell key={slice.name} fill={slice.color} />
+            ))}
+          </Pie>
+        </PieChart>
+      </div>
     );
   }
 
@@ -719,7 +869,7 @@ const SheetChart = ({ chart, width, height }) => {
     width,
     height,
     margin: {
-      top: insets ? insets.top : 6,
+      top: columnPlot ? columnPlot.top : (insets ? insets.top : 6),
       right: insets?.right ?? plotRight,
       bottom: 0,
       left: 0,
@@ -810,7 +960,7 @@ const SheetChart = ({ chart, width, height }) => {
     : 0;
   const plotSize = horizontal
     ? height - 18 - legendInsetTop
-    : width - valueAxisSize - (chart.legend?.pos === 'r' ? 90 : 12);
+    : (columnPlot?.width ?? width - valueAxisSize - (chart.legend?.pos === 'r' ? 90 : 12));
   const size = barSize(plotSize, rows.length, chart.gapWidth);
 
   const barChart = (
@@ -852,21 +1002,27 @@ const SheetChart = ({ chart, width, height }) => {
         <>
           {chart.axis?.catVisible !== false && (
             <XAxis
-          dataKey="label"
-          interval={0}
-          tick={catTick}
-          tickLine={tickLineProps(chart.axis?.catLine, chart.axis?.catTick)}
-          axisLine={axisLineProps(chart.axis?.catLine) || { stroke: '#D9D9D9' }}
-        />
+              dataKey="label"
+              interval={0}
+              tick={<MultilineTick font={catTick} />}
+              tickLine={tickLineProps(chart.axis?.catLine, chart.axis?.catTick)}
+              axisLine={axisLineProps(chart.axis?.catLine) || { stroke: '#D9D9D9' }}
+              height={columnPlot ? columnPlot.bottom : undefined}
+            />
           )}
           {chart.axis?.valVisible !== false && (
             <YAxis
               {...valueAxisProps}
               tick={valTick}
-              tickLine={false}
-              axisLine={false}
+              // линия и деления оси — как в шаблоне, а не «по умолчанию»
+              tickLine={tickLineProps(chart.axis?.valLine, chart.axis?.valTick)}
+              axisLine={axisLineProps(chart.axis?.valLine)}
               tickFormatter={format}
-              width={30}
+              width={columnPlot ? columnPlot.left : 30}
+              // в шаблонную рамку метки помещаются впритык: длинное деление
+              // и широкий отступ recharts срезали у «2500» первую цифру
+              tickSize={columnPlot ? 3 : undefined}
+              tickMargin={columnPlot ? 1 : undefined}
             />
           )}
         </>
@@ -882,14 +1038,29 @@ const SheetChart = ({ chart, width, height }) => {
           stackId={isStacked ? 'stack' : undefined}
           isAnimationActive={false}
         >
-          {Object.keys(series.points || {}).map((pointIndex) => (
-            <Cell key={pointIndex} fill={series.points[pointIndex]} />
+          {/* Cell идут по порядку точек, поэтому рисуются все: если задать
+              только переопределённые, цвет достанется первым категориям.
+              В шаблоне так перекрашены отдельные столбцы калорийности. */}
+          {series.points && Object.keys(series.points).length > 0 && rows.map((row, pointIndex) => (
+            <Cell
+              key={row.label ?? pointIndex}
+              fill={series.points[pointIndex] || seriesColor(series, index)}
+            />
           ))}
           {renderSeriesLabels(series, index)}
         </Bar>
       ))}
     </BarChart>
   );
+
+  if (columnLegendBox) {
+    return (
+      <div className="sheet-chart__bar-wrap" style={{ width, height }}>
+        {columnLegendOverlay}
+        {barChart}
+      </div>
+    );
+  }
 
   if (!barLegendBox) return barChart;
 

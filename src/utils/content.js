@@ -110,6 +110,10 @@ const applyChart = (chart, replacement) => {
         name: next.name ?? base.name,
         values: next.values ?? base.values,
         color,
+        // Заливка отдельных точек тоже может прийти из данных: у графика
+        // доступа к воде столбец страны выделен цветом, а его место
+        // зависит от значения, тогда как в шаблоне цвет прибит к позиции.
+        points: next.points ?? base.points,
         labels,
       };
     }),

@@ -22,6 +22,7 @@
     python scripts/import_gdp.py --only MDG,KEN
 """
 import argparse
+import datetime
 import decimal
 import json
 import math
@@ -40,6 +41,14 @@ LIST = os.path.join(COUNTRIES_DIR, 'list.json')
 
 LAYOUT = os.path.join(ROOT, 'src', 'data', 'sheet', 'layout.json')
 
+# Заметки агентств — справочник для дашборда, на лист они не попадают,
+# поэтому лежат отдельным файлом, а не в контенте страны.
+NOTES = os.path.join(ROOT, 'src', 'data', 'notes.json')
+NOTES_COLUMNS = {
+    'coface': ('cof_strength', 'cof_weak'),
+    'allianz': ('all_strength', 'all_weak'),
+}
+
 # id диаграмм в макете (src/data/sheet/layout.json)
 GDP_CHART_ID = 'p1-Диаграмма 43'
 TREEMAP_CHART_ID = 'p1-Диаграмма 36'
@@ -55,18 +64,160 @@ TRADE_CHARTS = {
     'export': ('p1-Диаграмма 48', 'p1-TextBox 3627'),
 }
 TRADE_OTHERS = 'Прочие'
-# Подписи над графиками: год общий для обеих сторон, как в шаблоне.
+# Подписи над графиками: год свой у каждой страны — колонка date.
 TRADE_YEAR = '2024'
 TRADE_TITLES = {
-    'p1-TextBox 3609': f'Импорт, {TRADE_YEAR} г. в млн долл. США ',
-    'p1-TextBox 3611': f'Экспорт, {TRADE_YEAR} г. в млн долл. США ',
+    'p1-TextBox 3609': 'Импорт, {year} г.',
+    'p1-TextBox 3611': 'Экспорт, {year} г.',
 }
+# Примечание к товарной группе «Минпродукты» под графиками торговли:
+# в шаблоне это авторский текст, поэтому у стран, кроме Мадагаскара,
+# блок пустел.
+TRADE_NOTE = {
+    'p1-TextBox 3671': [[
+        '* Минпродукты - без топливно-энергетических товаров'
+    ]],
+}
+
 # Пятый партнёр: в шаблоне этот ряд малиновый, а на полосе он должен быть
 # светлым — тот же голубой, что у четвёртого, с прозрачностью 20%.
 TRADE_FIFTH_COLOR = '#C0DAEECC'
 TRADE_GROUPS = 10   # товарных групп по каждой стороне
 TRADE_FLOW_PARTNERS = 5  # партнёров в колонках import_p1..p5
 RESOURCE_CHART_ID = 'p1-Chart 49'
+# Подпись над графиком ресурсов: текст общий для всех стран, но в макете
+# помечен как страна-специфичный, поэтому пустел у всех, кроме Мадагаскара.
+RESOURCE_CAPTION_ID = 'p1-TextBox 3585'
+
+# Бублик «Главные туристы» на втором листе: пять стран и «Прочие».
+# Названия в таблице уже русские, доли лежат долями (0.18 → «18%»).
+TOURISM_CHART_ID = 'p2-Диаграмма 45'
+TOURISM_COUNT = 5
+TOURISM_NAME = 'inbound_arrivals_country_{number}'
+TOURISM_SHARE = 'inbound_arrivals_country_{number}_percent'
+# Примечание и источник под бубликом: в шаблоне это авторский текст
+# Мадагаскара, поэтому у остальных стран блок пустел и белым пятном
+# перекрывал подпись нижнего сектора.
+TOURISM_NOTE = {
+    'p2-TextBox 35': [
+        ['Прим: Въездные туристические прибытия, включая отдых, посещение '
+         'родственников, шопинг и деловые поездки, но исключая трудовую '
+         'миграцию.'],
+        ['Источник:', ' World Travel & Tourism Council '],
+    ],
+}
+
+# Блок «Продовольствие и вода»: калорийность рациона. Левый столбец —
+# среднее по Африке одним значением, правый — стек шести продуктов страны.
+# Порядок рядов шаблонный, снизу вверх: от шестого продукта к первому,
+# последним идёт ряд африканского столбца. Цвета закреплены за позициями,
+# поэтому в данные они не пишутся.
+FOOD_CHART_ID = 'p2-Диаграмма 4'
+FOOD_COUNT = 6
+FOOD_NAME = 'top_{number}_food_name_ru'
+# в таблице у третьей позиции колонка названа с большой буквы
+FOOD_VALUE = ('top_1_food_value', 'top_2_food_value', 'top_3_food_Value',
+              'top_4_food_value', 'top_5_food_value', 'top_6_food_value')
+FOOD_AFRICA_COLUMN = 'africa_total'
+FOOD_COUNTRY_COLUMN = 'country_total'
+FOOD_AFRICA_CATEGORY = 'Африка'
+# Заголовок блока: два главных источника пищи страны.
+FOOD_TITLE_ID = 'p2-TextBox 63'
+FOOD_TITLE = 'Главные источники пищи - {names}'
+FOOD_TITLE_COUNT = 2
+# Подпись под заголовком: «Источники пищевой энергии, ккал на душу
+# населения». Текст общий, но в макете он страна-специфичный, поэтому
+# берётся из шаблона и проставляется вместе с графиком.
+FOOD_CAPTION_ID = 'p2-TextBox 25'
+FOOD_AFRICA_TOTAL_ID = 'p2-TextBox 1#2'
+FOOD_COUNTRY_TOTAL_ID = 'p2-TextBox 1#3'
+FOOD_TOTAL_UNIT = ' ккал '
+
+# Блок «Доступ к воде»: три столбца — страна, Африка южнее Сахары и мир,
+# по возрастанию доступа. Столбец страны оказывается слева от Африки южнее
+# Сахары, между ней и миром либо правее мира — смотря какое у страны
+# значение.
+WATER_CHART_ID = 'p2-Диаграмма 7'
+WATER_CAPTION_ID = 'p2-TextBox 105'
+WATER_CAPTION = ('Доступ к улучшенным источникам воды (менее 30 мин. '
+                 'на поход туда-обратно), доля населения, {year} г.')
+WATER_YEAR_COLUMN = 'year'
+WATER_COUNTRY_COLUMN = 'water_country'
+# перенос строки в названии — как в шаблоне
+WATER_AFRICA = ('water_sub_africa', 'Африка\nюжнее Сахары')
+WATER_WORLD = ('water_world', 'Мир')
+# Заголовок блока по положению страны: ниже Африки южнее Сахары — доступ
+# низкий, между Африкой и миром — средний, на мировом уровне и выше —
+# высокий.
+WATER_TITLE_ID = 'p2-TextBox 104'
+WATER_TITLE = 'Доступ к воде – {level}'
+WATER_LEVELS = ('низкий', 'средний', 'высокий')
+WATER_COLOR = '#4190CB'          # столбец страны
+WATER_COLOR_MUTED = '#4190CB99'  # столбцы для сравнения
+
+# Всего прибытий — плашка в середине бублика. В таблице значение в млн.
+TOURISM_TOTAL_ID = 'p2-TextBox 1'
+TOURISM_TOTAL_COLUMN = 'total_visitors_mln'
+
+# Заголовок блока: «Главный турпоток идет из Франции и Италии» — два первых
+# направления в родительном падеже. Несклоняемые названия («ЮАР», «Малави»)
+# стоят в словаре как есть, чтобы новое имя было видно в отчёте импорта.
+TOURISM_TITLE_ID = 'p2-TextBox 4'
+TOURISM_TITLE = 'Главный турпоток идет из {countries}'
+TOURISM_GENITIVE = {
+    'Алжир': 'Алжира',
+    'Ангола': 'Анголы',
+    'Бельгия': 'Бельгии',
+    'Бразилия': 'Бразилии',
+    'Великобритания': 'Великобритании',
+    'Германия': 'Германии',
+    'ДР Конго': 'ДР Конго',
+    'Египет': 'Египта',
+    'Замбия': 'Замбии',
+    'Зимбабве': 'Зимбабве',
+    'Испания': 'Испании',
+    'Италия': 'Италии',
+    'Камерун': 'Камеруна',
+    'Кения': 'Кении',
+    "Кот д'Ивуар": "Кот д'Ивуара",
+    'Ливия': 'Ливии',
+    # в таблице название Мадагаскара набрано с опечаткой
+    'Мадагарска': 'Мадагаскара',
+    'Мадагаскар': 'Мадагаскара',
+    'Малави': 'Малави',
+    'Мозамбик': 'Мозамбика',
+    'Нигер': 'Нигера',
+    'Нигерия': 'Нигерии',
+    'Нидерланды': 'Нидерландов',
+    'Португалия': 'Португалии',
+    'Реюньон': 'Реюньона',
+    'Россия': 'России',
+    'Руанда': 'Руанды',
+    'США': 'США',
+    'Саудовская Аравия': 'Саудовской Аравии',
+    'Сенегал': 'Сенегала',
+    'Сербия': 'Сербии',
+    'Тайвань': 'Тайваня',
+    'Танзания': 'Танзании',
+    'Тунис': 'Туниса',
+    'Уганда': 'Уганды',
+    'Франция': 'Франции',
+    'Эфиопия': 'Эфиопии',
+    'ЮАР': 'ЮАР',
+    'Япония': 'Японии',
+}
+TOURISM_UNKNOWN_NAMES = set()
+
+# Две плитки справа от бублика: вклад туризма в ВВП и в занятость.
+# В таблице значения долями (0,0212 → «2,1%»). Рядом стоит среднее
+# по Африке — считается по тем странам, где значение заполнено.
+TOURISM_KPI = {
+    'tour_dir_gdp': {'value': 'p2-TextBox 12', 'average': 'p2-TextBox 15',
+                     'year': 'p2-TextBox 10'},
+    'tour_dir_empl': {'value': 'p2-TextBox 37', 'average': 'p2-TextBox 18',
+                      'year': 'p2-TextBox 34', 'title': 'p2-TextBox 38'},
+}
+TOURISM_KPI_MISSING = 'н/д'
 
 # Бублик «Основные инвесторы»: пять стран-инвесторов и «Другие страны».
 # Цвета точек закреплены в шаблоне за позициями, поэтому порядок долей
@@ -75,11 +226,17 @@ INVESTORS_CHART_ID = 'p1-Диаграмма 45'
 INVESTORS_OTHERS = 'Другие страны'
 INVESTORS_COUNT = 5
 
+# Заголовок блока: два крупнейших инвестора. В шаблоне на его месте стоит
+# авторский текст про Мадагаскар, поэтому у остальных стран он пустел.
+INVESTORS_TITLE_ID = 'p1-TextBox 3673'
+INVESTORS_TITLE = 'Ключевые инвесторы - {countries}'
+INVESTORS_TITLE_COUNT = 2
+
 # Подпись под бубликом. В шаблоне «Основные инвесторы в Мадагаскар…», но
 # название страны в винительном падеже не просклонять автоматически,
 # поэтому подпись общая, без страны.
 INVESTORS_CAPTION = {
-    'p1-TextBox 3674': [['Основные инвесторы ', 'в 2024 г., доля в %']],
+    'p1-TextBox 3674': [['Основные инвесторы в 2024 г., доля в %']],
 }
 
 # Инвесторы в таблице названы по номенклатуре МВФ (английской), а на листе
@@ -190,9 +347,20 @@ ENTRY_ACCUSATIVE = {
     'политический преемник': 'политическую преемственность',
 }
 
-# Плитка «N% территорий эффективно управляется государством».
+# Плитка «N% территорий под эффективным контролем государства*» и сноска
+# к звёздочке под блоком. Показываются вместе: сноска без плитки повисла бы
+# без своего показателя.
 TERRITORY_ID = 'p1-TextBox 3691'
-TERRITORY_CAPTION = 'территорий эффективно управляется государством'
+TERRITORY_CAPTION = 'территорий под эффективным контролем государства*'
+TERRITORY_NOTE_ID = 'p1-TextBox 47'
+# Два прогона, как в шаблоне: жирная только звёздочка.
+TERRITORY_NOTE = {
+    TERRITORY_NOTE_ID: [[
+        '*',
+        'Территория, где государство сохраняет верховную власть '
+        'и способно подавить конкурирующие центры контроля',
+    ]],
+}
 
 # Примечание под блоком «Финансы» одинаково для всех стран, но в шаблоне
 # набрано обычным текстом, поэтому у стран, кроме Мадагаскара, блок пустел.
@@ -341,9 +509,11 @@ HEADER_GENERATED_IDS = {
     RANK_LEGEND_ID,
     POLITICS_ID,
     TERRITORY_ID,
+    TERRITORY_NOTE_ID,
     *DEBT_NOTE.keys(),
     *INVESTORS_CAPTION.keys(),
     *TRADE_TITLES.keys(),
+    *TRADE_NOTE.keys(),
     ENERGY_TEXT_ID,
     *ENERGY_VALUES.keys(),
     *ENERGY_RANKS.keys(),
@@ -594,6 +764,26 @@ def style_runs(runs, size):
     return styled
 
 
+def template_text(ident):
+    """Текст блока из макета — абзацами и прогонами, как в шаблоне.
+
+    Нужен для подписей, одинаковых у всех стран: в шаблоне они авторские,
+    поэтому без явной подстановки блок у остальных стран пустеет.
+    """
+    with open(LAYOUT, encoding='utf-8') as f:
+        layout = json.load(f)
+    for sheet in layout['sheets']:
+        for el in sheet['elements']:
+            if el['id'] != ident:
+                continue
+            paragraphs = ((el.get('text') or {}).get('paragraphs') or [])
+            return [
+                [run.get('t', '') for run in paragraph.get('runs') or []]
+                for paragraph in paragraphs
+            ] or None
+    return None
+
+
 def chart_series_colors(chart_id):
     """Цвета рядов диаграммы из макета — палитра листа задана шаблоном."""
     with open(LAYOUT, encoding='utf-8') as f:
@@ -602,6 +792,25 @@ def chart_series_colors(chart_id):
         for el in sheet['elements']:
             if el['id'] == chart_id and el.get('chart'):
                 return [s.get('color') for s in el['chart']['series']]
+    return []
+
+
+def chart_point_colors(chart_id, point):
+    """Цвет каждого ряда в указанной точке: заливка точки важнее заливки ряда.
+
+    В шаблоне у двух рядов калорийности заливка точки перекрашена (столбец
+    страны), поэтому цвет ряда и цвет его блока расходятся — и в легенде
+    крупнейший продукт получал чужой цвет.
+    """
+    with open(LAYOUT, encoding='utf-8') as f:
+        layout = json.load(f)
+    for sheet in layout['sheets']:
+        for el in sheet['elements']:
+            if el['id'] == chart_id and el.get('chart'):
+                return [
+                    (series.get('points') or {}).get(str(point)) or series.get('color')
+                    for series in el['chart']['series']
+                ]
     return []
 
 
@@ -988,6 +1197,44 @@ def trade_partner_colors(record, palette):
     return colors
 
 
+def note_points(value):
+    """Ячейка агентства → список пунктов. «0» в таблице значит «нет оценки»."""
+    if is_missing(value):
+        return []
+    text = str(value).strip()
+    if text in ('0', '-', '—'):
+        return []
+    points = []
+    for line in text.replace('\r', '\n').split('\n'):
+        point = line.strip().lstrip('•').strip(' -–—\t')
+        if point:
+            points.append(point)
+    return points
+
+
+def build_notes(record):
+    """Сильные и слабые стороны по агентствам: Coface и Allianz."""
+    notes = {}
+    for agency, (strength, weak) in NOTES_COLUMNS.items():
+        block = {
+            'strength': note_points(record.get(strength)),
+            'weak': note_points(record.get(weak)),
+        }
+        if block['strength'] or block['weak']:
+            notes[agency] = block
+    return notes
+
+
+def trade_year(record):
+    """Год торговли из колонки date; если её нет — год шаблона."""
+    raw = record.get('date')
+    if is_missing(raw):
+        return TRADE_YEAR
+    if isinstance(raw, datetime.datetime):
+        return str(raw.year)
+    return str(raw).strip().split('.')[-1]
+
+
 def build_trade_flow(record, side, partner_colors, others_color, partners):
     """Импорт или экспорт по товарным группам: доли партнёров в группе.
 
@@ -1060,8 +1307,11 @@ def build_trade_flow(record, side, partner_colors, others_color, partners):
     chart = {'categories': categories, 'series': series}
     # Колонка объёмов справа читается сверху вниз, а категории после разворота
     # идут снизу вверх — поэтому числа остаются в исходном порядке таблицы,
-    # от крупнейшей группы к мелкой.
+    # от крупнейшей группы к мелкой. Хвост добивается пустыми строками:
+    # у Кабо-Верде в экспорте пять групп из десяти, и без этого на месте
+    # недостающих оставались числа Мадагаскара из шаблона.
     numbers = [[format_trade_total(value)] for value in totals]
+    numbers += [[''] for _ in range(TRADE_GROUPS - len(numbers))]
     return chart, numbers
 
 
@@ -1237,6 +1487,28 @@ def build_generation(record, country_name, colors):
     return {'categories': [country_name], 'series': series}
 
 
+def build_investors_title(record, untranslated):
+    """Заголовок блока: два крупнейших инвестора страны."""
+    names = []
+    for number in range(1, INVESTORS_TITLE_COUNT + 1):
+        raw = record.get(f'inv_{number}')
+        share = record.get(f'sh_inv_{number}')
+        if is_missing(raw) or is_missing(share):
+            continue
+        name = str(raw).strip()
+        translated = INVESTOR_NAMES.get(name)
+        if translated is None:
+            untranslated.add(name)
+            translated = name
+        names.append(translated)
+
+    if not names:
+        return None
+    return {
+        INVESTORS_TITLE_ID: [[INVESTORS_TITLE.format(countries=' и '.join(names))]]
+    }
+
+
 def build_investors(record, untranslated):
     """Бублик «Основные инвесторы»: пять стран и «Другие страны».
 
@@ -1281,6 +1553,281 @@ def build_investors(record, untranslated):
             'values': [round(share / total, 6) for _, share in slices],
         }],
     }
+
+
+def build_tourism(record):
+    """Бублик «Главные туристы»: пять стран прибытия и «Прочие».
+
+    Доли в таблице лежат долями (0.18 → «18%» форматом 0%) и сходятся
+    к единице с погрешностью округления, поэтому нормируются. Порядок
+    табличный: цвета точек закреплены в шаблоне за позициями.
+    """
+    slices = []
+    for number in list(range(1, TOURISM_COUNT + 1)) + ['rest']:
+        name_raw = record.get(TOURISM_NAME.format(number=number))
+        share_raw = record.get(TOURISM_SHARE.format(number=number))
+        if is_missing(name_raw) or is_missing(share_raw):
+            continue
+        try:
+            share = float(share_raw)
+        except (TypeError, ValueError):
+            continue
+        if share <= 0:
+            continue
+        slices.append((str(name_raw).strip(), share))
+
+    total = sum(share for _, share in slices)
+    if not slices or not total:
+        return None
+
+    return {
+        'categories': [name for name, _ in slices],
+        'series': [{
+            'values': [round(share / total, 6) for _, share in slices],
+        }],
+    }
+
+
+def build_food(record, country_name):
+    """Калорийность рациона: столбец Африки и стек продуктов страны."""
+    products = []
+    for number in range(1, FOOD_COUNT + 1):
+        name_raw = record.get(FOOD_NAME.format(number=number))
+        value_raw = record.get(FOOD_VALUE[number - 1])
+        if is_missing(name_raw) or is_missing(value_raw):
+            continue
+        try:
+            value = float(value_raw)
+        except (TypeError, ValueError):
+            continue
+        if value <= 0:
+            continue
+        products.append((str(name_raw).strip(), round(value, 2)))
+
+    africa_raw = record.get(FOOD_AFRICA_COLUMN)
+    try:
+        africa = None if is_missing(africa_raw) else float(africa_raw)
+    except (TypeError, ValueError):
+        africa = None
+    if not products or africa is None:
+        return None
+
+    # снизу вверх: последний продукт списка лежит в основании столбца.
+    # Цвет ряда берём тот, которым шаблон красит его блок в столбце страны:
+    # у двух рядов заливка точки перекрыта, и легенда показывала чужой цвет.
+    colors = chart_point_colors(FOOD_CHART_ID, 1)
+    series = [
+        {
+            'name': name,
+            'values': [None, value],
+            **({'color': colors[index]} if index < len(colors) and colors[index] else {}),
+        }
+        for index, (name, value) in enumerate(reversed(products))
+    ]
+    africa_color = chart_point_colors(FOOD_CHART_ID, 0)
+    series.append({
+        'name': '',
+        'values': [round(africa, 2)],
+        **({'color': africa_color[len(series)]}
+           if len(series) < len(africa_color) and africa_color[len(series)] else {}),
+    })
+    return {
+        'categories': [FOOD_AFRICA_CATEGORY, country_name],
+        'series': series,
+    }
+
+
+def build_water(record, country_name):
+    """Доступ к воде: страна рядом с Африкой южнее Сахары, мир — последним."""
+    def share(column):
+        raw = record.get(column)
+        if is_missing(raw):
+            return None
+        try:
+            return round(float(raw) / 100, 6)
+        except (TypeError, ValueError):
+            return None
+
+    country = share(WATER_COUNTRY_COLUMN)
+    africa = share(WATER_AFRICA[0])
+    world = share(WATER_WORLD[0])
+    if country is None or africa is None or world is None:
+        return None
+
+    # столбцы идут по возрастанию: страна встаёт слева от Африки южнее
+    # Сахары, если доступ ниже, между Африкой и миром — если выше Африки,
+    # и справа от мира, если выше мирового уровня
+    columns = sorted(
+        [(country_name, country), (WATER_AFRICA[1], africa), (WATER_WORLD[1], world)],
+        key=lambda item: item[1],
+    )
+
+    country_index = next(
+        index for index, (name, _) in enumerate(columns) if name == country_name
+    )
+    points = {
+        str(index): WATER_COLOR if index == country_index else WATER_COLOR_MUTED
+        for index in range(len(columns))
+    }
+    return {
+        'categories': [name for name, _ in columns],
+        'series': [{'values': [value for _, value in columns], 'points': points}],
+    }
+
+
+def build_water_title(record):
+    """Заголовок блока воды: уровень доступа относительно Африки и мира."""
+    def share(column):
+        raw = record.get(column)
+        if is_missing(raw):
+            return None
+        try:
+            return float(raw)
+        except (TypeError, ValueError):
+            return None
+
+    country = share(WATER_COUNTRY_COLUMN)
+    africa = share(WATER_AFRICA[0])
+    world = share(WATER_WORLD[0])
+    if country is None or africa is None or world is None:
+        return None
+
+    if country < africa:
+        level = WATER_LEVELS[0]
+    elif country < world:
+        level = WATER_LEVELS[1]
+    else:
+        level = WATER_LEVELS[2]
+    return {WATER_TITLE_ID: [[WATER_TITLE.format(level=level)]]}
+
+
+def build_water_caption(record):
+    """Подпись над графиком воды: год берётся из данных."""
+    raw = record.get(WATER_YEAR_COLUMN)
+    if is_missing(raw):
+        return None
+    year = str(raw).strip().split('.')[-1]
+    return {WATER_CAPTION_ID: [[WATER_CAPTION.format(year=year)]]}
+
+
+def build_food_title(record):
+    """Заголовок блока: первые два продукта рациона."""
+    names = []
+    for number in range(1, FOOD_TITLE_COUNT + 1):
+        raw = record.get(FOOD_NAME.format(number=number))
+        if is_missing(raw):
+            continue
+        name = str(raw).strip()
+        # в заголовке продукты идут со строчной: «…пищи - рис и маниок»
+        names.append(name[:1].lower() + name[1:])
+    if not names:
+        return None
+
+    return {FOOD_TITLE_ID: [[FOOD_TITLE.format(names=' и '.join(names))]]}
+
+
+def build_food_totals(record):
+    """Подписи над столбцами: калорийность Африки и страны."""
+    text = {}
+    for column, ident in (
+            (FOOD_AFRICA_COLUMN, FOOD_AFRICA_TOTAL_ID),
+            (FOOD_COUNTRY_COLUMN, FOOD_COUNTRY_TOTAL_ID),
+    ):
+        raw = record.get(column)
+        if is_missing(raw):
+            continue
+        try:
+            value = float(raw)
+        except (TypeError, ValueError):
+            continue
+        amount = decimal.Decimal(value).quantize(
+            decimal.Decimal('1'), rounding=decimal.ROUND_HALF_UP
+        )
+        text[ident] = [[f'{amount}{FOOD_TOTAL_UNIT}']]
+    return text
+
+
+def format_tourism_share(value):
+    """Доля из таблицы → «2,1%». Целое значение остаётся без десятых."""
+    amount = decimal.Decimal(value * 100).quantize(
+        decimal.Decimal('0.1'), rounding=decimal.ROUND_HALF_UP
+    )
+    text = f'{amount}'.rstrip('0').rstrip('.') or '0'
+    return f'{text}%'.replace('.', ',')
+
+
+def build_tourism_kpi(record):
+    """Плитки «Прямой вклад туризма»: значение страны рядом со средним.
+
+    Среднее по Африке и год — авторские значения шаблона, они одинаковы
+    у всех стран, но в макете помечены как страна-специфичные, поэтому
+    подставляются явно, иначе блок пустеет.
+    """
+    text = {}
+    for column, ids in TOURISM_KPI.items():
+        raw = record.get(column)
+        try:
+            value = None if is_missing(raw) else float(raw)
+        except (TypeError, ValueError):
+            value = None
+        text[ids['value']] = [[
+            TOURISM_KPI_MISSING if value is None else format_tourism_share(value)
+        ]]
+        for key in ('average', 'year', 'title'):
+            if key not in ids:
+                continue
+            template = template_text(ids[key])
+            if template:
+                text[ids[key]] = template
+    return text
+
+
+def build_tourism_title(record):
+    """Заголовок блока: два главных направления в родительном падеже."""
+    names = []
+    for number in (1, 2):
+        raw = record.get(TOURISM_NAME.format(number=number))
+        if is_missing(raw):
+            continue
+        name = str(raw).strip()
+        genitive = TOURISM_GENITIVE.get(name)
+        if genitive is None:
+            TOURISM_UNKNOWN_NAMES.add(name)
+            genitive = name
+        names.append(genitive)
+
+    if not names:
+        return None
+    return {TOURISM_TITLE_ID: [[TOURISM_TITLE.format(countries=' и '.join(names))]]}
+
+
+def build_tourism_total(record):
+    """Плашка в середине бублика: всего прибытий за год.
+
+    В таблице значение в млн, а на листе у Мадагаскара стоит «522 тыс. чел.»:
+    до миллиона считаем тысячами, дальше — миллионами с одним знаком.
+    """
+    raw = record.get(TOURISM_TOTAL_COLUMN)
+    if is_missing(raw):
+        return None
+    try:
+        value = float(raw)
+    except (TypeError, ValueError):
+        return None
+    if value <= 0:
+        return None
+
+    if value < 1:
+        amount = decimal.Decimal(value * 1000).quantize(
+            decimal.Decimal('1'), rounding=decimal.ROUND_HALF_UP
+        )
+        number, unit = f'{amount}', 'тыс. чел.'
+    else:
+        amount = decimal.Decimal(value).quantize(
+            decimal.Decimal('0.1'), rounding=decimal.ROUND_HALF_UP
+        )
+        number, unit = f'{amount}'.replace('.', ','), 'млн чел.'
+    return {TOURISM_TOTAL_ID: [['Всего'], [number], [unit]]}
 
 
 def build_treemap(record):
@@ -1337,12 +1884,19 @@ def main():
     wanted = set(args.only.split(',')) if args.only else None
     written, skipped = [], []
     gdp_written = treemap_written = treemap_with_data = 0
+    notes = {}
 
     for country in countries:
+        record = table.get(country['nameImf'])
+        # заметки собираются по всем странам, даже когда пересобирается одна:
+        # иначе справочник обеднеет до выбранной страны
+        country_notes = build_notes(record or {})
+        if country_notes:
+            notes[country['code']] = country_notes
+
         if wanted and country['code'] not in wanted:
             continue
 
-        record = table.get(country['nameImf'])
         gdp_chart = build_gdp_chart(record) if record else None
         # Иерархия одинакова у всех стран, даже если источнику пока нечего
         # положить в отдельные ячейки. Нули не занимают площадь на treemap.
@@ -1390,6 +1944,7 @@ def main():
         territory = build_territory(record or {})
         if territory:
             text.update(territory)
+            text.update(TERRITORY_NOTE)
         text.update(build_debt_caption(record or {}))
         text.update(DEBT_NOTE)
         charts[DEBT_TREEMAP_ID] = build_debt_treemap(record or {})
@@ -1413,13 +1968,63 @@ def main():
         for ident, title in TRADE_TITLES.items():
             text.pop(ident, None)
         if any(charts.get(chart_id) for chart_id, _ in TRADE_CHARTS.values()):
-            text.update({ident: [[title]] for ident, title in TRADE_TITLES.items()})
+            year = trade_year(record or {})
+            text.update({
+                ident: [[title.format(year=year)]]
+                for ident, title in TRADE_TITLES.items()
+            })
+            text.update(TRADE_NOTE)
         investors = build_investors(record or {}, investors_untranslated)
+        text.pop(INVESTORS_TITLE_ID, None)
         if investors:
             charts[INVESTORS_CHART_ID] = investors
             text.update(INVESTORS_CAPTION)
+            text.update(
+                build_investors_title(record or {}, investors_untranslated) or {}
+            )
         else:
             charts.pop(INVESTORS_CHART_ID, None)
+
+        tourism = build_tourism(record or {})
+        for ident in TOURISM_NOTE:
+            text.pop(ident, None)
+        text.pop(TOURISM_TOTAL_ID, None)
+        text.pop(TOURISM_TITLE_ID, None)
+        if tourism:
+            charts[TOURISM_CHART_ID] = tourism
+            text.update(TOURISM_NOTE)
+            text.update(build_tourism_title(record or {}) or {})
+        else:
+            charts.pop(TOURISM_CHART_ID, None)
+        # плашка «Всего» живёт своей колонкой: она бывает и без разбивки
+        # по странам прибытия
+        text.update(build_tourism_total(record or {}) or {})
+        text.update(build_tourism_kpi(record or {}))
+
+        water = build_water(record or {}, country['name'])
+        text.pop(WATER_CAPTION_ID, None)
+        text.pop(WATER_TITLE_ID, None)
+        if water:
+            charts[WATER_CHART_ID] = water
+            text.update(build_water_caption(record or {}) or {})
+            text.update(build_water_title(record or {}) or {})
+        else:
+            charts.pop(WATER_CHART_ID, None)
+
+        food = build_food(record or {}, country['name'])
+        for ident in (FOOD_AFRICA_TOTAL_ID, FOOD_COUNTRY_TOTAL_ID):
+            text.pop(ident, None)
+        text.pop(FOOD_TITLE_ID, None)
+        text.pop(FOOD_CAPTION_ID, None)
+        if food:
+            charts[FOOD_CHART_ID] = food
+            text.update(build_food_totals(record or {}))
+            text.update(build_food_title(record or {}) or {})
+            caption = template_text(FOOD_CAPTION_ID)
+            if caption:
+                text[FOOD_CAPTION_ID] = caption
+        else:
+            charts.pop(FOOD_CHART_ID, None)
 
         generation = build_generation(
             record or {}, country['name'], generation_colors
@@ -1430,8 +2035,12 @@ def main():
             charts.pop(GENERATION_CHART_ID, None)
         resources_chart, resources_text = build_resources(record or {})
         text.update(resources_text)
+        text.pop(RESOURCE_CAPTION_ID, None)
         if resources_chart:
             charts[RESOURCE_CHART_ID] = resources_chart
+            resource_caption = template_text(RESOURCE_CAPTION_ID)
+            if resource_caption:
+                text[RESOURCE_CAPTION_ID] = resource_caption
         if gdp_chart:
             charts[GDP_CHART_ID] = gdp_chart
             gdp_written += 1
@@ -1444,10 +2053,23 @@ def main():
             json.dump(content, f, ensure_ascii=False, indent=1)
         written.append(country['name'])
 
+    with open(NOTES, 'w', encoding='utf-8') as f:
+        json.dump(notes, f, ensure_ascii=False, indent=1)
+
     print(f'Записано стран: {len(written)}')
+    agencies = {
+        agency: sum(1 for block in notes.values() if agency in block)
+        for agency in NOTES_COLUMNS
+    }
+    print('  заметки агентств: '
+          + ', '.join(f'{agency} — {count}' for agency, count in agencies.items()))
     if investors_untranslated:
         print('  инвесторы без перевода (пополните INVESTOR_NAMES):',
               ', '.join(sorted(investors_untranslated)))
+    if TOURISM_UNKNOWN_NAMES:
+        print('  направления туризма без склонения '
+              '(пополните TOURISM_GENITIVE):',
+              ', '.join(sorted(TOURISM_UNKNOWN_NAMES)))
     if POLITICS_UNKNOWN_ENTRIES:
         print('  способы прихода к власти без склонения '
               '(пополните ENTRY_ACCUSATIVE):',

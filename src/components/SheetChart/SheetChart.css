@@ -93,3 +93,32 @@
   width: 0.75em;
   height: 0.75em;
 }
+
+/* Круговая диаграмма: легенда стоит в боксе шаблона, вертикальным списком. */
+.sheet-chart__pie-wrap {
+  position: relative;
+}
+
+.sheet-chart__pie-legend-overlay {
+  position: absolute;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  font-family: Arial, sans-serif;
+  line-height: 1.5;
+  pointer-events: none;
+}
+
+.sheet-chart__pie-legend-item {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  white-space: nowrap;
+}
+
+.sheet-chart__pie-legend-item i {
+  flex: none;
+  width: 0.75em;
+  height: 0.75em;
+}

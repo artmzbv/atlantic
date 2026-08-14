@@ -70,6 +70,10 @@ const SheetText = ({ text, elementId }) => (
           // в блоке торговли), поэтому высота задаётся жёстко, а отбивки
           // шаблона не нужны — иначе к нижним полосам числа уезжают
           height: text.rowPitch ? `${text.rowPitch}px` : undefined,
+          // строки колонки объёмов не сжимаются: у Кабо-Верде в экспорте
+          // пять групп из десяти, и flex ужимал строки вдвое — числа
+          // переставали стоять напротив своих полос
+          flexShrink: text.rowPitch ? 0 : undefined,
           whiteSpace: text.rowPitch ? 'nowrap' : undefined,
           display: text.rowPitch ? 'flex' : undefined,
           alignItems: text.rowPitch ? 'center' : undefined,

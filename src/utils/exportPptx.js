@@ -2,6 +2,9 @@ import JSZip from 'jszip';
 import layout from '../data/sheet/layout.json';
 import {
   ALIGN_TOP_TO,
+  COLUMN_TOTALS,
+  COLUMN_TOTAL_GAP,
+  TEXT_BELOW,
   NO_WRAP_IDS,
   RESOURCE_CHART_ID,
   RESOURCE_PLOT,
@@ -13,10 +16,14 @@ import {
 } from './constants/constants';
 import {
   GLYPH_WIDTH,
+  fitLegendBox,
   labelColorOn,
   layoutTreemap,
+  columnTop,
+  textLines,
   legendLayout,
   niceScale,
+  pieLabelOffsets,
   treemapCellPresentation,
   treemapGroupFontSize,
 } from './sheetChart';
@@ -973,6 +980,31 @@ const hideSmallPieLabels = (doc, data) => {
   });
 };
 
+// Подписи круговой встают за краем кольца по углу своего сектора: шаблонные
+// сдвиги посчитаны под доли Мадагаскара и у другой страны уводят процент
+// в чужой сектор.
+const setPieLabelOffsets = (doc, data, box, plot) => {
+  if (!doc.getElementsByTagNameNS(NS.c, 'doughnutChart').length
+    && !doc.getElementsByTagNameNS(NS.c, 'pieChart').length) return;
+  const holeNode = doc.getElementsByTagNameNS(NS.c, 'holeSize')[0];
+  const hole = Number(holeNode?.getAttribute('val') || 50);
+  Array.from(doc.getElementsByTagNameNS(NS.c, 'ser')).forEach((ser, seriesIndex) => {
+    const labels = child(ser, NS.c, 'dLbls');
+    if (!labels || !labelsEnabled(labels)) return;
+    const offsets = pieLabelOffsets(
+      data.series?.[seriesIndex]?.values || [], box, plot, hole
+    );
+    children(labels, NS.c, 'dLbl').forEach((label) => {
+      const index = Number(child(label, NS.c, 'idx')?.getAttribute('val'));
+      const offset = offsets[index];
+      const manual = manualLayoutOf(label);
+      if (!offset || !manual) return;
+      child(manual, NS.c, 'x')?.setAttribute('val', offset.x.toFixed(6));
+      child(manual, NS.c, 'y')?.setAttribute('val', offset.y.toFixed(6));
+    });
+  });
+};
+
 const manualLayoutOf = (node) => {
   const layout = node && child(node, NS.c, 'layout');
   return layout ? child(layout, NS.c, 'manualLayout') : null;
@@ -984,14 +1016,26 @@ const manualValue = (manual, name) =>
 // Возвращает в легенду записи, скрытые в шаблоне: скрытие привязано к
 // позиции ряда (так убраны партнёры с нулевыми долями), а у страны на этих
 // местах стоят свои данные — иначе полоса есть, а записи в легенде нет.
-const showLegendEntries = (doc, count) => {
+const showLegendEntries = (doc, count, data) => {
   const legend = doc.getElementsByTagNameNS(NS.c, 'legend')[0];
   if (!legend) return;
+  const names = (data?.series || []).map((series) => series.name);
+  // PowerPoint нумерует записи легенды в порядке показа, а у накопительных
+  // столбцов он обратный порядку рядов: idx 0 — это последний ряд.
+  const barDir = doc.getElementsByTagNameNS(NS.c, 'barDir')[0]?.getAttribute('val');
+  const grouping = doc.getElementsByTagNameNS(NS.c, 'grouping')[0]?.getAttribute('val');
+  const shown = barDir === 'col' && (grouping === 'stacked' || grouping === 'percentStacked')
+    ? [...names].reverse()
+    : names;
   children(legend, NS.c, 'legendEntry').forEach((entry) => {
     const index = child(entry, NS.c, 'idx');
     const deleted = child(entry, NS.c, 'delete');
     if (!index || !deleted) return;
-    if (Number(index.getAttribute('val')) < count) legend.removeChild(entry);
+    const position = Number(index.getAttribute('val'));
+    // ряд без имени остаётся скрытым: у графика калорийности столбец
+    // Африки — служебный ряд, его запись была бы пустым квадратом
+    if (position < shown.length && !String(shown[position] || '').trim()) return;
+    if (position < count) legend.removeChild(entry);
   });
 };
 
@@ -1000,19 +1044,40 @@ const showLegendEntries = (doc, count) => {
 const fitLegend = (doc, data, box) => {
   const legend = doc.getElementsByTagNameNS(NS.c, 'legend')[0];
   const manual = manualLayoutOf(legend);
-  const names = (data.series || []).map((series) => series.name);
+  // у круговых в легенде стоят категории, а не ряды
+  const isPie = doc.getElementsByTagNameNS(NS.c, 'doughnutChart').length
+    || doc.getElementsByTagNameNS(NS.c, 'pieChart').length;
+  const names = isPie
+    ? (data.categories || [])
+    : (data.series || []).map((series) => series.name);
   if (!manual || !box || !names.length || names.some((name) => !name)) return;
 
-  const legendBox = { w: manualValue(manual, 'w') * box[2], h: manualValue(manual, 'h') * box[3] };
-  Array.from(legend.getElementsByTagNameNS(NS.a, 'defRPr')).forEach((node) => {
-    const fontPx = Number(node.getAttribute('sz') || 700) / PX_PER_FONT_UNIT;
+  const fontNodes = Array.from(legend.getElementsByTagNameNS(NS.a, 'defRPr'));
+  const fontPx = Number(fontNodes[0]?.getAttribute('sz') || 700) / PX_PER_FONT_UNIT;
+
+  // Бокс легенды расширяется вправо под самое длинное имя: иначе PowerPoint
+  // переносит его на вторую строку и режет пункты, не влезшие по высоте.
+  // Только у круговых: у полосовых легенда стоит над графиком, и веб рисует
+  // её строго по шаблонной рамке.
+  let width = manualValue(manual, 'w');
+  if (isPie) {
+    width = fitLegendBox(
+      names, { x: manualValue(manual, 'x'), w: width }, fontPx, box[2]
+    ).w;
+    const widthNode = child(manual, NS.c, 'w');
+    if (widthNode) widthNode.setAttribute('val', width.toFixed(6));
+  }
+
+  const legendBox = { w: width * box[2], h: manualValue(manual, 'h') * box[3] };
+  fontNodes.forEach((node) => {
+    const size = Number(node.getAttribute('sz') || 700) / PX_PER_FONT_UNIT;
     // в выгрузке измерить пункты нечем, поэтому ширина оценивается по числу
     // знаков — та же оценка, что и в подписях внутри сегментов
     const widths = names.map(
-      (name) => (LEGEND_MARKER + GLYPH_WIDTH * String(name).length) * fontPx
+      (name) => (LEGEND_MARKER + GLYPH_WIDTH * String(name).length) * size
     );
-    const fitted = legendLayout(widths, legendBox, fontPx).fontSize;
-    node.setAttribute('sz', String(Math.max(Math.round(fitted * PX_PER_FONT_UNIT), 100)));
+    const size2 = legendLayout(widths, legendBox, size, Boolean(isPie)).fontSize;
+    node.setAttribute('sz', String(Math.max(Math.round(size2 * PX_PER_FONT_UNIT), 100)));
   });
 };
 
@@ -1256,6 +1321,17 @@ const setChart = (doc, data, box, id) => {
       if (direct) direct.textContent = next.name;
     }
     if (next.color) setSeriesFill(ser, next.color);
+    // заливка точки в шаблоне закреплена за позицией (у графика воды так
+    // выделен столбец страны), а у страны порядок столбцов свой
+    if (next.points) {
+      const byIndex = new Map(children(ser, NS.c, 'dPt').map((point) => [
+        child(point, NS.c, 'idx')?.getAttribute('val'), point,
+      ]));
+      Object.entries(next.points).forEach(([position, color]) => {
+        const point = byIndex.get(String(position));
+        if (point) setSeriesFill(point, color);
+      });
+    }
   });
 
   const activeSeries = seriesNodes.slice(0, seriesData.length);
@@ -1264,8 +1340,9 @@ const setChart = (doc, data, box, id) => {
   setValueAxisScale(doc, data, box);
   syncDataLabels(doc, activeSeries, data);
   hideTightLabels(doc, activeSeries, data, box);
+  setPieLabelOffsets(doc, data, box, id ? chartPlot(id) : null);
   hideSmallPieLabels(doc, data);
-  showLegendEntries(doc, seriesData.length);
+  showLegendEntries(doc, seriesData.length, data);
   fitLegend(doc, data, box);
   if (id === RESOURCE_CHART_ID) setResourcePlotArea(doc, box);
   syncChartLayout(doc);
@@ -1456,6 +1533,14 @@ const walk = (nodes, prefix, seen, content, onChart, onImage, onHyperlink) => {
     // ничего своего для этого блока нет — оставляем его пустым
     if (content.blankEmpty && !STRUCTURAL.has(id)
       && !paragraphs && !chartData && !imageData) {
+      // Диаграмма без данных страны убирается со слайда целиком: очищенные
+      // значения PowerPoint всё равно рисует осями, а веб показывает пустой
+      // блок. У Гвинеи-Бисау так оставалась пустая шкала ресурсов.
+      if (tag === 'graphicFrame') {
+        node.parentNode.removeChild(node);
+        return;
+      }
+
       if (blankNode(node, tag, DECORATION.has(id)) === 'chart') {
         const graphicData = node.getElementsByTagNameNS(NS.a, 'graphicData')[0];
         let emptyRid = null;
@@ -1506,6 +1591,14 @@ const walk = (nodes, prefix, seen, content, onChart, onImage, onHyperlink) => {
             node, totals.chart, content.charts?.[totals.chart]?.categories?.length || 0
           );
         }
+        const below = TEXT_BELOW.find((item) => item.id === id);
+        if (below) pushBelow(node, below.after, content);
+        const column = COLUMN_TOTALS.find((item) => item.id === id);
+        if (column) {
+          alignColumnTotal(
+            node, column.chart, column.index, content.charts?.[column.chart]
+          );
+        }
       }
     }
 
@@ -1545,6 +1638,10 @@ const chartPlot = (id) => layout.sheets
   .flatMap((sheet) => sheet.elements)
   .find((element) => element.id === id)?.chart?.plot || null;
 
+const chartAxis = (id) => layout.sheets
+  .flatMap((sheet) => sheet.elements)
+  .find((element) => element.id === id)?.chart?.axis || null;
+
 // Ставит надпись места напротив своей полосы: строки делят область
 // построения на равные полосы. Формула общая с веб-версией и fill_template.
 const alignResourceRank = (node, index, rows) => {
@@ -1559,6 +1656,74 @@ const alignResourceRank = (node, index, rows) => {
   const centerPx = chartY + RESOURCE_PLOT.top + band * (index + 0.5);
   const height = Number(ext.getAttribute('cy'));
   off.setAttribute('y', String(Math.round(centerPx * EMU_PER_PX - height / 2)));
+};
+
+// Подпись опускается под заголовок, если тот занял больше одной строки:
+// в шаблоне блоки стоят впритык под однострочный заголовок Мадагаскара.
+const pushBelow = (node, anchorId, content) => {
+  const box = elementBox(anchorId);
+  const element = layout.sheets
+    .flatMap((sheet) => sheet.elements)
+    .find((item) => item.id === anchorId);
+  const run = element?.text?.paragraphs?.[0]?.runs?.[0];
+  if (!box || !run) return;
+
+  const paragraphs = content.text?.[anchorId]
+    || (element.text?.paragraphs || []).map((paragraph) => (paragraph.runs || [])
+      .map((item) => item.t || ''));
+  const text = paragraphs
+    .flat()
+    .map((item) => (typeof item === 'string' ? item : item?.t || ''))
+    .join('');
+  if (textLines(text, box[2], run.sz, run.b) < 2) return;
+
+  const spPr = child(node, NS.p, 'spPr');
+  const xfrm = spPr && child(spPr, NS.a, 'xfrm');
+  const off = xfrm && child(xfrm, NS.a, 'off');
+  if (!off) return;
+  const lines = textLines(text, box[2], run.sz, run.b);
+  const shift = (lines - 1) * (run.sz || 0) * 1.2;
+  off.setAttribute('y', String(Math.round(Number(off.getAttribute('y')) + shift * EMU_PER_PX)));
+};
+
+// Подпись-итог встаёт над вершиной своего столбца: в шаблоне блок стоит
+// на высоте столбцов Мадагаскара, и у страны с другим рационом цифра
+// оказывается внутри столбца.
+const alignColumnTotal = (node, chartId, index, chartData) => {
+  const box = elementBox(chartId);
+  if (!box || !chartData) return;
+  const spot = columnTop(
+    { ...chartData, plot: chartPlot(chartId), axis: chartAxis(chartId) },
+    index,
+    box
+  );
+  if (!spot) return;
+
+  const spPr = child(node, NS.p, 'spPr');
+  const xfrm = spPr && child(spPr, NS.a, 'xfrm');
+  const off = xfrm && child(xfrm, NS.a, 'off');
+  const ext = xfrm && child(xfrm, NS.a, 'ext');
+  if (!off || !ext) return;
+
+  const width = Number(ext.getAttribute('cx')) / EMU_PER_PX;
+  const height = Number(ext.getAttribute('cy')) / EMU_PER_PX;
+  off.setAttribute('x', String(Math.round((spot.center - width / 2) * EMU_PER_PX)));
+  off.setAttribute(
+    'y',
+    String(Math.round((spot.top - height - COLUMN_TOTAL_GAP) * EMU_PER_PX))
+  );
+
+  // текст в шаблоне прижат влево, и подпись вставала не по центру столбца
+  const txBody = child(node, NS.p, 'txBody');
+  if (!txBody) return;
+  children(txBody, NS.a, 'p').forEach((paragraph) => {
+    let props = child(paragraph, NS.a, 'pPr');
+    if (!props) {
+      props = paragraph.ownerDocument.createElementNS(NS.a, 'a:pPr');
+      paragraph.insertBefore(props, paragraph.firstChild);
+    }
+    props.setAttribute('algn', 'ctr');
+  });
 };
 
 // Строки колонки объёмов ставим по полосам графика торговли: высота блока

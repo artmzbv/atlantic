@@ -9,6 +9,7 @@ import { exportSheet } from './exportPptx';
 import {
   labelColorOn,
   layoutTreemap,
+  pieLabelOffsets,
   treemapCellPresentation,
 } from './sheetChart';
 
@@ -637,4 +638,112 @@ test('exports the investors doughnut with translated names and whole percents', 
   expected.series[0].values.forEach((value, index) => {
     expect(hidden.includes(index)).toBe(value <= 0.03);
   });
+});
+
+test('exports the tourism doughnut with own shares and outward label offsets', async () => {
+  const source = fs.readFileSync(path.join(process.cwd(), 'public', 'sheet', 'template.pptx'));
+  global.fetch = jest.fn(async () => ({
+    ok: true,
+    arrayBuffer: async () => Uint8Array.from(source),
+  }));
+
+  const kenyaForExport = { ...kenya, data: { code: kenya.code, name: kenya.name } };
+  const content = buildContent(kenyaForExport, bindings);
+  const blob = await exportSheet(
+    {
+      ...kenyaForExport,
+      text: content.text,
+      charts: content.charts,
+      images: content.images,
+    },
+    '/sheet/template.pptx'
+  );
+  const zip = await JSZip.loadAsync(await blobToArrayBuffer(blob));
+
+  const expected = kenya.charts['p2-Диаграмма 45'];
+  const chart = xml(await zip.file(await findChartPart(zip, expected.categories[1])).async('string'));
+  const names = Array.from(chart.getElementsByTagNameNS(C, 'cat')[0]
+    .getElementsByTagNameNS(C, 'pt'))
+    .map((point) => point.getElementsByTagNameNS(C, 'v')[0].textContent);
+  expect(names).toEqual(expected.categories);
+
+  const series = chart.getElementsByTagNameNS(C, 'ser')[0];
+  expect(points(series).map((point) => point.value)).toEqual(expected.series[0].values);
+  // доли собраны из процентных колонок и в сумме дают 100%
+  expect(expected.series[0].values.reduce((sum, value) => sum + value, 0)).toBeCloseTo(1, 4);
+
+  const labels = series.getElementsByTagNameNS(C, 'dLbls')[0];
+  const hidden = Array.from(labels.getElementsByTagNameNS(C, 'dLbl'))
+    .filter((label) => label.getElementsByTagNameNS(C, 'delete').length)
+    .map((label) => Number(label.getElementsByTagNameNS(C, 'idx')[0].getAttribute('val')));
+  expected.series[0].values.forEach((value, index) => {
+    expect(hidden.includes(index)).toBe(value <= 0.03);
+  });
+
+  // подписи вынесены за кольцо по углу своего сектора, а не оставлены
+  // на шаблонных местах, посчитанных под доли Мадагаскара
+  const box = layout.sheets
+    .flatMap((sheet) => sheet.elements)
+    .find((element) => element.id === 'p2-Диаграмма 45');
+  const offsets = pieLabelOffsets(
+    expected.series[0].values, box.box, box.chart.plot, box.chart.holeSize
+  );
+  Array.from(labels.getElementsByTagNameNS(C, 'dLbl')).forEach((label) => {
+    const index = Number(label.getElementsByTagNameNS(C, 'idx')[0].getAttribute('val'));
+    const manual = label.getElementsByTagNameNS(C, 'manualLayout')[0];
+    if (!manual || !offsets[index]) return;
+    const value = (name) => Number(manual.getElementsByTagNameNS(C, name)[0].getAttribute('val'));
+    expect(value('x')).toBeCloseTo(offsets[index].x, 5);
+    expect(value('y')).toBeCloseTo(offsets[index].y, 5);
+  });
+});
+
+test('exports the calorie chart with africa column, country stack and totals', async () => {
+  const source = fs.readFileSync(path.join(process.cwd(), 'public', 'sheet', 'template.pptx'));
+  global.fetch = jest.fn(async () => ({
+    ok: true,
+    arrayBuffer: async () => Uint8Array.from(source),
+  }));
+
+  const kenyaForExport = { ...kenya, data: { code: kenya.code, name: kenya.name } };
+  const content = buildContent(kenyaForExport, bindings);
+  const blob = await exportSheet(
+    {
+      ...kenyaForExport,
+      text: content.text,
+      charts: content.charts,
+      images: content.images,
+    },
+    '/sheet/template.pptx'
+  );
+  const zip = await JSZip.loadAsync(await blobToArrayBuffer(blob));
+
+  const expected = kenya.charts['p2-Диаграмма 4'];
+  const chart = xml(await zip.file(await findChartPart(zip, 'Кукуруза')).async('string'));
+  const names = Array.from(chart.getElementsByTagNameNS(C, 'cat')[0]
+    .getElementsByTagNameNS(C, 'pt'))
+    .map((point) => point.getElementsByTagNameNS(C, 'v')[0].textContent);
+  // левый столбец — среднее по Африке, правый — сама страна
+  expect(names).toEqual(['Африка', kenya.name]);
+
+  const series = Array.from(chart.getElementsByTagNameNS(C, 'ser'));
+  const stack = series.slice(0, expected.series.length - 1);
+  stack.forEach((ser, index) => {
+    const label = ser.getElementsByTagNameNS(C, 'tx')[0]
+      .getElementsByTagNameNS(C, 'v')[0].textContent;
+    expect(label).toBe(expected.series[index].name);
+    // продукты стоят только во втором столбце
+    expect(points(ser).map((point) => point.value)).toEqual([expected.series[index].values[1]]);
+  });
+
+  // столбец Африки — отдельный ряд без имени, с единственным значением
+  const africa = series[series.length - 1];
+  expect(points(africa).map((point) => point.value)).toEqual([2556]);
+
+  // сумма продуктов страны совпадает с подписью над её столбцом
+  const total = expected.series
+    .slice(0, -1)
+    .reduce((sum, item) => sum + item.values[1], 0);
+  const caption = content.text['p2-TextBox 1#3'][0][0];
+  expect(caption).toBe(`${Math.round(total)} ккал `);
 });

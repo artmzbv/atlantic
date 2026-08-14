@@ -1,6 +1,7 @@
 import React from 'react';
 import SheetText from '../SheetText/SheetText';
 import SheetChart from '../SheetChart/SheetChart';
+import { TREEMAP_INSETS } from '../../utils/constants/constants';
 import './SheetElement.css';
 
 // Диспетчер: один объект листа → нужный примитив.
@@ -96,7 +97,12 @@ const SheetElement = ({ element }) => {
       return (
         <div className="sheet-el" style={style}>
           <div style={{ position: 'absolute', top: overlayTop, left: 0 }}>
-            <SheetChart chart={element.chart} width={w} height={h - overlayTop} />
+            <SheetChart
+              chart={element.chart}
+              width={w}
+              height={h - overlayTop}
+              inset={TREEMAP_INSETS[element.id] || 0}
+            />
           </div>
 
           {/* Фигуры, нарисованные поверх диаграммы прямо в PowerPoint:

@@ -1,5 +1,6 @@
 import React from 'react';
 import CountrySelect from '../CountrySelect/CountrySelect';
+import CountryNotes from '../CountryNotes/CountryNotes';
 import ExportButton from '../ExportButton/ExportButton';
 import { useSheet } from '../../contexts/SheetContext';
 import { PAGES } from '../../utils/constants/constants';
@@ -43,6 +44,8 @@ const Header = () => {
           </div>
 
           <CountrySelect value={country.code} countries={countries} onChange={setCountry} />
+
+          <CountryNotes />
 
           <button
             type="button"

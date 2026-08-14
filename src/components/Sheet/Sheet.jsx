@@ -2,9 +2,14 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import SheetElement from '../SheetElement/SheetElement';
 import { useSheet } from '../../contexts/SheetContext';
 import { applyContent, blankElement, hasContentFor } from '../../utils/content';
+import { columnTop, textLines } from '../../utils/sheetChart';
 import {
   RESOURCE_CHART_ID,
   ALIGN_TOP_TO,
+  COLUMN_TOTALS,
+  COLUMN_TOTAL_GAP,
+  TEXT_BELOW,
+  PIE_CENTER_LABELS,
   NO_WRAP_IDS,
   RESOURCE_PLOT,
   TRADE_TOTALS,
@@ -89,6 +94,88 @@ const alignTradeTotals = (elements) => {
   return elements;
 };
 
+// Плашка в середине кольца центрируется по области построения бублика:
+// в шаблоне она выставлена на глаз и съезжает при каждом сдвиге диаграммы.
+const centerPieLabels = (elements) => {
+  const byId = new Map(elements.map((element) => [element.id, element]));
+
+  PIE_CENTER_LABELS.forEach(({ id, chart: chartId }) => {
+    const label = byId.get(id);
+    const chart = byId.get(chartId);
+    const plot = chart?.chart?.plot;
+    if (!label || !plot) return;
+
+    const [chartX, chartY, chartW, chartH] = chart.box;
+    const [, , w, h] = label.box;
+    label.box = [
+      chartX + (plot.x + plot.w / 2) * chartW - w / 2,
+      chartY + (plot.y + plot.h / 2) * chartH - h / 2,
+      w,
+      h,
+    ];
+  });
+
+  return elements;
+};
+
+// Итоги над столбцами калорийности: в шаблоне они стоят на высоте столбцов
+// Мадагаскара, поэтому у страны с другим рационом цифра оказывалась внутри
+// столбца. Считаем вершину столбца по шкале — той же, что рисует график.
+const alignColumnTotals = (elements) => {
+  const byId = new Map(elements.map((element) => [element.id, element]));
+
+  COLUMN_TOTALS.forEach(({ id, chart: chartId, index }) => {
+    const label = byId.get(id);
+    const chart = byId.get(chartId);
+    if (!label || !chart?.chart) return;
+    const spot = columnTop(chart.chart, index, chart.box);
+    if (!spot) return;
+
+    const [, , w, h] = label.box;
+    label.box = [spot.center - w / 2, spot.top - h - COLUMN_TOTAL_GAP, w, h];
+    // текст в шаблоне прижат влево, и подпись вставала не по центру столбца
+    if (label.text?.paragraphs) {
+      label.text = {
+        ...label.text,
+        paragraphs: label.text.paragraphs.map((paragraph) => ({
+          ...paragraph,
+          align: 'center',
+        })),
+      };
+    }
+  });
+
+  return elements;
+};
+
+// Подпись опускается под заголовок, если тот занял больше одной строки:
+// в шаблоне блоки стоят впритык под однострочный заголовок Мадагаскара.
+const pushBelow = (elements) => {
+  const byId = new Map(elements.map((element) => [element.id, element]));
+
+  TEXT_BELOW.forEach(({ id, after }) => {
+    const element = byId.get(id);
+    const anchor = byId.get(after);
+    const run = anchor?.text?.paragraphs?.[0]?.runs?.[0];
+    if (!element || !run) return;
+
+    const lines = textLines(
+      anchor.text.paragraphs.map((paragraph) => (paragraph.runs || [])
+        .map((item) => item.t || '').join('')).join(' '),
+      anchor.box[2],
+      run.sz,
+      run.b
+    );
+    if (lines < 2) return;
+
+    const [x, y, w, h] = element.box;
+    const shift = (lines - 1) * (run.sz || 0) * 1.2;
+    element.box = [x, y + shift, w, h];
+  });
+
+  return elements;
+};
+
 const Sheet = ({ page, children }) => {
   const { content, country, isEditing, selectedId, setSelectedId, edits } = useSheet();
   const holderRef = useRef(null);
@@ -121,19 +208,19 @@ const Sheet = ({ page, children }) => {
     // Для остальных незаполненный блок остаётся пустым, иначе на листе
     // окажутся чужие цифры под их названием.
     if (country.code === TEMPLATE_COUNTRY) {
-      return alignTops(unwrapNoWrap(alignTradeTotals(alignResourceRanks(
+      return pushBelow(alignColumnTotals(centerPieLabels(alignTops(unwrapNoWrap(alignTradeTotals(alignResourceRanks(
         sourceElements.map((element) => applyContent(element, content))
-      ))));
+      )))))));
     }
 
     // blankElement отдаёт null для оформления чужих данных — его не рисуем
-    return alignTops(unwrapNoWrap(alignTradeTotals(alignResourceRanks(
+    return pushBelow(alignColumnTotals(centerPieLabels(alignTops(unwrapNoWrap(alignTradeTotals(alignResourceRanks(
       sourceElements
         .map((element) => (
           hasContentFor(element, content) ? applyContent(element, content) : blankElement(element)
         ))
         .filter(Boolean)
-    ))));
+    )))))));
   }, [page, content, country]);
 
   // Правится текст: блоки листа, у которых он есть в шаблоне.

@@ -97,7 +97,10 @@ const LEGEND_MIN_SIZE = 4; // мельче легенда нечитаема д�
 // раскладку: иначе в выгрузке пропадали последний партнёр и источник.
 // Запас 2% по ширине — на округление ширин браузером, 5% по высоте —
 // PowerPoint режет строку, которая упирается в край.
-export const legendLayout = (widths, box, fontSize) => {
+// strictWidth — требовать, чтобы пункт вставал в строку целиком. Так стоит
+// легенда круговых: она вертикальная, и перенос длинного имени сдвигает
+// нижние пункты за край бокса, где PowerPoint их обрезает.
+export const legendLayout = (widths, box, fontSize, strictWidth = false) => {
   if (!widths.length || !box?.w || !box?.h) return { fontSize, columns: 1, inline: false };
 
   const total = widths.reduce((sum, width) => sum + width, 0);
@@ -109,13 +112,100 @@ export const legendLayout = (widths, box, fontSize) => {
       ? widths.length
       : Math.max(1, Math.floor((box.w * 0.98) / (longest * scale)));
     const rows = Math.ceil(widths.length / columns);
-    if (rows * LEGEND_LINE_HEIGHT * size <= box.h * 0.95) {
+    const tooWide = strictWidth && !inline
+      && longest * scale > (box.w * 0.98) / columns;
+    if (!tooWide && rows * LEGEND_LINE_HEIGHT * size <= box.h * 0.95) {
       // inline — пункты идут подряд по своей ширине; иначе колонки одинаковой
       // ширины, и тогда ширина колонки посчитана по самому длинному названию
       return { fontSize: Number(size.toFixed(2)), columns, inline };
     }
   }
   return { fontSize: LEGEND_MIN_SIZE, columns: 1, inline: false };
+};
+
+// Маркер с отступами занимает у PowerPoint около 2,2 кегля.
+export const LEGEND_MARKER = 2.2;
+
+// Бокс легенды под имена пунктов. В шаблоне он подогнан под названия
+// Мадагаскара, а у других стран они длиннее: PowerPoint не расширяет бокс,
+// а переносит название на вторую строку и режет то, что не влезло по высоте
+// (у Мадагаскара так пропадали «Другие страны»). Поэтому бокс расширяется
+// вправо до края рамки — ровно настолько, чтобы пункт вставал в одну строку.
+export const fitLegendBox = (names, box, fontSize, chartWidth) => {
+  if (!box || !names?.length || !chartWidth) return box;
+  const longest = Math.max(
+    ...names.map((name) => (LEGEND_MARKER + GLYPH_WIDTH * String(name).length) * fontSize)
+  );
+  const room = Math.max(1 - box.x - 0.015, box.w);   // до правого края рамки
+  const width = Math.min(Math.max(box.w, longest / chartWidth), room);
+  return { ...box, w: width };
+};
+
+// Вершина столбца накопительной диаграммы в пикселях листа: по ней встают
+// подписи-итоги, нарисованные в шаблоне отдельными блоками.
+export const columnTop = (chart, index, box) => {
+  const plot = chart?.plot;
+  const categories = chart?.categories?.length;
+  if (!plot || !categories || index >= categories) return null;
+
+  const totals = chart.categories.map((_, position) => chart.series.reduce(
+    (sum, series) => {
+      const value = series.values?.[position];
+      return sum + (typeof value === 'number' ? value : 0);
+    }, 0
+  ));
+  const scale = niceScale(totals, chart.axis || {});
+  const max = scale?.max;
+  if (!max) return null;
+
+  const [x, y, w, h] = box;
+  return {
+    center: x + (plot.x + (plot.w * (index + 0.5)) / categories) * w,
+    top: y + (plot.y + plot.h * (1 - totals[index] / max)) * h,
+  };
+};
+
+// Сколько строк займёт текст в блоке заданной ширины. Оценка по числу
+// знаков: жирный Arial шире обычного примерно на пятую часть.
+export const textLines = (text, boxWidth, fontSize, bold = false) => {
+  const room = boxWidth - 19.2; // внутренние поля блока в PowerPoint
+  if (room <= 0 || !fontSize) return 1;
+  const glyph = bold ? 0.64 : GLYPH_WIDTH;
+  return Math.max(Math.ceil((glyph * fontSize * String(text).length) / room), 1);
+};
+
+export const PIE_LABEL_MARGIN = 11; // px листа от края кольца до подписи
+
+// Сдвиги подписей круговой: доли страны → позиция за краем кольца.
+// В шаблоне подписи растащены мышью под доли Мадагаскара, и у другой страны
+// те же сдвиги уносят процент в чужой сектор. Сам PowerPoint умеет ставить
+// подпись бублика только внутри кольца, где чёрный текст теряется на тёмной
+// заливке, поэтому сдвиги считаются заново — так же, как их рисует веб.
+export const pieLabelOffsets = (values, box, plot, hole) => {
+  const total = values.reduce(
+    (sum, value) => sum + (value === null || value === undefined ? 0 : Number(value)), 0
+  );
+  if (!total || !box) return [];
+
+  const [, , width, height] = box;
+  const size = plot
+    ? Math.min((plot.w || 1) * width, (plot.h || 1) * height)
+    : Math.min(width, height);
+  const outer = size / 2;
+  const middle = (outer + (outer * (hole || 50)) / 100) / 2;
+  const shift = outer + PIE_LABEL_MARGIN - middle;
+
+  let passed = 0;
+  return values.map((value) => {
+    const share = value === null || value === undefined ? 0 : Number(value) / total;
+    // сектора идут от 12 часов по часовой стрелке
+    const angle = ((90 - (passed + share / 2) * 360) * Math.PI) / 180;
+    passed += share;
+    return {
+      x: (Math.cos(angle) * shift) / width,
+      y: (-Math.sin(angle) * shift) / height,
+    };
+  });
 };
 
 // Подпись категории по ширине оси: PowerPoint не переносит её на вторую

@@ -321,6 +321,7 @@ BULLET_MARGIN = 12.0     # отступ под маркер абзаца, px
 # импорта, чтобы словарь можно было пополнить.
 ENTRY_ACCUSATIVE = {
     'военный захват': 'военный захват',
+    'военный переворот': 'военный переворот',
     'конкурентные выборы': 'конкурентные выборы',
     'неконкурентные выборы': 'неконкурентные выборы',
     'победа в вооруженном конфликте': 'победу в вооруженном конфликте',
@@ -610,7 +611,8 @@ TOURISM_KPI = {
     'tour_dir_gdp': {'value': 'p2-TextBox 12', 'average': 'p2-TextBox 15',
                      'year': 'p2-TextBox 10', 'caption': 'p2-TextBox 16'},
     'tour_dir_empl': {'value': 'p2-TextBox 37', 'average': 'p2-TextBox 18',
-                      'year': 'p2-TextBox 34', 'caption': 'p2-TextBox 20'},
+                      'year': 'p2-TextBox 34', 'caption': 'p2-TextBox 20',
+                      'title': 'p2-TextBox 38'},
 }
 
 
@@ -731,8 +733,14 @@ ENERGY_RANKS = {
 
 # Блок «Энергетика»: три плитки с показателем, местом в рейтинге и годом.
 # Знаменатель места здесь 54, а не 55, как в шапке: так набрано в шаблоне.
-# Знаменатель мест: столько стран в брифе.
+# Знаменатель мест: столько стран в брифе (Западная Сахара из рассмотрения
+# исключена). В шаблоне местами остался прежний «/55», поэтому подпись под
+# шапкой пересобирается вместе с самими местами.
 RANK_TOTAL = 54
+RANK_LEGEND_ID = 'p1-Прямоугольник 39#3'
+RANK_LEGEND = {
+    RANK_LEGEND_ID: [[f'X/{RANK_TOTAL} – ', 'рейтинг среди стран Африки']],
+}
 
 
 ENERGY_RANK_TOTAL = 54
@@ -889,6 +897,7 @@ HEADER_GENERATED_IDS = {
     'p1-TextBox 3611',
     GROWTH_BULLETS_ID,
     DEBT_CAPTION_ID,
+    RANK_LEGEND_ID,
     *RESOURCE_RANK_IDS,
     *HEADER_VALUES.keys(),
     *HEADER_RANKS.keys(),
@@ -1472,7 +1481,7 @@ def build_tourism_kpi(record):
         text[ids['value']] = [[
             TOURISM_KPI_MISSING if value is None else format_tourism_share(value)
         ]]
-        for key in ('average', 'year', 'title'):
+        for key in ('average', 'year', 'title', 'caption'):
             if key not in ids:
                 continue
             template = template_text(ids[key])
@@ -1924,6 +1933,8 @@ def build_header(record, runs):
             text[ident] = [['']]
             continue
         text[ident] = [split_year_runs(raw, runs.get(ident, 1))]
+
+    text.update(RANK_LEGEND)
 
     return text
 

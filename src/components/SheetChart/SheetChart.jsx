@@ -2,6 +2,7 @@ import React from 'react';
 import {
   BarChart,
   Bar,
+  ComposedChart,
   LineChart,
   Line,
   PieChart,
@@ -81,9 +82,16 @@ const legendPayload = (chart, stacked) => {
       type: 'square',
       id: seriesKey(index),
       color: seriesColor(series, index),
+      kind: series.kind,
     }))
     .filter((item) => String(item.value || '').trim());
-  return stacked && chart.barDir !== 'bar' ? items.reverse() : items;
+  if (!stacked || chart.barDir === 'bar') return items;
+
+  // Переворачивается только стопка столбцов: ряды других типов (линия
+  // медианного возраста) PowerPoint оставляет в конце списка.
+  const columns = items.filter((item) => item.kind !== 'line');
+  const rest = items.filter((item) => item.kind === 'line');
+  return [...columns.reverse(), ...rest];
 };
 
 // В линейном графике шаблон PowerPoint использует не стандартные квадраты,
@@ -271,6 +279,15 @@ const SheetChart = ({ chart, width, height, inset = 0 }) => {
   // Вертикальные столбцы: область построения берётся из ручной рамки
   // шаблона, а не оценивается по ширине осей. Иначе столбцы выходят другой
   // ширины и подписи-итоги, посчитанные по рамке, не попадают на вершины.
+  // Комбинированная диаграмма: столбцы на левой оси, линия — на правой
+  // (медианный возраст в блоке населения).
+  // у treemap рядов нет вовсе, поэтому список берётся с запасом
+  const lineSeries = (chart.series || []).filter((series) => series.kind === 'line');
+  const barSeries = (chart.series || []).filter((series) => series.kind !== 'line');
+  const combined = lineSeries.length > 0 && barSeries.length > 0;
+  // «Единицы отображения» PowerPoint: подписи делятся, данные остаются
+  const dispUnit = chart.axis?.valDispUnit || 1;
+
   const columnPlot = chart.barDir !== 'bar' && chart.plot ? {
     left: Math.round(chart.plot.x * width),
     top: Math.round(chart.plot.y * height),
@@ -300,12 +317,20 @@ const SheetChart = ({ chart, width, height, inset = 0 }) => {
   // резервирует под себя ширину внутри графика, из-за чего область
   // построения становится у́же шаблонной и столбцы сужаются.
   const columnLegendBox = columnPlot && chart.legend && chart.legend.pos === 'r'
-    ? {
-      left: (chart.plot.x + chart.plot.w) * width + 6,
-      top: columnPlot.top,
-      width: Math.max(width - (chart.plot.x + chart.plot.w) * width - 6, 10),
-      height: chart.plot.h * height,
-    }
+    ? (chart.legend.box
+      // рамка легенды задана в шаблоне — она у́же места справа от графика
+      ? {
+        left: chart.legend.box.x * width,
+        top: chart.legend.box.y * height,
+        width: chart.legend.box.w * width,
+        height: chart.legend.box.h * height,
+      }
+      : {
+        left: (chart.plot.x + chart.plot.w) * width + 6,
+        top: columnPlot.top,
+        width: Math.max(width - (chart.plot.x + chart.plot.w) * width - 6, 10),
+        height: chart.plot.h * height,
+      })
     : null;
 
   const columnLegendOverlay = columnLegendBox && (
@@ -321,9 +346,12 @@ const SheetChart = ({ chart, width, height, inset = 0 }) => {
       }}
     >
       {legendPayload(chart, isStacked).map((entry) => (
-        <span key={entry.id || entry.value} className="sheet-chart__pie-legend-item">
+        <span
+          key={entry.id || entry.value}
+          className="sheet-chart__pie-legend-item sheet-chart__pie-legend-item_wrap"
+        >
           <i style={{ background: entry.color }} />
-          {entry.value}
+          <span>{entry.value}</span>
         </span>
       ))}
     </div>
@@ -788,7 +816,9 @@ const SheetChart = ({ chart, width, height, inset = 0 }) => {
               numFmt: series.labels.numFmt || labelFormat(series),
             },
             category: chart.categories?.[index],
-            value,
+            // «единицы отображения» делят и подписи точек: в блоке
+            // населения ось подписана миллионами, данные лежат тысячами
+            value: series.kind === 'line' ? value : value / dispUnit,
             seriesName: series.name,
             index,
           });
@@ -870,41 +900,41 @@ const SheetChart = ({ chart, width, height, inset = 0 }) => {
     height,
     margin: {
       top: columnPlot ? columnPlot.top : (insets ? insets.top : 6),
-      right: insets?.right ?? plotRight,
+      // у комбинированной диаграммы правое поле занимает вторая ось,
+      // иначе оно вычитается дважды и область построения схлопывается
+      right: combined ? 0 : (insets?.right ?? plotRight),
       bottom: 0,
       left: 0,
     },
   };
 
-  // подписи справа от полос требуют запаса шкалы, иначе упрутся в край
-  const outsideLabels = horizontal && !isStacked && chart.series.some(
-    (series) => series.labels?.showVal
-      && series.labels.position !== 'ctr'
-      && series.labels.position !== 'inEnd'
-  );
   // У стопроцентного стека шкала по определению 0–100%: в шаблоне граница
   // не задана, и лишняя миллионная от округления долей уводила ось на 120%.
   const scaleAxis = chart.grouping === 'percentStacked'
     ? { ...chart.axis, valMin: 0, valMax: 1 }
-    : (chart.axis || {});
-  // Место под подпись за краем полосы: сама подпись плюс отступ от полосы,
-  // в долях области построения. Без этого «83,0%» у ЮАР доезжало
-  // до колонки мест в блоке «Ресурсы».
-  const labelReserve = () => {
-    const plotWidth = width - categoryWidth - (insets?.right ?? plotRight);
-    if (plotWidth <= 0) return 0.2;
-    const format = makeFormatter(chart.valNumFmt || chart.axis?.valFormat);
-    const longest = chart.series.reduce((max, series) => Math.max(
-      max,
-      ...series.values.map((value) => String(format(value) ?? '').length)
-    ), 0);
-    const fontSize = chart.series[0]?.labels?.font?.sz || DEFAULT_LABEL_SIZE;
-    return Math.min((GLYPH_WIDTH * fontSize * longest + 6) / plotWidth, 0.4);
-  };
+    // шаг оси страна может задать сама: у торговли с Россией суммы разного
+    // порядка, и шаблонный шаг давал то десяток делений, то одно
+    : {
+      ...(chart.axis || {}),
+      valUnit: chart.valUnit ?? chart.axis?.valUnit,
+      // потолок шкалы: доля мировой добычи не бывает больше 100%
+      valCeiling: chart.valCeiling ?? chart.axis?.valCeiling,
+      // запас до конца оси в долях деления (у ресурсов — половина)
+      valHeadroom: chart.valHeadroom ?? chart.axis?.valHeadroom,
+    };
+  // у комбинированной диаграммы шкалу левой оси задают только столбцы,
+  // иначе линия медианного возраста растягивает её под себя
   const scale = niceScale(
-    scaleValues(chart, isStacked), scaleAxis,
-    outsideLabels ? labelReserve() : false
+    scaleValues(combined ? { ...chart, series: barSeries } : chart, isStacked),
+    scaleAxis
   );
+  const secondScale = combined
+    ? niceScale(
+      lineSeries.flatMap((series) => series.values),
+      chart.axis2 || {}
+    )
+    : null;
+  const secondTicks = secondScale?.ticks;
   const valueAxisProps = scale
     ? { domain: [scale.min, scale.max], ticks: scale.ticks, allowDataOverflow: true, interval: 0 }
     : {};
@@ -963,8 +993,9 @@ const SheetChart = ({ chart, width, height, inset = 0 }) => {
     : (columnPlot?.width ?? width - valueAxisSize - (chart.legend?.pos === 'r' ? 90 : 12));
   const size = barSize(plotSize, rows.length, chart.gapWidth);
 
+  const ChartFrame = combined ? ComposedChart : BarChart;
   const barChart = (
-    <BarChart
+    <ChartFrame
       {...common}
       height={height - legendInsetTop}
       data={plotRows}
@@ -1017,20 +1048,53 @@ const SheetChart = ({ chart, width, height, inset = 0 }) => {
               // линия и деления оси — как в шаблоне, а не «по умолчанию»
               tickLine={tickLineProps(chart.axis?.valLine, chart.axis?.valTick)}
               axisLine={axisLineProps(chart.axis?.valLine)}
-              tickFormatter={format}
+              tickFormatter={(value) => format(value / dispUnit)}
               width={columnPlot ? columnPlot.left : 30}
+              // имя оси нужно только комбинированным: у остальных
+              // recharts ждёт ось с идентификатором по умолчанию
+              yAxisId={combined ? 'left' : undefined}
               // в шаблонную рамку метки помещаются впритык: длинное деление
               // и широкий отступ recharts срезали у «2500» первую цифру
               tickSize={columnPlot ? 3 : undefined}
               tickMargin={columnPlot ? 1 : undefined}
             />
           )}
+          {combined && chart.axis2?.valVisible !== false && (
+            <YAxis
+              yAxisId="right"
+              orientation="right"
+              domain={[chart.axis2?.valMin ?? 0, chart.axis2?.valMax ?? 'auto']}
+              ticks={secondTicks}
+              tick={axisTick(chart.axis2?.valFont)}
+              tickLine={tickLineProps(chart.axis2?.valLine, chart.axis2?.valTick)}
+              axisLine={axisLineProps(chart.axis2?.valLine)}
+              tickFormatter={makeFormatter(chart.axis2?.valFormat)}
+              width={Math.max(plotRight, 24)}
+              tickSize={3}
+              tickMargin={1}
+              allowDataOverflow
+            />
+          )}
         </>
       )}
       {legend}
-      {chart.series.map((series, index) => (
+      {chart.series.map((series, index) => (series.kind === 'line' ? (
+        // ряд второй оси рисуется линией — так его показывает PowerPoint
+        <Line
+          key={seriesKey(index)}
+          yAxisId="right"
+          dataKey={seriesKey(index)}
+          name={series.name}
+          stroke={seriesColor(series, index)}
+          strokeWidth={2}
+          dot={{ r: 3, strokeWidth: 0, fill: seriesColor(series, index) }}
+          isAnimationActive={false}
+          connectNulls
+        />
+      ) : (
         <Bar
           key={seriesKey(index)}
+          yAxisId={combined ? 'left' : undefined}
           dataKey={seriesKey(index)}
           name={series.name}
           fill={seriesColor(series, index)}
@@ -1049,8 +1113,8 @@ const SheetChart = ({ chart, width, height, inset = 0 }) => {
           ))}
           {renderSeriesLabels(series, index)}
         </Bar>
-      ))}
-    </BarChart>
+      )))}
+    </ChartFrame>
   );
 
   if (columnLegendBox) {

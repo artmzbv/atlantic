@@ -439,6 +439,81 @@ def _tick_mark(ax):
     return node.get('val') if node is not None else 'none'
 
 
+def _series_of(ser, theme_colors):
+    """Ряд диаграммы: имя, значения, цвета и подписи."""
+    name_el = ser.find(f'{{{C}}}tx//{{{C}}}v')
+    vals = _pts(ser.find(f'{{{C}}}val'))
+
+    # У столбчатых и круговых цвет серии — заливка, у линейных его нет:
+    # там цветом задана сама линия (spPr/ln), а заливка пустая.
+    sp_pr = ser.find(f'{{{C}}}spPr')
+    color = fill_of(sp_pr, theme_colors)
+    if not color and sp_pr is not None:
+        ln = sp_pr.find(f'{{{A}}}ln')
+        if ln is not None:
+            color = color_from(ln.find(f'{{{A}}}solidFill'), theme_colors)
+    if not color:
+        # запасной вариант — цвет маркера
+        marker = ser.find(f'{{{C}}}marker/{{{C}}}spPr')
+        color = fill_of(marker, theme_colors)
+
+    points = {}
+    for dpt in ser.findall(f'{{{C}}}dPt'):
+        idx = dpt.find(f'{{{C}}}idx')
+        pt_color = fill_of(dpt.find(f'{{{C}}}spPr'), theme_colors)
+        if idx is not None and pt_color:
+            points[int(idx.get('val'))] = pt_color
+
+    # формат ячеек источника — им PowerPoint подписывает точки,
+    # если у подписи не задан свой numFmt
+    fmt_node = ser.find(f'{{{C}}}val//{{{C}}}formatCode')
+
+    return {
+        'name': name_el.text if name_el is not None else '',
+        'format': fmt_node.text if fmt_node is not None else None,
+        'values': [float(v) if v not in (None, '') else None for v in vals],
+        'color': color,
+        'points': points,
+        'labels': labels_of(ser.find(f'{{{C}}}dLbls'), theme_colors),
+    }
+
+
+# Единицы отображения оси: PowerPoint делит подписи на 1000 или 1 000 000,
+# оставляя в данных исходные числа. В блоке населения ось подписана
+# миллионами, а значения лежат тысячами.
+DISPLAY_UNITS = {
+    'hundreds': 100, 'thousands': 1000, 'tenThousands': 10_000,
+    'hundredThousands': 100_000, 'millions': 1_000_000,
+    'tenMillions': 10_000_000, 'hundredMillions': 100_000_000,
+    'billions': 1_000_000_000, 'trillions': 1_000_000_000_000,
+}
+
+
+def _value_axis(ax, theme_colors):
+    """Настройки оси значений: шкала, формат, линия и единицы отображения."""
+    axis = {
+        'valVisible': not _flag(ax, 'delete'),
+        'valGrid': ax.find(f'{{{C}}}majorGridlines') is not None,
+    }
+    fmt = ax.find(f'{{{C}}}numFmt')
+    axis['valFormat'] = fmt.get('formatCode') if fmt is not None else None
+    axis['valFont'] = _label_font(ax.find(f'{{{C}}}txPr'), theme_colors)
+    # явная шкала, если её задали руками; иначе считается как в PowerPoint
+    for key, tag in (('valMin', 'min'), ('valMax', 'max')):
+        node = ax.find(f'{{{C}}}scaling/{{{C}}}{tag}')
+        if node is not None:
+            axis[key] = float(node.get('val'))
+    unit = ax.find(f'{{{C}}}majorUnit')
+    if unit is not None:
+        axis['valUnit'] = float(unit.get('val'))
+    axis['valLine'] = line_of(ax.find(f'{{{C}}}spPr'), theme_colors)
+    axis['valTick'] = _tick_mark(ax)
+    built_in = ax.find(f'{{{C}}}dispUnits/{{{C}}}builtInUnit')
+    if built_in is not None:
+        axis['valDispUnit'] = DISPLAY_UNITS.get(built_in.get('val'))
+    return axis
+
+
 def chart_of(part, theme_colors, theme_fonts=None):
     """Классическая диаграмма (c:chartSpace)."""
     root = part._element
@@ -468,43 +543,12 @@ def chart_of(part, theme_colors, theme_fonts=None):
     series = []
     cats = []
     for ser in plot.findall(f'{{{C}}}ser'):
-        name_el = ser.find(f'{{{C}}}tx//{{{C}}}v')
-        vals = _pts(ser.find(f'{{{C}}}val'))
         ser_cats = _pts(ser.find(f'{{{C}}}cat'))
         if ser_cats and not cats:
             cats = ser_cats
-
-        # У столбчатых и круговых цвет серии — заливка, у линейных его нет:
-        # там цветом задана сама линия (spPr/ln), а заливка пустая.
-        sp_pr = ser.find(f'{{{C}}}spPr')
-        color = fill_of(sp_pr, theme_colors)
-        if not color and sp_pr is not None:
-            ln = sp_pr.find(f'{{{A}}}ln')
-            if ln is not None:
-                color = color_from(ln.find(f'{{{A}}}solidFill'), theme_colors)
-        if not color:
-            # запасной вариант — цвет маркера
-            marker = ser.find(f'{{{C}}}marker/{{{C}}}spPr')
-            color = fill_of(marker, theme_colors)
-        points = {}
-        for dpt in ser.findall(f'{{{C}}}dPt'):
-            idx = dpt.find(f'{{{C}}}idx')
-            pt_color = fill_of(dpt.find(f'{{{C}}}spPr'), theme_colors)
-            if idx is not None and pt_color:
-                points[int(idx.get('val'))] = pt_color
-
-        # формат ячеек источника — им PowerPoint подписывает точки,
-        # если у подписи не задан свой numFmt
-        fmt_node = ser.find(f'{{{C}}}val//{{{C}}}formatCode')
-
-        series.append({
-            'name': name_el.text if name_el is not None else '',
-            'format': fmt_node.text if fmt_node is not None else None,
-            'values': [float(v) if v not in (None, '') else None for v in vals],
-            'color': color,
-            'points': points,
-            'labels': labels_of(ser.find(f'{{{C}}}dLbls'), theme_colors),
-        })
+        item = _series_of(ser, theme_colors)
+        item['kind'] = kind
+        series.append(item)
 
     legend = root.find(f'.//{{{C}}}legend')
     legend_info = None
@@ -533,24 +577,7 @@ def chart_of(part, theme_colors, theme_fonts=None):
     plot_labels = labels_of(plot.find(f'{{{C}}}dLbls'), theme_colors)
 
     val_ax = plot_area.find(f'{{{C}}}valAx')
-    axis = {}
-    if val_ax is not None:
-        axis['valVisible'] = not _flag(val_ax, 'delete')
-        axis['valGrid'] = val_ax.find(f'{{{C}}}majorGridlines') is not None
-        fmt = val_ax.find(f'{{{C}}}numFmt')
-        axis['valFormat'] = fmt.get('formatCode') if fmt is not None else None
-        axis['valFont'] = _label_font(val_ax.find(f'{{{C}}}txPr'), theme_colors)
-        # явная шкала, если её задали руками; иначе считается как в PowerPoint
-        for key, tag in (('valMin', 'min'), ('valMax', 'max')):
-            node = val_ax.find(f'{{{C}}}scaling/{{{C}}}{tag}')
-            if node is not None:
-                axis[key] = float(node.get('val'))
-        unit = val_ax.find(f'{{{C}}}majorUnit')
-        if unit is not None:
-            axis['valUnit'] = float(unit.get('val'))
-        # линия оси и деления: в шаблоне ось значений серая, с делениями наружу
-        axis['valLine'] = line_of(val_ax.find(f'{{{C}}}spPr'), theme_colors)
-        axis['valTick'] = _tick_mark(val_ax)
+    axis = _value_axis(val_ax, theme_colors) if val_ax is not None else {}
 
     cat_ax = plot_area.find(f'{{{C}}}catAx')
     if cat_ax is not None:
@@ -558,6 +585,25 @@ def chart_of(part, theme_colors, theme_fonts=None):
         axis['catFont'] = _label_font(cat_ax.find(f'{{{C}}}txPr'), theme_colors)
         axis['catLine'] = line_of(cat_ax.find(f'{{{C}}}spPr'), theme_colors)
         axis['catTick'] = _tick_mark(cat_ax)
+
+    # Комбинированная диаграмма: в блоке населения к столбцам добавлена
+    # линия медианного возраста на правой оси. Ряды остальных областей
+    # дописываются следом, помеченные своим типом и осью.
+    for extra in plot_area:
+        tag = extra.tag.split('}')[1]
+        if extra is plot or tag not in kinds:
+            continue
+        for ser in extra.findall(f'{{{C}}}ser'):
+            item = _series_of(ser, theme_colors)
+            item['kind'] = kinds[tag]
+            item['axis'] = 'secondary'
+            series.append(item)
+
+    # Вторая ось значений: у неё своя шкала, формат и подписи.
+    value_axes = plot_area.findall(f'{{{C}}}valAx')
+    axis2 = None
+    if len(value_axes) > 1:
+        axis2 = _value_axis(value_axes[1], theme_colors)
 
     # Ручная рамка области построения: по ней веб-версия отводит столько же
     # места под подписи категорий, сколько отвёл PowerPoint.
@@ -587,6 +633,7 @@ def chart_of(part, theme_colors, theme_fonts=None):
         'shapes': user_shapes_of(part, theme_colors, theme_fonts or {}),
         'labels': plot_labels,
         'axis': axis,
+        'axis2': axis2,
         'font': _label_font(root.find(f'{{{C}}}txPr'), theme_colors),
     }
 

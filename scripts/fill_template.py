@@ -11,6 +11,7 @@
 import argparse
 import copy
 import io
+import functools
 import json
 import math
 import os
@@ -30,6 +31,7 @@ from extract_layout import A, C, CX, MC, P, R, ROOT, make_id, xfrm_of  # noqa: E
 TEMPLATE = os.path.join(ROOT, 'Мадагаскар_лист_v3.pptx')
 COUNTRIES_DIR = os.path.join(ROOT, 'src', 'data', 'countries')
 MAPS_DIR = os.path.join(ROOT, 'public', 'africa_map')
+INFRA_DIR = os.path.join(ROOT, 'public', 'africa_infra')
 
 # Листы страны. Совпадает с PAGES в src/utils/constants/constants.js:
 # третий слайд шаблона — спецификация форматов блоков, не контент.
@@ -87,6 +89,15 @@ RESOURCE_RANK_IDS = [
 RESOURCE_PLOT_TOP = 15.4   # px листа до первой полосы
 RESOURCE_PLOT_BOTTOM = 26.9  # px под подписи оси
 RESOURCE_PLOT_RIGHT = 52  # px до колонки мест справа
+# Колонка мест стоит над осью X, а не справа от графика: её правый край
+# прижат к концу оси; если над осью не помещается (у ЮАР 83% при шкале
+# до 100%), отходит вправо ровно настолько, чтобы не наехать на подпись.
+RESOURCE_RANK_GAP = 4     # px от конца оси до правого края текста
+RESOURCE_RANK_PAD = 9.6   # внутренний отступ текстовой рамки шаблона
+RESOURCE_RANK_TEXT = 21   # ширина надписи «73-е», если данных нет
+RESOURCE_RANK_FONT = 9.33  # кегль надписей мест в шаблоне
+RESOURCE_RANK_MIN_GAP = 8  # зазор между подписью полосы и колонкой мест
+RESOURCE_RANK_TITLE_ID = 'p1-TextBox 3583'   # шапка «место в мире»
 
 
 def element_box(ident):
@@ -119,13 +130,15 @@ TRADE_TOTALS = (
 # Подпись под заголовком блока опускается, если заголовок занял больше
 # одной строки. Совпадает с TEXT_BELOW в constants.js.
 TEXT_BELOW = (
-    ('p2-TextBox 25', 'p2-TextBox 63'),
+    # третий элемент — график, на область построения которого подпись
+    # заезжать не должна
+    ('p2-TextBox 25', 'p2-TextBox 63', 'p2-Диаграмма 4'),
 )
 GLYPH_WIDTH = 0.53       # средняя ширина знака Arial в долях кегля
 GLYPH_WIDTH_BOLD = 0.64  # жирный Arial шире примерно на пятую часть
 
 
-def push_below(node, anchor_id, content):
+def push_below(node, anchor_id, content, limit_id=None):
     """Опускает блок под заголовок, если тот перенёсся на вторую строку."""
     box = element_box(anchor_id)
     if not box:
@@ -146,10 +159,21 @@ def push_below(node, anchor_id, content):
     if lines < 2:
         return
 
-    offset = node.find(f'{{{P}}}spPr/{{{A}}}xfrm/{{{A}}}off')
+    xfrm = node.find(f'{{{P}}}spPr/{{{A}}}xfrm')
+    offset = xfrm.find(f'{{{A}}}off') if xfrm is not None else None
+    extent = xfrm.find(f'{{{A}}}ext') if xfrm is not None else None
     if offset is None:
         return
     shift = (lines - 1) * size * 1.2
+
+    # ниже верхней границы области построения подпись не опускается:
+    # иначе она ложится на столбцы соседнего графика
+    limit_box = element_box(limit_id) if limit_id else None
+    limit_plot = chart_plot(limit_id) if limit_id else None
+    if limit_box and limit_plot and extent is not None:
+        top = limit_box[1] + limit_plot.get('y', 0) * limit_box[3]
+        bottom = int(offset.get('y')) / EMU_PER_PX + int(extent.get('cy')) / EMU_PER_PX
+        shift = max(min(shift, top - bottom), 0)
     offset.set('y', str(round(int(offset.get('y')) + shift * EMU_PER_PX)))
 
 
@@ -322,7 +346,7 @@ def chart_plot(ident):
     return None
 
 
-def align_resource_rank(node, index, rows, chart_box):
+def align_resource_rank(node, index, rows, chart_box, data=None):
     """Ставит надпись места напротив своей полосы.
 
     Число ресурсов у стран разное, а надписи в шаблоне расставлены руками
@@ -341,7 +365,110 @@ def align_resource_rank(node, index, rows, chart_box):
     center_px = chart_y + RESOURCE_PLOT_TOP + band * (index + 0.5)
     height = int(ext.get('cy'))
     off.set('y', str(round(center_px * EMU_PER_PX - height / 2)))
+    pin_to_axis(node, chart_box, data)
+
+
+def pin_to_axis(node, chart_box, data=None):
+    """Прижимает надпись к концу оси X: колонка мест стоит над осью.
+
+    Текст в шаблоне выровнен по левому краю рамки — прижимаем вправо,
+    иначе у страны с однозначными местами колонка уезжает от оси.
+    """
+    if not chart_box:
+        return
+    xfrm = node.find(f'{{{P}}}spPr/{{{A}}}xfrm')
+    off = xfrm.find(f'{{{A}}}off') if xfrm is not None else None
+    ext = xfrm.find(f'{{{A}}}ext') if xfrm is not None else None
+    if off is None or ext is None:
+        return
+    chart_x, _, chart_w, _ = chart_box
+    axis_right = chart_x + chart_w - RESOURCE_PLOT_RIGHT
+    text_right = rank_column_right(data, chart_box)
+    right_px = (axis_right - RESOURCE_RANK_GAP if text_right is None
+                else text_right) + RESOURCE_RANK_PAD
+    width = int(ext.get('cx'))
+    off.set('x', str(round(right_px * EMU_PER_PX - width)))
+
+    for paragraph in node.iter(f'{{{A}}}p'):
+        props = paragraph.find(f'{{{A}}}pPr')
+        if props is None:
+            props = etree.SubElement(paragraph, f'{{{A}}}pPr')
+            paragraph.insert(0, props)
+        props.set('algn', 'r')
+
+
+@functools.lru_cache(maxsize=1)
+def resource_label_style():
+    """Формат и кегль подписей полос в блоке «Ресурсы» — из макета шаблона.
+
+    Формат делений оси страна подменяет на целые проценты, а подпись над
+    полосой остаётся шаблонной («4,9%») — по ней и считается ширина.
+    """
+    with open(LAYOUT, encoding='utf-8') as stream:
+        layout = json.load(stream)
+    for sheet in layout['sheets']:
+        for element in sheet['elements']:
+            if element['id'] != RESOURCE_CHART_ID:
+                continue
+            chart = element.get('chart') or {}
+            fmt = None
+            size = None
+            for series in chart.get('series') or []:
+                labels = series.get('labels') or {}
+                fmt = fmt or labels.get('numFmt')
+                size = size or (labels.get('font') or {}).get('sz')
+            return fmt or (chart.get('axis') or {}).get('valFormat'), size or 8.0
+    return None, 8.0
+
+
+def rank_column_right(data, box):
+    """Правый край надписей мест в px листа.
+
+    Копия rankColumnRight из src/utils/sheetChart.js: колонка стоит над
+    осью X, а там, где шкала упёрлась в потолок (у ЮАР 83% при оси до
+    100%), отходит вправо, чтобы не наехать на подпись полосы.
+    """
+    if not data or not box:
+        return None
+    width = box[2]
+    # левый край области построения задан долей ширины графика — той же,
+    # по которой ставится ручная рамка области построения
+    plot_start = box[0] + RESOURCE_PLOT_LEFT * width
+    plot_width = width * (1 - RESOURCE_PLOT_LEFT) - RESOURCE_PLOT_RIGHT
+    axis_right = box[0] + width - RESOURCE_PLOT_RIGHT
+    if plot_width <= 0:
+        return axis_right - RESOURCE_RANK_GAP
+
+    values = [
+        value for series in (data.get('series') or [])
+        for value in (series.get('values') or [])
+        if not _is_missing(value)
+    ]
+    if not values:
+        return axis_right - RESOURCE_RANK_GAP
+
+    format_code, label_size = resource_label_style()
+    format_code = data.get('labelNumFmt') or format_code         or data.get('valNumFmt') or ''
+    label_width = max(
+        _label_width(value, format_code, label_size) for value in values
+    )
+    rank_width = GLYPH_WIDTH * RESOURCE_RANK_FONT * (data.get('rankChars') or 4)
+    # шкала берётся ровно та, по которой рисуются полосы
+    scale = _nice_scale(values, {
+        'val_unit': data.get('valUnit'),
+        'val_ceiling': data.get('valCeiling'),
+        'val_headroom': data.get('valHeadroom'),
+    })
+    if not scale or not scale[1]:
+        return axis_right - RESOURCE_RANK_GAP
+
+    data_max = max(values + [0])
+    bar_end = plot_start + (data_max / scale[1]) * plot_width
+    return max(axis_right - RESOURCE_RANK_GAP,
+               bar_end + 6 + label_width + RESOURCE_RANK_MIN_GAP + rank_width)
 HEADER_MAP_ID = 'p1-Picture 9'
+# Карта блока «Логистика и инфраструктура»: её готовит scripts/import_infra.py
+INFRA_MAP_ID = 'p2-Рисунок 57'
 TREEMAP_ID = 'p1-Диаграмма 36'
 TREEMAP_LEGACY_OVERLAYS = {
     'p1-TextBox 14',
@@ -910,6 +1037,14 @@ def load_country(code):
         raise FileNotFoundError(f'не найдена карта страны: {map_path}')
     content['images'].setdefault(HEADER_MAP_ID, {'path': map_path})
 
+    # Карта инфраструктуры уже кадрирована под рамку блока, поэтому обрезку
+    # шаблона снимаем: она была подогнана под картинку Мадагаскара.
+    infra_path = os.path.join(INFRA_DIR, f'{code}.png')
+    if os.path.isfile(infra_path):
+        content['images'].setdefault(
+            INFRA_MAP_ID, {'path': infra_path, 'crop': None}
+        )
+
     return content
 
 
@@ -1082,7 +1217,7 @@ def _pick_step(value_range):
     return nice * magnitude
 
 
-def _nice_scale(values, axis, headroom=False):
+def _nice_scale(values, axis):
     numbers = [
         value for value in values
         if isinstance(value, (int, float))
@@ -1113,19 +1248,70 @@ def _nice_scale(values, axis, headroom=False):
     minimum = pinned_min if pinned_min is not None \
         else math.floor(data_min / step) * step
 
-    # Запас справа для подписи за краем полосы. headroom — доля ширины
-    # области построения, которую занимает подпись: шкала растягивается,
-    # пока полоса не перестанет доходить до этой зоны. Так «4,9%» даёт ось
-    # до 6%, а «83,0%» — до 100%, и подпись не налезает на колонку мест.
-    # Правило то же, что в niceScale (src/utils/sheetChart.js).
-    if headroom and pinned_max is None:
-        reserve = headroom if isinstance(headroom, float) else 0.45 * step / maximum
-        for _ in range(4):
-            if data_max <= maximum * (1 - reserve):
-                break
-            maximum += step
+    # Запас между самым большим значением и концом оси — доля деления,
+    # заданная данными (у ресурсов половина: иначе полоса упирается в край
+    # шкалы, и колонке мест в мире не остаётся места — Ангола, 19,2% при оси
+    # до 20%). Правило то же, что в niceScale (src/utils/sheetChart.js).
+    ceiling = axis.get('val_ceiling')
+    headroom = axis.get('val_headroom') or 0
+    if pinned_max is None and headroom             and maximum - data_max < step * headroom             and (ceiling is None or maximum + step <= ceiling):
+        maximum += step
 
     return minimum, maximum, step
+
+
+PLOT_TAGS = ('barChart', 'lineChart', 'areaChart', 'scatterChart',
+             'pieChart', 'doughnutChart')
+
+
+def _axis_series(root, data):
+    """Ряды каждой оси значений: комбинированная диаграмма делит их.
+
+    В блоке населения столбцы стоят на левой оси, а медианный возраст —
+    на правой; общая шкала на обе оси растягивала линию до столбцов.
+    """
+    series = data.get('series') or []
+    groups = {}
+    chart = root.find(f'.//{{{C}}}plotArea')
+    if chart is None:
+        return groups
+
+    # ряды в файле идут подряд по типам диаграмм, поэтому нумеруем их
+    # сквозным счётчиком — тот же порядок, в котором приходят данные
+    position = 0
+    for plot in chart:
+        tag = etree.QName(plot).localname
+        if tag not in PLOT_TAGS:
+            continue
+        stacked = False
+        grouping = plot.find(f'{{{C}}}grouping')
+        if grouping is not None:
+            stacked = grouping.get('val') in ('stacked', 'percentStacked')
+        count = len(plot.findall(f'{{{C}}}ser'))
+        items = series[position:position + count]
+        position += count
+        if not items:
+            continue
+        for axis in plot.findall(f'{{{C}}}axId'):
+            groups.setdefault(axis.get('val'), []).extend(
+                _stack_values(items) if stacked else _flat_values(items)
+            )
+    return groups
+
+
+def _flat_values(series):
+    return [value for item in series for value in (item.get('values') or [])]
+
+
+def _stack_values(series):
+    count = max((len(item.get('values') or []) for item in series), default=0)
+    return [
+        sum((item.get('values') or [])[index]
+            for item in series
+            if index < len(item.get('values') or [])
+            and (item.get('values') or [])[index] is not None)
+        for index in range(count)
+    ]
 
 
 def _chart_scale_values(root, data):
@@ -1204,33 +1390,6 @@ def _set_resource_plot_area(root, box):
         etree.SubElement(manual, f'{{{C}}}{name}', val=f'{value:.6f}')
 
 
-def _label_reserve(root, data, box):
-    """Доля области построения под подпись за краем полосы.
-
-    Ширина области у графика ресурсов известна: слева подписи категорий,
-    справа — колонка мест. Копия labelReserve из SheetChart.jsx.
-    """
-    if not box:
-        return 0.2
-    plot_width = box[2] - _category_width(data, box[2]) - RESOURCE_PLOT_RIGHT
-    if plot_width <= 0:
-        return 0.2
-    number_format = root.find(f'.//{{{C}}}valAx/{{{C}}}numFmt')
-    format_code = number_format.get('formatCode') if number_format is not None else ''
-    font_px = 8.0
-    font = root.find(f'.//{{{C}}}dLbls//{{{A}}}defRPr')
-    if font is not None and font.get('sz'):
-        font_px = float(font.get('sz')) / PX_PER_FONT_UNIT
-    longest = max(
-        (_label_width(value, format_code, font_px)
-         for series in (data.get('series') or [])
-         for value in (series.get('values') or [])
-         if not _is_missing(value)),
-        default=0,
-    )
-    return min((longest + 6) / plot_width, 0.4)
-
-
 def _category_width(data, width):
     """Сколько занимают подписи категорий — как в веб-версии."""
     longest = max(
@@ -1240,22 +1399,16 @@ def _category_width(data, width):
 
 
 def _set_value_axis_scale(root, data, box=None):
-    values = _chart_scale_values(root, data)
-    # подписи за краем горизонтальной полосы просят запас шкалы —
-    # правило то же, что в веб-отрисовке и браузерном экспорте
-    bar_dir = root.find(f'.//{{{C}}}barDir')
     grouping = root.find(f'.//{{{C}}}grouping')
-    outside_labels = (
-        bar_dir is not None and bar_dir.get('val') == 'bar'
-        and (grouping is None or grouping.get('val') != 'stacked')
-        and any(node.get('val') == 'outEnd'
-                for node in root.iter(f'{{{C}}}dLblPos'))
-    )
-    reserve = _label_reserve(root, data, box) if outside_labels else False
+    axis_groups = _axis_series(root, data)
     for axis in root.iter(f'{{{C}}}valAx'):
         scaling = axis.find(f'{{{C}}}scaling')
         if scaling is None:
             continue
+        # у комбинированной диаграммы каждая ось живёт своими рядами
+        own = axis.find(f'{{{C}}}axId')
+        axis_values = axis_groups.get(own.get('val')) if own is not None else None
+        values = axis_values if axis_values else _chart_scale_values(root, data)
         # У стопроцентного стека шкала по определению 0–100%: в шаблоне
         # граница не задана, и лишняя миллионная от округления долей
         # уводила ось на 120%.
@@ -1263,8 +1416,15 @@ def _set_value_axis_scale(root, data, box=None):
         scale = _nice_scale(values, {
             'val_min': 0 if percent else _numeric_attr(scaling, 'min'),
             'val_max': 1 if percent else _numeric_attr(scaling, 'max'),
-            'val_unit': _numeric_attr(axis, 'majorUnit'),
-        }, headroom=reserve)
+            # шаг оси страна может задать сама: у торговли с Россией суммы
+            # разного порядка, и шаблонный шаг давал то десяток делений,
+            # то одно
+            'val_unit': data.get('valUnit') or _numeric_attr(axis, 'majorUnit'),
+            # потолок шкалы: доля мировой добычи не бывает больше 100%
+            'val_ceiling': data.get('valCeiling'),
+            # запас до конца оси в долях деления (у ресурсов — половина)
+            'val_headroom': data.get('valHeadroom'),
+        })
         if scale is None:
             continue
         minimum, maximum, step = scale
@@ -1451,8 +1611,11 @@ def _sync_data_labels(root, series_nodes, data):
         )
         _set_label_format(
             labels,
-            series_format if series_format and series_format != 'General'
-            else axis_format
+            # формат подписей страна может задать сама: у мелких долей
+            # шаблонные десятые давали бы «0,0%» на каждой полосе
+            data.get('labelNumFmt')
+            or (series_format if series_format and series_format != 'General'
+                else axis_format)
         )
 
         # Одинаковые значения гасятся только у линий: там подписи стоят в
@@ -2010,7 +2173,11 @@ def set_chart(part, data, box=None, ident=None):
                 _fill_cache(pts, values)
             _prune_stale_labels(ser, values)
         if categories is not None:
+            # категории бывают числовыми (годы в блоке населения) — тогда
+            # они лежат в numCache, а не в strCache
             cache = ser.find(f'{{{C}}}cat//{{{C}}}strCache')
+            if cache is None:
+                cache = ser.find(f'{{{C}}}cat//{{{C}}}numCache')
             if cache is not None:
                 _fill_cache(cache, categories)
         name = next_series.get('name')
@@ -2127,6 +2294,12 @@ def walk(nodes, slide, content, ctx, prefix='', chart_workbooks=None,
             if no_wrap_body is not None:
                 no_wrap_body.set('wrap', 'none')
 
+        # шапка колонки мест прижимается к оси вместе с числами
+        if ident == RESOURCE_RANK_TITLE_ID \
+                and content['charts'].get(RESOURCE_CHART_ID):
+            pin_to_axis(node, content.get('resource_chart_box'),
+                        content['charts'].get(RESOURCE_CHART_ID))
+
         if ident in ALIGN_TOP_TO:
             anchor_box = element_box(ALIGN_TOP_TO[ident])
             offset = node.find(f'{{{P}}}spPr/{{{A}}}xfrm/{{{A}}}off')
@@ -2144,10 +2317,11 @@ def walk(nodes, slide, content, ctx, prefix='', chart_workbooks=None,
                         RESOURCE_RANK_IDS.index(ident),
                         content.get('resource_rows', 0),
                         content.get('resource_chart_box'),
+                        content['charts'].get(RESOURCE_CHART_ID),
                     )
-                for below_id, anchor_id in TEXT_BELOW:
+                for below_id, anchor_id, limit_id in TEXT_BELOW:
                     if ident == below_id:
-                        push_below(node, anchor_id, content)
+                        push_below(node, anchor_id, content, limit_id)
                 for totals_id, chart_id, index in COLUMN_TOTALS:
                     if ident != totals_id:
                         continue
@@ -2178,6 +2352,12 @@ def walk(nodes, slide, content, ctx, prefix='', chart_workbooks=None,
                     str(part.partname).lstrip('/'),
                     image_data['path'],
                 ))
+
+            # картинка страны приходит кадрированной — обрезка шаблона снимается
+            if image_data.get('crop', False) is None:
+                src_rect = node.find(f'.//{{{A}}}srcRect')
+                if src_rect is not None:
+                    src_rect.getparent().remove(src_rect)
 
         chart_data = content['charts'].get(ident)
         if chart_data and tag == 'graphicFrame':

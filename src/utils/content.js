@@ -78,6 +78,11 @@ const applyChart = (chart, replacement) => {
     return {
       ...chart,
       valNumFmt: replacement.valNumFmt ?? chart.valNumFmt,
+      valUnit: replacement.valUnit ?? chart.valUnit,
+      valCeiling: replacement.valCeiling ?? chart.valCeiling,
+      valHeadroom: replacement.valHeadroom ?? chart.valHeadroom,
+      labelNumFmt: replacement.labelNumFmt ?? chart.labelNumFmt,
+      rankChars: replacement.rankChars ?? chart.rankChars,
       categories: replacement.categories || chart.categories,
     };
   }
@@ -98,13 +103,25 @@ const applyChart = (chart, replacement) => {
   return {
     ...chart,
     valNumFmt: replacement.valNumFmt ?? chart.valNumFmt,
+    // шаг оси страна задаёт вместе с данными: суммы у стран разного порядка
+    valUnit: replacement.valUnit ?? chart.valUnit,
+    // потолок шкалы и длина меток мест — по ним считается запас справа
+    valCeiling: replacement.valCeiling ?? chart.valCeiling,
+    valHeadroom: replacement.valHeadroom ?? chart.valHeadroom,
+    labelNumFmt: replacement.labelNumFmt ?? chart.labelNumFmt,
+    rankChars: replacement.rankChars ?? chart.rankChars,
     categories: replacement.categories || chart.categories,
     series: replacement.series.map((next, index) => {
       const base = chart.series[index] || chart.series[0] || {};
       const color = next.color ?? base.color;
-      const labels = labelSource
+      const source = labelSource
         ? { ...labelSource, font: { ...labelSource.font, color: labelColorOn(color) }, points: {} }
         : base.labels;
+      // формат подписей страна может задать сама: у мелких долей шаблонные
+      // десятые давали бы «0,0%» на каждой полосе
+      const labels = source && replacement.labelNumFmt
+        ? { ...source, numFmt: replacement.labelNumFmt }
+        : source;
       return {
         ...base,
         name: next.name ?? base.name,

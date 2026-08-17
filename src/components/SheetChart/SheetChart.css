@@ -122,3 +122,15 @@
   width: 0.75em;
   height: 0.75em;
 }
+
+/* Легенда столбчатой диаграммы стоит в узкой рамке шаблона, поэтому
+   длинное название переносится на вторую строку — так же его ломает
+   PowerPoint («Люди в возрасте 15-» / «59 лет»). */
+.sheet-chart__pie-legend-item_wrap {
+  align-items: flex-start;
+  white-space: normal;
+}
+
+.sheet-chart__pie-legend-item_wrap i {
+  margin-top: 0.2em;
+}

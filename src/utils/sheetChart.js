@@ -242,7 +242,7 @@ export const labelColorOn = (fill) => {
 // Шкала значений «как в PowerPoint»: шаг из ряда 1/2/2.5/5×10ⁿ,
 // максимум округляется вверх до шага. Без этого recharts даёт свои деления
 // (2 800 с шагом 700 там, где в оригинале 3 000 с шагом 500).
-export const niceScale = (values, axis = {}, headroom = false) => {
+export const niceScale = (values, axis = {}) => {
   const numbers = values.filter((value) => typeof value === 'number' && !Number.isNaN(value));
   if (!numbers.length) return null;
 
@@ -266,14 +266,16 @@ export const niceScale = (values, axis = {}, headroom = false) => {
   let max = pinnedMax !== null ? pinnedMax : Math.ceil(dataMax / step) * step;
   const min = pinnedMin !== null ? pinnedMin : Math.floor(dataMin / step) * step;
 
-  // Запас справа для подписи за краем полосы. headroom — доля ширины
-  // области построения, которую подпись занимает: шкала растягивается,
-  // пока самая длинная полоса не перестанет доходить до этой зоны.
-  // Так «4,9%» даёт ось до 6%, а «83,0%» — до 100%, и подпись не налезает
-  // на колонку мест. Явно заданный в шаблоне максимум не трогаем.
-  if (headroom && pinnedMax === null) {
-    const reserve = typeof headroom === 'number' ? headroom : 0.45 * (step / max);
-    for (let i = 0; i < 4 && dataMax > max * (1 - reserve); i += 1) max += step;
+  // Запас между самым большим значением и концом оси — доля деления,
+  // заданная данными (у ресурсов половина: иначе полоса упирается в край
+  // шкалы и колонке мест в мире не остаётся места — Ангола, 19,2% при оси
+  // до 20%). Правило зависит только от данных: сколько пикселей займут
+  // подписи, шкале знать не нужно. Выше потолка шкала не растёт — доля
+  // мировой добычи не бывает больше 100%.
+  const headroom = axis.valHeadroom || 0;
+  if (pinnedMax === null && headroom && max - dataMax < step * headroom
+    && (axis.valCeiling === undefined || max + step <= axis.valCeiling)) {
+    max += step;
   }
 
   const ticks = [];
@@ -281,6 +283,80 @@ export const niceScale = (values, axis = {}, headroom = false) => {
     ticks.push(Number(value.toFixed(10)));
   }
   return { min, max, ticks };
+};
+
+// --------------------------------------------------- колонка мест в мире
+
+// Ширина подписей категорий у горизонтальных полос — столько же, сколько
+// отводит PowerPoint: по самой длинной подписи, но не больше 45% графика.
+export const categoryColumn = (chart, width, fontSize = 8) => (
+  chart.plot?.x
+    ? Math.round(chart.plot.x * width)
+    : Math.min(
+      Math.round(width * 0.45),
+      Math.round(GLYPH_WIDTH * fontSize * (chart.categories || [])
+        .reduce((max, name) => Math.max(max, String(name).length), 0)) + 10
+    )
+);
+
+// Правый край надписей мест в мире, в пикселях листа.
+//
+// Колонка стоит над осью X — её правый край прижат к концу оси. Место под
+// неё освобождает шкала: максимум оси всегда дальше самой длинной полосы.
+// Там, где шкала упёрлась в потолок (доля добычи не бывает больше 100%:
+// у ЮАР 83% при оси до 100%), колонка отходит вправо ровно настолько,
+// чтобы не наехать на подпись полосы.
+// Ширина подписи значения за краем полосы, в пикселях. Формат берётся
+// у подписей ряда: на оси у ресурсов целые проценты («5%»), а над полосой
+// стоит «4,9%» — вдвое шире.
+export const barLabelWidth = (chart, fontSize = 8, formatCode = null) => {
+  // valNumFmt — это формат делений оси («5%»), для подписи он не годится
+  const format = makeFormatter(
+    chart.series?.[0]?.labels?.numFmt || chart.axis?.valFormat
+      || formatCode || chart.valNumFmt
+  );
+  const longest = (chart.series || []).reduce((max, series) => Math.max(
+    max,
+    ...(series.values || []).map((value) => String(format(value) ?? '').length)
+  ), 0);
+  return GLYPH_WIDTH * fontSize * longest;
+};
+
+export const rankColumnRight = (chart, box, options) => {
+  if (!chart || !box) return null;
+  const {
+    plotRight, plotLeft, gap, minGap, labelFont = 8, labelFormat = null,
+    rankFont = 9.33,
+  } = options;
+
+  const width = box[2];
+  // левый край области построения: доля ширины графика (в выгрузке — ручная
+  // рамка, в вебе — колонка подписей ресурсов)
+  const plotStart = box[0] + plotLeft * width;
+  const plotWidth = width * (1 - plotLeft) - plotRight;
+  const axisRight = box[0] + width - plotRight;
+  if (plotWidth <= 0) return axisRight - gap;
+
+  const values = (chart.series || []).flatMap((series) => series.values || []);
+  const numbers = values.filter((value) => typeof value === 'number' && !Number.isNaN(value));
+  if (!numbers.length) return axisRight - gap;
+
+  // шкала берётся ровно та, по которой рисуются полосы
+  const scale = niceScale(numbers, {
+    ...(chart.axis || {}),
+    valUnit: chart.valUnit ?? chart.axis?.valUnit,
+    valCeiling: chart.valCeiling,
+    valHeadroom: chart.valHeadroom,
+  });
+  if (!scale || !scale.max) return axisRight - gap;
+
+  // конец самой длинной полосы вместе с её подписью
+  const rankWidth = chart.rankChars ? GLYPH_WIDTH * rankFont * chart.rankChars : 21;
+  const dataMax = Math.max(...numbers, 0);
+  const barEnd = plotStart + (dataMax / scale.max) * plotWidth;
+  const labelEnd = barEnd + 6 + barLabelWidth(chart, labelFont, labelFormat);
+
+  return Math.max(axisRight - gap, labelEnd + minGap + rankWidth);
 };
 
 const pickStep = (range) => {

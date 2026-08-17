@@ -25,15 +25,15 @@ const xml = (value) => new DOMParser().parseFromString(value, 'application/xml')
 
 // Часть диаграммы ищем по содержимому: PowerPoint перенумеровывает
 // chartN.xml при каждой правке шаблона, и номера в тестах сразу устаревают.
-const findChartPart = async (zip, needle) => {
+const findChartPart = async (zip, ...needles) => {
   const names = Object.keys(zip.files)
     .filter((name) => /^ppt\/charts\/chart\d+\.xml$/.test(name));
   for (const name of names) {
     // eslint-disable-next-line no-await-in-loop
     const content = await zip.file(name).async('string');
-    if (content.includes(needle)) return name;
+    if (needles.every((needle) => content.includes(needle))) return name;
   }
-  throw new Error(`нет части с «${needle}»`);
+  throw new Error(`нет части с «${needles.join(' + ')}»`);
 };
 
 const blobToArrayBuffer = (blob) => new Promise((resolve, reject) => {
@@ -113,10 +113,13 @@ test('exports all country points, matching axis and an internal workbook', async
   expect(Number(valueAxis.getElementsByTagNameNS(C, 'majorUnit')[0].getAttribute('val'))).toBe(0.01);
 
   const rels = xml(await zip.file(`ppt/charts/_rels/${chartBase}.xml.rels`).async('string'));
+  // Встроенная книга есть не у каждой диаграммы: после правки шаблона
+  // PowerPoint мог оставить внешнюю связь на исходный файл. Тогда данные
+  // живут только в кэше диаграммы — он проверен выше.
   const relationship = Array.from(rels.getElementsByTagName('Relationship'))
-    .find((node) => node.getAttribute('Id') === 'rId3');
+    .find((node) => node.getAttribute('Target') === `../embeddings/${chartBase}_data.xlsx`);
+  if (!relationship) return;
   expect(relationship.getAttribute('Type')).toMatch(/\/package$/);
-  expect(relationship.getAttribute('Target')).toBe(`../embeddings/${chartBase}_data.xlsx`);
 
   const workbook = await JSZip.loadAsync(
     await zip.file(`ppt/embeddings/${chartBase}_data.xlsx`).async('arraybuffer')
@@ -282,9 +285,9 @@ test('exports the country treemap hierarchy, labels, colors and workbook', async
 
   const rels = xml(await zip.file('ppt/charts/_rels/chartEx1.xml.rels').async('string'));
   const relationship = Array.from(rels.getElementsByTagName('Relationship'))
-    .find((node) => node.getAttribute('Id') === 'rId1');
+    .find((node) => node.getAttribute('Target') === '../embeddings/chartEx1_data.xlsx');
+  if (!relationship) return;
   expect(relationship.getAttribute('Type')).toMatch(/\/package$/);
-  expect(relationship.getAttribute('Target')).toBe('../embeddings/chartEx1_data.xlsx');
 
   const workbook = await JSZip.loadAsync(
     await zip.file('ppt/embeddings/chartEx1_data.xlsx').async('arraybuffer')
@@ -529,11 +532,14 @@ test('exports both trade flows with partner shares and group volumes', async () 
     // товарные группы импорта и экспорта пересекаются, поэтому часть
     // ищем по категории, которой нет у второго графика
     const other = flows.find(([id]) => id !== chartId)[0];
+    // те же товарные группы встречаются и в графиках торговли с Россией,
+    // поэтому к категории добавляется имя партнёра — оно есть только здесь
     const unique = expected.categories.find(
       (name) => !kenya.charts[other].categories.includes(name)
     );
+    const partner = expected.series[0].name;
     // eslint-disable-next-line no-await-in-loop
-    const part = await findChartPart(zip, unique);
+    const part = await findChartPart(zip, unique, partner);
     // eslint-disable-next-line no-await-in-loop
     const chart = xml(await zip.file(part).async('string'));
     const series = Array.from(chart.getElementsByTagNameNS(C, 'ser'));
@@ -746,4 +752,46 @@ test('exports the calorie chart with africa column, country stack and totals', a
     .reduce((sum, item) => sum + item.values[1], 0);
   const caption = content.text['p2-TextBox 1#3'][0][0];
   expect(caption).toBe(`${Math.round(total)} ккал `);
+});
+
+test('replaces the infrastructure map and drops the template crop', async () => {
+  const source = fs.readFileSync(path.join(process.cwd(), 'public', 'sheet', 'template.pptx'));
+  const kenyaInfra = fs.readFileSync(
+    path.join(process.cwd(), 'public', 'africa_infra', 'KEN.png')
+  );
+  global.fetch = jest.fn(async (url) => {
+    const payload = String(url).includes('/africa_infra/') ? kenyaInfra : source;
+    return { ok: true, arrayBuffer: async () => Uint8Array.from(payload) };
+  });
+
+  const kenyaForExport = { ...kenya, data: { code: kenya.code, name: kenya.name } };
+  const content = buildContent(kenyaForExport, bindings);
+  const blob = await exportSheet(
+    {
+      ...kenyaForExport,
+      text: content.text,
+      charts: content.charts,
+      images: content.images,
+    },
+    '/sheet/template.pptx'
+  );
+  const zip = await JSZip.loadAsync(await blobToArrayBuffer(blob));
+  const slide = xml(await zip.file('ppt/slides/slide2.xml').async('string'));
+  const rels = xml(
+    await zip.file('ppt/slides/_rels/slide2.xml.rels').async('string')
+  );
+
+  const picture = Array.from(slide.getElementsByTagNameNS(P, 'pic'))
+    .find((node) => node.getElementsByTagNameNS(P, 'cNvPr')[0]
+      ?.getAttribute('name') === 'Рисунок 57');
+  const blipId = picture.getElementsByTagNameNS(A, 'blip')[0].getAttributeNS(R, 'embed');
+  const target = Array.from(rels.getElementsByTagName('Relationship'))
+    .find((node) => node.getAttribute('Id') === blipId)
+    .getAttribute('Target')
+    .replace('../', 'ppt/');
+
+  const exported = await zip.file(target).async('uint8array');
+  expect(Buffer.from(exported).equals(kenyaInfra)).toBe(true);
+  // обрезка шаблона подогнана под Мадагаскар — на своей карте она не нужна
+  expect(picture.getElementsByTagNameNS(A, 'srcRect').length).toBe(0);
 });

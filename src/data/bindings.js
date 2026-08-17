@@ -13,6 +13,7 @@
 import { formatNumber } from '../utils/format';
 import {
   HEADER_MAP_ID,
+  INFRA_MAP_ID,
   TEMPLATE_COUNTRY,
   TITLE_ID,
 } from '../utils/constants/constants';
@@ -40,6 +41,12 @@ const bindings = (data) => {
     const publicUrl = process.env.PUBLIC_URL || '';
     images[HEADER_MAP_ID] = {
       url: `${publicUrl}/africa_map/${data.code}.png`,
+    };
+    // карта инфраструктуры уже кадрирована под рамку блока, поэтому обрезку
+    // шаблона снимаем: она была подогнана под картинку Мадагаскара
+    images[INFRA_MAP_ID] = {
+      url: `${publicUrl}/africa_infra/${data.code}.png`,
+      crop: null,
     };
   }
 

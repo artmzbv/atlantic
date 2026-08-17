@@ -8,7 +8,12 @@ import {
   NO_WRAP_IDS,
   RESOURCE_CHART_ID,
   RESOURCE_PLOT,
+  RESOURCE_PLOT_LEFT,
   RESOURCE_RANK_IDS,
+  RESOURCE_RANK_GAP,
+  RESOURCE_RANK_MIN_GAP,
+  RESOURCE_RANK_PAD,
+  RESOURCE_RANK_TITLE_ID,
   TEMPLATE_COUNTRY,
   TRADE_TOTALS,
   TREEMAP_ID,
@@ -23,6 +28,7 @@ import {
   textLines,
   legendLayout,
   niceScale,
+  rankColumnRight,
   pieLabelOffsets,
   treemapCellPresentation,
   treemapGroupFontSize,
@@ -672,35 +678,9 @@ const setNumericAttribute = (parent, name, value) => {
   node.setAttribute('val', String(Number(Number(value).toPrecision(12))));
 };
 
-// Доля области построения под подпись за краем полосы — копия labelReserve
-// из SheetChart.jsx: у графика ресурсов справа стоит колонка мест, и без
-// запаса «83,0%» у ЮАР наезжало на «1-е».
-const labelReserve = (doc, data, box) => {
-  if (!box) return 0.2;
-  const longestName = (data.categories || []).reduce(
-    (max, name) => Math.max(max, String(name).length), 0
-  );
-  const categoryWidth = Math.min(box[2] * 0.45, GLYPH_WIDTH * 9.33 * longestName + 10);
-  const plotWidth = box[2] - categoryWidth - RESOURCE_PLOT.right;
-  if (plotWidth <= 0) return 0.2;
-
-  const formatCode = doc.getElementsByTagNameNS(NS.c, 'valAx')[0]
-    ?.getElementsByTagNameNS(NS.c, 'numFmt')[0]?.getAttribute('formatCode') || '';
-  const size = doc.getElementsByTagNameNS(NS.c, 'dLbls')[0]
-    ?.getElementsByTagNameNS(NS.a, 'defRPr')[0]?.getAttribute('sz');
-  const fontPx = size ? Number(size) / PX_PER_FONT_UNIT : 8;
-  const longest = (data.series || []).reduce((max, series) => Math.max(
-    max,
-    ...(series.values || [])
-      .filter((value) => value !== null && value !== undefined)
-      .map((value) => labelWidth(value, formatCode, fontPx))
-  ), 0);
-  return Math.min((longest + 6) / plotWidth, 0.4);
-};
 
 // Рамка области построения у графика ресурсов: слева подписи, справа —
 // колонка мест. Без неё PowerPoint растягивает полосы на всю ширину блока.
-const RESOURCE_PLOT_LEFT = 0.24;
 
 const setResourcePlotArea = (doc, box) => {
   const plot = doc.getElementsByTagNameNS(NS.c, 'plotArea')[0];
@@ -733,11 +713,7 @@ const setValueAxisScale = (doc, data, box) => {
   const values = chartScaleValues(doc, data);
   // подписи за краем горизонтальной полосы просят запас шкалы —
   // правило то же, что в веб-отрисовке
-  const barDir = doc.getElementsByTagNameNS(NS.c, 'barDir')[0]?.getAttribute('val');
   const grouping = doc.getElementsByTagNameNS(NS.c, 'grouping')[0]?.getAttribute('val');
-  const outsideLabels = barDir === 'bar' && grouping !== 'stacked'
-    && Array.from(doc.getElementsByTagNameNS(NS.c, 'dLblPos'))
-      .some((node) => node.getAttribute('val') === 'outEnd');
   Array.from(doc.getElementsByTagNameNS(NS.c, 'valAx')).forEach((axis) => {
     const scaling = child(axis, NS.c, 'scaling');
     if (!scaling) return;
@@ -748,8 +724,14 @@ const setValueAxisScale = (doc, data, box) => {
     const scale = niceScale(values, {
       valMin: percent ? 0 : numericAttribute(scaling, 'min'),
       valMax: percent ? 1 : numericAttribute(scaling, 'max'),
-      valUnit: numericAttribute(axis, 'majorUnit'),
-    }, outsideLabels ? labelReserve(doc, data, box) : false);
+      // шаг оси страна может задать сама: у торговли с Россией суммы разного
+      // порядка, и шаблонный шаг давал то десяток делений, то одно
+      valUnit: data.valUnit ?? numericAttribute(axis, 'majorUnit'),
+      // потолок шкалы: доля мировой добычи не бывает больше 100%
+      valCeiling: data.valCeiling,
+      // запас до конца оси в долях деления (у ресурсов — половина)
+      valHeadroom: data.valHeadroom,
+    });
     if (!scale) return;
 
     setNumericAttribute(scaling, 'min', scale.min);
@@ -867,7 +849,10 @@ const syncDataLabels = (doc, seriesNodes, data) => {
       ?.textContent;
     setLabelFormat(
       labels,
-      seriesFormat && seriesFormat !== 'General' ? seriesFormat : axisFormat
+      // формат подписей страна может задать сама: у мелких долей шаблонные
+      // десятые давали бы «0,0%» на каждой полосе
+      data.labelNumFmt
+        || (seriesFormat && seriesFormat !== 'General' ? seriesFormat : axisFormat)
     );
 
     // Одинаковые значения гасятся только у линий: там подписи стоят в одной
@@ -1561,6 +1546,11 @@ const walk = (nodes, prefix, seen, content, onChart, onImage, onHyperlink) => {
       if (noWrapPr) noWrapPr.setAttribute('wrap', 'none');
     }
 
+    // шапка колонки мест едет влево вместе с числами
+    if (id === RESOURCE_RANK_TITLE_ID && content.charts?.[RESOURCE_CHART_ID]) {
+      pinToAxis(node, content.charts[RESOURCE_CHART_ID]);
+    }
+
     const alignTo = ALIGN_TOP_TO.find((item) => item.id === id);
     if (alignTo) {
       const anchorBox = elementBox(alignTo.target);
@@ -1582,8 +1572,8 @@ const walk = (nodes, prefix, seen, content, onChart, onImage, onHyperlink) => {
         }
         const rankIndex = RESOURCE_RANK_IDS.indexOf(id);
         if (rankIndex !== -1) {
-          const rows = content.charts?.[RESOURCE_CHART_ID]?.categories?.length || 0;
-          alignResourceRank(node, rankIndex, rows);
+          const resources = content.charts?.[RESOURCE_CHART_ID];
+          alignResourceRank(node, rankIndex, resources?.categories?.length || 0, resources);
         }
         const totals = TRADE_TOTALS.find((item) => item.totals === id);
         if (totals) {
@@ -1592,7 +1582,7 @@ const walk = (nodes, prefix, seen, content, onChart, onImage, onHyperlink) => {
           );
         }
         const below = TEXT_BELOW.find((item) => item.id === id);
-        if (below) pushBelow(node, below.after, content);
+        if (below) pushBelow(node, below.after, content, below.limit);
         const column = COLUMN_TOTALS.find((item) => item.id === id);
         if (column) {
           alignColumnTotal(
@@ -1606,6 +1596,13 @@ const walk = (nodes, prefix, seen, content, onChart, onImage, onHyperlink) => {
       const blip = node.getElementsByTagNameNS(NS.a, 'blip')[0];
       const rId = blip?.getAttributeNS(NS.r, 'embed');
       if (rId) onImage(rId, imageData);
+
+      // картинка страны приходит уже кадрированной — обрезка шаблона снимается,
+      // иначе PowerPoint покажет её кусок (srcRect подогнан под Мадагаскар)
+      if (imageData.crop === null) {
+        const srcRect = node.getElementsByTagNameNS(NS.a, 'srcRect')[0];
+        if (srcRect) srcRect.parentNode.removeChild(srcRect);
+      }
     }
 
     if (chartData && tag === 'graphicFrame') {
@@ -1633,6 +1630,21 @@ const elementBox = (id) => layout.sheets
 
 const RESOURCE_CHART_BOX = elementBox(RESOURCE_CHART_ID);
 
+// Формат и кегль подписей полос в блоке «Ресурсы»: у данных страны их нет,
+// а формат делений оси («5%») для оценки ширины «4,9%» не годится.
+const RESOURCE_LABEL = (() => {
+  const chart = layout.sheets
+    .flatMap((sheet) => sheet.elements)
+    .find((element) => element.id === RESOURCE_CHART_ID)?.chart;
+  const labels = (chart?.series || [])
+    .map((series) => series.labels)
+    .find(Boolean);
+  return {
+    format: labels?.numFmt || chart?.axis?.valFormat || null,
+    font: labels?.font?.sz || 8,
+  };
+})();
+
 // Ручная рамка области построения из макета (доли рамки графика).
 const chartPlot = (id) => layout.sheets
   .flatMap((sheet) => sheet.elements)
@@ -1644,7 +1656,7 @@ const chartAxis = (id) => layout.sheets
 
 // Ставит надпись места напротив своей полосы: строки делят область
 // построения на равные полосы. Формула общая с веб-версией и fill_template.
-const alignResourceRank = (node, index, rows) => {
+const alignResourceRank = (node, index, rows, chart) => {
   if (!RESOURCE_CHART_BOX || !rows || index >= rows) return;
   const spPr = child(node, NS.p, 'spPr');
   const xfrm = spPr && child(spPr, NS.a, 'xfrm');
@@ -1656,11 +1668,44 @@ const alignResourceRank = (node, index, rows) => {
   const centerPx = chartY + RESOURCE_PLOT.top + band * (index + 0.5);
   const height = Number(ext.getAttribute('cy'));
   off.setAttribute('y', String(Math.round(centerPx * EMU_PER_PX - height / 2)));
+  pinToAxis(node, chart);
+};
+
+// Колонка мест стоит над осью X: правый край текста упирается в её конец.
+// Текст в шаблоне выровнен по левому краю рамки — прижимаем вправо, иначе
+// у страны с однозначными местами колонка уезжает от оси.
+const pinToAxis = (node, chart) => {
+  if (!RESOURCE_CHART_BOX) return;
+  const spPr = child(node, NS.p, 'spPr');
+  const xfrm = spPr && child(spPr, NS.a, 'xfrm');
+  const off = xfrm && child(xfrm, NS.a, 'off');
+  const ext = xfrm && child(xfrm, NS.a, 'ext');
+  if (!off || !ext) return;
+  const [chartX, , chartW] = RESOURCE_CHART_BOX;
+  const textRight = rankColumnRight(chart, RESOURCE_CHART_BOX, {
+    plotRight: RESOURCE_PLOT.right,
+    plotLeft: RESOURCE_PLOT_LEFT,
+    gap: RESOURCE_RANK_GAP,
+    minGap: RESOURCE_RANK_MIN_GAP,
+    labelFont: RESOURCE_LABEL.font,
+    labelFormat: chart.labelNumFmt || RESOURCE_LABEL.format,
+  });
+  const rightPx = (textRight ?? chartX + chartW - RESOURCE_PLOT.right) + RESOURCE_RANK_PAD;
+  off.setAttribute('x', String(Math.round(rightPx * EMU_PER_PX - Number(ext.getAttribute('cx')))));
+
+  Array.from(node.getElementsByTagNameNS(NS.a, 'p')).forEach((paragraph) => {
+    let props = child(paragraph, NS.a, 'pPr');
+    if (!props) {
+      props = paragraph.ownerDocument.createElementNS(NS.a, 'a:pPr');
+      paragraph.insertBefore(props, paragraph.firstChild);
+    }
+    props.setAttribute('algn', 'r');
+  });
 };
 
 // Подпись опускается под заголовок, если тот занял больше одной строки:
 // в шаблоне блоки стоят впритык под однострочный заголовок Мадагаскара.
-const pushBelow = (node, anchorId, content) => {
+const pushBelow = (node, anchorId, content, limitId) => {
   const box = elementBox(anchorId);
   const element = layout.sheets
     .flatMap((sheet) => sheet.elements)
@@ -1680,9 +1725,20 @@ const pushBelow = (node, anchorId, content) => {
   const spPr = child(node, NS.p, 'spPr');
   const xfrm = spPr && child(spPr, NS.a, 'xfrm');
   const off = xfrm && child(xfrm, NS.a, 'off');
+  const ext = xfrm && child(xfrm, NS.a, 'ext');
   if (!off) return;
   const lines = textLines(text, box[2], run.sz, run.b);
-  const shift = (lines - 1) * (run.sz || 0) * 1.2;
+  let shift = (lines - 1) * (run.sz || 0) * 1.2;
+
+  // ниже верхней границы области построения подпись не опускается:
+  // иначе она ложится на столбцы соседнего графика
+  const limitBox = limitId && elementBox(limitId);
+  const limitPlot = limitId && chartPlot(limitId);
+  if (limitBox && limitPlot && ext) {
+    const top = limitBox[1] + (limitPlot.y || 0) * limitBox[3];
+    const bottom = (Number(off.getAttribute('y')) + Number(ext.getAttribute('cy'))) / EMU_PER_PX;
+    shift = Math.max(Math.min(shift, top - bottom), 0);
+  }
   off.setAttribute('y', String(Math.round(Number(off.getAttribute('y')) + shift * EMU_PER_PX)));
 };
 

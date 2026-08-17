@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import SheetElement from '../SheetElement/SheetElement';
 import { useSheet } from '../../contexts/SheetContext';
 import { applyContent, blankElement, hasContentFor } from '../../utils/content';
-import { columnTop, textLines } from '../../utils/sheetChart';
+import { columnTop, rankColumnRight, textLines } from '../../utils/sheetChart';
 import {
   RESOURCE_CHART_ID,
   ALIGN_TOP_TO,
@@ -12,8 +12,13 @@ import {
   PIE_CENTER_LABELS,
   NO_WRAP_IDS,
   RESOURCE_PLOT,
+  RESOURCE_PLOT_LEFT,
   TRADE_TOTALS,
   RESOURCE_RANK_IDS,
+  RESOURCE_RANK_GAP,
+  RESOURCE_RANK_MIN_GAP,
+  RESOURCE_RANK_PAD,
+  RESOURCE_RANK_TITLE_ID,
   TEMPLATE_COUNTRY,
   TREEMAP_ID,
   TREEMAP_LEGACY_OVERLAYS,
@@ -38,15 +43,41 @@ const alignResourceRanks = (elements) => {
     plotInsets: RESOURCE_PLOT,
   };
 
-  const [, chartY, , chartH] = chart.box;
+  const [chartX, chartY, chartW, chartH] = chart.box;
   const band = (chartH - RESOURCE_PLOT.top - RESOURCE_PLOT.bottom) / rows;
 
+  // Колонка мест стоит над осью X: правый край текста упирается в её конец.
+  // Место под неё освобождает шкала — максимум оси всегда дальше полос.
+  const textRight = rankColumnRight(chart.chart, chart.box, {
+    plotRight: RESOURCE_PLOT.right,
+    plotLeft: RESOURCE_PLOT_LEFT,
+    gap: RESOURCE_RANK_GAP,
+    minGap: RESOURCE_RANK_MIN_GAP,
+    labelFont: chart.chart.series?.[0]?.labels?.font?.sz || 8,
+  });
+  const rankRight = (textRight ?? chartX + chartW - RESOURCE_PLOT.right) + RESOURCE_RANK_PAD;
+  // текст в шаблоне прижат влево — прижимаем вправо, иначе у страны
+  // с однозначными местами колонка уезжает от оси
+  const alignRight = (text) => (text?.paragraphs ? {
+    ...text,
+    paragraphs: text.paragraphs.map((paragraph) => ({ ...paragraph, align: 'right' })),
+  } : text);
+
   return elements.map((element) => {
+    // шапка колонки прижимается к оси, но по вертикали не двигается
+    if (element.id === RESOURCE_RANK_TITLE_ID) {
+      const [, y, w, h] = element.box;
+      return { ...element, box: [rankRight - w, y, w, h], text: alignRight(element.text) };
+    }
     const index = RESOURCE_RANK_IDS.indexOf(element.id);
     if (index === -1 || index >= rows) return element;
     const center = chartY + RESOURCE_PLOT.top + band * (index + 0.5);
-    const [x, , w, h] = element.box;
-    return { ...element, box: [x, center - h / 2, w, h] };
+    const [, , w, h] = element.box;
+    return {
+      ...element,
+      box: [rankRight - w, center - h / 2, w, h],
+      text: alignRight(element.text),
+    };
   });
 };
 
@@ -153,7 +184,7 @@ const alignColumnTotals = (elements) => {
 const pushBelow = (elements) => {
   const byId = new Map(elements.map((element) => [element.id, element]));
 
-  TEXT_BELOW.forEach(({ id, after }) => {
+  TEXT_BELOW.forEach(({ id, after, limit }) => {
     const element = byId.get(id);
     const anchor = byId.get(after);
     const run = anchor?.text?.paragraphs?.[0]?.runs?.[0];
@@ -169,7 +200,16 @@ const pushBelow = (elements) => {
     if (lines < 2) return;
 
     const [x, y, w, h] = element.box;
-    const shift = (lines - 1) * (run.sz || 0) * 1.2;
+    let shift = (lines - 1) * (run.sz || 0) * 1.2;
+
+    // ниже верхней границы области построения подпись не опускается:
+    // иначе она ложится на столбцы соседнего графика
+    const chart = limit && byId.get(limit);
+    const plot = chart?.chart?.plot;
+    if (plot) {
+      const top = chart.box[1] + plot.y * chart.box[3];
+      shift = Math.max(Math.min(shift, top - (y + h)), 0);
+    }
     element.box = [x, y + shift, w, h];
   });
 

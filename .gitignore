@@ -1,11 +1,12 @@
-/node_modules
-/build
-/.pnp
-.pnp.js
+# зависимости и сборка
+node_modules/
+build/
 
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-
+# служебное
+__pycache__/
+*.pyc
 .DS_Store
+Thumbs.db
+
+# временные файлы PowerPoint и Excel
 ~$*

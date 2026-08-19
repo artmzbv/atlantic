@@ -858,6 +858,18 @@ const syncDataLabels = (doc, seriesNodes, data) => {
       return;
     }
 
+    // Точечные правки подписей из данных страны: у стека дорог сегмент
+    // мельче порога остаётся без подписи. Правки шаблона снимаются целиком —
+    // они были расставлены под цифры Мадагаскара. Правило то же, что в
+    // content.js и fill_template.py.
+    const manualPoints = data.series?.[seriesIndex]?.labels?.points;
+    if (manualPoints !== undefined) {
+      children(labels, NS.c, 'dLbl').forEach((label) => labels.removeChild(label));
+      Object.entries(manualPoints || {}).forEach(([index, point]) => {
+        if (point?.delete) upsertLabelDelete(labels, Number(index));
+      });
+    }
+
     const seriesFormat = ser
       .getElementsByTagNameNS(NS.c, 'numCache')[0]
       ?.getElementsByTagNameNS(NS.c, 'formatCode')[0]

@@ -809,18 +809,24 @@ const SheetChart = ({ chart, width, height, inset = 0 }) => {
           // подписи быть не должно, иначе на разрыве рисуется ноль
           if (value === null || value === undefined) return null;
 
+          // recharts отдаёт индекс отображаемой строки, а категории,
+          // точечные правки и шрифты подписей нумеруются по порядку данных.
+          // У горизонтальных полос строки развёрнуты (категории идут снизу
+          // вверх, как в PowerPoint), поэтому индекс возвращается к данным.
+          const dataIndex = horizontal ? rows.length - 1 - index : index;
+
           const lines = labelText({
             // формат подписи не задан — берётся формат оси, как в PowerPoint
             labels: {
               ...series.labels,
               numFmt: series.labels.numFmt || labelFormat(series),
             },
-            category: chart.categories?.[index],
+            category: chart.categories?.[dataIndex],
             // «единицы отображения» делят и подписи точек: в блоке
             // населения ось подписана миллионами, данные лежат тысячами
             value: series.kind === 'line' ? value : value / dispUnit,
             seriesName: series.name,
-            index,
+            index: dataIndex,
           });
           if (!lines) return null;
 
@@ -840,7 +846,7 @@ const SheetChart = ({ chart, width, height, inset = 0 }) => {
             );
           }
 
-          const { dx, dy } = labelOffset(series.labels, index, width, height);
+          const { dx, dy } = labelOffset(series.labels, dataIndex, width, height);
           const inside = series.labels.position === 'ctr'
             || series.labels.position === 'inEnd'
             || isStacked;
@@ -865,7 +871,7 @@ const SheetChart = ({ chart, width, height, inset = 0 }) => {
               x={cx}
               y={cy}
               lines={lines}
-              font={series.labels.points?.[index]?.font || series.labels.font}
+              font={series.labels.points?.[dataIndex]?.font || series.labels.font}
               anchor={horizontal && !inside ? 'start' : 'middle'}
             />
           );

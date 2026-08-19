@@ -1632,6 +1632,19 @@ def _sync_data_labels(root, series_nodes, data):
                 labels.remove(label)
             continue
 
+        # Точечные правки подписей из данных страны: у стека дорог сегмент
+        # мельче порога остаётся без подписи. Правки шаблона снимаются
+        # целиком — они были расставлены под цифры Мадагаскара. Правило то
+        # же, что в content.js и exportPptx.js.
+        manual_points = (data_series[series_index].get('labels') or {}) \
+            .get('points') if series_index < len(data_series) else None
+        if manual_points is not None:
+            for label in labels.findall(f'{{{C}}}dLbl'):
+                labels.remove(label)
+            for index, point in manual_points.items():
+                if (point or {}).get('delete'):
+                    _upsert_label_delete(labels, int(index))
+
         series_format = ser.findtext(
             f'.//{{{C}}}val/{{{C}}}numRef/'
             f'{{{C}}}numCache/{{{C}}}formatCode'

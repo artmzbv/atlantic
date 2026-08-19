@@ -1,29 +1,25 @@
 """Карты инфраструктуры стран Африки → статические ресурсы дашборда.
 
 Исходники лежат в папке ``africa_infra`` — SVG, названные по-английски.
-Холст у них общий (ландшафт 3507×2480), страна на нём нарисована белым,
-соседи серым, море голубым. Рамка блока «Логистика и инфраструктура»
-на листе портретная, поэтому карту нельзя просто вписать: у Мадагаскара
-остров стал бы вдвое мельче, чем в шаблоне.
-
-Поэтому кадр считается по стране: находим её силуэт (самые крупные белые
-области), добавляем поле и расширяем кадр до пропорций рамки. Кадр, который
-не помещается на холст (широкие страны вроде Алжира), дополняется
-прозрачными полями — страна всегда видна целиком и всегда крупно.
+Каждый файл уже снят по своей стране: холст (ландшафт 3507×2480) — это
+и есть готовый кадр, включая архипелаги вроде Сейшел, где страна — точки
+в океане. Поэтому карта не перекраивается: она вписывается в рамку блока
+целиком, без искажений, а разницу пропорций (рамка портретная, холст
+ландшафтный) закрывают прозрачные поля сверху и снизу — PNG собирается
+ровно в пропорциях рамки, и PowerPoint растягивает его без деформации.
 
 Растеризует headless Chrome: он единственный на машине умеет SVG.
 
 Запуск:
-    python scripts/import_infra.py
+    python scripts/import_infra.py            # все страны
+    python scripts/import_infra.py KEN MDG    # только эти
 """
 import json
 import os
-import shutil
 import subprocess
 import sys
 import tempfile
 
-import numpy as np
 from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -48,10 +44,7 @@ CHROME_PATHS = (
     os.path.expandvars(r'%LOCALAPPDATA%\Google\Chrome\Application\chrome.exe'),
 )
 
-PREVIEW_WIDTH = 700    # рендер для поиска силуэта страны
 OUTPUT_WIDTH = 1220    # итоговая ширина PNG — втрое больше рамки листа
-MARGIN = 0.06          # поле вокруг страны, доля большей стороны кадра
-MIN_PART = 0.08        # часть страны меньше этой доли силуэта — не остров, а иконка
 
 
 def chrome_path():
@@ -116,192 +109,67 @@ def shoot(chrome, page_html, png_path, width, height):
         ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
 
-def page_source(svg_path, width, height, crop=None):
-    """HTML-обёртка: без кадра — карта целиком, с кадром — его кусок."""
+def page_source(svg_path, width, height):
+    """HTML-обёртка: карта целиком в заданный размер."""
     url = 'file:///' + os.path.abspath(svg_path).replace('\\', '/')
-    if crop is None:
-        return (
-            '<!doctype html><meta charset="utf-8">'
-            '<style>html,body{margin:0;padding:0;background:transparent}'
-            f'img{{display:block;width:{width}px;height:{height}px}}</style>'
-            f'<img src="{url}">'
-        )
-
-    x, y, w, h = crop
-    scale_w = width / w
-    scale_h = height / h
     return (
         '<!doctype html><meta charset="utf-8">'
         '<style>html,body{margin:0;padding:0;background:transparent}'
-        f'.v{{position:relative;width:{width}px;height:{height}px;overflow:hidden}}'
-        'img{position:absolute}</style>'
-        f'<div class="v"><img src="{url}" style="width:{scale_w:.3f}px;'
-        f'height:{scale_h:.3f}px;left:{-x * scale_w:.3f}px;'
-        f'top:{-y * scale_h:.3f}px"></div>'
+        f'img{{display:block;width:{width}px;height:{height}px}}</style>'
+        f'<img src="{url}">'
     )
 
 
-def clear_outside(png_path, crop):
-    """Поля за краем холста — прозрачные, а не белые.
+def pad_to_frame(png_path, frame_ratio_value):
+    """Дополнить карту прозрачными полями до пропорций рамки блока.
 
-    Кадр широкой страны (Алжир, Мали) выше холста, и Chrome дорисовывает
-    недостающее белым: на сером листе получилась бы заметная плашка.
+    Холст исходников ландшафтный, рамка на листе портретная. Карта
+    вписывается целиком и без искажений, а разницу закрывают равные
+    прозрачные поля сверху и снизу: PNG выходит ровно в пропорциях рамки,
+    и PowerPoint растягивает его в неё один к одному.
     """
-    if crop is None:
-        return
-    x, y, w, h = crop
     image = Image.open(png_path).convert('RGBA')
     width, height = image.size
-    left = round(max(0.0, -x) / w * width)
-    right = width - round(max(0.0, (x + w) - 1) / w * width)
-    top = round(max(0.0, -y) / h * height)
-    bottom = height - round(max(0.0, (y + h) - 1) / h * height)
-    if (left, top, right, bottom) == (0, 0, width, height):
+    target_h = round(width / frame_ratio_value)
+    if target_h <= height:
         return
-
-    pixels = np.asarray(image).copy()
-    mask = np.zeros((height, width), dtype=bool)
-    mask[top:bottom, left:right] = True
-    pixels[..., 3] = np.where(mask, pixels[..., 3], 0)
-    Image.fromarray(pixels).save(png_path)
-
-
-def country_bounds(png_path):
-    """Силуэт страны на превью: белые области, кроме мелких значков.
-
-    Возвращает рамку в долях холста. Крупные острова считаются страной,
-    белые кружки портов и аэропортов — нет.
-    """
-    image = np.asarray(Image.open(png_path).convert('RGB')).astype(np.int16)
-    white = (image > 250).all(axis=2)
-    if not white.any():
-        return None
-
-    # разметка связных областей: обход в ширину по маске
-    height, width = white.shape
-    labels = np.zeros(white.shape, dtype=np.int32)
-    areas = []
-    boxes = []
-    stack = []
-    current = 0
-    for start_y in range(height):
-        row = white[start_y]
-        for start_x in range(width):
-            if not row[start_x] or labels[start_y, start_x]:
-                continue
-            current += 1
-            area = 0
-            min_x = max_x = start_x
-            min_y = max_y = start_y
-            labels[start_y, start_x] = current
-            stack.append((start_y, start_x))
-            while stack:
-                py, px = stack.pop()
-                area += 1
-                if px < min_x:
-                    min_x = px
-                if px > max_x:
-                    max_x = px
-                if py < min_y:
-                    min_y = py
-                if py > max_y:
-                    max_y = py
-                for ny, nx in ((py - 1, px), (py + 1, px), (py, px - 1), (py, px + 1)):
-                    if 0 <= ny < height and 0 <= nx < width \
-                            and white[ny, nx] and not labels[ny, nx]:
-                        labels[ny, nx] = current
-                        stack.append((ny, nx))
-            areas.append(area)
-            boxes.append((min_x, min_y, max_x, max_y))
-
-    if not areas:
-        return None
-
-    limit = max(areas) * MIN_PART
-    parts = [box for box, area in zip(boxes, areas) if area >= limit]
-    min_x = min(box[0] for box in parts)
-    min_y = min(box[1] for box in parts)
-    max_x = max(box[2] for box in parts)
-    max_y = max(box[3] for box in parts)
-    return (
-        min_x / width,
-        min_y / height,
-        (max_x + 1 - min_x) / width,
-        (max_y + 1 - min_y) / height,
-    )
-
-
-def crop_box(bounds, canvas_ratio, target_ratio):
-    """Кадр вокруг страны с пропорциями рамки блока (в долях холста)."""
-    x, y, w, h = bounds
-    # доли переводим в единицы, где холст квадратный, — иначе пропорции врут
-    w *= canvas_ratio
-    x *= canvas_ratio
-
-    side_w = max(w, h * target_ratio) * (1 + MARGIN)
-    side_h = side_w / target_ratio
-    center_x = x + w / 2
-    center_y = y + h / 2
-
-    left = center_x - side_w / 2
-    top = center_y - side_h / 2
-    # кадр не выходит за холст, пока помещается: иначе — прозрачные поля
-    if side_w <= canvas_ratio:
-        left = min(max(left, 0), canvas_ratio - side_w)
-    if side_h <= 1:
-        top = min(max(top, 0), 1 - side_h)
-
-    return left / canvas_ratio, top, side_w / canvas_ratio, side_h
+    sheet = Image.new('RGBA', (width, target_h), (0, 0, 0, 0))
+    sheet.paste(image, (0, (target_h - height) // 2))
+    sheet.save(png_path)
 
 
 def main():
     chrome = chrome_path()
     ratio = frame_ratio()
-    height = round(OUTPUT_WIDTH / ratio)
 
     with open(COUNTRIES, encoding='utf-8') as stream:
         countries = json.load(stream)
 
-    # коды стран в аргументах — пересобрать только их (удобно при отладке кадра)
+    # коды стран в аргументах — пересобрать только их
     only = {code.upper() for code in sys.argv[1:]}
     if only:
         countries = [item for item in countries if item['code'] in only]
 
     os.makedirs(OUTPUT, exist_ok=True)
-    work = tempfile.mkdtemp(prefix='infra-')
     done = []
     missing = []
 
-    try:
-        for country in countries:
-            filename = source_file(country)
-            if filename is None:
-                missing.append(f"{country['code']} — {country['name']}")
-                continue
+    for country in countries:
+        filename = source_file(country)
+        if filename is None:
+            missing.append(f"{country['code']} — {country['name']}")
+            continue
 
-            svg = os.path.join(SOURCE, filename)
-            canvas_w, canvas_h = svg_size(svg)
-            canvas_ratio = canvas_w / canvas_h
+        svg = os.path.join(SOURCE, filename)
+        canvas_w, canvas_h = svg_size(svg)
+        height = round(OUTPUT_WIDTH / (canvas_w / canvas_h))
 
-            preview = os.path.join(work, f"{country['code']}-preview.png")
-            preview_h = round(PREVIEW_WIDTH / canvas_ratio)
-            shoot(chrome, page_source(svg, PREVIEW_WIDTH, preview_h),
-                  preview, PREVIEW_WIDTH, preview_h)
-
-            bounds = country_bounds(preview)
-            crop = crop_box(bounds, canvas_ratio, ratio) if bounds else None
-
-            target = os.path.join(OUTPUT, f"{country['code']}.png")
-            shoot(chrome, page_source(svg, OUTPUT_WIDTH, height, crop),
-                  target, OUTPUT_WIDTH, height)
-            clear_outside(target, crop)
-            done.append((country['code'], filename))
-            note = ''
-            if crop and (crop[1] < -0.001 or crop[1] + crop[3] > 1.001):
-                note = ' — страна шире кадра, сверху и снизу поля'
-            print(f"{country['code']}: {filename}{note}", flush=True)
-    finally:
-        shutil.rmtree(work, ignore_errors=True)
+        target = os.path.join(OUTPUT, f"{country['code']}.png")
+        shoot(chrome, page_source(svg, OUTPUT_WIDTH, height),
+              target, OUTPUT_WIDTH, height)
+        pad_to_frame(target, ratio)
+        done.append(country['code'])
+        print(f"{country['code']}: {filename}", flush=True)
 
     print(f'\nготово: {len(done)} карт → {OUTPUT}')
     if missing:

@@ -895,6 +895,29 @@ DIGITAL_YEARS = {
 }
 
 
+# Подраздел «Автодороги»: стек «с твёрдым покрытием / без» по типам дорог.
+# Колонки data.xlsx названы по-русски, доли пары в сумме дают единицу.
+# Категории идут снизу вверх, как в шаблоне, и их всегда четыре: справа
+# от графика стоит колонка «длина, км» с выносками, расставленными руками
+# под четыре строки, поэтому тип дороги без данных (у островных стран нет
+# магистралей) остаётся пустой строкой, а не выпадает из стека.
+ROADS_CHART_ID = 'p2-Диаграмма 3590'
+ROADS_TYPES = ['Прочие дороги', 'Региональные дороги',
+               'Национальные дороги', 'Магистрали']
+ROADS_UNPAVED_SUFFIX = '_без твердого покрытия'
+# Подпись сегмента остаётся, только когда доля больше порога: у Мадагаскара
+# «2%» на «Прочих дорогах» в шаблоне снята той же точечной правкой.
+ROADS_LABEL_MIN = 0.07
+# Колонка «длина, км»: значения сверху вниз — от магистралей к прочим.
+ROADS_KM_SUFFIX = '_км'
+ROADS_KM_IDS = {
+    'p2-TextBox 47': 'Магистрали',
+    'p2-TextBox 51': 'Национальные дороги',
+    'p2-TextBox 53': 'Региональные дороги',
+    'p2-TextBox 60': 'Прочие дороги',
+}
+
+
 # Показатель шапки: колонка data.xlsx, множитель до единиц шаблона,
 # правило точности, суффикс. Множитель нужен там, где единицы расходятся:
 # ВВП на душу лежит в долларах, а подписан «тыс. долл./чел.».
@@ -1890,6 +1913,70 @@ def build_energy(record, runs):
     return text
 
 
+def build_roads(record):
+    """Стек «Автодороги»: доли покрытия по типам дорог, пары в сумме — 1.
+
+    Ряды шаблона не переименовываются и не перекрашиваются: подставляются
+    только значения, поэтому цвета и подписи легенды остаются исходными.
+    Подписи сегментов расставляются по правилу порога: доля не больше
+    ROADS_LABEL_MIN с полосы снимается — точечно, как в шаблоне.
+    Тип дороги без данных не упоминается вовсе: его строка пустеет
+    целиком — без имени на оси, полос и подписей, — но остаётся в сетке,
+    чтобы остальные строки не съехали с колонки «длина, км».
+    """
+    categories = []
+    paved = []
+    unpaved = []
+    hidden = {}
+    has_data = False
+    for index, name in enumerate(ROADS_TYPES):
+        raw_paved = record.get(name)
+        raw_unpaved = record.get(name + ROADS_UNPAVED_SUFFIX)
+        try:
+            value_paved = float(raw_paved)
+            value_unpaved = float(raw_unpaved)
+        except (TypeError, ValueError):
+            value_paved = value_unpaved = None
+        if is_missing(raw_paved) or is_missing(raw_unpaved):
+            value_paved = value_unpaved = None
+        categories.append(name if value_paved is not None else '')
+        paved.append(value_paved)
+        unpaved.append(value_unpaved)
+        if value_paved is None or value_paved <= ROADS_LABEL_MIN:
+            hidden[str(index)] = {'delete': True}
+        if value_paved is not None:
+            has_data = True
+
+    if not has_data:
+        return None
+    return {
+        'categories': categories,
+        'series': [
+            {'values': paved, 'labels': {'points': hidden}},
+            {'values': unpaved},
+        ],
+    }
+
+
+def build_roads_km(record):
+    """Колонка «длина, км» напротив строк стека: целые километры.
+
+    Тип дороги без данных не упоминается: его строка в колонке пустеет
+    вместе со строкой стека, а не показывает прочерк.
+    """
+    text = {}
+    for ident, name in ROADS_KM_IDS.items():
+        raw = record.get(name + ROADS_KM_SUFFIX)
+        if is_missing(raw):
+            text[ident] = [['']]
+            continue
+        try:
+            text[ident] = [[f'{round(float(raw)):,}'.replace(',', ' ')]]
+        except (TypeError, ValueError):
+            text[ident] = [['']]
+    return text
+
+
 def build_digital(record, runs):
     """Плитка блока «Цифровая экономика»: показатель, место в рейтинге, год."""
     text = {}
@@ -2710,6 +2797,13 @@ def main():
             charts[GENERATION_CHART_ID] = generation
         else:
             charts.pop(GENERATION_CHART_ID, None)
+
+        roads = build_roads(record or {})
+        if roads:
+            charts[ROADS_CHART_ID] = roads
+        else:
+            charts.pop(ROADS_CHART_ID, None)
+        text.update(build_roads_km(record or {}))
         for ident in (INTRO_TITLE_ID, INTRO_TEXT_ID):
             text.pop(ident, None)
         text.update(build_intro(record or {}, country['name']))

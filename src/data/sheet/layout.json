@@ -10076,7 +10076,7 @@
       321.23,
       945.08,
       196.21,
-      61.39
+      35.54
      ],
      "kind": "text",
      "geom": "rect",
@@ -10086,27 +10086,7 @@
         "align": "left",
         "runs": [
          {
-          "t": "детей 10 лет без ",
-          "sz": 10.67,
-          "b": false,
-          "i": false,
-          "u": false,
-          "color": "#000000",
-          "font": "Arial",
-          "spc": null
-         },
-         {
-          "t": "\t",
-          "sz": 10.67,
-          "b": false,
-          "i": false,
-          "u": false,
-          "color": "#000000",
-          "font": "Arial",
-          "spc": null
-         },
-         {
-          "t": "минимальных ",
+          "t": "детей 10 лет без минимальных ",
           "sz": 10.67,
           "b": false,
           "i": false,
@@ -10158,8 +10138,8 @@
      "name": "TextBox 3684",
      "box": [
       321.29,
-      976.94,
-      206.0,
+      974.15,
+      218.78,
       61.39
      ],
      "kind": "text",
@@ -12406,9 +12386,9 @@
      "id": "p2-TextBox 27",
      "name": "TextBox 27",
      "box": [
-      767.14,
+      799.24,
       93.54,
-      140.68,
+      146.3,
       24.23
      ],
      "kind": "text",
@@ -12419,7 +12399,7 @@
         "align": "left",
         "runs": [
          {
-          "t": "Ж/д",
+          "t": "Железные дороги",
           "sz": 12.0,
           "b": true,
           "i": false,
@@ -12432,51 +12412,6 @@
         "lineSpacing": null,
         "spaceBefore": 0,
         "spaceAfter": 0,
-        "bullet": null,
-        "marginLeft": 0
-       }
-      ],
-      "anchor": "flex-start",
-      "pad": [
-       9.6,
-       4.8,
-       9.6,
-       4.8
-      ],
-      "wrap": true
-     },
-     "structural": true
-    },
-    {
-     "id": "p2-TextBox 47",
-     "name": "TextBox 47",
-     "box": [
-      518.25,
-      321.67,
-      78.25,
-      25.85
-     ],
-     "kind": "text",
-     "geom": "rect",
-     "text": {
-      "paragraphs": [
-       {
-        "align": "left",
-        "runs": [
-         {
-          "t": "Порты",
-          "sz": 13.33,
-          "b": true,
-          "i": false,
-          "u": false,
-          "color": "#000000",
-          "font": "Arial",
-          "spc": null
-         }
-        ],
-        "lineSpacing": null,
-        "spaceBefore": 0,
-        "spaceAfter": 5.3,
         "bullet": null,
         "marginLeft": 0
        }
@@ -12931,10 +12866,10 @@
      "id": "p2-TextBox 42",
      "name": "TextBox 42",
      "box": [
-      518.25,
+      482.14,
       93.54,
-      53.99,
-      25.07
+      94.64,
+      24.23
      ],
      "kind": "text",
      "geom": "rect",
@@ -12944,7 +12879,7 @@
         "align": "left",
         "runs": [
          {
-          "t": "Авто ",
+          "t": "Автодороги ",
           "sz": 12.0,
           "b": true,
           "i": false,
@@ -12976,7 +12911,7 @@
      "id": "p2-TextBox 43",
      "name": "TextBox 43",
      "box": [
-      767.14,
+      799.24,
       321.67,
       120.48,
       24.23
@@ -13021,7 +12956,7 @@
      "id": "p2-TextBox 44",
      "name": "TextBox 44",
      "box": [
-      767.14,
+      799.24,
       346.91,
       210.54,
       82.4
@@ -13145,8 +13080,8 @@
      "id": "p2-TextBox 46",
      "name": "TextBox 46",
      "box": [
-      540.67,
-      344.61,
+      493.36,
+      348.55,
       210.54,
       82.4
      ],
@@ -13253,216 +13188,6 @@
       ],
       "wrap": true
      }
-    },
-    {
-     "id": "p2-Chart 51",
-     "name": "Chart 51",
-     "box": [
-      503.48,
-      116.18,
-      255.29,
-      151.41
-     ],
-     "kind": "chart",
-     "chart": {
-      "kind": "bar",
-      "plot": {
-       "x": 0.26783576361685796,
-       "y": 0.14304627904015557,
-       "w": 0.6540557501921577,
-       "h": 0.7258476194885922
-      },
-      "barDir": "bar",
-      "grouping": "percentStacked",
-      "holeSize": null,
-      "gapWidth": 50,
-      "overlap": 100,
-      "categories": [
-       "tag_highway",
-       "Что означает",
-       "автомагистраль",
-       "важнейшая магистраль / национальный коридор",
-       "основная дорога",
-       "дорога второго уровня",
-       "региональная/местная дорога более низкого уровня",
-       "обычная дорога без более высокого класса",
-       "жилая улица",
-       "служебный/подъездной проезд",
-       "грунтовая/хозяйственная дорога",
-       "тропа/путь"
-      ],
-      "series": [
-       {
-        "name": "paved",
-        "format": "0%",
-        "values": [
-         0.5,
-         0.7,
-         0.7,
-         0.5,
-         0.7,
-         0.7,
-         0.5,
-         0.7,
-         0.7,
-         0.5,
-         0.7,
-         0.7
-        ],
-        "color": "#C0DAEE",
-        "points": {},
-        "labels": null,
-        "kind": "bar"
-       },
-       {
-        "name": "not paved",
-        "format": "General",
-        "values": [
-         0.5,
-         4.4,
-         4.4,
-         0.5,
-         4.4,
-         4.4,
-         0.5,
-         4.4,
-         4.4,
-         0.5,
-         4.4,
-         4.4
-        ],
-        "color": "#4190CB",
-        "points": {},
-        "labels": null,
-        "kind": "bar"
-       }
-      ],
-      "legend": {
-       "pos": "t",
-       "font": {
-        "sz": 9.33,
-        "b": false,
-        "color": "#595959"
-       },
-       "box": {
-        "x": 0.29811901736849616,
-        "y": 0.010629714320150255,
-        "w": 0.40059598691723997,
-        "h": 0.12626101123985692
-       }
-      },
-      "shapes": null,
-      "labels": {
-       "showVal": false,
-       "showCat": false,
-       "showPercent": false,
-       "showSer": false,
-       "position": null,
-       "numFmt": null,
-       "font": null,
-       "points": {}
-      },
-      "axis": {
-       "valVisible": true,
-       "valGrid": false,
-       "valFormat": "0%",
-       "valFont": {
-        "sz": 9.33,
-        "b": false,
-        "color": "#595959"
-       },
-       "valUnit": 1.0,
-       "valLine": {
-        "color": "#AFABAB",
-        "w": 0.67,
-        "dash": null
-       },
-       "valTick": "out",
-       "catVisible": true,
-       "catFont": {
-        "sz": 9.33,
-        "b": false,
-        "color": "#595959"
-       },
-       "catLine": {
-        "color": "#D9D9D9",
-        "w": 1.0,
-        "dash": null
-       },
-       "catTick": "none"
-      },
-      "axis2": null,
-      "font": {
-       "sz": null,
-       "b": false,
-       "color": null
-      }
-     }
-    },
-    {
-     "id": "p2-TextBox 53",
-     "name": "TextBox 53",
-     "box": [
-      589.04,
-      86.69,
-      162.17,
-      38.78
-     ],
-     "kind": "text",
-     "geom": "rect",
-     "text": {
-      "paragraphs": [
-       {
-        "align": "left",
-        "runs": [
-         {
-          "t": "Paved / non-paved",
-          "sz": 12.0,
-          "b": false,
-          "i": false,
-          "u": false,
-          "color": "#000000",
-          "font": "Arial",
-          "spc": null
-         }
-        ],
-        "lineSpacing": null,
-        "spaceBefore": 0,
-        "spaceAfter": 0,
-        "bullet": null,
-        "marginLeft": 0
-       },
-       {
-        "align": "left",
-        "runs": [
-         {
-          "t": "Асфальт / гравий ",
-          "sz": 12.0,
-          "b": false,
-          "i": false,
-          "u": false,
-          "color": "#000000",
-          "font": "Arial",
-          "spc": null
-         }
-        ],
-        "lineSpacing": null,
-        "spaceBefore": 0,
-        "spaceAfter": 0,
-        "bullet": null,
-        "marginLeft": 0
-       }
-      ],
-      "anchor": "flex-start",
-      "pad": [
-       9.6,
-       4.8,
-       9.6,
-       4.8
-      ],
-      "wrap": true
-     },
-     "structural": true
     },
     {
      "id": "p2-Рисунок 58",
@@ -13867,6 +13592,598 @@
           "i": true,
           "u": false,
           "color": "#595959",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     },
+     "structural": true
+    },
+    {
+     "id": "p2-TextBox 3589",
+     "name": "TextBox 3589",
+     "box": [
+      482.14,
+      279.98,
+      290.42,
+      43.62
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Прим.: Как правило, магистрали и национальные дороги представлены дорогами с асфальтовым покрытием, остальные - с гравийным",
+          "sz": 9.33,
+          "b": false,
+          "i": true,
+          "u": false,
+          "color": "#595959",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     },
+     "structural": true
+    },
+    {
+     "id": "p2-Диаграмма 3590",
+     "name": "Диаграмма 3590",
+     "box": [
+      482.14,
+      113.96,
+      273.42,
+      163.87
+     ],
+     "kind": "chart",
+     "chart": {
+      "kind": "bar",
+      "plot": {
+       "x": 0.40738623475154967,
+       "y": 0.18837530527572832,
+       "w": 0.5171623650348023,
+       "h": 0.701430087053234
+      },
+      "barDir": "bar",
+      "grouping": "stacked",
+      "holeSize": null,
+      "gapWidth": 50,
+      "overlap": 100,
+      "categories": [
+       "Прочие дороги",
+       "Региональные дороги",
+       "Национальные дороги",
+       "Магистрали"
+      ],
+      "series": [
+       {
+        "name": "c твердым\nпокрытием",
+        "format": "0%",
+        "values": [
+         0.01769534164801194,
+         0.31716393760921624,
+         0.9994546644368502,
+         1.0
+        ],
+        "color": "#112C3F",
+        "points": {},
+        "labels": {
+         "showVal": true,
+         "showCat": false,
+         "showPercent": false,
+         "showSer": false,
+         "position": "ctr",
+         "numFmt": null,
+         "font": {
+          "sz": 9.33,
+          "b": false,
+          "color": "#F0F0F0"
+         },
+         "points": {
+          "0": {
+           "delete": true
+          }
+         }
+        },
+        "kind": "bar"
+       },
+       {
+        "name": "без твердого\nпокрытия",
+        "format": "0%",
+        "values": [
+         0.9823046583519881,
+         0.6828360623907838,
+         0.0005453355631498402,
+         0.0
+        ],
+        "color": "#4190CB",
+        "points": {},
+        "labels": {
+         "showVal": false,
+         "showCat": false,
+         "showPercent": false,
+         "showSer": false,
+         "position": null,
+         "numFmt": null,
+         "font": {
+          "sz": 9.33,
+          "b": false,
+          "color": "#F0F0F0"
+         },
+         "points": {}
+        },
+        "kind": "bar"
+       }
+      ],
+      "legend": {
+       "pos": "t",
+       "font": {
+        "sz": 9.33,
+        "b": false,
+        "color": "#595959"
+       },
+       "box": {
+        "x": 0.11656843358227581,
+        "y": 0.04437357292406098,
+        "w": 0.7119127613416015,
+        "h": 0.1420316948600921
+       }
+      },
+      "shapes": null,
+      "labels": {
+       "showVal": false,
+       "showCat": false,
+       "showPercent": false,
+       "showSer": false,
+       "position": null,
+       "numFmt": null,
+       "font": null,
+       "points": {}
+      },
+      "axis": {
+       "valVisible": true,
+       "valGrid": false,
+       "valFormat": "0%",
+       "valFont": {
+        "sz": 9.33,
+        "b": false,
+        "color": "#595959"
+       },
+       "valMax": 1.0,
+       "valUnit": 0.5,
+       "valLine": {
+        "color": "#BFBFBF",
+        "w": 1.0,
+        "dash": null
+       },
+       "valTick": "out",
+       "catVisible": true,
+       "catFont": {
+        "sz": 9.33,
+        "b": false,
+        "color": "#595959"
+       },
+       "catLine": {
+        "color": "#BFBFBF",
+        "w": 1.0,
+        "dash": null
+       },
+       "catTick": "none"
+      },
+      "axis2": null,
+      "font": {
+       "sz": null,
+       "b": false,
+       "color": null
+      }
+     }
+    },
+    {
+     "id": "p2-TextBox 47",
+     "name": "TextBox 47",
+     "box": [
+      737.53,
+      147.68,
+      35.04,
+      21.0
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "right",
+        "runs": [
+         {
+          "t": "905",
+          "sz": 9.33,
+          "b": true,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 5.3,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": false
+     }
+    },
+    {
+     "id": "p2-TextBox 51",
+     "name": "TextBox 51",
+     "box": [
+      737.53,
+      176.25,
+      35.04,
+      21.0
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "right",
+        "runs": [
+         {
+          "t": "905",
+          "sz": 9.33,
+          "b": true,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 5.3,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": false
+     }
+    },
+    {
+     "id": "p2-TextBox 53",
+     "name": "TextBox 53",
+     "box": [
+      737.53,
+      205.25,
+      35.04,
+      21.0
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "right",
+        "runs": [
+         {
+          "t": "905",
+          "sz": 9.33,
+          "b": true,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 5.3,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": false
+     }
+    },
+    {
+     "id": "p2-TextBox 60",
+     "name": "TextBox 60",
+     "box": [
+      736.85,
+      233.84,
+      35.04,
+      21.0
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "right",
+        "runs": [
+         {
+          "t": "905",
+          "sz": 9.33,
+          "b": true,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 5.3,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": false
+     }
+    },
+    {
+     "id": "p2-TextBox 3591",
+     "name": "TextBox 3591",
+     "box": [
+      728.27,
+      116.16,
+      53.55,
+      32.31
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "длина, ",
+          "sz": 9.33,
+          "b": true,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       },
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "км",
+          "sz": 9.33,
+          "b": true,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": false
+     },
+     "structural": true
+    },
+    {
+     "id": "p2-Прямая соединительная линия 111",
+     "name": "Прямая соединительная линия 111",
+     "box": [
+      735.79,
+      149.28,
+      0.0,
+      105.83
+     ],
+     "line": {
+      "color": "#000000",
+      "w": 0.67,
+      "dash": null
+     },
+     "kind": "line",
+     "flipH": false,
+     "flipV": false,
+     "structural": true
+    },
+    {
+     "id": "p2-Прямая соединительная линия 112",
+     "name": "Прямая соединительная линия 112",
+     "box": [
+      735.79,
+      158.08,
+      7.81,
+      0.0
+     ],
+     "line": {
+      "color": "#000000",
+      "w": 0.67,
+      "dash": null
+     },
+     "kind": "line",
+     "flipH": false,
+     "flipV": false
+    },
+    {
+     "id": "p2-Прямая соединительная линия 114",
+     "name": "Прямая соединительная линия 114",
+     "box": [
+      735.79,
+      187.17,
+      7.81,
+      0.0
+     ],
+     "line": {
+      "color": "#000000",
+      "w": 0.67,
+      "dash": null
+     },
+     "kind": "line",
+     "flipH": false,
+     "flipV": false
+    },
+    {
+     "id": "p2-Прямая соединительная линия 115",
+     "name": "Прямая соединительная линия 115",
+     "box": [
+      735.79,
+      244.62,
+      7.81,
+      0.0
+     ],
+     "line": {
+      "color": "#000000",
+      "w": 0.67,
+      "dash": null
+     },
+     "kind": "line",
+     "flipH": false,
+     "flipV": false
+    },
+    {
+     "id": "p2-Прямая соединительная линия 118",
+     "name": "Прямая соединительная линия 118",
+     "box": [
+      735.79,
+      215.97,
+      7.81,
+      0.0
+     ],
+     "line": {
+      "color": "#000000",
+      "w": 0.67,
+      "dash": null
+     },
+     "kind": "line",
+     "flipH": false,
+     "flipV": false
+    },
+    {
+     "id": "p2-Прямая соединительная линия 119",
+     "name": "Прямая соединительная линия 119",
+     "box": [
+      735.79,
+      305.66,
+      7.81,
+      0.0
+     ],
+     "line": {
+      "color": "#000000",
+      "w": 0.67,
+      "dash": null
+     },
+     "kind": "line",
+     "flipH": false,
+     "flipV": false
+    },
+    {
+     "id": "p2-TextBox 3604",
+     "name": "TextBox 3604",
+     "box": [
+      494.16,
+      321.67,
+      94.64,
+      24.23
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Порты",
+          "sz": 12.0,
+          "b": true,
+          "i": false,
+          "u": false,
+          "color": "#000000",
           "font": "Arial",
           "spc": null
          }

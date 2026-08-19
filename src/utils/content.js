@@ -119,9 +119,15 @@ const applyChart = (chart, replacement) => {
         : base.labels;
       // формат подписей страна может задать сама: у мелких долей шаблонные
       // десятые давали бы «0,0%» на каждой полосе
-      const labels = source && replacement.labelNumFmt
+      let labels = source && replacement.labelNumFmt
         ? { ...source, numFmt: replacement.labelNumFmt }
         : source;
+      // Точечные правки подписей тоже приходят из данных: у стека дорог
+      // сегмент мельче порога остаётся без подписи. Точечные правки шаблона
+      // при этом замещаются целиком — они расставлены под цифры Мадагаскара.
+      if (labels && next.labels?.points !== undefined) {
+        labels = { ...labels, points: next.labels.points };
+      }
       return {
         ...base,
         name: next.name ?? base.name,

@@ -658,7 +658,7 @@
      ],
      "kind": "image",
      "image": {
-      "src": "image8.png"
+      "src": "image10.png"
      }
     },
     {
@@ -1014,7 +1014,8 @@
      ],
      "kind": "image",
      "image": {
-      "svg": "image9.svg"
+      "src": "image11.png",
+      "svg": "image12.svg"
      },
      "structural": true
     },
@@ -1029,7 +1030,7 @@
      ],
      "kind": "image",
      "image": {
-      "src": "image4.png"
+      "src": "image6.png"
      },
      "structural": true
     },
@@ -11084,9 +11085,14 @@
       406.22,
       428.91
      ],
+     "line": {
+      "color": "#000000",
+      "w": 3.0,
+      "dash": null
+     },
      "kind": "image",
      "image": {
-      "src": "image11.png",
+      "src": "image13.png",
       "crop": {
        "l": 0.33487,
        "t": 0.17248,
@@ -12796,8 +12802,8 @@
      "id": "p2-TextBox 27",
      "name": "TextBox 27",
      "box": [
-      540.67,
-      144.52,
+      767.14,
+      93.54,
       140.68,
       24.23
      ],
@@ -12809,52 +12815,7 @@
         "align": "left",
         "runs": [
          {
-          "t": "Автодороги и ж/д",
-          "sz": 12.0,
-          "b": true,
-          "i": false,
-          "u": false,
-          "color": "#000000",
-          "font": "Arial",
-          "spc": null
-         }
-        ],
-        "lineSpacing": null,
-        "spaceBefore": 0,
-        "spaceAfter": 0,
-        "bullet": null,
-        "marginLeft": 0
-       }
-      ],
-      "anchor": "flex-start",
-      "pad": [
-       9.6,
-       4.8,
-       9.6,
-       4.8
-      ],
-      "wrap": true
-     },
-     "structural": true
-    },
-    {
-     "id": "p2-TextBox 43",
-     "name": "TextBox 43",
-     "box": [
-      540.67,
-      416.68,
-      120.48,
-      24.23
-     ],
-     "kind": "text",
-     "geom": "rect",
-     "text": {
-      "paragraphs": [
-       {
-        "align": "left",
-        "runs": [
-         {
-          "t": "Аэропорты",
+          "t": "Ж/д",
           "sz": 12.0,
           "b": true,
           "i": false,
@@ -12886,9 +12847,9 @@
      "id": "p2-TextBox 47",
      "name": "TextBox 47",
      "box": [
-      544.52,
-      272.11,
-      206.69,
+      518.25,
+      321.67,
+      78.25,
       25.85
      ],
      "kind": "text",
@@ -13361,6 +13322,1780 @@
       "wrap": true
      },
      "structural": true
+    },
+    {
+     "id": "p2-TextBox 42",
+     "name": "TextBox 42",
+     "box": [
+      518.25,
+      93.54,
+      53.99,
+      25.07
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Авто ",
+          "sz": 12.0,
+          "b": true,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     },
+     "structural": true
+    },
+    {
+     "id": "p2-TextBox 43",
+     "name": "TextBox 43",
+     "box": [
+      767.14,
+      321.67,
+      120.48,
+      24.23
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Аэропорты",
+          "sz": 12.0,
+          "b": true,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     },
+     "structural": true
+    },
+    {
+     "id": "p2-TextBox 44",
+     "name": "TextBox 44",
+     "box": [
+      767.14,
+      346.91,
+      210.54,
+      82.4
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Сколько ?",
+          "sz": 12.0,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       },
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Международные",
+          "sz": 12.0,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       },
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Крупные ",
+          "sz": 12.0,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       },
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Маленькие ",
+          "sz": 12.0,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       },
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Total Seats",
+          "sz": 12.0,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     }
+    },
+    {
+     "id": "p2-TextBox 46",
+     "name": "TextBox 46",
+     "box": [
+      540.67,
+      344.61,
+      210.54,
+      82.4
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Международные",
+          "sz": 12.0,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       },
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Крупные",
+          "sz": 12.0,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       },
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Маленькие ",
+          "sz": 12.0,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       },
+       {
+        "align": "left",
+        "runs": [],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       },
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Port vessel count",
+          "sz": 12.0,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     }
+    },
+    {
+     "id": "p2-Chart 51",
+     "name": "Chart 51",
+     "box": [
+      503.48,
+      116.18,
+      255.29,
+      151.41
+     ],
+     "kind": "chart",
+     "chart": {
+      "kind": "bar",
+      "plot": {
+       "x": 0.26783576361685796,
+       "y": 0.14304627904015557,
+       "w": 0.6540557501921577,
+       "h": 0.7258476194885922
+      },
+      "barDir": "bar",
+      "grouping": "percentStacked",
+      "holeSize": null,
+      "gapWidth": 50,
+      "overlap": 100,
+      "categories": [
+       "tag_highway",
+       "Что означает",
+       "автомагистраль",
+       "важнейшая магистраль / национальный коридор",
+       "основная дорога",
+       "дорога второго уровня",
+       "региональная/местная дорога более низкого уровня",
+       "обычная дорога без более высокого класса",
+       "жилая улица",
+       "служебный/подъездной проезд",
+       "грунтовая/хозяйственная дорога",
+       "тропа/путь"
+      ],
+      "series": [
+       {
+        "name": "paved",
+        "format": "0%",
+        "values": [
+         0.5,
+         0.7,
+         0.7,
+         0.5,
+         0.7,
+         0.7,
+         0.5,
+         0.7,
+         0.7,
+         0.5,
+         0.7,
+         0.7
+        ],
+        "color": "#C0DAEE",
+        "points": {},
+        "labels": null,
+        "kind": "bar"
+       },
+       {
+        "name": "not paved",
+        "format": "General",
+        "values": [
+         0.5,
+         4.4,
+         4.4,
+         0.5,
+         4.4,
+         4.4,
+         0.5,
+         4.4,
+         4.4,
+         0.5,
+         4.4,
+         4.4
+        ],
+        "color": "#4190CB",
+        "points": {},
+        "labels": null,
+        "kind": "bar"
+       }
+      ],
+      "legend": {
+       "pos": "t",
+       "font": {
+        "sz": 9.33,
+        "b": false,
+        "color": "#595959"
+       },
+       "box": {
+        "x": 0.29811901736849616,
+        "y": 0.010629714320150255,
+        "w": 0.40059598691723997,
+        "h": 0.12626101123985692
+       }
+      },
+      "shapes": null,
+      "labels": {
+       "showVal": false,
+       "showCat": false,
+       "showPercent": false,
+       "showSer": false,
+       "position": null,
+       "numFmt": null,
+       "font": null,
+       "points": {}
+      },
+      "axis": {
+       "valVisible": true,
+       "valGrid": false,
+       "valFormat": "0%",
+       "valFont": {
+        "sz": 9.33,
+        "b": false,
+        "color": "#595959"
+       },
+       "valUnit": 1.0,
+       "valLine": {
+        "color": "#AFABAB",
+        "w": 0.67,
+        "dash": null
+       },
+       "valTick": "out",
+       "catVisible": true,
+       "catFont": {
+        "sz": 9.33,
+        "b": false,
+        "color": "#595959"
+       },
+       "catLine": {
+        "color": "#D9D9D9",
+        "w": 1.0,
+        "dash": null
+       },
+       "catTick": "none"
+      },
+      "axis2": null,
+      "font": {
+       "sz": null,
+       "b": false,
+       "color": null
+      }
+     }
+    },
+    {
+     "id": "p2-TextBox 53",
+     "name": "TextBox 53",
+     "box": [
+      589.04,
+      86.69,
+      162.17,
+      38.78
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Paved / non-paved",
+          "sz": 12.0,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       },
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Асфальт / гравий ",
+          "sz": 12.0,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     },
+     "structural": true
+    }
+   ]
+  },
+  {
+   "index": 3,
+   "bg": "#F0F0F0",
+   "elements": [
+    {
+     "id": "p3-TextBox 3",
+     "name": "TextBox 3",
+     "box": [
+      56.68,
+      61.27,
+      584.39,
+      48.47
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "СОТРУДНИЧЕСТВО С РОССИЕЙ",
+          "sz": 32.0,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     },
+     "structural": true
+    },
+    {
+     "id": "p3-TextBox 1",
+     "name": "TextBox 1",
+     "box": [
+      62.54,
+      121.19,
+      198.43,
+      25.85
+     ],
+     "fill": "#FFFFFF",
+     "kind": "shape",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Логистика и инфраструктура",
+          "sz": 13.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#404040",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     },
+     "structural": true
+    },
+    {
+     "id": "p3-TextBox 5",
+     "name": "TextBox 5",
+     "box": [
+      54.67,
+      150.52,
+      419.32,
+      164.79
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Для России наиболее перспективные направления включают модернизацию железной дороги Абиджан-Уагадугу и предоставление оборудования и консультаций по ремонту/строительству национальных трасс.  Развитие военного и военно-технического сотрудничества между Россией и Буркина-Фасо после 2022 г. обуславливает обсуждение инфраструктурных проектов двойного назначения.",
+          "sz": 16.0,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Times New Roman",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 13.3,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     }
+    },
+    {
+     "id": "p3-TextBox 2",
+     "name": "TextBox 2",
+     "box": [
+      62.54,
+      355.9,
+      91.06,
+      25.85
+     ],
+     "fill": "#FFFFFF",
+     "kind": "shape",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Энергетика ",
+          "sz": 13.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#404040",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     },
+     "structural": true
+    },
+    {
+     "id": "p3-TextBox 7",
+     "name": "TextBox 7",
+     "box": [
+      54.67,
+      382.51,
+      467.73,
+      222.96
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Для России энергетическое направление сотрудничества пока ограничено обсуждениями перспектив строительства малой АЭС (в 2025 г. подписано межправительственное соглашение о сотрудничестве в области использования атомной энергии в мирных целях) и поставок оборудования для системы тепловой генерации. Однако оба направления не развиваются из-за отсутствия финансирования. В случае тепловой энергетики отсутствует и понимание возможных рамок реализации проекта (установленная мощность, модель финансирования, гарантии возврата инвестиций и т.п.), а также уровня конкурентоспособности российского предложения.",
+          "sz": 16.0,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Times New Roman",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 13.3,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     }
+    },
+    {
+     "id": "p3-TextBox 12",
+     "name": "TextBox 12",
+     "box": [
+      62.54,
+      628.67,
+      77.46,
+      25.85
+     ],
+     "fill": "#FFFFFF",
+     "kind": "shape",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Финансы ",
+          "sz": 13.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#404040",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     },
+     "structural": true
+    },
+    {
+     "id": "p3-TextBox 13",
+     "name": "TextBox 13",
+     "box": [
+      54.67,
+      655.29,
+      467.73,
+      261.73
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Для российского присутствия перспективными направлениями остаются  адаптация расчетных схем, участие в проектах по линии BCID-AES или аналогичных по задачам новых институтов развития. и, в целом, поиск конкурентоспособных механизмов финансирования проектов с российским участием.  Однако существующие барьеры – санкционное давление, отсутствие встречных товарных потоков из Буркина-Фасо, в которых была бы заинтересована Россия, неопределенность будущей валютной системы стран АГС, низкая емкость внутреннего рынка, вынуждающая российские компании полагаться исключительно на государственные гарантии; высокий уровень коррупционных рисков, – делают совместные инициативы стран по данному направлению маловероятными.",
+          "sz": 16.0,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Times New Roman",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 13.3,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     }
+    },
+    {
+     "id": "p3-TextBox 15",
+     "name": "TextBox 15",
+     "box": [
+      62.54,
+      943.09,
+      198.43,
+      25.85
+     ],
+     "fill": "#FFFFFF",
+     "kind": "shape",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Промышленность и ресурсы",
+          "sz": 13.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#404040",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     },
+     "structural": true
+    },
+    {
+     "id": "p3-TextBox 16",
+     "name": "TextBox 16",
+     "box": [
+      54.67,
+      969.7,
+      467.73,
+      184.18
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Для России уход западных корпораций и заморозка части проектов теоретически создают окно возможностей для замещения канадских и британских игроков через механизмы технического содействия и создания совместных предприятий с государственными компаниями Буркина-Фасо; перспективны участие в возобновлении работы золоторудных проектов ",
+          "sz": 16.0,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Times New Roman",
+          "spc": null
+         },
+         {
+          "t": "Ваньон",
+          "sz": 16.0,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Times New Roman",
+          "spc": null
+         },
+         {
+          "t": " и ",
+          "sz": 16.0,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Times New Roman",
+          "spc": null
+         },
+         {
+          "t": "Бунгоу",
+          "sz": 16.0,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Times New Roman",
+          "spc": null
+         },
+         {
+          "t": ", в том числе поставки горно-шахтного оборудования и подготовка ",
+          "sz": 16.0,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Times New Roman",
+          "spc": null
+         },
+         {
+          "t": "буркинийских",
+          "sz": 16.0,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Times New Roman",
+          "spc": null
+         },
+         {
+          "t": " горных инженеров и геологов в российских вузах..",
+          "sz": 16.0,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Times New Roman",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 13.3,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     }
+    },
+    {
+     "id": "p3-TextBox 18",
+     "name": "TextBox 18",
+     "box": [
+      62.54,
+      1162.82,
+      294.8,
+      26.61
+     ],
+     "fill": "#FFFFFF",
+     "kind": "shape",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Продовольственная и водная безопасность",
+          "sz": 13.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#404040",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     },
+     "structural": true
+    },
+    {
+     "id": "p3-TextBox 19",
+     "name": "TextBox 19",
+     "box": [
+      54.67,
+      1189.43,
+      467.73,
+      416.83
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "В этих условиях перспективным направлением для России становятся поставки минеральных удобрений, способных значительно повысить продовольственный суверенитет Буркина-Фасо и укрепить позиции России на рынке удобрений Западной Африки. Ограничения: кризис безопасности в северных и восточных регионах, климатическая уязвимость, кризисное состояние логистики, низкая покупательная способность местных фермеров и конкуренция со стороны Китая, Турции и ЕС. ",
+          "sz": 16.0,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Times New Roman",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     }
+    },
+    {
+     "id": "p3-TextBox 21",
+     "name": "TextBox 21",
+     "box": [
+      569.12,
+      124.29,
+      168.48,
+      25.85
+     ],
+     "fill": "#FFFFFF",
+     "kind": "shape",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Цифровой суверенитет",
+          "sz": 13.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#404040",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     },
+     "structural": true
+    },
+    {
+     "id": "p3-TextBox 22",
+     "name": "TextBox 22",
+     "box": [
+      561.25,
+      150.9,
+      467.73,
+      261.73
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Российское присутствие в цифровом секторе Буркина-Фасо ограничивается узконаправленными проектами: например, в сентябре 2025 г. компания-разработчик ПО ",
+          "sz": 16.0,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Times New Roman",
+          "spc": null
+         },
+         {
+          "t": "Forward",
+          "sz": 16.0,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Times New Roman",
+          "spc": null
+         },
+         {
+          "t": " внедрила надзорную платформу ",
+          "sz": 16.0,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Times New Roman",
+          "spc": null
+         },
+         {
+          "t": "Helicopter",
+          "sz": 16.0,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Times New Roman",
+          "spc": null
+         },
+         {
+          "t": " View для контроля за деятельностью операторов связи в интересах государственных структур Буркина-Фасо; в январе 2026 г. также обсуждались возможности запуска российского телекоммуникационного спутника для АГС. Данные инициативы не создают основы для развития двусторонних отношений по данному треку. Кроме того, реализацию российских инициатив сдерживают санкции, зависимость ",
+          "sz": 16.0,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Times New Roman",
+          "spc": null
+         },
+         {
+          "t": "буркинийского",
+          "sz": 16.0,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Times New Roman",
+          "spc": null
+         },
+         {
+          "t": " ИКТ-сектора от нестабильных проектов в сфере логистики и энергетики и дефицит местных кадров. ",
+          "sz": 16.0,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Times New Roman",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     }
+    },
+    {
+     "id": "p3-TextBox 24",
+     "name": "TextBox 24",
+     "box": [
+      569.12,
+      422.01,
+      142.08,
+      25.85
+     ],
+     "fill": "#FFFFFF",
+     "kind": "shape",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Городские сервисы",
+          "sz": 13.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#404040",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     },
+     "structural": true
+    },
+    {
+     "id": "p3-TextBox 25",
+     "name": "TextBox 25",
+     "box": [
+      561.25,
+      448.62,
+      467.73,
+      222.96
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Россия не располагает пока возможностями для работы  в сфере городского строительства. В числе возможных для рассмотрения ниш: поставки городского транспорта, проектирование водопроводных и канализационных сетей и решений в сфере  жилищного строительства, поставка специализированной коммунальной техники, строительство систем водоочистки. Главные барьеры для российского присутствия – ограниченные муниципальные бюджеты и нестабильная политическая обстановка, конкуренция с традиционными игроками, логистические сложности доставки строительной техники в страну. ",
+          "sz": 16.0,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Times New Roman",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     }
+    },
+    {
+     "id": "p3-TextBox 27",
+     "name": "TextBox 27",
+     "box": [
+      569.12,
+      698.08,
+      102.88,
+      25.85
+     ],
+     "fill": "#FFFFFF",
+     "kind": "shape",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Образование",
+          "sz": 13.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#404040",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     },
+     "structural": true
+    },
+    {
+     "id": "p3-TextBox 28",
+     "name": "TextBox 28",
+     "box": [
+      561.25,
+      724.69,
+      467.73,
+      222.96
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "justify",
+        "runs": [
+         {
+          "t": "У России есть потенциал в секторе. В 2024 г. в Русском доме в Буркина-Фасо в сотрудничестве с Новосибирским государственным техническим университетом (НГТУ) был открыт подготовительный факультет по техническим специальностям; в 2025 г. были достигнуты договоренности о запуске инженерных классов в Буркина-Фасо; в 2026 г. странами были подписаны меморандумы о сотрудничестве в сфере науки и высшего образования. ",
+          "sz": 16.0,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Times New Roman",
+          "spc": null
+         },
+         {
+          "t": "В российских вузах к 2025 г. получили обучение ",
+          "sz": 16.0,
+          "b": false,
+          "i": false,
+          "u": true,
+          "color": "#000000",
+          "font": "Times New Roman",
+          "spc": null
+         },
+         {
+          "t": "ок",
+          "sz": 16.0,
+          "b": false,
+          "i": false,
+          "u": true,
+          "color": "#000000",
+          "font": "Times New Roman",
+          "spc": null
+         },
+         {
+          "t": ". 3,5 тыс. ",
+          "sz": 16.0,
+          "b": false,
+          "i": false,
+          "u": true,
+          "color": "#000000",
+          "font": "Times New Roman",
+          "spc": null
+         },
+         {
+          "t": "буркинийцев",
+          "sz": 16.0,
+          "b": false,
+          "i": false,
+          "u": true,
+          "color": "#000000",
+          "font": "Times New Roman",
+          "spc": null
+         },
+         {
+          "t": ". Обсуждается также открытие совместного университета в Уагадугу. Российские компетенции могут быть востребованы в поставке учебного оборудования. ",
+          "sz": 16.0,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Times New Roman",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 13.3,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     }
+    },
+    {
+     "id": "p3-TextBox 30",
+     "name": "TextBox 30",
+     "box": [
+      569.12,
+      960.44,
+      168.48,
+      29.08
+     ],
+     "fill": "#FFFFFF",
+     "kind": "shape",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Туризм, культура",
+          "sz": 16.0,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#404040",
+          "font": "Times New Roman",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     },
+     "structural": true
+    },
+    {
+     "id": "p3-TextBox 31",
+     "name": "TextBox 31",
+     "box": [
+      561.25,
+      987.05,
+      467.73,
+      67.86
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "justify",
+        "runs": [
+         {
+          "t": "Приоритетом для России на данном направлении остается продолжение наращивания связей с Буркина-Фасо в сфере организации и проведении культурных мероприятий",
+          "sz": 16.0,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Times New Roman",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 13.3,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     }
+    },
+    {
+     "id": "p3-TextBox 33",
+     "name": "TextBox 33",
+     "box": [
+      561.25,
+      1077.78,
+      524.62,
+      32.31
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Условия работы в стране (о чем нужно знать инвестору?) ",
+          "sz": 18.67,
+          "b": true,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Times New Roman",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     }
+    },
+    {
+     "id": "p3-TextBox 35",
+     "name": "TextBox 35",
+     "box": [
+      561.25,
+      1118.12,
+      467.73,
+      432.99
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Практические условия входа и работы в стране",
+          "sz": 18.67,
+          "b": true,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Times New Roman",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       },
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Для российского капитала оптимальной моделью входа становится работа в рамках межправительственных соглашений, что позволяет минимизировать регуляторные риски и получить доступ к участию в стратегических проектах",
+          "sz": 16.0,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Times New Roman",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       },
+       {
+        "align": "left",
+        "runs": [],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       },
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Действующие проекты, поставки и организации; Образовательные, научные и гуманитарные связи ",
+          "sz": 14.67,
+          "b": true,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Times New Roman",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       },
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Ключевым драйвером в среднесрочной перспективе может стать реализация совместных инфраструктурных и добывающих проектов.",
+          "sz": 16.0,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Times New Roman",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       },
+       {
+        "align": "left",
+        "runs": [],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       },
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Ограничения и незадействованный потенциал ",
+          "sz": 16.0,
+          "b": true,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Times New Roman",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       },
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Незадействованный потенциал кроется в поиске внешних, двух- и многосторонних источников финансирования  стратегических объектов, с опорой на которые Россия могла бы  предложить альтернативу западным и китайским инвесторам. Перспективы укрепления торговых отношений связаны с созданием Межправительственной комиссии, расширением российского присутствия на рынке удобрений и формированием альтернативных расчетных механизмов совместно с Конфедеративным банком инвестиций и развития (BCID AES).",
+          "sz": 16.0,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Times New Roman",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     }
     }
    ]
   }

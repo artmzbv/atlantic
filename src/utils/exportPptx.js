@@ -52,7 +52,8 @@ const NS = {
   x: 'http://schemas.openxmlformats.org/spreadsheetml/2006/main',
 };
 
-const PAGES = [1, 2];
+// Листы страны. Совпадает с PAGES в src/utils/constants/constants.js.
+const PAGES = [1, 2, 3];
 const NO_WRAP_HEADER_IDS = new Set([
   'p1-TextBox 3638',
   'p1-TextBox 3657',
@@ -1841,8 +1842,8 @@ const alignTradeTotals = (node, chartId, rows) => {
 const parse = (xml) => new DOMParser().parseFromString(xml, 'application/xml');
 const serialize = (doc) => new XMLSerializer().serializeToString(doc);
 
-// В выгрузке остаются только листы страны. Третий слайд шаблона —
-// спецификация форматов блоков, а не контент, поэтому его удаляем из пакета.
+// В выгрузке остаются только листы страны: слайд шаблона вне PAGES —
+// не контент, поэтому его удаляем из пакета.
 // PowerPoint строг к ссылкам, поэтому вычищаем всё: сам слайд, его rels,
 // заметки, запись в презентации, связь и объявление типа содержимого.
 const keepOnlyPages = async (zip, pages) => {

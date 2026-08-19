@@ -256,6 +256,17 @@ SERIES = [
 ]
 
 
+# Шаг оси «Темпы роста ВВП и прогнозы». Размах у стран разный: у Эритреи
+# 3 п.п., у Южного Судана 72 (спад −26% в 2022-м и рост +46% в 2027-м),
+# а шаблонный шаг в один пункт один на всех — там он давал 72 деления.
+# Шаг подбирается из ряда 1/2/5×10ⁿ так, чтобы делений было не больше
+# GDP_TICKS; мельче процентного пункта деления не нужны — темпы роста
+# читаются целыми процентами.
+GDP_TICKS = 8
+GDP_STEPS = (1, 2, 5)
+GDP_MIN_STEP = 0.01
+
+
 # Блок «Территория»: сноска стоит отдельным блоком под цифрой.
 TERRITORY_NOTE_ID = 'p1-TextBox 47'
 
@@ -1678,7 +1689,21 @@ def build_gdp_chart(record):
             return None  # без данных ряд не строим
         series.append({'name': name, 'values': values})
 
-    return {'categories': [str(year) for year in YEARS], 'series': series}
+    chart = {'categories': [str(year) for year in YEARS], 'series': series}
+
+    # Ось всегда проходит через ноль (спад рисуется вниз от него), поэтому
+    # размах считается вместе с нулём — как в niceScale.
+    numbers = [value for row in series for value in row['values']
+               if isinstance(value, (int, float))]
+    if numbers:
+        step = axis_step(
+            max(numbers + [0]) - min(numbers + [0]), GDP_TICKS,
+            factors=GDP_STEPS, minimum=GDP_MIN_STEP,
+        )
+        if step:
+            chart['valUnit'] = step
+
+    return chart
 
 
 def trade_partner_colors(record, palette):

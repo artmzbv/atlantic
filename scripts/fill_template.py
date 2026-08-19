@@ -34,8 +34,8 @@ MAPS_DIR = os.path.join(ROOT, 'public', 'africa_map')
 INFRA_DIR = os.path.join(ROOT, 'public', 'africa_infra')
 
 # Листы страны. Совпадает с PAGES в src/utils/constants/constants.js:
-# третий слайд шаблона — спецификация форматов блоков, не контент.
-PAGES = (1, 2)
+# третий лист — «Сотрудничество с Россией».
+PAGES = (1, 2, 3)
 # Подписи, которым нельзя переноситься, хотя их бокс в шаблоне узкий:
 # «Источник: МВФ» под бубликом инвесторов рвался на две строки. Правило
 # работает и без подстановки текста — блок структурный.
@@ -2633,9 +2633,9 @@ def attach_chart_workbooks(pptx_path, chart_workbooks):
 def drop_extra_slides(prs, keep):
     """В выгрузке остаются только листы страны.
 
-    Третий слайд шаблона — спецификация форматов блоков, а не контент,
-    поэтому в файл для страны он не идёт. Часть слайда становится
-    несвязанной и в сохранённый пакет не попадает.
+    Слайд шаблона вне PAGES — не контент, поэтому в файл для страны
+    он не идёт. Часть слайда становится несвязанной и в сохранённый
+    пакет не попадает.
     """
     slide_ids = prs.slides._sldIdLst
     for index, slide_id in reversed(list(enumerate(slide_ids))):
@@ -2651,7 +2651,7 @@ def main():
     parser.add_argument('--template', default=TEMPLATE)
     parser.add_argument('--out', default=None)
     parser.add_argument('--all-slides', action='store_true',
-                        help='оставить в файле все слайды шаблона, включая спецификацию')
+                        help='оставить в файле все слайды шаблона, а не только листы PAGES')
     args = parser.parse_args()
 
     content = load_country(args.code)

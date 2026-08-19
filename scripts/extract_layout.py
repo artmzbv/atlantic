@@ -1008,7 +1008,10 @@ def is_structural(el, ctx):
     # (10,7 pt) и строка «Источник: …» — они одинаковы у всех стран.
     # Данные страны: числа, рейтинг «BBB», год под значением и агентство
     # рейтинга («Fitch», «S&P», «Moody’s») — всё мелким кеглем, до 10 pt.
-    if x >= 520 and y < 410:
+    # Правило геометрическое, поэтому привязано к первому листу: на третьем
+    # в тот же угол попадает текст страны под рубрикой, и без проверки
+    # страницы он уезжал бы в лист чужой страны как часть каркаса.
+    if el['id'].startswith('p1-') and x >= 520 and y < 410:
         is_numeric_value = re.match(r'^[+-]?\d', plain)
         is_rating_value = re.fullmatch(r'[A-Z]{2,4}', plain)
         is_small_value = size < 10 and not plain.startswith('Источник')
@@ -1045,9 +1048,9 @@ def main(path):
         'sheets': [],
     }
 
+    # Все слайды шаблона — листы страны. Какие из них показывает дашборд,
+    # решает PAGES (src/utils/constants/constants.js).
     for index, slide in enumerate(prs.slides):
-        if index > 1:  # третий слайд — спецификация форматов, не контент
-            break
         sp_tree = slide.shapes._spTree
         children = [c for c in sp_tree if c.tag.split('}')[1] not in ('nvGrpSpPr', 'grpSpPr')]
         sheet['sheets'].append({

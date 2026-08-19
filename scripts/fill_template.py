@@ -32,6 +32,7 @@ TEMPLATE = os.path.join(ROOT, 'Мадагаскар_лист_v3.pptx')
 COUNTRIES_DIR = os.path.join(ROOT, 'src', 'data', 'countries')
 MAPS_DIR = os.path.join(ROOT, 'public', 'africa_map')
 INFRA_DIR = os.path.join(ROOT, 'public', 'africa_infra')
+DIGIT_DIR = os.path.join(ROOT, 'public', 'africa_digit')
 
 # Листы страны. Совпадает с PAGES в src/utils/constants/constants.js:
 # третий лист — «Сотрудничество с Россией».
@@ -469,6 +470,8 @@ def rank_column_right(data, box):
 HEADER_MAP_ID = 'p1-Picture 9'
 # Карта блока «Логистика и инфраструктура»: её готовит scripts/import_infra.py
 INFRA_MAP_ID = 'p2-Рисунок 57'
+# Карта блока «Цифровая экономика»: её готовит scripts/import_digit.py
+DIGITAL_MAP_ID = 'p2-Рисунок 58'
 TREEMAP_ID = 'p1-Диаграмма 36'
 TREEMAP_LEGACY_OVERLAYS = {
     'p1-TextBox 14',
@@ -1045,7 +1048,31 @@ def load_country(code):
             INFRA_MAP_ID, {'path': infra_path, 'crop': None}
         )
 
+    # Карта цифрового блока снята по своей стране и уже в пропорциях рамки,
+    # обрезки у объекта шаблона нет — подставляется как есть.
+    digit_path = os.path.join(DIGIT_DIR, f'{code}.png')
+    if os.path.isfile(digit_path):
+        content['images'].setdefault(DIGITAL_MAP_ID, {'path': digit_path})
+
     return content
+
+
+# Векторный слой картинки: PowerPoint хранит SVG расширением к a:blip и
+# рисует именно его, а растровая часть остаётся запасной. Правило то же
+# в src/utils/exportPptx.js — меняешь одно, правь второе.
+SVG_BLIP_URI = '{96DAC541-7B7A-43D3-8B79-37D633B846F1}'
+
+
+def drop_svg_layer(blip):
+    """Снимает векторный слой картинки, оставляя растровый."""
+    ext_lst = blip.find(f'{{{A}}}extLst')
+    if ext_lst is None:
+        return
+    for ext in list(ext_lst.findall(f'{{{A}}}ext')):
+        if (ext.get('uri') or '').upper() == SVG_BLIP_URI:
+            ext_lst.remove(ext)
+    if not len(ext_lst):
+        blip.remove(ext_lst)
 
 
 def _set_bullet(paragraph, bullet, margin_left):
@@ -2352,6 +2379,13 @@ def walk(nodes, slide, content, ctx, prefix='', chart_workbooks=None,
                     str(part.partname).lstrip('/'),
                     image_data['path'],
                 ))
+
+            # У картинки может быть векторный слой: PowerPoint рисует его,
+            # а не растровый, и подменённая карта страны осталась бы невидимой
+            # под мадагаскарским SVG. Слой снимается — остаётся растр
+            # (карта цифрового блока, p2-Рисунок 58).
+            if blip is not None:
+                drop_svg_layer(blip)
 
             # картинка страны приходит кадрированной — обрезка шаблона снимается
             if image_data.get('crop', False) is None:

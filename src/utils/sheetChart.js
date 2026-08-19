@@ -280,7 +280,11 @@ export const niceScale = (values, axis = {}) => {
 
   const ticks = [];
   for (let value = min; value <= max + step / 1000; value += step) {
-    ticks.push(Number(value.toFixed(10)));
+    // Ноль нормализуется: у оси с отрицательной частью накопление шага
+    // приходит в ноль снизу (−2,8·10⁻¹⁷ у Южного Судана), toFixed даёт
+    // «−0.0000000000», а формат «0%» печатает такое деление как «−0%».
+    const tick = Number(value.toFixed(10));
+    ticks.push(tick === 0 ? 0 : tick);
   }
   return { min, max, ticks };
 };

@@ -85,6 +85,20 @@ const children = (node, ns, name) =>
 
 const child = (node, ns, name) => children(node, ns, name)[0] || null;
 
+// Векторный слой картинки: PowerPoint хранит SVG расширением к a:blip и
+// рисует именно его, а растровая часть остаётся запасной. Подменять слот
+// картинки, не сняв слой, бессмысленно — правило то же в scripts/fill_template.py.
+const SVG_BLIP_URI = '{96DAC541-7B7A-43D3-8B79-37D633B846F1}';
+
+const dropSvgLayer = (blip) => {
+  const list = child(blip, NS.a, 'extLst');
+  if (!list) return;
+  children(list, NS.a, 'ext')
+    .filter((ext) => (ext.getAttribute('uri') || '').toUpperCase() === SVG_BLIP_URI)
+    .forEach((ext) => list.removeChild(ext));
+  if (!children(list, NS.a, 'ext').length) list.parentNode.removeChild(list);
+};
+
 // Геометрия объекта. Её отсутствие означает, что объект пропускается —
 // так же, как при снятии макета, иначе разъедется нумерация.
 const hasXfrm = (node) => {
@@ -1597,6 +1611,12 @@ const walk = (nodes, prefix, seen, content, onChart, onImage, onHyperlink) => {
       const blip = node.getElementsByTagNameNS(NS.a, 'blip')[0];
       const rId = blip?.getAttributeNS(NS.r, 'embed');
       if (rId) onImage(rId, imageData);
+
+      // У картинки может быть векторный слой: PowerPoint рисует его, а не
+      // растровый, и подменённая карта страны осталась бы невидимой под
+      // мадагаскарским SVG. Слой снимается — остаётся растр (карта цифрового
+      // блока, p2-Рисунок 58).
+      if (blip) dropSvgLayer(blip);
 
       // картинка страны приходит уже кадрированной — обрезка шаблона снимается,
       // иначе PowerPoint покажет её кусок (srcRect подогнан под Мадагаскар)

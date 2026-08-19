@@ -7,6 +7,9 @@ import datetime
 import decimal
 
 
+import functools
+
+
 import json
 
 
@@ -877,6 +880,21 @@ ENERGY_VALUES = {
 }
 
 
+# Блок «Цифровая экономика»: показатель с местом в рейтинге и годом —
+# устроен как плитка «Энергетики». Значение в таблице уже в процентах
+# (77,4 — доля пользователей), год свой у каждой страны: у трёх стран
+# данные старее 2024-го.
+DIGITAL_VALUES = {
+    'p2-TextBox 3586': ('ind_internet', PERCENT),  # пользователи Интернета, %
+}
+DIGITAL_RANKS = {
+    'p2-TextBox 3588': 'rank_ind_internet',
+}
+DIGITAL_YEARS = {
+    'p2-TextBox 3585': 'rank_year_internet',
+}
+
+
 # Показатель шапки: колонка data.xlsx, множитель до единиц шаблона,
 # правило точности, суффикс. Множитель нужен там, где единицы расходятся:
 # ВВП на душу лежит в долларах, а подписан «тыс. долл./чел.».
@@ -1574,6 +1592,18 @@ def build_treemap(record):
     return {'nodes': nodes, 'empty': not has_value}
 
 
+@functools.lru_cache(maxsize=None)
+def template_axis_step(ident):
+    """Шаг оси значений, зашитый в шаблоне (доля, 0.01 — процентный пункт)."""
+    with open(LAYOUT, encoding='utf-8') as f:
+        layout = json.load(f)
+    for sheet in layout['sheets']:
+        for el in sheet['elements']:
+            if el['id'] == ident:
+                return ((el.get('chart') or {}).get('axis') or {}).get('valUnit')
+    return None
+
+
 def element_box(ident):
     """Рамка блока из макета, в px листа."""
     with open(LAYOUT, encoding='utf-8') as f:
@@ -1700,7 +1730,13 @@ def build_gdp_chart(record):
             max(numbers + [0]) - min(numbers + [0]), GDP_TICKS,
             factors=GDP_STEPS, minimum=GDP_MIN_STEP,
         )
-        if step:
+        # Шаг пишется, только когда он отличается от шаблонного: стране,
+        # которой хватает шаблонного деления, ось считается ровно теми же
+        # числами, что и до расчёта. Иначе точный 0.01 против шаблонного
+        # 0.010000000000000002 (PowerPoint хранит шаг с погрешностью)
+        # поднимал бы верх оси Джибути с 7% на 8% на пустом месте.
+        template = template_axis_step(GDP_CHART_ID)
+        if step and (template is None or abs(step - template) > 1e-12):
             chart['valUnit'] = step
 
     return chart
@@ -1847,6 +1883,38 @@ def build_energy(record, runs):
 
     for ident, column in ENERGY_YEARS.items():
         raw = ENERGY_ACCESS_YEAR if column is None else record.get(column)
+        text[ident] = [['']] if is_missing(raw) else [
+            split_year_runs(raw, runs.get(ident, 1))
+        ]
+
+    return text
+
+
+def build_digital(record, runs):
+    """Плитка блока «Цифровая экономика»: показатель, место в рейтинге, год."""
+    text = {}
+
+    for ident, (column, rule) in DIGITAL_VALUES.items():
+        raw = record.get(column)
+        if is_missing(raw):
+            text[ident] = [['—']]
+            continue
+        try:
+            value = float(raw)
+        except (TypeError, ValueError):
+            text[ident] = [['—']]
+            continue
+        formatted = format_header_value(value, rule, '%')
+        text[ident] = [split_runs(formatted, runs.get(ident, 1))]
+
+    for ident, column in DIGITAL_RANKS.items():
+        raw = record.get(column)
+        text[ident] = [['—']] if is_missing(raw) else [
+            split_rank_runs(raw, runs.get(ident, 1))
+        ]
+
+    for ident, column in DIGITAL_YEARS.items():
+        raw = record.get(column)
         text[ident] = [['']] if is_missing(raw) else [
             split_year_runs(raw, runs.get(ident, 1))
         ]
@@ -2525,6 +2593,7 @@ def main():
             text.update(TREEMAP_TEXT)
         text.update(build_header(record or {}, runs))
         text.update(build_energy(record or {}, runs))
+        text.update(build_digital(record or {}, runs))
         text.update(build_energy_text(
             record or {}, energy_box, energy_paragraphs, energy_runs
         ))

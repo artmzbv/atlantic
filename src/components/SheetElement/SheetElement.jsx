@@ -29,16 +29,30 @@ const SheetElement = ({ element }) => {
       if (!url) return null;
       const crop = image.crop;
 
+      // Обводка картинки из шаблона: у карты блока «Логистика и
+      // инфраструктура» рамка 3 pt, и в выгрузках она остаётся сама собой,
+      // так как живёт в объекте шаблона. Здесь её надо нарисовать явно —
+      // иначе веб расходится с PPTX. Рамка рисуется внутрь бокса, чтобы
+      // картинка под ней лежала теми же пикселями, что и в PowerPoint.
+      const frame = element.line
+        ? {
+          outline: `${element.line.w}px ${element.line.dash ? 'dashed' : 'solid'} ${element.line.color}`,
+          outlineOffset: -element.line.w,
+        }
+        : {};
+
       // без обрезки картинка просто растягивается по рамке, как в PowerPoint
       if (!crop) {
-        return <img className="sheet-el sheet-el_image" style={style} src={url} alt="" />;
+        return (
+          <img className="sheet-el sheet-el_image" style={{ ...style, ...frame }} src={url} alt="" />
+        );
       }
 
       // srcRect: рамка показывает кусок исходника — считаем размер и сдвиг
       const scaleX = 1 / (1 - crop.l - crop.r);
       const scaleY = 1 / (1 - crop.t - crop.b);
       return (
-        <div className="sheet-el sheet-el_crop" style={style}>
+        <div className="sheet-el sheet-el_crop" style={{ ...style, ...frame }}>
           <img
             className="sheet-el__source"
             src={url}

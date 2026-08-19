@@ -12,6 +12,7 @@
 
 import { formatNumber } from '../utils/format';
 import {
+  DIGITAL_MAP_ID,
   HEADER_MAP_ID,
   INFRA_MAP_ID,
   TEMPLATE_COUNTRY,
@@ -47,6 +48,11 @@ const bindings = (data) => {
     images[INFRA_MAP_ID] = {
       url: `${publicUrl}/africa_infra/${data.code}.png`,
       crop: null,
+    };
+    // карта цифрового блока снята по своей стране и уже в пропорциях рамки,
+    // поэтому ложится в слот как есть
+    images[DIGITAL_MAP_ID] = {
+      url: `${publicUrl}/africa_digit/${data.code}.png`,
     };
   }
 

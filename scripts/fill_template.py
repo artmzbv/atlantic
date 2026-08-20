@@ -33,6 +33,10 @@ COUNTRIES_DIR = os.path.join(ROOT, 'src', 'data', 'countries')
 MAPS_DIR = os.path.join(ROOT, 'public', 'africa_map')
 INFRA_DIR = os.path.join(ROOT, 'public', 'africa_infra')
 DIGIT_DIR = os.path.join(ROOT, 'public', 'africa_digit')
+# Пропорции холста карт africa_infra и africa_digit (3507×2480): под них
+# ужимается объект картинки на листе. То же значение — mapAspect
+# в src/data/bindings.js.
+MAP_CANVAS_RATIO = 3507 / 2480
 
 # Листы страны. Совпадает с PAGES в src/utils/constants/constants.js:
 # третий лист — «Сотрудничество с Россией».
@@ -272,6 +276,29 @@ def align_column_total(node, chart_id, index, chart_data):
         props.set('algn', 'ctr')
 
 
+def align_roads_row(node, row, rows):
+    """Ставит бокс километров или выноску напротив своей строки стека.
+
+    Строки делят область построения «Автодорог» поровну — формула та же,
+    что в Sheet.jsx и exportPptx.js.
+    """
+    box = element_box(ROADS_CHART_ID)
+    plot = chart_plot(ROADS_CHART_ID)
+    if not box or not plot:
+        return
+    _, chart_y, _, chart_h = box
+    top = chart_y + plot.get('y', 0) * chart_h
+    band = plot.get('h', 1) * chart_h / rows
+    xfrm = node.find(f'.//{{{A}}}xfrm')
+    off = xfrm.find(f'{{{A}}}off') if xfrm is not None else None
+    ext = xfrm.find(f'{{{A}}}ext') if xfrm is not None else None
+    if off is None or ext is None:
+        return
+    height = int(ext.get('cy')) / EMU_PER_PX
+    center = top + band * (row + 0.5)
+    off.set('y', str(round((center - height / 2) * EMU_PER_PX)))
+
+
 def align_trade_totals(node, chart_id, rows):
     """Раскладывает строки колонки объёмов по полосам графика.
 
@@ -472,6 +499,15 @@ HEADER_MAP_ID = 'p1-Picture 9'
 INFRA_MAP_ID = 'p2-Рисунок 57'
 # Карта блока «Цифровая экономика»: её готовит scripts/import_digit.py
 DIGITAL_MAP_ID = 'p2-Рисунок 58'
+# Подраздел «Автодороги»: колонка «длина, км» и выноски встают напротив
+# строк стека. Совпадает с ROADS_* в src/utils/constants/constants.js.
+ROADS_CHART_ID = 'p2-Диаграмма 3590'
+ROADS_KM_IDS = ['p2-TextBox 47', 'p2-TextBox 51',
+                'p2-TextBox 53', 'p2-TextBox 60']
+ROADS_TICK_IDS = ['p2-Прямая соединительная линия 112',
+                  'p2-Прямая соединительная линия 114',
+                  'p2-Прямая соединительная линия 118',
+                  'p2-Прямая соединительная линия 115']
 TREEMAP_ID = 'p1-Диаграмма 36'
 TREEMAP_LEGACY_OVERLAYS = {
     'p1-TextBox 14',
@@ -1040,19 +1076,23 @@ def load_country(code):
         raise FileNotFoundError(f'не найдена карта страны: {map_path}')
     content['images'].setdefault(HEADER_MAP_ID, {'path': map_path})
 
-    # Карта инфраструктуры уже кадрирована под рамку блока, поэтому обрезку
-    # шаблона снимаем: она была подогнана под картинку Мадагаскара.
+    # Карты блоков — холст исходника как есть; объект на листе ужимается
+    # по высоте под пропорции карты (aspect) и стоит в верхнем левом углу
+    # слота. Обрезку шаблона у карты инфраструктуры снимаем: она была
+    # подогнана под картинку Мадагаскара.
     infra_path = os.path.join(INFRA_DIR, f'{code}.png')
     if os.path.isfile(infra_path):
         content['images'].setdefault(
-            INFRA_MAP_ID, {'path': infra_path, 'crop': None}
+            INFRA_MAP_ID,
+            {'path': infra_path, 'crop': None, 'aspect': MAP_CANVAS_RATIO},
         )
 
-    # Карта цифрового блока снята по своей стране и уже в пропорциях рамки,
-    # обрезки у объекта шаблона нет — подставляется как есть.
     digit_path = os.path.join(DIGIT_DIR, f'{code}.png')
     if os.path.isfile(digit_path):
-        content['images'].setdefault(DIGITAL_MAP_ID, {'path': digit_path})
+        content['images'].setdefault(
+            DIGITAL_MAP_ID,
+            {'path': digit_path, 'aspect': MAP_CANVAS_RATIO},
+        )
 
     return content
 
@@ -2320,6 +2360,21 @@ def walk(nodes, slide, content, ctx, prefix='', chart_workbooks=None,
             node.getparent().remove(node)
             continue
 
+        # Колонка «длина, км» и выноски «Автодорог» встают напротив строк
+        # стека: строки делят область построения поровну, лишние снимаются
+        # со слайда. Формула та же, что в Sheet.jsx и exportPptx.js.
+        roads_row = (ROADS_KM_IDS.index(ident) if ident in ROADS_KM_IDS
+                     else ROADS_TICK_IDS.index(ident)
+                     if ident in ROADS_TICK_IDS else -1)
+        if roads_row != -1:
+            roads_rows = len(((content.get('charts') or {})
+                              .get(ROADS_CHART_ID) or {}).get('categories') or [])
+            if roads_rows:
+                if roads_row >= roads_rows:
+                    node.getparent().remove(node)
+                    continue
+                align_roads_row(node, roads_row, roads_rows)
+
         # ничего своего для этого блока нет — оставляем его пустым
         if content.get('blank_empty') \
                 and ident not in content['structural'] \
@@ -2405,6 +2460,15 @@ def walk(nodes, slide, content, ctx, prefix='', chart_workbooks=None,
                 src_rect = node.find(f'.//{{{A}}}srcRect')
                 if src_rect is not None:
                     src_rect.getparent().remove(src_rect)
+
+            # Пропорции пришедшей картинки: объект ужимается по высоте под
+            # них, оставаясь в верхнем левом углу слота, — рамка обнимает
+            # карту без пустоты. Правило то же в вебе и exportPptx.js.
+            aspect = image_data.get('aspect')
+            if aspect:
+                ext = node.find(f'.//{{{A}}}xfrm/{{{A}}}ext')
+                if ext is not None and ext.get('cx'):
+                    ext.set('cy', str(round(int(ext.get('cx')) / aspect)))
 
         chart_data = content['charts'].get(ident)
         if chart_data and tag == 'graphicFrame':

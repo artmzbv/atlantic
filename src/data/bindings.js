@@ -43,16 +43,20 @@ const bindings = (data) => {
     images[HEADER_MAP_ID] = {
       url: `${publicUrl}/africa_map/${data.code}.png`,
     };
-    // карта инфраструктуры уже кадрирована под рамку блока, поэтому обрезку
-    // шаблона снимаем: она была подогнана под картинку Мадагаскара
+    // Карты блоков — холст исходника как есть (3507×2480). Объект на листе
+    // ужимается по высоте под пропорции карты (aspect), оставаясь в верхнем
+    // левом углу слота: обводка обнимает картинку без пустого пространства.
+    // То же значение — MAP_CANVAS_RATIO в scripts/fill_template.py.
+    const mapAspect = 3507 / 2480;
+    // обрезку шаблона снимаем: она была подогнана под картинку Мадагаскара
     images[INFRA_MAP_ID] = {
       url: `${publicUrl}/africa_infra/${data.code}.png`,
       crop: null,
+      aspect: mapAspect,
     };
-    // карта цифрового блока снята по своей стране и уже в пропорциях рамки,
-    // поэтому ложится в слот как есть
     images[DIGITAL_MAP_ID] = {
       url: `${publicUrl}/africa_digit/${data.code}.png`,
+      aspect: mapAspect,
     };
   }
 

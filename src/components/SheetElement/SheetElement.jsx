@@ -29,6 +29,12 @@ const SheetElement = ({ element }) => {
       if (!url) return null;
       const crop = image.crop;
 
+      // Пропорции пришедшей картинки: объект ужимается по высоте под них,
+      // оставаясь в верхнем левом углу слота, — рамка блока обнимает карту
+      // без пустого пространства. Правило то же в обеих выгрузках.
+      const boxHeight = image.aspect ? w / image.aspect : h;
+      const fitted = image.aspect ? { ...style, height: boxHeight } : style;
+
       // Обводка картинки из шаблона: у карты блока «Логистика и
       // инфраструктура» рамка 3 pt, и в выгрузках она остаётся сама собой,
       // так как живёт в объекте шаблона. Здесь её надо нарисовать явно —
@@ -44,7 +50,7 @@ const SheetElement = ({ element }) => {
       // без обрезки картинка просто растягивается по рамке, как в PowerPoint
       if (!crop) {
         return (
-          <img className="sheet-el sheet-el_image" style={{ ...style, ...frame }} src={url} alt="" />
+          <img className="sheet-el sheet-el_image" style={{ ...fitted, ...frame }} src={url} alt="" />
         );
       }
 

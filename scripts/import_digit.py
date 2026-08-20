@@ -1,11 +1,10 @@
 """Карты блока «Цифровая экономика» → статические ресурсы дашборда.
 
 Исходники лежат в папке ``africa_digit`` — SVG, названные по-английски,
-те же имена, что в ``africa_infra``. В отличие от карт инфраструктуры
-кадрировать их не нужно: каждый файл уже снят по своей стране, а холст
-(3507×2480, отношение 1,414) совпадает с рамкой блока на листе
-(208,72×147,71 — 1,413). Поэтому карта просто растеризуется целиком
-и ложится в тот же слот, где на листе лежит карта Мадагаскара.
+те же имена, что в ``africa_infra``. Каждый файл уже снят по своей стране,
+поэтому PNG — это холст (3507×2480) как есть, а объект на листе ужимается
+под его пропорции (см. aspect в src/data/bindings.js): картинка стоит
+в верхнем левом углу слота, рамка-прямоугольник обнимает её без пустоты.
 
 Растеризует headless Chrome — тем же способом, что scripts/import_infra.py.
 
@@ -23,6 +22,7 @@ from import_infra import (
     chrome_path,
     page_source,
     shoot,
+    svg_size,
 )
 
 SOURCE = os.path.join(ROOT, 'africa_digit')
@@ -65,9 +65,8 @@ def frame_box():
 
 def main():
     chrome = chrome_path()
-    frame_w, frame_h = frame_box()
+    frame_w, _ = frame_box()
     width = round(frame_w * SCALE)
-    height = round(frame_h * SCALE)
 
     with open(COUNTRIES, encoding='utf-8') as stream:
         countries = json.load(stream)
@@ -86,16 +85,16 @@ def main():
             missing.append(f"{country['code']} — {country['name']}")
             continue
 
+        svg = os.path.join(SOURCE, filename)
+        canvas_w, canvas_h = svg_size(svg)
+        height = round(width / (canvas_w / canvas_h))
+
         target = os.path.join(OUTPUT, f"{country['code']}.png")
-        shoot(
-            chrome,
-            page_source(os.path.join(SOURCE, filename), width, height),
-            target, width, height,
-        )
+        shoot(chrome, page_source(svg, width, height), target, width, height)
         done.append(country['code'])
         print(f"{country['code']}: {filename}", flush=True)
 
-    print(f'\nготово: {len(done)} карт {width}×{height} → {OUTPUT}')
+    print(f'\nготово: {len(done)} карт шириной {width} → {OUTPUT}')
     if missing:
         print('нет исходника:')
         for item in missing:

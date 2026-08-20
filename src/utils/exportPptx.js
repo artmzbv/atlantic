@@ -14,6 +14,9 @@ import {
   RESOURCE_RANK_MIN_GAP,
   RESOURCE_RANK_PAD,
   RESOURCE_RANK_TITLE_ID,
+  ROADS_CHART_ID,
+  ROADS_KM_IDS,
+  ROADS_TICK_IDS,
   TEMPLATE_COUNTRY,
   TRADE_TOTALS,
   TREEMAP_ID,
@@ -1538,6 +1541,32 @@ const walk = (nodes, prefix, seen, content, onChart, onImage, onHyperlink) => {
       return;
     }
 
+    // Колонка «длина, км» и выноски «Автодорог» встают напротив строк стека:
+    // строки делят область построения поровну, лишние снимаются со слайда.
+    // Формула та же, что в Sheet.jsx и fill_template.py.
+    const roadsRow = ROADS_KM_IDS.indexOf(id) !== -1
+      ? ROADS_KM_IDS.indexOf(id) : ROADS_TICK_IDS.indexOf(id);
+    if (roadsRow !== -1) {
+      const rows = content.charts?.[ROADS_CHART_ID]?.categories?.length;
+      if (rows) {
+        if (roadsRow >= rows) {
+          node.parentNode.removeChild(node);
+          return;
+        }
+        const roadsBox = elementBox(ROADS_CHART_ID);
+        const roadsPlot = chartPlot(ROADS_CHART_ID);
+        const off = node.getElementsByTagNameNS(NS.a, 'off')[0];
+        const ext = node.getElementsByTagNameNS(NS.a, 'ext')[0];
+        if (roadsBox && roadsPlot && off && ext) {
+          const top = roadsBox[1] + roadsPlot.y * roadsBox[3];
+          const band = (roadsPlot.h * roadsBox[3]) / rows;
+          const height = Number(ext.getAttribute('cy')) / EMU_PER_PX;
+          const center = top + band * (roadsRow + 0.5);
+          off.setAttribute('y', String(Math.round((center - height / 2) * EMU_PER_PX)));
+        }
+      }
+    }
+
     const paragraphs = content.text?.[id];
     const chartData = content.charts?.[id];
     const imageData = content.images?.[id];
@@ -1635,6 +1664,16 @@ const walk = (nodes, prefix, seen, content, onChart, onImage, onHyperlink) => {
       if (imageData.crop === null) {
         const srcRect = node.getElementsByTagNameNS(NS.a, 'srcRect')[0];
         if (srcRect) srcRect.parentNode.removeChild(srcRect);
+      }
+
+      // Пропорции пришедшей картинки: объект ужимается по высоте под них,
+      // оставаясь в верхнем левом углу слота, — рамка обнимает карту без
+      // пустого пространства. Правило то же в вебе и fill_template.py.
+      if (imageData.aspect) {
+        const ext = node.getElementsByTagNameNS(NS.a, 'xfrm')[0]
+          ?.getElementsByTagNameNS(NS.a, 'ext')[0];
+        const cx = Number(ext?.getAttribute('cx'));
+        if (ext && cx) ext.setAttribute('cy', String(Math.round(cx / imageData.aspect)));
       }
     }
 

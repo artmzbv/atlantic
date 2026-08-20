@@ -3,10 +3,10 @@
 Исходники лежат в папке ``africa_infra`` — SVG, названные по-английски.
 Каждый файл уже снят по своей стране: холст (ландшафт 3507×2480) — это
 и есть готовый кадр, включая архипелаги вроде Сейшел, где страна — точки
-в океане. Поэтому карта не перекраивается: она вписывается в рамку блока
-целиком, без искажений, а разницу пропорций (рамка портретная, холст
-ландшафтный) закрывают прозрачные поля сверху и снизу — PNG собирается
-ровно в пропорциях рамки, и PowerPoint растягивает его без деформации.
+в океане. Карта не перекраивается и не дополняется полями: PNG — это холст
+как есть, а под его пропорции ужимается сам объект на листе (см. aspect
+в src/data/bindings.js) — картинка стоит в верхнем левом углу рамки блока,
+и обводка обнимает её без пустого пространства.
 
 Растеризует headless Chrome: он единственный на машине умеет SVG.
 
@@ -19,8 +19,6 @@ import os
 import subprocess
 import sys
 import tempfile
-
-from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SOURCE = os.path.join(ROOT, 'africa_infra')
@@ -66,18 +64,6 @@ def source_file(country):
     return None
 
 
-def frame_ratio():
-    """Пропорции рамки блока — по ним кадрируется карта."""
-    with open(LAYOUT, encoding='utf-8') as stream:
-        layout = json.load(stream)
-    for sheet in layout['sheets']:
-        for element in sheet['elements']:
-            if element['id'] == INFRA_MAP_ID:
-                _, _, width, height = element['box']
-                return width / height
-    raise KeyError(f'в макете нет объекта {INFRA_MAP_ID}')
-
-
 def svg_size(path):
     """Размер холста SVG из viewBox."""
     with open(path, encoding='utf-8') as stream:
@@ -120,27 +106,8 @@ def page_source(svg_path, width, height):
     )
 
 
-def pad_to_frame(png_path, frame_ratio_value):
-    """Дополнить карту прозрачными полями до пропорций рамки блока.
-
-    Холст исходников ландшафтный, рамка на листе портретная. Карта
-    вписывается целиком и без искажений, а разницу закрывают равные
-    прозрачные поля сверху и снизу: PNG выходит ровно в пропорциях рамки,
-    и PowerPoint растягивает его в неё один к одному.
-    """
-    image = Image.open(png_path).convert('RGBA')
-    width, height = image.size
-    target_h = round(width / frame_ratio_value)
-    if target_h <= height:
-        return
-    sheet = Image.new('RGBA', (width, target_h), (0, 0, 0, 0))
-    sheet.paste(image, (0, (target_h - height) // 2))
-    sheet.save(png_path)
-
-
 def main():
     chrome = chrome_path()
-    ratio = frame_ratio()
 
     with open(COUNTRIES, encoding='utf-8') as stream:
         countries = json.load(stream)
@@ -167,7 +134,6 @@ def main():
         target = os.path.join(OUTPUT, f"{country['code']}.png")
         shoot(chrome, page_source(svg, OUTPUT_WIDTH, height),
               target, OUTPUT_WIDTH, height)
-        pad_to_frame(target, ratio)
         done.append(country['code'])
         print(f"{country['code']}: {filename}", flush=True)
 

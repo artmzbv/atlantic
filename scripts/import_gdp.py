@@ -763,6 +763,22 @@ ENERGY_RANK_TOTAL = 54
 # Описание сектора справа от плиток: абзацы из el_text идут буллитами,
 # ссылка el_text_link навешивается на первый глагол — как в тезисах роста.
 ENERGY_TEXT_ID = 'p1-TextBox 3651'
+# Правая колонка описания: первый абзац остаётся в средней колонке,
+# второй и дальше идут сюда.
+ENERGY_TEXT2_ID = 'p1-TextBox 3696'
+# Заголовок блока: два главных источника генерации из данных страны.
+GENERATION_TITLE_ID = 'p1-TextBox 126'
+GENERATION_TITLE_NAMES = {
+    'Газ': 'газ',
+    'Уголь': 'уголь',
+    'Нефтепродукты и прочее ископаемое топливо': 'нефтепродукты',
+    'Ветроэнергетика': 'ветроэнергетика',
+    'Биоэнергетика': 'биоэнергетика',
+    'Солнечная энергетика': 'солнечная энергетика',
+    'Гидроэнергетика': 'гидроэнергетика',
+    'Атомная энергетика': 'атомная энергетика',
+    'Прочие возобновляемые источники': 'прочие возобновляемые источники',
+}
 
 
 ENERGY_YEARS = {
@@ -1109,6 +1125,36 @@ def generation_ramp(palette, count):
         weight = position - low
         ramp.append(scale[low] if weight < 1e-6 else _mix(scale[low], scale[high], weight))
     return ramp
+
+
+def build_generation_title(record):
+    """Заголовок блока: два главных источника генерации из данных.
+
+    Берутся два источника с наибольшими долями (при равенстве — в порядке
+    GENERATION_SOURCES, как в стеке генерации). У страны с единственным
+    источником глагол в единственном числе.
+    """
+    shares = []
+    for column in GENERATION_SOURCES:
+        raw = record.get(column)
+        if is_missing(raw):
+            continue
+        try:
+            value = float(raw)
+        except (TypeError, ValueError):
+            continue
+        if value > 0:
+            shares.append((column, value))
+    if not shares:
+        return {}
+
+    top = sorted(shares, key=lambda item: -item[1])[:2]
+    names = [GENERATION_TITLE_NAMES.get(name, name.lower()) for name, _ in top]
+    if len(names) == 1:
+        title = f'Основным источником энергии является {names[0]}'
+    else:
+        title = f'Основными источниками энергии являются {" и ".join(names)}'
+    return {GENERATION_TITLE_ID: [[title]]}
 
 
 def build_generation(record, country_name, colors):
@@ -2004,42 +2050,35 @@ def build_digital(record, runs):
     return text
 
 
-def build_energy_text(record, box, paragraph_count, run_counts):
-    """Описание энергосектора справа: абзацы буллитами, ссылка на глаголе.
+def build_energy_text(record, box_first, box_rest):
+    """Описание энергосектора двумя колонками: первый абзац — в средней,
+    второй и дальше — в правой.
 
-    Текст кладётся только в те абзацы шаблона, где есть прогоны: пустые
-    абзацы служат отбивкой, и вставить в них нечего. Если абзацев в данных
-    больше, чем таких мест, хвост дописывается в последний — иначе часть
-    текста молча пропала бы.
+    Кегль общий на обе колонки — подбирается по той, где текст сидит
+    плотнее, иначе колонки набраны по-разному. Ссылка на страновую страницу
+    Africa Energy Portal стоит на первом глаголе первого абзаца, как
+    в тезисах под графиком роста.
     """
     raw = record.get('el_text')
     if is_missing(raw):
-        return {ENERGY_TEXT_ID: [[] for _ in range(paragraph_count)]}
+        return {ENERGY_TEXT_ID: [['']], ENERGY_TEXT2_ID: [['']]}
 
     parts = [part.strip() for part in str(raw).split(chr(10)) if part.strip()]
-    places = [index for index, count in enumerate(run_counts) if count]
-    if len(parts) > len(places):
-        head, tail = parts[:len(places)], parts[len(places):]
-        head[-1] = ' '.join([head[-1], *tail])
-        parts = head
+    first, rest = parts[0], parts[1:]
 
-    size = energy_font_size(parts, box)
-    paragraphs = [[] for _ in range(paragraph_count)]
-    for order, (index, part) in enumerate(zip(places, parts)):
-        # ссылка ведёт на страновую страницу Africa Energy Portal и стоит
-        # на первом глаголе, как в тезисах под графиком роста
-        runs = (
-            linked_first_verb(part, record.get('el_text_link'))
-            if order == 0 else [part]
-        )
-        paragraphs[index] = {
-            'runs': style_runs(runs, size),
-            # подпись источника идёт последней и маркером не выделяется
-            'bullet': None if part.startswith('Источник') else BULLET_CHAR,
-            'marginLeft': BULLET_MARGIN,
-        }
+    size = energy_font_size([first], box_first)
+    if rest:
+        size = min(size, energy_font_size(rest, box_rest))
 
-    return {ENERGY_TEXT_ID: paragraphs}
+    text = {
+        ENERGY_TEXT_ID: [style_runs(
+            linked_first_verb(first, record.get('el_text_link')), size
+        )],
+        ENERGY_TEXT2_ID: (
+            [style_runs([part], size) for part in rest] if rest else [['']]
+        ),
+    }
+    return text
 
 
 def build_growth_bullets(record):
@@ -2332,19 +2371,6 @@ def chart_series_colors(chart_id):
     return []
 
 
-def energy_text_geometry():
-    """Рамка блока описания и число прогонов в каждом его абзаце."""
-    with open(LAYOUT, encoding='utf-8') as f:
-        layout = json.load(f)
-    for sheet in layout['sheets']:
-        for el in sheet['elements']:
-            if el['id'] != ENERGY_TEXT_ID:
-                continue
-            paragraphs = (el.get('text') or {}).get('paragraphs') or []
-            return el['box'], len(paragraphs), [len(p['runs']) for p in paragraphs]
-    return None, 0, []
-
-
 def first_paragraph_runs():
     """Сколько прогонов в первом абзаце каждого блока шапки.
 
@@ -2603,7 +2629,8 @@ def main():
 
     table = read_table()
     runs = first_paragraph_runs()
-    energy_box, energy_paragraphs, energy_runs = energy_text_geometry()
+    energy_box = element_box(ENERGY_TEXT_ID) or [0, 0, 334.9, 166.4]
+    energy_box2 = element_box(ENERGY_TEXT2_ID) or [0, 0, 275.1, 190.6]
     generation_colors = chart_series_colors(GENERATION_CHART_ID)
     investors_untranslated = set()
     # у графиков торговли своё число рядов: экспорт в шаблоне на один ряд
@@ -2676,9 +2703,9 @@ def main():
         text.update(build_header(record or {}, runs))
         text.update(build_energy(record or {}, runs))
         text.update(build_digital(record or {}, runs))
-        text.update(build_energy_text(
-            record or {}, energy_box, energy_paragraphs, energy_runs
-        ))
+        text.update(build_energy_text(record or {}, energy_box, energy_box2))
+        text.pop(GENERATION_TITLE_ID, None)
+        text.update(build_generation_title(record or {}))
         text.update(build_growth_bullets(record or {}))
         politics = build_politics(record or {})
         if politics:

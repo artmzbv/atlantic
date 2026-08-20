@@ -57,13 +57,22 @@ const applyText = (text, replacement) => {
   // Абзацы, для которых замены нет, остаются как в шаблоне — так же
   // ведёт себя выгрузка в PPTX. Иначе достаточно подставить число в первый
   // абзац, чтобы из блока пропала подпись единиц измерения во втором.
+  // Абзацев больше, чем в шаблоне, — дописываются стилем последнего:
+  // так описание энергосектора ложится в правую колонку любым числом
+  // абзацев. Правило то же в обеих выгрузках.
+  const last = text.paragraphs[text.paragraphs.length - 1];
   return {
     ...text,
-    paragraphs: text.paragraphs.map((paragraph, index) => (
-      index < paragraphs.length && paragraphs[index] !== null
-        ? applyParagraph(paragraph, paragraphs[index])
-        : paragraph
-    )),
+    paragraphs: [
+      ...text.paragraphs.map((paragraph, index) => (
+        index < paragraphs.length && paragraphs[index] !== null
+          ? applyParagraph(paragraph, paragraphs[index])
+          : paragraph
+      )),
+      ...paragraphs.slice(text.paragraphs.length).map((extra) => (
+        extra !== null ? applyParagraph(last, extra) : last
+      )),
+    ],
   };
 };
 

@@ -504,6 +504,17 @@ const setHyperlink = (run, href, onHyperlink) => {
 };
 
 const setParagraphs = (txBody, paragraphs, onHyperlink) => {
+  // Абзацев больше, чем в шаблоне: дописываем клоны последнего — так
+  // описание энергосектора ложится в правую колонку любым числом абзацев.
+  // Правило то же, что в content.js и fill_template.py.
+  const own = children(txBody, NS.a, 'p');
+  for (let extra = own.length; extra > 0 && extra < paragraphs.length; extra += 1) {
+    const last = own[own.length - 1];
+    const clone = last.cloneNode(true);
+    last.parentNode.insertBefore(clone, last.nextSibling);
+    own.push(clone);
+  }
+
   children(txBody, NS.a, 'p').forEach((paragraph, index) => {
     if (index >= paragraphs.length) return;
     let texts = paragraphs[index];

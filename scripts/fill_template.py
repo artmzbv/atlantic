@@ -1240,6 +1240,13 @@ def set_paragraphs(tx_body, paragraphs, slide):
     места «73-е» в блоке ресурсов — внутри поля те же rPr и a:t.
     """
     own = tx_body.findall(f'{{{A}}}p')
+    # Абзацев больше, чем в шаблоне: дописываем клоны последнего — так
+    # описание энергосектора ложится в правую колонку любым числом абзацев.
+    # Правило то же, что в content.js и exportPptx.js.
+    while own and len(own) < len(paragraphs):
+        clone = copy.deepcopy(own[-1])
+        own[-1].addnext(clone)
+        own.append(clone)
     for index, paragraph in enumerate(own):
         if index >= len(paragraphs):
             break

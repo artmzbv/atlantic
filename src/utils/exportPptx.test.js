@@ -439,7 +439,7 @@ test('exports only non-zero generation sources, with own colors and labels', asy
   expect(legend.getElementsByTagNameNS(C, 'manualLayout')).toHaveLength(1);
 });
 
-test('exports energy tiles and the sector note with a bullet and a link', async () => {
+test('exports energy tiles and the two-column sector note with a link', async () => {
   const source = fs.readFileSync(path.join(process.cwd(), 'public', 'sheet', 'template.pptx'));
   global.fetch = jest.fn(async () => ({
     ok: true,
@@ -468,24 +468,25 @@ test('exports energy tiles and the sector note with a bullet and a link', async 
   expect(shapeText(xml(slide), 'TextBox 3586')).toContain('/54');
   expect(shapeText(xml(slide), 'TextBox 3588')).toContain('2024');
 
-  // описание сектора: маркеры, которых в шаблоне нет, и ссылка на глаголе
+  // заголовок блока собирается из двух главных источников генерации
+  expect(shapeText(xml(slide), 'TextBox 126'))
+    .toBe(kenya.text['p1-TextBox 126'][0][0]);
+
+  // описание сектора двумя колонками: первый абзац в средней,
+  // второй и дальше — в правой
   const note = Array.from(xml(slide).getElementsByTagNameNS(P, 'sp'))
     .find((node) => node.getElementsByTagNameNS(P, 'cNvPr')[0]
       ?.getAttribute('name') === 'TextBox 3651');
-  const paragraphs = Array.from(note.getElementsByTagNameNS(A, 'p'));
-  const filled = paragraphs.filter((paragraph) =>
-    Array.from(paragraph.getElementsByTagNameNS(A, 't'))
+  expect(shapeText(xml(slide), 'TextBox 3651'))
+    .toBe(kenya.text['p1-TextBox 3651'][0].map((run) => run.t).join(''));
+  const rest = kenya.text['p1-TextBox 3696'];
+  const second = Array.from(xml(slide).getElementsByTagNameNS(P, 'sp'))
+    .find((node) => node.getElementsByTagNameNS(P, 'cNvPr')[0]
+      ?.getAttribute('name') === 'TextBox 3696');
+  const filled = Array.from(second.getElementsByTagNameNS(A, 'p'))
+    .filter((paragraph) => Array.from(paragraph.getElementsByTagNameNS(A, 't'))
       .some((node) => node.textContent.trim()));
-  const bulleted = filled.filter((paragraph) =>
-    paragraph.getElementsByTagNameNS(A, 'buChar').length);
-  // текст описания идёт буллитами, кроме подписи источника, если она есть
-  const withSource = filled.filter((paragraph) =>
-    Array.from(paragraph.getElementsByTagNameNS(A, 't'))
-      .some((node) => node.textContent.startsWith('Источник')));
-  expect(bulleted).toHaveLength(filled.length - withSource.length);
-  withSource.forEach((paragraph) => {
-    expect(paragraph.getElementsByTagNameNS(A, 'buNone')).toHaveLength(1);
-  });
+  expect(filled).toHaveLength(rest.length);
 
   const linkRun = Array.from(note.getElementsByTagNameNS(A, 'r'))
     .find((run) => run.getElementsByTagNameNS(A, 'hlinkClick').length);

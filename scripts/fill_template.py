@@ -276,27 +276,29 @@ def align_column_total(node, chart_id, index, chart_data):
         props.set('algn', 'ctr')
 
 
-def align_roads_row(node, row, rows):
-    """Ставит бокс километров или выноску напротив своей строки стека.
+def align_row_element(node, ident, chart_id, row, rows):
+    """Ставит бокс колонки или выноску напротив своей строки графика.
 
-    Строки делят область построения «Автодорог» поровну — формула та же,
-    что в Sheet.jsx и exportPptx.js.
+    Строки делят область построения поровну — формула та же, что
+    в Sheet.jsx и exportPptx.js. Выноски торговли лежат внутри групп,
+    и их off — в системе группы, поэтому пишется сдвиг от позиции
+    шаблона, а не абсолютная координата.
     """
-    box = element_box(ROADS_CHART_ID)
-    plot = chart_plot(ROADS_CHART_ID)
-    if not box or not plot:
+    box = element_box(chart_id)
+    plot = chart_plot(chart_id)
+    own = element_box(ident)
+    if not box or not plot or not own:
         return
     _, chart_y, _, chart_h = box
     top = chart_y + plot.get('y', 0) * chart_h
     band = plot.get('h', 1) * chart_h / rows
     xfrm = node.find(f'.//{{{A}}}xfrm')
     off = xfrm.find(f'{{{A}}}off') if xfrm is not None else None
-    ext = xfrm.find(f'{{{A}}}ext') if xfrm is not None else None
-    if off is None or ext is None:
+    if off is None:
         return
-    height = int(ext.get('cy')) / EMU_PER_PX
     center = top + band * (row + 0.5)
-    off.set('y', str(round((center - height / 2) * EMU_PER_PX)))
+    delta = center - own[3] / 2 - own[1]
+    off.set('y', str(round(int(off.get('y')) + delta * EMU_PER_PX)))
 
 
 def align_trade_totals(node, chart_id, rows):
@@ -499,15 +501,43 @@ HEADER_MAP_ID = 'p1-Picture 9'
 INFRA_MAP_ID = 'p2-Рисунок 57'
 # Карта блока «Цифровая экономика»: её готовит scripts/import_digit.py
 DIGITAL_MAP_ID = 'p2-Рисунок 58'
-# Подраздел «Автодороги»: колонка «длина, км» и выноски встают напротив
-# строк стека. Совпадает с ROADS_* в src/utils/constants/constants.js.
+# Колонки, стоящие напротив строк графиков: боксы километров «Автодорог»
+# и выноски — у дорог и у двух колонок объёмов торговли. id → (график,
+# номер строки сверху). Совпадает с ROADS_*/ROW_TICKS
+# в src/utils/constants/constants.js.
 ROADS_CHART_ID = 'p2-Диаграмма 3590'
 ROADS_KM_IDS = ['p2-TextBox 47', 'p2-TextBox 51',
                 'p2-TextBox 53', 'p2-TextBox 60']
-ROADS_TICK_IDS = ['p2-Прямая соединительная линия 112',
-                  'p2-Прямая соединительная линия 114',
-                  'p2-Прямая соединительная линия 118',
-                  'p2-Прямая соединительная линия 115']
+ROW_TICKS = [
+    (ROADS_CHART_ID, ['p2-Прямая соединительная линия 112',
+                      'p2-Прямая соединительная линия 114',
+                      'p2-Прямая соединительная линия 118',
+                      'p2-Прямая соединительная линия 115']),
+    ('p1-Диаграмма 47', ['p1-Прямая соединительная линия 112#2',
+                         'p1-Прямая соединительная линия 113#2',
+                         'p1-Прямая соединительная линия 114#2',
+                         'p1-Прямая соединительная линия 118#2',
+                         'p1-Прямая соединительная линия 117#2',
+                         'p1-Прямая соединительная линия 116#2',
+                         'p1-Прямая соединительная линия 115#4',
+                         'p1-Прямая соединительная линия 115#5',
+                         'p1-Прямая соединительная линия 115#6',
+                         'p1-Прямая соединительная линия 119#2']),
+    ('p1-Диаграмма 48', ['p1-Прямая соединительная линия 112',
+                         'p1-Прямая соединительная линия 113',
+                         'p1-Прямая соединительная линия 114',
+                         'p1-Прямая соединительная линия 118',
+                         'p1-Прямая соединительная линия 117',
+                         'p1-Прямая соединительная линия 116',
+                         'p1-Прямая соединительная линия 115',
+                         'p1-Прямая соединительная линия 115#2',
+                         'p1-Прямая соединительная линия 115#3',
+                         'p1-Прямая соединительная линия 119']),
+]
+ROW_ELEMENT_INDEX = {}
+for _row_chart, _row_ids in [(ROADS_CHART_ID, ROADS_KM_IDS)] + ROW_TICKS:
+    for _row_index, _row_id in enumerate(_row_ids):
+        ROW_ELEMENT_INDEX[_row_id] = (_row_chart, _row_index)
 TREEMAP_ID = 'p1-Диаграмма 36'
 TREEMAP_LEGACY_OVERLAYS = {
     'p1-TextBox 14',
@@ -2360,20 +2390,20 @@ def walk(nodes, slide, content, ctx, prefix='', chart_workbooks=None,
             node.getparent().remove(node)
             continue
 
-        # Колонка «длина, км» и выноски «Автодорог» встают напротив строк
-        # стека: строки делят область построения поровну, лишние снимаются
+        # Колонки, стоящие напротив строк графиков: боксы километров
+        # «Автодорог» и выноски (дороги и обе колонки объёмов торговли).
+        # Строки делят область построения поровну, лишние снимаются
         # со слайда. Формула та же, что в Sheet.jsx и exportPptx.js.
-        roads_row = (ROADS_KM_IDS.index(ident) if ident in ROADS_KM_IDS
-                     else ROADS_TICK_IDS.index(ident)
-                     if ident in ROADS_TICK_IDS else -1)
-        if roads_row != -1:
-            roads_rows = len(((content.get('charts') or {})
-                              .get(ROADS_CHART_ID) or {}).get('categories') or [])
-            if roads_rows:
-                if roads_row >= roads_rows:
+        row_slot = ROW_ELEMENT_INDEX.get(ident)
+        if row_slot is not None:
+            row_chart, row_index = row_slot
+            row_count = len(((content.get('charts') or {})
+                             .get(row_chart) or {}).get('categories') or [])
+            if row_count:
+                if row_index >= row_count:
                     node.getparent().remove(node)
                     continue
-                align_roads_row(node, roads_row, roads_rows)
+                align_row_element(node, ident, row_chart, row_index, row_count)
 
         # ничего своего для этого блока нет — оставляем его пустым
         if content.get('blank_empty') \

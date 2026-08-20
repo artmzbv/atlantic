@@ -21,7 +21,7 @@ import {
   RESOURCE_RANK_TITLE_ID,
   ROADS_CHART_ID,
   ROADS_KM_IDS,
-  ROADS_TICK_IDS,
+  ROW_TICKS,
   TEMPLATE_COUNTRY,
   TREEMAP_ID,
   TREEMAP_LEGACY_OVERLAYS,
@@ -84,29 +84,34 @@ const alignResourceRanks = (elements) => {
   });
 };
 
-// Колонка «длина, км» и выноски подраздела «Автодороги»: строки стека делят
-// область построения поровну, подпись с выноской встают напротив своей
-// строки. У страны без какого-то типа дорог строк меньше, чем боксов
-// в шаблоне, — лишние снимаются с листа, пустого места не остаётся.
-// Формула та же в обеих выгрузках.
-const alignRoadsKm = (elements) => {
-  const chart = elements.find((element) => element.id === ROADS_CHART_ID);
-  const rows = chart?.chart?.categories?.length;
-  const plot = chart?.chart?.plot;
-  if (!rows || !plot) return elements;
+// Колонки, стоящие напротив строк графиков: боксы километров «Автодорог»
+// и выноски из ROW_TICKS (дороги и обе колонки объёмов торговли). Строки
+// делят область построения поровну, подпись с выноской встают напротив
+// своей строки; у страны со строками короче шаблона лишние снимаются
+// с листа — пустого места не остаётся. Формула та же в обеих выгрузках.
+const ROW_ELEMENT_INDEX = new Map();
+ROADS_KM_IDS.forEach((id, index) => {
+  ROW_ELEMENT_INDEX.set(id, { chart: ROADS_CHART_ID, index });
+});
+ROW_TICKS.forEach(({ chart, ids }) => {
+  ids.forEach((id, index) => ROW_ELEMENT_INDEX.set(id, { chart, index }));
+});
 
-  const [, chartY, , chartH] = chart.box;
-  const top = chartY + plot.y * chartH;
-  const band = (plot.h * chartH) / rows;
+const alignRowColumns = (elements) => {
+  const byId = new Map(elements.map((element) => [element.id, element]));
 
   return elements
     .map((element) => {
-      const kmIndex = ROADS_KM_IDS.indexOf(element.id);
-      const tickIndex = ROADS_TICK_IDS.indexOf(element.id);
-      const index = kmIndex !== -1 ? kmIndex : tickIndex;
-      if (index === -1) return element;
-      if (index >= rows) return null; // лишняя строка снимается целиком
-      const center = top + band * (index + 0.5);
+      const slot = ROW_ELEMENT_INDEX.get(element.id);
+      if (!slot) return element;
+      const chart = byId.get(slot.chart);
+      const rows = chart?.chart?.categories?.length;
+      const plot = chart?.chart?.plot;
+      if (!rows || !plot) return element;
+      if (slot.index >= rows) return null; // лишняя строка снимается целиком
+      const [, chartY, , chartH] = chart.box;
+      const band = (plot.h * chartH) / rows;
+      const center = chartY + plot.y * chartH + band * (slot.index + 0.5);
       const [x, , w, h] = element.box;
       return { ...element, box: [x, center - h / 2, w, h] };
     })
@@ -280,13 +285,13 @@ const Sheet = ({ page, children }) => {
     // Для остальных незаполненный блок остаётся пустым, иначе на листе
     // окажутся чужие цифры под их названием.
     if (country.code === TEMPLATE_COUNTRY) {
-      return pushBelow(alignColumnTotals(centerPieLabels(alignTops(unwrapNoWrap(alignRoadsKm(alignTradeTotals(alignResourceRanks(
+      return pushBelow(alignColumnTotals(centerPieLabels(alignTops(unwrapNoWrap(alignRowColumns(alignTradeTotals(alignResourceRanks(
         sourceElements.map((element) => applyContent(element, content))
       ))))))));
     }
 
     // blankElement отдаёт null для оформления чужих данных — его не рисуем
-    return pushBelow(alignColumnTotals(centerPieLabels(alignTops(unwrapNoWrap(alignRoadsKm(alignTradeTotals(alignResourceRanks(
+    return pushBelow(alignColumnTotals(centerPieLabels(alignTops(unwrapNoWrap(alignRowColumns(alignTradeTotals(alignResourceRanks(
       sourceElements
         .map((element) => (
           hasContentFor(element, content) ? applyContent(element, content) : blankElement(element)

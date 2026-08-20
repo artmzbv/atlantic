@@ -16,12 +16,22 @@ import {
   RESOURCE_RANK_TITLE_ID,
   ROADS_CHART_ID,
   ROADS_KM_IDS,
-  ROADS_TICK_IDS,
+  ROW_TICKS,
   TEMPLATE_COUNTRY,
   TRADE_TOTALS,
   TREEMAP_ID,
   TREEMAP_LEGACY_OVERLAYS,
 } from './constants/constants';
+
+// Элементы колонок, стоящих напротив строк графиков: id → график и номер
+// строки сверху. Заполняется из тех же констант, что в Sheet.jsx.
+const ROW_ELEMENT_INDEX = new Map();
+ROADS_KM_IDS.forEach((rowId, index) => {
+  ROW_ELEMENT_INDEX.set(rowId, { chart: ROADS_CHART_ID, index });
+});
+ROW_TICKS.forEach(({ chart, ids }) => {
+  ids.forEach((rowId, index) => ROW_ELEMENT_INDEX.set(rowId, { chart, index }));
+});
 import {
   GLYPH_WIDTH,
   fitLegendBox,
@@ -680,6 +690,51 @@ const chartScaleValues = (doc, data) => {
   );
 };
 
+const PLOT_TAGS = ['barChart', 'lineChart', 'areaChart', 'scatterChart',
+  'pieChart', 'doughnutChart'];
+
+const stackedValues = (series) => {
+  const count = Math.max(0, ...series.map((item) => (item.values || []).length));
+  return Array.from({ length: count }, (_, index) =>
+    series.reduce((sum, item) => {
+      const value = item.values?.[index];
+      return sum + (typeof value === 'number' ? value : 0);
+    }, 0));
+};
+
+// Ряды каждой оси значений: комбинированная диаграмма делит их.
+// В блоке населения столбцы стоят на левой оси, а медианный возраст —
+// на правой; общая шкала на обе оси растягивала правую до столбцов.
+// Правило то же, что _axis_series в scripts/fill_template.py.
+const axisSeriesValues = (doc, data) => {
+  const series = data.series || [];
+  const groups = {};
+  const plotArea = doc.getElementsByTagNameNS(NS.c, 'plotArea')[0];
+  if (!plotArea) return groups;
+
+  // ряды в файле идут подряд по типам диаграмм, поэтому нумеруем их
+  // сквозным счётчиком — тот же порядок, в котором приходят данные
+  let position = 0;
+  Array.from(plotArea.childNodes).forEach((plot) => {
+    if (plot.nodeType !== 1 || plot.namespaceURI !== NS.c
+      || !PLOT_TAGS.includes(plot.localName)) return;
+    const stacked = ['stacked', 'percentStacked']
+      .includes(child(plot, NS.c, 'grouping')?.getAttribute('val'));
+    const count = children(plot, NS.c, 'ser').length;
+    const items = series.slice(position, position + count);
+    position += count;
+    if (!items.length) return;
+    const values = stacked
+      ? stackedValues(items)
+      : items.flatMap((item) => item.values || []);
+    children(plot, NS.c, 'axId').forEach((axisId) => {
+      const key = axisId.getAttribute('val');
+      groups[key] = (groups[key] || []).concat(values);
+    });
+  });
+  return groups;
+};
+
 const numericAttribute = (node, name) => {
   const value = child(node, NS.c, name)?.getAttribute('val');
   if (value === null || value === undefined || value === '') return undefined;
@@ -728,13 +783,19 @@ const setResourcePlotArea = (doc, box) => {
 };
 
 const setValueAxisScale = (doc, data, box) => {
-  const values = chartScaleValues(doc, data);
+  const fallback = chartScaleValues(doc, data);
+  const byAxis = axisSeriesValues(doc, data);
   // подписи за краем горизонтальной полосы просят запас шкалы —
   // правило то же, что в веб-отрисовке
   const grouping = doc.getElementsByTagNameNS(NS.c, 'grouping')[0]?.getAttribute('val');
   Array.from(doc.getElementsByTagNameNS(NS.c, 'valAx')).forEach((axis) => {
     const scaling = child(axis, NS.c, 'scaling');
     if (!scaling) return;
+
+    // каждой оси — ряды, которые к ней привязаны: у комбинированной
+    // диаграммы населения левая и правая оси живут в разных порядках величин
+    const own = child(axis, NS.c, 'axId')?.getAttribute('val');
+    const values = own && byAxis[own]?.length ? byAxis[own] : fallback;
 
     // У стопроцентного стека шкала по определению 0–100%: в шаблоне граница
     // не задана, и лишняя миллионная от округления долей уводила ось на 120%.
@@ -1541,28 +1602,32 @@ const walk = (nodes, prefix, seen, content, onChart, onImage, onHyperlink) => {
       return;
     }
 
-    // Колонка «длина, км» и выноски «Автодорог» встают напротив строк стека:
-    // строки делят область построения поровну, лишние снимаются со слайда.
-    // Формула та же, что в Sheet.jsx и fill_template.py.
-    const roadsRow = ROADS_KM_IDS.indexOf(id) !== -1
-      ? ROADS_KM_IDS.indexOf(id) : ROADS_TICK_IDS.indexOf(id);
-    if (roadsRow !== -1) {
-      const rows = content.charts?.[ROADS_CHART_ID]?.categories?.length;
+    // Колонки, стоящие напротив строк графиков: боксы километров «Автодорог»
+    // и выноски (дороги и обе колонки объёмов торговли). Строки делят область
+    // построения поровну, лишние снимаются со слайда. Формула та же, что
+    // в Sheet.jsx и fill_template.py.
+    const rowSlot = ROW_ELEMENT_INDEX.get(id);
+    if (rowSlot) {
+      const rows = content.charts?.[rowSlot.chart]?.categories?.length;
       if (rows) {
-        if (roadsRow >= rows) {
+        if (rowSlot.index >= rows) {
           node.parentNode.removeChild(node);
           return;
         }
-        const roadsBox = elementBox(ROADS_CHART_ID);
-        const roadsPlot = chartPlot(ROADS_CHART_ID);
+        const rowBox = elementBox(rowSlot.chart);
+        const rowPlot = chartPlot(rowSlot.chart);
+        const ownBox = elementBox(id);
         const off = node.getElementsByTagNameNS(NS.a, 'off')[0];
-        const ext = node.getElementsByTagNameNS(NS.a, 'ext')[0];
-        if (roadsBox && roadsPlot && off && ext) {
-          const top = roadsBox[1] + roadsPlot.y * roadsBox[3];
-          const band = (roadsPlot.h * roadsBox[3]) / rows;
-          const height = Number(ext.getAttribute('cy')) / EMU_PER_PX;
-          const center = top + band * (roadsRow + 0.5);
-          off.setAttribute('y', String(Math.round((center - height / 2) * EMU_PER_PX)));
+        if (rowBox && rowPlot && ownBox && off) {
+          const top = rowBox[1] + rowPlot.y * rowBox[3];
+          const band = (rowPlot.h * rowBox[3]) / rows;
+          const center = top + band * (rowSlot.index + 0.5);
+          // выноски торговли лежат внутри групп, и их off — в системе
+          // группы, поэтому пишется сдвиг от позиции шаблона, а не
+          // абсолютная координата
+          const delta = center - ownBox[3] / 2 - ownBox[1];
+          const current = Number(off.getAttribute('y')) || 0;
+          off.setAttribute('y', String(Math.round(current + delta * EMU_PER_PX)));
         }
       }
     }

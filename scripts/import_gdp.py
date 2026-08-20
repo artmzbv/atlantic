@@ -1836,8 +1836,13 @@ def build_debt_caption(record):
         except (TypeError, ValueError):
             уровень = f'Уровень внешнего долга в {DEBT_YEAR} г. – нет данных'
 
+    # Без оценки риска вся строка снимается: «Риск невыплаты — n.a.»
+    # читался бы как оценка, а пустая ячейка или «n.a.» МВФ — это её
+    # отсутствие (у стран без программ МВФ рейтинга долга нет).
     risk = record.get('debt_level')
-    риск = '—' if is_missing(risk) else str(risk).strip()
+    риск = '' if is_missing(risk) else str(risk).strip()
+    if риск.rstrip('.').lower() in ('', 'n.a', 'na', 'n/a'):
+        return {DEBT_CAPTION_ID: [[уровень], ['', '']]}
     return {DEBT_CAPTION_ID: [[уровень], ['Риск невыплаты - ', риск]]}
 
 

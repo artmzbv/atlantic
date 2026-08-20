@@ -176,8 +176,10 @@ export const hasContentFor = (element, content) =>
 export const blankElement = (element) => {
   if (element.structural) return element;
 
-  if (element.kind === 'chart' || element.kind === 'image') {
-    return { ...element, blank: true, chart: undefined, image: undefined };
+  if (element.kind === 'chart' || element.kind === 'image' || element.kind === 'table') {
+    return {
+      ...element, blank: true, chart: undefined, image: undefined, table: undefined,
+    };
   }
 
   if (element.text) {

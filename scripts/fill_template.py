@@ -538,6 +538,19 @@ ROW_ELEMENT_INDEX = {}
 for _row_chart, _row_ids in [(ROADS_CHART_ID, ROADS_KM_IDS)] + ROW_TICKS:
     for _row_index, _row_id in enumerate(_row_ids):
         ROW_ELEMENT_INDEX[_row_id] = (_row_chart, _row_index)
+
+# Название, чей бокс пересекает объект под ним, поднимается: двухстрочное
+# «Проект 2…» в шаблоне заезжало на карточку. Совпадает с TEXT_ABOVE
+# в src/utils/constants/constants.js.
+TEXT_ABOVE = {
+    'p3-TextBox 37': 'p3-Таблица 4',
+    'p3-TextBox 38': 'p3-Таблица 6',
+    'p3-TextBox 39': 'p3-Таблица 9',
+    'p3-TextBox 40': 'p3-Таблица 10',
+    'p3-TextBox 41': 'p3-Таблица 32',
+    'p3-TextBox 42': 'p3-Таблица 34',
+}
+TEXT_ABOVE_GAP = 4  # px листа между низом текста и объектом
 TREEMAP_ID = 'p1-Диаграмма 36'
 TREEMAP_LEGACY_OVERLAYS = {
     'p1-TextBox 14',
@@ -2389,6 +2402,22 @@ def walk(nodes, slide, content, ctx, prefix='', chart_workbooks=None,
         if has_fresh_treemap and ident in TREEMAP_LEGACY_OVERLAYS:
             node.getparent().remove(node)
             continue
+
+        # Название, чей бокс пересекает объект под ним, поднимается —
+        # правило то же, что liftTextAbove в Sheet.jsx и exportPptx.js.
+        above_limit = TEXT_ABOVE.get(ident)
+        if above_limit:
+            own_box = element_box(ident)
+            limit_box = element_box(above_limit)
+            if own_box and limit_box:
+                overlap = own_box[1] + own_box[3] \
+                    - (limit_box[1] - TEXT_ABOVE_GAP)
+                if overlap > 0:
+                    xfrm = node.find(f'.//{{{A}}}xfrm')
+                    off = xfrm.find(f'{{{A}}}off') if xfrm is not None else None
+                    if off is not None:
+                        off.set('y', str(round(
+                            int(off.get('y')) - overlap * EMU_PER_PX)))
 
         # Колонки, стоящие напротив строк графиков: боксы километров
         # «Автодорог» и выноски (дороги и обе колонки объёмов торговли).

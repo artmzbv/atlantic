@@ -74,6 +74,48 @@ const SheetElement = ({ element }) => {
       );
     }
 
+    case 'table': {
+      // Таблица PowerPoint (карточки проектов на листе «Сотрудничество
+      // с Россией»): сетка колонок и строк из шаблона, ячейки со своими
+      // заливками, границами и полями. Объединений в шаблоне нет.
+      const table = element.table;
+      if (!table) return null;
+      const border = (line) => (line ? `${line.w}px solid ${line.color}` : undefined);
+      return (
+        <div className="sheet-el" style={style}>
+          {table.rows.map((row, rowIndex) => (
+            // высота строки в шаблоне — минимум (h="0"): PowerPoint растит
+            // строку под текст, поэтому и здесь она задаётся содержимым
+            // eslint-disable-next-line react/no-array-index-key
+            <div key={rowIndex} style={{ display: 'flex', minHeight: row.h || undefined }}>
+              {row.cells.map((cell, cellIndex) => (
+                <div
+                  // eslint-disable-next-line react/no-array-index-key
+                  key={cellIndex}
+                  style={{
+                    width: table.cols[cellIndex],
+                    boxSizing: 'border-box',
+                    background: cell.fill || undefined,
+                    borderLeft: border(cell.lines.l),
+                    borderRight: border(cell.lines.r),
+                    borderTop: border(cell.lines.t),
+                    borderBottom: border(cell.lines.b),
+                    padding: cell.margins.map((m) => `${m}px`).join(' '),
+                    overflow: 'hidden',
+                    position: 'relative',
+                  }}
+                >
+                  {cell.text && (
+                    <SheetText text={cell.text} elementId={`${element.id}-r${rowIndex}c${cellIndex}`} />
+                  )}
+                </div>
+              ))}
+            </div>
+          ))}
+        </div>
+      );
+    }
+
     case 'line': {
       // соединительная линия: горизонталь, вертикаль или диагональ
       const isDiagonal = w > 1 && h > 1;

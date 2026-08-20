@@ -356,6 +356,57 @@ def text_of(tx_body, theme_colors, theme_fonts):
     }
 
 
+# ---------------------------------------------------------------- таблицы
+
+def _cell_line(tc_pr, tag, theme_colors):
+    """Граница ячейки: a:lnL/R/T/B, noFill — границы нет."""
+    if tc_pr is None:
+        return None
+    ln = tc_pr.find(f'{{{A}}}{tag}')
+    if ln is None or ln.find(f'{{{A}}}noFill') is not None:
+        return None
+    color = color_from(ln.find(f'{{{A}}}solidFill'), theme_colors)
+    if color is None:
+        return None
+    width = int(ln.get('w') or 12700) / 12700.0  # EMU → pt
+    return {'color': color, 'w': round(width * PT_PX, 2)}
+
+
+def table_of(table, theme_colors, theme_fonts):
+    """Таблица PowerPoint: сетка колонок, строки и ячейки с текстом.
+
+    Объединений в шаблоне нет, стили таблиц не используются — заливки
+    и границы сняты с самих ячеек. Отступы текста в ячейке — поля tcPr
+    (по умолчанию у PowerPoint 0,1" по бокам и 0,05" сверху и снизу).
+    """
+    px = lambda emu: round(int(emu) / EMU_IN * DPI, 2)  # noqa: E731
+    cols = [px(col.get('w')) for col in table.findall(f'{{{A}}}tblGrid/{{{A}}}gridCol')]
+
+    rows = []
+    for tr in table.findall(f'{{{A}}}tr'):
+        cells = []
+        for tc in tr.findall(f'{{{A}}}tc'):
+            tc_pr = tc.find(f'{{{A}}}tcPr')
+            cells.append({
+                'text': text_of(tc.find(f'{{{A}}}txBody'),
+                                theme_colors, theme_fonts),
+                'fill': fill_of(tc_pr, theme_colors),
+                'lines': {
+                    side: _cell_line(tc_pr, f'ln{side.upper()}', theme_colors)
+                    for side in ('l', 'r', 't', 'b')
+                },
+                'margins': [
+                    px(tc_pr.get(name) or default) if tc_pr is not None
+                    else px(default)
+                    for name, default in (('marT', 45720), ('marR', 91440),
+                                          ('marB', 45720), ('marL', 91440))
+                ],
+            })
+        rows.append({'h': px(tr.get('h') or 0), 'cells': cells})
+
+    return {'cols': cols, 'rows': rows}
+
+
 # ---------------------------------------------------------------- диаграммы
 
 def _pts(el):
@@ -921,19 +972,27 @@ def walk(nodes, slide, ctx, tf=None, prefix=''):
             el['flipH'] = xfrm.get('flipH') == '1'
             el['flipV'] = xfrm.get('flipV') == '1'
         elif tag == 'graphicFrame':
-            el['kind'] = 'chart'
             data = node.find(f'.//{{{A}}}graphicData')
             uri = data.get('uri') if data is not None else ''
-            rid = None
-            for sub in data.iter():
-                if sub.get(f'{{{R}}}id'):
-                    rid = sub.get(f'{{{R}}}id')
-                    break
-            if rid is None:
-                continue
-            part = slide.part.related_part(rid)
-            el['chart'] = chartex_of(part, ctx['colors']) if 'chartex' in uri \
-                else chart_of(part, ctx['colors'], ctx['fonts'])
+            table = data.find(f'{{{A}}}tbl') if data is not None else None
+            if table is not None:
+                # таблица PowerPoint: карточки проектов на листе
+                # «Сотрудничество с Россией»
+                el['kind'] = 'table'
+                el['table'] = table_of(table, ctx['colors'], ctx['fonts'])
+            else:
+                el['kind'] = 'chart'
+                rid = None
+                for sub in data.iter():
+                    if sub.get(f'{{{R}}}id'):
+                        rid = sub.get(f'{{{R}}}id')
+                        break
+                if rid is None:
+                    continue
+                part = slide.part.related_part(rid)
+                el['chart'] = chartex_of(part, ctx['colors']) \
+                    if 'chartex' in uri \
+                    else chart_of(part, ctx['colors'], ctx['fonts'])
         else:
             el['kind'] = 'shape'
             prst = node.find(f'{{{P}}}spPr/{{{A}}}prstGeom')

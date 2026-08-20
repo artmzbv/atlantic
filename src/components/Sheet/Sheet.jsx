@@ -23,6 +23,8 @@ import {
   ROADS_KM_IDS,
   ROW_TICKS,
   TEMPLATE_COUNTRY,
+  TEXT_ABOVE,
+  TEXT_ABOVE_GAP,
   TREEMAP_ID,
   TREEMAP_LEGACY_OVERLAYS,
 } from '../../utils/constants/constants';
@@ -116,6 +118,21 @@ const alignRowColumns = (elements) => {
       return { ...element, box: [x, center - h / 2, w, h] };
     })
     .filter(Boolean);
+};
+
+// Название, чей бокс пересекает объект под ним, поднимается: двухстрочное
+// «Проект 2…» в шаблоне заезжало на карточку. Правило то же в выгрузках.
+const liftTextAbove = (elements) => {
+  const byId = new Map(elements.map((element) => [element.id, element]));
+  TEXT_ABOVE.forEach(({ id, limit }) => {
+    const element = byId.get(id);
+    const anchor = byId.get(limit);
+    if (!element || !anchor) return;
+    const [x, y, w, h] = element.box;
+    const overlap = y + h - (anchor.box[1] - TEXT_ABOVE_GAP);
+    if (overlap > 0) element.box = [x, y - overlap, w, h];
+  });
+  return elements;
 };
 
 // Строки в колонке объёмов ставим по строкам графика: в шаблоне высота
@@ -285,19 +302,19 @@ const Sheet = ({ page, children }) => {
     // Для остальных незаполненный блок остаётся пустым, иначе на листе
     // окажутся чужие цифры под их названием.
     if (country.code === TEMPLATE_COUNTRY) {
-      return pushBelow(alignColumnTotals(centerPieLabels(alignTops(unwrapNoWrap(alignRowColumns(alignTradeTotals(alignResourceRanks(
+      return pushBelow(alignColumnTotals(centerPieLabels(liftTextAbove(alignTops(unwrapNoWrap(alignRowColumns(alignTradeTotals(alignResourceRanks(
         sourceElements.map((element) => applyContent(element, content))
-      ))))))));
+      )))))))));
     }
 
     // blankElement отдаёт null для оформления чужих данных — его не рисуем
-    return pushBelow(alignColumnTotals(centerPieLabels(alignTops(unwrapNoWrap(alignRowColumns(alignTradeTotals(alignResourceRanks(
+    return pushBelow(alignColumnTotals(centerPieLabels(liftTextAbove(alignTops(unwrapNoWrap(alignRowColumns(alignTradeTotals(alignResourceRanks(
       sourceElements
         .map((element) => (
           hasContentFor(element, content) ? applyContent(element, content) : blankElement(element)
         ))
         .filter(Boolean)
-    ))))))));
+    )))))))));
   }, [page, content, country]);
 
   // Правится текст: блоки листа, у которых он есть в шаблоне.

@@ -18,20 +18,12 @@ import {
   ROADS_KM_IDS,
   ROW_TICKS,
   TEMPLATE_COUNTRY,
+  TEXT_ABOVE,
+  TEXT_ABOVE_GAP,
   TRADE_TOTALS,
   TREEMAP_ID,
   TREEMAP_LEGACY_OVERLAYS,
 } from './constants/constants';
-
-// Элементы колонок, стоящих напротив строк графиков: id → график и номер
-// строки сверху. Заполняется из тех же констант, что в Sheet.jsx.
-const ROW_ELEMENT_INDEX = new Map();
-ROADS_KM_IDS.forEach((rowId, index) => {
-  ROW_ELEMENT_INDEX.set(rowId, { chart: ROADS_CHART_ID, index });
-});
-ROW_TICKS.forEach(({ chart, ids }) => {
-  ids.forEach((rowId, index) => ROW_ELEMENT_INDEX.set(rowId, { chart, index }));
-});
 import {
   GLYPH_WIDTH,
   fitLegendBox,
@@ -46,6 +38,16 @@ import {
   treemapCellPresentation,
   treemapGroupFontSize,
 } from './sheetChart';
+
+// Элементы колонок, стоящих напротив строк графиков: id → график и номер
+// строки сверху. Заполняется из тех же констант, что в Sheet.jsx.
+const ROW_ELEMENT_INDEX = new Map();
+ROADS_KM_IDS.forEach((rowId, index) => {
+  ROW_ELEMENT_INDEX.set(rowId, { chart: ROADS_CHART_ID, index });
+});
+ROW_TICKS.forEach(({ chart, ids }) => {
+  ids.forEach((rowId, index) => ROW_ELEMENT_INDEX.set(rowId, { chart, index }));
+});
 
 // Сборка PPTX в браузере: берём тот же шаблон, из которого снят макет,
 // и подставляем в него контент страны. Пересоздания слайдов нет — оформление,
@@ -1600,6 +1602,25 @@ const walk = (nodes, prefix, seen, content, onChart, onImage, onHyperlink) => {
     if (hasFreshTreemap && TREEMAP_LEGACY_OVERLAYS.has(id)) {
       node.parentNode.removeChild(node);
       return;
+    }
+
+    // Название, чей бокс пересекает объект под ним, поднимается:
+    // двухстрочное «Проект 2…» в шаблоне заезжало на карточку.
+    // Правило то же, что liftTextAbove в Sheet.jsx и fill_template.py.
+    const above = TEXT_ABOVE.find((pair) => pair.id === id);
+    if (above) {
+      const ownBox = elementBox(id);
+      const limitBox = elementBox(above.limit);
+      if (ownBox && limitBox) {
+        const overlap = ownBox[1] + ownBox[3] - (limitBox[1] - TEXT_ABOVE_GAP);
+        if (overlap > 0) {
+          const off = node.getElementsByTagNameNS(NS.a, 'off')[0];
+          if (off) {
+            const current = Number(off.getAttribute('y')) || 0;
+            off.setAttribute('y', String(Math.round(current - overlap * EMU_PER_PX)));
+          }
+        }
+      }
     }
 
     // Колонки, стоящие напротив строк графиков: боксы километров «Автодорог»

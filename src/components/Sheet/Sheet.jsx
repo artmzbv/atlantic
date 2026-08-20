@@ -120,8 +120,10 @@ const alignRowColumns = (elements) => {
     .filter(Boolean);
 };
 
-// Название, чей бокс пересекает объект под ним, поднимается: двухстрочное
-// «Проект 2…» в шаблоне заезжало на карточку. Правило то же в выгрузках.
+// Названия над карточками: позиция берётся из шаблона, но бокс не подходит
+// к карточке ближе зазора, а текст прижат к низу бокса — перенос на вторую
+// строку при чужих метриках шрифта растёт вверх, в свободное место,
+// а не ложится на таблицу. Правило то же в обеих выгрузках.
 const liftTextAbove = (elements) => {
   const byId = new Map(elements.map((element) => [element.id, element]));
   TEXT_ABOVE.forEach(({ id, limit }) => {
@@ -129,8 +131,8 @@ const liftTextAbove = (elements) => {
     const anchor = byId.get(limit);
     if (!element || !anchor) return;
     const [x, y, w, h] = element.box;
-    const overlap = y + h - (anchor.box[1] - TEXT_ABOVE_GAP);
-    if (overlap > 0) element.box = [x, y - overlap, w, h];
+    element.box = [x, Math.min(y, anchor.box[1] - TEXT_ABOVE_GAP - h), w, h];
+    if (element.text) element.text = { ...element.text, anchor: 'flex-end' };
   });
   return elements;
 };

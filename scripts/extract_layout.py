@@ -387,9 +387,15 @@ def table_of(table, theme_colors, theme_fonts):
         cells = []
         for tc in tr.findall(f'{{{A}}}tc'):
             tc_pr = tc.find(f'{{{A}}}tcPr')
+            cell_text = text_of(tc.find(f'{{{A}}}txBody'),
+                                theme_colors, theme_fonts)
+            # поля текста в ячейке задаёт только tcPr (marT/R/B/L):
+            # дефолтные отступы bodyPr здесь не действуют, иначе поля
+            # удваиваются и таблица выходит из рамки шаблона
+            if cell_text:
+                cell_text['pad'] = [0, 0, 0, 0]
             cells.append({
-                'text': text_of(tc.find(f'{{{A}}}txBody'),
-                                theme_colors, theme_fonts),
+                'text': cell_text,
                 'fill': fill_of(tc_pr, theme_colors),
                 'lines': {
                     side: _cell_line(tc_pr, f'ln{side.upper()}', theme_colors)

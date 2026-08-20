@@ -1615,22 +1615,27 @@ const walk = (nodes, prefix, seen, content, onChart, onImage, onHyperlink) => {
       return;
     }
 
-    // Название, чей бокс пересекает объект под ним, поднимается:
-    // двухстрочное «Проект 2…» в шаблоне заезжало на карточку.
-    // Правило то же, что liftTextAbove в Sheet.jsx и fill_template.py.
+    // Названия над карточками: позиция из шаблона, но бокс не подходит
+    // к карточке ближе зазора, а текст прижат к низу бокса — перенос
+    // на вторую строку растёт вверх, а не ложится на таблицу. Правило
+    // то же, что liftTextAbove в Sheet.jsx и fill_template.py.
     const above = TEXT_ABOVE.find((pair) => pair.id === id);
     if (above) {
       const ownBox = elementBox(id);
       const limitBox = elementBox(above.limit);
       if (ownBox && limitBox) {
-        const overlap = ownBox[1] + ownBox[3] - (limitBox[1] - TEXT_ABOVE_GAP);
-        if (overlap > 0) {
-          const off = node.getElementsByTagNameNS(NS.a, 'off')[0];
-          if (off) {
-            const current = Number(off.getAttribute('y')) || 0;
-            off.setAttribute('y', String(Math.round(current - overlap * EMU_PER_PX)));
-          }
+        const target = Math.min(
+          ownBox[1], limitBox[1] - TEXT_ABOVE_GAP - ownBox[3]
+        );
+        const off = node.getElementsByTagNameNS(NS.a, 'off')[0];
+        if (off) {
+          const current = Number(off.getAttribute('y')) || 0;
+          off.setAttribute(
+            'y', String(Math.round(current + (target - ownBox[1]) * EMU_PER_PX))
+          );
         }
+        const bodyProperties = node.getElementsByTagNameNS(NS.a, 'bodyPr')[0];
+        if (bodyProperties) bodyProperties.setAttribute('anchor', 'b');
       }
     }
 

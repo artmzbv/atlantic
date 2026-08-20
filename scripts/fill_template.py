@@ -2410,21 +2410,26 @@ def walk(nodes, slide, content, ctx, prefix='', chart_workbooks=None,
             node.getparent().remove(node)
             continue
 
-        # Название, чей бокс пересекает объект под ним, поднимается —
-        # правило то же, что liftTextAbove в Sheet.jsx и exportPptx.js.
+        # Названия над карточками: позиция из шаблона, но бокс не подходит
+        # к карточке ближе зазора, а текст прижат к низу бокса — перенос
+        # на вторую строку растёт вверх, а не ложится на таблицу. Правило
+        # то же, что liftTextAbove в Sheet.jsx и exportPptx.js.
         above_limit = TEXT_ABOVE.get(ident)
         if above_limit:
             own_box = element_box(ident)
             limit_box = element_box(above_limit)
             if own_box and limit_box:
-                overlap = own_box[1] + own_box[3] \
-                    - (limit_box[1] - TEXT_ABOVE_GAP)
-                if overlap > 0:
-                    xfrm = node.find(f'.//{{{A}}}xfrm')
-                    off = xfrm.find(f'{{{A}}}off') if xfrm is not None else None
-                    if off is not None:
-                        off.set('y', str(round(
-                            int(off.get('y')) - overlap * EMU_PER_PX)))
+                target = min(own_box[1],
+                             limit_box[1] - TEXT_ABOVE_GAP - own_box[3])
+                xfrm = node.find(f'.//{{{A}}}xfrm')
+                off = xfrm.find(f'{{{A}}}off') if xfrm is not None else None
+                if off is not None:
+                    off.set('y', str(round(
+                        int(off.get('y'))
+                        + (target - own_box[1]) * EMU_PER_PX)))
+                body_pr = node.find(f'.//{{{A}}}bodyPr')
+                if body_pr is not None:
+                    body_pr.set('anchor', 'b')
 
         # Колонки, стоящие напротив строк графиков: боксы километров
         # «Автодорог» и выноски (дороги и обе колонки объёмов торговли).

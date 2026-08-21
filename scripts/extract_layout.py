@@ -677,6 +677,17 @@ def chart_of(part, theme_colors, theme_fonts=None):
             if len(box) == 4:
                 legend_info['box'] = box
 
+        # Отдельные записи легенды можно удалить руками: в блоке «Железные
+        # дороги» из десяти статусов путей в легенде оставлены четыре
+        # с ненулевой долей. Номера рядов (idx) — веб прячет их так же.
+        deleted = [
+            int(entry.find(f'{{{C}}}idx').get('val'))
+            for entry in legend.findall(f'{{{C}}}legendEntry')
+            if _flag(entry, 'delete') and entry.find(f'{{{C}}}idx') is not None
+        ]
+        if deleted:
+            legend_info['deleted'] = deleted
+
     # подписи всей диаграммы, если заданы не на ряде, а на области построения
     plot_labels = labels_of(plot.find(f'{{{C}}}dLbls'), theme_colors)
 

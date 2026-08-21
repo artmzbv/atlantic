@@ -75,7 +75,10 @@ const legendPayload = (chart, stacked) => {
   }
 
   // ряд без имени в легенду не попадает: у графика калорийности столбец
-  // Африки — служебный ряд, его запись выглядела бы пустым квадратом
+  // Африки — служебный ряд, его запись выглядела бы пустым квадратом.
+  // Записи, удалённые из легенды в шаблоне (legendEntry/delete), тоже
+  // не показываются: у статусов железных дорог их шесть из десяти.
+  const deleted = new Set(chart.legend?.deleted || []);
   const items = chart.series
     .map((series, index) => ({
       value: series.name,
@@ -83,8 +86,9 @@ const legendPayload = (chart, stacked) => {
       id: seriesKey(index),
       color: seriesColor(series, index),
       kind: series.kind,
+      index,
     }))
-    .filter((item) => String(item.value || '').trim());
+    .filter((item) => String(item.value || '').trim() && !deleted.has(item.index));
   if (!stacked || chart.barDir === 'bar') return items;
 
   // Переворачивается только стопка столбцов: ряды других типов (линия
@@ -995,11 +999,16 @@ const SheetChart = ({ chart, width, height, inset = 0 }) => {
   const plotRows = horizontal ? [...rows].reverse() : rows;
   // область построения без осей и полей — из неё считается ширина столбца
   const valueAxisSize = chart.axis?.valVisible === false ? 0 : 30;
+  // у горизонтальной диаграммы ось значений лежит снизу: под её подписи
+  // уходит 18 px; если ось удалена в шаблоне (железные дороги), PowerPoint
+  // всё равно оставляет под областью построения поле ~14 px — замерено
+  // по выгрузке шаблона, иначе полоса получается толще и ниже, чем в нём
+  const valueAxisInset = chart.axis?.valVisible === false ? 14 : 18;
   const legendInsetTop = barLegendBox
     ? (barLegendBox.y + barLegendBox.h) * height + 2
     : 0;
   const plotSize = horizontal
-    ? height - 18 - legendInsetTop
+    ? height - valueAxisInset - legendInsetTop
     : (columnPlot?.width ?? width - valueAxisSize - (chart.legend?.pos === 'r' ? 90 : 12));
   const size = barSize(plotSize, rows.length, chart.gapWidth);
 
@@ -1008,6 +1017,11 @@ const SheetChart = ({ chart, width, height, inset = 0 }) => {
     <ChartFrame
       {...common}
       height={height - legendInsetTop}
+      // без оси значений область построения начинается сразу под легендой
+      // и заканчивается за 14 px до низа — как в PowerPoint
+      margin={horizontal && chart.axis?.valVisible === false
+        ? { ...common.margin, top: barLegendBox ? 0 : common.margin.top, bottom: valueAxisInset }
+        : common.margin}
       data={plotRows}
       layout={horizontal ? 'vertical' : 'horizontal'}
     >
@@ -1021,6 +1035,7 @@ const SheetChart = ({ chart, width, height, inset = 0 }) => {
           <XAxis
             {...valueAxisProps}
             type="number"
+            hide={chart.axis?.valVisible === false}
             tick={valTick}
             tickLine={tickLineProps(chart.axis?.valLine, chart.axis?.valTick)}
             axisLine={axisLineProps(chart.axis?.valLine)}

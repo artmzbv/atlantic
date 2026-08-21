@@ -175,7 +175,10 @@
         "y": 0.07891734983288874,
         "w": 0.5554372532974665,
         "h": 0.07746195056347342
-       }
+       },
+       "deleted": [
+        2
+       ]
       },
       "shapes": null,
       "labels": {
@@ -7413,7 +7416,10 @@
         "y": 0.0579510767927363,
         "w": 0.6356981343724171,
         "h": 0.07923721676103615
-       }
+       },
+       "deleted": [
+        4
+       ]
       },
       "shapes": null,
       "labels": {
@@ -8919,6 +8925,125 @@
    "index": 2,
    "bg": "#F0F0F0",
    "elements": [
+    {
+     "id": "p2-Диаграмма 3612",
+     "name": "Диаграмма 3612",
+     "box": [
+      784.97,
+      131.56,
+      260.23,
+      92.72
+     ],
+     "kind": "chart",
+     "chart": {
+      "kind": "bar",
+      "plot": null,
+      "barDir": "bar",
+      "grouping": "stacked",
+      "holeSize": null,
+      "gapWidth": 30,
+      "overlap": 100,
+      "categories": [
+       "Egypt"
+      ],
+      "series": [
+       {
+        "name": "грузовые",
+        "format": "0%",
+        "values": [
+         0.1215773820519437
+        ],
+        "color": "#112C3F",
+        "points": {},
+        "labels": {
+         "showVal": true,
+         "showCat": false,
+         "showPercent": false,
+         "showSer": false,
+         "position": "ctr",
+         "numFmt": null,
+         "font": {
+          "sz": 9.33,
+          "b": false,
+          "color": "#FFFFFF"
+         },
+         "points": {}
+        },
+        "kind": "bar"
+       },
+       {
+        "name": "смешанные",
+        "format": "0%",
+        "values": [
+         0.8784226179480562
+        ],
+        "color": "#C0DAEE",
+        "points": {},
+        "labels": {
+         "showVal": true,
+         "showCat": false,
+         "showPercent": false,
+         "showSer": false,
+         "position": "ctr",
+         "numFmt": null,
+         "font": {
+          "sz": 9.33,
+          "b": false,
+          "color": "#404040"
+         },
+         "points": {}
+        },
+        "kind": "bar"
+       }
+      ],
+      "legend": {
+       "pos": "t",
+       "font": {
+        "sz": 9.33,
+        "b": false,
+        "color": "#595959"
+       },
+       "box": {
+        "x": 0.2235943854898374,
+        "y": 0.24447275300778484,
+        "w": 0.5421729941724346,
+        "h": 0.19761755130927106
+       }
+      },
+      "shapes": null,
+      "labels": {
+       "showVal": true,
+       "showCat": false,
+       "showPercent": false,
+       "showSer": false,
+       "position": "ctr",
+       "numFmt": null,
+       "font": null,
+       "points": {}
+      },
+      "axis": {
+       "valVisible": false,
+       "valGrid": false,
+       "valFormat": "0%",
+       "valFont": null,
+       "valMin": 0.0,
+       "valMax": 1.0,
+       "valUnit": 1.0,
+       "valLine": null,
+       "valTick": "out",
+       "catVisible": false,
+       "catFont": null,
+       "catLine": null,
+       "catTick": "none"
+      },
+      "axis2": null,
+      "font": {
+       "sz": null,
+       "b": false,
+       "color": null
+      }
+     }
+    },
     {
      "id": "p2-Диаграмма 7",
      "name": "Диаграмма 7",
@@ -10464,8 +10589,8 @@
      "id": "p2-TextBox 5",
      "name": "TextBox 5",
      "box": [
-      55.51,
-      93.71,
+      53.99,
+      70.99,
       198.43,
       25.85
      ],
@@ -10510,8 +10635,8 @@
      "id": "p2-Рисунок 57",
      "name": "Рисунок 57",
      "box": [
-      57.58,
-      126.05,
+      57.46,
+      104.74,
       406.22,
       428.91
      ],
@@ -11605,7 +11730,10 @@
         "y": 0.254527473410416,
         "w": 0.23350396302441698,
         "h": 0.4475230209425829
-       }
+       },
+       "deleted": [
+        0
+       ]
       },
       "shapes": null,
       "labels": {
@@ -12187,8 +12315,8 @@
      "id": "p2-TextBox 27",
      "name": "TextBox 27",
      "box": [
-      799.24,
-      93.54,
+      793.03,
+      90.54,
       146.3,
       24.23
      ],
@@ -13302,7 +13430,7 @@
         "color": "#595959"
        },
        "valMax": 1.0,
-       "valUnit": 0.5,
+       "valUnit": 1.0,
        "valLine": {
         "color": "#BFBFBF",
         "w": 1.0,
@@ -14006,489 +14134,6 @@
          {
           "t": " Мбит/с – мобильный Интернет. ",
           "sz": 10.67,
-          "b": false,
-          "i": false,
-          "u": false,
-          "color": "#000000",
-          "font": "Arial",
-          "spc": null
-         }
-        ],
-        "lineSpacing": null,
-        "spaceBefore": 0,
-        "spaceAfter": 5.3,
-        "bullet": null,
-        "marginLeft": 0
-       }
-      ],
-      "anchor": "flex-start",
-      "pad": [
-       9.6,
-       4.8,
-       9.6,
-       4.8
-      ],
-      "wrap": true
-     }
-    },
-    {
-     "id": "p2-TextBox 3605",
-     "name": "TextBox 3605",
-     "box": [
-      800.32,
-      116.16,
-      276.45,
-      212.19
-     ],
-     "kind": "text",
-     "geom": "rect",
-     "text": {
-      "paragraphs": [
-       {
-        "align": "left",
-        "runs": [
-         {
-          "t": "Ж/д Антананариву - ",
-          "sz": 10.67,
-          "b": true,
-          "i": false,
-          "u": false,
-          "color": "#4D6977",
-          "font": "Arial",
-          "spc": null
-         },
-         {
-          "t": "Туамасина",
-          "sz": 10.67,
-          "b": true,
-          "i": false,
-          "u": false,
-          "color": "#4D6977",
-          "font": "Arial",
-          "spc": null
-         },
-         {
-          "t": " ",
-          "sz": 10.67,
-          "b": true,
-          "i": false,
-          "u": false,
-          "color": "#4D6977",
-          "font": "Arial",
-          "spc": null
-         },
-         {
-          "t": "(",
-          "sz": 8.0,
-          "b": false,
-          "i": false,
-          "u": false,
-          "color": "#4D6977",
-          "font": "Arial",
-          "spc": null
-         },
-         {
-          "t": "трафик",
-          "sz": 8.0,
-          "b": false,
-          "i": false,
-          "u": true,
-          "color": "#AD1B66",
-          "font": "Arial",
-          "spc": null
-         },
-         {
-          "t": ": 164 тыс. тонн /км, ",
-          "sz": 8.0,
-          "b": false,
-          "i": false,
-          "u": false,
-          "color": "#4D6977",
-          "font": "Arial",
-          "spc": null
-         },
-         {
-          "t": "64 тыс. чел./км в 2023 г.)",
-          "sz": 8.0,
-          "b": false,
-          "i": false,
-          "u": false,
-          "color": "#4D6977",
-          "font": "Arial",
-          "spc": null
-         }
-        ],
-        "lineSpacing": null,
-        "spaceBefore": 0,
-        "spaceAfter": 5.3,
-        "bullet": null,
-        "marginLeft": 0
-       },
-       {
-        "align": "left",
-        "runs": [
-         {
-          "t": "Построена в 1913 г. французами. ",
-          "sz": 8.0,
-          "b": false,
-          "i": false,
-          "u": false,
-          "color": "#000000",
-          "font": "Arial",
-          "spc": null
-         },
-         {
-          "t": "связывает столицу Антананариву с главным портом страны ",
-          "sz": 8.0,
-          "b": true,
-          "i": false,
-          "u": false,
-          "color": "#000000",
-          "font": "Arial",
-          "spc": null
-         },
-         {
-          "t": "Туамасина",
-          "sz": 8.0,
-          "b": false,
-          "i": false,
-          "u": false,
-          "color": "#000000",
-          "font": "Arial",
-          "spc": null
-         },
-         {
-          "t": ". С 2022 г. принадлежит государству, оператор – бельгийская ",
-          "sz": 8.0,
-          "b": false,
-          "i": false,
-          "u": false,
-          "color": "#000000",
-          "font": "Arial",
-          "spc": null
-         },
-         {
-          "t": "Vecturis",
-          "sz": 8.0,
-          "b": false,
-          "i": false,
-          "u": false,
-          "color": "#000000",
-          "font": "Arial",
-          "spc": null
-         },
-         {
-          "t": ". ",
-          "sz": 8.0,
-          "b": false,
-          "i": false,
-          "u": false,
-          "color": "#000000",
-          "font": "Arial",
-          "spc": null
-         },
-         {
-          "t": "Совместно со Всемирным ",
-          "sz": 8.0,
-          "b": false,
-          "i": false,
-          "u": false,
-          "color": "#000000",
-          "font": "Arial",
-          "spc": null
-         },
-         {
-          "t": "банком планируется модернизация ",
-          "sz": 8.0,
-          "b": false,
-          "i": false,
-          "u": false,
-          "color": "#000000",
-          "font": "Arial",
-          "spc": null
-         },
-         {
-          "t": "на 143 млн долл. США.",
-          "sz": 8.0,
-          "b": false,
-          "i": false,
-          "u": false,
-          "color": "#000000",
-          "font": "Arial",
-          "spc": null
-         }
-        ],
-        "lineSpacing": null,
-        "spaceBefore": 0,
-        "spaceAfter": 5.3,
-        "bullet": null,
-        "marginLeft": 0
-       },
-       {
-        "align": "left",
-        "runs": [],
-        "lineSpacing": null,
-        "spaceBefore": 0,
-        "spaceAfter": 5.3,
-        "bullet": null,
-        "marginLeft": 0
-       },
-       {
-        "align": "left",
-        "runs": [
-         {
-          "t": "Ж/д ",
-          "sz": 10.67,
-          "b": true,
-          "i": false,
-          "u": false,
-          "color": "#4D6977",
-          "font": "Arial",
-          "spc": null
-         },
-         {
-          "t": "Фианаранцуа",
-          "sz": 10.67,
-          "b": true,
-          "i": false,
-          "u": false,
-          "color": "#4D6977",
-          "font": "Arial",
-          "spc": null
-         },
-         {
-          "t": "–",
-          "sz": 10.67,
-          "b": true,
-          "i": false,
-          "u": false,
-          "color": "#4D6977",
-          "font": "Arial",
-          "spc": null
-         },
-         {
-          "t": "Манакара",
-          "sz": 10.67,
-          "b": true,
-          "i": false,
-          "u": false,
-          "color": "#4D6977",
-          "font": "Arial",
-          "spc": null
-         },
-         {
-          "t": " ",
-          "sz": 10.67,
-          "b": true,
-          "i": false,
-          "u": false,
-          "color": "#4D6977",
-          "font": "Arial",
-          "spc": null
-         },
-         {
-          "t": "(",
-          "sz": 8.0,
-          "b": false,
-          "i": false,
-          "u": false,
-          "color": "#4D6977",
-          "font": "Arial",
-          "spc": null
-         },
-         {
-          "t": "трафик",
-          "sz": 8.0,
-          "b": false,
-          "i": false,
-          "u": true,
-          "color": "#AD1B66",
-          "font": "Arial",
-          "spc": null
-         },
-         {
-          "t": ": 3 тыс. тонн /км, ",
-          "sz": 8.0,
-          "b": false,
-          "i": false,
-          "u": false,
-          "color": "#4D6977",
-          "font": "Arial",
-          "spc": null
-         },
-         {
-          "t": "44 тыс. чел./км в 2023 г.)",
-          "sz": 8.0,
-          "b": false,
-          "i": false,
-          "u": false,
-          "color": "#4D6977",
-          "font": "Arial",
-          "spc": null
-         }
-        ],
-        "lineSpacing": null,
-        "spaceBefore": 0,
-        "spaceAfter": 5.3,
-        "bullet": null,
-        "marginLeft": 0
-       },
-       {
-        "align": "left",
-        "runs": [
-         {
-          "t": "Построена в 1936 г. для соединения ",
-          "sz": 8.0,
-          "b": false,
-          "i": false,
-          "u": false,
-          "color": "#000000",
-          "font": "Arial",
-          "spc": null
-         },
-         {
-          "t": "высокогорного города ",
-          "sz": 8.0,
-          "b": true,
-          "i": false,
-          "u": false,
-          "color": "#000000",
-          "font": "Arial",
-          "spc": null
-         },
-         {
-          "t": "Фианаранцуа",
-          "sz": 8.0,
-          "b": true,
-          "i": false,
-          "u": false,
-          "color": "#000000",
-          "font": "Arial",
-          "spc": null
-         },
-         {
-          "t": " с портом ",
-          "sz": 8.0,
-          "b": true,
-          "i": false,
-          "u": false,
-          "color": "#000000",
-          "font": "Arial",
-          "spc": null
-         },
-         {
-          "t": "Манакара",
-          "sz": 8.0,
-          "b": true,
-          "i": false,
-          "u": false,
-          "color": "#000000",
-          "font": "Arial",
-          "spc": null
-         },
-         {
-          "t": " ",
-          "sz": 8.0,
-          "b": true,
-          "i": false,
-          "u": false,
-          "color": "#000000",
-          "font": "Arial",
-          "spc": null
-         },
-         {
-          "t": "для вывоза сельхозпродукции. Сейчас в ",
-          "sz": 8.0,
-          "b": false,
-          "i": false,
-          "u": false,
-          "color": "#000000",
-          "font": "Arial",
-          "spc": null
-         },
-         {
-          "t": "Манакаре",
-          "sz": 8.0,
-          "b": false,
-          "i": false,
-          "u": false,
-          "color": "#000000",
-          "font": "Arial",
-          "spc": null
-         },
-         {
-          "t": " ",
-          "sz": 8.0,
-          "b": false,
-          "i": false,
-          "u": false,
-          "color": "#000000",
-          "font": "Arial",
-          "spc": null
-         },
-         {
-          "t": "маленький порт",
-          "sz": 8.0,
-          "b": true,
-          "i": false,
-          "u": false,
-          "color": "#000000",
-          "font": "Arial",
-          "spc": null
-         },
-         {
-          "t": ". Эксплуатация ",
-          "sz": 8.0,
-          "b": false,
-          "i": false,
-          "u": false,
-          "color": "#000000",
-          "font": "Arial",
-          "spc": null
-         },
-         {
-          "t": "ограничена - ",
-          "sz": 8.0,
-          "b": true,
-          "i": false,
-          "u": false,
-          "color": "#000000",
-          "font": "Arial",
-          "spc": null
-         },
-         {
-          "t": "используется",
-          "sz": 8.0,
-          "b": false,
-          "i": false,
-          "u": true,
-          "color": "#AD1B66",
-          "font": "Arial",
-          "spc": null
-         },
-         {
-          "t": " для внутреннего сообщения, поезда часто ",
-          "sz": 8.0,
-          "b": false,
-          "i": false,
-          "u": false,
-          "color": "#000000",
-          "font": "Arial",
-          "spc": null
-         },
-         {
-          "t": "сходят",
-          "sz": 8.0,
-          "b": false,
-          "i": false,
-          "u": true,
-          "color": "#AD1B66",
-          "font": "Arial",
-          "spc": null
-         },
-         {
-          "t": " с рельсов.",
-          "sz": 8.0,
           "b": false,
           "i": false,
           "u": false,
@@ -16180,6 +15825,296 @@
       "svg": "image18.svg"
      },
      "structural": true
+    },
+    {
+     "id": "p2-Диаграмма 8",
+     "name": "Диаграмма 8",
+     "box": [
+      780.93,
+      191.13,
+      268.3,
+      91.06
+     ],
+     "kind": "chart",
+     "chart": {
+      "kind": "bar",
+      "plot": null,
+      "barDir": "bar",
+      "grouping": "stacked",
+      "holeSize": null,
+      "gapWidth": 30,
+      "overlap": 100,
+      "categories": [
+       "Benin"
+      ],
+      "series": [
+       {
+        "name": "активно",
+        "format": "0%",
+        "values": [
+         0.9200344801985937
+        ],
+        "color": "#C0DAEE",
+        "points": {},
+        "labels": {
+         "showVal": true,
+         "showCat": false,
+         "showPercent": false,
+         "showSer": false,
+         "position": "ctr",
+         "numFmt": null,
+         "font": {
+          "sz": 9.33,
+          "b": false,
+          "color": "#404040"
+         },
+         "points": {}
+        },
+        "kind": "bar"
+       },
+       {
+        "name": "заброшено",
+        "format": "0%",
+        "values": [
+         0.06339880839904724
+        ],
+        "color": "#80B5DC",
+        "points": {},
+        "labels": null,
+        "kind": "bar"
+       },
+       {
+        "name": "строится",
+        "format": "0%",
+        "values": [
+         0.0
+        ],
+        "color": "#173A54",
+        "points": {},
+        "labels": null,
+        "kind": "bar"
+       },
+       {
+        "name": "не используется",
+        "format": "0%",
+        "values": [
+         0.006711753077550133
+        ],
+        "color": "#112C3F",
+        "points": {},
+        "labels": null,
+        "kind": "bar"
+       },
+       {
+        "name": "запланировано",
+        "format": "0%",
+        "values": [
+         0.0
+        ],
+        "color": "#A19391",
+        "points": {},
+        "labels": null,
+        "kind": "bar"
+       },
+       {
+        "name": "предложено",
+        "format": "0%",
+        "values": [
+         0.0
+        ],
+        "color": "#089FDC",
+        "points": {},
+        "labels": null,
+        "kind": "bar"
+       },
+       {
+        "name": "демонтировано",
+        "format": "0%",
+        "values": [
+         0.0
+        ],
+        "color": "#628597",
+        "points": {},
+        "labels": null,
+        "kind": "bar"
+       },
+       {
+        "name": "на реконструкции",
+        "format": "0%",
+        "values": [
+         0.0
+        ],
+        "color": "#2E3F47",
+        "points": {},
+        "labels": null,
+        "kind": "bar"
+       },
+       {
+        "name": "приостановлено",
+        "format": "0%",
+        "values": [
+         0.0
+        ],
+        "color": "#0E2332",
+        "points": {},
+        "labels": null,
+        "kind": "bar"
+       },
+       {
+        "name": "неизвестно",
+        "format": "0%",
+        "values": [
+         0.009854958324808882
+        ],
+        "color": "#0C1D2A",
+        "points": {},
+        "labels": null,
+        "kind": "bar"
+       }
+      ],
+      "legend": {
+       "pos": "t",
+       "font": {
+        "sz": 9.33,
+        "b": false,
+        "color": "#595959"
+       },
+       "box": {
+        "x": 0.050000058695619,
+        "y": 0.24447229402392093,
+        "w": 0.899999882608762,
+        "h": 0.20120988104104648
+       },
+       "deleted": [
+        2,
+        4,
+        5,
+        6,
+        7,
+        8
+       ]
+      },
+      "shapes": null,
+      "labels": {
+       "showVal": false,
+       "showCat": false,
+       "showPercent": false,
+       "showSer": false,
+       "position": null,
+       "numFmt": null,
+       "font": null,
+       "points": {}
+      },
+      "axis": {
+       "valVisible": false,
+       "valGrid": false,
+       "valFormat": "0%",
+       "valFont": null,
+       "valMin": 0.0,
+       "valMax": 1.0,
+       "valUnit": 1.0,
+       "valLine": null,
+       "valTick": "out",
+       "catVisible": false,
+       "catFont": null,
+       "catLine": null,
+       "catTick": "none"
+      },
+      "axis2": null,
+      "font": {
+       "sz": null,
+       "b": false,
+       "color": null
+      }
+     }
+    },
+    {
+     "id": "p2-TextBox 3610",
+     "name": "TextBox 3610",
+     "box": [
+      790.59,
+      115.2,
+      102.44,
+      29.08
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "4,5 млн км",
+          "sz": 16.0,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     }
+    },
+    {
+     "id": "p2-TextBox 3629",
+     "name": "TextBox 3629",
+     "box": [
+      878.11,
+      117.01,
+      73.94,
+      27.47
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "16/54",
+          "sz": 14.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#4D6977",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     }
     }
    ]
   },
@@ -16193,7 +16128,7 @@
      "box": [
       56.68,
       61.27,
-      584.39,
+      986.52,
       48.47
      ],
      "kind": "text",
@@ -16204,7 +16139,7 @@
         "align": "left",
         "runs": [
          {
-          "t": "СОТРУДНИЧЕСТВО С РОССИЕЙ",
+          "t": "ДОРОЖНАЯ КАРТА СОТРУДНИЧЕСТВА С РОССИЕЙ",
           "sz": 32.0,
           "b": false,
           "i": false,
@@ -16229,8 +16164,7 @@
        4.8
       ],
       "wrap": true
-     },
-     "structural": true
+     }
     },
     {
      "id": "p3-Таблица 4",

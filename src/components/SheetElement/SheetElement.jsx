@@ -29,11 +29,21 @@ const SheetElement = ({ element }) => {
       if (!url) return null;
       const crop = image.crop;
 
-      // Пропорции пришедшей картинки: объект ужимается по высоте под них,
-      // оставаясь в верхнем левом углу слота, — рамка блока обнимает карту
-      // без пустого пространства. Правило то же в обеих выгрузках.
-      const boxHeight = image.aspect ? w / image.aspect : h;
-      const fitted = image.aspect ? { ...style, height: boxHeight } : style;
+      // Пропорции пришедшей картинки: объект вписывается в слот шаблона —
+      // по ширине, а если холст выше слота, то по высоте, — оставаясь
+      // в верхнем левом углу; рамка блока обнимает карту без пустого
+      // пространства и никогда не выходит за слот. Правило то же в обеих
+      // выгрузках.
+      let boxWidth = w;
+      let boxHeight = h;
+      if (image.aspect) {
+        boxHeight = w / image.aspect;
+        if (boxHeight > h) {
+          boxHeight = h;
+          boxWidth = h * image.aspect;
+        }
+      }
+      const fitted = image.aspect ? { ...style, width: boxWidth, height: boxHeight } : style;
 
       // Обводка картинки из шаблона: у карты блока «Логистика и
       // инфраструктура» рамка 3 pt, и в выгрузках она остаётся сама собой,

@@ -43,20 +43,24 @@ const bindings = (data) => {
     images[HEADER_MAP_ID] = {
       url: `${publicUrl}/africa_map/${data.code}.png`,
     };
-    // Карты блоков — холст исходника как есть (3507×2480). Объект на листе
-    // ужимается по высоте под пропорции карты (aspect), оставаясь в верхнем
-    // левом углу слота: обводка обнимает картинку без пустого пространства.
-    // То же значение — MAP_CANVAS_RATIO в scripts/fill_template.py.
-    const mapAspect = 3507 / 2480;
+    // Карты блоков — холст исходника как есть. Объект на листе вписывается
+    // в свой слот по пропорциям карты (aspect), оставаясь в верхнем левом
+    // углу: обводка обнимает картинку без пустого пространства.
+    // Те же значения — INFRA_CANVAS_RATIO и DIGIT_CANVAS_RATIO
+    // в scripts/fill_template.py.
+    // Инфраструктура: атлас QGIS снят под рамку блока (1263×1346, ≈107×114 мм).
+    const infraAspect = 1263 / 1346;
+    // Цифровая экономика: альбомный холст 3507×2480.
+    const digitAspect = 3507 / 2480;
     // обрезку шаблона снимаем: она была подогнана под картинку Мадагаскара
     images[INFRA_MAP_ID] = {
       url: `${publicUrl}/africa_infra/${data.code}.png`,
       crop: null,
-      aspect: mapAspect,
+      aspect: infraAspect,
     };
     images[DIGITAL_MAP_ID] = {
       url: `${publicUrl}/africa_digit/${data.code}.png`,
-      aspect: mapAspect,
+      aspect: digitAspect,
     };
   }
 

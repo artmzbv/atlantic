@@ -1785,14 +1785,25 @@ const walk = (nodes, prefix, seen, content, onChart, onImage, onHyperlink) => {
         if (srcRect) srcRect.parentNode.removeChild(srcRect);
       }
 
-      // Пропорции пришедшей картинки: объект ужимается по высоте под них,
-      // оставаясь в верхнем левом углу слота, — рамка обнимает карту без
-      // пустого пространства. Правило то же в вебе и fill_template.py.
+      // Пропорции пришедшей картинки: объект вписывается в слот шаблона —
+      // по ширине, а если холст выше слота, то по высоте, — оставаясь
+      // в верхнем левом углу; рамка обнимает карту без пустого пространства
+      // и не выходит за слот. Правило то же в вебе и fill_template.py.
       if (imageData.aspect) {
         const ext = node.getElementsByTagNameNS(NS.a, 'xfrm')[0]
           ?.getElementsByTagNameNS(NS.a, 'ext')[0];
         const cx = Number(ext?.getAttribute('cx'));
-        if (ext && cx) ext.setAttribute('cy', String(Math.round(cx / imageData.aspect)));
+        const cy = Number(ext?.getAttribute('cy'));
+        if (ext && cx) {
+          let width = cx;
+          let height = Math.round(cx / imageData.aspect);
+          if (cy && height > cy) {
+            height = cy;
+            width = Math.round(cy * imageData.aspect);
+          }
+          ext.setAttribute('cx', String(width));
+          ext.setAttribute('cy', String(height));
+        }
       }
     }
 

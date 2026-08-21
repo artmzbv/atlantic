@@ -33,10 +33,12 @@ COUNTRIES_DIR = os.path.join(ROOT, 'src', 'data', 'countries')
 MAPS_DIR = os.path.join(ROOT, 'public', 'africa_map')
 INFRA_DIR = os.path.join(ROOT, 'public', 'africa_infra')
 DIGIT_DIR = os.path.join(ROOT, 'public', 'africa_digit')
-# Пропорции холста карт africa_infra и africa_digit (3507×2480): под них
-# ужимается объект картинки на листе. То же значение — mapAspect
-# в src/data/bindings.js.
-MAP_CANVAS_RATIO = 3507 / 2480
+# Пропорции холстов карт: под них вписывается объект картинки на листе.
+# Те же значения — infraAspect и digitAspect в src/data/bindings.js.
+# Инфраструктура: атлас QGIS снят под рамку блока (1263×1346, ≈107×114 мм).
+INFRA_CANVAS_RATIO = 1263 / 1346
+# Цифровая экономика: альбомный холст 3507×2480.
+DIGIT_CANVAS_RATIO = 3507 / 2480
 
 # Листы страны. Совпадает с PAGES в src/utils/constants/constants.js:
 # третий лист — «Сотрудничество с Россией».
@@ -1131,22 +1133,22 @@ def load_country(code):
         raise FileNotFoundError(f'не найдена карта страны: {map_path}')
     content['images'].setdefault(HEADER_MAP_ID, {'path': map_path})
 
-    # Карты блоков — холст исходника как есть; объект на листе ужимается
-    # по высоте под пропорции карты (aspect) и стоит в верхнем левом углу
-    # слота. Обрезку шаблона у карты инфраструктуры снимаем: она была
-    # подогнана под картинку Мадагаскара.
+    # Карты блоков — холст исходника как есть; объект на листе вписывается
+    # в слот под пропорции карты (aspect) и стоит в верхнем левом углу.
+    # Обрезку шаблона у карты инфраструктуры снимаем: она была подогнана
+    # под картинку Мадагаскара.
     infra_path = os.path.join(INFRA_DIR, f'{code}.png')
     if os.path.isfile(infra_path):
         content['images'].setdefault(
             INFRA_MAP_ID,
-            {'path': infra_path, 'crop': None, 'aspect': MAP_CANVAS_RATIO},
+            {'path': infra_path, 'crop': None, 'aspect': INFRA_CANVAS_RATIO},
         )
 
     digit_path = os.path.join(DIGIT_DIR, f'{code}.png')
     if os.path.isfile(digit_path):
         content['images'].setdefault(
             DIGITAL_MAP_ID,
-            {'path': digit_path, 'aspect': MAP_CANVAS_RATIO},
+            {'path': digit_path, 'aspect': DIGIT_CANVAS_RATIO},
         )
 
     return content
@@ -2561,14 +2563,22 @@ def walk(nodes, slide, content, ctx, prefix='', chart_workbooks=None,
                 if src_rect is not None:
                     src_rect.getparent().remove(src_rect)
 
-            # Пропорции пришедшей картинки: объект ужимается по высоте под
-            # них, оставаясь в верхнем левом углу слота, — рамка обнимает
-            # карту без пустоты. Правило то же в вебе и exportPptx.js.
+            # Пропорции пришедшей картинки: объект вписывается в слот
+            # шаблона — по ширине, а если холст выше слота, то по высоте, —
+            # оставаясь в верхнем левом углу; рамка обнимает карту без
+            # пустоты и не выходит за слот. Правило то же в вебе
+            # и exportPptx.js.
             aspect = image_data.get('aspect')
             if aspect:
                 ext = node.find(f'.//{{{A}}}xfrm/{{{A}}}ext')
                 if ext is not None and ext.get('cx'):
-                    ext.set('cy', str(round(int(ext.get('cx')) / aspect)))
+                    slot_w = int(ext.get('cx'))
+                    slot_h = int(ext.get('cy') or 0)
+                    width, height = slot_w, round(slot_w / aspect)
+                    if slot_h and height > slot_h:
+                        width, height = round(slot_h * aspect), slot_h
+                    ext.set('cx', str(width))
+                    ext.set('cy', str(height))
 
         chart_data = content['charts'].get(ident)
         if chart_data and tag == 'graphicFrame':

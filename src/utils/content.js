@@ -111,6 +111,9 @@ const applyChart = (chart, replacement) => {
 
   return {
     ...chart,
+    // записи легенды, удалённые в шаблоне, привязаны к номерам его рядов;
+    // у страны на этих местах стоят свои ряды — легенда показывает все
+    legend: chart.legend ? { ...chart.legend, deleted: [] } : chart.legend,
     valNumFmt: replacement.valNumFmt ?? chart.valNumFmt,
     // шаг оси страна задаёт вместе с данными: суммы у стран разного порядка
     valUnit: replacement.valUnit ?? chart.valUnit,
@@ -164,6 +167,11 @@ export const applyContent = (element, content) => {
   const chart = content.charts?.[element.id];
   const image = content.images?.[element.id];
   if (text === undefined && chart === undefined && image === undefined) return element;
+
+  // Явная пустота (null): данных для диаграммы у страны нет, и шаблонные
+  // цифры показывать нельзя — даже у страны шаблона (железные дороги
+  // Мадагаскара). Правило то же в обеих выгрузках.
+  if (chart === null && element.kind === 'chart') return blankElement(element);
 
   return {
     ...element,

@@ -937,6 +937,40 @@ PORT_CARD_IDS = ['p2-TextBox 3615', 'p2-TextBox 3619', 'p2-TextBox 3620']
 PORT_BULLET_SIZE = 10.67   # кегль маркера «●» в шаблоне
 PORT_TEXT_SIZE = 9.33      # кегль текста карточки в шаблоне
 
+# Блок «Железные дороги» (лист 2). Длина сети лежит в data.xlsx тысячами
+# километров, доли статусов путей и видов перевозок — долями единицы.
+# Ошибка хотя бы в одном столбце блока или нулевая длина — блок пустой:
+# заголовок остаётся, цифры и обе полосы снимаются (и у страны шаблона).
+RAIL_KM_ID = 'p2-TextBox 3610'
+RAIL_RANK_ID = 'p2-TextBox 3629'
+RAIL_USAGE_CHART_ID = 'p2-Диаграмма 3612'
+RAIL_STATUS_CHART_ID = 'p2-Диаграмма 8'
+RAIL_KM_COLUMN = 'км'
+RAIL_RANK_COLUMN = 'км_rank'
+RAIL_RANK_TOTAL = 54
+# виды перевозок: столбец таблицы → имя ряда, как в легенде шаблона
+RAIL_USAGE = [
+    ('грузовой', 'грузовые'),
+    ('смешанный', 'смешанные'),
+    ('пассажирский', 'пассажирские'),
+]
+# статусы путей в порядке рядов шаблона; имена рядов совпадают со столбцами
+RAIL_STATUSES = [
+    'активно', 'заброшено', 'строится', 'не используется', 'запланировано',
+    'предложено', 'демонтировано', 'на реконструкции', 'приостановлено',
+    'неизвестно',
+]
+# сегмент мельче порога остаётся без подписи — как на стеке «Автодорог»
+RAIL_LABEL_MIN = 0.07
+# ряда «пассажирские» в шаблоне нет — средний тон палитры листа
+RAIL_PASSENGER_COLOR = '#80B5DC'
+# Длина сети стоит в узкой рамке рядом с местом в мире: «25,0 тыс. км»
+# переносился на вторую строку и съезжал на легенду. Кегль ужимается
+# до одной строки, как у заголовка «Продовольствия».
+RAIL_KM_SIZE = 16.0       # кегль шаблона
+RAIL_KM_GLYPH = 0.5       # средняя ширина знака обычного Arial в кеглях
+RAIL_KM_MIN = 12.0
+
 
 # Подраздел «Автодороги»: стек «с твёрдым покрытием / без» по типам дорог.
 # Колонки data.xlsx названы по-русски, доли пары в сумме дают единицу.
@@ -2121,6 +2155,90 @@ def build_airports(record, code):
     return text
 
 
+def format_rail_km(thousands):
+    """Длина сети: «25 тыс. км», «4,6 тыс. км», а короче тысячи — «480 км»."""
+    if thousands >= 10:
+        return f'{round(thousands)} тыс. км'
+    if thousands >= 1:
+        return f'{thousands:.1f}'.replace('.', ',') + ' тыс. км'
+    return f'{max(round(thousands * 1000), 1)} км'
+
+
+def _rail_shares(record, items, country_name):
+    """Накопительная полоса долей: ряды с ненулевой долей в порядке шаблона.
+
+    items — (столбец, имя ряда, цвет). Нулевые ряды не попадают ни на полосу,
+    ни в легенду; доли нормируются на сумму; у сегмента мельче RAIL_LABEL_MIN
+    подпись снимается точечно.
+    """
+    shares = []
+    for column, name, color in items:
+        value = float(record.get(column))
+        if value > 0:
+            shares.append((name, value, color))
+    total = sum(value for _, value, _ in shares)
+    if not shares or not total:
+        return None
+    series = []
+    for name, value, color in shares:
+        share = round(value / total, 6)
+        item = {'name': name, 'values': [share], 'color': color}
+        if share < RAIL_LABEL_MIN:
+            item['labels'] = {'points': {'0': {'delete': True}}}
+        series.append(item)
+    # единственная категория не показывается (ось категорий скрыта)
+    return {'categories': [country_name], 'series': series}
+
+
+def build_rail(record, country_name, usage_palette, status_palette):
+    """Блок «Железные дороги»: длина сети, место среди стран и две полосы.
+
+    Возвращает (тексты, диаграммы). None у диаграммы — явная пустота:
+    она снимается с листа и у страны шаблона, чтобы не остались чужие цифры.
+    """
+    text = {RAIL_KM_ID: [['']], RAIL_RANK_ID: [['']]}
+    charts = {RAIL_USAGE_CHART_ID: None, RAIL_STATUS_CHART_ID: None}
+
+    columns = (
+        [RAIL_KM_COLUMN, RAIL_RANK_COLUMN]
+        + [column for column, _ in RAIL_USAGE] + RAIL_STATUSES
+    )
+    values = {}
+    for column in columns:
+        raw = record.get(column)
+        if is_missing(raw):
+            return text, charts
+        try:
+            values[column] = float(raw)
+        except (TypeError, ValueError):
+            return text, charts
+    if values[RAIL_KM_COLUMN] <= 0:
+        return text, charts
+
+    km_text = format_rail_km(values[RAIL_KM_COLUMN])
+    box = element_box(RAIL_KM_ID)
+    if box:
+        size = fit_font_size(km_text, box, RAIL_KM_SIZE, RAIL_KM_GLYPH, RAIL_KM_MIN)
+        text[RAIL_KM_ID] = [style_runs([km_text], size)]
+    else:
+        text[RAIL_KM_ID] = [[km_text]]
+    text[RAIL_RANK_ID] = [[
+        f'{int(round(values[RAIL_RANK_COLUMN]))}/{RAIL_RANK_TOTAL}'
+    ]]
+    charts[RAIL_USAGE_CHART_ID] = _rail_shares(
+        record,
+        [(column, name, usage_palette.get(name) or RAIL_PASSENGER_COLOR)
+         for column, name in RAIL_USAGE],
+        country_name,
+    )
+    charts[RAIL_STATUS_CHART_ID] = _rail_shares(
+        record,
+        [(name, name, status_palette.get(name)) for name in RAIL_STATUSES],
+        country_name,
+    )
+    return text, charts
+
+
 def build_ports(record):
     """Блок «Порты»: интро, заголовок «Топ-3 порта» и карточки из data.xlsx."""
     empty_card = [[''], [''], [''], ['']]
@@ -2545,6 +2663,21 @@ def chart_series_colors(chart_id):
     return []
 
 
+def chart_series_palette(chart_id):
+    """Цвета рядов диаграммы из макета по именам рядов: у статусов путей
+    цвет закреплён за статусом, а не за местом ряда."""
+    with open(LAYOUT, encoding='utf-8') as f:
+        layout = json.load(f)
+    for sheet in layout['sheets']:
+        for el in sheet['elements']:
+            if el['id'] == chart_id and el.get('chart'):
+                return {
+                    series.get('name'): series.get('color')
+                    for series in el['chart']['series']
+                }
+    return {}
+
+
 def first_paragraph_runs():
     """Сколько прогонов в первом абзаце каждого блока шапки.
 
@@ -2806,6 +2939,8 @@ def main():
     energy_box = element_box(ENERGY_TEXT_ID) or [0, 0, 334.9, 166.4]
     energy_box2 = element_box(ENERGY_TEXT2_ID) or [0, 0, 275.1, 190.6]
     generation_colors = chart_series_colors(GENERATION_CHART_ID)
+    rail_usage_palette = chart_series_palette(RAIL_USAGE_CHART_ID)
+    rail_status_palette = chart_series_palette(RAIL_STATUS_CHART_ID)
     investors_untranslated = set()
     # у графиков торговли своё число рядов: экспорт в шаблоне на один ряд
     # короче импорта, и лишний партнёр уходит в «Прочие»
@@ -2879,6 +3014,11 @@ def main():
         text.update(build_digital(record or {}, runs))
         text.update(build_airports(record or {}, country['code']))
         text.update(build_ports(record or {}))
+        rail_text, rail_charts = build_rail(
+            record or {}, country['name'], rail_usage_palette, rail_status_palette
+        )
+        text.update(rail_text)
+        charts.update(rail_charts)
         text.update(build_energy_text(record or {}, energy_box, energy_box2))
         text.pop(GENERATION_TITLE_ID, None)
         text.update(build_generation_title(record or {}))

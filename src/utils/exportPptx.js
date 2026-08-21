@@ -982,6 +982,21 @@ const syncDataLabels = (doc, seriesNodes, data) => {
 // подписей расставлен по рядам руками (у нулевых источников их нет, цвет
 // текста подобран под заливку). Стоит составу рядов измениться, как эта
 // разметка относится уже к другим рядам — часть значений пропадает с полосы.
+// Диаграмме с одним рядом PowerPoint сам ставит заголовок — имя ряда, если
+// заголовок не запрещён. У Лесото так над полосой железных дорог вырастало
+// «грузовые», а сама полоса ужималась в линию. В шаблоне заголовков
+// у диаграмм нет. Правило то же в fill_template.py.
+const dropAutoTitle = (doc) => {
+  const chart = doc.getElementsByTagNameNS(NS.c, 'chart')[0];
+  if (!chart || child(chart, NS.c, 'title')) return;
+  let auto = child(chart, NS.c, 'autoTitleDeleted');
+  if (!auto) {
+    auto = doc.createElementNS(NS.c, 'c:autoTitleDeleted');
+    chart.insertBefore(auto, chart.firstChild);
+  }
+  auto.setAttribute('val', '1');
+};
+
 const rebuildSeriesLabels = (seriesNodes, data, shifted) => {
   if (!shifted) return;
   const source = seriesNodes
@@ -1371,12 +1386,21 @@ const setChart = (doc, data, box, id) => {
   const categories = data.categories;
   const seriesData = data.series || [];
   const seriesNodes = Array.from(doc.getElementsByTagNameNS(NS.c, 'ser'));
+  const templateCount = seriesNodes.length;
 
-  if (seriesData.length > seriesNodes.length) {
-    throw new Error(
-      `в шаблоне ${seriesNodes.length} рядов, а в данных ${seriesData.length}; `
-      + 'добавьте ряд в шаблон, чтобы экспорт не терял данные'
-    );
+  // Рядов в данных больше, чем в шаблоне (третий вид перевозок у железных
+  // дорог): недостающие дописываются копиями последнего со своими
+  // idx/order; цвет и подписи им, как и остальным, задают данные.
+  // Правило то же в fill_template.py.
+  while (seriesNodes.length < seriesData.length) {
+    const last = seriesNodes[seriesNodes.length - 1];
+    const clone = last.cloneNode(true);
+    ['idx', 'order'].forEach((name) => {
+      const marker = child(clone, NS.c, name);
+      if (marker) marker.setAttribute('val', String(seriesNodes.length));
+    });
+    last.parentNode.insertBefore(clone, last.nextSibling);
+    seriesNodes.push(clone);
   }
 
   seriesNodes.forEach((ser, index) => {
@@ -1425,7 +1449,8 @@ const setChart = (doc, data, box, id) => {
   });
 
   const activeSeries = seriesNodes.slice(0, seriesData.length);
-  rebuildSeriesLabels(activeSeries, data, seriesData.length !== seriesNodes.length);
+  dropAutoTitle(doc);
+  rebuildSeriesLabels(activeSeries, data, seriesData.length !== templateCount);
   setChartFormulas(activeSeries, data);
   setValueAxisScale(doc, data, box);
   syncDataLabels(doc, activeSeries, data);
@@ -1689,6 +1714,14 @@ const walk = (nodes, prefix, seen, content, onChart, onImage, onHyperlink) => {
     const paragraphs = content.text?.[id];
     const chartData = content.charts?.[id];
     const imageData = content.images?.[id];
+
+    // Явная пустота (null): данных для диаграммы нет и у страны шаблона —
+    // рамка снимается со слайда, как у блока без содержимого.
+    // Правило то же в content.js и fill_template.py.
+    if (tag === 'graphicFrame' && chartData === null) {
+      node.parentNode.removeChild(node);
+      return;
+    }
 
     // ничего своего для этого блока нет — оставляем его пустым
     if (content.blankEmpty && !STRUCTURAL.has(id)

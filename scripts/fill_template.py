@@ -1670,6 +1670,21 @@ def _label_color_on(fill):
     return '000000' if luminance > 0.4 else 'FFFFFF'
 
 
+def _drop_auto_title(root):
+    """Диаграмме с одним рядом PowerPoint сам ставит заголовок — имя ряда,
+    если заголовок не запрещён. У Лесото так над полосой железных дорог
+    вырастало «грузовые», а сама полоса ужималась в линию. В шаблоне
+    заголовков у диаграмм нет. Правило то же в exportPptx.js."""
+    chart = root.find(f'{{{C}}}chart')
+    if chart is None or chart.find(f'{{{C}}}title') is not None:
+        return
+    auto = chart.find(f'{{{C}}}autoTitleDeleted')
+    if auto is None:
+        auto = etree.Element(f'{{{C}}}autoTitleDeleted')
+        chart.insert(0, auto)
+    auto.set('val', '1')
+
+
 def _rebuild_series_labels(series_nodes, data, shifted):
     """Подписи для рядов, подставленных из данных страны.
 
@@ -2297,12 +2312,21 @@ def set_chart(part, data, box=None, ident=None):
     categories = data.get('categories')
     series_data = data.get('series') or []
     series_nodes = list(root.iter(f'{{{C}}}ser'))
+    template_count = len(series_nodes)
 
-    if len(series_data) > len(series_nodes):
-        raise ValueError(
-            f'в шаблоне {len(series_nodes)} рядов, а в данных '
-            f'{len(series_data)}; добавьте ряд в шаблон'
-        )
+    # Рядов в данных больше, чем в шаблоне (третий вид перевозок у железных
+    # дорог): недостающие дописываются копиями последнего со своими
+    # idx/order; цвет и подписи им, как и остальным, задают данные.
+    # Правило то же в exportPptx.js.
+    while len(series_nodes) < len(series_data):
+        last = series_nodes[-1]
+        clone = copy.deepcopy(last)
+        for tag in ('idx', 'order'):
+            marker = clone.find(f'{{{C}}}{tag}')
+            if marker is not None:
+                marker.set('val', str(len(series_nodes)))
+        last.addnext(clone)
+        series_nodes.append(clone)
 
     for series_index, ser in enumerate(series_nodes):
         if series_index >= len(series_data):
@@ -2338,8 +2362,9 @@ def set_chart(part, data, box=None, ident=None):
         _set_point_fills(ser, next_series.get('points'))
 
     active_series = series_nodes[:len(series_data)]
+    _drop_auto_title(root)
     _rebuild_series_labels(
-        active_series, data, len(series_data) != len(series_nodes)
+        active_series, data, len(series_data) != template_count
     )
     _set_chart_formulas(active_series, data)
     _set_value_axis_scale(root, data, box)
@@ -2579,6 +2604,14 @@ def walk(nodes, slide, content, ctx, prefix='', chart_workbooks=None,
                         width, height = round(slot_h * aspect), slot_h
                     ext.set('cx', str(width))
                     ext.set('cy', str(height))
+
+        # Явная пустота (None): данных для диаграммы нет и у страны шаблона —
+        # рамка снимается со слайда, как у блока без содержимого.
+        # Правило то же в content.js и exportPptx.js.
+        if tag == 'graphicFrame' and ident in content['charts'] \
+                and content['charts'][ident] is None:
+            node.getparent().remove(node)
+            continue
 
         chart_data = content['charts'].get(ident)
         if chart_data and tag == 'graphicFrame':

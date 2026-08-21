@@ -927,6 +927,17 @@ AIRPORT_FOOTNOTES = {
 }
 
 
+# Блок «Порты» — по схеме «Аэропортов»: интро с числом портов, «Топ-3 порта»
+# при числе больше трёх и до трёх карточек — порт, суда в год, доли морского
+# импорта и экспорта, до трёх отраслевых групп грузов. У страны без портов
+# блок пустой целиком; иконки снимают отрисовки (AIRPORT_CARDS).
+PORTS_INTRO_ID = 'p2-Прямоугольник 3607'
+PORTS_TOP_ID = 'p2-TextBox 3617'
+PORT_CARD_IDS = ['p2-TextBox 3615', 'p2-TextBox 3619', 'p2-TextBox 3620']
+PORT_BULLET_SIZE = 10.67   # кегль маркера «●» в шаблоне
+PORT_TEXT_SIZE = 9.33      # кегль текста карточки в шаблоне
+
+
 # Подраздел «Автодороги»: стек «с твёрдым покрытием / без» по типам дорог.
 # Колонки data.xlsx названы по-русски, доли пары в сумме дают единицу.
 # Категории идут снизу вверх, как в шаблоне. Тип дороги без данных
@@ -1167,9 +1178,9 @@ def build_generation_title(record):
     top = sorted(shares, key=lambda item: -item[1])[:2]
     names = [GENERATION_TITLE_NAMES.get(name, name.lower()) for name, _ in top]
     if len(names) == 1:
-        title = f'Основным источником энергии является {names[0]}'
+        title = f'Основной источник энергии - {names[0]}'
     else:
-        title = f'Основными источниками энергии являются {" и ".join(names)}'
+        title = f'Основные источники энергии - {" и ".join(names)}'
     return {GENERATION_TITLE_ID: [[title]]}
 
 
@@ -2110,6 +2121,77 @@ def build_airports(record, code):
     return text
 
 
+def build_ports(record):
+    """Блок «Порты»: интро, заголовок «Топ-3 порта» и карточки из data.xlsx."""
+    empty_card = [[''], [''], [''], ['']]
+    text = {}
+
+    def number(raw):
+        if is_missing(raw):
+            return None
+        try:
+            return float(raw)
+        except (TypeError, ValueError):
+            return None
+
+    total = number(record.get('no_of_large_ports'))
+    total = int(round(total)) if total is not None else None
+    # у страны без портов в блоке ничего не пишется
+    if not total:
+        text[PORTS_INTRO_ID] = [['']]
+        text[PORTS_TOP_ID] = [['']]
+        for ident in PORT_CARD_IDS:
+            text[ident] = empty_card
+        return text
+
+    # прогоны как в шаблоне: «В стране действует », «7 », «портов»
+    text[PORTS_INTRO_ID] = [[
+        'В стране действует ', f'{total} ',
+        _plural(total, 'порт', 'порта', 'портов'),
+    ]]
+    text[PORTS_TOP_ID] = [['Топ-3 порта' if total > 3 else '']]
+
+    for k, ident in enumerate(PORT_CARD_IDS, start=1):
+        name = record.get(f'port_{k}_name')
+        if is_missing(name) or not isinstance(name, str) or not name.strip():
+            text[ident] = empty_card
+            continue
+        ships = number(record.get(f'port_{k}_value'))
+        ships = int(round(ships)) if ships is not None else None
+        # ноль судов в data — это отсутствие данных, а не пустой порт
+        if ships is None:
+            ships_text = ''
+        elif ships == 0:
+            ships_text = ' (нет данных)'
+        else:
+            ships_text = (
+                f' ({ships:,} '.replace(',', ' ')
+                + _plural(ships, 'судно', 'судна', 'судов') + ' в год)'
+            )
+        share = lambda raw: (  # noqa: E731
+            'нет данных' if ships == 0
+            else f'{int(round(value))}%' if (value := number(raw)) is not None else '—'
+        )
+        industries = [
+            str(record.get(f'industry_{k}_{n}')).strip()
+            for n in (1, 2, 3)
+            if isinstance(record.get(f'industry_{k}_{n}'), str)
+            and record.get(f'industry_{k}_{n}').strip()
+        ]
+        bullets = []
+        for industry in industries:
+            bullets.append({'t': '● ', 'sz': PORT_BULLET_SIZE})
+            bullets.append({'t': f'{industry} ', 'sz': PORT_TEXT_SIZE})
+        text[ident] = [
+            [name.strip(), ships_text],
+            ['Доля морского импорта – ', share(record.get(f'import_maritime_{k}')),
+             ', экспорта – ', share(record.get(f'export_maritime_{k}'))],
+            ['Основные проходящие отраслевые группы торговли', ':'] if industries else [''],
+            bullets or [''],
+        ]
+    return text
+
+
 def build_digital(record, runs):
     """Плитка блока «Цифровая экономика»: показатель, место в рейтинге, год."""
     text = {}
@@ -2796,6 +2878,7 @@ def main():
         text.update(build_energy(record or {}, runs))
         text.update(build_digital(record or {}, runs))
         text.update(build_airports(record or {}, country['code']))
+        text.update(build_ports(record or {}))
         text.update(build_energy_text(record or {}, energy_box, energy_box2))
         text.pop(GENERATION_TITLE_ID, None)
         text.update(build_generation_title(record or {}))

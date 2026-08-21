@@ -159,9 +159,14 @@ export const columnTop = (chart, index, box) => {
   if (!max) return null;
 
   const [x, y, w, h] = box;
+  // Ручная рамка области построения включает подписи категорий
+  // (layoutTarget по умолчанию — outer): столбцы занимают рамку без полосы
+  // подписей, и вершина столбца считается от укороченной зоны — той же,
+  // которой рисует веб (высота оси категорий recharts — 30 px).
+  const bars = Math.max(plot.h * h - 30, 1);
   return {
     center: x + (plot.x + (plot.w * (index + 0.5)) / categories) * w,
-    top: y + (plot.y + plot.h * (1 - totals[index] / max)) * h,
+    top: y + plot.y * h + bars * (1 - totals[index] / max),
   };
 };
 

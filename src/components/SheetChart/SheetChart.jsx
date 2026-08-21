@@ -909,7 +909,11 @@ const SheetChart = ({ chart, width, height, inset = 0 }) => {
       // у комбинированной диаграммы правое поле занимает вторая ось,
       // иначе оно вычитается дважды и область построения схлопывается
       right: combined ? 0 : (insets?.right ?? plotRight),
-      bottom: 0,
+      // Ручная рамка области построения в PowerPoint включает подписи
+      // категорий (layoutTarget по умолчанию — outer): полоса под рамкой
+      // остаётся пустой, в ней стоят подписи «Источник: …». Не отдать её —
+      // и подписи категорий наезжают на источник («Источник: ВОЗ» у воды).
+      bottom: columnPlot ? columnPlot.bottom : 0,
       left: 0,
     },
   };
@@ -1044,7 +1048,6 @@ const SheetChart = ({ chart, width, height, inset = 0 }) => {
               tick={<MultilineTick font={catTick} />}
               tickLine={tickLineProps(chart.axis?.catLine, chart.axis?.catTick)}
               axisLine={axisLineProps(chart.axis?.catLine) || { stroke: '#D9D9D9' }}
-              height={columnPlot ? columnPlot.bottom : undefined}
             />
           )}
           {chart.axis?.valVisible !== false && (

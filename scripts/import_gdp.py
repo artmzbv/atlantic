@@ -911,6 +911,22 @@ DIGITAL_YEARS = {
 }
 
 
+# Блок «Аэропорты»: интро с числом аэропортов и до трёх карточек — город,
+# статус (международный / национальный) и провозная ёмкость в тыс. чел.
+# Карточка без данных пустеет целиком, а её иконку снимают отрисовки
+# (AIRPORT_CARDS в src/utils/constants/constants.js).
+AIRPORTS_INTRO_ID = 'p2-Прямоугольник 3603'
+AIRPORTS_TOP_ID = 'p2-TextBox 44'   # заголовок «Топ-3 аэропорта» над карточками
+AIRPORT_CARD_IDS = ['p2-TextBox 56', 'p2-TextBox 59', 'p2-TextBox 3611']
+# Сноска «*» под карточками: в шаблоне она поясняет статус «международный».
+# У страны из этого словаря сноска своя, а звёздочка встаёт у статуса первой
+# карточки: единственный аэропорт Лесото летает только в ЮАР.
+AIRPORT_FOOTNOTE_ID = 'p2-TextBox 46'
+AIRPORT_FOOTNOTES = {
+    'LSO': '* Аэропорт обеспечивает перелеты только в ЮАР',
+}
+
+
 # Подраздел «Автодороги»: стек «с твёрдым покрытием / без» по типам дорог.
 # Колонки data.xlsx названы по-русски, доли пары в сумме дают единицу.
 # Категории идут снизу вверх, как в шаблоне. Тип дороги без данных
@@ -1519,9 +1535,9 @@ def build_food_title(record):
         return None
 
     title = FOOD_TITLE.format(names=' и '.join(names))
-    # Рамка заголовка стоит вплотную к подписи графика, поэтому кегль
-    # ужимается под неё: иначе вторая строка ложится на «Источники
-    # пищевой энергии…», а та — на столбцы.
+    # Кегль ужимается до одной строки: между плашкой рубрики и областью
+    # построения 55 px, и двухстрочный заголовок шаблонным кеглем вместе
+    # с двухстрочной подписью туда не помещается — наезды неизбежны.
     box = element_box(FOOD_TITLE_ID)
     if box:
         size = fit_font_size(
@@ -2016,6 +2032,82 @@ def build_roads(record):
         ],
     }
     return chart, text
+
+
+def _plural(number, one, few, many):
+    """Русская форма при числительном: 1 аэропорт, 2 аэропорта, 8 аэропортов."""
+    tail, teen = number % 10, number % 100
+    if tail == 1 and teen != 11:
+        return one
+    if 2 <= tail <= 4 and not 12 <= teen <= 14:
+        return few
+    return many
+
+
+def build_airports(record, code):
+    """Блок «Аэропорты»: интро и карточки из data.xlsx."""
+    text = {}
+
+    def whole(raw):
+        if is_missing(raw):
+            return None
+        try:
+            return int(round(float(raw)))
+        except (TypeError, ValueError):
+            return None
+
+    total = whole(record.get('no_of_large_airports'))
+    international = whole(record.get('no_of_int_airports'))
+    if total is None:
+        text[AIRPORTS_INTRO_ID] = [['']]
+    else:
+        noun = _plural(total, 'крупный коммерческий аэропорт',
+                       'крупных коммерческих аэропорта',
+                       'крупных коммерческих аэропортов')
+        if not international:
+            tail = f'{noun}, международных среди них нет.'
+        elif international == total == 1:
+            tail = f'{noun}, он международный'
+        else:
+            tail = (f'{noun}, среди которых {international} '
+                    f'{_plural(international, "международный", "международных", "международных")}')
+        if not tail.endswith('.'):
+            tail = f'{tail}:'
+        # прогоны как в шаблоне: число отдельным прогоном
+        text[AIRPORTS_INTRO_ID] = [['В стране действует ', f'{total} ', f'{tail} ']]
+
+    # заголовок над карточками — только когда аэропортов больше, чем карточек
+    text[AIRPORTS_TOP_ID] = [['Топ-3 аэропорта' if (total or 0) > 3 else '']]
+
+    # Сноски под карточками: «*» — к первому «международный» в блоке
+    # (у страны со своей сноской — к статусу первой карточки),
+    # «**» — к провозной ёмкости первой карточки, как в шаблоне.
+    own_footnote = AIRPORT_FOOTNOTES.get(code)
+    if own_footnote:
+        text[AIRPORT_FOOTNOTE_ID] = [[own_footnote]]
+    status_star_used = False
+    for number, ident in enumerate(AIRPORT_CARD_IDS, start=1):
+        city = record.get(f'airport_{number}_name')
+        if is_missing(city):
+            text[ident] = [[''], [''], [''], ['']]
+            continue
+        status = str(record.get(f'airport_status_{number}') or '').strip().lower()
+        international = status == 'да'
+        status_word = 'международный' if international else 'национальный'
+        if not status_star_used and (international or own_footnote):
+            status_word += '*'
+            status_star_used = True
+        capacity = whole(record.get(f'airport_{number}_value'))
+        capacity_text = (f'{capacity:,}'.replace(',', ' ')
+                         if capacity is not None else '—')
+        star = '**' if number == 1 else ''
+        text[ident] = [
+            [f'г. {str(city).strip()}'],
+            [f'Статус: {status_word}'],
+            [f'Провозная емкость{star} ', f'- {capacity_text} ', 'тыс. чел.'],
+            [''],
+        ]
+    return text
 
 
 def build_digital(record, runs):
@@ -2703,6 +2795,7 @@ def main():
         text.update(build_header(record or {}, runs))
         text.update(build_energy(record or {}, runs))
         text.update(build_digital(record or {}, runs))
+        text.update(build_airports(record or {}, country['code']))
         text.update(build_energy_text(record or {}, energy_box, energy_box2))
         text.pop(GENERATION_TITLE_ID, None)
         text.update(build_generation_title(record or {}))

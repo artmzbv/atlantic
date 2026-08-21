@@ -5,6 +5,7 @@ import { applyContent, blankElement, hasContentFor } from '../../utils/content';
 import { columnTop, rankColumnRight, textLines } from '../../utils/sheetChart';
 import {
   RESOURCE_CHART_ID,
+  AIRPORT_CARDS,
   ALIGN_TOP_TO,
   COLUMN_TOTALS,
   COLUMN_TOTAL_GAP,
@@ -98,6 +99,23 @@ ROADS_KM_IDS.forEach((id, index) => {
 ROW_TICKS.forEach(({ chart, ids }) => {
   ids.forEach((id, index) => ROW_ELEMENT_INDEX.set(id, { chart, index }));
 });
+
+// Иконка самолёта снимается вместе с пустой карточкой аэропорта: у страны
+// с одним-двумя аэропортами она висела бы рядом с пустотой. Правило то же
+// в обеих выгрузках.
+const hideEmptyAirportCards = (elements) => {
+  const byId = new Map(elements.map((element) => [element.id, element]));
+  const emptyIcons = new Set(AIRPORT_CARDS
+    .filter(({ text }) => {
+      const card = byId.get(text);
+      if (!card) return true;
+      const paragraphs = card.text?.paragraphs || [];
+      return !paragraphs.some((paragraph) => (paragraph.runs || [])
+        .some((run) => (run.t || '').trim()));
+    })
+    .map(({ icon }) => icon));
+  return elements.filter((element) => !emptyIcons.has(element.id));
+};
 
 const alignRowColumns = (elements) => {
   const byId = new Map(elements.map((element) => [element.id, element]));
@@ -304,19 +322,19 @@ const Sheet = ({ page, children }) => {
     // Для остальных незаполненный блок остаётся пустым, иначе на листе
     // окажутся чужие цифры под их названием.
     if (country.code === TEMPLATE_COUNTRY) {
-      return pushBelow(alignColumnTotals(centerPieLabels(liftTextAbove(alignTops(unwrapNoWrap(alignRowColumns(alignTradeTotals(alignResourceRanks(
+      return pushBelow(alignColumnTotals(centerPieLabels(liftTextAbove(alignTops(unwrapNoWrap(hideEmptyAirportCards(alignRowColumns(alignTradeTotals(alignResourceRanks(
         sourceElements.map((element) => applyContent(element, content))
-      )))))))));
+      ))))))))));
     }
 
     // blankElement отдаёт null для оформления чужих данных — его не рисуем
-    return pushBelow(alignColumnTotals(centerPieLabels(liftTextAbove(alignTops(unwrapNoWrap(alignRowColumns(alignTradeTotals(alignResourceRanks(
+    return pushBelow(alignColumnTotals(centerPieLabels(liftTextAbove(alignTops(unwrapNoWrap(hideEmptyAirportCards(alignRowColumns(alignTradeTotals(alignResourceRanks(
       sourceElements
         .map((element) => (
           hasContentFor(element, content) ? applyContent(element, content) : blankElement(element)
         ))
         .filter(Boolean)
-    )))))))));
+    ))))))))));
   }, [page, content, country]);
 
   // Правится текст: блоки листа, у которых он есть в шаблоне.

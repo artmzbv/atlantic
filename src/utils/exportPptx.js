@@ -1,6 +1,7 @@
 import JSZip from 'jszip';
 import layout from '../data/sheet/layout.json';
 import {
+  AIRPORT_CARDS,
   ALIGN_TOP_TO,
   COLUMN_TOTALS,
   COLUMN_TOTAL_GAP,
@@ -1636,6 +1637,22 @@ const walk = (nodes, prefix, seen, content, onChart, onImage, onHyperlink) => {
         }
         const bodyProperties = node.getElementsByTagNameNS(NS.a, 'bodyPr')[0];
         if (bodyProperties) bodyProperties.setAttribute('anchor', 'b');
+      }
+    }
+
+    // Иконка самолёта снимается вместе с пустой карточкой аэропорта:
+    // у страны с одним-двумя аэропортами она висела бы рядом с пустотой.
+    // Правило то же, что в Sheet.jsx и fill_template.py.
+    const card = AIRPORT_CARDS.find((item) => item.icon === id);
+    if (card) {
+      const paragraphs = content.text?.[card.text];
+      const filled = Array.isArray(paragraphs) && paragraphs.some((paragraph) => {
+        const runs = Array.isArray(paragraph) ? paragraph : paragraph?.runs || [];
+        return runs.some((run) => (typeof run === 'string' ? run : run?.t || '').trim());
+      });
+      if (!filled && (paragraphs !== undefined || content.blankEmpty)) {
+        node.parentNode.removeChild(node);
+        return;
       }
     }
 

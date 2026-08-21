@@ -177,7 +177,7 @@ def push_below(node, anchor_id, content, limit_id=None):
     limit_plot = chart_plot(limit_id) if limit_id else None
     if limit_box and limit_plot and extent is not None:
         top = limit_box[1] + limit_plot.get('y', 0) * limit_box[3]
-        bottom = int(offset.get('y')) / EMU_PER_PX + int(extent.get('cy')) / EMU_PER_PX
+        bottom = int(offset.get('y')) / EMU_PER_PX             + int(extent.get('cy')) / EMU_PER_PX
         shift = max(min(shift, top - bottom), 0)
     offset.set('y', str(round(int(offset.get('y')) + shift * EMU_PER_PX)))
 
@@ -501,6 +501,14 @@ HEADER_MAP_ID = 'p1-Picture 9'
 INFRA_MAP_ID = 'p2-Рисунок 57'
 # Карта блока «Цифровая экономика»: её готовит scripts/import_digit.py
 DIGITAL_MAP_ID = 'p2-Рисунок 58'
+# Блок «Аэропорты»: иконка самолёта снимается вместе с пустой карточкой.
+# Совпадает с AIRPORT_CARDS в src/utils/constants/constants.js.
+AIRPORT_CARDS = {
+    'p2-Рисунок 50': 'p2-TextBox 56',
+    'p2-Рисунок 3606': 'p2-TextBox 59',
+    'p2-Рисунок 3613': 'p2-TextBox 3611',
+}
+
 # Колонки, стоящие напротив строк графиков: боксы километров «Автодорог»
 # и выноски — у дорог и у двух колонок объёмов торговли. id → (график,
 # номер строки сверху). Совпадает с ROADS_*/ROW_TICKS
@@ -2430,6 +2438,23 @@ def walk(nodes, slide, content, ctx, prefix='', chart_workbooks=None,
                 body_pr = node.find(f'.//{{{A}}}bodyPr')
                 if body_pr is not None:
                     body_pr.set('anchor', 'b')
+
+        # Иконка самолёта снимается вместе с пустой карточкой аэропорта:
+        # у страны с одним-двумя аэропортами она висела бы рядом с пустотой.
+        # Правило то же, что в Sheet.jsx и exportPptx.js.
+        card_id = AIRPORT_CARDS.get(ident)
+        if card_id:
+            paragraphs = content['text'].get(card_id)
+            filled = any(
+                (run.get('t') if isinstance(run, dict) else str(run)).strip()
+                for paragraph in (paragraphs or [])
+                for run in (paragraph.get('runs') if isinstance(paragraph, dict)
+                            else paragraph)
+            ) if paragraphs else False
+            if not filled and (paragraphs is not None
+                               or content.get('blank_empty')):
+                node.getparent().remove(node)
+                continue
 
         # Колонки, стоящие напротив строк графиков: боксы километров
         # «Автодорог» и выноски (дороги и обе колонки объёмов торговли).

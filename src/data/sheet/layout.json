@@ -8926,125 +8926,6 @@
    "bg": "#F0F0F0",
    "elements": [
     {
-     "id": "p2-Диаграмма 3612",
-     "name": "Диаграмма 3612",
-     "box": [
-      784.97,
-      131.56,
-      260.23,
-      92.72
-     ],
-     "kind": "chart",
-     "chart": {
-      "kind": "bar",
-      "plot": null,
-      "barDir": "bar",
-      "grouping": "stacked",
-      "holeSize": null,
-      "gapWidth": 30,
-      "overlap": 100,
-      "categories": [
-       "Egypt"
-      ],
-      "series": [
-       {
-        "name": "грузовые",
-        "format": "0%",
-        "values": [
-         0.1215773820519437
-        ],
-        "color": "#112C3F",
-        "points": {},
-        "labels": {
-         "showVal": true,
-         "showCat": false,
-         "showPercent": false,
-         "showSer": false,
-         "position": "ctr",
-         "numFmt": null,
-         "font": {
-          "sz": 9.33,
-          "b": false,
-          "color": "#FFFFFF"
-         },
-         "points": {}
-        },
-        "kind": "bar"
-       },
-       {
-        "name": "смешанные",
-        "format": "0%",
-        "values": [
-         0.8784226179480562
-        ],
-        "color": "#C0DAEE",
-        "points": {},
-        "labels": {
-         "showVal": true,
-         "showCat": false,
-         "showPercent": false,
-         "showSer": false,
-         "position": "ctr",
-         "numFmt": null,
-         "font": {
-          "sz": 9.33,
-          "b": false,
-          "color": "#404040"
-         },
-         "points": {}
-        },
-        "kind": "bar"
-       }
-      ],
-      "legend": {
-       "pos": "t",
-       "font": {
-        "sz": 9.33,
-        "b": false,
-        "color": "#595959"
-       },
-       "box": {
-        "x": 0.2235943854898374,
-        "y": 0.24447275300778484,
-        "w": 0.5421729941724346,
-        "h": 0.19761755130927106
-       }
-      },
-      "shapes": null,
-      "labels": {
-       "showVal": true,
-       "showCat": false,
-       "showPercent": false,
-       "showSer": false,
-       "position": "ctr",
-       "numFmt": null,
-       "font": null,
-       "points": {}
-      },
-      "axis": {
-       "valVisible": false,
-       "valGrid": false,
-       "valFormat": "0%",
-       "valFont": null,
-       "valMin": 0.0,
-       "valMax": 1.0,
-       "valUnit": 1.0,
-       "valLine": null,
-       "valTick": "out",
-       "catVisible": false,
-       "catFont": null,
-       "catLine": null,
-       "catTick": "none"
-      },
-      "axis2": null,
-      "font": {
-       "sz": null,
-       "b": false,
-       "color": null
-      }
-     }
-    },
-    {
      "id": "p2-Диаграмма 7",
      "name": "Диаграмма 7",
      "box": [
@@ -13311,7 +13192,7 @@
      "name": "Диаграмма 3590",
      "box": [
       475.04,
-      113.99,
+      114.06,
       273.42,
       163.87
      ],
@@ -13463,7 +13344,7 @@
      "name": "TextBox 47",
      "box": [
       730.42,
-      147.68,
+      147.74,
       35.04,
       21.0
      ],
@@ -13507,7 +13388,7 @@
      "name": "TextBox 51",
      "box": [
       730.42,
-      176.25,
+      176.32,
       35.04,
       21.0
      ],
@@ -13551,7 +13432,7 @@
      "name": "TextBox 53",
      "box": [
       730.42,
-      205.25,
+      205.31,
       35.04,
       21.0
      ],
@@ -13595,7 +13476,7 @@
      "name": "TextBox 60",
      "box": [
       729.75,
-      233.84,
+      233.91,
       35.04,
       21.0
      ],
@@ -13639,7 +13520,7 @@
      "name": "TextBox 3591",
      "box": [
       721.16,
-      116.16,
+      116.22,
       53.55,
       32.31
      ],
@@ -15827,11 +15708,283 @@
      "structural": true
     },
     {
+     "id": "p2-TextBox 3610",
+     "name": "TextBox 3610",
+     "box": [
+      790.59,
+      114.55,
+      112.77,
+      40.39
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "4,5 тыс. км",
+          "sz": 16.0,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       },
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "действующих ж/д",
+          "sz": 9.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     }
+    },
+    {
+     "id": "p2-TextBox 3629",
+     "name": "TextBox 3629",
+     "box": [
+      887.79,
+      118.34,
+      73.94,
+      27.47
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "16/54",
+          "sz": 14.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#4D6977",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     }
+    },
+    {
+     "id": "p2-Диаграмма 3612",
+     "name": "Диаграмма 3612",
+     "box": [
+      784.02,
+      137.58,
+      265.24,
+      92.72
+     ],
+     "kind": "chart",
+     "chart": {
+      "kind": "bar",
+      "plot": null,
+      "barDir": "bar",
+      "grouping": "stacked",
+      "holeSize": null,
+      "gapWidth": 70,
+      "overlap": 100,
+      "categories": [
+       "Egypt"
+      ],
+      "series": [
+       {
+        "name": "грузовые",
+        "format": "0%",
+        "values": [
+         0.1215773820519437
+        ],
+        "color": "#112C3F",
+        "points": {},
+        "labels": {
+         "showVal": true,
+         "showCat": false,
+         "showPercent": false,
+         "showSer": false,
+         "position": "ctr",
+         "numFmt": null,
+         "font": {
+          "sz": 9.33,
+          "b": false,
+          "color": "#FFFFFF"
+         },
+         "points": {}
+        },
+        "kind": "bar"
+       },
+       {
+        "name": "смешанные",
+        "format": "0%",
+        "values": [
+         0.8784226179480562
+        ],
+        "color": "#C0DAEE",
+        "points": {},
+        "labels": {
+         "showVal": true,
+         "showCat": false,
+         "showPercent": false,
+         "showSer": false,
+         "position": "ctr",
+         "numFmt": null,
+         "font": {
+          "sz": 9.33,
+          "b": false,
+          "color": "#404040"
+         },
+         "points": {}
+        },
+        "kind": "bar"
+       }
+      ],
+      "legend": {
+       "pos": "t",
+       "font": {
+        "sz": 9.33,
+        "b": false,
+        "color": "#595959"
+       },
+       "box": {
+        "x": 0.008396509550162207,
+        "y": 0.33075725406935597,
+        "w": 0.5421729941724346,
+        "h": 0.19761755130927106
+       }
+      },
+      "shapes": null,
+      "labels": {
+       "showVal": true,
+       "showCat": false,
+       "showPercent": false,
+       "showSer": false,
+       "position": "ctr",
+       "numFmt": null,
+       "font": null,
+       "points": {}
+      },
+      "axis": {
+       "valVisible": false,
+       "valGrid": false,
+       "valFormat": "0%",
+       "valFont": null,
+       "valMin": 0.0,
+       "valMax": 1.0,
+       "valUnit": 1.0,
+       "valLine": null,
+       "valTick": "out",
+       "catVisible": false,
+       "catFont": null,
+       "catLine": null,
+       "catTick": "none"
+      },
+      "axis2": null,
+      "font": {
+       "sz": null,
+       "b": false,
+       "color": null
+      }
+     }
+    },
+    {
+     "id": "p2-TextBox 3598",
+     "name": "TextBox 3598",
+     "box": [
+      789.05,
+      152.12,
+      276.45,
+      22.62
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Действующие ж/д по типу перевозок",
+          "sz": 10.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#595959",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     },
+     "structural": true
+    },
+    {
      "id": "p2-Диаграмма 8",
      "name": "Диаграмма 8",
      "box": [
-      780.93,
-      191.13,
+      781.4,
+      203.87,
       268.3,
       91.06
      ],
@@ -15842,7 +15995,7 @@
       "barDir": "bar",
       "grouping": "stacked",
       "holeSize": null,
-      "gapWidth": 30,
+      "gapWidth": 70,
       "overlap": 100,
       "categories": [
        "Benin"
@@ -15981,7 +16134,7 @@
        },
        "box": {
         "x": 0.050000058695619,
-        "y": 0.24447229402392093,
+        "y": 0.3323252912868735,
         "w": 0.899999882608762,
         "h": 0.20120988104104648
        },
@@ -16029,13 +16182,13 @@
      }
     },
     {
-     "id": "p2-TextBox 3610",
-     "name": "TextBox 3610",
+     "id": "p2-TextBox 3626",
+     "name": "TextBox 3626",
      "box": [
-      790.59,
-      115.2,
-      102.44,
-      29.08
+      787.07,
+      219.6,
+      276.45,
+      22.62
      ],
      "kind": "text",
      "geom": "rect",
@@ -16045,12 +16198,12 @@
         "align": "left",
         "runs": [
          {
-          "t": "4,5 млн км",
-          "sz": 16.0,
+          "t": "Все ж/д по текущему статусу ",
+          "sz": 10.67,
           "b": false,
           "i": false,
           "u": false,
-          "color": "#000000",
+          "color": "#595959",
           "font": "Arial",
           "spc": null
          }
@@ -16070,51 +16223,8 @@
        4.8
       ],
       "wrap": true
-     }
-    },
-    {
-     "id": "p2-TextBox 3629",
-     "name": "TextBox 3629",
-     "box": [
-      878.11,
-      117.01,
-      73.94,
-      27.47
-     ],
-     "kind": "text",
-     "geom": "rect",
-     "text": {
-      "paragraphs": [
-       {
-        "align": "left",
-        "runs": [
-         {
-          "t": "16/54",
-          "sz": 14.67,
-          "b": false,
-          "i": false,
-          "u": false,
-          "color": "#4D6977",
-          "font": "Arial",
-          "spc": null
-         }
-        ],
-        "lineSpacing": null,
-        "spaceBefore": 0,
-        "spaceAfter": 0,
-        "bullet": null,
-        "marginLeft": 0
-       }
-      ],
-      "anchor": "flex-start",
-      "pad": [
-       9.6,
-       4.8,
-       9.6,
-       4.8
-      ],
-      "wrap": true
-     }
+     },
+     "structural": true
     }
    ]
   },

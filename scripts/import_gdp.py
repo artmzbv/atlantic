@@ -945,8 +945,8 @@ RAIL_KM_ID = 'p2-TextBox 3610'
 RAIL_RANK_ID = 'p2-TextBox 3629'
 RAIL_USAGE_CHART_ID = 'p2-Диаграмма 3612'
 RAIL_STATUS_CHART_ID = 'p2-Диаграмма 8'
-RAIL_KM_COLUMN = 'км'
-RAIL_RANK_COLUMN = 'км_rank'
+RAIL_KM_COLUMN = 'тыс_км'            # длина действующих ж/д, тыс. км
+RAIL_RANK_COLUMN = 'тыс_км_rank'
 RAIL_RANK_TOTAL = 54
 # виды перевозок: столбец таблицы → имя ряда, как в легенде шаблона
 RAIL_USAGE = [
@@ -2156,9 +2156,7 @@ def build_airports(record, code):
 
 
 def format_rail_km(thousands):
-    """Длина сети: «25 тыс. км», «4,6 тыс. км», а короче тысячи — «480 км»."""
-    if thousands >= 10:
-        return f'{round(thousands)} тыс. км'
+    """Длина сети: «19,5 тыс. км», а короче тысячи — в километрах («480 км»)."""
     if thousands >= 1:
         return f'{thousands:.1f}'.replace('.', ',') + ' тыс. км'
     return f'{max(round(thousands * 1000), 1)} км'
@@ -2196,7 +2194,13 @@ def build_rail(record, country_name, usage_palette, status_palette):
     Возвращает (тексты, диаграммы). None у диаграммы — явная пустота:
     она снимается с листа и у страны шаблона, чтобы не остались чужие цифры.
     """
-    text = {RAIL_KM_ID: [['']], RAIL_RANK_ID: [['']]}
+    # под длиной в шаблоне второй абзац — подпись «действующих ж/д»:
+    # она общая для всех стран и берётся из макета
+    template = template_text(RAIL_KM_ID) or [['']]
+    text = {
+        RAIL_KM_ID: [[''] for _ in template],
+        RAIL_RANK_ID: [['']],
+    }
     charts = {RAIL_USAGE_CHART_ID: None, RAIL_STATUS_CHART_ID: None}
 
     columns = (
@@ -2219,9 +2223,9 @@ def build_rail(record, country_name, usage_palette, status_palette):
     box = element_box(RAIL_KM_ID)
     if box:
         size = fit_font_size(km_text, box, RAIL_KM_SIZE, RAIL_KM_GLYPH, RAIL_KM_MIN)
-        text[RAIL_KM_ID] = [style_runs([km_text], size)]
+        text[RAIL_KM_ID] = [style_runs([km_text], size)] + template[1:]
     else:
-        text[RAIL_KM_ID] = [[km_text]]
+        text[RAIL_KM_ID] = [[km_text]] + template[1:]
     text[RAIL_RANK_ID] = [[
         f'{int(round(values[RAIL_RANK_COLUMN]))}/{RAIL_RANK_TOTAL}'
     ]]

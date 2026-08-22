@@ -48,6 +48,13 @@ const PIE_LABEL_MIN_SHARE = 0.03;
 
 // Линия оси и деления берутся из шаблона: в оригинале ось значений серая
 // (tx1 с осветлением, 0,5 pt) и с делениями наружу, ось категорий — без делений.
+// Область построения горизонтальной диаграммы без осей (железные дороги):
+// PowerPoint раскладывает её сам, и легенда с ручной раскладкой на это не
+// влияет — сверху остаётся место легенды по умолчанию (41 px), снизу 15,
+// по бокам ~15. Замерено по выгрузке шаблона; полоса выходит той же
+// толщины и на том же месте, что в PowerPoint.
+const HIDDEN_AXIS_PLOT = { top: 41, bottom: 15, left: 14.5, right: 15 };
+
 const axisLineProps = (line) => (line ? { stroke: line.color, strokeWidth: line.w } : false);
 
 const tickLineProps = (line, mark) => (
@@ -999,16 +1006,21 @@ const SheetChart = ({ chart, width, height, inset = 0 }) => {
   const plotRows = horizontal ? [...rows].reverse() : rows;
   // область построения без осей и полей — из неё считается ширина столбца
   const valueAxisSize = chart.axis?.valVisible === false ? 0 : 30;
-  // у горизонтальной диаграммы ось значений лежит снизу: под её подписи
-  // уходит 18 px; если ось удалена в шаблоне (железные дороги), PowerPoint
-  // всё равно оставляет под областью построения поле ~14 px — замерено
-  // по выгрузке шаблона, иначе полоса получается толще и ниже, чем в нём
-  const valueAxisInset = chart.axis?.valVisible === false ? 14 : 18;
-  const legendInsetTop = barLegendBox
+  // у горизонтальной диаграммы ось значений лежит снизу, под её подписи
+  // уходит 18 px. Если ось удалена в шаблоне (железные дороги), PowerPoint
+  // раскладывает область построения сам — по HIDDEN_AXIS_PLOT, а легенда
+  // с ручной раскладкой лежит поверх неё и места не занимает.
+  const hiddenAxisPlot = horizontal && chart.axis?.valVisible === false
+    ? HIDDEN_AXIS_PLOT
+    : null;
+  const valueAxisInset = 18;
+  const legendInsetTop = barLegendBox && !hiddenAxisPlot
     ? (barLegendBox.y + barLegendBox.h) * height + 2
     : 0;
   const plotSize = horizontal
-    ? height - valueAxisInset - legendInsetTop
+    ? (hiddenAxisPlot
+      ? height - hiddenAxisPlot.top - hiddenAxisPlot.bottom
+      : height - valueAxisInset - legendInsetTop)
     : (columnPlot?.width ?? width - valueAxisSize - (chart.legend?.pos === 'r' ? 90 : 12));
   const size = barSize(plotSize, rows.length, chart.gapWidth);
 
@@ -1017,10 +1029,14 @@ const SheetChart = ({ chart, width, height, inset = 0 }) => {
     <ChartFrame
       {...common}
       height={height - legendInsetTop}
-      // без оси значений область построения начинается сразу под легендой
-      // и заканчивается за 14 px до низа — как в PowerPoint
-      margin={horizontal && chart.axis?.valVisible === false
-        ? { ...common.margin, top: barLegendBox ? 0 : common.margin.top, bottom: valueAxisInset }
+      // без оси значений поля области построения — как их ставит PowerPoint
+      margin={hiddenAxisPlot
+        ? {
+          top: hiddenAxisPlot.top,
+          bottom: hiddenAxisPlot.bottom,
+          left: hiddenAxisPlot.left - (chart.axis?.catVisible === false ? 4 : 0),
+          right: hiddenAxisPlot.right,
+        }
         : common.margin}
       data={plotRows}
       layout={horizontal ? 'vertical' : 'horizontal'}

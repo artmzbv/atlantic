@@ -71,7 +71,10 @@
   position: absolute;
   display: flex;
   flex-wrap: wrap;
-  align-content: flex-start;
+  /* PowerPoint центрирует пункты в боксе легенды по вертикали: у одной
+     строки в боксе 18 px это сдвиг на 3–4 px вниз, иначе легенды торговли
+     и железных дорог стоят выше, чем в шаблоне */
+  align-content: center;
   font-family: Arial, sans-serif;
   /* строки должны умещаться в шаблонный бокс легенды */
   line-height: 1.2;

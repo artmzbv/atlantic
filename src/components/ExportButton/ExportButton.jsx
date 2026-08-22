@@ -21,6 +21,8 @@ const ExportButton = () => {
         text: content.text,
         charts: content.charts,
         images: content.images,
+        boxes: content.boxes,
+        hidden: content.hidden,
       };
       await downloadSheet(sheet, `${process.env.PUBLIC_URL}/sheet/template.pptx`);
     } catch (err) {

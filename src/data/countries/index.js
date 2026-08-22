@@ -24,6 +24,10 @@ export const COUNTRIES = list.map((country) => {
     ...country,
     text: content?.text || {},
     charts: content?.charts || {},
+    // переопределения разметки из данных страны: рамки блоков и блоки,
+    // снятые с листа (см. content.js)
+    boxes: content?.boxes || {},
+    hidden: content?.hidden || [],
     data: { ...country, ...(content?.data || {}) },
     // лист без контента показывается каркасом, и об этом честно сообщается
     hasContent: isFilled(content),

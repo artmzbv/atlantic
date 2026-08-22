@@ -970,6 +970,21 @@ RAIL_PASSENGER_COLOR = '#80B5DC'
 RAIL_KM_SIZE = 16.0       # кегль шаблона
 RAIL_KM_GLYPH = 0.5       # средняя ширина знака обычного Arial в кеглях
 RAIL_KM_MIN = 12.0
+# Примечание о планируемых международных дорогах — поле под полосой статусов
+# (в шаблоне «Планируется»). У стран коридора оно заполняется, у остальных
+# пустое; у страны без своих ж/д поднимается под заголовок блока на место
+# длины, а подписи к полосам снимаются.
+RAIL_NOTE_ID = 'p2-TextBox 3630'
+RAIL_CAPTION_IDS = ['p2-TextBox 3598', 'p2-TextBox 3626']
+RAIL_CORRIDORS = [
+    (('KEN', 'UGA', 'COD', 'RWA', 'BDI', 'SSD', 'ETH'),
+     'Планируется международная железная дорога Кения – Уганда – ДР Конго – '
+     'Руанда – Бурунди – Южный Судан – Эфиопия (5,2 тыс. км), '
+     'проект на стадии обсуждения'),
+    (('TZA', 'RWA', 'BDI'),
+     'Планируется международная железная дорога Танзания – Руанда – Бурунди '
+     '(612 км), проект на стадии обсуждения'),
+]
 
 
 # Подраздел «Автодороги»: стек «с твёрдым покрытием / без» по типам дорог.
@@ -2188,11 +2203,15 @@ def _rail_shares(record, items, country_name):
     return {'categories': [country_name], 'series': series}
 
 
-def build_rail(record, country_name, usage_palette, status_palette):
-    """Блок «Железные дороги»: длина сети, место среди стран и две полосы.
+def build_rail(record, code, country_name, usage_palette, status_palette):
+    """Блок «Железные дороги»: длина сети, место среди стран, две полосы
+    и примечание о планируемых международных дорогах.
 
-    Возвращает (тексты, диаграммы). None у диаграммы — явная пустота:
-    она снимается с листа и у страны шаблона, чтобы не остались чужие цифры.
+    Возвращает (тексты, диаграммы, рамки, скрытые блоки). None у диаграммы
+    — явная пустота: она снимается с листа и у страны шаблона, чтобы
+    не остались чужие цифры. Рамки (boxes) переопределяют положение блока,
+    скрытые блоки (hidden) снимаются с листа целиком — у страны коридора
+    без своих ж/д примечание встаёт на место длины, а диаграммы исчезают.
     """
     # под длиной в шаблоне второй абзац — подпись «действующих ж/д»:
     # она общая для всех стран и берётся из макета
@@ -2202,6 +2221,29 @@ def build_rail(record, country_name, usage_palette, status_palette):
         RAIL_RANK_ID: [['']],
     }
     charts = {RAIL_USAGE_CHART_ID: None, RAIL_STATUS_CHART_ID: None}
+    boxes = {}
+    hidden = []
+
+    # примечание: по абзацу на каждый коридор, в котором страна участвует;
+    # поле в шаблоне — разметка, поэтому у остальных стран оно пустеет явно
+    notes = [note for codes, note in RAIL_CORRIDORS if code in codes]
+    text[RAIL_NOTE_ID] = [[note] for note in notes] or [['']]
+
+    def empty():
+        # у страны без своих ж/д подписи к полосам («Действующие ж/д
+        # по типу перевозок», «Все ж/д по текущему статусу») снимаются:
+        # они разметка, и без явной пустоты остались бы над пустым местом
+        for ident in RAIL_CAPTION_IDS:
+            text[ident] = [['']]
+        if notes:
+            # примечание встаёт на место длины, а пустые места диаграмм
+            # снимаются — иначе в вебе примечание ложится на заглушки
+            km_box = element_box(RAIL_KM_ID)
+            note_box = element_box(RAIL_NOTE_ID)
+            if km_box and note_box:
+                boxes[RAIL_NOTE_ID] = [note_box[0], km_box[1], note_box[2], note_box[3]]
+            hidden.extend([RAIL_USAGE_CHART_ID, RAIL_STATUS_CHART_ID])
+        return text, charts, boxes, hidden
 
     columns = (
         [RAIL_KM_COLUMN, RAIL_RANK_COLUMN]
@@ -2211,13 +2253,13 @@ def build_rail(record, country_name, usage_palette, status_palette):
     for column in columns:
         raw = record.get(column)
         if is_missing(raw):
-            return text, charts
+            return empty()
         try:
             values[column] = float(raw)
         except (TypeError, ValueError):
-            return text, charts
+            return empty()
     if values[RAIL_KM_COLUMN] <= 0:
-        return text, charts
+        return empty()
 
     km_text = format_rail_km(values[RAIL_KM_COLUMN])
     box = element_box(RAIL_KM_ID)
@@ -2240,7 +2282,7 @@ def build_rail(record, country_name, usage_palette, status_palette):
         [(name, name, status_palette.get(name)) for name in RAIL_STATUSES],
         country_name,
     )
-    return text, charts
+    return text, charts, boxes, hidden
 
 
 def build_ports(record):
@@ -3018,11 +3060,16 @@ def main():
         text.update(build_digital(record or {}, runs))
         text.update(build_airports(record or {}, country['code']))
         text.update(build_ports(record or {}))
-        rail_text, rail_charts = build_rail(
-            record or {}, country['name'], rail_usage_palette, rail_status_palette
+        rail_text, rail_charts, rail_boxes, rail_hidden = build_rail(
+            record or {}, country['code'], country['name'],
+            rail_usage_palette, rail_status_palette,
         )
         text.update(rail_text)
         charts.update(rail_charts)
+        # рамки и скрытые блоки — переопределения разметки из данных страны
+        content.setdefault('boxes', {}).update(rail_boxes)
+        content.setdefault('hidden', [])
+        content['hidden'] = sorted(set(content['hidden']) | set(rail_hidden))
         text.update(build_energy_text(record or {}, energy_box, energy_box2))
         text.pop(GENERATION_TITLE_ID, None)
         text.update(build_generation_title(record or {}))

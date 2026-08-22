@@ -1635,6 +1635,32 @@ const walk = (nodes, prefix, seen, content, onChart, onImage, onHyperlink) => {
     if (!hasXfrm(node)) return;
 
     const id = makeId(node, seen, prefix, index);
+
+    // Блок снят с листа целиком (hidden): пустые места диаграмм под
+    // примечанием о железных дорогах. Правило то же в Sheet.jsx
+    // и fill_template.py.
+    if (content.hidden?.has?.(id)) {
+      node.parentNode.removeChild(node);
+      return;
+    }
+
+    // Рамка блока из данных страны (boxes): примечание о железных дорогах
+    // у страны без своих ж/д встаёт на место длины. Правило то же
+    // в content.js и fill_template.py.
+    const boxOverride = content.boxes?.[id];
+    if (boxOverride) {
+      const spPrBox = child(node, NS.p, 'spPr');
+      const xfrmBox = spPrBox && child(spPrBox, NS.a, 'xfrm');
+      const offBox = xfrmBox && child(xfrmBox, NS.a, 'off');
+      const extBox = xfrmBox && child(xfrmBox, NS.a, 'ext');
+      if (offBox && extBox) {
+        offBox.setAttribute('x', String(Math.round(boxOverride[0] * EMU_PER_PX)));
+        offBox.setAttribute('y', String(Math.round(boxOverride[1] * EMU_PER_PX)));
+        extBox.setAttribute('cx', String(Math.round(boxOverride[2] * EMU_PER_PX)));
+        extBox.setAttribute('cy', String(Math.round(boxOverride[3] * EMU_PER_PX)));
+      }
+    }
+
     const hasFreshTreemap = Boolean(content.charts?.[TREEMAP_ID]?.nodes);
     if (hasFreshTreemap && TREEMAP_LEGACY_OVERLAYS.has(id)) {
       node.parentNode.removeChild(node);
@@ -2155,6 +2181,10 @@ export const exportSheet = async (country, templateUrl) => {
     text: country.text || {},
     charts: country.charts || {},
     images: country.images || {},
+    // переопределения разметки из данных страны: рамки блоков и блоки,
+    // снятые с листа (см. content.js)
+    boxes: country.boxes || {},
+    hidden: new Set(country.hidden || []),
     // содержимое шаблона принадлежит только своей стране
     blankEmpty: country.code !== TEMPLATE_COUNTRY,
   };

@@ -318,18 +318,23 @@ const Sheet = ({ page, children }) => {
       ? sheet.elements.filter((element) => !TREEMAP_LEGACY_OVERLAYS.has(element.id))
       : sheet.elements;
 
+    // Блоки, снятые с листа данными страны (hidden): пустые места диаграмм
+    // под примечанием о железных дорогах. Правило то же в обеих выгрузках.
+    const hidden = new Set(content?.hidden || []);
+    const visibleElements = sourceElements.filter((element) => !hidden.has(element.id));
+
     // Для страны шаблона содержимое листа — её собственные данные.
     // Для остальных незаполненный блок остаётся пустым, иначе на листе
     // окажутся чужие цифры под их названием.
     if (country.code === TEMPLATE_COUNTRY) {
       return pushBelow(alignColumnTotals(centerPieLabels(liftTextAbove(alignTops(unwrapNoWrap(hideEmptyAirportCards(alignRowColumns(alignTradeTotals(alignResourceRanks(
-        sourceElements.map((element) => applyContent(element, content))
+        visibleElements.map((element) => applyContent(element, content))
       ))))))))));
     }
 
     // blankElement отдаёт null для оформления чужих данных — его не рисуем
     return pushBelow(alignColumnTotals(centerPieLabels(liftTextAbove(alignTops(unwrapNoWrap(hideEmptyAirportCards(alignRowColumns(alignTradeTotals(alignResourceRanks(
-      sourceElements
+      visibleElements
         .map((element) => (
           hasContentFor(element, content) ? applyContent(element, content) : blankElement(element)
         ))

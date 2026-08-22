@@ -59,6 +59,8 @@ export const SheetProvider = ({ children }) => {
         text: { ...base.text, ...edits },
         charts: base.charts,
         images: base.images,
+        boxes: base.boxes,
+        hidden: base.hidden,
       },
       page,
       isEditing,

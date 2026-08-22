@@ -905,7 +905,17 @@ const SheetChart = ({ chart, width, height, inset = 0 }) => {
         .reduce((max, name) => Math.max(max, String(name).length), 0)) + 10
     );
 
-  const insets = chart.plotInsets;
+  // Ручная рамка области построения в шаблоне задана как inner: в ней лежат
+  // только полосы, а подписи осей стоят снаружи (замерено по выгрузке
+  // PowerPoint). У горизонтальных диаграмм она даёт поля графика целиком —
+  // иначе полосы выходили тоньше и выше, чем в PowerPoint, и не совпадали
+  // с колонками километров и объёмов, которые стоят по той же рамке.
+  const insets = chart.plotInsets || (chart.barDir === 'bar' && chart.plot ? {
+    top: chart.plot.y * height,
+    bottom: (1 - chart.plot.y - chart.plot.h) * height,
+    left: chart.plot.x * width,
+    right: (1 - chart.plot.x - chart.plot.w) * width,
+  } : null);
   // Справа оставляем столько же, сколько отвёл PowerPoint ручной рамкой:
   // иначе последняя подпись оси («100%») центрируется по краю рисунка
   // и обрезается наполовину.
@@ -920,11 +930,10 @@ const SheetChart = ({ chart, width, height, inset = 0 }) => {
       // у комбинированной диаграммы правое поле занимает вторая ось,
       // иначе оно вычитается дважды и область построения схлопывается
       right: combined ? 0 : (insets?.right ?? plotRight),
-      // Ручная рамка области построения в PowerPoint включает подписи
-      // категорий (layoutTarget по умолчанию — outer): полоса под рамкой
-      // остаётся пустой, в ней стоят подписи «Источник: …». Не отдать её —
-      // и подписи категорий наезжают на источник («Источник: ВОЗ» у воды).
-      bottom: columnPlot ? columnPlot.bottom : 0,
+      // Рамка области построения — inner: столбцы стоят ровно в ней,
+      // а подписи категорий занимают полосу под ней (высота оси X равна
+      // этой полосе). Без оси категорий полоса остаётся полем.
+      bottom: columnPlot && chart.axis?.catVisible === false ? columnPlot.bottom : 0,
       left: 0,
     },
   };
@@ -971,6 +980,7 @@ const SheetChart = ({ chart, width, height, inset = 0 }) => {
             tick={catTick}
             tickLine={tickLineProps(chart.axis?.catLine, chart.axis?.catTick)}
             axisLine={axisLineProps(chart.axis?.catLine) || { stroke: '#D9D9D9' }}
+            height={columnPlot ? Math.max(Math.round(columnPlot.bottom), 1) : undefined}
           />
           {chart.axis?.valVisible !== false && (
             <YAxis
@@ -979,7 +989,7 @@ const SheetChart = ({ chart, width, height, inset = 0 }) => {
               tickLine={tickLineProps(chart.axis?.valLine, chart.axis?.valTick)}
               axisLine={axisLineProps(chart.axis?.valLine)}
               tickFormatter={format}
-              width={26}
+              width={columnPlot ? columnPlot.left : 26}
             />
           )}
           {chart.series.map((series, index) => (
@@ -1014,13 +1024,17 @@ const SheetChart = ({ chart, width, height, inset = 0 }) => {
     ? HIDDEN_AXIS_PLOT
     : null;
   const valueAxisInset = 18;
-  const legendInsetTop = barLegendBox && !hiddenAxisPlot
+  // с рамкой области построения легенда-оверлей места не занимает:
+  // полосы стоят в рамке, как в PowerPoint
+  const legendInsetTop = barLegendBox && !hiddenAxisPlot && !insets
     ? (barLegendBox.y + barLegendBox.h) * height + 2
     : 0;
   const plotSize = horizontal
     ? (hiddenAxisPlot
       ? height - hiddenAxisPlot.top - hiddenAxisPlot.bottom
-      : height - valueAxisInset - legendInsetTop)
+      : insets
+        ? height - insets.top - insets.bottom
+        : height - valueAxisInset - legendInsetTop)
     : (columnPlot?.width ?? width - valueAxisSize - (chart.legend?.pos === 'r' ? 90 : 12));
   const size = barSize(plotSize, rows.length, chart.gapWidth);
 
@@ -1079,6 +1093,7 @@ const SheetChart = ({ chart, width, height, inset = 0 }) => {
               tick={<MultilineTick font={catTick} />}
               tickLine={tickLineProps(chart.axis?.catLine, chart.axis?.catTick)}
               axisLine={axisLineProps(chart.axis?.catLine) || { stroke: '#D9D9D9' }}
+              height={columnPlot ? Math.max(Math.round(columnPlot.bottom), 1) : undefined}
             />
           )}
           {chart.axis?.valVisible !== false && (

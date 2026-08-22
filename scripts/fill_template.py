@@ -2440,6 +2440,28 @@ def walk(nodes, slide, content, ctx, prefix='', chart_workbooks=None,
             continue
 
         ident = make_id(node, ctx, prefix, i)
+
+        # Блок снят с листа целиком (hidden): пустые места диаграмм под
+        # примечанием о железных дорогах. Правило то же в Sheet.jsx
+        # и exportPptx.js.
+        if ident in (content.get('hidden') or []):
+            node.getparent().remove(node)
+            continue
+
+        # Рамка блока из данных страны (boxes): примечание о железных
+        # дорогах у страны без своих ж/д встаёт на место длины. Правило
+        # то же в content.js и exportPptx.js.
+        box_override = (content.get('boxes') or {}).get(ident)
+        if box_override:
+            xfrm_box = node.find(f'{{{P}}}spPr/{{{A}}}xfrm')
+            off_box = xfrm_box.find(f'{{{A}}}off') if xfrm_box is not None else None
+            ext_box = xfrm_box.find(f'{{{A}}}ext') if xfrm_box is not None else None
+            if off_box is not None and ext_box is not None:
+                off_box.set('x', str(round(box_override[0] * EMU_PER_PX)))
+                off_box.set('y', str(round(box_override[1] * EMU_PER_PX)))
+                ext_box.set('cx', str(round(box_override[2] * EMU_PER_PX)))
+                ext_box.set('cy', str(round(box_override[3] * EMU_PER_PX)))
+
         treemap_chart = (content.get('charts') or {}).get(TREEMAP_ID)
         has_fresh_treemap = (
             treemap_chart is not None

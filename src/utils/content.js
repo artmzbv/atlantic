@@ -166,7 +166,10 @@ export const applyContent = (element, content) => {
   const text = content.text?.[element.id];
   const chart = content.charts?.[element.id];
   const image = content.images?.[element.id];
-  if (text === undefined && chart === undefined && image === undefined) return element;
+  // Рамка блока из данных страны: примечание о железных дорогах у страны
+  // без своих ж/д встаёт на место длины. Правило то же в обеих выгрузках.
+  const box = content.boxes?.[element.id];
+  if (text === undefined && chart === undefined && image === undefined && !box) return element;
 
   // Явная пустота (null): данных для диаграммы у страны нет, и шаблонные
   // цифры показывать нельзя — даже у страны шаблона (железные дороги
@@ -175,6 +178,7 @@ export const applyContent = (element, content) => {
 
   return {
     ...element,
+    box: box || element.box,
     text: applyText(element.text, text),
     chart: applyChart(element.chart, chart),
     image: applyImage(element.image, image),
@@ -217,5 +221,9 @@ export const buildContent = (country, bindings) => {
     text: { ...computed.text, ...country.text },
     charts: { ...computed.charts, ...country.charts },
     images: { ...computed.images, ...country.images },
+    boxes: { ...computed.boxes, ...country.boxes },
+    // блоки, снятые с листа целиком (пустые места диаграмм под примечанием
+    // о железных дорогах) — и в вебе, и в выгрузках
+    hidden: [...(computed.hidden || []), ...(country.hidden || [])],
   };
 };

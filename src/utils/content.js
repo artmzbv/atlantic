@@ -1,4 +1,5 @@
 import { hasLabels, labelColorOn } from './sheetChart';
+import { LABEL_TABLES } from './constants/constants';
 
 // Подстановка контента страны в макет листа.
 //
@@ -196,6 +197,29 @@ export const hasContentFor = (element, content) =>
 // на чужом листе читались бы как настоящие.
 export const blankElement = (element) => {
   if (element.structural) return element;
+
+  // карточка проекта: колонка с названиями строк остаётся, значения пустеют
+  if (element.kind === 'table' && LABEL_TABLES.has(element.id) && element.table) {
+    return {
+      ...element,
+      table: {
+        ...element.table,
+        rows: element.table.rows.map((row) => ({
+          ...row,
+          cells: row.cells.map((cell, index) => (index === 0 || !cell.text ? cell : {
+            ...cell,
+            text: {
+              ...cell.text,
+              paragraphs: (cell.text.paragraphs || []).map((paragraph) => ({
+                ...paragraph,
+                runs: (paragraph.runs || []).map((run) => ({ ...run, t: '' })),
+              })),
+            },
+          })),
+        })),
+      },
+    };
+  }
 
   if (element.kind === 'chart' || element.kind === 'image' || element.kind === 'table') {
     return {

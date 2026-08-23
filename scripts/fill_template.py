@@ -29,6 +29,13 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from extract_layout import A, C, CX, MC, P, R, ROOT, make_id, xfrm_of  # noqa: E402
 
 TEMPLATE = os.path.join(ROOT, 'Мадагаскар_лист_v3.pptx')
+
+# Карточки проектов на листе «Сотрудничество с Россией»: первая колонка
+# таблицы — разметка, остаётся у всех стран (LABEL_TABLES в constants.js).
+LABEL_TABLES = {
+    'p3-Таблица 4', 'p3-Таблица 6', 'p3-Таблица 9',
+    'p3-Таблица 10', 'p3-Таблица 32', 'p3-Таблица 34',
+}
 COUNTRIES_DIR = os.path.join(ROOT, 'src', 'data', 'countries')
 MAPS_DIR = os.path.join(ROOT, 'public', 'africa_map')
 INFRA_DIR = os.path.join(ROOT, 'public', 'africa_infra')
@@ -2546,6 +2553,14 @@ def walk(nodes, slide, content, ctx, prefix='', chart_workbooks=None,
                 and ident not in content['text'] \
                 and ident not in content['charts'] \
                 and ident not in content['images']:
+            # карточка проекта: колонка с названиями строк остаётся,
+            # значения пустеют. Правило то же в content.js и exportPptx.js.
+            if tag == 'graphicFrame' and ident in LABEL_TABLES:
+                for row in node.iter(f'{{{A}}}tr'):
+                    for cell in list(row.iter(f'{{{A}}}tc'))[1:]:
+                        for text in cell.iter(f'{{{A}}}t'):
+                            text.text = ''
+                continue
             blank_node(node, tag, slide, ident in content['decoration'])
             continue
 

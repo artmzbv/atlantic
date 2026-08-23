@@ -24,6 +24,7 @@ import {
   TRADE_TOTALS,
   TREEMAP_ID,
   TREEMAP_LEGACY_OVERLAYS,
+  LABEL_TABLES,
 } from './constants/constants';
 import {
   GLYPH_WIDTH,
@@ -1761,6 +1762,17 @@ const walk = (nodes, prefix, seen, content, onChart, onImage, onHyperlink) => {
     // ничего своего для этого блока нет — оставляем его пустым
     if (content.blankEmpty && !STRUCTURAL.has(id)
       && !paragraphs && !chartData && !imageData) {
+      // карточка проекта: колонка с названиями строк остаётся, значения
+      // пустеют. Правило то же в content.js и fill_template.py.
+      if (tag === 'graphicFrame' && LABEL_TABLES.has(id)) {
+        Array.from(node.getElementsByTagNameNS(NS.a, 'tr')).forEach((row) => {
+          children(row, NS.a, 'tc').slice(1).forEach((cell) => {
+            Array.from(cell.getElementsByTagNameNS(NS.a, 't'))
+              .forEach((text) => { text.textContent = ''; });
+          });
+        });
+        return;
+      }
       // Диаграмма без данных страны убирается со слайда целиком: очищенные
       // значения PowerPoint всё равно рисует осями, а веб показывает пустой
       // блок. У Гвинеи-Бисау так оставалась пустая шкала ресурсов.

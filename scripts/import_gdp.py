@@ -2745,6 +2745,28 @@ def template_series_names(chart_id):
     return []
 
 
+def project_title_stubs():
+    """Названия карточек листа «Сотрудничество с Россией» без проекта:
+    у страны без своих проектов остаётся только нумерация «Проект N.» —
+    она разметка, как и колонка названий строк в таблицах."""
+    with open(LAYOUT, encoding='utf-8') as f:
+        layout = json.load(f)
+    stubs = {}
+    for sheet in layout['sheets']:
+        for el in sheet['elements']:
+            if not el['id'].startswith('p3-') or el.get('kind') != 'text':
+                continue
+            text = ''.join(
+                run.get('t', '')
+                for paragraph in (el.get('text') or {}).get('paragraphs') or []
+                for run in paragraph.get('runs') or []
+            )
+            match = re.match(r'\s*(Проект\s*\d+)\s*\.', text)
+            if match:
+                stubs[el['id']] = [[f'{match.group(1)}.']]
+    return stubs
+
+
 def chart_series_palette(chart_id):
     """Цвета рядов диаграммы из макета по именам рядов: у статусов путей
     цвет закреплён за статусом, а не за местом ряда."""
@@ -3023,6 +3045,7 @@ def main():
     generation_colors = chart_series_colors(GENERATION_CHART_ID)
     rail_usage_palette = chart_series_palette(RAIL_USAGE_CHART_ID)
     rail_status_palette = chart_series_palette(RAIL_STATUS_CHART_ID)
+    project_titles = project_title_stubs()
     investors_untranslated = set()
     # у графиков торговли своё число рядов: экспорт в шаблоне на один ряд
     # короче импорта, и лишний партнёр уходит в «Прочие»
@@ -3102,6 +3125,10 @@ def main():
         )
         text.update(rail_text)
         charts.update(rail_charts)
+        # лист 3: у страны без своих проектов названия карточек — «Проект N.»
+        if country['code'] != TEMPLATE_COUNTRY:
+            for ident, stub in project_titles.items():
+                text.setdefault(ident, stub)
         # рамки и скрытые блоки — переопределения разметки из данных страны
         content.setdefault('boxes', {}).update(rail_boxes)
         content.setdefault('hidden', [])

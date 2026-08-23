@@ -88,29 +88,27 @@ test('exports all country points, matching axis and an internal workbook', async
     '/sheet/template.pptx'
   );
   const zip = await JSZip.loadAsync(await blobToArrayBuffer(blob));
-  const chartPath = await findChartPart(zip, 'Темпы роста ВВП (факт)');
+  // График «Темпы роста ВВП» перестроен в шаблоне (три ряда в процентах
+  // за 2021–2031), а столбцов под него в data.xlsx ещё нет: у страны,
+  // отличной от шаблонной, он снимается со слайда явно (charts[id] = null).
+  const slide1 = await zip.file('ppt/slides/slide1.xml').async('string');
+  expect(slide1).not.toContain('name="Диаграмма 3688"');
+
+  // Точки, шкала и встроенная книга проверяются на графике доступа к воде:
+  // его данные приходят из data.xlsx, как раньше у темпов роста.
+  const chartPath = await findChartPart(zip, 'южнее Сахары', 'Кения');
   const chartBase = chartPath.split('/').pop().replace('.xml', '');
   const chart = xml(await zip.file(chartPath).async('string'));
   const series = Array.from(chart.getElementsByTagNameNS(C, 'ser'));
-  const legend = chart.getElementsByTagNameNS(C, 'legend')[0];
-  const manualLegendLayout = legend
-    .getElementsByTagNameNS(C, 'manualLayout')[0];
-
   expect(points(series[0])).toEqual([
-    { index: 0, value: 0.076 },
-    { index: 1, value: 0.049 },
-    { index: 2, value: 0.057 },
-    { index: 3, value: 0.047 },
-    { index: 4, value: 0.049 },
+    { index: 0, value: 0.655966 },
+    { index: 1, value: 0.675358 },
+    { index: 2, value: 0.914529 },
   ]);
-  expect(points(series[1]).map((point) => point.index)).toEqual([4, 5, 6]);
-  expect(points(series[2]).map((point) => point.index)).toEqual([4, 5, 6, 7, 8, 9]);
-  expect(manualLegendLayout).toBeTruthy();
 
   const valueAxis = chart.getElementsByTagNameNS(C, 'valAx')[0];
   expect(Number(valueAxis.getElementsByTagNameNS(C, 'min')[0].getAttribute('val'))).toBe(0);
-  expect(Number(valueAxis.getElementsByTagNameNS(C, 'max')[0].getAttribute('val'))).toBe(0.08);
-  expect(Number(valueAxis.getElementsByTagNameNS(C, 'majorUnit')[0].getAttribute('val'))).toBe(0.01);
+  expect(Number(valueAxis.getElementsByTagNameNS(C, 'max')[0].getAttribute('val'))).toBe(1);
 
   const rels = xml(await zip.file(`ppt/charts/_rels/${chartBase}.xml.rels`).async('string'));
   // Встроенная книга есть не у каждой диаграммы: после правки шаблона
@@ -131,9 +129,9 @@ test('exports all country points, matching axis and an internal workbook', async
       || cell.getElementsByTagNameNS(X, 't')[0];
     return [cell.getAttribute('r'), value?.textContent];
   }));
-  expect(valueByAddress.B2).toBe('0.076');
-  expect(valueByAddress.C8).toBe('0.04743');
-  expect(valueByAddress.D11).toBe('0.05');
+  expect(valueByAddress.A2).toBe('Кения');
+  expect(valueByAddress.B2).toBe('0.655966');
+  expect(valueByAddress.B4).toBe('0.914529');
 
   const slideXml = await zip.file('ppt/slides/slide1.xml').async('string');
   const slide = xml(slideXml);

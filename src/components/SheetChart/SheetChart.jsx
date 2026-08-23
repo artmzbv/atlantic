@@ -106,10 +106,13 @@ const legendPayload = (chart, stacked) => {
 };
 
 // В линейном графике шаблон PowerPoint использует не стандартные квадраты,
-// а короткие образцы линий и ставит легенду вертикально внутри поля графика.
-const PowerPointLineLegend = ({ payload = [], font }) => (
+// а короткие образцы линий с маркером. Узкий бокс легенды — вертикальный
+// список внутри поля графика; широкий бокс над графиком («Темпы роста ВВП»)
+// — пункты в ряд, колонками одинаковой ширины, по центру бокса по высоте.
+// Переносы в именах рядов (\n) из шаблона сохраняются.
+const PowerPointLineLegend = ({ payload = [], font, row = false }) => (
   <ul
-    className="sheet-chart__line-legend"
+    className={`sheet-chart__line-legend${row ? ' sheet-chart__line-legend_row' : ''}`}
     style={{
       fontSize: font?.sz || 8,
       color: font?.color || '#595959',
@@ -119,8 +122,11 @@ const PowerPointLineLegend = ({ payload = [], font }) => (
       <li key={entry.id || entry.value}>
         <svg aria-hidden="true" viewBox="0 0 30 8">
           <line x1="1" y1="4" x2="29" y2="4" stroke={entry.color} strokeWidth="1.5" />
+          <circle cx="15" cy="4" r="2.5" fill={entry.color} />
         </svg>
-        <span>{String(entry.value).replace(/\s*\(/, '\n(')}</span>
+        <span>{String(entry.value).includes('\n')
+          ? entry.value
+          : String(entry.value).replace(/\s*\(/, '\n(')}</span>
       </li>
     ))}
   </ul>
@@ -457,6 +463,7 @@ const SheetChart = ({ chart, width, height, inset = 0 }) => {
       <PowerPointLineLegend
         payload={legendPayload(chart, isStacked)}
         font={legendFont}
+        row={lineLegendBox.w > 0.5}
       />
     </div>
   );
@@ -970,6 +977,12 @@ const SheetChart = ({ chart, width, height, inset = 0 }) => {
     : {};
 
   if (chart.kind === 'line') {
+    // PowerPoint ставит точки линейного графика по центрам полос категорий
+    // (crossBetween="between"): первая точка отстоит от оси на полполосы,
+    // а последняя — от правого края, и подпись «2031» не режется.
+    const lineBand = columnPlot
+      ? (width - columnPlot.left - (common.margin.right || 0)) / Math.max(rows.length, 1)
+      : 0;
     return (
       <div className="sheet-chart__line-wrap" style={{ width, height }}>
         <LineChart {...common} data={rows}>
@@ -981,6 +994,7 @@ const SheetChart = ({ chart, width, height, inset = 0 }) => {
             tickLine={tickLineProps(chart.axis?.catLine, chart.axis?.catTick)}
             axisLine={axisLineProps(chart.axis?.catLine) || { stroke: '#D9D9D9' }}
             height={columnPlot ? Math.max(Math.round(columnPlot.bottom), 1) : undefined}
+            padding={{ left: lineBand / 2, right: lineBand / 2 }}
           />
           {chart.axis?.valVisible !== false && (
             <YAxis

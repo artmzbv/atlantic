@@ -31,6 +31,20 @@
    "bg": "#F6F6F6",
    "elements": [
     {
+     "id": "p1-Прямоугольник 3690",
+     "name": "Прямоугольник 3690",
+     "box": [
+      463.84,
+      436.75,
+      175.64,
+      101.29
+     ],
+     "fill": "#D9D9D94C",
+     "kind": "shape",
+     "geom": "rect",
+     "structural": true
+    },
+    {
      "id": "p1-Диаграмма 48",
      "name": "Диаграмма 48",
      "box": [
@@ -2352,228 +2366,6 @@
        4.8
       ],
       "wrap": true
-     }
-    },
-    {
-     "id": "p1-Диаграмма 43",
-     "name": "Диаграмма 43",
-     "box": [
-      294.29,
-      407.33,
-      376.69,
-      155.12
-     ],
-     "kind": "chart",
-     "chart": {
-      "kind": "line",
-      "plot": {
-       "x": 0.06006729972664546,
-       "y": 0.033912577299874,
-       "w": 0.8852417128830867,
-       "h": 0.863569094392067
-      },
-      "barDir": null,
-      "grouping": "standard",
-      "holeSize": null,
-      "gapWidth": null,
-      "overlap": null,
-      "categories": [
-       "2021",
-       "2022",
-       "2023",
-       "2024",
-       "2025",
-       "2026",
-       "2027",
-       "2028",
-       "2029",
-       "2030"
-      ],
-      "series": [
-       {
-        "name": "Темпы роста ВВП (факт)",
-        "format": "0.0%",
-        "values": [
-         0.0465068343174309,
-         0.04156097783862961,
-         0.042030461584066786,
-         0.04199999999886472
-        ],
-        "color": "#173A54",
-        "points": {},
-        "labels": {
-         "showVal": true,
-         "showCat": false,
-         "showPercent": false,
-         "showSer": false,
-         "position": "t",
-         "numFmt": null,
-         "font": {
-          "sz": 10.67,
-          "b": true,
-          "color": "#173A54"
-         },
-         "points": {
-          "1": {
-           "dx": -0.03750053687239617,
-           "dy": -0.04541076404951388
-          }
-         }
-        },
-        "kind": "line"
-       },
-       {
-        "name": "Всемирный Банк\n(дек. 2025 г.)",
-        "format": "General",
-        "values": [
-         null,
-         null,
-         null,
-         0.042,
-         0.04,
-         0.04,
-         0.044
-        ],
-        "color": "#A6A6A6",
-        "points": {},
-        "labels": {
-         "showVal": false,
-         "showCat": false,
-         "showPercent": false,
-         "showSer": false,
-         "position": null,
-         "numFmt": null,
-         "font": {
-          "sz": 10.67,
-          "b": true,
-          "color": "#4190CB"
-         },
-         "points": {
-          "6": {
-           "dx": -0.05326905071778256,
-           "dy": 0.05975489086669789
-          }
-         }
-        },
-        "kind": "line"
-       },
-       {
-        "name": "МВФ\n(янв. 2026 г.)",
-        "format": "General",
-        "values": [
-         null,
-         null,
-         null,
-         0.042,
-         0.038,
-         0.043,
-         0.049,
-         0.049,
-         0.05,
-         0.05
-        ],
-        "color": "#4190CB",
-        "points": {},
-        "labels": {
-         "showVal": true,
-         "showCat": false,
-         "showPercent": false,
-         "showSer": false,
-         "position": "t",
-         "numFmt": null,
-         "font": {
-          "sz": 10.67,
-          "b": true,
-          "color": "#4190CB"
-         },
-         "points": {
-          "3": {
-           "delete": true
-          },
-          "4": {
-           "dx": -0.06005086309238424,
-           "dy": 0.04680110831952389
-          },
-          "5": {
-           "dx": -0.05662538450946594,
-           "dy": -0.05637281992171801
-          },
-          "6": {
-           "delete": true
-          },
-          "7": {
-           "delete": true
-          },
-          "8": {
-           "delete": true
-          }
-         }
-        },
-        "kind": "line"
-       }
-      ],
-      "legend": {
-       "pos": "t",
-       "font": {
-        "sz": 8.0,
-        "b": false,
-        "color": "#595959"
-       },
-       "box": {
-        "x": 0.6510121157569284,
-        "y": 0.4408585860895654,
-        "w": 0.32285166125267517,
-        "h": 0.3709548331625933
-       }
-      },
-      "shapes": null,
-      "labels": {
-       "showVal": false,
-       "showCat": false,
-       "showPercent": false,
-       "showSer": false,
-       "position": null,
-       "numFmt": null,
-       "font": null,
-       "points": {}
-      },
-      "axis": {
-       "valVisible": true,
-       "valGrid": false,
-       "valFormat": "0%",
-       "valFont": {
-        "sz": 9.33,
-        "b": false,
-        "color": "#595959"
-       },
-       "valMin": 0.0,
-       "valMax": 0.05400000000000001,
-       "valUnit": 0.010000000000000002,
-       "valLine": {
-        "color": "#808080",
-        "w": 0.67,
-        "dash": null
-       },
-       "valTick": "out",
-       "catVisible": true,
-       "catFont": {
-        "sz": 9.33,
-        "b": false,
-        "color": "#595959"
-       },
-       "catLine": {
-        "color": "#808080",
-        "w": 0.67,
-        "dash": null
-       },
-       "catTick": "none"
-      },
-      "axis2": null,
-      "font": {
-       "sz": null,
-       "b": false,
-       "color": null
-      }
      }
     },
     {
@@ -8917,6 +8709,164 @@
        4.8
       ],
       "wrap": true
+     }
+    },
+    {
+     "id": "p1-Диаграмма 3688",
+     "name": "Диаграмма 3688",
+     "box": [
+      295.34,
+      407.45,
+      353.58,
+      153.26
+     ],
+     "kind": "chart",
+     "chart": {
+      "kind": "line",
+      "plot": {
+       "x": 0.04305238665908111,
+       "y": 0.16530954095889558,
+       "w": 0.9421964579886478,
+       "h": 0.7271626813293368
+      },
+      "barDir": null,
+      "grouping": "standard",
+      "holeSize": null,
+      "gapWidth": null,
+      "overlap": null,
+      "categories": [
+       "2021",
+       "2022",
+       "2023",
+       "2024",
+       "2025",
+       "2026",
+       "2027",
+       "2028",
+       "2029",
+       "2030",
+       "2031"
+      ],
+      "series": [
+       {
+        "name": "Мадагаскар,\nАБР май 2026 г.",
+        "format": "General",
+        "values": [
+         null,
+         null,
+         null,
+         null,
+         2.8,
+         2.9856107438,
+         4.5309681295
+        ],
+        "color": "#C0DAEE",
+        "points": {},
+        "labels": null,
+        "kind": "line"
+       },
+       {
+        "name": "Мадагаскар,\nМВФ, апр 2026 г.",
+        "format": "General",
+        "values": [
+         4.7,
+         4.1,
+         4.2,
+         4.3,
+         2.8,
+         3.6,
+         4.1,
+         4.6,
+         4.7,
+         4.8,
+         4.8
+        ],
+        "color": "#4190CB",
+        "points": {},
+        "labels": null,
+        "kind": "line"
+       },
+       {
+        "name": "Африка\nМВФ, апр. 2026 г.",
+        "format": "General",
+        "values": [
+         4.1,
+         4.5,
+         3.5,
+         3.4,
+         4.5,
+         4.2,
+         4.4,
+         4.7,
+         4.6,
+         4.5,
+         4.5
+        ],
+        "color": "#112C3F",
+        "points": {},
+        "labels": null,
+        "kind": "line"
+       }
+      ],
+      "legend": {
+       "pos": "t",
+       "font": {
+        "sz": 9.33,
+        "b": false,
+        "color": "#595959"
+       },
+       "box": {
+        "x": 0.0,
+        "y": 0.0039902989457275264,
+        "w": 0.9478951269135615,
+        "h": 0.18965305933873391
+       }
+      },
+      "shapes": null,
+      "labels": {
+       "showVal": false,
+       "showCat": false,
+       "showPercent": false,
+       "showSer": false,
+       "position": null,
+       "numFmt": null,
+       "font": null,
+       "points": {}
+      },
+      "axis": {
+       "valVisible": true,
+       "valGrid": false,
+       "valFormat": "General",
+       "valFont": {
+        "sz": 9.33,
+        "b": false,
+        "color": "#595959"
+       },
+       "valLine": {
+        "color": "#BFBFBF",
+        "w": 1.0,
+        "dash": null
+       },
+       "valTick": "out",
+       "catVisible": true,
+       "catFont": {
+        "sz": 9.33,
+        "b": false,
+        "color": "#595959"
+       },
+       "catLine": {
+        "color": "#BFBFBF",
+        "w": 1.0,
+        "dash": null
+       },
+       "catTick": "none"
+      },
+      "axis2": null,
+      "font": {
+       "sz": null,
+       "b": false,
+       "color": null
+      }
      }
     }
    ]

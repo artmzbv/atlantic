@@ -266,8 +266,20 @@ export const niceScale = (values, axis = {}) => {
   const pinnedMin = axis.valMin !== undefined && axis.valMin <= dataMin + slack
     ? axis.valMin : null;
 
-  let max = pinnedMax !== null ? pinnedMax : Math.ceil(dataMax / step) * step;
-  const min = pinnedMin !== null ? pinnedMin : Math.floor(dataMin / step) * step;
+  // Автоматическая граница — как её ставит PowerPoint: к крайнему значению
+  // прибавляется 5% размаха, и уже это округляется до деления. Так у темпов
+  // роста 4,8 даёт ось до 6, а экспорт в 150 — ось до 200, как в шаблоне;
+  // без запаса верхняя точка ложилась на край графика.
+  const span = dataMax - dataMin;
+  let max = pinnedMax !== null
+    ? pinnedMax
+    : Math.ceil((dataMax + 0.05 * span) / step) * step;
+  const min = pinnedMin !== null
+    ? pinnedMin
+    : Math.floor((dataMin < 0 ? dataMin - 0.05 * span : dataMin) / step) * step;
+  if (pinnedMax === null && axis.valCeiling !== undefined && max > axis.valCeiling) {
+    max = axis.valCeiling;
+  }
 
   // Запас между самым большим значением и концом оси — доля деления,
   // заданная данными (у ресурсов половина: иначе полоса упирается в край

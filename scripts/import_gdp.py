@@ -83,7 +83,10 @@ NOTES_COLUMNS = {
 
 
 # id диаграмм в макете (src/data/sheet/layout.json)
-GDP_CHART_ID = 'p1-Диаграмма 43'
+GDP_CHART_ID = 'p1-Диаграмма 3688'
+# Страна, с листа которой снят шаблон: только у неё содержимое шаблона —
+# её собственные данные (TEMPLATE_COUNTRY в src/utils/constants/constants.js).
+TEMPLATE_COUNTRY = 'MDG'
 
 
 TREEMAP_CHART_ID = 'p1-Диаграмма 36'
@@ -235,27 +238,29 @@ INVESTOR_NAMES = {
 }
 
 
-# Годы графика роста ВВП и ряды: подпись плюс колонка таблицы за каждый год.
-# Порядок рядов совпадает с шаблоном, поэтому цвета остаются прежними:
-# факт тёмно-синий, второй ряд серый, третий голубой.
-YEARS = list(range(2021, 2031))
+# Годы графика роста ВВП и ряды: колонка таблицы за каждый год. Значения
+# лежат процентами (4,7 — это 4,7%), как и в диаграмме шаблона. Порядок
+# рядов совпадает с шаблоном, поэтому цвета остаются прежними: прогноз АБР
+# по стране светлый, МВФ по стране голубой, МВФ по Африке тёмно-синий.
+# Имена рядов берутся из шаблона: в них зашиты даты выпуска прогнозов,
+# а название страны шаблона заменяется на своё.
+YEARS = list(range(2021, 2032))
+GDP_TEMPLATE_COUNTRY_NAME = 'Мадагаскар'
 
 
 SERIES = [
-    ('Темпы роста ВВП (факт)', {
-        2021: 'gdp_2021_imf', 2022: 'gdp_2022', 2023: 'gdp_2023_imf',
-        2024: 'gdp_2024_imf', 2025: 'gdp_2025_imf',
-    }),
-    ('Прогнозы АБР (май 2026 г.)', {
+    {
+        # 2025-й берётся у МВФ: прогноз стыкуется с общей линией,
+        # иначе между ними разрыв (так и в шаблоне)
         2025: 'gdp_2025_imf', 2026: 'gdp_2026_abr', 2027: 'gdp_2027_abr',
-    }),
-    ('Прогнозы МВФ (апр. 2026 г.)', {
-        # 2025-й берётся из факта: прогноз стыкуется с фактической линией,
-        # иначе между ними разрыв
-        2025: 'gdp_2025_imf',
-        2026: 'gdp_2026_imf', 2027: 'gdp_2027_imf', 2028: 'gdp_2028_imf',
-        2029: 'gdp_2029_imf', 2030: 'gdp_2030_imf',
-    }),
+    },
+    {
+        2021: 'gdp_2021_imf', 2022: 'gdp_2022', 2023: 'gdp_2023_imf',
+        2024: 'gdp_2024_imf', 2025: 'gdp_2025_imf', 2026: 'gdp_2026_imf',
+        2027: 'gdp_2027_imf', 2028: 'gdp_2028_imf', 2029: 'gdp_2029_imf',
+        2030: 'gdp_2030_imf', 2031: 'gdp_2031_imf',
+    },
+    {year: f'gdp_{year}_imf_africa' for year in range(2021, 2032)},
 ]
 
 
@@ -267,7 +272,7 @@ SERIES = [
 # читаются целыми процентами.
 GDP_TICKS = 8
 GDP_STEPS = (1, 2, 5)
-GDP_MIN_STEP = 0.01
+GDP_MIN_STEP = 1   # процентный пункт: значения лежат процентами
 
 
 # Блок «Территория»: сноска стоит отдельным блоком под цифрой.
@@ -975,6 +980,10 @@ RAIL_KM_MIN = 12.0
 # пустое; у страны без своих ж/д поднимается под заголовок блока на место
 # длины, а подписи к полосам снимаются.
 RAIL_NOTE_ID = 'p2-TextBox 3630'
+
+# Блоки шаблона, снятые с листа у всех стран: заголовок «В стране нехватка
+# врачей» в «Здравоохранении» (лист 2) — по решению автора не показывается.
+HIDDEN_EVERYWHERE = ['p2-TextBox 3661']
 RAIL_CAPTION_IDS = ['p2-TextBox 3598', 'p2-TextBox 3626']
 RAIL_CORRIDORS = [
     (('KEN', 'UGA', 'COD', 'RWA', 'BDI', 'SSD', 'ETH'),
@@ -1854,14 +1863,30 @@ def debt_share(record):
     return multilateral / 100 if multilateral > 1 else multilateral
 
 
-def build_gdp_chart(record):
+def _percent_value(raw):
+    """Темп роста из таблицы: процент как есть, пустая клетка — разрыв ряда."""
+    if is_missing(raw):
+        return None
+    try:
+        return round(float(raw), 4)
+    except (TypeError, ValueError):
+        return None
+
+
+def build_gdp_chart(record, country_name):
+    names = template_series_names(GDP_CHART_ID)
+    if len(names) < len(SERIES):
+        return None
     series = []
-    for name, columns in SERIES:
-        values = [to_share(record.get(columns[year])) if year in columns else None
+    for index, columns in enumerate(SERIES):
+        values = [_percent_value(record.get(columns[year])) if year in columns else None
                   for year in YEARS]
         if all(value is None for value in values):
             return None  # без данных ряд не строим
-        series.append({'name': name, 'values': values})
+        series.append({
+            'name': names[index].replace(GDP_TEMPLATE_COUNTRY_NAME, country_name),
+            'values': values,
+        })
 
     chart = {'categories': [str(year) for year in YEARS], 'series': series}
 
@@ -2709,6 +2734,17 @@ def chart_series_colors(chart_id):
     return []
 
 
+def template_series_names(chart_id):
+    """Имена рядов диаграммы из макета — в порядке рядов."""
+    with open(LAYOUT, encoding='utf-8') as f:
+        layout = json.load(f)
+    for sheet in layout['sheets']:
+        for el in sheet['elements']:
+            if el['id'] == chart_id and el.get('chart'):
+                return [series.get('name') or '' for series in el['chart']['series']]
+    return []
+
+
 def chart_series_palette(chart_id):
     """Цвета рядов диаграммы из макета по именам рядов: у статусов путей
     цвет закреплён за статусом, а не за местом ряда."""
@@ -3020,7 +3056,7 @@ def main():
         if wanted and country['code'] not in wanted:
             continue
 
-        gdp_chart = build_gdp_chart(record) if record else None
+        gdp_chart = build_gdp_chart(record, country['name']) if record else None
         # Иерархия одинакова у всех стран, даже если источнику пока нечего
         # положить в отдельные ячейки. Нули не занимают площадь на treemap.
         treemap = build_treemap(record or {})
@@ -3069,7 +3105,9 @@ def main():
         # рамки и скрытые блоки — переопределения разметки из данных страны
         content.setdefault('boxes', {}).update(rail_boxes)
         content.setdefault('hidden', [])
-        content['hidden'] = sorted(set(content['hidden']) | set(rail_hidden))
+        content['hidden'] = sorted(
+            set(content['hidden']) | set(rail_hidden) | set(HIDDEN_EVERYWHERE)
+        )
         text.update(build_energy_text(record or {}, energy_box, energy_box2))
         text.pop(GENERATION_TITLE_ID, None)
         text.update(build_generation_title(record or {}))
@@ -3208,6 +3246,12 @@ def main():
         if gdp_chart:
             charts[GDP_CHART_ID] = gdp_chart
             gdp_written += 1
+        elif country['code'] == TEMPLATE_COUNTRY:
+            charts.pop(GDP_CHART_ID, None)
+        else:
+            # без данных диаграмма снимается явно: чужие цифры шаблона
+            # под названием страны недопустимы
+            charts[GDP_CHART_ID] = None
         if treemap:
             charts[TREEMAP_CHART_ID] = treemap
             treemap_written += 1

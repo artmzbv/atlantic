@@ -47,6 +47,31 @@
   align-items: start;
   margin: 0;
   padding: 0;
+  white-space: pre-line;
+}
+
+/* широкий бокс над графиком: пункты в ряд колонками одинаковой ширины,
+   по центру бокса по высоте — так раскладывает PowerPoint */
+.sheet-chart__line-legend_row {
+  flex-direction: row;
+  align-items: center;
+  gap: 0;
+  line-height: 1.2;
+}
+
+.sheet-chart__line-legend_row li {
+  flex: 1 1 0;
+  min-width: 0;
+  padding-left: 4px;
+  box-sizing: border-box;
+  /* образец линии короче, чем в вертикальном списке: в узкой колонке
+     имя ряда («АБР май 2026 г.») должно уложиться в одну строку */
+  grid-template-columns: 24px minmax(0, 1fr);
+  column-gap: 3px;
+}
+
+.sheet-chart__line-legend_row svg {
+  width: 24px;
 }
 
 .sheet-chart__line-legend svg {

@@ -1374,10 +1374,17 @@ def _nice_scale(values, axis):
     if pinned_min is None or pinned_min > data_min + slack:
         pinned_min = None
 
+    # Автоматическая граница — как её ставит PowerPoint: к крайнему
+    # значению прибавляется 5% размаха, и уже это округляется до деления
+    # (4,8 → ось до 6; 150 → до 200). Правило то же в niceScale.
+    span = data_max - data_min
     maximum = pinned_max if pinned_max is not None \
-        else math.ceil(data_max / step) * step
+        else math.ceil((data_max + 0.05 * span) / step) * step
     minimum = pinned_min if pinned_min is not None \
-        else math.floor(data_min / step) * step
+        else math.floor((data_min - 0.05 * span if data_min < 0 else data_min) / step) * step
+    ceiling_cap = axis.get('val_ceiling')
+    if pinned_max is None and ceiling_cap is not None and maximum > ceiling_cap:
+        maximum = ceiling_cap
 
     # Запас между самым большим значением и концом оси — доля деления,
     # заданная данными (у ресурсов половина: иначе полоса упирается в край

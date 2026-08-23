@@ -54,13 +54,15 @@
    по центру бокса по высоте — так раскладывает PowerPoint */
 .sheet-chart__line-legend_row {
   flex-direction: row;
+  flex-wrap: wrap;
   align-items: center;
+  align-content: center;
   gap: 0;
   line-height: 1.2;
 }
 
 .sheet-chart__line-legend_row li {
-  flex: 1 1 0;
+  flex: 0 0 var(--legend-basis, 33.33%);
   min-width: 0;
   padding-left: 4px;
   box-sizing: border-box;

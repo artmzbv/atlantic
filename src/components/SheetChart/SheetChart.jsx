@@ -110,12 +110,41 @@ const legendPayload = (chart, stacked) => {
 // список внутри поля графика; широкий бокс над графиком («Темпы роста ВВП»)
 // — пункты в ряд, колонками одинаковой ширины, по центру бокса по высоте.
 // Переносы в именах рядов (\n) из шаблона сохраняются.
-const PowerPointLineLegend = ({ payload = [], font, row = false }) => (
+// Раскладка легенды в ряд — как её делает PowerPoint при длинных именах
+// (Южно-Африканская Республика): пункты переносятся на вторую строку ряда
+// колонками одинаковой ширины, а кегль ужимается, чтобы строки влезли
+// в бокс по высоте и имя — в колонку по ширине. Ширина имени оценивается
+// по самой длинной строке (имена двухстрочные, с переносом из шаблона).
+const LINE_LEGEND_MARKER = 31; // образец линии с отступами, px
+const lineLegendRowLayout = (names, boxW, boxH, base) => {
+  const count = names.length;
+  if (!count || !boxW || !boxH) return { fontSize: base, columns: count || 1 };
+  const longest = Math.max(...names.map((name) => Math.max(
+    ...String(name).split('\n').map((line) => line.length)
+  )));
+  const lines = Math.max(...names.map((name) => String(name).split('\n').length));
+  let best = { fontSize: 0, columns: count };
+  for (let columns = count; columns >= 1; columns -= 1) {
+    const rows = Math.ceil(count / columns);
+    const byWidth = (boxW / columns - LINE_LEGEND_MARKER) / (GLYPH_WIDTH * longest);
+    const byHeight = boxH / (rows * lines * 1.2);
+    const fontSize = Math.min(base, byWidth, byHeight);
+    if (fontSize > best.fontSize) best = { fontSize, columns };
+  }
+  return { fontSize: Number(Math.max(best.fontSize, 4).toFixed(2)), columns: best.columns };
+};
+
+const PowerPointLineLegend = ({ payload = [], font, row = false, box = null }) => {
+  const fitted = row && box
+    ? lineLegendRowLayout(payload.map((entry) => entry.value), box.w, box.h, font?.sz || 8)
+    : null;
+  return (
   <ul
     className={`sheet-chart__line-legend${row ? ' sheet-chart__line-legend_row' : ''}`}
     style={{
-      fontSize: font?.sz || 8,
+      fontSize: fitted ? fitted.fontSize : (font?.sz || 8),
       color: font?.color || '#595959',
+      '--legend-basis': fitted ? `calc(100% / ${fitted.columns})` : undefined,
     }}
   >
     {payload.map((entry) => (
@@ -130,7 +159,8 @@ const PowerPointLineLegend = ({ payload = [], font, row = false }) => (
       </li>
     ))}
   </ul>
-);
+  );
+};
 
 // Значения, по которым строится шкала: у накопительных — суммы по категории.
 const scaleValues = (chart, stacked) => {
@@ -464,6 +494,7 @@ const SheetChart = ({ chart, width, height, inset = 0 }) => {
         payload={legendPayload(chart, isStacked)}
         font={legendFont}
         row={lineLegendBox.w > 0.5}
+        box={{ w: lineLegendBox.w * width, h: lineLegendBox.h * height }}
       />
     </div>
   );

@@ -1569,6 +1569,15 @@ def _set_value_axis_scale(root, data, box=None):
         _set_numeric_attr(scaling, 'min', minimum)
         _set_numeric_attr(scaling, 'max', maximum)
         _set_numeric_attr(axis, 'majorUnit', step)
+        # Шкала уходит ниже нуля (спад ВВП у Южного Судана): подписи
+        # категорий «рядом с осью» PowerPoint рисует на нулевой линии,
+        # поверх графика. Опускаем их под область построения — как в вебе.
+        # Правило то же в exportPptx.js.
+        if minimum < 0:
+            for cat_axis in root.iter(f'{{{C}}}catAx'):
+                label_pos = cat_axis.find(f'{{{C}}}tickLblPos')
+                if label_pos is not None:
+                    label_pos.set('val', 'low')
 
         # страна может переопределить формат делений оси (ресурсы: «0%»)
         val_fmt = data.get('valNumFmt')

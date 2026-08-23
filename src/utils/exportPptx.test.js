@@ -44,7 +44,10 @@ const blobToArrayBuffer = (blob) => new Promise((resolve, reject) => {
 });
 
 const points = (series) => {
-  const cache = series.getElementsByTagNameNS(C, 'numCache')[0];
+  // кэш значений ищем внутри c:val: у графика роста ВВП категории-годы
+  // тоже числовые и лежат в своём numCache под c:cat
+  const values = series.getElementsByTagNameNS(C, 'val')[0];
+  const cache = values.getElementsByTagNameNS(C, 'numCache')[0];
   return Array.from(cache.getElementsByTagNameNS(C, 'pt')).map((point) => ({
     index: Number(point.getAttribute('idx')),
     value: Number(point.getElementsByTagNameNS(C, 'v')[0].textContent),
@@ -88,27 +91,27 @@ test('exports all country points, matching axis and an internal workbook', async
     '/sheet/template.pptx'
   );
   const zip = await JSZip.loadAsync(await blobToArrayBuffer(blob));
-  // График «Темпы роста ВВП» перестроен в шаблоне (три ряда в процентах
-  // за 2021–2031), а столбцов под него в data.xlsx ещё нет: у страны,
-  // отличной от шаблонной, он снимается со слайда явно (charts[id] = null).
-  const slide1 = await zip.file('ppt/slides/slide1.xml').async('string');
-  expect(slide1).not.toContain('name="Диаграмма 3688"');
-
-  // Точки, шкала и встроенная книга проверяются на графике доступа к воде:
-  // его данные приходят из data.xlsx, как раньше у темпов роста.
-  const chartPath = await findChartPart(zip, 'южнее Сахары', 'Кения');
+  // График «Темпы роста ВВП»: три ряда в процентах за 2021–2031 — прогноз
+  // АБР по стране (с 2025-го, стык с линией МВФ), МВФ по стране и МВФ
+  // по Африке. Имена рядов — из шаблона, с названием страны.
+  const chartPath = await findChartPart(zip, 'Кения,\nАБР, май 2026 г.');
   const chartBase = chartPath.split('/').pop().replace('.xml', '');
   const chart = xml(await zip.file(chartPath).async('string'));
   const series = Array.from(chart.getElementsByTagNameNS(C, 'ser'));
-  expect(points(series[0])).toEqual([
-    { index: 0, value: 0.655966 },
-    { index: 1, value: 0.675358 },
-    { index: 2, value: 0.914529 },
-  ]);
+  expect(series).toHaveLength(3);
+  expect(points(series[0]).map((point) => point.index)).toEqual([4, 5, 6]);
+  expect(points(series[1])).toEqual([
+    7.6, 4.9, 5.7, 4.7, 4.9, 4.5, 4.7, 5.1, 5, 5, 5,
+  ].map((value, index) => ({ index, value })));
+  expect(points(series[2]).map((point) => point.index)).toHaveLength(11);
+  const legend = chart.getElementsByTagNameNS(C, 'legend')[0];
+  expect(legend.getElementsByTagNameNS(C, 'manualLayout')[0]).toBeTruthy();
 
+  // шкала — по правилу PowerPoint: 7,6 + 5% размаха → 8, шаг 1
   const valueAxis = chart.getElementsByTagNameNS(C, 'valAx')[0];
   expect(Number(valueAxis.getElementsByTagNameNS(C, 'min')[0].getAttribute('val'))).toBe(0);
-  expect(Number(valueAxis.getElementsByTagNameNS(C, 'max')[0].getAttribute('val'))).toBe(1);
+  expect(Number(valueAxis.getElementsByTagNameNS(C, 'max')[0].getAttribute('val'))).toBe(8);
+  expect(Number(valueAxis.getElementsByTagNameNS(C, 'majorUnit')[0].getAttribute('val'))).toBe(1);
 
   const rels = xml(await zip.file(`ppt/charts/_rels/${chartBase}.xml.rels`).async('string'));
   // Встроенная книга есть не у каждой диаграммы: после правки шаблона
@@ -129,9 +132,9 @@ test('exports all country points, matching axis and an internal workbook', async
       || cell.getElementsByTagNameNS(X, 't')[0];
     return [cell.getAttribute('r'), value?.textContent];
   }));
-  expect(valueByAddress.A2).toBe('Кения');
-  expect(valueByAddress.B2).toBe('0.655966');
-  expect(valueByAddress.B4).toBe('0.914529');
+  expect(valueByAddress.A2).toBe('2021');
+  expect(valueByAddress.C2).toBe('7.6');
+  expect(valueByAddress.D12).toBe('4.5');
 
   const slideXml = await zip.file('ppt/slides/slide1.xml').async('string');
   const slide = xml(slideXml);

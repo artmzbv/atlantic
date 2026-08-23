@@ -829,6 +829,15 @@ const setValueAxisScale = (doc, data, box) => {
 
     setNumericAttribute(scaling, 'min', scale.min);
     setNumericAttribute(scaling, 'max', scale.max);
+    // Шкала уходит ниже нуля (спад ВВП у Южного Судана): подписи категорий
+    // «рядом с осью» PowerPoint рисует на нулевой линии, поверх графика.
+    // Опускаем их под область построения — как в вебе и fill_template.py.
+    if (scale.min < 0) {
+      Array.from(doc.getElementsByTagNameNS(NS.c, 'catAx')).forEach((catAxis) => {
+        const labelPos = child(catAxis, NS.c, 'tickLblPos');
+        if (labelPos) labelPos.setAttribute('val', 'low');
+      });
+    }
     if (scale.ticks.length > 1) {
       setNumericAttribute(axis, 'majorUnit', scale.ticks[1] - scale.ticks[0]);
     }

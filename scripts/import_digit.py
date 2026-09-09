@@ -31,7 +31,7 @@ COUNTRIES = os.path.join(ROOT, 'src', 'data', 'countries', 'list.json')
 LAYOUT = os.path.join(ROOT, 'src', 'data', 'sheet', 'layout.json')
 
 # Карта блока «Цифровая экономика» на втором листе.
-DIGITAL_MAP_ID = 'p2-Рисунок 58'
+DIGITAL_MAP_ID = 'p2-Рисунок 3634'
 
 # Ширина PNG — втрое больше рамки листа, как у карт инфраструктуры:
 # на печати лист уходит в 300 dpi, и однократного размера не хватает.

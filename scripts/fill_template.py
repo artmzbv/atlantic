@@ -509,7 +509,7 @@ HEADER_MAP_ID = 'p1-Picture 9'
 # Карта блока «Логистика и инфраструктура»: её готовит scripts/import_infra.py
 INFRA_MAP_ID = 'p2-Рисунок 57'
 # Карта блока «Цифровая экономика»: её готовит scripts/import_digit.py
-DIGITAL_MAP_ID = 'p2-Рисунок 58'
+DIGITAL_MAP_ID = 'p2-Рисунок 3634'
 # Блоки «Аэропорты» и «Порты»: иконка снимается вместе с пустой карточкой.
 # Совпадает с AIRPORT_CARDS в src/utils/constants/constants.js.
 AIRPORT_CARDS = {

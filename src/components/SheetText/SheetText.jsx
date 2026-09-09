@@ -52,7 +52,12 @@ const SheetText = ({ text, elementId }) => (
     className="sheet-text"
     style={{
       justifyContent: text.anchor,
-      padding: `${text.pad[1]}px ${text.pad[2]}px ${text.pad[3]}px ${text.pad[0]}px`,
+      // rowPitch: строки стоят по полосам графика от верха области
+      // построения — вертикальные поля бокса сдвигали бы всю колонку
+      // объёмов на 5 px ниже полос
+      padding: text.rowPitch
+        ? `0 ${text.pad[2]}px 0 ${text.pad[0]}px`
+        : `${text.pad[1]}px ${text.pad[2]}px ${text.pad[3]}px ${text.pad[0]}px`,
       whiteSpace: text.wrap ? 'pre-wrap' : 'pre',
     }}
   >

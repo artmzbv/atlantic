@@ -428,10 +428,10 @@ FOOD_COUNTRY_TOTAL_ID = 'p2-TextBox 1#3'
 FOOD_NAME = 'top_{number}_food_name_ru'
 
 
-FOOD_TITLE = 'Главные источники пищи - {names}'
+FOOD_TITLE = 'Основная культура – {names}'
 
 
-FOOD_TITLE_COUNT = 2
+FOOD_TITLE_COUNT = 1
 
 
 FOOD_TITLE_GLYPH = 0.64   # жирный Arial шире обычного примерно на пятую часть
@@ -715,7 +715,7 @@ WATER_TITLE_ID = 'p2-TextBox 104'
 WATER_WORLD = ('water_world', 'Мир')
 
 
-WATER_YEAR_COLUMN = 'year'
+WATER_YEAR_COLUMN = 'water_world year'
 
 
 BULLET_CHAR = '•'
@@ -906,13 +906,22 @@ ENERGY_VALUES = {
 # (77,4 — доля пользователей), год свой у каждой страны: у трёх стран
 # данные старее 2024-го.
 DIGITAL_VALUES = {
-    'p2-TextBox 3586': ('ind_internet', PERCENT),  # пользователи Интернета, %
+    'p2-TextBox 3586': ('ind_internet', PERCENT),   # пользователи Интернета, %
+    'p2-TextBox 89': ('ind_mob', PERCENT),          # моб. подключения, % населения
+    'p2-TextBox 96': ('broad_mob_conn', PERCENT),   # моб. подключения 3G+, %
+    'p2-TextBox 101': ('social_users', PERCENT),    # активные пользователи соцсетей, %
 }
 DIGITAL_RANKS = {
-    'p2-TextBox 3588': 'rank_ind_internet',
+    'p2-TextBox 3588': 'ind_internet_rank',
+    'p2-TextBox 91': 'ind_mob_rank',
+    'p2-TextBox 98': 'broad_mob_conn_rank',
+    'p2-TextBox 103': 'social_users_rank',
 }
 DIGITAL_YEARS = {
-    'p2-TextBox 3585': 'rank_year_internet',
+    'p2-TextBox 3585': 'ind_internet_year',
+    'p2-TextBox 88': 'ind_mob_year',
+    'p2-TextBox 95': 'broad_mob_conn_year',
+    'p2-TextBox 107': 'social_users_year',
 }
 
 
@@ -981,9 +990,76 @@ RAIL_KM_MIN = 12.0
 # длины, а подписи к полосам снимаются.
 RAIL_NOTE_ID = 'p2-TextBox 3630'
 
-# Блоки шаблона, снятые с листа у всех стран: заголовок «В стране нехватка
-# врачей» в «Здравоохранении» (лист 2) — по решению автора не показывается.
-HIDDEN_EVERYWHERE = ['p2-TextBox 3661']
+# Блоки шаблона, снятые с листа у всех стран. Сейчас список пуст: заголовок
+# «В стране нехватка врачей» автор убрал из самого шаблона.
+HIDDEN_EVERYWHERE = []
+
+# Колонка показателей блока «Образование»: значение, его год и среднее
+# по Африке южнее Сахары. Значения лежат процентами (132,7 → «133 %»);
+# формат — как в шаблоне: у значения процент с пробелом, у среднего без.
+# Ноль в таблице — пропуск: средних по Африке в 0% не бывает. У высшего
+# образования и гос. расходов год среднего по Африке отличается от года
+# значения и дописывается в подпись «…в NNNN г.» (caption).
+EDU_TILES = [
+    {'value': 'p2-TextBox 3636', 'year': 'p2-TextBox 3601',
+     'africa': 'p2-TextBox 70',
+     'column': 'school_enrollment_primary',
+     'year_column': 'school_enrollment_primary_year',
+     'africa_column': 'primary_sub_saharan_africa'},
+    {'value': 'p2-TextBox 116', 'year': 'p2-TextBox 117',
+     'africa': 'p2-TextBox 118',
+     'column': 'school_enrollment_secondary',
+     'year_column': 'school_enrollment_secondary_year',
+     'africa_column': 'secondary_sub_saharan_africa'},
+    {'value': 'p2-TextBox 3647', 'year': 'p2-TextBox 3648',
+     'africa': 'p2-TextBox 125', 'caption': 'p2-TextBox 126',
+     'column': 'school_enrollment_tertiary',
+     'year_column': 'school_enrollment_tertiary_year',
+     'africa_column': 'tertiary_sub_saharan_africa',
+     'africa_year_column': 'tertiary_sub_saharan_africa_year'},
+    {'value': 'p2-TextBox 3665', 'year': 'p2-TextBox 3666',
+     'africa': 'p2-TextBox 3662', 'caption': 'p2-TextBox 3664',
+     'column': 'gov_exp_on_edu_%_gdp',
+     'year_column': 'gov_exp_on_edu_%_gdp_year',
+     'africa_column': 'gov_sub_saharan_africa',
+     'africa_year_column': 'gov_sub_saharan_africa_year'},
+]
+EDU_AFRICA_CAPTION = 'среднее по Африке ниже Сахары'
+# проценты крупнее полутора сотен — след года, попавшего в колонку
+# значения; такие клетки читаются как пропуск
+EDU_PERCENT_CEILING = 150
+# ...а мельче 0,05% — по сути ноль (у Сомали в гос.расходах лежит 8e-06)
+EDU_PERCENT_FLOOR = 0.05
+
+# Плитки блока «Здравоохранение»: значение, год и — у четырёх — место
+# в рейтинге «N/54». Точность значений как в шаблоне: госрасходы, СКР
+# и койки с одним знаком («3,4%», «3,9», «3,6»), остальные целыми.
+# Средние по Африке у смертности и коек — статичный текст шаблона:
+# колонок под них в data.xlsx нет, а сами числа у всех стран одни.
+HEALTH_TILES = [
+    {'value': 'p2-TextBox 69', 'rank': 'p2-TextBox 3652',
+     'year': 'p2-TextBox 58', 'column': 'h_spend_sh_gdp',
+     'rank_column': 'h_spend_sh_gdp_rank', 'year_column': 'h_spend_year',
+     'digits': 1, 'suffix': '%'},
+    {'value': 'p2-TextBox 3672', 'rank': 'p2-TextBox 3674',
+     'year': 'p2-TextBox 3671', 'column': 'fert_rate',
+     'rank_column': 'fert_rate_rank', 'year_column': 'fert_rate_year',
+     'digits': 1, 'suffix': ''},
+    {'value': 'p2-TextBox 3681', 'year': 'p2-TextBox 3680',
+     'column': 'inf_mort', 'year_column': 'inf_mort_year',
+     'digits': 0, 'suffix': ''},
+    {'value': 'p2-TextBox 3691', 'rank': 'p2-TextBox 3693',
+     'year': 'p2-TextBox 3690', 'column': 'basic_sanit',
+     'rank_column': 'basic_sanit_rank', 'year_column': 'basic_sanit_year',
+     'digits': 0, 'suffix': '%'},
+    {'value': 'p2-TextBox 3697', 'rank': 'p2-TextBox 3699',
+     'year': 'p2-TextBox 3696', 'column': 'out_pocket_exp',
+     'rank_column': 'out_pocket_exp_rank', 'year_column': 'out_pocket_exp_year',
+     'digits': 0, 'suffix': '%'},
+    {'value': 'p2-TextBox 3683', 'year': 'p2-TextBox 3675',
+     'column': 'beds_per_10000', 'year_column': 'beds_per_10000_year',
+     'digits': 1, 'suffix': ''},
+]
 RAIL_CAPTION_IDS = ['p2-TextBox 3598', 'p2-TextBox 3626']
 RAIL_CORRIDORS = [
     (('KEN', 'UGA', 'COD', 'RWA', 'BDI', 'SSD', 'ETH'),
@@ -2310,6 +2386,87 @@ def build_rail(record, code, country_name, usage_palette, status_palette):
     return text, charts, boxes, hidden
 
 
+def _edu_percent(raw, fine=False):
+    """Процент образования. Значения печатаются целыми («133»), как
+    в шаблоне; средние по Африке мельче 10 держат один знак («3,3») —
+    иначе пара «3 % — 3%» выглядела бы одинаковой. Проценты мельче
+    единицы тоже с одним знаком: у Нигерии 0,32 — «0,3», а не «0».
+    Пропуск и ноль — None."""
+    if is_missing(raw):
+        return None
+    try:
+        value = float(raw)
+    except (TypeError, ValueError):
+        return None
+    if value < EDU_PERCENT_FLOOR or value > EDU_PERCENT_CEILING:
+        return None
+    if (fine and value < 10) or value < 1:
+        rounded = round(value, 1)
+        if abs(rounded - round(rounded)) >= 0.05:
+            return f'{rounded:.1f}'.replace('.', ',')
+    return str(int(round(value)))
+
+
+def _edu_year(raw):
+    """Год показателя; числа вне разумного диапазона лет — пропуск."""
+    try:
+        year = int(float(raw)) if not is_missing(raw) else None
+    except (TypeError, ValueError):
+        return None
+    return year if year and 1990 <= year <= 2035 else None
+
+
+def build_education(record):
+    """Колонка показателей «Образования»: значение, год, среднее по Африке;
+    у высшего образования и гос. расходов — ещё и год среднего в подписи."""
+    text = {}
+    for tile in EDU_TILES:
+        value = _edu_percent(record.get(tile['column']))
+        text[tile['value']] = [[f'{value} %']] if value else [['—']]
+        africa = _edu_percent(record.get(tile['africa_column']), fine=True)
+        text[tile['africa']] = [[f'{africa}%']] if africa else [['—']]
+        year = _edu_year(record.get(tile['year_column']))
+        text[tile['year']] = [[f'{year} г.']] if value and year else [['']]
+        if 'caption' in tile:
+            africa_year = _edu_year(record.get(tile['africa_year_column']))
+            caption = EDU_AFRICA_CAPTION
+            if africa and africa_year:
+                caption = f'{EDU_AFRICA_CAPTION} в {africa_year} г.'
+            text[tile['caption']] = [[caption]]
+    return text
+
+
+def build_health(record, runs):
+    """Плитки блока «Здравоохранение»: значение, место «N/54», год."""
+    text = {}
+    for tile in HEALTH_TILES:
+        raw = record.get(tile['column'])
+        try:
+            value = None if is_missing(raw) else float(raw)
+        except (TypeError, ValueError):
+            value = None
+        if value is None:
+            text[tile['value']] = [['—']]
+        else:
+            formatted = format_header_value(value, ((0, tile['digits']),))
+            # ровное число без дробной части — целым: «12», а не «12,0»
+            if formatted.endswith(',0'):
+                formatted = formatted[:-2]
+            formatted += tile['suffix']
+            ident = tile['value']
+            text[ident] = [split_runs(formatted, runs.get(ident, 1))]
+        if 'rank' in tile:
+            rank = record.get(tile['rank_column'])
+            text[tile['rank']] = [['—']] if is_missing(rank) else [
+                split_rank_runs(rank, runs.get(tile['rank'], 1))
+            ]
+        year = record.get(tile['year_column'])
+        text[tile['year']] = [['']] if is_missing(year) or value is None else [
+            split_year_runs(year, runs.get(tile['year'], 1))
+        ]
+    return text
+
+
 def build_ports(record):
     """Блок «Порты»: интро, заголовок «Топ-3 порта» и карточки из data.xlsx."""
     empty_card = [[''], [''], [''], ['']]
@@ -2833,6 +2990,15 @@ def read_table():
         keys.append(key)
     header = keys
 
+    # Колонок «year» несколько — своя у воды и у каждого показателя
+    # образования, и в словаре страны они затирали бы друг друга.
+    # Ключ собирается из соседнего слева заголовка:
+    # «water_world year», «School enrollment, primary (% gross) year».
+    header = [
+        f'{header[index - 1]} year' if name == 'year' and index else name
+        for index, name in enumerate(header)
+    ]
+
     table = {}
     for row in rows[1:]:
         record = dict(zip(header, row))
@@ -3119,10 +3285,19 @@ def main():
         text.update(build_digital(record or {}, runs))
         text.update(build_airports(record or {}, country['code']))
         text.update(build_ports(record or {}))
+        text.update(build_education(record or {}))
+        text.update(build_health(record or {}, runs))
         rail_text, rail_charts, rail_boxes, rail_hidden = build_rail(
             record or {}, country['code'], country['name'],
             rail_usage_palette, rail_status_palette,
         )
+        # контент страны копится в её файле, поэтому следы прежнего пустого
+        # блока (снятые подписи, поднятое примечание, скрытые диаграммы)
+        # сначала вычищаются — иначе страна, получившая данные, оставалась
+        # бы без подписей к полосам (так было с Египтом)
+        for ident in RAIL_CAPTION_IDS:
+            text.pop(ident, None)
+        content.setdefault('boxes', {}).pop(RAIL_NOTE_ID, None)
         text.update(rail_text)
         charts.update(rail_charts)
         # лист 3: у страны без своих проектов названия карточек — «Проект N.»
@@ -3131,10 +3306,9 @@ def main():
                 text.setdefault(ident, stub)
         # рамки и скрытые блоки — переопределения разметки из данных страны
         content.setdefault('boxes', {}).update(rail_boxes)
-        content.setdefault('hidden', [])
-        content['hidden'] = sorted(
-            set(content['hidden']) | set(rail_hidden) | set(HIDDEN_EVERYWHERE)
-        )
+        # список скрытых блоков собирается импортом с нуля: устаревшие
+        # записи из прежних прогонов не переживают перегенерацию
+        content['hidden'] = sorted(set(rail_hidden) | set(HIDDEN_EVERYWHERE))
         text.update(build_energy_text(record or {}, energy_box, energy_box2))
         text.pop(GENERATION_TITLE_ID, None)
         text.update(build_generation_title(record or {}))

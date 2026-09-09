@@ -130,6 +130,24 @@ const SheetElement = ({ element }) => {
       // соединительная линия: горизонталь, вертикаль или диагональ
       const isDiagonal = w > 1 && h > 1;
       if (!isDiagonal) {
+        // пунктирная линия (образец «планируемые ж/д» в легенде карты)
+        // рисуется рамкой: у сплошной заливки штрихов нет
+        const dash = element.line?.dash;
+        const thickness = Math.max(element.line?.w || 1, 1);
+        const color = element.line?.color || '#000';
+        if (dash && h <= 1) {
+          return (
+            <div
+              className="sheet-el"
+              style={{
+                ...style,
+                width: Math.max(w, 1),
+                height: 0,
+                borderTop: `${thickness}px dashed ${color}`,
+              }}
+            />
+          );
+        }
         return (
           <div
             className="sheet-el"
@@ -137,7 +155,7 @@ const SheetElement = ({ element }) => {
               ...style,
               width: Math.max(w, element.line?.w || 1),
               height: Math.max(h, element.line?.w || 1),
-              background: element.line?.color || '#000',
+              background: color,
             }}
           />
         );
@@ -211,7 +229,9 @@ const SheetElement = ({ element }) => {
             border: element.line
               ? `${element.line.w}px ${element.line.dash ? 'dashed' : 'solid'} ${element.line.color}`
               : undefined,
-            borderRadius: element.geom === 'roundRect' ? 4 : undefined,
+            // eslint-disable-next-line no-nested-ternary
+            borderRadius: element.geom === 'roundRect' ? 4
+              : element.geom === 'ellipse' ? '50%' : undefined,
           }}
         >
           {element.text && <SheetText text={element.text} elementId={element.id} />}

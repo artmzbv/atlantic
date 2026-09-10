@@ -935,9 +935,10 @@ DIGITAL_YEARS = {
 # строка о ЦОДах. У платежей и коммерции вместо места в рейтинге —
 # значение бенчмарка из данных («36%», «7%»); подписи к ним («среднее
 # по Африке ниже Сахары в 2024 г.», «среднее по миру») — статичный
-# текст шаблона, как и бенчмарк скорости. Годы скорости, цены и
-# коммерции — тоже текст шаблона: колонок под них нет; год берётся
-# оттуда и показывается только при заполненном значении.
+# текст шаблона, как и бенчмарк скорости и её год «2026 г.» (виден
+# у всех стран, даже без значения). Годы цены и коммерции — тоже
+# текст шаблона: колонок под них нет; год берётся оттуда и
+# показывается только при заполненном значении.
 DIGITAL_SPEED_ID = 'p2-TextBox 3706'
 DIGITAL_PRICE_ID = 'p2-TextBox 131'
 DIGITAL_PRICE_RANK_ID = 'p2-TextBox 133'
@@ -948,7 +949,6 @@ DIGITAL_COMMERCE_ID = 'p2-TextBox 142'
 DIGITAL_COMMERCE_BENCH_ID = 'p2-TextBox 143'
 DATACENTERS_ID = 'p2-TextBox 145'
 DIGITAL_STATIC_YEARS = {
-    DIGITAL_SPEED_ID: 'p2-TextBox 3705',
     DIGITAL_PRICE_ID: 'p2-TextBox 130',
     DIGITAL_COMMERCE_ID: 'p2-TextBox 144',
 }
@@ -2662,8 +2662,10 @@ def build_digital_extra(record, runs):
             return None
         return None if value is None else format_header_value(value, rule)
 
+    speed = number('speed', ((0, 0),))
+    text[DIGITAL_SPEED_ID] = [[speed]] if speed else [['—']]
+
     values = {
-        DIGITAL_SPEED_ID: number('speed', ((0, 0),)),
         DIGITAL_PRICE_ID: number('price_mob_internet', ((10, 0), (0, 1))),
         DIGITAL_COMMERCE_ID: _share_percent(record.get('d_pay_%')),
     }
@@ -3429,6 +3431,10 @@ def main():
         text.update(build_energy(record or {}, runs))
         text.update(build_digital(record or {}, runs))
         text.update(build_digital_extra(record or {}, runs))
+        # год скорости ШПД снова статичный текст шаблона: прежние импорты
+        # записывали его в страну, и след надо вычистить, иначе пустое
+        # значение перекрыло бы «2026 г.» из шаблона
+        text.pop('p2-TextBox 3705', None)
         text.update(build_airports(record or {}, country['code']))
         text.update(build_ports(record or {}))
         text.update(build_education(record or {}))

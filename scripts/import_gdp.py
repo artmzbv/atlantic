@@ -835,6 +835,12 @@ POLITICS_ID = 'p1-TextBox 3692'
 
 POLITICS_MIN_FONT = 9.33
 
+# Валютный союз из колонки union — строка «Входит в …» в конце блока
+# «Политика»; прочерк в колонке значит «не входит». Название склоняется
+# в винительный падеж: у CEMAC и UEMOA он совпадает с именительным,
+# «Зона рэнда» — нет.
+UNION_ACCUSATIVE = {'зона рэнда': 'Зону рэнда'}
+
 
 TERRITORY_CAPTION = 'территорий под эффективным контролем государства*'
 
@@ -2060,11 +2066,11 @@ def build_debt_caption(record):
             уровень = f'Уровень внешнего долга в {DEBT_YEAR} г. – нет данных'
 
     # Без оценки риска вся строка снимается: «Риск невыплаты — n.a.»
-    # читался бы как оценка, а пустая ячейка или «n.a.» МВФ — это её
-    # отсутствие (у стран без программ МВФ рейтинга долга нет).
+    # читался бы как оценка, а пустая ячейка, ноль, прочерк или «n.a.»
+    # МВФ — это её отсутствие (у стран без программ МВФ рейтинга нет).
     risk = record.get('debt_level')
     риск = '' if is_missing(risk) else str(risk).strip()
-    if риск.rstrip('.').lower() in ('', 'n.a', 'na', 'n/a'):
+    if риск.rstrip('.').lower() in ('', '0', '-', '—', 'n.a', 'na', 'n/a'):
         return {DEBT_CAPTION_ID: [[уровень], ['', '']]}
     return {DEBT_CAPTION_ID: [[уровень], ['Риск невыплаты - ', риск]]}
 
@@ -2735,9 +2741,16 @@ def build_politics(record):
     while len(votes) < 2:
         votes.append('')
 
+    union = record.get('union')
+    union = '' if is_missing(union) else str(union).strip()
+    if union in ('-', '—'):
+        union = ''
+    member = f'Входит в {UNION_ACCUSATIVE.get(union.lower(), union)}' \
+        if union else ''
+
     # длинные строки переносятся — кегль уменьшается, чтобы блок не разъехался
-    lines = 8
-    for value in (who, tenure, came, *votes):
+    lines = 8 + (2 if member else 0)
+    for value in (who, tenure, came, *votes, member):
         lines += max(0, -(-len(value) // POLITICS_CHARS_PER_LINE) - 1)
     size = POLITICS_FONT if lines <= POLITICS_BOX_LINES else max(
         POLITICS_MIN_FONT, round(POLITICS_FONT * POLITICS_BOX_LINES / lines, 2)
@@ -2746,12 +2759,13 @@ def build_politics(record):
     def run(text):
         return [{'t': text, 'sz': size}]
 
-    return {
-        POLITICS_ID: [
-            run('Фактический лидер'), run(who), run(tenure), run(came), [],
-            run('Следующие выборы'), run(votes[0]), run(votes[1]),
-        ],
-    }
+    paragraphs = [
+        run('Фактический лидер'), run(who), run(tenure), run(came), [],
+        run('Следующие выборы'), run(votes[0]), run(votes[1]),
+    ]
+    if member:
+        paragraphs += [[], run(member)]
+    return {POLITICS_ID: paragraphs}
 
 
 def build_territory(record):

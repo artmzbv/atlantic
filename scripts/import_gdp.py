@@ -930,6 +930,29 @@ DIGITAL_YEARS = {
     'p2-TextBox 107': 'social_users_year',
 }
 
+# Новые плитки «Цифровой экономики»: скорость ШПД, цена гигабайта,
+# цифровые платежи, цифровая коммерция (в данных — доли единицы) и
+# строка о ЦОДах. У платежей и коммерции вместо места в рейтинге —
+# значение бенчмарка из данных («36%», «7%»); подписи к ним («среднее
+# по Африке ниже Сахары в 2024 г.», «среднее по миру») — статичный
+# текст шаблона, как и бенчмарк скорости. Годы скорости, цены и
+# коммерции — тоже текст шаблона: колонок под них нет; год берётся
+# оттуда и показывается только при заполненном значении.
+DIGITAL_SPEED_ID = 'p2-TextBox 3706'
+DIGITAL_PRICE_ID = 'p2-TextBox 131'
+DIGITAL_PRICE_RANK_ID = 'p2-TextBox 133'
+DIGITAL_PAYM_ID = 'p2-TextBox 137'
+DIGITAL_PAYM_YEAR_ID = 'p2-TextBox 136'
+DIGITAL_PAYM_BENCH_ID = 'p2-TextBox 139'
+DIGITAL_COMMERCE_ID = 'p2-TextBox 142'
+DIGITAL_COMMERCE_BENCH_ID = 'p2-TextBox 143'
+DATACENTERS_ID = 'p2-TextBox 145'
+DIGITAL_STATIC_YEARS = {
+    DIGITAL_SPEED_ID: 'p2-TextBox 3705',
+    DIGITAL_PRICE_ID: 'p2-TextBox 130',
+    DIGITAL_COMMERCE_ID: 'p2-TextBox 144',
+}
+
 
 # Блок «Аэропорты»: интро с числом аэропортов и до трёх карточек — город,
 # статус (международный / национальный) и провозная ёмкость в тыс. чел.
@@ -2576,6 +2599,114 @@ def build_digital(record, runs):
     return text
 
 
+_DIGITAL_TEMPLATE_YEARS = None
+
+
+def _digital_template_year(ident):
+    """Год плитки без своей колонки — текст соответствующего элемента
+    шаблона («2026 г.» у скорости)."""
+    global _DIGITAL_TEMPLATE_YEARS
+    if _DIGITAL_TEMPLATE_YEARS is None:
+        with open(LAYOUT, encoding='utf-8') as f:
+            layout = json.load(f)
+        wanted = set(DIGITAL_STATIC_YEARS.values())
+        _DIGITAL_TEMPLATE_YEARS = {}
+        for sheet in layout['sheets']:
+            for el in sheet['elements']:
+                if el['id'] in wanted:
+                    paragraphs = (el.get('text') or {}).get('paragraphs') or []
+                    _DIGITAL_TEMPLATE_YEARS[el['id']] = ''.join(
+                        run['t'] for p in paragraphs[:1] for run in p['runs']
+                    )
+    return _DIGITAL_TEMPLATE_YEARS.get(ident, '')
+
+
+def _share_percent(raw):
+    """Доля единицы (0,137) → проценты целым («14%»); пропуск — None."""
+    try:
+        value = None if is_missing(raw) else float(raw)
+    except (TypeError, ValueError):
+        return None
+    if value is None:
+        return None
+    percent = decimal.Decimal(str(value * 100)).quantize(
+        decimal.Decimal(1), rounding=decimal.ROUND_HALF_UP
+    )
+    return f'{percent}%'
+
+
+def _datacenters_word(count):
+    tail = count % 100
+    if 11 <= tail <= 14:
+        return 'ЦОДов'
+    tail = count % 10
+    if tail == 1:
+        return 'ЦОД'
+    if 2 <= tail <= 4:
+        return 'ЦОДа'
+    return 'ЦОДов'
+
+
+def build_digital_extra(record, runs):
+    """Новые плитки «Цифровой экономики» и строка о ЦОДах."""
+    rank = record.get('price_mob_internet_rank')
+    text = {DIGITAL_PRICE_RANK_ID: [['—']] if is_missing(rank) else [
+        split_rank_runs(rank, runs.get(DIGITAL_PRICE_RANK_ID, 1))
+    ]}
+
+    def number(column, rule):
+        raw = record.get(column)
+        try:
+            value = None if is_missing(raw) else float(raw)
+        except (TypeError, ValueError):
+            return None
+        return None if value is None else format_header_value(value, rule)
+
+    values = {
+        DIGITAL_SPEED_ID: number('speed', ((0, 0),)),
+        DIGITAL_PRICE_ID: number('price_mob_internet', ((10, 0), (0, 1))),
+        DIGITAL_COMMERCE_ID: _share_percent(record.get('d_pay_%')),
+    }
+    for ident, value in values.items():
+        text[ident] = [[value]] if value else [['—']]
+        year_ident = DIGITAL_STATIC_YEARS[ident]
+        text[year_ident] = [[_digital_template_year(year_ident)]] \
+            if value else [['']]
+
+    paym = _share_percent(record.get('made_rec_paym'))
+    text[DIGITAL_PAYM_ID] = [[paym]] if paym else [['—']]
+    year = record.get('made_rec_paym_year')
+    try:
+        year_ok = paym and not is_missing(year) and float(year) > 0
+    except (TypeError, ValueError):
+        year_ok = False
+    text[DIGITAL_PAYM_YEAR_ID] = [
+        split_year_runs(year, runs.get(DIGITAL_PAYM_YEAR_ID, 1))
+    ] if year_ok else [['']]
+
+    for ident, value_column in (
+        (DIGITAL_PAYM_BENCH_ID, 'benchmark_made_rec_paym_value'),
+        (DIGITAL_COMMERCE_BENCH_ID, 'd_pay_%_value'),
+    ):
+        bench = _share_percent(record.get(value_column))
+        text[ident] = [[bench]] if bench else [['']]
+
+    raw_count = record.get('data_centers')
+    try:
+        count = None if is_missing(raw_count) else int(float(raw_count))
+    except (TypeError, ValueError):
+        count = None
+    if count is None:
+        text[DATACENTERS_ID] = [['']]
+    elif count == 0:
+        text[DATACENTERS_ID] = [['В стране нет ЦОДов']]
+    else:
+        text[DATACENTERS_ID] = [
+            [f'В стране находится {count} {_datacenters_word(count)}']
+        ]
+    return text
+
+
 def build_energy_text(record, box_first, box_rest):
     """Описание энергосектора двумя колонками: первый абзац — в средней,
     второй и дальше — в правой.
@@ -3297,6 +3428,7 @@ def main():
         text.update(build_header(record or {}, runs))
         text.update(build_energy(record or {}, runs))
         text.update(build_digital(record or {}, runs))
+        text.update(build_digital_extra(record or {}, runs))
         text.update(build_airports(record or {}, country['code']))
         text.update(build_ports(record or {}))
         text.update(build_education(record or {}))

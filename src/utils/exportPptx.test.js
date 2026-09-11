@@ -222,7 +222,7 @@ test('exports the resources chart with country commodities and ranks', async () 
 
   const slide = await zip.file('ppt/slides/slide1.xml').async('string');
   const expectedRanks = [
-    'p1-TextBox 4#2', 'p1-TextBox 8', 'p1-TextBox 9', 'p1-TextBox 10',
+    'p1-TextBox 4', 'p1-TextBox 8', 'p1-TextBox 9', 'p1-TextBox 10',
     'p1-TextBox 11#2', 'p1-TextBox 12#2', 'p1-TextBox 13',
     'p1-TextBox 14#2', 'p1-TextBox 15#2', 'p1-TextBox 16#2',
   ].map((id) => kenya.text[id][0][0]).filter(Boolean);
@@ -473,25 +473,23 @@ test('exports energy tiles and the two-column sector note with a link', async ()
   expect(shapeText(xml(slide), 'TextBox 126'))
     .toBe(kenya.text['p1-TextBox 126'][0][0]);
 
-  // описание сектора двумя колонками: первый абзац в средней,
-  // второй и дальше — в правой
+  // описание сектора теперь одним блоком (бывшая правая колонка);
+  // бывшая средняя, сдвинутая за край листа, пустеет
   const note = Array.from(xml(slide).getElementsByTagNameNS(P, 'sp'))
     .find((node) => node.getElementsByTagNameNS(P, 'cNvPr')[0]
-      ?.getAttribute('name') === 'TextBox 3651');
-  expect(shapeText(xml(slide), 'TextBox 3651'))
-    .toBe(kenya.text['p1-TextBox 3651'][0].map((run) => run.t).join(''));
-  const rest = kenya.text['p1-TextBox 3696'];
-  const second = Array.from(xml(slide).getElementsByTagNameNS(P, 'sp'))
-    .find((node) => node.getElementsByTagNameNS(P, 'cNvPr')[0]
       ?.getAttribute('name') === 'TextBox 3696');
-  const filled = Array.from(second.getElementsByTagNameNS(A, 'p'))
-    .filter((paragraph) => Array.from(paragraph.getElementsByTagNameNS(A, 't'))
-      .some((node) => node.textContent.trim()));
-  expect(filled).toHaveLength(rest.length);
+  expect(shapeText(xml(slide), 'TextBox 3696'))
+    .toBe(kenya.text['p1-TextBox 3696'][0].map((run) => run.t).join(''));
+  // бывшая средняя колонка пустеет; пустую фигуру экспорт может убрать
+  const parked = Array.from(xml(slide).getElementsByTagNameNS(P, 'sp'))
+    .find((node) => node.getElementsByTagNameNS(P, 'cNvPr')[0]
+      ?.getAttribute('name') === 'TextBox 3651');
+  expect(parked ? shapeText(xml(slide), 'TextBox 3651').trim() : '').toBe('');
 
   const linkRun = Array.from(note.getElementsByTagNameNS(A, 'r'))
     .find((run) => run.getElementsByTagNameNS(A, 'hlinkClick').length);
-  expect(linkRun.getElementsByTagNameNS(A, 't')[0].textContent).toBe('придерживается');
+  const linkedRun = kenya.text['p1-TextBox 3696'][0].find((run) => run.href);
+  expect(linkRun.getElementsByTagNameNS(A, 't')[0].textContent).toBe(linkedRun.t);
   const properties = linkRun.getElementsByTagNameNS(A, 'rPr')[0];
   expect(properties.getAttribute('u')).toBe('sng');
 

@@ -985,6 +985,9 @@ const SheetChart = ({ chart, width, height, inset = 0 }) => {
     : {
       ...(chart.axis || {}),
       valUnit: chart.valUnit ?? chart.axis?.valUnit,
+      // максимум страна может задать сама: у сельского хозяйства
+      // шаблонная ось зафиксирована под цифры Мадагаскара
+      valMax: chart.valMax ?? chart.axis?.valMax,
       // потолок шкалы: доля мировой добычи не бывает больше 100%
       valCeiling: chart.valCeiling ?? chart.axis?.valCeiling,
       // запас до конца оси в долях деления (у ресурсов — половина)
@@ -1217,6 +1220,47 @@ const SheetChart = ({ chart, width, height, inset = 0 }) => {
     </ChartFrame>
   );
 
+  // Разделители двухуровневой оси категорий: PowerPoint отделяет группы
+  // («Ресурсы/Использование» каждой культуры) горизонтальными линиями
+  // от границы зоны внешнего уровня до оси — вертикальной черты у него
+  // нет. Отступ границы от края рисунка замерен по выгрузке PowerPoint.
+  const GROUP_BRACKET_INSET = 8;
+  const groupStarts = horizontal && insets && chart.categoriesOuter
+    ? Object.keys(chart.categoriesOuter).map(Number).sort((a, b) => a - b)
+    : null;
+  let groupBrackets = null;
+  if (groupStarts && groupStarts.length > 0) {
+    const count = (chart.categories || []).length || 1;
+    const plotTop = insets.top;
+    const plotHeight = height - insets.top - insets.bottom;
+    const band = plotHeight / count;
+    // полосы идут сверху вниз в обратном порядке данных, поэтому граница
+    // группы с началом s лежит на band-отметке count - s; края — 0 и count
+    const edges = new Set([0, count]);
+    groupStarts.forEach((start) => edges.add(count - start));
+    groupBrackets = (
+      <svg
+        width={width}
+        height={height}
+        style={{
+          position: 'absolute', left: 0, top: legendInsetTop, pointerEvents: 'none',
+        }}
+      >
+        {[...edges].map((edge) => (
+          <line
+            key={edge}
+            x1={GROUP_BRACKET_INSET}
+            y1={plotTop + band * edge}
+            x2={insets.left}
+            y2={plotTop + band * edge}
+            stroke="#000000"
+            strokeWidth="0.8"
+          />
+        ))}
+      </svg>
+    );
+  }
+
   if (columnLegendBox) {
     return (
       <div className="sheet-chart__bar-wrap" style={{ width, height }}>
@@ -1226,7 +1270,15 @@ const SheetChart = ({ chart, width, height, inset = 0 }) => {
     );
   }
 
-  if (!barLegendBox) return barChart;
+  if (!barLegendBox) {
+    if (!groupBrackets) return barChart;
+    return (
+      <div className="sheet-chart__bar-wrap" style={{ width, height }}>
+        {barChart}
+        {groupBrackets}
+      </div>
+    );
+  }
 
   // легенда-оверлей сверху, график — в нижней части рамки
   return (
@@ -1235,6 +1287,7 @@ const SheetChart = ({ chart, width, height, inset = 0 }) => {
       <div style={{ position: 'absolute', left: 0, top: legendInsetTop }}>
         {barChart}
       </div>
+      {groupBrackets}
     </div>
   );
 };

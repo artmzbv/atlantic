@@ -64,7 +64,7 @@ export const PAGES = [1, 2, 3];
 // по одной формуле: строки делят область построения на равные полосы.
 export const RESOURCE_CHART_ID = 'p1-Chart 49';
 export const RESOURCE_RANK_IDS = [
-  'p1-TextBox 4#2', 'p1-TextBox 8', 'p1-TextBox 9', 'p1-TextBox 10',
+  'p1-TextBox 4', 'p1-TextBox 8', 'p1-TextBox 9', 'p1-TextBox 10',
   'p1-TextBox 11#2', 'p1-TextBox 12#2', 'p1-TextBox 13',
   'p1-TextBox 14#2', 'p1-TextBox 15#2', 'p1-TextBox 16#2',
 ];

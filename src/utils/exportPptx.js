@@ -817,7 +817,9 @@ const setValueAxisScale = (doc, data, box) => {
     const percent = grouping === 'percentStacked';
     const scale = niceScale(values, {
       valMin: percent ? 0 : numericAttribute(scaling, 'min'),
-      valMax: percent ? 1 : numericAttribute(scaling, 'max'),
+      // максимум страна может задать сама: у сельского хозяйства
+      // шаблонная ось зафиксирована под цифры Мадагаскара
+      valMax: data.valMax ?? (percent ? 1 : numericAttribute(scaling, 'max')),
       // шаг оси страна может задать сама: у торговли с Россией суммы разного
       // порядка, и шаблонный шаг давал то десяток делений, то одно
       valUnit: data.valUnit ?? numericAttribute(axis, 'majorUnit'),

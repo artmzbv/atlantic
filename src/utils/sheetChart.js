@@ -364,6 +364,7 @@ export const rankColumnRight = (chart, box, options) => {
   const scale = niceScale(numbers, {
     ...(chart.axis || {}),
     valUnit: chart.valUnit ?? chart.axis?.valUnit,
+    valMax: chart.valMax ?? chart.axis?.valMax,
     valCeiling: chart.valCeiling,
     valHeadroom: chart.valHeadroom,
   });

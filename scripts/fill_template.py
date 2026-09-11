@@ -94,7 +94,7 @@ TITLE_ID = 'p1-TextBox 3616'
 # Значения повторяют RESOURCE_* из src/utils/constants/constants.js.
 RESOURCE_CHART_ID = 'p1-Chart 49'
 RESOURCE_RANK_IDS = [
-    'p1-TextBox 4#2', 'p1-TextBox 8', 'p1-TextBox 9', 'p1-TextBox 10',
+    'p1-TextBox 4', 'p1-TextBox 8', 'p1-TextBox 9', 'p1-TextBox 10',
     'p1-TextBox 11#2', 'p1-TextBox 12#2', 'p1-TextBox 13',
     'p1-TextBox 14#2', 'p1-TextBox 15#2', 'p1-TextBox 16#2',
 ]
@@ -1560,7 +1560,10 @@ def _set_value_axis_scale(root, data, box=None):
         percent = grouping is not None and grouping.get('val') == 'percentStacked'
         scale = _nice_scale(values, {
             'val_min': 0 if percent else _numeric_attr(scaling, 'min'),
-            'val_max': 1 if percent else _numeric_attr(scaling, 'max'),
+            # максимум страна может задать сама: у сельского хозяйства
+            # шаблонная ось зафиксирована под цифры Мадагаскара
+            'val_max': data.get('valMax') if data.get('valMax') is not None
+            else (1 if percent else _numeric_attr(scaling, 'max')),
             # шаг оси страна может задать сама: у торговли с Россией суммы
             # разного порядка, и шаблонный шаг давал то десяток делений,
             # то одно

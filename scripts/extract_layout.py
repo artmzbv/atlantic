@@ -490,6 +490,35 @@ def _pts(el):
     return [out.get(i) for i in range(max(out) + 1)]
 
 
+def _cats(ser):
+    """Категории ряда. У двухуровневых категорий (пары «Ресурсы/
+    Использование» в сельском хозяйстве) берётся внутренний уровень —
+    первый c:lvl; внешний уровень с подписями групп в макет не идёт,
+    иначе его точки затирали бы внутренние с теми же idx."""
+    cat = ser.find(f'{{{C}}}cat')
+    if cat is None:
+        return []
+    lvl = cat.find(f'.//{{{C}}}multiLvlStrRef//{{{C}}}lvl')
+    return _pts(lvl if lvl is not None else cat)
+
+
+def _cats_outer(ser):
+    """Внешний уровень двухуровневых категорий: подписи групп по idx их
+    первых категорий. По ним веб-версия рисует скобки между парами —
+    как PowerPoint у двухуровневой оси. None — уровня нет."""
+    cat = ser.find(f'{{{C}}}cat')
+    if cat is None:
+        return None
+    lvls = cat.findall(f'.//{{{C}}}multiLvlStrRef//{{{C}}}lvl')
+    if len(lvls) < 2:
+        return None
+    out = {}
+    for pt in lvls[1].findall(f'{{{C}}}pt'):
+        v = pt.find(f'{{{C}}}v')
+        out[int(pt.get('idx'))] = v.text if v is not None else ''
+    return out or None
+
+
 def _flag(el, name):
     node = el.find(f'{{{C}}}{name}')
     return node is not None and node.get('val') in ('1', 'true')
@@ -704,10 +733,12 @@ def chart_of(part, theme_colors, theme_fonts=None):
 
     series = []
     cats = []
+    cats_outer = None
     for ser in plot.findall(f'{{{C}}}ser'):
-        ser_cats = _pts(ser.find(f'{{{C}}}cat'))
+        ser_cats = _cats(ser)
         if ser_cats and not cats:
             cats = ser_cats
+            cats_outer = _cats_outer(ser)
         item = _series_of(ser, theme_colors)
         item['kind'] = kind
         series.append(item)
@@ -801,6 +832,7 @@ def chart_of(part, theme_colors, theme_fonts=None):
         'gapWidth': int(gap.get('val')) if gap is not None else None,
         'overlap': int(overlap.get('val')) if overlap is not None else None,
         'categories': cats,
+        'categoriesOuter': cats_outer,
         'series': series,
         'legend': legend_info,
         'shapes': user_shapes_of(part, theme_colors, theme_fonts or {}),

@@ -536,9 +536,11 @@ RESOURCE_COUNT = 10
 
 # Места в мире по ресурсам: десять отдельных надписей справа от графика,
 # сверху вниз — от первого ресурса к десятому. Суффиксы #2 — от совпадения
-# имён фигур в шаблоне, id устойчивы, пока макет не перерисован заново.
+# имён фигур в шаблоне; после перестановки блоков Финансы и Структура
+# экономики (сентябрь 2026) порядок одноимённых фигур сменился: первым
+# «TextBox 4» в документе стал ранг ресурса, вторым — подпись долга.
 RESOURCE_RANK_IDS = [
-    'p1-TextBox 4#2', 'p1-TextBox 8', 'p1-TextBox 9', 'p1-TextBox 10',
+    'p1-TextBox 4', 'p1-TextBox 8', 'p1-TextBox 9', 'p1-TextBox 10',
     'p1-TextBox 11#2', 'p1-TextBox 12#2', 'p1-TextBox 13',
     'p1-TextBox 14#2', 'p1-TextBox 15#2', 'p1-TextBox 16#2',
 ]
@@ -733,7 +735,7 @@ DEBT_BILATERAL_COLOR = '#112C3F'
 DEBT_BILATERAL_GROUP = 'Двусторонние\nорганизации'
 
 
-DEBT_CAPTION_ID = 'p1-TextBox 4'
+DEBT_CAPTION_ID = 'p1-TextBox 4#2'
 
 
 DEBT_MULTILATERAL_COLOR = '#80B5DC'
@@ -765,12 +767,14 @@ RANK_LEGEND = {
 ENERGY_RANK_TOTAL = 54
 
 
-# Описание сектора справа от плиток: абзацы из el_text идут буллитами,
-# ссылка el_text_link навешивается на первый глагол — как в тезисах роста.
-ENERGY_TEXT_ID = 'p1-TextBox 3651'
-# Правая колонка описания: первый абзац остаётся в средней колонке,
-# второй и дальше идут сюда.
-ENERGY_TEXT2_ID = 'p1-TextBox 3696'
+# Описание сектора справа от плиток: с сентября 2026 тексты el_text
+# короткие (один абзац до ~600 знаков) и живут в одном блоке — бывшей
+# правой колонке. Ссылка el_text_link — на первом глаголе, как в тезисах
+# роста.
+ENERGY_TEXT_ID = 'p1-TextBox 3696'
+# Бывшая средняя колонка: автор сдвинул её за правый край листа,
+# блок пустеет, чтобы у кромки не торчал срез шаблонного текста.
+ENERGY_TEXT2_ID = 'p1-TextBox 3651'
 # Заголовок блока: два главных источника генерации из данных страны.
 GENERATION_TITLE_ID = 'p1-TextBox 126'
 GENERATION_TITLE_NAMES = {
@@ -1089,6 +1093,73 @@ HEALTH_TILES = [
      'column': 'beds_per_10000', 'year_column': 'beds_per_10000_year',
      'digits': 1, 'suffix': ''},
 ]
+# Блок «Сельское хозяйство»: тождество баланса по каждой из топ-4 культур
+# и «Остальным». Диаграмма шаблона — линейчатая с накоплением: 10 категорий
+# парами «Ресурсы/Использование» (двухуровневые подписи; внешний уровень
+# прикрыт текстбоксами названий культур) и 6 рядов. Категории и имена
+# рядов статичны, страна подставляет только значения — млн т с одним
+# знаком. Ряд «Изменение запасов» ложится на сторону своего знака:
+# изъятие — в ресурсы, пополнение — в использование. «Потребление и др.» —
+# остаток тождества, считается от округлённых слагаемых, чтобы пары полос
+# оставались равной длины и после округления.
+AGRO_CHART_ID = 'p1-Диаграмма 3703'
+AGRO_NAME_IDS = ['p1-TextBox 3705', 'p1-TextBox 3706',
+                 'p1-TextBox 3707', 'p1-TextBox 3708']
+AGRO_OTHERS_ID = 'p1-TextBox 3709'
+AGRO_OTHERS_NAME = 'Остальные'
+AGRO_PAIRS = 5
+# подпись на сегменте мельче 7% самой длинной полосы не помещается
+# и наезжает на соседнюю — снимается
+AGRO_LABEL_MIN = 0.07
+# шкала оси — как у ресурсов: шаг из ряда 1/2/5×10ⁿ, чтобы делений было
+# не больше семи, и потолок по правилу PowerPoint с запасом в 5%;
+# шаблонный фикс оси (25 под цифры Мадагаскара) при этом не участвует
+AGRO_TICKS = 7
+AGRO_STEPS = (1, 2, 5)
+# культуры в данных названы по номенклатуре FAO по-английски
+AGRO_CROP_NAMES = {
+    'Maize (corn)': 'Кукуруза',
+    'Cassava, fresh': 'Маниока',
+    'Sugar cane': 'Сахарный тростник',
+    'Oil palm fruit': 'Масличная пальма',
+    'Bananas': 'Бананы',
+    'Rice': 'Рис',
+    'Potatoes': 'Картофель',
+    'Tomatoes': 'Томаты',
+    'Plantains and cooking bananas': 'Плантаны',
+    'Other vegetables, fresh n.e.c.': 'Прочие овощи',
+    'Sorghum': 'Сорго',
+    'Watermelons': 'Арбузы',
+    'Wheat': 'Пшеница',
+    'Onions and shallots, dry (excluding dehydrated)': 'Лук',
+    'Sweet potatoes': 'Батат',
+    'Edible roots and tubers with high starch or inulin content, '
+    'n.e.c., fresh': 'Крахмалистые корнеплоды',
+    'Yams': 'Ямс',
+    'Groundnuts, excluding shelled': 'Арахис',
+    'Other fruits, n.e.c.': 'Прочие фрукты',
+    'Coconuts, in shell': 'Кокосы',
+    'Millet': 'Просо',
+    'Other pulses n.e.c.': 'Прочие бобовые',
+    'Sugar beet': 'Сахарная свёкла',
+    'Soya beans': 'Соя',
+    'Cocoa beans': 'Какао-бобы',
+    'Beans, dry': 'Фасоль',
+    'Lemons and limes': 'Лимоны и лаймы',
+    'Pineapples': 'Ананасы',
+    'Cereals n.e.c.': 'Прочие зерновые',
+    'Cashew nuts, in shell': 'Кешью',
+    'Tea leaves': 'Чайный лист',
+    'Dates': 'Финики',
+    'Pumpkins, squash and gourds': 'Тыквы и кабачки',
+    'Grapes': 'Виноград',
+    'Cow peas, dry': 'Вигна',
+    'Taro': 'Таро',
+    'Olives': 'Оливки',
+    'Chillies and peppers, green (Capsicum spp. and Pimenta spp.)': 'Перец',
+    'Cabbages': 'Капуста',
+}
+AGRO_UNKNOWN_CROPS = set()
 RAIL_CAPTION_IDS = ['p2-TextBox 3598', 'p2-TextBox 3626']
 RAIL_CORRIDORS = [
     (('KEN', 'UGA', 'COD', 'RWA', 'BDI', 'SSD', 'ETH'),
@@ -2709,35 +2780,126 @@ def build_digital_extra(record, runs):
     return text
 
 
-def build_energy_text(record, box_first, box_rest):
-    """Описание энергосектора двумя колонками: первый абзац — в средней,
-    второй и дальше — в правой.
+def _agro_num(record, column):
+    raw = record.get(column)
+    try:
+        return None if is_missing(raw) else float(raw)
+    except (TypeError, ValueError):
+        return None
 
-    Кегль общий на обе колонки — подбирается по той, где текст сидит
-    плотнее, иначе колонки набраны по-разному. Ссылка на страновую страницу
-    Africa Energy Portal стоит на первом глаголе первого абзаца, как
-    в тезисах под графиком роста.
+
+def build_agro(record):
+    """Блок «Сельское хозяйство»: пары полос «Ресурсы/Использование».
+
+    Возвращает (тексты, диаграмма): тексты — переведённые названия культур
+    в четырёх текстбоксах слева и «Остальные» в пятом, диаграмма — значения
+    шести рядов по десяти категориям. None у диаграммы — явная пустота
+    (у 11 стран данных ФАО нет), блок остаётся с одним заголовком.
+    """
+    named = []
+    for key in ('1', '2', '3', '4'):
+        prod = _agro_num(record, f'top_{key}_production_value')
+        name = record.get(f'top_{key}_production_name')
+        if prod is None or is_missing(name):
+            continue
+        named.append((str(name).strip(), f'top_{key}'))
+    if not named and _agro_num(record, 'others_production_value') is None:
+        text = {ident: [['']] for ident in AGRO_NAME_IDS}
+        text[AGRO_OTHERS_ID] = [['']]
+        return text, None
+
+    def parts(prefix, name):
+        take = lambda col: round(_agro_num(record, f'{prefix}_{col}') or 0, 1)
+        prod, imp = take('production_value'), take('import_value')
+        proc, exp = take('processed_value'), take('export_value')
+        stock = take('stock_value')
+        stw = -stock if stock < 0 else 0.0
+        stb = stock if stock > 0 else 0.0
+        rest = max(round(prod + imp + stw - proc - exp - stb, 1), 0.0)
+        return {'name': name, 'prod': prod, 'imp': imp, 'stw': stw,
+                'stb': stb, 'proc': proc, 'exp': exp, 'rest': rest,
+                'thr': round(prod + imp + stw, 1)}
+
+    rows = []
+    for name, prefix in named:
+        translated = AGRO_CROP_NAMES.get(name)
+        if translated is None:
+            AGRO_UNKNOWN_CROPS.add(name)
+            translated = name
+        rows.append(parts(prefix, translated))
+    # культуры по убыванию оборота, «Остальные» — нижней парой
+    rows.sort(key=lambda item: -item['thr'])
+    rows.append(parts('others', AGRO_OTHERS_NAME))
+
+    text = {}
+    for index, ident in enumerate(AGRO_NAME_IDS):
+        text[ident] = [[rows[index]['name']]] if index < len(rows) - 1 \
+            else [['']]
+    text[AGRO_OTHERS_ID] = [[AGRO_OTHERS_NAME]]
+
+    # категории идут снизу вверх: нижняя пара (idx 0–1) — «Остальные»,
+    # верхняя (idx 8–9) — первая культура; чётный idx — «Ресурсы»,
+    # нечётный — «Использование»
+    slots = [None] * (2 * AGRO_PAIRS)
+    series = {key: list(slots) for key in
+              ('prod', 'stock', 'imp', 'rest', 'proc', 'exp')}
+    for pair, info in enumerate(reversed(rows)):
+        even, odd = 2 * pair, 2 * pair + 1
+        series['prod'][even] = info['prod'] or None
+        series['imp'][even] = info['imp'] or None
+        series['stock'][even] = info['stw'] or None
+        series['stock'][odd] = info['stb'] or None
+        series['proc'][odd] = info['proc'] or None
+        series['exp'][odd] = info['exp'] or None
+        series['rest'][odd] = info['rest'] or None
+
+    floor = max(row['thr'] for row in rows) * AGRO_LABEL_MIN
+    def with_labels(values):
+        deletes = {
+            str(index): {'delete': True}
+            for index, value in enumerate(values)
+            if value is not None and value < floor
+        }
+        item = {'values': values}
+        if deletes:
+            item['labels'] = {'points': deletes}
+        return item
+
+    chart = {
+        'categories': ['Ресурсы', 'Использование'] * AGRO_PAIRS,
+        # полосы рисуются точными значениями (один знак), а подписи —
+        # целыми: десятые в маленьком блоке только шумят
+        'labelNumFmt': '0',
+        'series': [with_labels(series[key]) for key in
+                   ('prod', 'stock', 'imp', 'rest', 'proc', 'exp')],
+    }
+    # шкала по данным страны, как у ресурсов
+    top = max(row['thr'] for row in rows)
+    step = axis_step(top * 1.05, AGRO_TICKS, factors=AGRO_STEPS)
+    if step:
+        chart['valUnit'] = step
+        chart['valMax'] = math.ceil(top * 1.05 / step) * step
+    return text, chart
+
+
+def build_energy_text(record, box):
+    """Описание энергосектора одной колонкой.
+
+    Тексты el_text теперь короткие (один абзац, до ~600 знаков) и целиком
+    живут в средней колонке; бывшая правая всегда пустеет. Ссылка на
+    страновую страницу Africa Energy Portal стоит на первом глаголе
+    первого абзаца, как в тезисах под графиком роста.
     """
     raw = record.get('el_text')
     if is_missing(raw):
         return {ENERGY_TEXT_ID: [['']], ENERGY_TEXT2_ID: [['']]}
 
     parts = [part.strip() for part in str(raw).split(chr(10)) if part.strip()]
-    first, rest = parts[0], parts[1:]
-
-    size = energy_font_size([first], box_first)
-    if rest:
-        size = min(size, energy_font_size(rest, box_rest))
-
-    text = {
-        ENERGY_TEXT_ID: [style_runs(
-            linked_first_verb(first, record.get('el_text_link')), size
-        )],
-        ENERGY_TEXT2_ID: (
-            [style_runs([part], size) for part in rest] if rest else [['']]
-        ),
-    }
-    return text
+    size = energy_font_size(parts, box)
+    paragraphs = [style_runs(
+        linked_first_verb(parts[0], record.get('el_text_link')), size
+    )] + [style_runs([part], size) for part in parts[1:]]
+    return {ENERGY_TEXT_ID: paragraphs, ENERGY_TEXT2_ID: [['']]}
 
 
 def build_growth_bullets(record):
@@ -3353,8 +3515,7 @@ def main():
 
     table = read_table()
     runs = first_paragraph_runs()
-    energy_box = element_box(ENERGY_TEXT_ID) or [0, 0, 334.9, 166.4]
-    energy_box2 = element_box(ENERGY_TEXT2_ID) or [0, 0, 275.1, 190.6]
+    energy_box = element_box(ENERGY_TEXT_ID) or [0, 0, 251.4, 213.3]
     generation_colors = chart_series_colors(GENERATION_CHART_ID)
     rail_usage_palette = chart_series_palette(RAIL_USAGE_CHART_ID)
     rail_status_palette = chart_series_palette(RAIL_STATUS_CHART_ID)
@@ -3431,6 +3592,9 @@ def main():
         text.update(build_energy(record or {}, runs))
         text.update(build_digital(record or {}, runs))
         text.update(build_digital_extra(record or {}, runs))
+        agro_text, agro_chart = build_agro(record or {})
+        text.update(agro_text)
+        charts[AGRO_CHART_ID] = agro_chart
         # год скорости ШПД снова статичный текст шаблона: прежние импорты
         # записывали его в страну, и след надо вычистить, иначе пустое
         # значение перекрыло бы «2026 г.» из шаблона
@@ -3461,7 +3625,7 @@ def main():
         # список скрытых блоков собирается импортом с нуля: устаревшие
         # записи из прежних прогонов не переживают перегенерацию
         content['hidden'] = sorted(set(rail_hidden) | set(HIDDEN_EVERYWHERE))
-        text.update(build_energy_text(record or {}, energy_box, energy_box2))
+        text.update(build_energy_text(record or {}, energy_box))
         text.pop(GENERATION_TITLE_ID, None)
         text.update(build_generation_title(record or {}))
         text.update(build_growth_bullets(record or {}))
@@ -3635,6 +3799,9 @@ def main():
         print('  способы прихода к власти без склонения '
               '(пополните ENTRY_ACCUSATIVE):',
               ', '.join(sorted(POLITICS_UNKNOWN_ENTRIES)))
+    if AGRO_UNKNOWN_CROPS:
+        print('  культуры без перевода (пополните AGRO_CROP_NAMES):',
+              ', '.join(sorted(AGRO_UNKNOWN_CROPS)))
     print(f'  график роста ВВП: {gdp_written}')
     print(f'  структура ВВП: {treemap_written} '
           f'(с данными: {treemap_with_data})')

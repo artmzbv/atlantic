@@ -89,6 +89,9 @@ const applyChart = (chart, replacement) => {
       ...chart,
       valNumFmt: replacement.valNumFmt ?? chart.valNumFmt,
       valUnit: replacement.valUnit ?? chart.valUnit,
+      // максимум шкалы страна тоже может задать сама: у сельского
+      // хозяйства шаблонная ось зафиксирована под цифры Мадагаскара
+      valMax: replacement.valMax ?? chart.valMax,
       valCeiling: replacement.valCeiling ?? chart.valCeiling,
       valHeadroom: replacement.valHeadroom ?? chart.valHeadroom,
       labelNumFmt: replacement.labelNumFmt ?? chart.labelNumFmt,
@@ -118,6 +121,9 @@ const applyChart = (chart, replacement) => {
     valNumFmt: replacement.valNumFmt ?? chart.valNumFmt,
     // шаг оси страна задаёт вместе с данными: суммы у стран разного порядка
     valUnit: replacement.valUnit ?? chart.valUnit,
+    // максимум шкалы — тоже: у сельского хозяйства шаблонная ось
+    // зафиксирована под цифры Мадагаскара
+    valMax: replacement.valMax ?? chart.valMax,
     // потолок шкалы и длина меток мест — по ним считается запас справа
     valCeiling: replacement.valCeiling ?? chart.valCeiling,
     valHeadroom: replacement.valHeadroom ?? chart.valHeadroom,

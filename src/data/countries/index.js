@@ -28,6 +28,9 @@ export const COUNTRIES = list.map((country) => {
     // снятые с листа (см. content.js)
     boxes: content?.boxes || {},
     hidden: content?.hidden || [],
+    // значения строк таблиц карточек проектов (колонка названий строк
+    // остаётся шаблонной разметкой)
+    tables: content?.tables || {},
     data: { ...country, ...(content?.data || {}) },
     // лист без контента показывается каркасом, и об этом честно сообщается
     hasContent: isFilled(content),

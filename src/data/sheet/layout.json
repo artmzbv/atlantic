@@ -9419,7 +9419,7 @@
      "box": [
       55.75,
       1272.68,
-      169.41,
+      192.25,
       22.62
      ],
      "kind": "text",
@@ -9431,6 +9431,26 @@
         "runs": [
          {
           "t": "Топ-4 культуры, 2023 г.",
+          "sz": 10.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": ",",
+          "sz": 10.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": " млн тонн",
           "sz": 10.67,
           "b": false,
           "i": false,
@@ -9455,14 +9475,15 @@
        4.8
       ],
       "wrap": true
-     }
+     },
+     "structural": true
     },
     {
      "id": "p1-TextBox 3651",
      "name": "TextBox 3651",
      "box": [
-      49.58,
-      1471.82,
+      50.54,
+      1475.24,
       85.27,
       19.39
      ],
@@ -10982,9 +11003,9 @@
      "name": "TextBox 35",
      "box": [
       46.5,
-      808.31,
+      810.9,
       451.1,
-      43.62
+      38.78
      ],
      "kind": "text",
      "geom": "rect",
@@ -10995,7 +11016,7 @@
         "runs": [
          {
           "t": "Прим: Въездные туристические прибытия включают отдых, посещение родственников, шопинг и деловые поездки, но исключают трудовую миграцию.",
-          "sz": 9.33,
+          "sz": 8.0,
           "b": false,
           "i": true,
           "u": false,
@@ -11015,7 +11036,7 @@
         "runs": [
          {
           "t": "Источник:",
-          "sz": 9.33,
+          "sz": 8.0,
           "b": false,
           "i": true,
           "u": false,
@@ -11025,7 +11046,7 @@
          },
          {
           "t": " World Travel & Tourism Council ",
-          "sz": 9.33,
+          "sz": 8.0,
           "b": false,
           "i": true,
           "u": false,
@@ -12323,8 +12344,8 @@
      "box": [
       380.06,
       1508.31,
-      135.23,
-      21.0
+      108.94,
+      19.39
      ],
      "kind": "text",
      "geom": "rect",
@@ -12334,8 +12355,18 @@
         "align": "left",
         "runs": [
          {
-          "t": "Источник: ",
-          "sz": 9.33,
+          "t": "Источник",
+          "sz": 8.0,
+          "b": false,
+          "i": true,
+          "u": false,
+          "color": "#595959",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": ": ",
+          "sz": 8.0,
           "b": false,
           "i": true,
           "u": false,
@@ -12345,7 +12376,7 @@
          },
          {
           "t": "Comtrade",
-          "sz": 9.33,
+          "sz": 8.0,
           "b": false,
           "i": true,
           "u": false,
@@ -12454,7 +12485,7 @@
           "spc": null
          },
          {
-          "t": "ООН. ",
+          "t": "ООН",
           "sz": 8.0,
           "b": false,
           "i": true,
@@ -12464,7 +12495,27 @@
           "spc": null
          },
          {
-          "t": "World Population Prospects",
+          "t": ". ",
+          "sz": 8.0,
+          "b": false,
+          "i": true,
+          "u": false,
+          "color": "#595959",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "World Population ",
+          "sz": 8.0,
+          "b": false,
+          "i": true,
+          "u": false,
+          "color": "#595959",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "Prospects",
           "sz": 8.0,
           "b": false,
           "i": true,
@@ -12913,7 +12964,7 @@
      "id": "p2-TextBox 62",
      "name": "TextBox 62",
      "box": [
-      536.1,
+      530.1,
       828.66,
       154.73,
       21.0
@@ -12927,7 +12978,7 @@
         "runs": [
          {
           "t": "Источник",
-          "sz": 9.33,
+          "sz": 8.0,
           "b": false,
           "i": true,
           "u": false,
@@ -12937,7 +12988,7 @@
          },
          {
           "t": ":",
-          "sz": 9.33,
+          "sz": 8.0,
           "b": false,
           "i": true,
           "u": false,
@@ -12947,7 +12998,7 @@
          },
          {
           "t": " расчеты ТРИМ",
-          "sz": 9.33,
+          "sz": 8.0,
           "b": false,
           "i": true,
           "u": false,

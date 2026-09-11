@@ -39,11 +39,6 @@
     "г."
    ]
   ],
-  "p1-TextBox 3651": [
-   [
-    ""
-   ]
-  ],
   "p1-TextBox 3692": [
    [
     {
@@ -813,6 +808,41 @@
   "p1-TextBox 3709": [
    [
     "Остальные"
+   ]
+  ],
+  "p2-TextBox 3504": [
+   [
+    ""
+   ],
+   [
+    ""
+   ],
+   [
+    ""
+   ]
+  ],
+  "p1-TextBox 3655": [
+   [
+    ""
+   ],
+   [
+    ""
+   ],
+   [
+    ""
+   ],
+   [
+    ""
+   ]
+  ],
+  "p2-TextBox 67": [
+   [
+    ""
+   ]
+  ],
+  "p2-TextBox 111": [
+   [
+    ""
    ]
   ],
   "p1-TextBox 11": [
@@ -2007,6 +2037,75 @@
    "series": [
     {
      "values": [
+      null,
+      8.9,
+      null,
+      0.8,
+      null,
+      null,
+      null,
+      2.2,
+      null,
+      6.0
+     ],
+     "labels": {
+      "points": {
+       "3": {
+        "delete": true
+       }
+      }
+     },
+     "name": "Потребление и др.",
+     "color": "#112C3F"
+    },
+    {
+     "values": [
+      null,
+      3.8,
+      null,
+      1.4,
+      null,
+      2.6,
+      null,
+      2.4,
+      null,
+      0.5
+     ],
+     "labels": {
+      "points": {
+       "9": {
+        "delete": true
+       }
+      }
+     },
+     "name": "Переработка ",
+     "color": "#4190CB"
+    },
+    {
+     "values": [
+      null,
+      0.5,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "labels": {
+      "points": {
+       "1": {
+        "delete": true
+       }
+      }
+     },
+     "name": "Экспорт",
+     "color": "#C0DAEE"
+    },
+    {
+     "values": [
       12.6,
       null,
       2.2,
@@ -2017,7 +2116,9 @@
       null,
       6.5,
       null
-     ]
+     ],
+     "name": "Производство",
+     "color": "#808080"
     },
     {
      "values": [
@@ -2041,7 +2142,9 @@
         "delete": true
        }
       }
-     }
+     },
+     "name": "Изменение запасов",
+     "color": "#BFBFBF"
     },
     {
      "values": [
@@ -2062,70 +2165,9 @@
         "delete": true
        }
       }
-     }
-    },
-    {
-     "values": [
-      null,
-      8.9,
-      null,
-      0.8,
-      null,
-      null,
-      null,
-      2.2,
-      null,
-      6.0
-     ],
-     "labels": {
-      "points": {
-       "3": {
-        "delete": true
-       }
-      }
-     }
-    },
-    {
-     "values": [
-      null,
-      3.8,
-      null,
-      1.4,
-      null,
-      2.6,
-      null,
-      2.4,
-      null,
-      0.5
-     ],
-     "labels": {
-      "points": {
-       "9": {
-        "delete": true
-       }
-      }
-     }
-    },
-    {
-     "values": [
-      null,
-      0.5,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null
-     ],
-     "labels": {
-      "points": {
-       "1": {
-        "delete": true
-       }
-      }
-     }
+     },
+     "name": "Импорт",
+     "color": "#D9D9D9"
     }
    ],
    "valUnit": 5,
@@ -2133,5 +2175,6 @@
   }
  },
  "boxes": {},
- "hidden": []
+ "hidden": [],
+ "tables": {}
 }

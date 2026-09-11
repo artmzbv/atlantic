@@ -234,23 +234,6 @@ test('exports the resources chart with country commodities and ranks', async () 
 
 test('exports the country treemap hierarchy, labels, colors and workbook', async () => {
   const source = fs.readFileSync(path.join(process.cwd(), 'public', 'sheet', 'template.pptx'));
-  const sourceZip = await JSZip.loadAsync(source);
-  const sourceSlide = xml(await sourceZip.file('ppt/slides/slide1.xml').async('string'));
-  const sourceChartName = Array.from(sourceSlide.getElementsByTagNameNS(P, 'cNvPr'))
-    .find((node) => node.getAttribute('name') === 'Диаграмма 36');
-  let sourceChartFrame = sourceChartName;
-  while (sourceChartFrame && sourceChartFrame.localName !== 'graphicFrame') {
-    sourceChartFrame = sourceChartFrame.parentNode;
-  }
-  const sourceTransform = sourceChartFrame.getElementsByTagNameNS(P, 'xfrm')[0];
-  const sourceOffset = sourceTransform.getElementsByTagNameNS(A, 'off')[0];
-  const sourceExtent = sourceTransform.getElementsByTagNameNS(A, 'ext')[0];
-  const chartBox = {
-    x: Number(sourceOffset.getAttribute('x')),
-    y: Number(sourceOffset.getAttribute('y')),
-    w: Number(sourceExtent.getAttribute('cx')),
-    h: Number(sourceExtent.getAttribute('cy')),
-  };
   global.fetch = jest.fn(async () => ({
     ok: true,
     arrayBuffer: async () => Uint8Array.from(source),
@@ -316,58 +299,15 @@ test('exports the country treemap hierarchy, labels, colors and workbook', async
   expect(slide).toContain('Источник: Африканский банк развития');
 
   const slideXml = xml(slide);
+  // структура ВВП остаётся нативным treemap PowerPoint: выгрузка больше
+  // не рисует плитки фигурами, рамка диаграммы остаётся на слайде,
+  // а данные заменены в chartEx (проверено выше)
   const generatedShapes = Array.from(slideXml.getElementsByTagNameNS(P, 'sp'))
     .filter((shape) => shape.getElementsByTagNameNS(P, 'cNvPr')[0]
       ?.getAttribute('name')?.startsWith('DashboardTreemap'));
-  const generatedCells = generatedShapes.filter((shape) => shape
-    .getElementsByTagNameNS(P, 'cNvPr')[0].getAttribute('name')
-    .startsWith('DashboardTreemap Cell'));
-  const generatedLabels = generatedShapes.filter((shape) => shape
-    .getElementsByTagNameNS(P, 'cNvPr')[0].getAttribute('name')
-    .startsWith('DashboardTreemap Label'));
-  const generatedGroups = generatedShapes.filter((shape) => shape
-    .getElementsByTagNameNS(P, 'cNvPr')[0].getAttribute('name')
-    .startsWith('DashboardTreemap Group'));
-  const expectedLayout = layoutTreemap(
-    treemap.nodes,
-    chartBox.w / EMU_PER_PX,
-    chartBox.h / EMU_PER_PX
-  );
-  expect(generatedCells).toHaveLength(expectedLayout.cells.length);
-  expect(generatedLabels).toHaveLength(
-    expectedLayout.cells.filter((cell) => treemapCellPresentation(cell).lines.length).length
-  );
-  expect(generatedGroups).toHaveLength(
-    expectedLayout.groups.filter((group) => group.headerHeight > 0).length
-  );
-  expect(slide).not.toContain('name="Диаграмма 36"');
+  expect(generatedShapes).toHaveLength(0);
+  expect(slide).toContain('name="Диаграмма 36"');
 
-  generatedCells.forEach((shape, index) => {
-    const expected = expectedLayout.cells[index];
-    const transform = shape.getElementsByTagNameNS(A, 'xfrm')[0];
-    const offset = transform.getElementsByTagNameNS(A, 'off')[0];
-    const extent = transform.getElementsByTagNameNS(A, 'ext')[0];
-    expect(Number(offset.getAttribute('x'))).toBe(
-      Math.round(chartBox.x + expected.rect.x * EMU_PER_PX)
-    );
-    expect(Number(offset.getAttribute('y'))).toBe(
-      Math.round(chartBox.y + expected.rect.y * EMU_PER_PX)
-    );
-    expect(Number(extent.getAttribute('cx'))).toBe(
-      Math.max(Math.round(expected.rect.w * EMU_PER_PX), 1)
-    );
-    expect(Number(extent.getAttribute('cy'))).toBe(
-      Math.max(Math.round(expected.rect.h * EMU_PER_PX), 1)
-    );
-    const fill = shape.getElementsByTagNameNS(A, 'srgbClr')[0].getAttribute('val');
-    expect(`#${fill}`).toBe(expected.color || '#80B5DC');
-  });
-
-  generatedLabels.forEach((shape) => {
-    const run = shape.getElementsByTagNameNS(A, 'rPr')[0];
-    expect(run.getAttribute('b')).toBe('0');
-    expect(run.getElementsByTagNameNS(A, 'srgbClr')[0].getAttribute('val')).toBe('FFFFFF');
-  });
   const sourceRun = Array.from(slideXml.getElementsByTagNameNS(A, 'r'))
     .find((run) => run.getElementsByTagNameNS(A, 't')[0]?.textContent
       === 'Источник: Африканский банк развития');
@@ -480,11 +420,9 @@ test('exports energy tiles and the two-column sector note with a link', async ()
       ?.getAttribute('name') === 'TextBox 3696');
   expect(shapeText(xml(slide), 'TextBox 3696'))
     .toBe(kenya.text['p1-TextBox 3696'][0].map((run) => run.t).join(''));
-  // бывшая средняя колонка пустеет; пустую фигуру экспорт может убрать
-  const parked = Array.from(xml(slide).getElementsByTagNameNS(P, 'sp'))
-    .find((node) => node.getElementsByTagNameNS(P, 'cNvPr')[0]
-      ?.getAttribute('name') === 'TextBox 3651');
-  expect(parked ? shapeText(xml(slide), 'TextBox 3651').trim() : '').toBe('');
+  // имя TextBox 3651 теперь носит подпись «Источник: FAO» в сельском
+  // хозяйстве — она структурная и остаётся шаблонной у всех стран
+  expect(shapeText(xml(slide), 'TextBox 3651')).toBe('Источник: FAO');
 
   const linkRun = Array.from(note.getElementsByTagNameNS(A, 'r'))
     .find((run) => run.getElementsByTagNameNS(A, 'hlinkClick').length);

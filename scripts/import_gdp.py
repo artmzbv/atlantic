@@ -772,9 +772,11 @@ ENERGY_RANK_TOTAL = 54
 # правой колонке. Ссылка el_text_link — на первом глаголе, как в тезисах
 # роста.
 ENERGY_TEXT_ID = 'p1-TextBox 3696'
-# Бывшая средняя колонка: автор сдвинул её за правый край листа,
-# блок пустеет, чтобы у кромки не торчал срез шаблонного текста.
-ENERGY_TEXT2_ID = 'p1-TextBox 3651'
+# Бывшую среднюю колонку (TextBox 3651) автор удалил из шаблона, и её имя
+# PowerPoint отдал подписи «Источник: FAO» в сельском хозяйстве. Прежние
+# импорты писали в этот id пустоту — след вычищается в основном проходе,
+# иначе он затирал бы источник у всех стран.
+ENERGY_PARKED_ID = 'p1-TextBox 3651'
 # Заголовок блока: два главных источника генерации из данных страны.
 GENERATION_TITLE_ID = 'p1-TextBox 126'
 GENERATION_TITLE_NAMES = {
@@ -2780,6 +2782,26 @@ def build_digital_extra(record, runs):
     return text
 
 
+_AGRO_TEMPLATE_SERIES = None
+
+
+def _agro_template_series():
+    """Имена и цвета рядов агро-диаграммы из шаблона, в его порядке."""
+    global _AGRO_TEMPLATE_SERIES
+    if _AGRO_TEMPLATE_SERIES is None:
+        with open(LAYOUT, encoding='utf-8') as f:
+            layout = json.load(f)
+        for sheet in layout['sheets']:
+            for el in sheet['elements']:
+                if el['id'] == AGRO_CHART_ID:
+                    _AGRO_TEMPLATE_SERIES = [
+                        (item.get('name'), item.get('color'))
+                        for item in (el.get('chart') or {}).get('series')
+                        or []
+                    ]
+    return _AGRO_TEMPLATE_SERIES or []
+
+
 def _agro_num(record, column):
     raw = record.get(column)
     try:
@@ -2865,13 +2887,30 @@ def build_agro(record):
             item['labels'] = {'points': deletes}
         return item
 
+    # Ряды использования идут первыми: верхняя строка легенды соответствует
+    # верхней полосе пары («Использование»), нижняя — нижней. В шаблоне
+    # порядок обратный, поэтому тройки имён и цветов переставляются:
+    # шаблон остаётся источником и того и другого, а стекинг внутри полос
+    # не меняется — у чужих категорий ряды пустые.
+    template_series = _agro_template_series()
+    order = ('rest', 'proc', 'exp', 'prod', 'stock', 'imp')
+    swap = [3, 4, 5, 0, 1, 2]
+    chart_series = []
+    for index, key in enumerate(order):
+        item = with_labels(series[key])
+        if len(template_series) == len(order):
+            name, color = template_series[swap[index]]
+            item['name'] = name
+            if color:
+                item['color'] = color
+        chart_series.append(item)
+
     chart = {
         'categories': ['Ресурсы', 'Использование'] * AGRO_PAIRS,
         # полосы рисуются точными значениями (один знак), а подписи —
         # целыми: десятые в маленьком блоке только шумят
         'labelNumFmt': '0',
-        'series': [with_labels(series[key]) for key in
-                   ('prod', 'stock', 'imp', 'rest', 'proc', 'exp')],
+        'series': chart_series,
     }
     # шкала по данным страны, как у ресурсов
     top = max(row['thr'] for row in rows)
@@ -2892,14 +2931,14 @@ def build_energy_text(record, box):
     """
     raw = record.get('el_text')
     if is_missing(raw):
-        return {ENERGY_TEXT_ID: [['']], ENERGY_TEXT2_ID: [['']]}
+        return {ENERGY_TEXT_ID: [['']]}
 
     parts = [part.strip() for part in str(raw).split(chr(10)) if part.strip()]
     size = energy_font_size(parts, box)
     paragraphs = [style_runs(
         linked_first_verb(parts[0], record.get('el_text_link')), size
     )] + [style_runs([part], size) for part in parts[1:]]
-    return {ENERGY_TEXT_ID: paragraphs, ENERGY_TEXT2_ID: [['']]}
+    return {ENERGY_TEXT_ID: paragraphs}
 
 
 def build_growth_bullets(record):
@@ -3211,26 +3250,284 @@ def template_series_names(chart_id):
     return []
 
 
-def project_title_stubs():
-    """Названия карточек листа «Сотрудничество с Россией» без проекта:
-    у страны без своих проектов остаётся только нумерация «Проект N.» —
-    она разметка, как и колонка названий строк в таблицах."""
-    with open(LAYOUT, encoding='utf-8') as f:
-        layout = json.load(f)
-    stubs = {}
-    for sheet in layout['sheets']:
-        for el in sheet['elements']:
-            if not el['id'].startswith('p3-') or el.get('kind') != 'text':
-                continue
-            text = ''.join(
-                run.get('t', '')
-                for paragraph in (el.get('text') or {}).get('paragraphs') or []
-                for run in paragraph.get('runs') or []
-            )
-            match = re.match(r'\s*(Проект\s*\d+)\s*\.', text)
-            if match:
-                stubs[el['id']] = [[f'{match.group(1)}.']]
-    return stubs
+# Заголовки карточек листа «Сотрудничество с Россией», сверху вниз:
+# сначала левая колонка, потом правая — как нумерует шаблон. Рядом — их
+# таблицы деталей (шесть строк: потребность, проект, статус, российская
+# сторона, заказчик, горизонт).
+PROJECT_TITLE_IDS = [
+    'p3-TextBox 37', 'p3-TextBox 38', 'p3-TextBox 39',
+    'p3-TextBox 40', 'p3-TextBox 41', 'p3-TextBox 42',
+]
+PROJECT_TABLE_IDS = [
+    'p3-Таблица 4', 'p3-Таблица 6', 'p3-Таблица 9',
+    'p3-Таблица 10', 'p3-Таблица 32', 'p3-Таблица 34',
+]
+PROJECT_TABLE_ROWS = 6
+
+# Комментарии блока «Продовольствие и вода»: food_comment — под графиком
+# калорийности (p2-TextBox 67), water_comment — под графиком доступа
+# к воде (p2-TextBox 111). Кегль ужимается под рамку при длинном тексте.
+FOOD_COMMENT_ID = 'p2-TextBox 67'
+WATER_COMMENT_ID = 'p2-TextBox 111'
+FOOD_COMMENT_FONT = 12.0
+
+
+def build_food_comments(record, food_box, water_box):
+    text = {}
+    for ident, column, box in (
+        (FOOD_COMMENT_ID, 'food_comment', food_box),
+        (WATER_COMMENT_ID, 'water_comment', water_box),
+    ):
+        value = _project_value(record, column)
+        if not value:
+            text[ident] = [['']]
+            continue
+        size = min(FOOD_COMMENT_FONT, energy_font_size([value], box))
+        text[ident] = [style_runs([value], size)]
+    return text
+
+
+# Список «Проекты России в …» на втором листе: заголовок с названием
+# страны в предложном падеже и буллиты из pr_ru_N со ссылкой на первом
+# глаголе. Субъект до глагола набирается жирным, как в шаблоне.
+RU_PROJECTS_ID = 'p2-TextBox 3504'
+RU_PROJECTS_FONT = 12.0
+COUNTRY_IN = {
+    'DZA': 'в Алжире', 'AGO': 'в Анголе', 'BEN': 'в Бенине',
+    'BWA': 'в Ботсване', 'BFA': 'в Буркина-Фасо', 'BDI': 'в Бурунди',
+    'CPV': 'в Кабо-Верде', 'CMR': 'в Камеруне', 'CAF': 'в ЦАР',
+    'TCD': 'в Чаде', 'COM': 'на Коморах', 'COD': 'в ДР Конго',
+    'COG': 'в Республике Конго', 'CIV': 'в Кот-д’Ивуаре',
+    'DJI': 'в Джибути', 'EGY': 'в Египте',
+    'GNQ': 'в Экваториальной Гвинее', 'ERI': 'в Эритрее',
+    'SWZ': 'в Эсватини', 'ETH': 'в Эфиопии', 'GAB': 'в Габоне',
+    'GMB': 'в Гамбии', 'GHA': 'в Гане', 'GIN': 'в Гвинее',
+    'GNB': 'в Гвинее-Бисау', 'KEN': 'в Кении', 'LSO': 'в Лесото',
+    'LBR': 'в Либерии', 'LBY': 'в Ливии', 'MDG': 'в Мадагаскаре',
+    'MWI': 'в Малави', 'MLI': 'в Мали', 'MRT': 'в Мавритании',
+    'MUS': 'на Маврикии', 'MAR': 'в Марокко', 'MOZ': 'в Мозамбике',
+    'NAM': 'в Намибии', 'NER': 'в Нигере', 'NGA': 'в Нигерии',
+    'RWA': 'в Руанде', 'SEN': 'в Сенегале',
+    'SYC': 'на Сейшельских Островах', 'SLE': 'в Сьерра-Леоне',
+    'SOM': 'в Сомали', 'ZAF': 'в ЮАР', 'SSD': 'в Южном Судане',
+    'SDN': 'в Судане', 'STP': 'в Сан-Томе и Принсипи',
+    'TZA': 'в Танзании', 'TGO': 'в Того', 'TUN': 'в Тунисе',
+    'UGA': 'в Уганде', 'ZMB': 'в Замбии', 'ZWE': 'в Зимбабве',
+}
+
+
+def _project_value(record, column):
+    raw = record.get(column)
+    value = '' if is_missing(raw) else str(raw).strip()
+    return '' if value in ('0', '0.0', '-', '—') else value
+
+
+_PROJECT_GEOMETRY = None
+
+
+def project_geometry():
+    """Шаблонные рамки карточек листа 3 и ширины колонок их таблиц —
+    по ним считается перестановка карточек, когда проектов меньше шести."""
+    global _PROJECT_GEOMETRY
+    if _PROJECT_GEOMETRY is None:
+        with open(LAYOUT, encoding='utf-8') as f:
+            layout = json.load(f)
+        titles, tables, cols = {}, {}, {}
+        for sheet in layout['sheets']:
+            for el in sheet['elements']:
+                if el['id'] in PROJECT_TITLE_IDS:
+                    titles[el['id']] = el['box']
+                if el['id'] in PROJECT_TABLE_IDS:
+                    tables[el['id']] = el['box']
+                    cols[el['id']] = (el.get('table') or {}).get('cols') or []
+        _PROJECT_GEOMETRY = {'titles': titles, 'tables': tables, 'cols': cols}
+    return _PROJECT_GEOMETRY
+
+
+def build_projects(record):
+    """Карточки «Сотрудничество с Россией» из колонок pr_N_*: заголовок
+    целиком из pr_N_title, шесть строк таблицы — из pr_N_block_1..6
+    (колонка названий строк остаётся шаблонной разметкой).
+
+    Возвращает (тексты, таблицы, рамки, скрытые блоки). Когда проектов
+    меньше шести, пустые карточки снимаются с листа; одна-три карточки
+    расставляются во всю ширину листа (таблица растягивается второй
+    колонкой), четыре-пять — занимают первые шаблонные слоты сетки.
+    Без единого проекта лист остаётся каркасом-заглушкой."""
+    geometry = project_geometry()
+    text = {}
+    tables = {}
+    boxes = {}
+    hidden = []
+
+    cards = []
+    for index, (title_id, table_id) in enumerate(
+            zip(PROJECT_TITLE_IDS, PROJECT_TABLE_IDS), start=1):
+        title = _project_value(record, f'pr_{index}_title')
+        blocks = [
+            _project_value(record, f'pr_{index}_block_{block}')
+            for block in range(1, PROJECT_TABLE_ROWS + 1)
+        ]
+        cards.append((index, title_id, table_id, title, blocks))
+        text[title_id] = [[title]] if title else [[f'Проект {index}.']]
+
+    filled = [card for card in cards if card[3] or any(card[4])]
+    count = len(filled)
+
+    if count in (0, len(cards)):
+        # каркас-заглушка или полный лист — раскладка шаблонная
+        for _, _, table_id, _, blocks in filled:
+            tables[table_id] = {'values': blocks}
+        return text, tables, boxes, hidden
+
+    for _, title_id, table_id, _, _ in cards:
+        if (title_id, table_id) not in [(c[1], c[2]) for c in filled]:
+            hidden.append(title_id)
+            hidden.append(table_id)
+
+    title_boxes = geometry['titles']
+    table_boxes = geometry['tables']
+    if count <= 3:
+        # во всю ширину листа: крайние рамки шаблонной сетки задают поля
+        left_title = min(box[0] for box in title_boxes.values())
+        right_title = max(box[0] + box[2] for box in title_boxes.values())
+        left_table = min(box[0] for box in table_boxes.values())
+        right_table = max(box[0] + box[2] for box in table_boxes.values())
+        top = min(box[1] for box in title_boxes.values())
+        bottom = max(box[1] + box[3] for box in table_boxes.values())
+        first_title = title_boxes[PROJECT_TITLE_IDS[0]]
+        first_table = table_boxes[PROJECT_TABLE_IDS[0]]
+        gap = first_table[1] - first_title[1]
+        slot = (bottom - top) / count
+        for position, (_, title_id, table_id, _, blocks) in enumerate(filled):
+            y = top + position * slot
+            boxes[title_id] = [
+                left_title, y, right_title - left_title, first_title[3],
+            ]
+            boxes[table_id] = [
+                left_table, y + gap, right_table - left_table,
+                max(slot - gap - 12, 60),
+            ]
+            label = (geometry['cols'].get(table_id) or [153.6])[0]
+            tables[table_id] = {
+                'values': blocks,
+                'cols': [label, right_table - left_table - label],
+            }
+    else:
+        # четыре-пять карточек — первые слоты шаблонной сетки
+        for position, (_, title_id, table_id, _, blocks) in enumerate(filled):
+            slot_title = PROJECT_TITLE_IDS[position]
+            slot_table = PROJECT_TABLE_IDS[position]
+            boxes[title_id] = list(title_boxes[slot_title])
+            boxes[table_id] = list(table_boxes[slot_table])
+            tables[table_id] = {'values': blocks}
+    return text, tables, boxes, hidden
+
+
+# Ключевые инвестпроекты в блоке «Ресурсы» (лист 1): абзацы из inv_pr_N,
+# ссылка inv_pr_N_link — на первом глаголе, как в тезисах роста. Стиль
+# простой (без жирного субъекта), кегль ужимается под рамку блока при
+# длинном списке; заголовок «Ключевые инвестпроекты» — разметка.
+INVEST_PROJECTS_ID = 'p1-TextBox 3655'
+INVEST_PROJECTS_FONT = 12.0
+
+_TEMPLATE_PARAGRAPH_COUNTS = None
+
+
+def _template_paragraph_count(ident):
+    """Число абзацев элемента в шаблоне: списки проектов добиваются
+    пустыми абзацами до него, иначе лишние шаблонные абзацы Мадагаскара
+    оставались бы под подставленным текстом."""
+    global _TEMPLATE_PARAGRAPH_COUNTS
+    if _TEMPLATE_PARAGRAPH_COUNTS is None:
+        with open(LAYOUT, encoding='utf-8') as f:
+            layout = json.load(f)
+        _TEMPLATE_PARAGRAPH_COUNTS = {}
+        for sheet in layout['sheets']:
+            for el in sheet['elements']:
+                _TEMPLATE_PARAGRAPH_COUNTS[el['id']] = len(
+                    (el.get('text') or {}).get('paragraphs') or []
+                )
+    return _TEMPLATE_PARAGRAPH_COUNTS.get(ident, 0)
+
+
+def _pad_paragraphs(ident, paragraphs):
+    while len(paragraphs) < _template_paragraph_count(ident):
+        paragraphs.append([''])
+    return paragraphs
+
+
+def build_invest_projects(record, box):
+    """Список инвестпроектов страны в блоке «Ресурсы»."""
+    items = []
+    for index in range(1, 6):
+        value = _project_value(record, f'inv_pr_{index}')
+        if not value:
+            continue
+        href = record.get(f'inv_pr_{index}_link')
+        href = '' if is_missing(href) else str(href).strip()
+        items.append((value, href))
+    if not items:
+        return {INVEST_PROJECTS_ID: _pad_paragraphs(INVEST_PROJECTS_ID, [['']])}
+
+    # стиль прогонов задаётся явно: в шаблоне ссылки расставлены руками
+    # по разным словам, и их подчёркивание наследовалось бы текстом
+    plain = {'u': False, 'color': '#000000'}
+    size = min(INVEST_PROJECTS_FONT, energy_font_size(
+        [value for value, _ in items], box
+    ))
+    paragraphs = []
+    for value, href in items:
+        # перенос строки внутри ячейки — отдельный абзац; ссылка ставится
+        # на первый глагол первой строки
+        for line_index, line in enumerate(
+                part.strip() for part in value.split('\n') if part.strip()):
+            parts = [line]
+            if line_index == 0 \
+                    and href.lower().startswith(('http://', 'https://')):
+                parts = linked_first_verb(line, href)
+            if len(parts) == 3:
+                before, verb, after = parts
+                parts = ([{'t': before, **plain}] if before else []) \
+                    + [verb, {'t': after, **plain}]
+            else:
+                parts = [{'t': parts[0], **plain}]
+            paragraphs.append(style_runs(parts, size))
+    return {INVEST_PROJECTS_ID: _pad_paragraphs(INVEST_PROJECTS_ID, paragraphs)}
+
+
+def build_ru_projects(record, code, box):
+    """Список «Проекты России в …» на втором листе."""
+    items = []
+    for index in range(1, 6):
+        value = _project_value(record, f'pr_ru_{index}')
+        if not value:
+            continue
+        href = record.get(f'pr_ru_{index}_link')
+        href = '' if is_missing(href) else str(href).strip()
+        items.append((value, href))
+    if not items:
+        return {RU_PROJECTS_ID: _pad_paragraphs(RU_PROJECTS_ID, [['']])}
+
+    title = f'Проекты России {COUNTRY_IN.get(code, "в стране")}:'
+    size = min(RU_PROJECTS_FONT, energy_font_size(
+        [title] + [value for value, _ in items], box
+    ))
+    # стиль прогонов задаётся явно: в шаблоне ссылка растянута на весь
+    # абзац, и унаследованное подчёркивание расползалось за глагол
+    plain = {'u': False, 'color': '#000000'}
+    paragraphs = [style_runs([title], size)]
+    for value, href in items:
+        parts = linked_first_verb(value, href) \
+            if href.lower().startswith(('http://', 'https://')) else [value]
+        if len(parts) == 3:
+            before, verb, after = parts
+            parts = ([{'t': before, 'b': True, **plain}] if before else []) \
+                + [verb, {'t': after, **plain}]
+        else:
+            parts = [{'t': parts[0], **plain}]
+        paragraphs.append(style_runs(parts, size))
+    return {RU_PROJECTS_ID: _pad_paragraphs(RU_PROJECTS_ID, paragraphs)}
 
 
 def chart_series_palette(chart_id):
@@ -3516,10 +3813,14 @@ def main():
     table = read_table()
     runs = first_paragraph_runs()
     energy_box = element_box(ENERGY_TEXT_ID) or [0, 0, 251.4, 213.3]
+    ru_projects_box = element_box(RU_PROJECTS_ID) or [0, 0, 294.1, 124.9]
+    invest_projects_box = element_box(INVEST_PROJECTS_ID) \
+        or [0, 0, 392.5, 223.0]
+    food_comment_box = element_box(FOOD_COMMENT_ID) or [0, 0, 278.7, 96.9]
+    water_comment_box = element_box(WATER_COMMENT_ID) or [0, 0, 231.4, 82.4]
     generation_colors = chart_series_colors(GENERATION_CHART_ID)
     rail_usage_palette = chart_series_palette(RAIL_USAGE_CHART_ID)
     rail_status_palette = chart_series_palette(RAIL_STATUS_CHART_ID)
-    project_titles = project_title_stubs()
     investors_untranslated = set()
     # у графиков торговли своё число рядов: экспорт в шаблоне на один ряд
     # короче импорта, и лишний партнёр уходит в «Прочие»
@@ -3616,16 +3917,39 @@ def main():
         content.setdefault('boxes', {}).pop(RAIL_NOTE_ID, None)
         text.update(rail_text)
         charts.update(rail_charts)
-        # лист 3: у страны без своих проектов названия карточек — «Проект N.»
-        if country['code'] != TEMPLATE_COUNTRY:
-            for ident, stub in project_titles.items():
-                text.setdefault(ident, stub)
+        # лист 3: карточки проектов — из базы (pr_N_title и pr_N_block_*),
+        # у всех стран, включая страну шаблона; без проекта — «Проект N.»
+        # с пустой таблицей. Таблицы и рамки собираются с нуля каждый
+        # импорт: следы прежней перестановки карточек вычищаются.
+        project_text, project_tables, project_boxes, project_hidden = \
+            build_projects(record or {})
+        text.update(project_text)
+        content['tables'] = project_tables
+        for ident in PROJECT_TITLE_IDS + PROJECT_TABLE_IDS:
+            content.setdefault('boxes', {}).pop(ident, None)
+        content['boxes'].update(project_boxes)
+        # лист 2: список «Проекты России в …» из pr_ru_N со ссылками
+        text.update(build_ru_projects(
+            record or {}, country['code'], ru_projects_box
+        ))
+        # лист 1: «Ключевые инвестпроекты» в блоке «Ресурсы» из inv_pr_N
+        text.update(build_invest_projects(record or {}, invest_projects_box))
+        # лист 2: комментарии под графиками еды и воды
+        text.update(build_food_comments(
+            record or {}, food_comment_box, water_comment_box
+        ))
         # рамки и скрытые блоки — переопределения разметки из данных страны
         content.setdefault('boxes', {}).update(rail_boxes)
         # список скрытых блоков собирается импортом с нуля: устаревшие
         # записи из прежних прогонов не переживают перегенерацию
-        content['hidden'] = sorted(set(rail_hidden) | set(HIDDEN_EVERYWHERE))
+        content['hidden'] = sorted(
+            set(rail_hidden) | set(HIDDEN_EVERYWHERE) | set(project_hidden)
+        )
         text.update(build_energy_text(record or {}, energy_box))
+        # след бывшей энергетической колонки: её id теперь носит подпись
+        # «Источник: FAO» в сельском хозяйстве, пустота из старых импортов
+        # затирала бы её
+        text.pop(ENERGY_PARKED_ID, None)
         text.pop(GENERATION_TITLE_ID, None)
         text.update(build_generation_title(record or {}))
         text.update(build_growth_bullets(record or {}))

@@ -94,6 +94,9 @@ const PX_PER_FONT_UNIT = 75; // sz="700" в XML — это 9,33 px листа
 // выгрузки: при меньшей оценке шестой партнёр не влезал в легенду.
 const LEGEND_MARKER = 2.2;
 const TREEMAP_SHAPE_PREFIX = 'DashboardTreemap';
+// Поле нативного treemap PowerPoint внутри рамки диаграммы — те же 9,5 px,
+// что подобраны для графика долга. Правило то же в fill_template.py.
+const TREEMAP_SHAPE_INSET = 9.5;
 
 const children = (node, ns, name) =>
   Array.from(node.childNodes).filter(
@@ -299,21 +302,36 @@ const replaceTreemapWithShapes = (graphicFrame, data) => {
   const shapeTree = replaceTarget.parentNode;
   if (!shapeTree || !['spTree', 'grpSp'].includes(shapeTree.localName)) return;
 
-  const origin = {
-    x: Number(offset.getAttribute('x')),
-    y: Number(offset.getAttribute('y')),
-  };
-  const size = {
-    w: Number(extent.getAttribute('cx')),
-    h: Number(extent.getAttribute('cy')),
-  };
+  // Рамка берётся из макета: она эффективная — с учётом сжатия группой,
+  // в которую автор завернул диаграмму. Фигуры кладутся в корень слайда
+  // в абсолютных координатах: группа масштабировала бы их геометрию,
+  // но не кегль текста, и плитки выходили бы вытянутыми.
+  const eff = elementBox(TREEMAP_ID);
+  const origin = eff
+    ? {
+      x: (eff[0] + TREEMAP_SHAPE_INSET) * EMU_PER_PX,
+      y: (eff[1] + TREEMAP_SHAPE_INSET) * EMU_PER_PX,
+    }
+    : {
+      x: Number(offset.getAttribute('x')),
+      y: Number(offset.getAttribute('y')),
+    };
+  const size = eff
+    ? {
+      w: Math.max(eff[2] - 2 * TREEMAP_SHAPE_INSET, 1) * EMU_PER_PX,
+      h: Math.max(eff[3] - 2 * TREEMAP_SHAPE_INSET, 1) * EMU_PER_PX,
+    }
+    : {
+      w: Number(extent.getAttribute('cx')),
+      h: Number(extent.getAttribute('cy')),
+    };
   if (![origin.x, origin.y, size.w, size.h].every(Number.isFinite)) return;
 
-  Array.from(shapeTree.childNodes).forEach((node) => {
-    if (node.nodeType !== 1 || node.localName !== 'sp') return;
+  // прежние фигуры могли лежать и внутри группы — ищем по всему слайду
+  Array.from(doc.getElementsByTagNameNS(NS.p, 'sp')).forEach((node) => {
     const properties = node.getElementsByTagNameNS(NS.p, 'cNvPr')[0];
     if (properties?.getAttribute('name')?.startsWith(TREEMAP_SHAPE_PREFIX)) {
-      shapeTree.removeChild(node);
+      node.parentNode.removeChild(node);
     }
   });
 
@@ -406,7 +424,9 @@ const replaceTreemapWithShapes = (graphicFrame, data) => {
     });
   }
 
-  shapes.forEach((shape) => shapeTree.insertBefore(shape, replaceTarget));
+  // фигуры — в корневой spTree слайда, в абсолютных координатах листа
+  const rootTree = doc.getElementsByTagNameNS(NS.p, 'spTree')[0] || shapeTree;
+  shapes.forEach((shape) => rootTree.appendChild(shape));
   shapeTree.removeChild(replaceTarget);
 };
 
@@ -475,7 +495,14 @@ const setRunStyle = (run, value) => {
     props.setAttribute('dirty', '0');
     run.insertBefore(props, run.firstChild);
   }
-  if (value.u !== undefined) props.setAttribute('u', value.u ? 'sng' : 'none');
+  if (value.u !== undefined) {
+    props.setAttribute('u', value.u ? 'sng' : 'none');
+    if (!value.u) {
+      // явный «без подчёркивания» снимает и шаблонную гиперссылку:
+      // PowerPoint иначе рисует прогон ссылочным цветом с чертой
+      children(props, NS.a, 'hlinkClick').forEach((node) => props.removeChild(node));
+    }
+  }
   if (value.color) {
     children(props, NS.a, 'solidFill').forEach((node) => props.removeChild(node));
     const fill = props.ownerDocument.createElementNS(NS.a, 'a:solidFill');
@@ -1306,7 +1333,70 @@ const setTreemapColors = (series, nodes) => {
   });
 };
 
-const setTreemap = (doc, data) => {
+// Кегль подписей нативного treemap: «в меру маленький» — считается от
+// медианной плитки страны, чтобы подписи помещались и в мелкую мозаику.
+// Слово, которое всё равно не влезло, PowerPoint сам обрезает троеточием
+// (vertOverflow="ellipsis" в txPr подписей). Правило то же в fill_template.py.
+const TREEMAP_LABEL_MIN_FONT = 6.5;
+const TREEMAP_LABEL_MAX_FONT = 8;
+const treemapLabelFont = (nodes, box) => {
+  const values = (nodes || [])
+    .map((node) => Number(node.value))
+    .filter((value) => Number.isFinite(value) && value > 0)
+    .sort((a, b) => a - b);
+  if (!values.length || !box) return null;
+  const total = values.reduce((sum, value) => sum + value, 0);
+  const median = values[Math.floor(values.length / 2)];
+  const side = Math.sqrt((median / total) * box[2] * box[3]);
+  return Math.max(
+    TREEMAP_LABEL_MIN_FONT,
+    Math.min(TREEMAP_LABEL_MAX_FONT, 0.14 * side)
+  );
+};
+
+const setCxLabelFont = (series, size) => {
+  if (!size) return;
+  const doc = series.ownerDocument;
+  const labels = child(series, NS.cx, 'dataLabels');
+  if (!labels) return;
+  let txPr = child(labels, NS.cx, 'txPr');
+  if (!txPr) {
+    // блок оформления по образцу диаграммы долга: перенос по словам
+    // и троеточие, когда слово не помещается в плитку
+    txPr = doc.createElementNS(NS.cx, 'cx:txPr');
+    const bodyPr = doc.createElementNS(NS.a, 'a:bodyPr');
+    bodyPr.setAttribute('vertOverflow', 'ellipsis');
+    bodyPr.setAttribute('horzOverflow', 'overflow');
+    bodyPr.setAttribute('wrap', 'square');
+    bodyPr.setAttribute('anchor', 'ctr');
+    bodyPr.setAttribute('anchorCtr', '1');
+    txPr.appendChild(bodyPr);
+    txPr.appendChild(doc.createElementNS(NS.a, 'a:lstStyle'));
+    const paragraph = doc.createElementNS(NS.a, 'a:p');
+    const paragraphProperties = doc.createElementNS(NS.a, 'a:pPr');
+    paragraphProperties.setAttribute('algn', 'ctr');
+    paragraphProperties.appendChild(doc.createElementNS(NS.a, 'a:defRPr'));
+    paragraph.appendChild(paragraphProperties);
+    // кегль автоподписей PowerPoint берёт из endParaRPr, а не из defRPr —
+    // проверено рендером: defRPr он игнорирует
+    const endRun = doc.createElementNS(NS.a, 'a:endParaRPr');
+    endRun.setAttribute('lang', 'en-US');
+    paragraph.appendChild(endRun);
+    txPr.appendChild(paragraph);
+    const numberFormat = child(labels, NS.cx, 'numFmt');
+    labels.insertBefore(
+      txPr,
+      numberFormat ? numberFormat.nextSibling : labels.firstChild
+    );
+  }
+  const hundredths = String(Math.round(size * 100));
+  ['defRPr', 'endParaRPr', 'rPr'].forEach((tag) => {
+    Array.from(txPr.getElementsByTagNameNS(NS.a, tag))
+      .forEach((node) => node.setAttribute('sz', hundredths));
+  });
+};
+
+const setTreemap = (doc, data, box) => {
   const nodes = (data.nodes || [])
     .map((node) => ({
       ...node,
@@ -1353,16 +1443,11 @@ const setTreemap = (doc, data) => {
 
   setTreemapColors(series, nodes);
   upsertCxLabels(series);
+  setCxLabelFont(series, treemapLabelFont(nodes, box));
 
-  const layout = child(series, NS.cx, 'layoutPr');
-  const parentLayout = layout && child(layout, NS.cx, 'parentLabelLayout');
-  // «overlapping» оставляем как есть: так помечена диаграмма долга, у которой
-  // группу подписывает отдельная надпись на слайде. Остальным ставим полосу —
-  // старые подписи Мадагаскара из шаблона удаляются, и без неё группы
-  // остались бы без названий.
-  if (parentLayout && parentLayout.getAttribute('val') !== 'overlapping') {
-    parentLayout.setAttribute('val', 'banner');
-  }
+  // Расположение подписи родителя («Баннер»/«Нет»/«Перекрытие») —
+  // настройка автора в шаблоне, выгрузка её не переписывает: у структуры
+  // ВВП стоит «Нет», у долга — «Перекрытие» с отдельной надписью на слайде.
 };
 
 // Данные ряда: кэши пересоздаются, формулы указывают на новую встроенную книгу,
@@ -1391,7 +1476,7 @@ const setSeriesFill = (ser, color) => {
 
 const setChart = (doc, data, box, id) => {
   if (data.nodes) {
-    setTreemap(doc, data);
+    setTreemap(doc, data, box);
     return;
   }
 
@@ -1662,7 +1747,9 @@ const walk = (nodes, prefix, seen, content, onChart, onImage, onHyperlink) => {
     const boxOverride = content.boxes?.[id];
     if (boxOverride) {
       const spPrBox = child(node, NS.p, 'spPr');
-      const xfrmBox = spPrBox && child(spPrBox, NS.a, 'xfrm');
+      // у таблиц (graphicFrame) рамка лежит не в spPr, а прямым p:xfrm
+      const xfrmBox = (spPrBox && child(spPrBox, NS.a, 'xfrm'))
+        || child(node, NS.p, 'xfrm');
       const offBox = xfrmBox && child(xfrmBox, NS.a, 'off');
       const extBox = xfrmBox && child(xfrmBox, NS.a, 'ext');
       if (offBox && extBox) {
@@ -1752,12 +1839,42 @@ const walk = (nodes, prefix, seen, content, onChart, onImage, onHyperlink) => {
     const paragraphs = content.text?.[id];
     const chartData = content.charts?.[id];
     const imageData = content.images?.[id];
+    const tableValues = content.tables?.[id];
 
     // Явная пустота (null): данных для диаграммы нет и у страны шаблона —
     // рамка снимается со слайда, как у блока без содержимого.
     // Правило то же в content.js и fill_template.py.
     if (tag === 'graphicFrame' && chartData === null) {
       node.parentNode.removeChild(node);
+      return;
+    }
+
+    // значения строк таблицы карточки проекта из данных страны: текст
+    // второй ячейки каждой строки, колонка названий остаётся шаблонной;
+    // cols переопределяет ширины колонок — так таблица единственного
+    // проекта растягивается во всю страницу. Правило то же в content.js
+    // и fill_template.py.
+    if (tag === 'graphicFrame' && tableValues) {
+      const values = tableValues.values || [];
+      Array.from(node.getElementsByTagNameNS(NS.a, 'tr')).forEach((row, rowIndex) => {
+        const value = values[rowIndex];
+        if (value === undefined) return;
+        children(row, NS.a, 'tc').slice(1).forEach((cell) => {
+          Array.from(cell.getElementsByTagNameNS(NS.a, 't'))
+            .forEach((text, textIndex) => {
+              text.textContent = textIndex === 0 ? value : '';
+            });
+        });
+      });
+      if (tableValues.cols) {
+        const grid = node.getElementsByTagNameNS(NS.a, 'tblGrid')[0];
+        if (grid) {
+          children(grid, NS.a, 'gridCol').forEach((column, columnIndex) => {
+            const width = tableValues.cols[columnIndex];
+            if (width) column.setAttribute('w', String(Math.round(width * EMU_PER_PX)));
+          });
+        }
+      }
       return;
     }
 
@@ -1899,9 +2016,9 @@ const walk = (nodes, prefix, seen, content, onChart, onImage, onHyperlink) => {
         });
       }
       if (rId) onChart(rId, chartData, elementBox(id), id);
-      if (id === TREEMAP_ID && chartData.nodes) {
-        replaceTreemapWithShapes(node, chartData);
-      }
+      // структура ВВП остаётся нативным treemap PowerPoint: setChart уже
+      // заменил его chartEx-данные данными страны, раскладку рисует сам
+      // PowerPoint — как у графика долга
     }
   });
 };
@@ -2208,6 +2325,8 @@ export const exportSheet = async (country, templateUrl) => {
     // снятые с листа (см. content.js)
     boxes: country.boxes || {},
     hidden: new Set(country.hidden || []),
+    // значения строк таблиц карточек проектов
+    tables: country.tables || {},
     // содержимое шаблона принадлежит только своей стране
     blankEmpty: country.code !== TEMPLATE_COUNTRY,
   };

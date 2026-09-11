@@ -1129,7 +1129,12 @@ const SheetChart = ({ chart, width, height, inset = 0 }) => {
               : <ClippedTick font={catTick} width={categoryWidth - 12} />}
             tickLine={tickLineProps(chart.axis?.catLine, chart.axis?.catTick)}
             axisLine={axisLineProps(chart.axis?.catLine)}
-            width={chart.axis?.catVisible === false ? 4 : categoryWidth}
+            // скрытая ось категорий не занимает места, но ручная рамка
+            // области построения всё равно действует: у полосы источников
+            // энергии полоса и «0%» иначе выезжали за фон блока
+            width={chart.axis?.catVisible === false
+              ? (chart.plot?.x ? categoryWidth : 4)
+              : categoryWidth}
           />
         </>
       ) : (

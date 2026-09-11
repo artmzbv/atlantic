@@ -39,11 +39,6 @@
     "г."
    ]
   ],
-  "p1-TextBox 3651": [
-   [
-    ""
-   ]
-  ],
   "p1-TextBox 3692": [
    [
     {
@@ -744,6 +739,41 @@
   "p1-TextBox 3709": [
    [
     "Остальные"
+   ]
+  ],
+  "p2-TextBox 3504": [
+   [
+    ""
+   ],
+   [
+    ""
+   ],
+   [
+    ""
+   ]
+  ],
+  "p1-TextBox 3655": [
+   [
+    ""
+   ],
+   [
+    ""
+   ],
+   [
+    ""
+   ],
+   [
+    ""
+   ]
+  ],
+  "p2-TextBox 67": [
+   [
+    ""
+   ]
+  ],
+  "p2-TextBox 111": [
+   [
+    ""
    ]
   ],
   "p1-TextBox 11": [
@@ -1878,48 +1908,6 @@
    "series": [
     {
      "values": [
-      0.1,
-      null,
-      null,
-      null,
-      null,
-      null,
-      0.1,
-      null,
-      null,
-      null
-     ]
-    },
-    {
-     "values": [
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      0.1
-     ]
-    },
-    {
-     "values": [
-      0.2,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      0.3,
-      null
-     ]
-    },
-    {
-     "values": [
       null,
       0.2,
       null,
@@ -1930,7 +1918,9 @@
       0.1,
       null,
       null
-     ]
+     ],
+     "name": "Потребление и др.",
+     "color": "#112C3F"
     },
     {
      "values": [
@@ -1944,7 +1934,9 @@
       null,
       null,
       0.2
-     ]
+     ],
+     "name": "Переработка ",
+     "color": "#4190CB"
     },
     {
      "values": [
@@ -1958,7 +1950,57 @@
       null,
       null,
       null
-     ]
+     ],
+     "name": "Экспорт",
+     "color": "#C0DAEE"
+    },
+    {
+     "values": [
+      0.1,
+      null,
+      null,
+      null,
+      null,
+      null,
+      0.1,
+      null,
+      null,
+      null
+     ],
+     "name": "Производство",
+     "color": "#808080"
+    },
+    {
+     "values": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      0.1
+     ],
+     "name": "Изменение запасов",
+     "color": "#BFBFBF"
+    },
+    {
+     "values": [
+      0.2,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      0.3,
+      null
+     ],
+     "name": "Импорт",
+     "color": "#D9D9D9"
     }
    ],
    "valUnit": 0.05,
@@ -1966,5 +2008,6 @@
   }
  },
  "boxes": {},
- "hidden": []
+ "hidden": [],
+ "tables": {}
 }

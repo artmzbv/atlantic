@@ -166,6 +166,39 @@ const applyImage = (image, replacement) => (
   replacement ? { ...(image || {}), ...replacement } : image
 );
 
+// Значения строк таблицы карточки проекта: текст второй ячейки каждой
+// строки заменяется данными страны, стиль — от первого прогона ячейки.
+// cols переопределяет ширины колонок — так таблица единственного проекта
+// растягивается во всю страницу. Правило то же в обеих выгрузках.
+const applyTable = (table, replacement) => {
+  if (!table || !replacement) return table;
+  const values = replacement.values || [];
+  return {
+    ...table,
+    cols: replacement.cols || table.cols,
+    rows: table.rows.map((row, index) => {
+      const value = values[index];
+      if (value === undefined || row.cells.length < 2) return row;
+      return {
+        ...row,
+        cells: row.cells.map((cell, cellIndex) => {
+          if (cellIndex === 0 || !cell.text) return cell;
+          const paragraphs = cell.text.paragraphs || [];
+          const first = paragraphs[0] || { runs: [] };
+          const run = first.runs?.[0] || {};
+          return {
+            ...cell,
+            text: {
+              ...cell.text,
+              paragraphs: [{ ...first, runs: [{ ...run, t: value }] }],
+            },
+          };
+        }),
+      };
+    }),
+  };
+};
+
 // Один объект макета + контент страны → объект, готовый к отрисовке.
 export const applyContent = (element, content) => {
   if (!content) return element;
@@ -173,10 +206,12 @@ export const applyContent = (element, content) => {
   const text = content.text?.[element.id];
   const chart = content.charts?.[element.id];
   const image = content.images?.[element.id];
+  const table = content.tables?.[element.id];
   // Рамка блока из данных страны: примечание о железных дорогах у страны
   // без своих ж/д встаёт на место длины. Правило то же в обеих выгрузках.
   const box = content.boxes?.[element.id];
-  if (text === undefined && chart === undefined && image === undefined && !box) return element;
+  if (text === undefined && chart === undefined && image === undefined
+    && table === undefined && !box) return element;
 
   // Явная пустота (null): данных для диаграммы у страны нет, и шаблонные
   // цифры показывать нельзя — даже у страны шаблона (железные дороги
@@ -189,6 +224,7 @@ export const applyContent = (element, content) => {
     text: applyText(element.text, text),
     chart: applyChart(element.chart, chart),
     image: applyImage(element.image, image),
+    table: applyTable(element.table, table),
   };
 };
 
@@ -196,7 +232,8 @@ export const applyContent = (element, content) => {
 export const hasContentFor = (element, content) =>
   content?.text?.[element.id] !== undefined
   || content?.charts?.[element.id] !== undefined
-  || content?.images?.[element.id] !== undefined;
+  || content?.images?.[element.id] !== undefined
+  || content?.tables?.[element.id] !== undefined;
 
 // Лист страны без контента: каркас остаётся, содержимое — пустые блоки.
 // Тексты, цифры, диаграммы и карты Мадагаскара не показываются: чужие данные
@@ -252,6 +289,8 @@ export const buildContent = (country, bindings) => {
     charts: { ...computed.charts, ...country.charts },
     images: { ...computed.images, ...country.images },
     boxes: { ...computed.boxes, ...country.boxes },
+    // значения строк таблиц карточек проектов
+    tables: { ...computed.tables, ...country.tables },
     // блоки, снятые с листа целиком (пустые места диаграмм под примечанием
     // о железных дорогах) — и в вебе, и в выгрузках
     hidden: [...(computed.hidden || []), ...(country.hidden || [])],

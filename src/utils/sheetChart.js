@@ -602,12 +602,11 @@ export const layoutTreemap = (nodes, width, height, parentLabel = 'banner') => {
     }
 
     const outer = insetRect(root.rect, 0.75);
-    // Полоса с названием группы. У диаграммы долга шаблон просит
-    // parentLabelLayout="overlapping": там группу подписывает отдельная
-    // надпись «Двусторонние», и полоса её бы дублировала. В остальных
-    // случаях полоса нужна — иначе у страны без старых подписей Мадагаскара
-    // группы останутся безымянными. Выгрузка следует тому же правилу.
-    const headerHeight = parentLabel !== 'overlapping' && outer.h >= 34 && outer.w >= 62
+    // Полоса с названием группы — только при parentLabelLayout="banner",
+    // как это делает PowerPoint. У долга шаблон просит "overlapping"
+    // (группу подписывает отдельная надпись «Двусторонние»), у структуры
+    // ВВП — «Нет»: группы без полосы. Настройка автора в шаблоне.
+    const headerHeight = parentLabel === 'banner' && outer.h >= 34 && outer.w >= 62
       ? Math.min(15, Math.max(11, outer.h * 0.14))
       : 0;
     groups.push({

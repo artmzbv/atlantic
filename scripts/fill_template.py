@@ -56,9 +56,10 @@ PAGES = (1, 2, 3)
 NO_WRAP_IDS = {'p1-TextBox 3675'}
 
 # Подписи, выравниваемые по верху другого блока: «Источник: МВФ» под
-# бубликом должен стоять на одной линии с «Источник: World Mining Data».
-# Совпадает с ALIGN_TOP_TO в constants.js.
-ALIGN_TOP_TO = {'p1-TextBox 3675': 'p1-TextBox 7'}
+# бубликом должен стоять на одной линии с «Источник: World Mining data»
+# (теперь TextBox 3700; имя TextBox 7 занял подзаголовок сельского
+# хозяйства). Совпадает с ALIGN_TOP_TO в constants.js.
+ALIGN_TOP_TO = {'p1-TextBox 3675': 'p1-TextBox 3700'}
 
 NO_WRAP_HEADER_IDS = {
     'p1-TextBox 3638',
@@ -573,6 +574,10 @@ TEXT_ABOVE = {
 }
 TEXT_ABOVE_GAP = 4  # px листа между низом текста и объектом
 TREEMAP_ID = 'p1-Диаграмма 36'
+# Поле нативного treemap PowerPoint внутри рамки диаграммы — те же 9,5 px,
+# что подобраны для графика долга. Фигуры рисуются в эффективной рамке
+# из макета (она учитывает сжатие группой), с этим полем со всех сторон.
+TREEMAP_SHAPE_INSET = 9.5
 TREEMAP_LEGACY_OVERLAYS = {
     'p1-TextBox 14',
     'p1-TextBox 15',
@@ -931,17 +936,31 @@ def _replace_treemap_with_shapes(graphic_frame, data):
     if container is None or container.tag.split('}')[-1] not in ('spTree', 'grpSp'):
         return
 
-    origin = {'x': float(offset.get('x')), 'y': float(offset.get('y'))}
-    size = {'w': float(extent.get('cx')), 'h': float(extent.get('cy'))}
-    for item in list(container):
-        if item.tag != f'{{{P}}}sp':
-            continue
+    # Рамка берётся из макета: она эффективная — с учётом сжатия группой,
+    # в которую автор завернул диаграмму. Фигуры кладутся в корень слайда
+    # в абсолютных координатах: группа масштабировала бы их геометрию,
+    # но не кегль текста, и плитки выходили бы вытянутыми.
+    eff = element_box(TREEMAP_ID)
+    if eff:
+        origin = {
+            'x': (eff[0] + TREEMAP_SHAPE_INSET) * EMU_PER_PX,
+            'y': (eff[1] + TREEMAP_SHAPE_INSET) * EMU_PER_PX,
+        }
+        size = {
+            'w': max(eff[2] - 2 * TREEMAP_SHAPE_INSET, 1) * EMU_PER_PX,
+            'h': max(eff[3] - 2 * TREEMAP_SHAPE_INSET, 1) * EMU_PER_PX,
+        }
+    else:
+        origin = {'x': float(offset.get('x')), 'y': float(offset.get('y'))}
+        size = {'w': float(extent.get('cx')), 'h': float(extent.get('cy'))}
+
+    root = graphic_frame.getroottree().getroot()
+    # прежние фигуры могли лежать и внутри группы — ищем по всему слайду
+    for item in list(root.iter(f'{{{P}}}sp')):
         props = item.find(f'{{{P}}}nvSpPr/{{{P}}}cNvPr')
         if props is not None and props.get('name', '').startswith(
                 TREEMAP_SHAPE_PREFIX):
-            container.remove(item)
-
-    root = graphic_frame.getroottree().getroot()
+            item.getparent().remove(item)
     ids = [
         int(item.get('id'))
         for item in root.iter(f'{{{P}}}cNvPr')
@@ -1028,10 +1047,10 @@ def _replace_treemap_with_shapes(graphic_frame, data):
                 font_size=presentation['fontSize'],
             ))
 
-    insertion = container.index(replace_target)
+    # фигуры — в корневой spTree слайда, в абсолютных координатах листа
+    sp_tree = root.find(f'{{{P}}}cSld/{{{P}}}spTree')
     for shape in shapes:
-        container.insert(insertion, shape)
-        insertion += 1
+        sp_tree.append(shape)
     container.remove(replace_target)
 
 
@@ -1230,6 +1249,11 @@ def _set_run_style(run, replacement):
         run.insert(0, props)
     if underline is not None:
         props.set('u', 'sng' if underline else 'none')
+        if not underline:
+            # явный «без подчёркивания» снимает и шаблонную гиперссылку:
+            # PowerPoint иначе рисует прогон ссылочным цветом с чертой
+            for link in props.findall(f'{{{A}}}hlinkClick'):
+                props.remove(link)
     if color:
         for fill in props.findall(f'{{{A}}}solidFill'):
             props.remove(fill)
@@ -2161,7 +2185,65 @@ def _set_cx_formula(dimension, formula):
         node.text = formula
 
 
-def _set_treemap(root, data):
+# Кегль подписей нативного treemap: «в меру маленький» — считается от
+# медианной плитки страны, чтобы подписи помещались и в мелкую мозаику.
+# Слово, которое всё равно не влезло, PowerPoint сам обрезает троеточием
+# (vertOverflow="ellipsis" в txPr подписей). То же в exportPptx.js.
+TREEMAP_LABEL_MIN_FONT = 6.5
+TREEMAP_LABEL_MAX_FONT = 8
+
+
+def _treemap_label_font(nodes, box):
+    values = sorted(
+        node['value'] for node in nodes
+        if math.isfinite(node['value']) and node['value'] > 0
+    )
+    if not values or not box:
+        return None
+    total = sum(values)
+    median = values[len(values) // 2]
+    side = math.sqrt((median / total) * box[2] * box[3])
+    return max(TREEMAP_LABEL_MIN_FONT,
+               min(TREEMAP_LABEL_MAX_FONT, 0.14 * side))
+
+
+def _set_cx_label_font(series, size):
+    if not size:
+        return
+    labels = series.find(f'{{{CX}}}dataLabels')
+    if labels is None:
+        return
+    tx_pr = labels.find(f'{{{CX}}}txPr')
+    if tx_pr is None:
+        # блок оформления по образцу диаграммы долга: перенос по словам
+        # и троеточие, когда слово не помещается в плитку
+        tx_pr = etree.Element(f'{{{CX}}}txPr')
+        body = etree.SubElement(tx_pr, f'{{{A}}}bodyPr')
+        body.set('vertOverflow', 'ellipsis')
+        body.set('horzOverflow', 'overflow')
+        body.set('wrap', 'square')
+        body.set('anchor', 'ctr')
+        body.set('anchorCtr', '1')
+        etree.SubElement(tx_pr, f'{{{A}}}lstStyle')
+        paragraph = etree.SubElement(tx_pr, f'{{{A}}}p')
+        paragraph_properties = etree.SubElement(paragraph, f'{{{A}}}pPr')
+        paragraph_properties.set('algn', 'ctr')
+        etree.SubElement(paragraph_properties, f'{{{A}}}defRPr')
+        # кегль автоподписей PowerPoint берёт из endParaRPr, а не из
+        # defRPr — проверено рендером: defRPr он игнорирует
+        end_run = etree.SubElement(paragraph, f'{{{A}}}endParaRPr')
+        end_run.set('lang', 'en-US')
+        number_format = labels.find(f'{{{CX}}}numFmt')
+        position = list(labels).index(number_format) + 1 \
+            if number_format is not None else 0
+        labels.insert(position, tx_pr)
+    hundredths = str(round(size * 100))
+    for tag in ('defRPr', 'endParaRPr', 'rPr'):
+        for node in tx_pr.iter(f'{{{A}}}{tag}'):
+            node.set('sz', hundredths)
+
+
+def _set_treemap(root, data, box=None):
     nodes = []
     for node in data.get('nodes') or []:
         path = [part for part in (node.get('path') or []) if part]
@@ -2265,15 +2347,12 @@ def _set_treemap(root, data):
     visibility.set('categoryName', '1')
     visibility.set('value', '1')
 
-    parent_layout = series.find(
-        f'{{{CX}}}layoutPr/{{{CX}}}parentLabelLayout'
-    )
-    # «overlapping» оставляем как есть: так помечена диаграмма долга, у которой
-    # группу подписывает отдельная надпись на слайде. Остальным ставим полосу —
-    # старые подписи Мадагаскара удаляются, и без неё группы остались бы
-    # без названий. То же правило в src/utils/exportPptx.js и в веб-отрисовке.
-    if parent_layout is not None and parent_layout.get('val') != 'overlapping':
-        parent_layout.set('val', 'banner')
+    _set_cx_label_font(series, _treemap_label_font(nodes, box))
+
+    # Расположение подписи родителя («Баннер»/«Нет»/«Перекрытие») —
+    # настройка автора в шаблоне, выгрузка её не переписывает: у структуры
+    # ВВП стоит «Нет», у долга — «Перекрытие» с отдельной надписью на слайде.
+    # То же правило в src/utils/exportPptx.js.
 
 
 def _set_series_fill(ser, color):
@@ -2328,7 +2407,7 @@ def set_chart(part, data, box=None, ident=None):
         root = etree.fromstring(part.blob)
 
     if data.get('nodes') is not None:
-        _set_treemap(root, data)
+        _set_treemap(root, data, box)
         if is_blob:
             part._blob = etree.tostring(
                 root, xml_declaration=True, encoding='UTF-8', standalone=True
@@ -2480,6 +2559,9 @@ def walk(nodes, slide, content, ctx, prefix='', chart_workbooks=None,
         box_override = (content.get('boxes') or {}).get(ident)
         if box_override:
             xfrm_box = node.find(f'{{{P}}}spPr/{{{A}}}xfrm')
+            if xfrm_box is None:
+                # у таблиц (graphicFrame) рамка — прямой p:xfrm
+                xfrm_box = node.find(f'{{{P}}}xfrm')
             off_box = xfrm_box.find(f'{{{A}}}off') if xfrm_box is not None else None
             ext_box = xfrm_box.find(f'{{{A}}}ext') if xfrm_box is not None else None
             if off_box is not None and ext_box is not None:
@@ -2549,6 +2631,32 @@ def walk(nodes, slide, content, ctx, prefix='', chart_workbooks=None,
                     node.getparent().remove(node)
                     continue
                 align_row_element(node, ident, row_chart, row_index, row_count)
+
+        # значения строк таблицы карточки проекта из данных страны:
+        # текст второй ячейки каждой строки, колонка названий остаётся
+        # шаблонной; cols переопределяет ширины колонок — так таблица
+        # единственного проекта растягивается во всю страницу.
+        # Правило то же в content.js и exportPptx.js.
+        table_values = (content.get('tables') or {}).get(ident)
+        if tag == 'graphicFrame' and table_values:
+            values = table_values.get('values') or []
+            for row_index, row in enumerate(node.iter(f'{{{A}}}tr')):
+                if row_index >= len(values):
+                    break
+                for cell in list(row.iter(f'{{{A}}}tc'))[1:]:
+                    for text_index, text in enumerate(cell.iter(f'{{{A}}}t')):
+                        text.text = values[row_index] \
+                            if text_index == 0 else ''
+            cols = table_values.get('cols')
+            if cols:
+                grid = node.find(f'.//{{{A}}}tblGrid')
+                if grid is not None:
+                    for column_index, column in enumerate(
+                            grid.findall(f'{{{A}}}gridCol')):
+                        if column_index < len(cols) and cols[column_index]:
+                            column.set('w', str(round(
+                                cols[column_index] * EMU_PER_PX)))
+            continue
 
         # ничего своего для этого блока нет — оставляем его пустым
         if content.get('blank_empty') \
@@ -2684,8 +2792,9 @@ def walk(nodes, slide, content, ctx, prefix='', chart_workbooks=None,
                     str(part.partname).lstrip('/'),
                     chart_data
                 ))
-                if ident == TREEMAP_ID and chart_data.get('nodes') is not None:
-                    _replace_treemap_with_shapes(node, chart_data)
+                # структура ВВП остаётся нативным treemap PowerPoint:
+                # set_chart уже заменил его chartEx-данные данными страны,
+                # раскладку рисует сам PowerPoint — как у графика долга
 
 
 def _string_cell(address, value):

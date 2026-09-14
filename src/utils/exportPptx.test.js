@@ -138,18 +138,18 @@ test('exports all country points, matching axis and an internal workbook', async
 
   const slideXml = await zip.file('ppt/slides/slide1.xml').async('string');
   const slide = xml(slideXml);
-  expect(shapeText(slide, 'TextBox 3616')).toBe('КЕНИЯ: ');
-  expect(shapeText(slide, 'TextBox 3646')).toBe('3,2');
-  expect(shapeText(slide, 'TextBox 3654')).toBe('41/54');
-  expect(shapeText(slide, 'TextBox 3639')).toBe('7/54');
+  expect(shapeText(slide, 'title')).toBe('КЕНИЯ: ');
+  expect(shapeText(slide, 'fert')).toBe('3,2');
+  expect(shapeText(slide, 'fert_rank')).toBe('41/54');
+  expect(shapeText(slide, 'gdp_ppp_rank')).toBe('7/54');
   // знаменатель мест и подпись под шапкой считают одни и те же страны
   expect(slideXml).toContain('X/54 – ');
   expect(slideXml).not.toContain('/55');
-  expect(shapeText(slide, 'TextBox 31')).toBe('4,0');
-  expect(shapeText(slide, 'TextBox 33')).toBe('2024 г.');
-  expect(shapeText(slide, 'TextBox 24')).toBe('-6%');
-  expect(shapeText(slide, 'TextBox 35')).toBe('2025 г.');
-  expect(shapeText(slide, 'TextBox 50')).toBe(
+  expect(shapeText(slide, 'res')).toBe('4,0');
+  expect(shapeText(slide, 'res_year')).toBe('2024 г.');
+  expect(shapeText(slide, 'tr_b')).toBe('-6%');
+  expect(shapeText(slide, 'tr_b_year')).toBe('2025 г.');
+  expect(shapeText(slide, 'gdp_note')).toBe(
     'Среднегодовой темп роста в 2021 -2025 гг. составил 5,5%.'
     + 'В 2025 г. рост ускорился с 4,7% г./г. до 5,0% г./г. благодаря '
     + 'восстановлению промышленности и услуг. Более слабая динамика '
@@ -162,7 +162,7 @@ test('exports all country points, matching axis and an internal workbook', async
 
   const growthShape = Array.from(slide.getElementsByTagNameNS(P, 'sp'))
     .find((node) => node.getElementsByTagNameNS(P, 'cNvPr')[0]
-      ?.getAttribute('name') === 'TextBox 50');
+      ?.getAttribute('name') === 'gdp_note');
   const growthParagraphs = Array.from(growthShape.getElementsByTagNameNS(A, 'p'));
   const linkedRun = Array.from(growthParagraphs[1].getElementsByTagNameNS(A, 'r'))
     .find((run) => run.getElementsByTagNameNS(A, 't')[0]?.textContent === 'ускорился');
@@ -181,7 +181,7 @@ test('exports all country points, matching axis and an internal workbook', async
   // перенумеровывает media, и путь в тесте сразу устаревает.
   const mapShape = Array.from(slide.getElementsByTagNameNS(P, 'pic'))
     .find((node) => node.getElementsByTagNameNS(P, 'cNvPr')[0]
-      ?.getAttribute('name') === 'Picture 9');
+      ?.getAttribute('name') === 'header_map');
   const mapId = mapShape.getElementsByTagNameNS(A, 'blip')[0].getAttributeNS(R, 'embed');
   const mapTarget = Array.from(slideRels.getElementsByTagName('Relationship'))
     .find((node) => node.getAttribute('Id') === mapId)
@@ -218,13 +218,13 @@ test('exports the resources chart with country commodities and ranks', async () 
   const category = chart.getElementsByTagNameNS(C, 'cat')[0];
   const labels = Array.from(category.getElementsByTagNameNS(C, 'pt'))
     .map((point) => point.getElementsByTagNameNS(C, 'v')[0].textContent);
-  expect(labels).toEqual(kenya.charts['p1-Chart 49'].categories);
+  expect(labels).toEqual(kenya.charts['p1-top_com_chart'].categories);
 
   const slide = await zip.file('ppt/slides/slide1.xml').async('string');
   const expectedRanks = [
-    'p1-TextBox 4', 'p1-TextBox 8', 'p1-TextBox 9', 'p1-TextBox 10',
-    'p1-TextBox 11#2', 'p1-TextBox 12#2', 'p1-TextBox 13',
-    'p1-TextBox 14#2', 'p1-TextBox 15#2', 'p1-TextBox 16#2',
+    'p1-top_com_1_rank', 'p1-top_com_2_rank', 'p1-top_com_3_rank', 'p1-top_com_4_rank',
+    'p1-top_com_5_rank', 'p1-top_com_6_rank', 'p1-top_com_7_rank',
+    'p1-top_com_8_rank', 'p1-top_com_9_rank', 'p1-top_com_10_rank',
   ].map((id) => kenya.text[id][0][0]).filter(Boolean);
   expectedRanks.forEach((rank) => {
     // у подставленного текста появляется xml:space, поэтому тег не буквальный
@@ -250,7 +250,7 @@ test('exports the country treemap hierarchy, labels, colors and workbook', async
       value: point.textContent,
     }));
 
-  const treemap = kenya.charts['p1-Диаграмма 36'];
+  const treemap = kenya.charts['p1-gdp_structure_treemap'];
   expect(levelPoints(stringLevels[0]).map((point) => point.value)).toEqual(
     treemap.nodes.map((node) => node.path[node.path.length - 1])
   );
@@ -306,7 +306,7 @@ test('exports the country treemap hierarchy, labels, colors and workbook', async
     .filter((shape) => shape.getElementsByTagNameNS(P, 'cNvPr')[0]
       ?.getAttribute('name')?.startsWith('DashboardTreemap'));
   expect(generatedShapes).toHaveLength(0);
-  expect(slide).toContain('name="Диаграмма 36"');
+  expect(slide).toContain('name="gdp_structure_treemap"');
 
   const sourceRun = Array.from(slideXml.getElementsByTagNameNS(A, 'r'))
     .find((run) => run.getElementsByTagNameNS(A, 't')[0]?.textContent
@@ -337,7 +337,7 @@ test('exports only non-zero generation sources, with own colors and labels', asy
   );
   const zip = await JSZip.loadAsync(await blobToArrayBuffer(blob));
 
-  const expected = kenya.charts['p1-Chart 3'].series;
+  const expected = kenya.charts['p1-generation_chart'].series;
   const chart = xml(await zip.file(await findChartPart(zip, 'Гидроэнергетика')).async('string'));
   const series = Array.from(chart.getElementsByTagNameNS(C, 'ser'));
   // нулевые источники (у Кении — газ и уголь) не выгружаются вовсе
@@ -405,28 +405,28 @@ test('exports energy tiles and the two-column sector note with a link', async ()
   const slide = await zip.file('ppt/slides/slide1.xml').async('string');
 
   // плитки: показатель, место среди 54 стран, год
-  expect(shapeText(xml(slide), 'TextBox 46')).toBe(kenya.text['p1-TextBox 46'][0][0]);
-  expect(shapeText(xml(slide), 'TextBox 3586')).toContain('/54');
+  expect(shapeText(xml(slide), 'el_access')).toBe(kenya.text['p1-el_access'][0][0]);
+  expect(shapeText(xml(slide), 'el_rank')).toContain('/54');
   expect(shapeText(xml(slide), 'TextBox 3588')).toContain('2024');
 
   // заголовок блока собирается из двух главных источников генерации
-  expect(shapeText(xml(slide), 'TextBox 126'))
-    .toBe(kenya.text['p1-TextBox 126'][0][0]);
+  expect(shapeText(xml(slide), 'generation_title'))
+    .toBe(kenya.text['p1-generation_title'][0][0]);
 
   // описание сектора теперь одним блоком (бывшая правая колонка);
   // бывшая средняя, сдвинутая за край листа, пустеет
   const note = Array.from(xml(slide).getElementsByTagNameNS(P, 'sp'))
     .find((node) => node.getElementsByTagNameNS(P, 'cNvPr')[0]
-      ?.getAttribute('name') === 'TextBox 3696');
-  expect(shapeText(xml(slide), 'TextBox 3696'))
-    .toBe(kenya.text['p1-TextBox 3696'][0].map((run) => run.t).join(''));
-  // имя TextBox 3651 теперь носит подпись «Источник: FAO» в сельском
-  // хозяйстве — она структурная и остаётся шаблонной у всех стран
-  expect(shapeText(xml(slide), 'TextBox 3651')).toBe('Источник: FAO');
+      ?.getAttribute('name') === 'el_text');
+  expect(shapeText(xml(slide), 'el_text'))
+    .toBe(kenya.text['p1-el_text'][0].map((run) => run.t).join(''));
+  // подпись «Источник: FAO» сельского хозяйства (автор переименовал
+  // фигуру в agro_source) — структурная, остаётся шаблонной у всех стран
+  expect(shapeText(xml(slide), 'agro_source')).toBe('Источник: FAO');
 
   const linkRun = Array.from(note.getElementsByTagNameNS(A, 'r'))
     .find((run) => run.getElementsByTagNameNS(A, 'hlinkClick').length);
-  const linkedRun = kenya.text['p1-TextBox 3696'][0].find((run) => run.href);
+  const linkedRun = kenya.text['p1-el_text'][0].find((run) => run.href);
   expect(linkRun.getElementsByTagNameNS(A, 't')[0].textContent).toBe(linkedRun.t);
   const properties = linkRun.getElementsByTagNameNS(A, 'rPr')[0];
   expect(properties.getAttribute('u')).toBe('sng');
@@ -462,8 +462,8 @@ test('exports both trade flows with partner shares and group volumes', async () 
   const zip = await JSZip.loadAsync(await blobToArrayBuffer(blob));
 
   const flows = [
-    ['p1-Диаграмма 47', 'p1-TextBox 3625'],
-    ['p1-Диаграмма 48', 'p1-TextBox 3627'],
+    ['p1-import_chart', 'p1-import_total'],
+    ['p1-export_chart', 'p1-export_total'],
   ];
   for (const [chartId, totalsId] of flows) {
     const expected = kenya.charts[chartId];
@@ -558,7 +558,7 @@ test('exports the investors doughnut with translated names and whole percents', 
   );
   const zip = await JSZip.loadAsync(await blobToArrayBuffer(blob));
 
-  const expected = kenya.charts['p1-Диаграмма 45'];
+  const expected = kenya.charts['p1-investors_chart'];
   const chart = xml(await zip.file(await findChartPart(zip, 'Доля в общем объеме ПИИ')).async('string'));
   const category = chart.getElementsByTagNameNS(C, 'cat')[0];
   const names = Array.from(category.getElementsByTagNameNS(C, 'pt'))
@@ -604,7 +604,7 @@ test('exports the tourism doughnut with own shares and outward label offsets', a
   );
   const zip = await JSZip.loadAsync(await blobToArrayBuffer(blob));
 
-  const expected = kenya.charts['p2-Диаграмма 45'];
+  const expected = kenya.charts['p2-inbound_arrivals_chart'];
   const chart = xml(await zip.file(await findChartPart(zip, expected.categories[1])).async('string'));
   const names = Array.from(chart.getElementsByTagNameNS(C, 'cat')[0]
     .getElementsByTagNameNS(C, 'pt'))
@@ -628,7 +628,7 @@ test('exports the tourism doughnut with own shares and outward label offsets', a
   // на шаблонных местах, посчитанных под доли Мадагаскара
   const box = layout.sheets
     .flatMap((sheet) => sheet.elements)
-    .find((element) => element.id === 'p2-Диаграмма 45');
+    .find((element) => element.id === 'p2-inbound_arrivals_chart');
   const offsets = pieLabelOffsets(
     expected.series[0].values, box.box, box.chart.plot, box.chart.holeSize
   );
@@ -662,7 +662,7 @@ test('exports the calorie chart with africa column, country stack and totals', a
   );
   const zip = await JSZip.loadAsync(await blobToArrayBuffer(blob));
 
-  const expected = kenya.charts['p2-Диаграмма 4'];
+  const expected = kenya.charts['p2-food_chart'];
   const chart = xml(await zip.file(await findChartPart(zip, 'Кукуруза')).async('string'));
   const names = Array.from(chart.getElementsByTagNameNS(C, 'cat')[0]
     .getElementsByTagNameNS(C, 'pt'))
@@ -688,7 +688,7 @@ test('exports the calorie chart with africa column, country stack and totals', a
   const total = expected.series
     .slice(0, -1)
     .reduce((sum, item) => sum + item.values[1], 0);
-  const caption = content.text['p2-TextBox 1#3'][0][0];
+  const caption = content.text['p2-food_country_total'][0][0];
   expect(caption).toBe(`${Math.round(total)} ккал `);
 });
 
@@ -721,7 +721,7 @@ test('replaces the infrastructure map and drops the template crop', async () => 
 
   const picture = Array.from(slide.getElementsByTagNameNS(P, 'pic'))
     .find((node) => node.getElementsByTagNameNS(P, 'cNvPr')[0]
-      ?.getAttribute('name') === 'Рисунок 57');
+      ?.getAttribute('name') === 'infra_map');
   const blipId = picture.getElementsByTagNameNS(A, 'blip')[0].getAttributeNS(R, 'embed');
   const target = Array.from(rels.getElementsByTagName('Relationship'))
     .find((node) => node.getAttribute('Id') === blipId)

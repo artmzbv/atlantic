@@ -1,0 +1,88 @@
+// Заполненность контента по странам для дропдауна стран.
+//
+// Считается по визуальным блокам листа, а не по сырым элементам: пустая
+// вводка или пустые «Ключевые инвестпроекты» — это дыра в целый блок,
+// хотя элементов в них по одному-два. Каждый блок весит одинаково,
+// внутри блока — доля заполненных элементов. Лист 3 (карточки проектов) —
+// отдельный бинарный блок: есть хоть один проект — закрыт, нет — ноль.
+//
+// Список блоков и их элементов — coverage_elements.json (собирается вместе
+// с картой сшивки). Квазистатики и элементы-альтернативы (например,
+// примечание «нет железных дорог», которое по определению есть только
+// у части стран) в него не входят — иначе 100% недостижимы ни для кого.
+
+import coverageElements from '../data/sheet/coverage_elements.json';
+
+const EMPTY_TEXT = new Set(['', '—', '-']);
+
+const textFilled = (value) => {
+  let joined = '';
+  (value || []).forEach((paragraph) => {
+    if (paragraph === null || paragraph === undefined) return;
+    const runs = Array.isArray(paragraph) ? paragraph : [paragraph];
+    runs.forEach((run) => {
+      joined += run && typeof run === 'object' ? (run.t ?? '') : String(run);
+    });
+  });
+  return !EMPTY_TEXT.has(joined.trim());
+};
+
+const tableFilled = (table) =>
+  (table?.values || []).some((value) => String(value ?? '').trim() !== '');
+
+// Все элементы страны с непустым содержимым.
+const filledIds = (country) => {
+  const hidden = new Set(country.hidden || []);
+  const ids = new Set();
+  Object.entries(country.text || {}).forEach(([id, value]) => {
+    if (!hidden.has(id) && textFilled(value)) ids.add(id);
+  });
+  Object.entries(country.charts || {}).forEach(([id, value]) => {
+    if (!hidden.has(id) && value !== null && value !== undefined) ids.add(id);
+  });
+  Object.entries(country.tables || {}).forEach(([id, value]) => {
+    if (!hidden.has(id) && tableFilled(value)) ids.add(id);
+  });
+  return ids;
+};
+
+export const fillStats = (countries) => {
+  const blocks = Object.entries(coverageElements.blocks);
+  const totalBlocks = blocks.length + 1; // + бинарный блок листа 3
+
+  return countries
+    .map((country) => {
+      const ids = filledIds(country);
+      // вклад блока — доля его заполненных элементов; попутно собираются
+      // пробелы для второй строки дропдауна
+      const gaps = [];
+      let score = 0;
+      blocks.forEach(([name, members]) => {
+        const filled = members.filter((id) => ids.has(id)).length;
+        score += filled / members.length;
+        if (filled < members.length) gaps.push({ name, filled, total: members.length });
+      });
+      const projects = [...ids].some((id) => id.startsWith('p3-'));
+      if (projects) score += 1;
+      else gaps.push({ name: 'Проекты (лист 3)', filled: 0, total: 1 });
+      // пустые блоки впереди частичных, внутри групп — по алфавиту
+      gaps.sort((a, b) => (
+        (a.filled === 0 ? 0 : 1) - (b.filled === 0 ? 0 : 1)
+      ) || a.name.localeCompare(b.name, 'ru'));
+      const closed = totalBlocks - gaps.length;
+      const complete = gaps.length === 0;
+      return {
+        code: country.code,
+        name: country.name,
+        filled: closed,
+        total: totalBlocks,
+        gaps,
+        score,
+        // 100% зарезервировано за полностью закрытыми: почти целая
+        // заполненность не должна округляться до галочки
+        percent: complete ? 100 : Math.min(99, Math.round((100 * score) / totalBlocks)),
+        complete,
+      };
+    })
+    .sort((a, b) => (b.score - a.score) || a.name.localeCompare(b.name, 'ru'));
+};

@@ -33,8 +33,8 @@ TEMPLATE = os.path.join(ROOT, 'Мадагаскар_лист_v3.pptx')
 # Карточки проектов на листе «Сотрудничество с Россией»: первая колонка
 # таблицы — разметка, остаётся у всех стран (LABEL_TABLES в constants.js).
 LABEL_TABLES = {
-    'p3-Таблица 4', 'p3-Таблица 6', 'p3-Таблица 9',
-    'p3-Таблица 10', 'p3-Таблица 32', 'p3-Таблица 34',
+    'p3-pr_1_table', 'p3-pr_2_table', 'p3-pr_3_table',
+    'p3-pr_4_table', 'p3-pr_5_table', 'p3-pr_6_table',
 }
 COUNTRIES_DIR = os.path.join(ROOT, 'src', 'data', 'countries')
 MAPS_DIR = os.path.join(ROOT, 'public', 'africa_map')
@@ -53,25 +53,25 @@ PAGES = (1, 2, 3)
 # Подписи, которым нельзя переноситься, хотя их бокс в шаблоне узкий:
 # «Источник: МВФ» под бубликом инвесторов рвался на две строки. Правило
 # работает и без подстановки текста — блок структурный.
-NO_WRAP_IDS = {'p1-TextBox 3675'}
+NO_WRAP_IDS = {'p1-investors_source'}
 
 # Подписи, выравниваемые по верху другого блока: «Источник: МВФ» под
 # бубликом должен стоять на одной линии с «Источник: World Mining data»
 # (теперь TextBox 3700; имя TextBox 7 занял подзаголовок сельского
 # хозяйства). Совпадает с ALIGN_TOP_TO в constants.js.
-ALIGN_TOP_TO = {'p1-TextBox 3675': 'p1-TextBox 3700'}
+ALIGN_TOP_TO = {'p1-investors_source': 'p1-top_com_source'}
 
 NO_WRAP_HEADER_IDS = {
-    'p1-TextBox 3638',
-    'p1-TextBox 3657',
-    'p1-TextBox 3663',
-    'p1-TextBox 3646',
-    'p1-TextBox 3668',
-    'p1-TextBox 3642',
-    'p1-TextBox 31',
-    'p1-TextBox 24',
-    'p1-TextBox 33',
-    'p1-TextBox 35',
+    'p1-gdp_ppp',
+    'p1-gdp_n',
+    'p1-pop',
+    'p1-fert',
+    'p1-sur',
+    'p1-gdp_pc_ppp',
+    'p1-res',
+    'p1-tr_b',
+    'p1-res_year',
+    'p1-tr_b_year',
 }
 
 # Страна, с листа которой снят шаблон: только для неё содержимое шаблона —
@@ -89,15 +89,15 @@ TREEMAP_SHAPE_PREFIX = 'DashboardTreemap'
 
 # Заголовок листа. Повторяет TITLE_ID из src/utils/constants/constants.js:
 # название страны с двоеточием подставляется само, как в шаблоне.
-TITLE_ID = 'p1-TextBox 3616'
+TITLE_ID = 'p1-title'
 
 # Блок «Ресурсы»: надписи мест позиционируются по строкам графика.
 # Значения повторяют RESOURCE_* из src/utils/constants/constants.js.
-RESOURCE_CHART_ID = 'p1-Chart 49'
+RESOURCE_CHART_ID = 'p1-top_com_chart'
 RESOURCE_RANK_IDS = [
-    'p1-TextBox 4', 'p1-TextBox 8', 'p1-TextBox 9', 'p1-TextBox 10',
-    'p1-TextBox 11#2', 'p1-TextBox 12#2', 'p1-TextBox 13',
-    'p1-TextBox 14#2', 'p1-TextBox 15#2', 'p1-TextBox 16#2',
+    'p1-top_com_1_rank', 'p1-top_com_2_rank', 'p1-top_com_3_rank', 'p1-top_com_4_rank',
+    'p1-top_com_5_rank', 'p1-top_com_6_rank', 'p1-top_com_7_rank',
+    'p1-top_com_8_rank', 'p1-top_com_9_rank', 'p1-top_com_10_rank',
 ]
 # Ручной рамки области построения у графика ресурсов нет, поэтому отступы
 # сняты с выгрузки: по ним полосы идут с шагом 17,7 px.
@@ -112,7 +112,7 @@ RESOURCE_RANK_PAD = 9.6   # внутренний отступ текстовой
 RESOURCE_RANK_TEXT = 21   # ширина надписи «73-е», если данных нет
 RESOURCE_RANK_FONT = 9.33  # кегль надписей мест в шаблоне
 RESOURCE_RANK_MIN_GAP = 8  # зазор между подписью полосы и колонкой мест
-RESOURCE_RANK_TITLE_ID = 'p1-TextBox 3583'   # шапка «место в мире»
+RESOURCE_RANK_TITLE_ID = 'p1-top_com_text'   # шапка «место в мире»
 
 
 def element_box(ident):
@@ -134,8 +134,8 @@ def resource_chart_box():
 # Колонки объёмов справа от графиков торговли: строки должны стоять
 # напротив своих полос. Совпадает с TRADE_TOTALS в constants.js.
 TRADE_TOTALS = (
-    ('p1-Диаграмма 47', 'p1-TextBox 3625'),
-    ('p1-Диаграмма 48', 'p1-TextBox 3627'),
+    ('p1-import_chart', 'p1-import_total'),
+    ('p1-export_chart', 'p1-export_total'),
 )
 
 
@@ -147,7 +147,7 @@ TRADE_TOTALS = (
 TEXT_BELOW = (
     # третий элемент — график, на область построения которого подпись
     # заезжать не должна
-    ('p2-TextBox 25', 'p2-TextBox 63', 'p2-Диаграмма 4'),
+    ('p2-food_info', 'p2-food_title', 'p2-food_chart'),
 )
 GLYPH_WIDTH = 0.53       # средняя ширина знака Arial в долях кегля
 GLYPH_WIDTH_BOLD = 0.64  # жирный Arial шире примерно на пятую часть
@@ -222,8 +222,8 @@ def template_run_style(ident):
 
 
 COLUMN_TOTALS = (
-    ('p2-TextBox 1#2', 'p2-Диаграмма 4', 0),
-    ('p2-TextBox 1#3', 'p2-Диаграмма 4', 1),
+    ('p2-food_africa_total', 'p2-food_chart', 0),
+    ('p2-food_country_total', 'p2-food_chart', 1),
 )
 COLUMN_TOTAL_GAP = 3.0  # px листа между вершиной столбца и подписью
 
@@ -506,36 +506,36 @@ def rank_column_right(data, box):
     bar_end = plot_start + (data_max / scale[1]) * plot_width
     return max(axis_right - RESOURCE_RANK_GAP,
                bar_end + 6 + label_width + RESOURCE_RANK_MIN_GAP + rank_width)
-HEADER_MAP_ID = 'p1-Picture 9'
+HEADER_MAP_ID = 'p1-header_map'
 # Карта блока «Логистика и инфраструктура»: её готовит scripts/import_infra.py
-INFRA_MAP_ID = 'p2-Рисунок 57'
+INFRA_MAP_ID = 'p2-infra_map'
 # Карта блока «Цифровая экономика»: её готовит scripts/import_digit.py
-DIGITAL_MAP_ID = 'p2-Рисунок 3634'
+DIGITAL_MAP_ID = 'p2-digit_map'
 # Блоки «Аэропорты» и «Порты»: иконка снимается вместе с пустой карточкой.
 # Совпадает с AIRPORT_CARDS в src/utils/constants/constants.js.
 AIRPORT_CARDS = {
-    'p2-Рисунок 50': 'p2-TextBox 56',
-    'p2-Рисунок 3606': 'p2-TextBox 59',
-    'p2-Рисунок 3613': 'p2-TextBox 3611',
+    'p2-Рисунок 50': 'p2-airport_1_card',
+    'p2-Рисунок 3606': 'p2-airport_2_card',
+    'p2-Рисунок 3613': 'p2-airport_3_card',
     # «Порты»: иконки судна у карточек портов
-    'p2-Рисунок 55': 'p2-TextBox 3615',
-    'p2-Рисунок 3618': 'p2-TextBox 3619',
-    'p2-Рисунок 3621': 'p2-TextBox 3620',
+    'p2-Рисунок 55': 'p2-port_1_card',
+    'p2-Рисунок 3618': 'p2-port_2_card',
+    'p2-Рисунок 3621': 'p2-port_3_card',
 }
 
 # Колонки, стоящие напротив строк графиков: боксы километров «Автодорог»
 # и выноски — у дорог и у двух колонок объёмов торговли. id → (график,
 # номер строки сверху). Совпадает с ROADS_*/ROW_TICKS
 # в src/utils/constants/constants.js.
-ROADS_CHART_ID = 'p2-Диаграмма 3590'
-ROADS_KM_IDS = ['p2-TextBox 47', 'p2-TextBox 51',
-                'p2-TextBox 53', 'p2-TextBox 60']
+ROADS_CHART_ID = 'p2-roads_chart'
+ROADS_KM_IDS = ['p2-roads_km_1', 'p2-roads_km_2',
+                'p2-roads_km_3', 'p2-roads_km_4']
 ROW_TICKS = [
     (ROADS_CHART_ID, ['p2-Прямая соединительная линия 112',
                       'p2-Прямая соединительная линия 114',
                       'p2-Прямая соединительная линия 118',
                       'p2-Прямая соединительная линия 115']),
-    ('p1-Диаграмма 47', ['p1-Прямая соединительная линия 112#2',
+    ('p1-import_chart', ['p1-Прямая соединительная линия 112#2',
                          'p1-Прямая соединительная линия 113#2',
                          'p1-Прямая соединительная линия 114#2',
                          'p1-Прямая соединительная линия 118#2',
@@ -545,7 +545,7 @@ ROW_TICKS = [
                          'p1-Прямая соединительная линия 115#5',
                          'p1-Прямая соединительная линия 115#6',
                          'p1-Прямая соединительная линия 119#2']),
-    ('p1-Диаграмма 48', ['p1-Прямая соединительная линия 112',
+    ('p1-export_chart', ['p1-Прямая соединительная линия 112',
                          'p1-Прямая соединительная линия 113',
                          'p1-Прямая соединительная линия 114',
                          'p1-Прямая соединительная линия 118',
@@ -565,15 +565,15 @@ for _row_chart, _row_ids in [(ROADS_CHART_ID, ROADS_KM_IDS)] + ROW_TICKS:
 # «Проект 2…» в шаблоне заезжало на карточку. Совпадает с TEXT_ABOVE
 # в src/utils/constants/constants.js.
 TEXT_ABOVE = {
-    'p3-TextBox 37': 'p3-Таблица 4',
-    'p3-TextBox 38': 'p3-Таблица 6',
-    'p3-TextBox 39': 'p3-Таблица 9',
-    'p3-TextBox 40': 'p3-Таблица 10',
-    'p3-TextBox 41': 'p3-Таблица 32',
-    'p3-TextBox 42': 'p3-Таблица 34',
+    'p3-pr_1_title': 'p3-pr_1_table',
+    'p3-pr_2_title': 'p3-pr_2_table',
+    'p3-pr_3_title': 'p3-pr_3_table',
+    'p3-pr_4_title': 'p3-pr_4_table',
+    'p3-pr_5_title': 'p3-pr_5_table',
+    'p3-pr_6_title': 'p3-pr_6_table',
 }
 TEXT_ABOVE_GAP = 4  # px листа между низом текста и объектом
-TREEMAP_ID = 'p1-Диаграмма 36'
+TREEMAP_ID = 'p1-gdp_structure_treemap'
 # Поле нативного treemap PowerPoint внутри рамки диаграммы — те же 9,5 px,
 # что подобраны для графика долга. Фигуры рисуются в эффективной рамке
 # из макета (она учитывает сжатие группой), с этим полем со всех сторон.

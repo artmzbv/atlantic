@@ -83,13 +83,13 @@ NOTES_COLUMNS = {
 
 
 # id диаграмм в макете (src/data/sheet/layout.json)
-GDP_CHART_ID = 'p1-Диаграмма 3688'
+GDP_CHART_ID = 'p1-gdp_chart'
 # Страна, с листа которой снят шаблон: только у неё содержимое шаблона —
 # её собственные данные (TEMPLATE_COUNTRY в src/utils/constants/constants.js).
 TEMPLATE_COUNTRY = 'MDG'
 
 
-TREEMAP_CHART_ID = 'p1-Диаграмма 36'
+TREEMAP_CHART_ID = 'p1-gdp_structure_treemap'
 
 
 TREEMAP_TITLE_ID = 'p1-TextBox 11'
@@ -98,10 +98,10 @@ TREEMAP_TITLE_ID = 'p1-TextBox 11'
 TREEMAP_SOURCE_ID = 'p1-Прямоугольник 39'
 
 
-GROWTH_BULLETS_ID = 'p1-TextBox 50'
+GROWTH_BULLETS_ID = 'p1-gdp_note'
 
 
-DEBT_TREEMAP_ID = 'p1-Chart 1'
+DEBT_TREEMAP_ID = 'p1-debt_treemap'
 
 
 # Торговля: два процентных стека по товарным группам. Прежний график
@@ -110,8 +110,8 @@ TRADE_LEGACY_CHART_ID = 'p1-Chart 13'
 
 
 TRADE_CHARTS = {
-    'import': ('p1-Диаграмма 47', 'p1-TextBox 3625'),
-    'export': ('p1-Диаграмма 48', 'p1-TextBox 3627'),
+    'import': ('p1-import_chart', 'p1-import_total'),
+    'export': ('p1-export_chart', 'p1-export_total'),
 }
 
 
@@ -123,8 +123,8 @@ TRADE_YEAR = '2024'
 
 
 TRADE_TITLES = {
-    'p1-TextBox 3609': 'Импорт, {year} г.',
-    'p1-TextBox 3611': 'Экспорт, {year} г.',
+    'p1-import_info': 'Импорт, {year} г.',
+    'p1-export_title': 'Экспорт, {year} г.',
 }
 
 
@@ -149,7 +149,7 @@ TRADE_GROUPS = 10   # товарных групп по каждой сторон
 TRADE_FLOW_PARTNERS = 5  # партнёров в колонках import_p1..p5
 
 
-RESOURCE_CHART_ID = 'p1-Chart 49'
+RESOURCE_CHART_ID = 'p1-top_com_chart'
 
 
 # Шкала «Доля мировой добычи» — только целые проценты.
@@ -276,12 +276,12 @@ GDP_MIN_STEP = 1   # процентный пункт: значения лежа�
 
 
 # Блок «Территория»: сноска стоит отдельным блоком под цифрой.
-TERRITORY_NOTE_ID = 'p1-TextBox 47'
+TERRITORY_NOTE_ID = 'p1-pol_note'
 
 
 # Прим. под структурой долга: текст общий для всех стран.
 DEBT_NOTE = {
-    'p1-TextBox 56': [[
+    'p1-debt_note': [[
         'Прим: Кредиты от международных организаций, как правило, '
         'низкорисковые и предоставляются по льготным ставкам'
     ]],
@@ -355,11 +355,15 @@ POLITICS_UNKNOWN_ENTRIES = set()
 
 
 # Сноска под блоком «Территория»: текст общий для всех стран.
+# Разбивка прогонов повторяет шаблон: на слове «сохраняет» в шаблоне
+# висит ссылка на кодбук V-Dem, и подстановка по позициям сохраняет
+# её стиль (розовое подчёркнутое слово, остальной текст — как в шаблоне).
 TERRITORY_NOTE = {
     TERRITORY_NOTE_ID: [[
-        '*',
-        'Территория, где государство сохраняет верховную власть '
-        'и способно подавить конкурирующие центры контроля',
+        '*Территория, где государство ',
+        'сохраняет',
+        ' верховную власть и способно подавить '
+        'конкурирующие центры контроля',
     ]],
 }
 
@@ -391,21 +395,21 @@ TREEMAP_SECTORS = [
 
 
 # Плитка «N% территорий под эффективным контролем государства».
-TERRITORY_ID = 'p1-TextBox 3691'
+TERRITORY_ID = 'p1-pol_territory'
 
 
 FOOD_AFRICA_CATEGORY = 'Африка'
 
 
-FOOD_AFRICA_COLUMN = 'africa_total'
+FOOD_AFRICA_COLUMN = 'food_africa_total'
 
 
-FOOD_AFRICA_TOTAL_ID = 'p2-TextBox 1#2'
+FOOD_AFRICA_TOTAL_ID = 'p2-food_africa_total'
 
 
 # населения». Текст общий, но в макете он страна-специфичный, поэтому
 # берётся из шаблона и проставляется вместе с графиком.
-FOOD_CAPTION_ID = 'p2-TextBox 25'
+FOOD_CAPTION_ID = 'p2-food_info'
 
 
 # Блок «Продовольствие и вода»: калорийность рациона. Левый столбец —
@@ -413,16 +417,16 @@ FOOD_CAPTION_ID = 'p2-TextBox 25'
 # Порядок рядов шаблонный, снизу вверх: от шестого продукта к первому,
 # последним идёт ряд африканского столбца. Цвета закреплены за позициями,
 # поэтому в данные они не пишутся.
-FOOD_CHART_ID = 'p2-Диаграмма 4'
+FOOD_CHART_ID = 'p2-food_chart'
 
 
 FOOD_COUNT = 6
 
 
-FOOD_COUNTRY_COLUMN = 'country_total'
+FOOD_COUNTRY_COLUMN = 'food_country_total'
 
 
-FOOD_COUNTRY_TOTAL_ID = 'p2-TextBox 1#3'
+FOOD_COUNTRY_TOTAL_ID = 'p2-food_country_total'
 
 
 FOOD_NAME = 'top_{number}_food_name_ru'
@@ -437,7 +441,7 @@ FOOD_TITLE_COUNT = 1
 FOOD_TITLE_GLYPH = 0.64   # жирный Arial шире обычного примерно на пятую часть
 
 
-FOOD_TITLE_ID = 'p2-TextBox 63'
+FOOD_TITLE_ID = 'p2-food_title'
 
 
 FOOD_TITLE_MIN = 9.33     # 7 pt — мельче заголовок теряется
@@ -454,7 +458,7 @@ FOOD_VALUE = ('top_1_food_value', 'top_2_food_value', 'top_3_food_Value',
               'top_4_food_value', 'top_5_food_value', 'top_6_food_value')
 
 
-GENERATION_CHART_ID = 'p1-Chart 3'
+GENERATION_CHART_ID = 'p1-generation_chart'
 
 
 GENERATION_SOURCES = [
@@ -470,17 +474,17 @@ GENERATION_SOURCES = [
 ]
 
 
-INTRO_TEXT_ID = 'p1-TextBox 3617'
+INTRO_TEXT_ID = 'p1-description'
 
 
 # Блок «Интро»: заголовок листа и абзац-описание. В таблице заполнены
 # не у всех стран — у остальных остаётся «СТРАНА: » и пустое описание.
-INTRO_TITLE_ID = 'p1-TextBox 3616'
+INTRO_TITLE_ID = 'p1-title'
 
 
 INVESTORS_CAPTION = {
 
-    'p1-TextBox 3674': [['Основные инвесторы в 2024 г., доля в %']],
+    'p1-investors_info': [['Основные инвесторы в 2024 г., доля в %']],
 
 }
 
@@ -488,7 +492,7 @@ INVESTORS_CAPTION = {
 # Бублик «Основные инвесторы»: пять стран-инвесторов и «Другие страны».
 # Цвета точек закреплены в шаблоне за позициями, поэтому порядок долей
 # сохраняется табличным (inv_1 — крупнейший инвестор).
-INVESTORS_CHART_ID = 'p1-Диаграмма 45'
+INVESTORS_CHART_ID = 'p1-investors_chart'
 
 
 INVESTORS_COUNT = 5
@@ -505,12 +509,12 @@ INVESTORS_TITLE_COUNT = 2
 
 # Заголовок блока: два крупнейших инвестора. В шаблоне на его месте стоит
 # авторский текст про Мадагаскар, поэтому у остальных стран он пустел.
-INVESTORS_TITLE_ID = 'p1-TextBox 3673'
+INVESTORS_TITLE_ID = 'p1-investors_title'
 
 
 # линией на правой оси. Годы и границы групп берутся из таблицы, поэтому
 # подписи рядов собираются здесь, а не наследуются от шаблона.
-POPULATION_CHART_ID = 'p2-Диаграмма 2'
+POPULATION_CHART_ID = 'p2-pop_chart'
 
 
 POPULATION_GROUPS = (
@@ -528,7 +532,7 @@ POPULATION_YEARS = ('2000', '2025', '2050')
 
 # Подпись над графиком ресурсов: текст общий для всех стран, но в макете
 # помечен как страна-специфичный, поэтому пустел у всех, кроме Мадагаскара.
-RESOURCE_CAPTION_ID = 'p1-TextBox 3585'
+RESOURCE_CAPTION_ID = 'p1-top_com_info'
 
 
 RESOURCE_COUNT = 10
@@ -540,25 +544,25 @@ RESOURCE_COUNT = 10
 # экономики (сентябрь 2026) порядок одноимённых фигур сменился: первым
 # «TextBox 4» в документе стал ранг ресурса, вторым — подпись долга.
 RESOURCE_RANK_IDS = [
-    'p1-TextBox 4', 'p1-TextBox 8', 'p1-TextBox 9', 'p1-TextBox 10',
-    'p1-TextBox 11#2', 'p1-TextBox 12#2', 'p1-TextBox 13',
-    'p1-TextBox 14#2', 'p1-TextBox 15#2', 'p1-TextBox 16#2',
+    'p1-top_com_1_rank', 'p1-top_com_2_rank', 'p1-top_com_3_rank', 'p1-top_com_4_rank',
+    'p1-top_com_5_rank', 'p1-top_com_6_rank', 'p1-top_com_7_rank',
+    'p1-top_com_8_rank', 'p1-top_com_9_rank', 'p1-top_com_10_rank',
 ]
 
 
 # миллиона, поэтому единица выбирается по величине — как в шаблоне,
 # где экспорт России в Мадагаскар подписан тысячами.
 RU_TRADE = {
-    'p2-Chart 17': {
+    'p2-imp_ru_chart': {
         'name': 'imp_ru_name_{number}',
         'value': 'imp_ru_value_{number}',
-        'caption': 'p2-TextBox 3502',
+        'caption': 'p2-imp_ru_title',
         'title': 'Экспорт России, {unit} долл. США, {year} г. ',
     },
-    'p2-Chart 28': {
+    'p2-exp_ru_chart': {
         'name': 'exp_ru_name_{number}',
         'value': 'exp_ru_value_{number}',
-        'caption': 'p2-TextBox 24',
+        'caption': 'p2-exp_ru_title',
         'title': 'Импорт России, {unit} долл. США, {year} г. ',
     },
 }
@@ -575,7 +579,7 @@ RU_TRADE_YEAR = '2024'
 
 # Бублик «Главные туристы» на втором листе: пять стран и «Прочие».
 # Названия в таблице уже русские, доли лежат долями (0.18 → «18%»).
-TOURISM_CHART_ID = 'p2-Диаграмма 45'
+TOURISM_CHART_ID = 'p2-inbound_arrivals_chart'
 
 
 TOURISM_COUNT = 5
@@ -629,9 +633,9 @@ TOURISM_GENITIVE = {
 # В таблице значения долями (0,0212 → «2,1%»). Рядом стоит среднее
 # по Африке — считается по тем странам, где значение заполнено.
 TOURISM_KPI = {
-    'tour_dir_gdp': {'value': 'p2-TextBox 12', 'average': 'p2-TextBox 15',
+    'tour_dir_gdp': {'value': 'p2-tour_dir_gdp', 'average': 'p2-TextBox 15',
                      'year': 'p2-TextBox 10', 'caption': 'p2-TextBox 16'},
-    'tour_dir_empl': {'value': 'p2-TextBox 37', 'average': 'p2-TextBox 18',
+    'tour_dir_empl': {'value': 'p2-tour_dir_empl', 'average': 'p2-TextBox 18',
                       'year': 'p2-TextBox 34', 'caption': 'p2-TextBox 20',
                       'title': 'p2-TextBox 38'},
 }
@@ -647,7 +651,7 @@ TOURISM_NAME = 'inbound_arrivals_country_{number}'
 # Мадагаскара, поэтому у остальных стран блок пустел и белым пятном
 # перекрывал подпись нижнего сектора.
 TOURISM_NOTE = {
-    'p2-TextBox 35': [
+    'p2-tourism_note': [
         ['Прим: Въездные туристические прибытия, включая отдых, посещение '
          'родственников, шопинг и деловые поездки, но исключая трудовую '
          'миграцию.'],
@@ -665,14 +669,14 @@ TOURISM_TITLE = 'Больше всего поездок из {countries}'
 # Заголовок блока: «Больше всего поездок из Франции и Италии» — два первых
 # направления в родительном падеже. Несклоняемые названия («ЮАР», «Малави»)
 # стоят в словаре как есть, чтобы новое имя было видно в отчёте импорта.
-TOURISM_TITLE_ID = 'p2-TextBox 4'
+TOURISM_TITLE_ID = 'p2-inbound_arrivals_title'
 
 
 TOURISM_TOTAL_COLUMN = 'total_visitors_mln'
 
 
 # Всего прибытий — плашка в середине бублика. В таблице значение в млн.
-TOURISM_TOTAL_ID = 'p2-TextBox 1'
+TOURISM_TOTAL_ID = 'p2-total_visitors_mln'
 
 
 TOURISM_UNKNOWN_NAMES = set()
@@ -686,12 +690,12 @@ WATER_CAPTION = ('Доступ к улучшенным источникам во
                  'на поход туда-обратно), доля населения, {year} г.')
 
 
-WATER_CAPTION_ID = 'p2-TextBox 105'
+WATER_CAPTION_ID = 'p2-water_caption'
 
 
 # Столбец страны стоит рядом с Африкой южнее Сахары: слева, если у страны
 # доступ ниже, и справа, если выше. Мир всегда замыкает.
-WATER_CHART_ID = 'p2-Диаграмма 7'
+WATER_CHART_ID = 'p2-water_chart'
 
 
 WATER_COLOR = '#4190CB'          # столбец страны
@@ -711,7 +715,7 @@ WATER_TITLE = 'Доступ к воде – {level}'
 
 # низкий, между Африкой и миром — средний, на мировом уровне и выше —
 # высокий.
-WATER_TITLE_ID = 'p2-TextBox 104'
+WATER_TITLE_ID = 'p2-water_title'
 
 
 WATER_WORLD = ('water_world', 'Мир')
@@ -735,7 +739,7 @@ DEBT_BILATERAL_COLOR = '#112C3F'
 DEBT_BILATERAL_GROUP = 'Двусторонние\nорганизации'
 
 
-DEBT_CAPTION_ID = 'p1-TextBox 4#2'
+DEBT_CAPTION_ID = 'p1-debt_caption'
 
 
 DEBT_MULTILATERAL_COLOR = '#80B5DC'
@@ -746,9 +750,9 @@ ENERGY_ACCESS_YEAR = 2024
 
 
 ENERGY_RANKS = {
-    'p1-TextBox 3586': 'el_rank',
-    'p1-TextBox 3598': 'el_firms_rank',
-    'p1-TextBox 3604': 'el_losses_rank',
+    'p1-el_rank': 'el_rank',
+    'p1-el_firms_rank': 'el_firms_rank',
+    'p1-el_losses_rank': 'el_losses_rank',
 }
 
 
@@ -771,14 +775,14 @@ ENERGY_RANK_TOTAL = 54
 # короткие (один абзац до ~600 знаков) и живут в одном блоке — бывшей
 # правой колонке. Ссылка el_text_link — на первом глаголе, как в тезисах
 # роста.
-ENERGY_TEXT_ID = 'p1-TextBox 3696'
+ENERGY_TEXT_ID = 'p1-el_text'
 # Бывшую среднюю колонку (TextBox 3651) автор удалил из шаблона, и её имя
 # PowerPoint отдал подписи «Источник: FAO» в сельском хозяйстве. Прежние
 # импорты писали в этот id пустоту — след вычищается в основном проходе,
 # иначе он затирал бы источник у всех стран.
-ENERGY_PARKED_ID = 'p1-TextBox 3651'
+ENERGY_PARKED_ID = 'p1-agro_source'
 # Заголовок блока: два главных источника генерации из данных страны.
-GENERATION_TITLE_ID = 'p1-TextBox 126'
+GENERATION_TITLE_ID = 'p1-generation_title'
 GENERATION_TITLE_NAMES = {
     'Газ': 'газ',
     'Уголь': 'уголь',
@@ -794,18 +798,18 @@ GENERATION_TITLE_NAMES = {
 
 ENERGY_YEARS = {
     'p1-TextBox 3588': None,
-    'p1-TextBox 3595': 'el_firms_year',
-    'p1-TextBox 3601': 'el_losses_year',
+    'p1-el_firms_year': 'el_firms_year',
+    'p1-el_losses_year': 'el_losses_year',
 }
 
 
 HEADER_RANKS = {
-    'p1-TextBox 3639': 'gdp_ppp_rank',
-    'p1-TextBox 3660': 'gdp_n_rank',
-    'p1-TextBox 3665': 'pop_rank',
-    'p1-TextBox 3654': 'fert_rank',
-    'p1-TextBox 3670': 'sur_rank',
-    'p1-TextBox 3643': 'gdp_pc_ppp_rank',
+    'p1-gdp_ppp_rank': 'gdp_ppp_rank',
+    'p1-gdp_n_rank': 'gdp_n_rank',
+    'p1-pop_rank': 'pop_rank',
+    'p1-fert_rank': 'fert_rank',
+    'p1-sur_rank': 'sur_rank',
+    'p1-gdp_pc_ppp_rank': 'gdp_pc_ppp_rank',
 }
 
 
@@ -813,14 +817,14 @@ HEADER_RANKS = {
 # Суверенный рейтинг устроен как показатель с подписью снизу: сам рейтинг
 # крупным кеглем («BBB-», «нет»), под ним агентство мелким («Fitch», «S&P»).
 HEADER_TEXTS = {
-    'p1-TextBox 3621': 'sov_r',      # суверенный рейтинг
-    'p1-TextBox 2': 'sov_sour',      # агентство — источник рейтинга
+    'p1-sov_r': 'sov_r',      # суверенный рейтинг
+    'p1-sov_sour': 'sov_sour',      # агентство — источник рейтинга
 }
 
 
 HEADER_YEARS = {
-    'p1-TextBox 33': 'res_year',
-    'p1-TextBox 35': 'tr_b_year',
+    'p1-res_year': 'res_year',
+    'p1-tr_b_year': 'tr_b_year',
 }
 
 
@@ -836,7 +840,7 @@ POLITICS_FONT = 12.0      # кегль шаблона, px
 # Блок «Политика»: колонка politics хранит три строки вида «Метка: значение».
 # Метки уже набраны в шаблоне жирным, подставляются только значения; глава
 # правительства разложен на имя и роль в скобках — так свёрстан шаблон.
-POLITICS_ID = 'p1-TextBox 3692'
+POLITICS_ID = 'p1-pol_text'
 
 
 POLITICS_MIN_FONT = 9.33
@@ -907,9 +911,9 @@ PERCENT = ((1, 0), (0, 1))
 
 
 ENERGY_VALUES = {
-    'p1-TextBox 46':   ('el_access', PERCENT),  # доступ к э/э, % населения
-    'p1-TextBox 3596': ('el_firms',  PERCENT),  # компании с перебоями, %
-    'p1-TextBox 3602': ('el_losses', PERCENT),  # потери в сетях, % выработки
+    'p1-el_access':   ('el_access', PERCENT),  # доступ к э/э, % населения
+    'p1-el_firms': ('el_firms',  PERCENT),  # компании с перебоями, %
+    'p1-el_losses': ('el_losses', PERCENT),  # потери в сетях, % выработки
 }
 
 
@@ -918,22 +922,22 @@ ENERGY_VALUES = {
 # (77,4 — доля пользователей), год свой у каждой страны: у трёх стран
 # данные старее 2024-го.
 DIGITAL_VALUES = {
-    'p2-TextBox 3586': ('ind_internet', PERCENT),   # пользователи Интернета, %
-    'p2-TextBox 89': ('ind_mob', PERCENT),          # моб. подключения, % населения
-    'p2-TextBox 96': ('broad_mob_conn', PERCENT),   # моб. подключения 3G+, %
-    'p2-TextBox 101': ('social_users', PERCENT),    # активные пользователи соцсетей, %
+    'p2-ind_internet': ('ind_internet', PERCENT),   # пользователи Интернета, %
+    'p2-ind_mob': ('ind_mob', PERCENT),          # моб. подключения, % населения
+    'p2-broad_mob_conn': ('broad_mob_conn', PERCENT),   # моб. подключения 3G+, %
+    'p2-social_users': ('social_users', PERCENT),    # активные пользователи соцсетей, %
 }
 DIGITAL_RANKS = {
-    'p2-TextBox 3588': 'ind_internet_rank',
-    'p2-TextBox 91': 'ind_mob_rank',
-    'p2-TextBox 98': 'broad_mob_conn_rank',
-    'p2-TextBox 103': 'social_users_rank',
+    'p2-ind_internet_rank': 'ind_internet_rank',
+    'p2-ind_mob_rank': 'ind_mob_rank',
+    'p2-broad_mob_conn_rank': 'broad_mob_conn_rank',
+    'p2-social_users_rank': 'social_users_rank',
 }
 DIGITAL_YEARS = {
-    'p2-TextBox 3585': 'ind_internet_year',
-    'p2-TextBox 88': 'ind_mob_year',
-    'p2-TextBox 95': 'broad_mob_conn_year',
-    'p2-TextBox 107': 'social_users_year',
+    'p2-ind_internet_year': 'ind_internet_year',
+    'p2-ind_mob_year': 'ind_mob_year',
+    'p2-broad_mob_conn_year': 'broad_mob_conn_year',
+    'p2-social_users_year': 'social_users_year',
 }
 
 # Новые плитки «Цифровой экономики»: скорость ШПД, цена гигабайта,
@@ -945,18 +949,18 @@ DIGITAL_YEARS = {
 # у всех стран, даже без значения). Годы цены и коммерции — тоже
 # текст шаблона: колонок под них нет; год берётся оттуда и
 # показывается только при заполненном значении.
-DIGITAL_SPEED_ID = 'p2-TextBox 3706'
-DIGITAL_PRICE_ID = 'p2-TextBox 131'
-DIGITAL_PRICE_RANK_ID = 'p2-TextBox 133'
-DIGITAL_PAYM_ID = 'p2-TextBox 137'
-DIGITAL_PAYM_YEAR_ID = 'p2-TextBox 136'
-DIGITAL_PAYM_BENCH_ID = 'p2-TextBox 139'
-DIGITAL_COMMERCE_ID = 'p2-TextBox 142'
-DIGITAL_COMMERCE_BENCH_ID = 'p2-TextBox 143'
-DATACENTERS_ID = 'p2-TextBox 145'
+DIGITAL_SPEED_ID = 'p2-speed'
+DIGITAL_PRICE_ID = 'p2-price_mob_internet'
+DIGITAL_PRICE_RANK_ID = 'p2-price_mob_internet_rank'
+DIGITAL_PAYM_ID = 'p2-made_rec_paym'
+DIGITAL_PAYM_YEAR_ID = 'p2-made_rec_paym_year'
+DIGITAL_PAYM_BENCH_ID = 'p2-benchmark_made_rec_paym_value'
+DIGITAL_COMMERCE_ID = 'p2-d_pay_%'
+DIGITAL_COMMERCE_BENCH_ID = 'p2-d_pay_%_value'
+DATACENTERS_ID = 'p2-data_centers'
 DIGITAL_STATIC_YEARS = {
-    DIGITAL_PRICE_ID: 'p2-TextBox 130',
-    DIGITAL_COMMERCE_ID: 'p2-TextBox 144',
+    DIGITAL_PRICE_ID: 'p2-price_mob_internet_year',
+    DIGITAL_COMMERCE_ID: 'p2-d_pay_%_year',
 }
 
 
@@ -964,9 +968,9 @@ DIGITAL_STATIC_YEARS = {
 # статус (международный / национальный) и провозная ёмкость в тыс. чел.
 # Карточка без данных пустеет целиком, а её иконку снимают отрисовки
 # (AIRPORT_CARDS в src/utils/constants/constants.js).
-AIRPORTS_INTRO_ID = 'p2-Прямоугольник 3603'
-AIRPORTS_TOP_ID = 'p2-TextBox 44'   # заголовок «Топ-3 аэропорта» над карточками
-AIRPORT_CARD_IDS = ['p2-TextBox 56', 'p2-TextBox 59', 'p2-TextBox 3611']
+AIRPORTS_INTRO_ID = 'p2-airports_title'
+AIRPORTS_TOP_ID = 'p2-airports_caption'   # заголовок «Топ-3 аэропорта» над карточками
+AIRPORT_CARD_IDS = ['p2-airport_1_card', 'p2-airport_2_card', 'p2-airport_3_card']
 # Сноска «*» под карточками: в шаблоне она поясняет статус «международный».
 # У страны из этого словаря сноска своя, а звёздочка встаёт у статуса первой
 # карточки: единственный аэропорт Лесото летает только в ЮАР.
@@ -980,9 +984,9 @@ AIRPORT_FOOTNOTES = {
 # при числе больше трёх и до трёх карточек — порт, суда в год, доли морского
 # импорта и экспорта, до трёх отраслевых групп грузов. У страны без портов
 # блок пустой целиком; иконки снимают отрисовки (AIRPORT_CARDS).
-PORTS_INTRO_ID = 'p2-Прямоугольник 3607'
-PORTS_TOP_ID = 'p2-TextBox 3617'
-PORT_CARD_IDS = ['p2-TextBox 3615', 'p2-TextBox 3619', 'p2-TextBox 3620']
+PORTS_INTRO_ID = 'p2-ports_title'
+PORTS_TOP_ID = 'p2-ports_caption'
+PORT_CARD_IDS = ['p2-port_1_card', 'p2-port_2_card', 'p2-port_3_card']
 PORT_BULLET_SIZE = 10.67   # кегль маркера «●» в шаблоне
 PORT_TEXT_SIZE = 9.33      # кегль текста карточки в шаблоне
 
@@ -990,10 +994,10 @@ PORT_TEXT_SIZE = 9.33      # кегль текста карточки в шаб�
 # километров, доли статусов путей и видов перевозок — долями единицы.
 # Ошибка хотя бы в одном столбце блока или нулевая длина — блок пустой:
 # заголовок остаётся, цифры и обе полосы снимаются (и у страны шаблона).
-RAIL_KM_ID = 'p2-TextBox 3610'
-RAIL_RANK_ID = 'p2-TextBox 3629'
-RAIL_USAGE_CHART_ID = 'p2-Диаграмма 3612'
-RAIL_STATUS_CHART_ID = 'p2-Диаграмма 8'
+RAIL_KM_ID = 'p2-rail_km'
+RAIL_RANK_ID = 'p2-rail_km_rank'
+RAIL_USAGE_CHART_ID = 'p2-rail_usage_chart'
+RAIL_STATUS_CHART_ID = 'p2-rail_status_chart'
 RAIL_KM_COLUMN = 'тыс_км'            # длина действующих ж/д, тыс. км
 RAIL_RANK_COLUMN = 'тыс_км_rank'
 RAIL_RANK_TOTAL = 54
@@ -1036,24 +1040,24 @@ HIDDEN_EVERYWHERE = []
 # образования и гос. расходов год среднего по Африке отличается от года
 # значения и дописывается в подпись «…в NNNN г.» (caption).
 EDU_TILES = [
-    {'value': 'p2-TextBox 3636', 'year': 'p2-TextBox 3601',
-     'africa': 'p2-TextBox 70',
+    {'value': 'p2-school_enrollment_primary', 'year': 'p2-school_enrollment_primary_year',
+     'africa': 'p2-primary_sub_saharan_africa',
      'column': 'school_enrollment_primary',
      'year_column': 'school_enrollment_primary_year',
      'africa_column': 'primary_sub_saharan_africa'},
-    {'value': 'p2-TextBox 116', 'year': 'p2-TextBox 117',
-     'africa': 'p2-TextBox 118',
+    {'value': 'p2-school_enrollment_secondary', 'year': 'p2-school_enrollment_secondary_year',
+     'africa': 'p2-secondary_sub_saharan_africa',
      'column': 'school_enrollment_secondary',
      'year_column': 'school_enrollment_secondary_year',
      'africa_column': 'secondary_sub_saharan_africa'},
-    {'value': 'p2-TextBox 3647', 'year': 'p2-TextBox 3648',
-     'africa': 'p2-TextBox 125', 'caption': 'p2-TextBox 126',
+    {'value': 'p2-school_enrollment_tertiary', 'year': 'p2-school_enrollment_tertiary_year',
+     'africa': 'p2-tertiary_sub_saharan_africa', 'caption': 'p2-tertiary_sub_saharan_africa_caption',
      'column': 'school_enrollment_tertiary',
      'year_column': 'school_enrollment_tertiary_year',
      'africa_column': 'tertiary_sub_saharan_africa',
      'africa_year_column': 'tertiary_sub_saharan_africa_year'},
-    {'value': 'p2-TextBox 3665', 'year': 'p2-TextBox 3666',
-     'africa': 'p2-TextBox 3662', 'caption': 'p2-TextBox 3664',
+    {'value': 'p2-gov_exp_on_edu_%_gdp', 'year': 'p2-gov_exp_on_edu_%_gdp_year',
+     'africa': 'p2-gov_sub_saharan_africa', 'caption': 'p2-gov_sub_saharan_africa_caption',
      'column': 'gov_exp_on_edu_%_gdp',
      'year_column': 'gov_exp_on_edu_%_gdp_year',
      'africa_column': 'gov_sub_saharan_africa',
@@ -1072,26 +1076,26 @@ EDU_PERCENT_FLOOR = 0.05
 # Средние по Африке у смертности и коек — статичный текст шаблона:
 # колонок под них в data.xlsx нет, а сами числа у всех стран одни.
 HEALTH_TILES = [
-    {'value': 'p2-TextBox 69', 'rank': 'p2-TextBox 3652',
-     'year': 'p2-TextBox 58', 'column': 'h_spend_sh_gdp',
+    {'value': 'p2-h_spend_sh_gdp', 'rank': 'p2-h_spend_sh_gdp_rank',
+     'year': 'p2-h_spend_year', 'column': 'h_spend_sh_gdp',
      'rank_column': 'h_spend_sh_gdp_rank', 'year_column': 'h_spend_year',
      'digits': 1, 'suffix': '%'},
-    {'value': 'p2-TextBox 3672', 'rank': 'p2-TextBox 3674',
-     'year': 'p2-TextBox 3671', 'column': 'fert_rate',
+    {'value': 'p2-fert_rate', 'rank': 'p2-fert_rate_rank',
+     'year': 'p2-fert_rate_year', 'column': 'fert_rate',
      'rank_column': 'fert_rate_rank', 'year_column': 'fert_rate_year',
      'digits': 1, 'suffix': ''},
-    {'value': 'p2-TextBox 3681', 'year': 'p2-TextBox 3680',
+    {'value': 'p2-inf_mort', 'year': 'p2-inf_mort_year',
      'column': 'inf_mort', 'year_column': 'inf_mort_year',
      'digits': 0, 'suffix': ''},
-    {'value': 'p2-TextBox 3691', 'rank': 'p2-TextBox 3693',
-     'year': 'p2-TextBox 3690', 'column': 'basic_sanit',
+    {'value': 'p2-basic_sanit', 'rank': 'p2-basic_sanit_rank',
+     'year': 'p2-basic_sanit_year', 'column': 'basic_sanit',
      'rank_column': 'basic_sanit_rank', 'year_column': 'basic_sanit_year',
      'digits': 0, 'suffix': '%'},
-    {'value': 'p2-TextBox 3697', 'rank': 'p2-TextBox 3699',
-     'year': 'p2-TextBox 3696', 'column': 'out_pocket_exp',
+    {'value': 'p2-out_pocket_exp', 'rank': 'p2-out_pocket_exp_rank',
+     'year': 'p2-out_pocket_exp_year', 'column': 'out_pocket_exp',
      'rank_column': 'out_pocket_exp_rank', 'year_column': 'out_pocket_exp_year',
      'digits': 0, 'suffix': '%'},
-    {'value': 'p2-TextBox 3683', 'year': 'p2-TextBox 3675',
+    {'value': 'p2-beds_per_10000', 'year': 'p2-beds_per_10000_year',
      'column': 'beds_per_10000', 'year_column': 'beds_per_10000_year',
      'digits': 1, 'suffix': ''},
 ]
@@ -1104,10 +1108,10 @@ HEALTH_TILES = [
 # изъятие — в ресурсы, пополнение — в использование. «Потребление и др.» —
 # остаток тождества, считается от округлённых слагаемых, чтобы пары полос
 # оставались равной длины и после округления.
-AGRO_CHART_ID = 'p1-Диаграмма 3703'
-AGRO_NAME_IDS = ['p1-TextBox 3705', 'p1-TextBox 3706',
-                 'p1-TextBox 3707', 'p1-TextBox 3708']
-AGRO_OTHERS_ID = 'p1-TextBox 3709'
+AGRO_CHART_ID = 'p1-agro_chart'
+AGRO_NAME_IDS = ['p1-top_1_production_name', 'p1-top_2_production_name',
+                 'p1-top_3_production_name', 'p1-top_4_production_name']
+AGRO_OTHERS_ID = 'p1-agro_others'
 AGRO_OTHERS_NAME = 'Остальные'
 AGRO_PAIRS = 5
 # подпись на сегменте мельче 7% самой длинной полосы не помещается
@@ -1182,7 +1186,7 @@ RAIL_CORRIDORS = [
 # а колонка «длина, км» с выносками встаёт напротив своих строк — их
 # ставят по одной формуле все три отрисовки (ROADS_KM_IDS/ROADS_TICK_IDS
 # в src/utils/constants/constants.js).
-ROADS_CHART_ID = 'p2-Диаграмма 3590'
+ROADS_CHART_ID = 'p2-roads_chart'
 ROADS_TYPES = ['Прочие дороги', 'Региональные дороги',
                'Национальные дороги', 'Магистрали']
 ROADS_UNPAVED_SUFFIX = '_без твердого покрытия'
@@ -1192,8 +1196,8 @@ ROADS_LABEL_MIN = 0.07
 # Колонка «длина, км»: боксы шаблона сверху вниз, значения ложатся в первые
 # N из них — по строкам стека, от верхней к нижней.
 ROADS_KM_SUFFIX = '_км'
-ROADS_KM_IDS = ['p2-TextBox 47', 'p2-TextBox 51',
-                'p2-TextBox 53', 'p2-TextBox 60']
+ROADS_KM_IDS = ['p2-roads_km_1', 'p2-roads_km_2',
+                'p2-roads_km_3', 'p2-roads_km_4']
 
 
 # Показатель шапки: колонка data.xlsx, множитель до единиц шаблона,
@@ -1201,14 +1205,14 @@ ROADS_KM_IDS = ['p2-TextBox 47', 'p2-TextBox 51',
 # ВВП на душу лежит в долларах, а подписан «тыс. долл./чел.».
 HEADER_VALUES = {
     # id блока               колонка         ×        точность     суффикс
-    'p1-TextBox 3638': ('gdp_ppp',    1.0,   BY_SIZE,     ''),   # ВВП по ППС, млрд долл.
-    'p1-TextBox 3657': ('gdp_n',      1.0,   BY_SIZE,     ''),   # номинальный ВВП, млрд долл.
-    'p1-TextBox 3663': ('pop',        1.0,   BY_SIZE,     ''),   # население, млн чел.
-    'p1-TextBox 3668': ('sur',        1.0,   BY_SIZE,     ''),   # территория, тыс. км²
-    'p1-TextBox 3642': ('gdp_pc_ppp', 0.001, ONE_DECIMAL, ''),   # ВВП на душу, тыс. долл./чел.
-    'p1-TextBox 3646': ('fert',       1.0,   ONE_DECIMAL, ''),   # СКР, детей на женщину
-    'p1-TextBox 31':   ('res',        1.0,   ONE_DECIMAL, ''),   # резервы, мес. импорта
-    'p1-TextBox 24':   ('tr_b',       1.0,   PERCENT,     '%'),  # сальдо, % ВВП
+    'p1-gdp_ppp': ('gdp_ppp',    1.0,   BY_SIZE,     ''),   # ВВП по ППС, млрд долл.
+    'p1-gdp_n': ('gdp_n',      1.0,   BY_SIZE,     ''),   # номинальный ВВП, млрд долл.
+    'p1-pop': ('pop',        1.0,   BY_SIZE,     ''),   # население, млн чел.
+    'p1-sur': ('sur',        1.0,   BY_SIZE,     ''),   # территория, тыс. км²
+    'p1-gdp_pc_ppp': ('gdp_pc_ppp', 0.001, ONE_DECIMAL, ''),   # ВВП на душу, тыс. долл./чел.
+    'p1-fert': ('fert',       1.0,   ONE_DECIMAL, ''),   # СКР, детей на женщину
+    'p1-res':   ('res',        1.0,   ONE_DECIMAL, ''),   # резервы, мес. импорта
+    'p1-tr_b':   ('tr_b',       1.0,   PERCENT,     '%'),  # сальдо, % ВВП
 }
 
 
@@ -1217,14 +1221,14 @@ HEADER_VALUES = {
 # объектов PowerPoint старый ID может уже принадлежать другому элементу, поэтому
 # оставлять исторические ключи в country JSON небезопасно.
 HEADER_GENERATED_IDS = {
-    'p1-TextBox 6', 'p1-TextBox 13', 'p1-TextBox 53',
-    'p1-TextBox 9', 'p1-TextBox 25', 'p1-TextBox 54',
-    'p1-TextBox 27', 'p1-TextBox 31', 'p1-TextBox 37',
-    'p1-TextBox 41', 'p1-TextBox 46', 'p1-TextBox 51',
-    'p1-TextBox 3593', 'p1-TextBox 3594', 'p1-TextBox 3595',
-    'p1-TextBox 3596', 'p1-TextBox 3597', 'p1-TextBox 3605',
-    'p1-TextBox 3606', 'p1-TextBox 3607', 'p1-TextBox 3609',
-    'p1-TextBox 3611',
+    'p1-debt_legend_rect', 'p1-top_com_7_rank', 'p1-TextBox 53',
+    'p1-top_com_3_rank', 'p1-TextBox 25', 'p1-TextBox 54',
+    'p1-TextBox 27', 'p1-res', 'p1-TextBox 37',
+    'p1-TextBox 41', 'p1-el_access', 'p1-TextBox 51',
+    'p1-TextBox 3593', 'p1-TextBox 3594', 'p1-el_firms_year',
+    'p1-el_firms', 'p1-TextBox 3597', 'p1-TextBox 3605',
+    'p1-TextBox 3606', 'p1-import_subtitle', 'p1-import_info',
+    'p1-export_title',
     GROWTH_BULLETS_ID,
     DEBT_CAPTION_ID,
     RANK_LEGEND_ID,
@@ -2735,7 +2739,7 @@ def build_digital_extra(record, runs):
             return None
         return None if value is None else format_header_value(value, rule)
 
-    speed = number('speed', ((0, 0),))
+    speed = number('speed_fixed_internet', ((0, 0),))
     text[DIGITAL_SPEED_ID] = [[speed]] if speed else [['—']]
 
     values = {
@@ -3255,21 +3259,22 @@ def template_series_names(chart_id):
 # таблицы деталей (шесть строк: потребность, проект, статус, российская
 # сторона, заказчик, горизонт).
 PROJECT_TITLE_IDS = [
-    'p3-TextBox 37', 'p3-TextBox 38', 'p3-TextBox 39',
-    'p3-TextBox 40', 'p3-TextBox 41', 'p3-TextBox 42',
+    'p3-pr_1_title', 'p3-pr_2_title', 'p3-pr_3_title',
+    'p3-pr_4_title', 'p3-pr_5_title', 'p3-pr_6_title',
 ]
 PROJECT_TABLE_IDS = [
-    'p3-Таблица 4', 'p3-Таблица 6', 'p3-Таблица 9',
-    'p3-Таблица 10', 'p3-Таблица 32', 'p3-Таблица 34',
+    'p3-pr_1_table', 'p3-pr_2_table', 'p3-pr_3_table',
+    'p3-pr_4_table', 'p3-pr_5_table', 'p3-pr_6_table',
 ]
 PROJECT_TABLE_ROWS = 6
 
 # Комментарии блока «Продовольствие и вода»: food_comment — под графиком
-# калорийности (p2-TextBox 67), water_comment — под графиком доступа
-# к воде (p2-TextBox 111). Кегль ужимается под рамку при длинном тексте.
-FOOD_COMMENT_ID = 'p2-TextBox 67'
-WATER_COMMENT_ID = 'p2-TextBox 111'
-FOOD_COMMENT_FONT = 12.0
+# калорийности, water_comment — под графиком доступа к воде. Обе фигуры
+# переименованы автором в Области выделения по конвенции сшивки
+# «имя фигуры = имя колонки». Кегль ужимается под рамку при длинном тексте.
+FOOD_COMMENT_ID = 'p2-food_comment'
+WATER_COMMENT_ID = 'p2-water_comment'
+FOOD_COMMENT_FONT = 8.0
 
 
 def build_food_comments(record, food_box, water_box):
@@ -3282,16 +3287,16 @@ def build_food_comments(record, food_box, water_box):
         if not value:
             text[ident] = [['']]
             continue
-        size = min(FOOD_COMMENT_FONT, energy_font_size([value], box))
-        text[ident] = [style_runs([value], size)]
+        text[ident] = [style_runs([value], FOOD_COMMENT_FONT)]
     return text
 
 
 # Список «Проекты России в …» на втором листе: заголовок с названием
 # страны в предложном падеже и буллиты из pr_ru_N со ссылкой на первом
 # глаголе. Субъект до глагола набирается жирным, как в шаблоне.
-RU_PROJECTS_ID = 'p2-TextBox 3504'
-RU_PROJECTS_FONT = 12.0
+RU_PROJECTS_ID = 'p2-pr_ru_list'
+RU_PROJECTS_FONT = 8.0
+RU_PROJECTS_TITLE_FONT = 10.0
 COUNTRY_IN = {
     'DZA': 'в Алжире', 'AGO': 'в Анголе', 'BEN': 'в Бенине',
     'BWA': 'в Ботсване', 'BFA': 'в Буркина-Фасо', 'BDI': 'в Бурунди',
@@ -3308,7 +3313,7 @@ COUNTRY_IN = {
     'MUS': 'на Маврикии', 'MAR': 'в Марокко', 'MOZ': 'в Мозамбике',
     'NAM': 'в Намибии', 'NER': 'в Нигере', 'NGA': 'в Нигерии',
     'RWA': 'в Руанде', 'SEN': 'в Сенегале',
-    'SYC': 'на Сейшельских Островах', 'SLE': 'в Сьерра-Леоне',
+    'SYC': 'на Сейшелах', 'SLE': 'в Сьерра-Леоне',
     'SOM': 'в Сомали', 'ZAF': 'в ЮАР', 'SSD': 'в Южном Судане',
     'SDN': 'в Судане', 'STP': 'в Сан-Томе и Принсипи',
     'TZA': 'в Танзании', 'TGO': 'в Того', 'TUN': 'в Тунисе',
@@ -3428,7 +3433,7 @@ def build_projects(record):
 # ссылка inv_pr_N_link — на первом глаголе, как в тезисах роста. Стиль
 # простой (без жирного субъекта), кегль ужимается под рамку блока при
 # длинном списке; заголовок «Ключевые инвестпроекты» — разметка.
-INVEST_PROJECTS_ID = 'p1-TextBox 3655'
+INVEST_PROJECTS_ID = 'p1-inv_pr_list'
 INVEST_PROJECTS_FONT = 12.0
 
 _TEMPLATE_PARAGRAPH_COUNTS = None
@@ -3510,13 +3515,11 @@ def build_ru_projects(record, code, box):
         return {RU_PROJECTS_ID: _pad_paragraphs(RU_PROJECTS_ID, [['']])}
 
     title = f'Проекты России {COUNTRY_IN.get(code, "в стране")}:'
-    size = min(RU_PROJECTS_FONT, energy_font_size(
-        [title] + [value for value, _ in items], box
-    ))
+    size = RU_PROJECTS_FONT
     # стиль прогонов задаётся явно: в шаблоне ссылка растянута на весь
     # абзац, и унаследованное подчёркивание расползалось за глагол
     plain = {'u': False, 'color': '#000000'}
-    paragraphs = [style_runs([title], size)]
+    paragraphs = [style_runs([title], RU_PROJECTS_TITLE_FONT)]
     for value, href in items:
         parts = linked_first_verb(value, href) \
             if href.lower().startswith(('http://', 'https://')) else [value]
@@ -3938,6 +3941,9 @@ def main():
         text.update(build_food_comments(
             record or {}, food_comment_box, water_comment_box
         ))
+        # следы старых имён комментариев (до переименования фигур автором)
+        text.pop('p2-TextBox 111', None)
+        text.pop('p2-TextBox 67', None)
         # рамки и скрытые блоки — переопределения разметки из данных страны
         content.setdefault('boxes', {}).update(rail_boxes)
         # список скрытых блоков собирается импортом с нуля: устаревшие

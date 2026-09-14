@@ -1,31 +1,91 @@
-import React from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { fillStats } from '../../utils/coverage';
 import './CountrySelect.css';
 
-// Смена страны подставляет её контент в тот же макет листа.
-// Страны разделены по наличию контента: у остальных лист пока шаблонный,
-// и это видно сразу в списке, а не выясняется постфактум.
+// Выбор страны и прогресс заполнения — один контрол: в списке каждая
+// страна показана с баром и процентом заполненности (по канону сшивки,
+// см. utils/coverage.js). Полностью заполненные — в топе, с галочкой
+// слева и 100% справа; остальные — по убыванию заполненности.
 const CountrySelect = ({ value, countries, onChange }) => {
-  const filled = countries.filter((country) => country.hasContent);
-  const empty = countries.filter((country) => !country.hasContent);
+  const [isOpen, setIsOpen] = useState(false);
+  const anchor = useRef(null);
 
-  const option = (country) => (
-    <option key={country.code} value={country.code}>
-      {country.name}
-    </option>
-  );
+  // контент стран статичен в рамках сессии — считаем один раз
+  const stats = useMemo(() => fillStats(countries), [countries]);
+  const current = stats.find((row) => row.code === value);
+
+  const toggle = () => setIsOpen((open) => !open);
+
+  // закрытие кликом мимо карточки и по Escape
+  useEffect(() => {
+    if (!isOpen) return undefined;
+    const onClick = (evt) => {
+      if (!anchor.current?.contains(evt.target)) setIsOpen(false);
+    };
+    const onKey = (evt) => {
+      if (evt.key === 'Escape') setIsOpen(false);
+    };
+    document.addEventListener('mousedown', onClick);
+    document.addEventListener('keydown', onKey);
+    return () => {
+      document.removeEventListener('mousedown', onClick);
+      document.removeEventListener('keydown', onKey);
+    };
+  }, [isOpen]);
 
   return (
-    <label className="country-select">
+    <div className="country-select" ref={anchor}>
       <span className="country-select__label">Страна</span>
-      <select
-        className="country-select__field"
-        value={value}
-        onChange={(evt) => onChange(evt.target.value)}
-      >
-        <optgroup label="Контент заполнен">{filled.map(option)}</optgroup>
-        <optgroup label={`Только шаблон (${empty.length})`}>{empty.map(option)}</optgroup>
-      </select>
-    </label>
+      {/* карточка позиционируется от этой обёртки — прикреплена к полю */}
+      <div className="country-select__control">
+        <button
+          type="button"
+          className={`country-select__field ${isOpen ? 'country-select__field_open' : ''}`}
+          onClick={toggle}
+        >
+          <span className="country-select__current">{current?.name || value}</span>
+          <span className="country-select__meta">{current ? `${current.percent}%` : ''}</span>
+          <span className="country-select__caret" aria-hidden="true">▾</span>
+        </button>
+
+        {isOpen && (
+          <div className="country-select__card" role="listbox">
+            {stats.map((row) => (
+              <button
+                key={row.code}
+                type="button"
+                role="option"
+                aria-selected={row.code === value}
+                className={`country-select__row ${row.code === value ? 'country-select__row_active' : ''}`}
+                title={`закрыто блоков: ${row.filled} из ${row.total}`}
+                onClick={() => { onChange(row.code); setIsOpen(false); }}
+              >
+                <span className={`country-select__check ${row.complete ? 'country-select__check_done' : ''}`}>
+                  {row.complete ? '✓' : ''}
+                </span>
+                <span className="country-select__name">{row.name}</span>
+                <span className="country-select__bar">
+                  <span
+                    className="country-select__fill"
+                    style={{ width: `${row.percent}%` }}
+                  />
+                </span>
+                <span className="country-select__percent">{`${row.percent}%`}</span>
+                {row.gaps.length > 0 && (
+                  <span className="country-select__miss">
+                    {'Нет: '}
+                    {row.gaps.slice(0, 5).map((gap) => (
+                      gap.filled === 0 ? gap.name : `${gap.name} ${gap.filled}/${gap.total}`
+                    )).join(' · ')}
+                    {row.gaps.length > 5 ? ` · ещё ${row.gaps.length - 5}` : ''}
+                  </span>
+                )}
+              </button>
+            ))}
+          </div>
+        )}
+      </div>
+    </div>
   );
 };
 

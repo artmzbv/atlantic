@@ -10,27 +10,27 @@ export const TEMPLATE_COUNTRY = 'MDG';
 
 // Заголовок листа: в шаблоне это «МАДАГАСКАР: АГРАРНО-СЫРЬЕВАЯ ЭКОНОМИКА…».
 // Первый прогон — название страны с двоеточием, второй — формулировка.
-export const TITLE_ID = 'p1-TextBox 3616';
+export const TITLE_ID = 'p1-title';
 
 // Карта Африки в новой шапке. Геометрия берётся из объекта Мадагаскара,
 // а изображение меняется по ISO-коду выбранной страны.
-export const HEADER_MAP_ID = 'p1-Picture 9';
+export const HEADER_MAP_ID = 'p1-header_map';
 
 // Карта блока «Логистика и инфраструктура» на втором листе. Картинки готовит
 // scripts/import_infra.py: он кадрирует исходный SVG под рамку блока, поэтому
 // обрезка шаблона (она была подогнана под Мадагаскар) снимается.
-export const INFRA_MAP_ID = 'p2-Рисунок 57';
+export const INFRA_MAP_ID = 'p2-infra_map';
 
 // Карта блока «Цифровая экономика» на втором листе (подводные кабели и сети).
 // Картинки готовит scripts/import_digit.py из папки africa_digit: исходники
 // уже сняты по своей стране, кадрировать их не нужно.
-export const DIGITAL_MAP_ID = 'p2-Рисунок 3634';
+export const DIGITAL_MAP_ID = 'p2-digit_map';
 
 // Treemap «Структура ВВП». В исходном PPTX подписи его ячеек были
 // нарисованы отдельными текстовыми фигурами поверх диаграммы. После перехода
 // на страновые данные подписи рисует сама диаграмма, поэтому старые фигуры
 // нужно скрывать и в вебе, и в экспортируемом PPTX.
-export const TREEMAP_ID = 'p1-Диаграмма 36';
+export const TREEMAP_ID = 'p1-gdp_structure_treemap';
 export const TREEMAP_LEGACY_OVERLAYS = new Set([
   'p1-TextBox 14',
   'p1-TextBox 15',
@@ -62,11 +62,11 @@ export const PAGES = [1, 2, 3];
 // Надписи в шаблоне расставлены руками под 10 строк; у стран число ресурсов
 // разное, поэтому все три отрисовки (веб и оба экспорта) позиционируют их
 // по одной формуле: строки делят область построения на равные полосы.
-export const RESOURCE_CHART_ID = 'p1-Chart 49';
+export const RESOURCE_CHART_ID = 'p1-top_com_chart';
 export const RESOURCE_RANK_IDS = [
-  'p1-TextBox 4', 'p1-TextBox 8', 'p1-TextBox 9', 'p1-TextBox 10',
-  'p1-TextBox 11#2', 'p1-TextBox 12#2', 'p1-TextBox 13',
-  'p1-TextBox 14#2', 'p1-TextBox 15#2', 'p1-TextBox 16#2',
+  'p1-top_com_1_rank', 'p1-top_com_2_rank', 'p1-top_com_3_rank', 'p1-top_com_4_rank',
+  'p1-top_com_5_rank', 'p1-top_com_6_rank', 'p1-top_com_7_rank',
+  'p1-top_com_8_rank', 'p1-top_com_9_rank', 'p1-top_com_10_rank',
 ];
 // Отступы области построения, замеренные по рендеру PowerPoint (px листа):
 // сверху до первой полосы и снизу под подписи оси.
@@ -91,26 +91,26 @@ export const RESOURCE_RANK_FONT = 9.33; // кегль надписей мест 
 // в 100%, и колонка отходит вправо, чтобы не слипнуться с «83,0%».
 export const RESOURCE_RANK_MIN_GAP = 8;
 // Шапка колонки — «место в мире»; прижимается к концу оси вместе с числами.
-export const RESOURCE_RANK_TITLE_ID = 'p1-TextBox 3583';
+export const RESOURCE_RANK_TITLE_ID = 'p1-top_com_text';
 
 // Подпись под заголовком блока опускается, если заголовок не влез в одну
 // строку: в шаблоне блоки стоят впритык, и вторая строка заголовка ложится
 // на подпись («Главные источники пищи - рис и арахисовое масло»).
 export const TEXT_BELOW = [
   // limit — график, на область построения которого подпись заезжать не должна
-  { id: 'p2-TextBox 25', after: 'p2-TextBox 63', limit: 'p2-Диаграмма 4' },
+  { id: 'p2-food_info', after: 'p2-food_title', limit: 'p2-food_chart' },
 ];
 
 // Карточки с иконкой в блоках «Аэропорты» (самолёт) и «Порты» (судно).
 // Пустая карточка снимается вместе со своей иконкой — иконка каркасная
 // и иначе висела бы рядом с пустым местом. Сверху вниз.
 export const AIRPORT_CARDS = [
-  { text: 'p2-TextBox 56', icon: 'p2-Рисунок 50' },
-  { text: 'p2-TextBox 59', icon: 'p2-Рисунок 3606' },
-  { text: 'p2-TextBox 3611', icon: 'p2-Рисунок 3613' },
-  { text: 'p2-TextBox 3615', icon: 'p2-Рисунок 55' },
-  { text: 'p2-TextBox 3619', icon: 'p2-Рисунок 3618' },
-  { text: 'p2-TextBox 3620', icon: 'p2-Рисунок 3621' },
+  { text: 'p2-airport_1_card', icon: 'p2-Рисунок 50' },
+  { text: 'p2-airport_2_card', icon: 'p2-Рисунок 3606' },
+  { text: 'p2-airport_3_card', icon: 'p2-Рисунок 3613' },
+  { text: 'p2-port_1_card', icon: 'p2-Рисунок 55' },
+  { text: 'p2-port_2_card', icon: 'p2-Рисунок 3618' },
+  { text: 'p2-port_3_card', icon: 'p2-Рисунок 3621' },
 ];
 
 // Карточки проектов на листе «Сотрудничество с Россией»: первая колонка
@@ -118,20 +118,20 @@ export const AIRPORT_CARDS = [
 // разметка, она остаётся у всех стран; у страны без своих проектов
 // пустеет только колонка значений. Правило то же в обеих выгрузках.
 export const LABEL_TABLES = new Set([
-  'p3-Таблица 4', 'p3-Таблица 6', 'p3-Таблица 9',
-  'p3-Таблица 10', 'p3-Таблица 32', 'p3-Таблица 34',
+  'p3-pr_1_table', 'p3-pr_2_table', 'p3-pr_3_table',
+  'p3-pr_4_table', 'p3-pr_5_table', 'p3-pr_6_table',
 ]);
 
 // Названия над карточками проектов на листе «Сотрудничество с Россией»:
 // двухстрочное название в шаблоне заезжает на таблицу под ним. Текст,
 // чей бокс пересекает объект снизу, поднимается — зеркально TEXT_BELOW.
 export const TEXT_ABOVE = [
-  { id: 'p3-TextBox 37', limit: 'p3-Таблица 4' },
-  { id: 'p3-TextBox 38', limit: 'p3-Таблица 6' },
-  { id: 'p3-TextBox 39', limit: 'p3-Таблица 9' },
-  { id: 'p3-TextBox 40', limit: 'p3-Таблица 10' },
-  { id: 'p3-TextBox 41', limit: 'p3-Таблица 32' },
-  { id: 'p3-TextBox 42', limit: 'p3-Таблица 34' },
+  { id: 'p3-pr_1_title', limit: 'p3-pr_1_table' },
+  { id: 'p3-pr_2_title', limit: 'p3-pr_2_table' },
+  { id: 'p3-pr_3_title', limit: 'p3-pr_3_table' },
+  { id: 'p3-pr_4_title', limit: 'p3-pr_4_table' },
+  { id: 'p3-pr_5_title', limit: 'p3-pr_5_table' },
+  { id: 'p3-pr_6_title', limit: 'p3-pr_6_table' },
 ];
 export const TEXT_ABOVE_GAP = 4; // px листа между низом текста и объектом
 
@@ -139,8 +139,8 @@ export const TEXT_ABOVE_GAP = 4; // px листа между низом текс
 // столбцов Мадагаскара, а у страны с другим рационом столбец выше, и цифра
 // оказывается внутри него. Ставятся по вершине своего столбца.
 export const COLUMN_TOTALS = [
-  { id: 'p2-TextBox 1#2', chart: 'p2-Диаграмма 4', index: 0 },
-  { id: 'p2-TextBox 1#3', chart: 'p2-Диаграмма 4', index: 1 },
+  { id: 'p2-food_africa_total', chart: 'p2-food_chart', index: 0 },
+  { id: 'p2-food_country_total', chart: 'p2-food_chart', index: 1 },
 ];
 export const COLUMN_TOTAL_GAP = 3; // px листа между вершиной столбца и подписью
 
@@ -148,7 +148,7 @@ export const COLUMN_TOTAL_GAP = 3; // px листа между вершиной 
 // построения своей диаграммы: в шаблоне блок выставлен на глаз, и при
 // каждом сдвиге бублика надпись уезжает из середины.
 export const PIE_CENTER_LABELS = [
-  { id: 'p2-TextBox 1', chart: 'p2-Диаграмма 45' },
+  { id: 'p2-total_visitors_mln', chart: 'p2-inbound_arrivals_chart' },
 ];
 
 // Поле вокруг плиток treemap (px листа). PowerPoint оставляет его у обоих
@@ -156,7 +156,7 @@ export const PIE_CENTER_LABELS = [
 // рендеру шаблона: ~9 px с каждой стороны). Без него в вебе верхние плитки
 // въезжали под подпись «- Двусторонние кредиты», а тримап структуры
 // выходил за границы блока — на график торговли.
-export const TREEMAP_INSETS = { 'p1-Chart 1': 9.5, 'p1-Диаграмма 36': 9.5 };
+export const TREEMAP_INSETS = { 'p1-debt_treemap': 9.5, 'p1-gdp_structure_treemap': 9.5 };
 
 // Подраздел «Автодороги»: колонка «длина, км» и выноски стоят напротив
 // строк стека. Число типов дорог у стран разное (у островных нет
@@ -164,9 +164,9 @@ export const TREEMAP_INSETS = { 'p1-Chart 1': 9.5, 'p1-Диаграмма 36': 9
 // строки делят область построения на равные полосы, лишние подписи
 // и выноски убираются вместе с отсутствующей строкой — пустого места
 // на графике не остаётся.
-export const ROADS_CHART_ID = 'p2-Диаграмма 3590';
+export const ROADS_CHART_ID = 'p2-roads_chart';
 export const ROADS_KM_IDS = [ // сверху вниз
-  'p2-TextBox 47', 'p2-TextBox 51', 'p2-TextBox 53', 'p2-TextBox 60',
+  'p2-roads_km_1', 'p2-roads_km_2', 'p2-roads_km_3', 'p2-roads_km_4',
 ];
 export const ROADS_TICK_IDS = [ // сверху вниз
   'p2-Прямая соединительная линия 112',
@@ -183,7 +183,7 @@ export const ROADS_TICK_IDS = [ // сверху вниз
 export const ROW_TICKS = [
   { chart: ROADS_CHART_ID, ids: ROADS_TICK_IDS },
   {
-    chart: 'p1-Диаграмма 47',
+    chart: 'p1-import_chart',
     ids: [
       'p1-Прямая соединительная линия 112#2',
       'p1-Прямая соединительная линия 113#2',
@@ -198,7 +198,7 @@ export const ROW_TICKS = [
     ],
   },
   {
-    chart: 'p1-Диаграмма 48',
+    chart: 'p1-export_chart',
     ids: [
       'p1-Прямая соединительная линия 112',
       'p1-Прямая соединительная линия 113',
@@ -218,13 +218,13 @@ export const ROW_TICKS = [
 // своих полос, а число товарных групп у стран одинаковое, но высота блока
 // в шаблоне под них не подогнана.
 export const TRADE_TOTALS = [
-  { chart: 'p1-Диаграмма 47', totals: 'p1-TextBox 3625' },
-  { chart: 'p1-Диаграмма 48', totals: 'p1-TextBox 3627' },
+  { chart: 'p1-import_chart', totals: 'p1-import_total' },
+  { chart: 'p1-export_chart', totals: 'p1-export_total' },
 ];
 
 // Подписи, которым нельзя переноситься, хотя их бокс в шаблоне узкий:
 // «Источник: МВФ» под бубликом инвесторов рвался на две строки.
-export const NO_WRAP_IDS = ['p1-TextBox 3675'];
+export const NO_WRAP_IDS = ['p1-investors_source'];
 
 // Подписи, выравниваемые по верху другого блока: «Источник: МВФ» под
 // бубликом должен стоять на одной линии с «Источник: World Mining data».
@@ -232,5 +232,5 @@ export const NO_WRAP_IDS = ['p1-TextBox 3675'];
 // «Топ-4 культуры…» сельского хозяйства, и старое правило утаскивало
 // источник МВФ на описание энергетики.
 export const ALIGN_TOP_TO = [
-  { id: 'p1-TextBox 3675', target: 'p1-TextBox 3700' },
+  { id: 'p1-investors_source', target: 'p1-top_com_source' },
 ];

@@ -72,16 +72,16 @@ const NS = {
 // Листы страны. Совпадает с PAGES в src/utils/constants/constants.js.
 const PAGES = [1, 2, 3];
 const NO_WRAP_HEADER_IDS = new Set([
-  'p1-TextBox 3638',
-  'p1-TextBox 3657',
-  'p1-TextBox 3663',
-  'p1-TextBox 3646',
-  'p1-TextBox 3668',
-  'p1-TextBox 3642',
-  'p1-TextBox 31',
-  'p1-TextBox 24',
-  'p1-TextBox 33',
-  'p1-TextBox 35',
+  'p1-gdp_ppp',
+  'p1-gdp_n',
+  'p1-pop',
+  'p1-fert',
+  'p1-sur',
+  'p1-gdp_pc_ppp',
+  'p1-res',
+  'p1-tr_b',
+  'p1-res_year',
+  'p1-tr_b_year',
 ]);
 const MIME = 'application/vnd.openxmlformats-officedocument.presentationml.presentation';
 const PACKAGE_REL = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships/package';

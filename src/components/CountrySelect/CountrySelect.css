@@ -1,4 +1,5 @@
 .country-select {
+  position: relative;
   display: flex;
   align-items: center;
   gap: var(--gap-s);
@@ -10,15 +11,136 @@
 }
 
 .country-select__field {
+  display: flex;
+  align-items: center;
+  gap: var(--gap-s);
   min-width: 200px;
   padding: 10px var(--gap-m);
   border: 1px solid var(--color-line);
   border-radius: var(--radius);
   background: var(--color-surface);
+  font: inherit;
   cursor: pointer;
 }
 
 .country-select__field:focus-visible {
   outline: 2px solid var(--color-accent);
   outline-offset: 1px;
+}
+
+.country-select__current {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: left;
+}
+
+.country-select__meta {
+  color: var(--color-ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.country-select__caret {
+  color: var(--color-ink-muted);
+  transition: transform 0.15s ease;
+}
+
+.country-select__field_open .country-select__caret {
+  transform: rotate(180deg);
+}
+
+/* Обёртка поля: от неё позиционируется карточка — список прикреплён
+   к самому дропдауну, а не висит по центру экрана. */
+.country-select__control {
+  position: relative;
+}
+
+/* Карточка-список под полем: страна + бар + процент заполненности. */
+.country-select__card {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 20;
+  width: min(560px, calc(100vw - var(--gap-l) * 2));
+  max-height: min(560px, calc(100vh - 160px));
+  overflow-y: auto;
+  padding: var(--gap-s);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+}
+
+.country-select__row {
+  display: grid;
+  /* имя — фиксированной ширины (самое длинное — «Экваториальная Гвинея»),
+     бар начинается сразу за ним и забирает остаток строки */
+  grid-template-columns: 18px 165px minmax(0, 1fr) 44px;
+  align-items: center;
+  gap: var(--gap-s);
+  width: 100%;
+  padding: 4px 6px;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+/* вторая строка: недостающие блоки, частичные — со счётом;
+   строго одна строка — лишнее обрезается многоточием */
+.country-select__miss {
+  grid-column: 2 / 5;
+  margin-top: -2px;
+  color: #9aa4af;
+  font-size: 12px;
+  line-height: 1.35;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.country-select__row:hover {
+  background: rgba(65, 144, 203, 0.08);
+}
+
+.country-select__row_active {
+  background: rgba(65, 144, 203, 0.14);
+}
+
+.country-select__check {
+  color: transparent;
+  font-weight: 700;
+}
+
+.country-select__check_done {
+  color: #2f9e44;
+}
+
+.country-select__name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.country-select__bar {
+  height: 8px;
+  border-radius: 4px;
+  background: #e4e9ee;
+  overflow: hidden;
+}
+
+.country-select__fill {
+  display: block;
+  height: 100%;
+  border-radius: 4px;
+  background: #4190cb;
+}
+
+.country-select__percent {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: #404040;
 }

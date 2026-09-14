@@ -57,7 +57,10 @@ const CountrySelect = ({ value, countries, onChange }) => {
                 role="option"
                 aria-selected={row.code === value}
                 className={`country-select__row ${row.code === value ? 'country-select__row_active' : ''}`}
-                title={`закрыто блоков: ${row.filled} из ${row.total}`}
+                title={`закрыто блоков: ${row.filled} из ${row.total}`
+                  + (row.gaps.length ? `\nНет: ${row.gaps.map((gap) => (
+                    gap.filled === 0 ? gap.name : `${gap.name} ${gap.filled}/${gap.total}`
+                  )).join(', ')}` : '')}
                 onClick={() => { onChange(row.code); setIsOpen(false); }}
               >
                 <span className={`country-select__check ${row.complete ? 'country-select__check_done' : ''}`}>
@@ -73,11 +76,9 @@ const CountrySelect = ({ value, countries, onChange }) => {
                 <span className="country-select__percent">{`${row.percent}%`}</span>
                 {row.gaps.length > 0 && (
                   <span className="country-select__miss">
-                    {'Нет: '}
-                    {row.gaps.slice(0, 5).map((gap) => (
+                    {`Нет: ${row.gaps.map((gap) => (
                       gap.filled === 0 ? gap.name : `${gap.name} ${gap.filled}/${gap.total}`
-                    )).join(' · ')}
-                    {row.gaps.length > 5 ? ` · ещё ${row.gaps.length - 5}` : ''}
+                    )).join(' · ')}`}
                   </span>
                 )}
               </button>

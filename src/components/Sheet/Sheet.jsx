@@ -24,8 +24,8 @@ import {
   ROADS_KM_IDS,
   ROW_TICKS,
   TEMPLATE_COUNTRY,
-  TEXT_ABOVE,
   TEXT_ABOVE_GAP,
+  textAboveLimit,
   TREEMAP_ID,
   TREEMAP_LEGACY_OVERLAYS,
 } from '../../utils/constants/constants';
@@ -144,10 +144,10 @@ const alignRowColumns = (elements) => {
 // а не ложится на таблицу. Правило то же в обеих выгрузках.
 const liftTextAbove = (elements) => {
   const byId = new Map(elements.map((element) => [element.id, element]));
-  TEXT_ABOVE.forEach(({ id, limit }) => {
-    const element = byId.get(id);
-    const anchor = byId.get(limit);
-    if (!element || !anchor) return;
+  elements.forEach((element) => {
+    const limit = textAboveLimit(element.id);
+    const anchor = limit && byId.get(limit);
+    if (!anchor) return;
     const [x, y, w, h] = element.box;
     element.box = [x, Math.min(y, anchor.box[1] - TEXT_ABOVE_GAP - h), w, h];
     if (element.text) element.text = { ...element.text, anchor: 'flex-end' };

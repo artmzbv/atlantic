@@ -32,10 +32,17 @@ TEMPLATE = os.path.join(ROOT, 'Мадагаскар_лист_v3.pptx')
 
 # Карточки проектов на листе «Сотрудничество с Россией»: первая колонка
 # таблицы — разметка, остаётся у всех стран (LABEL_TABLES в constants.js).
-LABEL_TABLES = {
-    'p3-pr_1_table', 'p3-pr_2_table', 'p3-pr_3_table',
-    'p3-pr_4_table', 'p3-pr_5_table', 'p3-pr_6_table',
-}
+LABEL_TABLES_RE = re.compile(r'^p3-pr_\d+_table$')
+
+
+class _LabelTables:
+    """Слоты обнаруживаются по конвенции: pr_<N>_table."""
+
+    def __contains__(self, ident):
+        return bool(LABEL_TABLES_RE.match(ident or ''))
+
+
+LABEL_TABLES = _LabelTables()
 COUNTRIES_DIR = os.path.join(ROOT, 'src', 'data', 'countries')
 MAPS_DIR = os.path.join(ROOT, 'public', 'africa_map')
 INFRA_DIR = os.path.join(ROOT, 'public', 'africa_infra')
@@ -564,14 +571,10 @@ for _row_chart, _row_ids in [(ROADS_CHART_ID, ROADS_KM_IDS)] + ROW_TICKS:
 # Название, чей бокс пересекает объект под ним, поднимается: двухстрочное
 # «Проект 2…» в шаблоне заезжало на карточку. Совпадает с TEXT_ABOVE
 # в src/utils/constants/constants.js.
-TEXT_ABOVE = {
-    'p3-pr_1_title': 'p3-pr_1_table',
-    'p3-pr_2_title': 'p3-pr_2_table',
-    'p3-pr_3_title': 'p3-pr_3_table',
-    'p3-pr_4_title': 'p3-pr_4_table',
-    'p3-pr_5_title': 'p3-pr_5_table',
-    'p3-pr_6_title': 'p3-pr_6_table',
-}
+def _text_above_limit(ident):
+    if re.match(r'^p3-pr_\d+_title$', ident or ''):
+        return ident.replace('_title', '_table')
+    return None
 TEXT_ABOVE_GAP = 4  # px листа между низом текста и объектом
 TREEMAP_ID = 'p1-gdp_structure_treemap'
 # Поле нативного treemap PowerPoint внутри рамки диаграммы — те же 9,5 px,
@@ -2583,7 +2586,7 @@ def walk(nodes, slide, content, ctx, prefix='', chart_workbooks=None,
         # к карточке ближе зазора, а текст прижат к низу бокса — перенос
         # на вторую строку растёт вверх, а не ложится на таблицу. Правило
         # то же, что liftTextAbove в Sheet.jsx и exportPptx.js.
-        above_limit = TEXT_ABOVE.get(ident)
+        above_limit = _text_above_limit(ident)
         if above_limit:
             own_box = element_box(ident)
             limit_box = element_box(above_limit)

@@ -19,8 +19,8 @@ import {
   ROADS_KM_IDS,
   ROW_TICKS,
   TEMPLATE_COUNTRY,
-  TEXT_ABOVE,
   TEXT_ABOVE_GAP,
+  textAboveLimit,
   TRADE_TOTALS,
   TREEMAP_ID,
   TREEMAP_LEGACY_OVERLAYS,
@@ -1770,10 +1770,10 @@ const walk = (nodes, prefix, seen, content, onChart, onImage, onHyperlink) => {
     // к карточке ближе зазора, а текст прижат к низу бокса — перенос
     // на вторую строку растёт вверх, а не ложится на таблицу. Правило
     // то же, что liftTextAbove в Sheet.jsx и fill_template.py.
-    const above = TEXT_ABOVE.find((pair) => pair.id === id);
-    if (above) {
+    const aboveLimit = textAboveLimit(id);
+    if (aboveLimit) {
       const ownBox = elementBox(id);
-      const limitBox = elementBox(above.limit);
+      const limitBox = elementBox(aboveLimit);
       if (ownBox && limitBox) {
         const target = Math.min(
           ownBox[1], limitBox[1] - TEXT_ABOVE_GAP - ownBox[3]

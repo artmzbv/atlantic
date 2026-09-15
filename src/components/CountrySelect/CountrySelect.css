@@ -89,6 +89,31 @@
   cursor: pointer;
 }
 
+/* поиск прилипает к верху карточки и не уезжает при прокрутке */
+.country-select__search {
+  position: sticky;
+  top: calc(var(--gap-s) * -1);
+  z-index: 1;
+  box-sizing: border-box;
+  width: 100%;
+  margin: calc(var(--gap-s) * -1) 0 var(--gap-s);
+  padding: 8px 10px;
+  border: 0;
+  border-bottom: 1px solid var(--color-line);
+  background: var(--color-surface);
+  font: inherit;
+}
+
+.country-select__search:focus {
+  outline: none;
+  border-bottom-color: var(--color-accent, #4190cb);
+}
+
+.country-select__empty {
+  padding: 10px 6px;
+  color: #9aa4af;
+}
+
 /* вторая строка «Нет: …» — всегда одной строкой, длинное обрезается
    многоточием; полный список остаётся в подсказке строки */
 .country-select__miss {

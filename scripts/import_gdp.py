@@ -3254,18 +3254,26 @@ def template_series_names(chart_id):
     return []
 
 
-# Заголовки карточек листа «Сотрудничество с Россией», сверху вниз:
-# сначала левая колонка, потом правая — как нумерует шаблон. Рядом — их
-# таблицы деталей (шесть строк: потребность, проект, статус, российская
-# сторона, заказчик, горизонт).
-PROJECT_TITLE_IDS = [
-    'p3-pr_1_title', 'p3-pr_2_title', 'p3-pr_3_title',
-    'p3-pr_4_title', 'p3-pr_5_title', 'p3-pr_6_title',
-]
-PROJECT_TABLE_IDS = [
-    'p3-pr_1_table', 'p3-pr_2_table', 'p3-pr_3_table',
-    'p3-pr_4_table', 'p3-pr_5_table', 'p3-pr_6_table',
-]
+# Карточки листа «Сотрудничество с Россией» обнаруживаются по конвенции
+# сшивки: автор называет фигуры pr_<N>_title и pr_<N>_table — сколько
+# нарисовано в шаблоне, столько слотов и есть. Таблица деталей — шесть
+# строк: потребность, проект, статус, российская сторона, заказчик,
+# горизонт.
+def _project_slots():
+    with open(LAYOUT, encoding='utf-8') as f:
+        layout = json.load(f)
+    titles, tables = {}, {}
+    for sheet in layout['sheets']:
+        for el in sheet.get('elements', []):
+            match = re.match(r'^p3-pr_(\d+)_(title|table)$', el.get('id', ''))
+            if match:
+                target = titles if match.group(2) == 'title' else tables
+                target[int(match.group(1))] = el['id']
+    numbers = sorted(set(titles) & set(tables))
+    return ([titles[n] for n in numbers], [tables[n] for n in numbers])
+
+
+PROJECT_TITLE_IDS, PROJECT_TABLE_IDS = _project_slots()
 PROJECT_TABLE_ROWS = 6
 
 # Комментарии блока «Продовольствие и вода»: food_comment — под графиком
@@ -3366,8 +3374,10 @@ def build_projects(record):
     hidden = []
 
     cards = []
-    for index, (title_id, table_id) in enumerate(
-            zip(PROJECT_TITLE_IDS, PROJECT_TABLE_IDS), start=1):
+    for title_id, table_id in zip(PROJECT_TITLE_IDS, PROJECT_TABLE_IDS):
+        # номер проекта — из имени фигуры, а не из позиции: так карта
+        # колонок не съезжает, даже если в шаблоне пропущен номер
+        index = int(re.search(r'pr_(\d+)_title$', title_id).group(1))
         title = _project_value(record, f'pr_{index}_title')
         blocks = [
             _project_value(record, f'pr_{index}_block_{block}')

@@ -166,34 +166,87 @@ const applyImage = (image, replacement) => (
   replacement ? { ...(image || {}), ...replacement } : image
 );
 
-// Значения строк таблицы карточки проекта: текст второй ячейки каждой
-// строки заменяется данными страны, стиль — от первого прогона ячейки.
-// cols переопределяет ширины колонок — так таблица единственного проекта
+// Карточка проекта: name — название в первой (слитой) строке таблицы,
+// values — значения второй ячейки следующих строк; колонка подписей
+// остаётся шаблонной. Стиль — от первого прогона ячейки. cols
+// переопределяет ширины колонок — так таблица единственного проекта
 // растягивается во всю страницу. Правило то же в обеих выгрузках.
+const cellBaseSize = (cell) => {
+  // базовый кегль ячейки: первый прогон с размером — то же правило
+  // в модели усадки импорта и в обеих выгрузках
+  for (const paragraph of (cell.text?.paragraphs || [])) {
+    for (const run of (paragraph.runs || [])) {
+      if (run.sz) return run.sz;
+    }
+  }
+  return 16;
+};
+
+const replaceCellText = (cell, value, scale) => {
+  if (!cell.text) return cell;
+  const paragraphs = cell.text.paragraphs || [];
+  const first = paragraphs[0] || { runs: [] };
+  const run = first.runs?.[0] || {};
+  const sized = scale
+    ? { sz: Math.round(cellBaseSize(cell) * scale * 10) / 10 } : {};
+  return {
+    ...cell,
+    text: {
+      ...cell.text,
+      paragraphs: [{ ...first, runs: [{ ...run, t: value, ...sized }] }],
+    },
+  };
+};
+
+// Усадка кегля всей карточки: высота слота — приоритет, и когда текст
+// страны не влезает, масштаб (из импорта) ужимает и значения, и колонку
+// подписей. Правило то же в обеих выгрузках.
+const scaleCellText = (cell, scale) => {
+  if (!cell.text || !scale) return cell;
+  return {
+    ...cell,
+    text: {
+      ...cell.text,
+      paragraphs: (cell.text.paragraphs || []).map((paragraph) => ({
+        ...paragraph,
+        runs: (paragraph.runs || []).map((run) => ({
+          ...run,
+          sz: Math.round((run.sz || cellBaseSize(cell)) * scale * 10) / 10,
+        })),
+      })),
+    },
+  };
+};
+
 const applyTable = (table, replacement) => {
   if (!table || !replacement) return table;
   const values = replacement.values || [];
+  const scale = replacement.scale;
+  // строка-название есть только у карточек нового образца
+  const offset = replacement.name === undefined ? 0 : 1;
   return {
     ...table,
     cols: replacement.cols || table.cols,
     rows: table.rows.map((row, index) => {
-      const value = values[index];
+      if (offset && index === 0) {
+        return {
+          ...row,
+          cells: row.cells.map((cell, cellIndex) => (
+            cellIndex === 0
+              ? replaceCellText(cell, replacement.name, scale)
+              : cell
+          )),
+        };
+      }
+      const value = values[index - offset];
       if (value === undefined || row.cells.length < 2) return row;
       return {
         ...row,
-        cells: row.cells.map((cell, cellIndex) => {
-          if (cellIndex === 0 || !cell.text) return cell;
-          const paragraphs = cell.text.paragraphs || [];
-          const first = paragraphs[0] || { runs: [] };
-          const run = first.runs?.[0] || {};
-          return {
-            ...cell,
-            text: {
-              ...cell.text,
-              paragraphs: [{ ...first, runs: [{ ...run, t: value }] }],
-            },
-          };
-        }),
+        cells: row.cells.map((cell, cellIndex) => (
+          cellIndex === 0
+            ? scaleCellText(cell, scale)
+            : replaceCellText(cell, value, scale)
+        )),
       };
     }),
   };

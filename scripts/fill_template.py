@@ -16,7 +16,10 @@ import json
 import math
 import os
 import posixpath
+import re
 import shutil
+
+import strip_slides
 import sys
 import tempfile
 import zipfile
@@ -1135,6 +1138,83 @@ def blank_node(node, tag, slide, is_decoration=False):
     if is_blob:
         part._blob = etree.tostring(root, xml_declaration=True,
                                     encoding='UTF-8', standalone=True)
+
+
+CARD_GLYPH = 0.53      # средняя ширина знака Arial в долях кегля
+CARD_LINE_HEIGHT = 1.2
+
+
+def _card_cell_height(cell, width_px):
+    """Оценка высоты текста ячейки карточки: переносы той же моделью,
+    что и остальные текстовые оценки (GLYPH_WIDTH), плюс поля tcPr."""
+    text = ''.join(t.text or '' for t in cell.iter(f'{{{A}}}t'))
+    tc_pr = cell.find(f'{{{A}}}tcPr')
+    mar_t = int(tc_pr.get('marT') or 45720) / EMU_PER_PX if tc_pr is not None else 4.8
+    mar_b = int(tc_pr.get('marB') or 45720) / EMU_PER_PX if tc_pr is not None else 4.8
+    mar_l = int(tc_pr.get('marL') or 91440) / EMU_PER_PX if tc_pr is not None else 9.6
+    mar_r = int(tc_pr.get('marR') or 91440) / EMU_PER_PX if tc_pr is not None else 9.6
+    size_node = cell.find(f'.//{{{A}}}rPr')
+    size = (int(size_node.get('sz')) / 100 * 4 / 3
+            if size_node is not None and size_node.get('sz') else 16.0)
+    usable = max(width_px - mar_l - mar_r, 10)
+    per_line = max(int(usable / (size * CARD_GLYPH)), 1)
+    lines = 0
+    for chunk in text.split('\n'):
+        words = chunk.split()
+        if not words:
+            lines += 1
+            continue
+        line_len = 0
+        lines += 1
+        for word in words:
+            add = len(word) + (1 if line_len else 0)
+            if line_len + add > per_line and line_len:
+                lines += 1
+                line_len = len(word)
+            else:
+                line_len += add
+    lines = max(lines, 1)
+    return lines * size * CARD_LINE_HEIGHT + mar_t + mar_b
+
+
+def _fix_card_rows(node):
+    """Строки карточки заполняют рамку из раскладки: оценка по тексту
+    плюс равная доля излишка. Правило то же в SheetElement.jsx (flexGrow)
+    и exportPptx.js."""
+    ext = node.find(f'{{{P}}}xfrm/{{{A}}}ext')
+    grid = node.find(f'.//{{{A}}}tblGrid')
+    if ext is None or grid is None:
+        return
+    slot = int(ext.get('cy')) / EMU_PER_PX
+    widths = [int(col.get('w')) / EMU_PER_PX
+              for col in grid.findall(f'{{{A}}}gridCol')]
+    rows = node.findall(f'.//{{{A}}}tr')
+    estimates = []
+    for row in rows:
+        cells = row.findall(f'{{{A}}}tc')
+        est = 0.0
+        column = 0
+        for cell in cells:
+            if cell.get('hMerge'):
+                column += 1
+                continue
+            span = int(cell.get('gridSpan') or 1)
+            width = sum(widths[column:column + span])
+            column += span
+            est = max(est, _card_cell_height(cell, width))
+        estimates.append(est)
+    extra = max(slot - sum(estimates), 0) / max(len(rows), 1)
+    for row, est in zip(rows, estimates):
+        row.set('h', str(round((est + extra) * EMU_PER_PX)))
+
+
+def _sheet3_slide(variant):
+    """Физический номер слайда с вариантом листа 3 на variant карточек."""
+    layout_path = os.path.join(ROOT, 'src', 'data', 'sheet', 'layout.json')
+    with open(layout_path, encoding='utf-8') as f:
+        variants = json.load(f).get('sheet3Variants') or {}
+    entry = variants.get(str(variant or 2))
+    return entry['slide'] if entry else 3
 
 
 def load_country(code):
@@ -2643,13 +2723,30 @@ def walk(nodes, slide, content, ctx, prefix='', chart_workbooks=None,
         table_values = (content.get('tables') or {}).get(ident)
         if tag == 'graphicFrame' and table_values:
             values = table_values.get('values') or []
+            # строка-название есть только у карточек нового образца
+            table_name = table_values.get('name')
+            row_offset = 0 if table_name is None else 1
+
+            def _set_cell(cell, value):
+                # в заглушках автора за текстом идёт пустой абзац — он
+                # раздувал строку в PowerPoint; веб заменяет содержимое
+                # одним абзацем, выгрузка делает так же
+                body = cell.find(f'{{{A}}}txBody')
+                if body is not None:
+                    for extra in body.findall(f'{{{A}}}p')[1:]:
+                        body.remove(extra)
+                for text_index, text in enumerate(cell.iter(f'{{{A}}}t')):
+                    text.text = value if text_index == 0 else ''
+
             for row_index, row in enumerate(node.iter(f'{{{A}}}tr')):
-                if row_index >= len(values):
+                if row_offset and row_index == 0:
+                    for cell in list(row.iter(f'{{{A}}}tc'))[:1]:
+                        _set_cell(cell, table_name)
+                    continue
+                if row_index - row_offset >= len(values):
                     break
                 for cell in list(row.iter(f'{{{A}}}tc'))[1:]:
-                    for text_index, text in enumerate(cell.iter(f'{{{A}}}t')):
-                        text.text = values[row_index] \
-                            if text_index == 0 else ''
+                    _set_cell(cell, values[row_index - row_offset])
             cols = table_values.get('cols')
             if cols:
                 grid = node.find(f'.//{{{A}}}tblGrid')
@@ -2659,6 +2756,28 @@ def walk(nodes, slide, content, ctx, prefix='', chart_workbooks=None,
                         if column_index < len(cols) and cols[column_index]:
                             column.set('w', str(round(
                                 cols[column_index] * EMU_PER_PX)))
+            # высота слота — приоритет: масштаб из импорта ужимает кегль
+            # всей карточки (значения, название и колонку подписей)
+            card_scale = table_values.get('scale')
+            if card_scale:
+                for tag_name in ('rPr', 'endParaRPr', 'defRPr'):
+                    for pr in node.iter(f'{{{A}}}{tag_name}'):
+                        if pr.get('sz'):
+                            pr.set('sz', str(round(
+                                int(pr.get('sz')) * card_scale)))
+                # прогонам без явного кегля размер задаётся от базовых
+                # 12 pt — как правило 16px в модели усадки и в вебе
+                for run in node.iter(f'{{{A}}}r'):
+                    run_pr = run.find(f'{{{A}}}rPr')
+                    if run_pr is None:
+                        run_pr = etree.SubElement(run, f'{{{A}}}rPr')
+                        run.insert(0, run_pr)
+                    if not run_pr.get('sz'):
+                        run_pr.set('sz', str(round(1200 * card_scale)))
+            # высота карточки зафиксирована рамкой из раскладки и одинакова
+            # у всех стран: строки получают оценку по своему тексту, а
+            # излишек рамки делится поровну — как flexGrow в вебе
+            _fix_card_rows(node)
             continue
 
         # ничего своего для этого блока нет — оставляем его пустым
@@ -3095,6 +3214,10 @@ def main():
     out_path = args.out or os.path.join(ROOT, f'{content["name"]}_лист.pptx')
 
     shutil.copyfile(args.template, out_path)
+    # лист 3 — вариант с числом карточек страны: его слайд остаётся
+    # третьим в выгрузке, остальные варианты вычёркиваются
+    variant_slide = _sheet3_slide(content.get('sheet3'))
+    strip_slides.strip_extra_slides(out_path, keep_slides={1, 2, variant_slide})
     prs = Presentation(out_path)
     chart_workbooks = []
     image_replacements = []

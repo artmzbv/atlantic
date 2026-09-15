@@ -307,11 +307,20 @@ const Sheet = ({ page, children }) => {
     return () => observer.disconnect();
   }, []);
 
+  // Лист 3 у каждой страны — свой вариант раскладки (по числу карточек
+  // проектов, выбирает импорт); остальные листы одни на всех.
+  const sheetFor = (target) => (
+    target === 3 && layout.sheet3Variants
+      ? layout.sheet3Variants[String(country.sheet3)]
+        || layout.sheets.find((item) => item.index === 3)
+      : layout.sheets.find((item) => item.index === target)
+  );
+
   // Фон листа задан заливкой слайда: у первой страницы он светлее второй.
-  const background = layout.sheets.find((item) => item.index === page)?.bg || '#FFFFFF';
+  const background = sheetFor(page)?.bg || '#FFFFFF';
 
   const elements = useMemo(() => {
-    const sheet = layout.sheets.find((item) => item.index === page);
+    const sheet = sheetFor(page);
     if (!sheet) return null;
     const hasCountryTreemap = Boolean(content?.charts?.[TREEMAP_ID]?.nodes);
     const sourceElements = hasCountryTreemap
@@ -345,9 +354,9 @@ const Sheet = ({ page, children }) => {
   // Правится текст: блоки листа, у которых он есть в шаблоне.
   const editable = useMemo(() => {
     if (!isEditing) return [];
-    const sheet = layout.sheets.find((item) => item.index === page);
+    const sheet = sheetFor(page);
     return (sheet?.elements || []).filter((element) => element.text?.paragraphs?.length);
-  }, [page, isEditing]);
+  }, [page, isEditing, country]);
 
   if (!elements) return null;
 

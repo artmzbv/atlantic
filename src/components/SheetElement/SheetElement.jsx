@@ -92,23 +92,49 @@ const SheetElement = ({ element }) => {
       if (!table) return null;
       const border = (line) => (line ? `${line.w}px solid ${line.color}` : undefined);
       return (
-        <div className="sheet-el" style={style}>
+        // Высота карточки зафиксирована рамкой из раскладки и одинакова
+        // у всех стран: свободное место распределяется по строкам поровну
+        // (flexGrow), как это делает PowerPoint при растянутой таблице.
+        <div
+          className="sheet-el"
+          style={{ ...style, display: 'flex', flexDirection: 'column' }}
+        >
           {table.rows.map((row, rowIndex) => (
-            // высота строки в шаблоне — минимум (h="0"): PowerPoint растит
-            // строку под текст, поэтому и здесь она задаётся содержимым
+            // высота строки в шаблоне — минимум (h="0"), излишек рамки
+            // делится между строками поровну
             // eslint-disable-next-line react/no-array-index-key
-            <div key={rowIndex} style={{ display: 'flex', minHeight: row.h || undefined }}>
-              {row.cells.map((cell, cellIndex) => (
+            <div
+              key={rowIndex}
+              style={{
+                display: 'flex',
+                minHeight: row.h || undefined,
+                // излишек рамки делится поровну, но строка никогда
+                // не сжимается ниже текста — переполнение видно,
+                // а не срезается молча
+                flexGrow: 1,
+                flexShrink: 0,
+              }}
+            >
+              {row.cells.map((cell, cellIndex) => (cell.merged ? null : (
                 <div
                   // eslint-disable-next-line react/no-array-index-key
                   key={cellIndex}
                   style={{
-                    width: table.cols[cellIndex],
+                    // слитая ячейка забирает ширину всех своих колонок
+                    width: cell.span > 1
+                      ? table.cols
+                        .slice(cellIndex, cellIndex + cell.span)
+                        .reduce((sum, col) => sum + col, 0)
+                      : table.cols[cellIndex],
                     boxSizing: 'border-box',
                     background: cell.fill || undefined,
-                    borderLeft: border(cell.lines.l),
+                    // общую границу PowerPoint рисует один раз, поэтому
+                    // сторона, уже нарисованная соседом, не повторяется
+                    borderLeft: row.cells[cellIndex - 1]?.lines?.r
+                      ? undefined : border(cell.lines.l),
                     borderRight: border(cell.lines.r),
-                    borderTop: border(cell.lines.t),
+                    borderTop: table.rows[rowIndex - 1]?.cells[cellIndex]?.lines?.b
+                      ? undefined : border(cell.lines.t),
                     borderBottom: border(cell.lines.b),
                     padding: cell.margins.map((m) => `${m}px`).join(' '),
                     overflow: 'hidden',
@@ -119,7 +145,7 @@ const SheetElement = ({ element }) => {
                     <SheetText text={cell.text} elementId={`${element.id}-r${rowIndex}c${cellIndex}`} />
                   )}
                 </div>
-              ))}
+              )))}
             </div>
           ))}
         </div>

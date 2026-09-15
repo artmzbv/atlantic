@@ -13,6 +13,8 @@ import json
 import os
 import re
 import shutil
+
+import strip_slides
 import sys
 
 from lxml import etree
@@ -440,9 +442,11 @@ def _cell_line(tc_pr, tag, theme_colors):
 def table_of(table, theme_colors, theme_fonts):
     """Таблица PowerPoint: сетка колонок, строки и ячейки с текстом.
 
-    Объединений в шаблоне нет, стили таблиц не используются — заливки
-    и границы сняты с самих ячеек. Отступы текста в ячейке — поля tcPr
-    (по умолчанию у PowerPoint 0,1" по бокам и 0,05" сверху и снизу).
+    Горизонтальное объединение переносится как span у первой ячейки
+    (строка-название карточки проекта — слитая во всю ширину); стили
+    таблиц не используются — заливки и границы сняты с самих ячеек.
+    Отступы текста в ячейке — поля tcPr (по умолчанию у PowerPoint
+    0,1" по бокам и 0,05" сверху и снизу).
     """
     px = lambda emu: round(int(emu) / EMU_IN * DPI, 2)  # noqa: E731
     cols = [px(col.get('w')) for col in table.findall(f'{{{A}}}tblGrid/{{{A}}}gridCol')]
@@ -461,6 +465,10 @@ def table_of(table, theme_colors, theme_fonts):
                 cell_text['pad'] = [0, 0, 0, 0]
             cells.append({
                 'text': cell_text,
+                # слитая ячейка: span у головной, merged у продолжений
+                **({'span': int(tc.get('gridSpan'))}
+                   if tc.get('gridSpan') else {}),
+                **({'merged': True} if tc.get('hMerge') else {}),
                 'fill': fill_of(tc_pr, theme_colors),
                 'lines': {
                     side: _cell_line(tc_pr, f'ln{side.upper()}', theme_colors)
@@ -1267,9 +1275,9 @@ def main(path):
         'sheets': [],
     }
 
-    # Все слайды шаблона — листы страны. Какие из них показывает дашборд,
-    # решает PAGES (src/utils/constants/constants.js).
-    for index, slide in enumerate(prs.slides):
+    # Листы страны — первые три слайда; с третьего и далее в шаблоне живут
+    # варианты листа 3 (по слайду на каждое число карточек проектов).
+    for index, slide in enumerate(list(prs.slides)[:strip_slides.SHEET_SLIDES]):
         sp_tree = slide.shapes._spTree
         children = [c for c in sp_tree if c.tag.split('}')[1] not in ('nvGrpSpPr', 'grpSpPr')]
         sheet['sheets'].append({
@@ -1279,9 +1287,37 @@ def main(path):
             'elements': walk(children, slide, ctx, prefix=f'p{index + 1}-'),
         })
 
+    # Варианты листа 3: слайды 3..N, ключ — число пар карточек на слайде.
+    # Каждый вариант извлекается с префиксом p3- и своим счётчиком имён,
+    # чтобы id пар совпадали между вариантами (p3-pr_1_title и т.д.).
+    sheet['sheet3Variants'] = {}
+    for index, slide in enumerate(prs.slides):
+        number = index + 1
+        if number < strip_slides.SHEET_SLIDES:
+            continue
+        variant_ctx = dict(ctx, ids={})
+        sp_tree = slide.shapes._spTree
+        children = [c for c in sp_tree if c.tag.split('}')[1] not in ('nvGrpSpPr', 'grpSpPr')]
+        elements = walk(children, slide, variant_ctx, prefix='p3-')
+        pairs = len([el for el in elements
+                     if re.match(r'^p3-pr_\d+_table$', el['id'])])
+        if not pairs:
+            continue
+        if str(pairs) in sheet['sheet3Variants']:
+            print(f'  ВНИМАНИЕ: два варианта листа 3 на {pairs} карточек — '
+                  f'слайды {sheet["sheet3Variants"][str(pairs)]["slide"]} и {number}')
+        sheet['sheet3Variants'][str(pairs)] = {
+            'slide': number,
+            'bg': background_of(slide, ctx['colors']),
+            'elements': elements,
+        }
+    print('  вариантов листа 3:', sorted(map(int, sheet['sheet3Variants'])))
+
     # шаблон кладём рядом с сайтом: из него браузер собирает выгрузку PPTX,
     # поэтому он обязан быть тем же файлом, из которого снят макет
     shutil.copyfile(path, os.path.join(OUT_IMG, 'template.pptx'))
+    # копия для браузерной выгрузки хранит ВСЕ слайды: выгрузка сама
+    # выбирает вариант листа 3 и вычёркивает остальные из презентации
 
     out_file = os.path.join(OUT_DATA, 'layout.json')
     with open(out_file, 'w', encoding='utf-8') as f:

@@ -1705,6 +1705,79 @@ const attachChartWorkbook = async (zip, chartPath, chartDoc, data) => {
   zip.file(relsPath, serialize(relsDoc));
 };
 
+
+// Высота карточки проекта зафиксирована рамкой из раскладки и одинакова
+// у всех стран: строки получают оценку по своему тексту, а излишек рамки
+// делится поровну — как flexGrow в SheetElement.jsx и в fill_template.py.
+const CARD_GLYPH = 0.53;
+const CARD_LINE_HEIGHT = 1.2;
+
+const cardCellHeight = (cell, widthPx) => {
+  const text = Array.from(cell.getElementsByTagNameNS(NS.a, 't'))
+    .map((node) => node.textContent).join('');
+  const cellProperties = children(cell, NS.a, 'tcPr')[0];
+  const margin = (name, fallback) => (cellProperties
+    ? Number(cellProperties.getAttribute(name) || fallback) / EMU_PER_PX
+    : fallback / EMU_PER_PX);
+  const marginTop = margin('marT', 45720);
+  const marginBottom = margin('marB', 45720);
+  const usable = Math.max(
+    widthPx - margin('marL', 91440) - margin('marR', 91440), 10
+  );
+  const sizeNode = cell.getElementsByTagNameNS(NS.a, 'rPr')[0];
+  const size = sizeNode && sizeNode.getAttribute('sz')
+    ? (Number(sizeNode.getAttribute('sz')) / 100) * (4 / 3) : 16;
+  const perLine = Math.max(Math.floor(usable / (size * CARD_GLYPH)), 1);
+  let lines = 0;
+  text.split('\n').forEach((chunk) => {
+    const words = chunk.split(/\s+/).filter(Boolean);
+    lines += 1;
+    let lineLength = 0;
+    words.forEach((word) => {
+      const add = word.length + (lineLength ? 1 : 0);
+      if (lineLength + add > perLine && lineLength) {
+        lines += 1;
+        lineLength = word.length;
+      } else {
+        lineLength += add;
+      }
+    });
+  });
+  return Math.max(lines, 1) * size * CARD_LINE_HEIGHT + marginTop + marginBottom;
+};
+
+const fixCardRows = (node) => {
+  const ext = children(node, NS.p, 'xfrm')[0]
+    ?.getElementsByTagNameNS(NS.a, 'ext')[0];
+  const grid = node.getElementsByTagNameNS(NS.a, 'tblGrid')[0];
+  if (!ext || !grid) return;
+  const slot = Number(ext.getAttribute('cy')) / EMU_PER_PX;
+  const widths = children(grid, NS.a, 'gridCol')
+    .map((column) => Number(column.getAttribute('w')) / EMU_PER_PX);
+  const rows = Array.from(node.getElementsByTagNameNS(NS.a, 'tr'));
+  const estimates = rows.map((row) => {
+    let estimate = 0;
+    let column = 0;
+    children(row, NS.a, 'tc').forEach((cell) => {
+      if (cell.getAttribute('hMerge')) {
+        column += 1;
+        return;
+      }
+      const span = Number(cell.getAttribute('gridSpan') || 1);
+      const width = widths.slice(column, column + span)
+        .reduce((sum, value) => sum + value, 0);
+      column += span;
+      estimate = Math.max(estimate, cardCellHeight(cell, width));
+    });
+    return estimate;
+  });
+  const total = estimates.reduce((sum, value) => sum + value, 0);
+  const extra = Math.max(slot - total, 0) / Math.max(rows.length, 1);
+  rows.forEach((row, index) => {
+    row.setAttribute('h', String(Math.round((estimates[index] + extra) * EMU_PER_PX)));
+  });
+};
+
 // Обход дерева фигур: тот же порядок и те же правила, что в fill_template.py.
 const walk = (nodes, prefix, seen, content, onChart, onImage, onHyperlink) => {
   nodes.forEach((node, index) => {
@@ -1856,8 +1929,19 @@ const walk = (nodes, prefix, seen, content, onChart, onImage, onHyperlink) => {
     // и fill_template.py.
     if (tag === 'graphicFrame' && tableValues) {
       const values = tableValues.values || [];
+      // строка-название есть только у карточек нового образца
+      const offset = tableValues.name === undefined ? 0 : 1;
       Array.from(node.getElementsByTagNameNS(NS.a, 'tr')).forEach((row, rowIndex) => {
-        const value = values[rowIndex];
+        if (offset && rowIndex === 0) {
+          children(row, NS.a, 'tc').slice(0, 1).forEach((cell) => {
+            Array.from(cell.getElementsByTagNameNS(NS.a, 't'))
+              .forEach((text, textIndex) => {
+                text.textContent = textIndex === 0 ? tableValues.name : '';
+              });
+          });
+          return;
+        }
+        const value = values[rowIndex - offset];
         if (value === undefined) return;
         children(row, NS.a, 'tc').slice(1).forEach((cell) => {
           Array.from(cell.getElementsByTagNameNS(NS.a, 't'))
@@ -1875,6 +1959,29 @@ const walk = (nodes, prefix, seen, content, onChart, onImage, onHyperlink) => {
           });
         }
       }
+      // высота слота — приоритет: масштаб из импорта ужимает кегль
+      // всей карточки (значения, название и колонку подписей)
+      if (tableValues.scale) {
+        ['rPr', 'endParaRPr', 'defRPr'].forEach((tagName) => {
+          Array.from(node.getElementsByTagNameNS(NS.a, tagName)).forEach((pr) => {
+            const size = pr.getAttribute('sz');
+            if (size) pr.setAttribute('sz', String(Math.round(Number(size) * tableValues.scale)));
+          });
+        });
+        // прогонам без явного кегля размер задаётся от базовых 12 pt —
+        // как правило 16px в модели усадки и в вебе
+        Array.from(node.getElementsByTagNameNS(NS.a, 'r')).forEach((run) => {
+          let runProperties = children(run, NS.a, 'rPr')[0];
+          if (!runProperties) {
+            runProperties = run.ownerDocument.createElementNS(NS.a, 'a:rPr');
+            run.insertBefore(runProperties, run.firstChild);
+          }
+          if (!runProperties.getAttribute('sz')) {
+            runProperties.setAttribute('sz', String(Math.round(1200 * tableValues.scale)));
+          }
+        });
+      }
+      fixCardRows(node);
       return;
     }
 
@@ -2331,13 +2438,18 @@ export const exportSheet = async (country, templateUrl) => {
     blankEmpty: country.code !== TEMPLATE_COUNTRY,
   };
 
+  // лист 3 — вариант с числом карточек проектов страны (выбирает импорт):
+  // содержимое подставляется в его слайд, остальные варианты удаляются
+  const sheet3Slide = layout.sheet3Variants?.[String(country.sheet3 || 2)]?.slide ?? 3;
+
   for (const page of PAGES) {
-    const slidePath = `ppt/slides/slide${page}.xml`;
+    const physical = page === 3 ? sheet3Slide : page;
+    const slidePath = `ppt/slides/slide${physical}.xml`;
     const slideFile = zip.file(slidePath);
     if (!slideFile) continue;
 
     const doc = parse(await slideFile.async('string'));
-    const relsPath = `ppt/slides/_rels/slide${page}.xml.rels`;
+    const relsPath = `ppt/slides/_rels/slide${physical}.xml.rels`;
     const relsDoc = parse(await zip.file(relsPath).async('string'));
     const rels = relsMap(relsDoc);
     const spTree = doc.getElementsByTagNameNS(NS.p, 'spTree')[0];
@@ -2402,7 +2514,7 @@ export const exportSheet = async (country, templateUrl) => {
     zip.file(relsPath, serialize(relsDoc));
   }
 
-  await keepOnlyPages(zip, PAGES);
+  await keepOnlyPages(zip, [1, 2, sheet3Slide]);
 
   return zip.generateAsync({ type: 'blob', mimeType: MIME, compression: 'DEFLATE' });
 };

@@ -3259,21 +3259,131 @@ def template_series_names(chart_id):
 # нарисовано в шаблоне, столько слотов и есть. Таблица деталей — шесть
 # строк: потребность, проект, статус, российская сторона, заказчик,
 # горизонт.
-def _project_slots():
+def _project_variants():
+    """Числа карточек, под которые в шаблоне нарисованы варианты листа 3."""
     with open(LAYOUT, encoding='utf-8') as f:
         layout = json.load(f)
-    titles, tables = {}, {}
-    for sheet in layout['sheets']:
-        for el in sheet.get('elements', []):
-            match = re.match(r'^p3-pr_(\d+)_(title|table)$', el.get('id', ''))
-            if match:
-                target = titles if match.group(2) == 'title' else tables
-                target[int(match.group(1))] = el['id']
-    numbers = sorted(set(titles) & set(tables))
-    return ([titles[n] for n in numbers], [tables[n] for n in numbers])
+    return sorted(int(n) for n in (layout.get('sheet3Variants') or {}))
 
 
-PROJECT_TITLE_IDS, PROJECT_TABLE_IDS = _project_slots()
+def _variant_cards():
+    """Геометрия карточек по вариантам: слот, колонки и строки таблиц.
+
+    Нужна автоусадке кегля: высота карточки зафиксирована раскладкой,
+    и когда текст страны не влезает, кегль всей карточки ужимается."""
+    with open(LAYOUT, encoding='utf-8') as f:
+        layout = json.load(f)
+    cards = {}
+    for number, variant in (layout.get('sheet3Variants') or {}).items():
+        tables = {}
+        for el in variant['elements']:
+            if el['id'].endswith('_table') and el.get('table'):
+                rows = []
+                for row in el['table']['rows']:
+                    cells = []
+                    for cell in row['cells']:
+                        if cell.get('merged'):
+                            cells.append(None)
+                            continue
+                        size = 16.0
+                        text = []
+                        for p in ((cell.get('text') or {})
+                                  .get('paragraphs') or []):
+                            text.append(''.join(
+                                r.get('t', '') for r in (p.get('runs') or [])))
+                            for r in (p.get('runs') or []):
+                                if r.get('sz'):
+                                    size = r['sz']
+                                    break
+                        cells.append({
+                            'text': '\n'.join(text),
+                            'size': size,
+                            'span': cell.get('span') or 1,
+                            'margins': cell['margins'],
+                        })
+                    rows.append(cells)
+                tables[el['id']] = {
+                    'slot': el['box'][3],
+                    'cols': el['table']['cols'],
+                    'rows': rows,
+                }
+        cards[int(number)] = tables
+    return cards
+
+
+PROJECT_CARD_GLYPH = 0.60  # калибровано по браузерному переносу
+PROJECT_CARD_LINE = 1.2
+PROJECT_CARD_MIN_SCALE = 0.6  # мельче 60% кегля карточка нечитаема
+
+
+def _card_text_lines(text, per_line):
+    lines = 0
+    for chunk in (text or '').split('\n'):
+        words = chunk.split()
+        lines += 1
+        length = 0
+        for word in words:
+            add = len(word) + (1 if length else 0)
+            if length + add > per_line and length:
+                lines += 1
+                length = len(word)
+            else:
+                length += add
+    return max(lines, 1)
+
+
+def _card_height(card, texts, scale):
+    """Высота карточки при данном масштабе кегля: текстовая модель
+    выгрузок (0.53 кегля на знак, 1.2 строки)."""
+    total = 0.0
+    for row_index, row in enumerate(card['rows']):
+        est = 0.0
+        column = 0
+        for cell in row:
+            if cell is None:
+                column += 1
+                continue
+            width = sum(card['cols'][column:column + cell['span']])
+            column += cell['span']
+            mar_t, mar_r, mar_b, mar_l = cell['margins']
+            size = cell['size'] * scale
+            usable = max(width - mar_l - mar_r, 10)
+            per_line = max(int(usable / (size * PROJECT_CARD_GLYPH)), 1)
+            text = texts.get((row_index, column - cell['span']),
+                             cell['text'])
+            est = max(est, _card_text_lines(text, per_line) * size
+                      * PROJECT_CARD_LINE + mar_t + mar_b)
+        total += est
+    return total
+
+
+def _card_scale(card, name, values):
+    """Масштаб кегля, вписывающий тексты карточки в её слот.
+
+    Целевая высота — 92% слота: браузерные метрики текста чуть шире
+    модели, и без запаса впритык подобранный кегль резал последнюю
+    строку."""
+    target = card['slot'] * 0.92
+    texts = {(0, 0): name}
+    for index, value in enumerate(values):
+        texts[(index + 1, 1)] = value
+    scale = 1.0
+    for _ in range(6):
+        height = _card_height(card, texts, scale)
+        if height <= target + 0.5:
+            break
+        scale = max(scale * target / height,
+                    PROJECT_CARD_MIN_SCALE)
+        if scale == PROJECT_CARD_MIN_SCALE:
+            break
+    return round(scale, 3)
+
+
+PROJECT_VARIANTS = _project_variants()
+PROJECT_CARDS = _variant_cards()
+PROJECT_MAX = PROJECT_VARIANTS[-1] if PROJECT_VARIANTS else 0
+PROJECT_TITLE_IDS = [f'p3-pr_{n}_title' for n in range(1, PROJECT_MAX + 1)]
+PROJECT_TABLE_IDS = [f'p3-pr_{n}_table' for n in range(1, PROJECT_MAX + 1)]
 PROJECT_TABLE_ROWS = 6
 
 # Комментарии блока «Продовольствие и вода»: food_comment — под графиком
@@ -3358,19 +3468,19 @@ def project_geometry():
 
 
 def build_projects(record):
-    """Карточки «Сотрудничество с Россией» из колонок pr_N_*: заголовок
-    целиком из pr_N_title, шесть строк таблицы — из pr_N_block_1..6
-    (колонка названий строк остаётся шаблонной разметкой).
+    """Карточки «Сотрудничество с Россией» из колонок pr_N_*.
 
-    Возвращает (тексты, таблицы, рамки, скрытые блоки). Когда проектов
-    меньше шести, пустые карточки снимаются с листа; одна-три карточки
-    расставляются во всю ширину листа (таблица растягивается второй
-    колонкой), четыре-пять — занимают первые шаблонные слоты сетки.
-    Без единого проекта лист остаётся каркасом-заглушкой."""
-    geometry = project_geometry()
+    Раскладку листа 3 рисует автор: в шаблоне по варианту на каждое
+    число карточек (слайды с третьего и далее). Здесь выбирается
+    ближайший вариант, вмещающий проекты страны, — его номер уходит
+    в content['sheet3'], по нему веб и выгрузки берут нужный слайд.
+
+    Карточка нового образца: снаружи только номер «Проект N.», название
+    проекта — первая (слитая) строка таблицы, шесть блоков — следующие
+    строки. Лишние карточки выбранного варианта снимаются с листа;
+    без единого проекта лист остаётся каркасом-заглушкой."""
     text = {}
     tables = {}
-    boxes = {}
     hidden = []
 
     cards = []
@@ -3383,60 +3493,44 @@ def build_projects(record):
             _project_value(record, f'pr_{index}_block_{block}')
             for block in range(1, PROJECT_TABLE_ROWS + 1)
         ]
-        cards.append((index, title_id, table_id, title, blocks))
-        text[title_id] = [[title]] if title else [[f'Проект {index}.']]
+        # в данных pr_N_title хранит номер и название вместе — номерной
+        # префикс отрезается, он живёт в отдельном заголовке карточки
+        name = re.sub(r'^\s*Проект\s*\d+\s*\.?\s*', '', title or '')
+        cards.append((index, title_id, table_id, name if title else '', blocks))
 
     filled = [card for card in cards if card[3] or any(card[4])]
     count = len(filled)
 
-    if count in (0, len(cards)):
-        # каркас-заглушка или полный лист — раскладка шаблонная
-        for _, _, table_id, _, blocks in filled:
-            tables[table_id] = {'values': blocks}
-        return text, tables, boxes, hidden
+    # ближайший нарисованный вариант, вмещающий все проекты страны;
+    # проектов больше максимума — показываются первые PROJECT_MAX
+    chosen = next((n for n in PROJECT_VARIANTS if n >= count),
+                  PROJECT_MAX or 0)
 
-    for _, title_id, table_id, _, _ in cards:
-        if (title_id, table_id) not in [(c[1], c[2]) for c in filled]:
-            hidden.append(title_id)
-            hidden.append(table_id)
-
-    title_boxes = geometry['titles']
-    table_boxes = geometry['tables']
-    if count <= 3:
-        # во всю ширину листа: крайние рамки шаблонной сетки задают поля
-        left_title = min(box[0] for box in title_boxes.values())
-        right_title = max(box[0] + box[2] for box in title_boxes.values())
-        left_table = min(box[0] for box in table_boxes.values())
-        right_table = max(box[0] + box[2] for box in table_boxes.values())
-        top = min(box[1] for box in title_boxes.values())
-        bottom = max(box[1] + box[3] for box in table_boxes.values())
-        first_title = title_boxes[PROJECT_TITLE_IDS[0]]
-        first_table = table_boxes[PROJECT_TABLE_IDS[0]]
-        gap = first_table[1] - first_title[1]
-        slot = (bottom - top) / count
-        for position, (_, title_id, table_id, _, blocks) in enumerate(filled):
-            y = top + position * slot
-            boxes[title_id] = [
-                left_title, y, right_title - left_title, first_title[3],
-            ]
-            boxes[table_id] = [
-                left_table, y + gap, right_table - left_table,
-                max(slot - gap - 12, 60),
-            ]
-            label = (geometry['cols'].get(table_id) or [153.6])[0]
-            tables[table_id] = {
-                'values': blocks,
-                'cols': [label, right_table - left_table - label],
-            }
-    else:
-        # четыре-пять карточек — первые слоты шаблонной сетки
-        for position, (_, title_id, table_id, _, blocks) in enumerate(filled):
-            slot_title = PROJECT_TITLE_IDS[position]
-            slot_table = PROJECT_TABLE_IDS[position]
-            boxes[title_id] = list(title_boxes[slot_title])
-            boxes[table_id] = list(table_boxes[slot_table])
-            tables[table_id] = {'values': blocks}
-    return text, tables, boxes, hidden
+    # заполненные проекты занимают слоты варианта подряд — даже если
+    # в данных нумерация с дырками, на листе карточки идут без пропусков
+    for position in range(1, chosen + 1):
+        title_id = f'p3-pr_{position}_title'
+        table_id = f'p3-pr_{position}_table'
+        text[title_id] = [[f'Проект {position}.']]
+        if position <= count:
+            name, blocks = filled[position - 1][3], filled[position - 1][4]
+            tables[table_id] = {'name': name, 'values': blocks}
+            # высота карточки — приоритет: текст, не влезающий в слот,
+            # ужимается кеглем (единым для всей карточки)
+            card = PROJECT_CARDS.get(chosen, {}).get(table_id)
+            if card:
+                scale = _card_scale(card, name, blocks)
+                if scale < 1:
+                    tables[table_id]['scale'] = scale
+        else:
+            tables[table_id] = {'name': '',
+                                'values': [''] * PROJECT_TABLE_ROWS}
+            # у страны с проектами лишние карточки варианта снимаются
+            # с листа; каркас-заглушка (без единого проекта) остаётся
+            if count:
+                hidden.append(title_id)
+                hidden.append(table_id)
+    return text, tables, {}, hidden, chosen
 
 
 # Ключевые инвестпроекты в блоке «Ресурсы» (лист 1): абзацы из inv_pr_N,
@@ -3934,10 +4028,13 @@ def main():
         # у всех стран, включая страну шаблона; без проекта — «Проект N.»
         # с пустой таблицей. Таблицы и рамки собираются с нуля каждый
         # импорт: следы прежней перестановки карточек вычищаются.
-        project_text, project_tables, project_boxes, project_hidden = \
-            build_projects(record or {})
+        project_text, project_tables, project_boxes, project_hidden, \
+            sheet3_variant = build_projects(record or {})
         text.update(project_text)
         content['tables'] = project_tables
+        # номер варианта листа 3 — по нему веб и выгрузки берут слайд
+        # с нужным числом карточек
+        content['sheet3'] = sheet3_variant
         for ident in PROJECT_TITLE_IDS + PROJECT_TABLE_IDS:
             content.setdefault('boxes', {}).pop(ident, None)
         content['boxes'].update(project_boxes)

@@ -127,12 +127,17 @@
   white-space: nowrap;
 }
 
-.country-select__row:hover {
+/* подсветка идёт за стрелками и мышью (общий focusIndex) */
+.country-select__row_focus {
   background: rgba(65, 144, 203, 0.08);
 }
 
 .country-select__row_active {
   background: rgba(65, 144, 203, 0.14);
+}
+
+.country-select__row_active.country-select__row_focus {
+  background: rgba(65, 144, 203, 0.2);
 }
 
 .country-select__check {

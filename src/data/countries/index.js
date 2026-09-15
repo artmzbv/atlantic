@@ -31,6 +31,8 @@ export const COUNTRIES = list.map((country) => {
     // значения строк таблиц карточек проектов (колонка названий строк
     // остаётся шаблонной разметкой)
     tables: content?.tables || {},
+    // вариант листа 3 (число карточек в раскладке) — выбран импортом
+    sheet3: content?.sheet3 || 2,
     data: { ...country, ...(content?.data || {}) },
     // лист без контента показывается каркасом, и об этом честно сообщается
     hasContent: isFilled(content),

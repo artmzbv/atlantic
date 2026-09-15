@@ -9,7 +9,10 @@ import './CountrySelect.css';
 const CountrySelect = ({ value, countries, onChange }) => {
   const [isOpen, setIsOpen] = useState(false);
   const [query, setQuery] = useState('');
+  // строка, выделенная с клавиатуры: стрелки двигают, Enter выбирает
+  const [focusIndex, setFocusIndex] = useState(0);
   const anchor = useRef(null);
+  const card = useRef(null);
 
   // контент стран статичен в рамках сессии — считаем один раз
   const stats = useMemo(() => fillStats(countries), [countries]);
@@ -24,12 +27,32 @@ const CountrySelect = ({ value, countries, onChange }) => {
 
   const toggle = () => {
     setQuery('');
+    // список открывается с подсветкой на текущей стране
+    setFocusIndex(Math.max(0, stats.findIndex((row) => row.code === value)));
     setIsOpen((open) => !open);
   };
 
   const pick = (code) => {
     onChange(code);
     setIsOpen(false);
+  };
+
+  // выделенная строка не выходит за край прокрутки
+  useEffect(() => {
+    card.current?.querySelector(`[data-idx="${focusIndex}"]`)
+      ?.scrollIntoView({ block: 'nearest' });
+  }, [focusIndex, isOpen]);
+
+  const onSearchKey = (evt) => {
+    if (evt.key === 'ArrowDown') {
+      evt.preventDefault();
+      setFocusIndex((index) => Math.min(index + 1, visible.length - 1));
+    } else if (evt.key === 'ArrowUp') {
+      evt.preventDefault();
+      setFocusIndex((index) => Math.max(index - 1, 0));
+    } else if (evt.key === 'Enter' && visible[focusIndex]) {
+      pick(visible[focusIndex].code);
+    }
   };
 
   // закрытие кликом мимо карточки и по Escape
@@ -65,29 +88,30 @@ const CountrySelect = ({ value, countries, onChange }) => {
         </button>
 
         {isOpen && (
-          <div className="country-select__card" role="listbox">
+          <div className="country-select__card" role="listbox" ref={card}>
             <input
               type="text"
               className="country-select__search"
               placeholder="Поиск страны…"
               value={query}
               autoFocus
-              onChange={(evt) => setQuery(evt.target.value)}
-              onKeyDown={(evt) => {
-                if (evt.key === 'Enter' && visible.length > 0) pick(visible[0].code);
-              }}
+              onChange={(evt) => { setQuery(evt.target.value); setFocusIndex(0); }}
+              onKeyDown={onSearchKey}
             />
             {visible.length === 0 && (
               <div className="country-select__empty">Ничего не найдено</div>
             )}
-            {visible.map((row) => (
+            {visible.map((row, index) => (
               <button
                 key={row.code}
                 type="button"
                 role="option"
                 data-code={row.code}
+                data-idx={index}
                 aria-selected={row.code === value}
-                className={`country-select__row ${row.code === value ? 'country-select__row_active' : ''}`}
+                className={`country-select__row ${row.code === value ? 'country-select__row_active' : ''}`
+                  + `${index === focusIndex ? ' country-select__row_focus' : ''}`}
+                onMouseEnter={() => setFocusIndex(index)}
                 title={`закрыто блоков: ${row.filled} из ${row.total}`
                   + (row.gaps.length ? `\nНет: ${row.gaps.map((gap) => (
                     gap.filled === 0 ? gap.name : `${gap.name} ${gap.filled}/${gap.total}`

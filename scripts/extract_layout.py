@@ -1028,7 +1028,20 @@ def make_id(node, ctx, prefix, position):
     return key if seen[key] == 1 else f'{key}#{seen[key]}'
 
 
-def walk(nodes, slide, ctx, tf=None, prefix=''):
+# Автогенерированные PowerPoint имена фигур: всё, что автор не называл
+# сам в Области выделения. Осмысленно названные фигуры — часть сшивки.
+AUTO_NAME = re.compile(
+    r'^(TextBox|Rectangle|Прямоугольник|Скругленный прямоугольник|Группа|'
+    r'Group|Диаграмма|Chart|Таблица|Рисунок|Овал|Picture|Freeform|'
+    r'Полилиния|Прямая соединительная линия)\s*\d'
+)
+
+
+def _named(name):
+    return bool(name) and not AUTO_NAME.match(name)
+
+
+def walk(nodes, slide, ctx, tf=None, prefix='', group=None):
     """Обход дерева фигур прямо по XML: сохраняет порядок отрисовки
     и видит mc:AlternateContent, который python-pptx пропускает."""
     out = []
@@ -1039,7 +1052,7 @@ def walk(nodes, slide, ctx, tf=None, prefix=''):
             # современные объекты (treemap) лежат в mc:Choice
             choice = node.find(f'{{{MC}}}Choice')
             if choice is not None:
-                out += walk(list(choice), slide, ctx, tf, prefix)
+                out += walk(list(choice), slide, ctx, tf, prefix, group)
             continue
 
         if tag == 'grpSp':
@@ -1049,7 +1062,11 @@ def walk(nodes, slide, ctx, tf=None, prefix=''):
             inner = group_transform(geom[0])
             combined = (lambda a, b: (lambda x, y, w, h: b(*a(x, y, w, h))))(inner, tf) if tf else inner
             children = [c for c in node if c.tag.split('}')[1] not in ('nvGrpSpPr', 'grpSpPr')]
-            out += walk(children, slide, ctx, combined, prefix)
+            # именованная автором группа помечает свои фигуры: так импорт
+            # двигает и прячет альтернативный блок целиком
+            group_name = name_of(node)
+            out += walk(children, slide, ctx, combined, prefix,
+                        group_name if _named(group_name) else group)
             continue
 
         if tag not in ('sp', 'pic', 'cxnSp', 'graphicFrame'):
@@ -1062,12 +1079,17 @@ def walk(nodes, slide, ctx, tf=None, prefix=''):
         if tf:
             x, y, w, h = tf(x, y, w, h)
         if x + w < 0 or y + h < 0 or x > ctx['sheet_w'] or y > ctx['sheet_h']:
-            continue  # мусор за пределами листа
+            # мусор за пределами листа; но осмысленно названные фигуры
+            # и содержимое именованных групп — это «запаркованные»
+            # альтернативные блоки сшивки, они остаются в макете
+            if not (_named(name_of(node)) or group):
+                continue
 
         sp_pr = node.find(f'{{{P}}}spPr')
         el = {
             'id': make_id(node, ctx, prefix, i),
             'name': name_of(node),
+            **({'group': group} if group else {}),
             'box': [
                 round(x / EMU_IN * DPI, 2), round(y / EMU_IN * DPI, 2),
                 round(w / EMU_IN * DPI, 2), round(h / EMU_IN * DPI, 2),

@@ -53,11 +53,19 @@ export const fillStats = (countries) => {
   return countries
     .map((country) => {
       const ids = filledIds(country);
+      // скрытые данными элементы стране не применимы: у страны с морем
+      // не требуются коридоры landlocked-альтернативы, и наоборот
+      const hidden = new Set(country.hidden || []);
       // вклад блока — доля его заполненных элементов; попутно собираются
       // пробелы для второй строки дропдауна
       const gaps = [];
       let score = 0;
-      blocks.forEach(([name, members]) => {
+      blocks.forEach(([name, allMembers]) => {
+        const members = allMembers.filter((id) => !hidden.has(id));
+        if (!members.length) {
+          score += 1;
+          return;
+        }
         const filled = members.filter((id) => ids.has(id)).length;
         score += filled / members.length;
         if (filled < members.length) gaps.push({ name, filled, total: members.length });

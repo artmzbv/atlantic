@@ -227,6 +227,8 @@ const applyTable = (table, replacement) => {
   return {
     ...table,
     cols: replacement.cols || table.cols,
+    // высоты строк из импорта: один источник для веба и обеих выгрузок
+    rowHeights: replacement.rowHeights || table.rowHeights,
     rows: table.rows.map((row, index) => {
       if (offset && index === 0) {
         return {
@@ -286,7 +288,10 @@ export const hasContentFor = (element, content) =>
   content?.text?.[element.id] !== undefined
   || content?.charts?.[element.id] !== undefined
   || content?.images?.[element.id] !== undefined
-  || content?.tables?.[element.id] !== undefined;
+  || content?.tables?.[element.id] !== undefined
+  // рамка из данных — тоже контент: запаркованная альтернатива
+  // (ports_alt) переезжает на место блока именно рамкой
+  || content?.boxes?.[element.id] !== undefined;
 
 // Лист страны без контента: каркас остаётся, содержимое — пустые блоки.
 // Тексты, цифры, диаграммы и карты Мадагаскара не показываются: чужие данные

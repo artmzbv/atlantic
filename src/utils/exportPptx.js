@@ -1981,7 +1981,16 @@ const walk = (nodes, prefix, seen, content, onChart, onImage, onHyperlink) => {
           }
         });
       }
-      fixCardRows(node);
+      // высоты строк из импорта — один источник для веба и обеих
+      // выгрузок; собственная оценка остаётся запасным путём
+      if (tableValues.rowHeights) {
+        Array.from(node.getElementsByTagNameNS(NS.a, 'tr')).forEach((row, rowIndex) => {
+          const height = tableValues.rowHeights[rowIndex];
+          if (height) row.setAttribute('h', String(Math.round(height * EMU_PER_PX)));
+        });
+      } else {
+        fixCardRows(node);
+      }
       return;
     }
 

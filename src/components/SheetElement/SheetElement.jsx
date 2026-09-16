@@ -107,11 +107,11 @@ const SheetElement = ({ element }) => {
               key={rowIndex}
               style={{
                 display: 'flex',
-                minHeight: row.h || undefined,
-                // излишек рамки делится поровну, но строка никогда
-                // не сжимается ниже текста — переполнение видно,
-                // а не срезается молча
-                flexGrow: 1,
+                // высоты строк считает импорт — те же числа уходят
+                // в tr/@h обеих выгрузок; при переполнении строка
+                // растёт, ничего не срезается молча
+                height: table.rowHeights?.[rowIndex],
+                minHeight: table.rowHeights?.[rowIndex] ?? (row.h || undefined),
                 flexShrink: 0,
               }}
             >

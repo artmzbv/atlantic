@@ -984,6 +984,74 @@ AIRPORT_FOOTNOTES = {
 # при числе больше трёх и до трёх карточек — порт, суда в год, доли морского
 # импорта и экспорта, до трёх отраслевых групп грузов. У страны без портов
 # блок пустой целиком; иконки снимают отрисовки (AIRPORT_CARDS).
+# Альтернатива блоку «Порты» для стран без выхода к морю: обе части
+# нарисованы в шаблоне именованными группами. «ports» — родной блок,
+# «ports_alt» — запаркованная за краем листа альтернатива с коридорами
+# до чужих портов (колонки landlocked_*). По isSea одна группа прячется,
+# другая встаёт на её место; тексты — по конвенции id = имя колонки.
+PORTS_GROUP = 'ports'
+PORTS_ALT_GROUP = 'ports_alt'
+ISSEA_COLUMN = 'isSea'
+LANDLOCKED_COLUMNS = (
+    'landlocked_ports_general',
+    'landlocked_ports_alternative_1',
+    'landlocked_ports_alternative_2',
+    'landlocked_ports_comments_ru',
+)
+
+
+def _group_elements(group):
+    """Элементы именованной группы листа: (id, box) в порядке макета."""
+    with open(LAYOUT, encoding='utf-8') as f:
+        layout = json.load(f)
+    out = []
+    for sheet in layout['sheets']:
+        for el in sheet.get('elements', []):
+            if el.get('group') == group:
+                out.append((el['id'], el['box']))
+    return out
+
+
+PORTS_ELEMENTS = _group_elements(PORTS_GROUP)
+PORTS_ALT_ELEMENTS = _group_elements(PORTS_ALT_GROUP)
+
+
+def _is_landlocked(record):
+    return str(record.get(ISSEA_COLUMN) or '').strip().lower() in (
+        'no', 'n', 'нет')
+
+
+def build_ports_alt(record):
+    """Выбор блока портов: родной или альтернатива для landlocked.
+
+    Возвращает (тексты, рамки, скрытые блоки). У страны с морем прячется
+    вся группа ports_alt; у страны без моря — группа ports, а альтернатива
+    сдвигается на её место (по верхне-левым углам групп)."""
+    text = {}
+    boxes = {}
+    if not PORTS_ALT_ELEMENTS:
+        return text, boxes, []
+
+    if not _is_landlocked(record):
+        return text, boxes, [ident for ident, _ in PORTS_ALT_ELEMENTS]
+
+    ports_left = min(box[0] for _, box in PORTS_ELEMENTS)
+    ports_top = min(box[1] for _, box in PORTS_ELEMENTS)
+    alt_left = min(box[0] for _, box in PORTS_ALT_ELEMENTS)
+    alt_top = min(box[1] for _, box in PORTS_ALT_ELEMENTS)
+    dx = ports_left - alt_left
+    dy = ports_top - alt_top
+    for ident, box in PORTS_ALT_ELEMENTS:
+        boxes[ident] = [box[0] + dx, box[1] + dy, box[2], box[3]]
+
+    for column in LANDLOCKED_COLUMNS:
+        ident = f'p2-{column}'
+        value = record.get(column)
+        line = '' if is_missing(value) else str(value).strip()
+        text[ident] = _pad_paragraphs(ident, [[line]])
+    return text, boxes, [ident for ident, _ in PORTS_ELEMENTS]
+
+
 PORTS_INTRO_ID = 'p2-ports_title'
 PORTS_TOP_ID = 'p2-ports_caption'
 PORT_CARD_IDS = ['p2-port_1_card', 'p2-port_2_card', 'p2-port_3_card']
@@ -3379,6 +3447,36 @@ def _card_scale(card, name, values):
     return round(scale, 3)
 
 
+def _card_row_heights(card, name, values, scale):
+    """Высоты строк карточки: оценка по тексту плюс равная доля излишка
+    слота. Единственный источник — эти числа рисует веб и пишут в tr/@h
+    обе выгрузки, поэтому три отрисовки совпадают по строкам."""
+    texts = {(0, 0): name}
+    for index, value in enumerate(values):
+        texts[(index + 1, 1)] = value
+    estimates = []
+    for row_index, row in enumerate(card['rows']):
+        est = 0.0
+        column = 0
+        for cell in row:
+            if cell is None:
+                column += 1
+                continue
+            width = sum(card['cols'][column:column + cell['span']])
+            column += cell['span']
+            mar_t, mar_r, mar_b, mar_l = cell['margins']
+            size = cell['size'] * scale
+            usable = max(width - mar_l - mar_r, 10)
+            per_line = max(int(usable / (size * PROJECT_CARD_GLYPH)), 1)
+            text = texts.get((row_index, column - cell['span']),
+                             cell['text'])
+            est = max(est, _card_text_lines(text, per_line) * size
+                      * PROJECT_CARD_LINE + mar_t + mar_b)
+        estimates.append(est)
+    extra = max(card['slot'] - sum(estimates), 0) / max(len(estimates), 1)
+    return [round(est + extra, 1) for est in estimates]
+
+
 PROJECT_VARIANTS = _project_variants()
 PROJECT_CARDS = _variant_cards()
 PROJECT_MAX = PROJECT_VARIANTS[-1] if PROJECT_VARIANTS else 0
@@ -3516,12 +3614,16 @@ def build_projects(record):
             name, blocks = filled[position - 1][3], filled[position - 1][4]
             tables[table_id] = {'name': name, 'values': blocks}
             # высота карточки — приоритет: текст, не влезающий в слот,
-            # ужимается кеглем (единым для всей карточки)
+            # ужимается кеглем (единым для всей карточки), а высоты строк
+            # считаются здесь один раз и одними числами уходят в веб
+            # и обе выгрузки
             card = PROJECT_CARDS.get(chosen, {}).get(table_id)
             if card:
                 scale = _card_scale(card, name, blocks)
                 if scale < 1:
                     tables[table_id]['scale'] = scale
+                tables[table_id]['rowHeights'] = _card_row_heights(
+                    card, name, blocks, scale)
         else:
             tables[table_id] = {'name': '',
                                 'values': [''] * PROJECT_TABLE_ROWS}
@@ -4051,12 +4153,17 @@ def main():
         # следы старых имён комментариев (до переименования фигур автором)
         text.pop('p2-TextBox 111', None)
         text.pop('p2-TextBox 67', None)
+        # лист 2: альтернатива блоку «Порты» для стран без выхода к морю
+        ports_alt_text, ports_alt_boxes, ports_alt_hidden =             build_ports_alt(record or {})
+        text.update(ports_alt_text)
+        content.setdefault('boxes', {}).update(ports_alt_boxes)
         # рамки и скрытые блоки — переопределения разметки из данных страны
         content.setdefault('boxes', {}).update(rail_boxes)
         # список скрытых блоков собирается импортом с нуля: устаревшие
         # записи из прежних прогонов не переживают перегенерацию
         content['hidden'] = sorted(
             set(rail_hidden) | set(HIDDEN_EVERYWHERE) | set(project_hidden)
+            | set(ports_alt_hidden)
         )
         text.update(build_energy_text(record or {}, energy_box))
         # след бывшей энергетической колонки: её id теперь носит подпись

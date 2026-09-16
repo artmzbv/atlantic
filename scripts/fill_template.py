@@ -2774,10 +2774,15 @@ def walk(nodes, slide, content, ctx, prefix='', chart_workbooks=None,
                         run.insert(0, run_pr)
                     if not run_pr.get('sz'):
                         run_pr.set('sz', str(round(1200 * card_scale)))
-            # высота карточки зафиксирована рамкой из раскладки и одинакова
-            # у всех стран: строки получают оценку по своему тексту, а
-            # излишек рамки делится поровну — как flexGrow в вебе
-            _fix_card_rows(node)
+            # высоты строк из импорта — один источник для веба и обеих
+            # выгрузок; собственная оценка остаётся запасным путём
+            row_heights = table_values.get('rowHeights')
+            if row_heights:
+                for row, height in zip(node.findall(f'.//{{{A}}}tr'),
+                                       row_heights):
+                    row.set('h', str(round(height * EMU_PER_PX)))
+            else:
+                _fix_card_rows(node)
             continue
 
         # ничего своего для этого блока нет — оставляем его пустым
@@ -2785,7 +2790,8 @@ def walk(nodes, slide, content, ctx, prefix='', chart_workbooks=None,
                 and ident not in content['structural'] \
                 and ident not in content['text'] \
                 and ident not in content['charts'] \
-                and ident not in content['images']:
+                and ident not in content['images'] \
+                and ident not in (content.get('boxes') or {}):
             # карточка проекта: колонка с названиями строк остаётся,
             # значения пустеют. Правило то же в content.js и exportPptx.js.
             if tag == 'graphicFrame' and ident in LABEL_TABLES:

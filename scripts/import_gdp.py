@@ -1001,14 +1001,14 @@ LANDLOCKED_COLUMNS = (
 
 
 def _group_elements(group):
-    """Элементы именованной группы листа: (id, box) в порядке макета."""
+    """Элементы именованной группы листа: (id, box, kind) в порядке макета."""
     with open(LAYOUT, encoding='utf-8') as f:
         layout = json.load(f)
     out = []
     for sheet in layout['sheets']:
         for el in sheet.get('elements', []):
             if el.get('group') == group:
-                out.append((el['id'], el['box']))
+                out.append((el['id'], el['box'], el.get('kind')))
     return out
 
 
@@ -1021,35 +1021,113 @@ def _is_landlocked(record):
         'no', 'n', 'нет')
 
 
+def _alt_truck(value_id):
+    """Иконка-грузовик своей строки: картинка группы с ближайшим
+    вертикальным центром."""
+    target = next((box for ident, box, _ in PORTS_ALT_ELEMENTS
+                   if ident == value_id), None)
+    if target is None:
+        return None
+    center = target[1] + target[3] / 2
+    best = None
+    for ident, box, kind in PORTS_ALT_ELEMENTS:
+        if kind != 'image':
+            continue
+        distance = abs(box[1] + box[3] / 2 - center)
+        if best is None or distance < best[1]:
+            best = (ident, distance)
+    return best[0] if best and best[1] < 15 else None
+
+
+def _alt_caption_above(value_id):
+    """Подпись над строкой: ближайший ports_alt_caption выше значения."""
+    target = next((box for ident, box, _ in PORTS_ALT_ELEMENTS
+                   if ident == value_id), None)
+    if target is None:
+        return None
+    best = None
+    for ident, box, _ in PORTS_ALT_ELEMENTS:
+        if not ident.startswith('p2-ports_alt_caption'):
+            continue
+        gap = target[1] - (box[1] + box[3])
+        if gap < -5:
+            continue
+        if best is None or gap < best[1]:
+            best = (ident, gap)
+    return best[0] if best else None
+
+
 def build_ports_alt(record):
     """Выбор блока портов: родной или альтернатива для landlocked.
 
     Возвращает (тексты, рамки, скрытые блоки). У страны с морем прячется
     вся группа ports_alt; у страны без моря — группа ports, а альтернатива
-    сдвигается на её место (по верхне-левым углам групп)."""
+    сдвигается на её место (по верхне-левым углам групп). Строки без
+    данных снимаются вместе со своей подписью и грузовиком; единственная
+    альтернатива занимает первую строку списка."""
     text = {}
     boxes = {}
+    hidden = []
     if not PORTS_ALT_ELEMENTS:
-        return text, boxes, []
+        return text, boxes, hidden
 
     if not _is_landlocked(record):
-        return text, boxes, [ident for ident, _ in PORTS_ALT_ELEMENTS]
+        return text, boxes, [ident for ident, _, _ in PORTS_ALT_ELEMENTS]
 
-    ports_left = min(box[0] for _, box in PORTS_ELEMENTS)
-    ports_top = min(box[1] for _, box in PORTS_ELEMENTS)
-    alt_left = min(box[0] for _, box in PORTS_ALT_ELEMENTS)
-    alt_top = min(box[1] for _, box in PORTS_ALT_ELEMENTS)
+    ports_left = min(box[0] for _, box, _ in PORTS_ELEMENTS)
+    ports_top = min(box[1] for _, box, _ in PORTS_ELEMENTS)
+    alt_left = min(box[0] for _, box, _ in PORTS_ALT_ELEMENTS)
+    alt_top = min(box[1] for _, box, _ in PORTS_ALT_ELEMENTS)
     dx = ports_left - alt_left
     dy = ports_top - alt_top
-    for ident, box in PORTS_ALT_ELEMENTS:
+    for ident, box, _ in PORTS_ALT_ELEMENTS:
         boxes[ident] = [box[0] + dx, box[1] + dy, box[2], box[3]]
 
-    for column in LANDLOCKED_COLUMNS:
-        ident = f'p2-{column}'
-        value = record.get(column)
-        line = '' if is_missing(value) else str(value).strip()
-        text[ident] = _pad_paragraphs(ident, [[line]])
-    return text, boxes, [ident for ident, _ in PORTS_ELEMENTS]
+    def value_of(column):
+        # «0», «-» и «—» в текстовых колонках — отсутствие данных,
+        # как у карточек проектов (_project_value)
+        return _project_value(record, column)
+
+    def hide_row(ident):
+        hidden.append(ident)
+        truck = _alt_truck(ident)
+        if truck:
+            hidden.append(truck)
+        boxes.pop(ident, None)
+
+    # главный коридор: без данных строка уходит вместе с подписью
+    general_id = 'p2-landlocked_ports_general'
+    general = value_of('landlocked_ports_general')
+    if general:
+        text[general_id] = _pad_paragraphs(general_id, [[general]])
+    else:
+        hide_row(general_id)
+        caption = _alt_caption_above(general_id)
+        if caption:
+            hidden.append(caption)
+
+    # альтернативные коридоры: заполненные занимают строки списка сверху;
+    # пустой список снимает и подпись «Альтернативные коридоры»
+    alt_ids = ['p2-landlocked_ports_alternative_1',
+               'p2-landlocked_ports_alternative_2']
+    alternatives = [value for value in (
+        value_of('landlocked_ports_alternative_1'),
+        value_of('landlocked_ports_alternative_2'),
+    ) if value]
+    for slot, ident in enumerate(alt_ids):
+        if slot < len(alternatives):
+            text[ident] = _pad_paragraphs(ident, [[alternatives[slot]]])
+        else:
+            hide_row(ident)
+    if not alternatives:
+        caption = _alt_caption_above(alt_ids[0])
+        if caption:
+            hidden.append(caption)
+
+    comment_id = 'p2-landlocked_ports_comments_ru'
+    text[comment_id] = _pad_paragraphs(
+        comment_id, [[value_of('landlocked_ports_comments_ru')]])
+    return text, boxes, hidden + [ident for ident, _, _ in PORTS_ELEMENTS]
 
 
 PORTS_INTRO_ID = 'p2-ports_title'

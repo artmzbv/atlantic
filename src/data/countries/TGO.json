@@ -1232,17 +1232,17 @@
   ],
   "p1-top_2_production_name": [
    [
-    "Маниока"
+    "Ямс"
    ]
   ],
   "p1-top_3_production_name": [
    [
-    "Ямс"
+    "Кукуруза"
    ]
   ],
   "p1-top_4_production_name": [
    [
-    "Кукуруза"
+    "Сорго"
    ]
   ],
   "p1-agro_others": [
@@ -1834,6 +1834,13 @@
     " World Travel & Tourism Council "
    ]
   ],
+  "p1-agro_info": [
+   [
+    "Топ-4 культуры, 2022 г.",
+    ",",
+    " млн тонн"
+   ]
+  ],
   "p1-TextBox 11": [
    [
     "Структура добавленной стоимости, 2022"
@@ -1962,13 +1969,6 @@
     "3",
     " ",
     "г."
-   ]
-  ],
-  "p1-agro_info": [
-   [
-    "Топ-4 культуры, 2022 г.",
-    ",",
-    " млн тонн"
    ]
   ],
   "p1-generation_title": [
@@ -2953,16 +2953,23 @@
     {
      "values": [
       null,
-      4.9,
+      5.9,
+      null,
+      0.3,
       null,
       1.0,
       null,
       1.0,
-      null,
-      1.2,
       null,
       0.9
      ],
+     "labels": {
+      "points": {
+       "3": {
+        "delete": true
+       }
+      }
+     },
      "name": "Потребление и др.",
      "color": "#112C3F"
     },
@@ -3007,17 +3014,24 @@
     },
     {
      "values": [
-      8.9,
+      9.9,
+      null,
+      0.3,
       null,
       1.0,
       null,
       1.0,
-      null,
-      1.2,
       null,
       1.2,
       null
      ],
+     "labels": {
+      "points": {
+       "2": {
+        "delete": true
+       }
+      }
+     },
      "name": "Производство",
      "color": "#808080"
     },

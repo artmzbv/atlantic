@@ -1185,17 +1185,17 @@
   ],
   "p1-top_2_production_name": [
    [
-    "Сорго"
+    "Арахис"
    ]
   ],
   "p1-top_3_production_name": [
    [
-    "Арахис"
+    "Просо"
    ]
   ],
   "p1-top_4_production_name": [
    [
-    "Просо"
+    "Прочие зерновые"
    ]
   ],
   "p1-agro_others": [
@@ -1750,6 +1750,13 @@
     " World Travel & Tourism Council "
    ]
   ],
+  "p1-agro_info": [
+   [
+    "Топ-4 культуры, 2022 г.",
+    ",",
+    " млн тонн"
+   ]
+  ],
   "p1-TextBox 11": [
    [
     "Структура добавленной стоимости, 2022"
@@ -1878,13 +1885,6 @@
     "3",
     " ",
     "г."
-   ]
-  ],
-  "p1-agro_info": [
-   [
-    "Топ-4 культуры, 2022 г.",
-    ",",
-    " млн тонн"
    ]
   ],
   "p2-TextBox 3598": [
@@ -2788,19 +2788,22 @@
     {
      "values": [
       null,
-      5.8,
+      6.2,
+      null,
+      0.5,
       null,
       0.7,
       null,
       0.8,
-      null,
-      1.0,
       null,
       0.1
      ],
      "labels": {
       "points": {
        "3": {
+        "delete": true
+       },
+       "5": {
         "delete": true
        },
        "9": {
@@ -2852,13 +2855,13 @@
     },
     {
      "values": [
-      9.9,
+      10.3,
+      null,
+      0.5,
       null,
       0.7,
       null,
       0.8,
-      null,
-      1.0,
       null,
       1.0,
       null
@@ -2866,6 +2869,9 @@
      "labels": {
       "points": {
        "2": {
+        "delete": true
+       },
+       "4": {
         "delete": true
        }
       }

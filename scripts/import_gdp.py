@@ -1374,6 +1374,7 @@ AGRO_CROP_NAMES = {
     'Olives': 'Оливки',
     'Chillies and peppers, green (Capsicum spp. and Pimenta spp.)': 'Перец',
     'Cabbages': 'Капуста',
+    'Coffee, green': 'Кофе',
 }
 AGRO_UNKNOWN_CROPS = set()
 RAIL_CAPTION_IDS = ['p2-TextBox 3598', 'p2-TextBox 3626']

@@ -380,6 +380,25 @@ const SheetChart = ({ chart, width, height, inset = 0 }) => {
       })
     : null;
 
+  // кегль ужимается той же формулой, что в выгрузках: длинные имена
+  // продуктов («Прочие растительные масла») переносятся на несколько
+  // строк, и без ужимки нижние пункты вылезали за бокс — PowerPoint
+  // такие режет, и веб расходился с выгрузкой
+  const columnLegendNames = columnLegendBox
+    ? legendPayload(chart, isStacked).map((entry) => String(entry.value))
+    : null;
+  const columnLegendFont = columnLegendBox
+    ? legendLayout(
+      columnLegendNames.map(
+        (name) => (LEGEND_MARKER + GLYPH_WIDTH * name.length) * (legendFont?.sz || 8)
+      ),
+      { w: columnLegendBox.width, h: columnLegendBox.height },
+      legendFont?.sz || 8,
+      false,
+      columnLegendNames
+    ).fontSize
+    : null;
+
   const columnLegendOverlay = columnLegendBox && (
     <div
       className="sheet-chart__pie-legend-overlay"
@@ -388,7 +407,7 @@ const SheetChart = ({ chart, width, height, inset = 0 }) => {
         top: columnLegendBox.top,
         width: columnLegendBox.width,
         height: columnLegendBox.height,
-        fontSize: legendFont?.sz || 8,
+        fontSize: columnLegendFont,
         color: legendFont?.color || '#595959',
       }}
     >
@@ -1090,6 +1109,11 @@ const SheetChart = ({ chart, width, height, inset = 0 }) => {
   const barChart = (
     <ChartFrame
       {...common}
+      // Подписи категорий вертикальных столбцов стоят под областью
+      // построения и могут выходить за нижний край рамки диаграммы —
+      // PowerPoint рамкой не режет (у еды под осью всего 15 px, и SVG
+      // обрезал «Африку» наполовину), поэтому overflow отпускается
+      className={columnPlot ? 'sheet-chart_col' : undefined}
       height={height - legendInsetTop}
       // без оси значений поля области построения — как их ставит PowerPoint
       margin={hiddenAxisPlot
@@ -1147,6 +1171,12 @@ const SheetChart = ({ chart, width, height, inset = 0 }) => {
               tickLine={tickLineProps(chart.axis?.catLine, chart.axis?.catTick)}
               axisLine={axisLineProps(chart.axis?.catLine) || { stroke: '#D9D9D9' }}
               height={columnPlot ? Math.max(Math.round(columnPlot.bottom), 1) : undefined}
+              // подписи стоят на шаблонном расстоянии от оси: отступы
+              // recharts по умолчанию (6+2) опускали их на ~7 px ниже,
+              // и у еды с водой они слипались с «Источник: …» (замерено
+              // по COM-рендеру шаблона: зазор подписи от оси ~4 px)
+              tickSize={columnPlot ? 0 : undefined}
+              tickMargin={columnPlot ? 1 : undefined}
             />
           )}
           {chart.axis?.valVisible !== false && (

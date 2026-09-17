@@ -90,6 +90,36 @@ export const GLYPH_WIDTH = 0.53; // средняя ширина знака Arial
 const LEGEND_LINE_HEIGHT = 1.5; // строка легенды в PowerPoint выше кегля
 const LEGEND_MIN_SIZE = 4; // мельче легенда нечитаема даже на A3
 
+// Высота строки вертикальной легенды-колонки: строки переносов внутри
+// пункта у PowerPoint плотнее, чем зазор между пунктами, поэтому
+// множитель меньше общего LEGEND_LINE_HEIGHT. Калибровка по шаблону:
+// шесть пунктов калорийности Мадагаскара стоят шаблонным кеглем 9,33
+// в боксе 74 px — модель обязана их не ужимать.
+const LEGEND_VERTICAL_LINE = 1.28;
+
+// Сколько строк займёт пункт вертикальной легенды: жадный перенос
+// по словам, как его делает PowerPoint; первая строка короче на маркер.
+const legendItemLines = (name, columnWidth, size) => {
+  const words = String(name).split(/\s+/).filter(Boolean);
+  if (!words.length) return 1;
+  let lines = 1;
+  let room = columnWidth - LEGEND_MARKER * size;
+  let empty = true; // строка пока пуста — пробел перед словом не нужен
+  words.forEach((word) => {
+    const width = word.length * GLYPH_WIDTH * size;
+    const needed = width + (empty ? 0 : GLYPH_WIDTH * size);
+    if (needed <= room) {
+      room -= needed;
+      empty = false;
+      return;
+    }
+    lines += 1;
+    room = columnWidth - width;
+    empty = false;
+  });
+  return lines;
+};
+
 // widths — ширины пунктов при кегле fontSize (с зазором между ними).
 // PowerPoint сначала пробует уложить легенду одной строкой подряд, а если
 // не выходит — раскладывает колонками по самому длинному названию и лишние
@@ -100,7 +130,10 @@ const LEGEND_MIN_SIZE = 4; // мельче легенда нечитаема д�
 // strictWidth — требовать, чтобы пункт вставал в строку целиком. Так стоит
 // легенда круговых: она вертикальная, и перенос длинного имени сдвигает
 // нижние пункты за край бокса, где PowerPoint их обрезает.
-export const legendLayout = (widths, box, fontSize, strictWidth = false) => {
+// names — тексты пунктов; с ними вертикальная колонка (columns=1)
+// считает переносы длинных имён по словам («Прочие растительные масла»
+// у Гамбии занимал три строки, и нижние пункты калорийности резались).
+export const legendLayout = (widths, box, fontSize, strictWidth = false, names = null) => {
   if (!widths.length || !box?.w || !box?.h) return { fontSize, columns: 1, inline: false };
 
   const total = widths.reduce((sum, width) => sum + width, 0);
@@ -111,6 +144,15 @@ export const legendLayout = (widths, box, fontSize, strictWidth = false) => {
     const columns = inline
       ? widths.length
       : Math.max(1, Math.floor((box.w * 0.98) / (longest * scale)));
+    if (!inline && columns === 1 && names && !strictWidth) {
+      const lines = names.reduce(
+        (sum, name) => sum + legendItemLines(name, box.w * 0.98, size), 0
+      );
+      if (lines * LEGEND_VERTICAL_LINE * size <= box.h * 0.98) {
+        return { fontSize: Number(size.toFixed(2)), columns: 1, inline: false };
+      }
+      continue; // eslint-disable-line no-continue
+    }
     const rows = Math.ceil(widths.length / columns);
     const tooWide = strictWidth && !inline
       && longest * scale > (box.w * 0.98) / columns;

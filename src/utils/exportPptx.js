@@ -1191,10 +1191,14 @@ const fitLegend = (doc, data, box) => {
   // у круговых в легенде стоят категории, а не ряды
   const isPie = doc.getElementsByTagNameNS(NS.c, 'doughnutChart').length
     || doc.getElementsByTagNameNS(NS.c, 'pieChart').length;
-  const names = isPie
+  // Ряды без имени в легенде не показываются (служебный столбец Африки
+  // у калорийности) — они не отключают подгонку и не занимают место.
+  // Правило то же в вебе (legendPayload) и fill_template.py.
+  const names = (isPie
     ? (data.categories || [])
-    : (data.series || []).map((series) => series.name);
-  if (!manual || !box || !names.length || names.some((name) => !name)) return;
+    : (data.series || []).map((series) => series.name)
+  ).filter((name) => String(name || '').trim());
+  if (!manual || !box || !names.length) return;
 
   const fontNodes = Array.from(legend.getElementsByTagNameNS(NS.a, 'defRPr'));
   const fontPx = Number(fontNodes[0]?.getAttribute('sz') || 700) / PX_PER_FONT_UNIT;
@@ -1220,7 +1224,9 @@ const fitLegend = (doc, data, box) => {
     const widths = names.map(
       (name) => (LEGEND_MARKER + GLYPH_WIDTH * String(name).length) * size
     );
-    const size2 = legendLayout(widths, legendBox, size, Boolean(isPie)).fontSize;
+    const size2 = legendLayout(
+      widths, legendBox, size, Boolean(isPie), isPie ? null : names
+    ).fontSize;
     node.setAttribute('sz', String(Math.max(Math.round(size2 * PX_PER_FONT_UNIT), 100)));
   });
 };
@@ -1532,6 +1538,13 @@ const setChart = (doc, data, box, id) => {
       if (direct) direct.textContent = next.name;
     }
     if (next.color) setSeriesFill(ser, next.color);
+    // При сдвинутом составе рядов точечные заливки шаблона снимаются:
+    // они относятся к другим рядам (у Южного Судана пять продуктов,
+    // и «Ямс» красился перекрашенной точкой шаблонного «Маниока»).
+    // Правило то же в content.js (applyChart) и fill_template.py.
+    if (seriesData.length !== templateCount && !next.points) {
+      children(ser, NS.c, 'dPt').forEach((point) => ser.removeChild(point));
+    }
     // заливка точки в шаблоне закреплена за позицией (у графика воды так
     // выделен столбец страны), а у страны порядок столбцов свой
     if (next.points) {
@@ -1779,7 +1792,12 @@ const fixCardRows = (node) => {
 };
 
 // Обход дерева фигур: тот же порядок и те же правила, что в fill_template.py.
-const walk = (nodes, prefix, seen, content, onChart, onImage, onHyperlink) => {
+// groupShift — накопленный перенос родительских групп (off − chOff, EMU):
+// группа, запаркованная за краем листа перетаскиванием (rails_alt), хранит
+// детей в старой системе координат, и абсолютную рамку из данных страны
+// надо переводить в неё, иначе PowerPoint уносит фигуру за край слайда.
+const walk = (nodes, prefix, seen, content, onChart, onImage, onHyperlink,
+  groupShift = { x: 0, y: 0 }) => {
   nodes.forEach((node, index) => {
     const tag = node.localName;
 
@@ -1787,7 +1805,7 @@ const walk = (nodes, prefix, seen, content, onChart, onImage, onHyperlink) => {
       const choice = child(node, NS.mc, 'Choice');
       if (choice) {
         walk(Array.from(choice.childNodes).filter((n) => n.nodeType === 1),
-          prefix, seen, content, onChart, onImage, onHyperlink);
+          prefix, seen, content, onChart, onImage, onHyperlink, groupShift);
       }
       return;
     }
@@ -1797,7 +1815,19 @@ const walk = (nodes, prefix, seen, content, onChart, onImage, onHyperlink) => {
       const kids = Array.from(node.childNodes).filter(
         (n) => n.nodeType === 1 && n.localName !== 'nvGrpSpPr' && n.localName !== 'grpSpPr'
       );
-      walk(kids, prefix, seen, content, onChart, onImage, onHyperlink);
+      const grpPr = child(node, NS.p, 'grpSpPr');
+      const grpXfrm = grpPr && child(grpPr, NS.a, 'xfrm');
+      const grpOff = grpXfrm && child(grpXfrm, NS.a, 'off');
+      const grpChOff = grpXfrm && child(grpXfrm, NS.a, 'chOff');
+      const shift = grpOff && grpChOff
+        ? {
+          x: groupShift.x + Number(grpOff.getAttribute('x'))
+            - Number(grpChOff.getAttribute('x')),
+          y: groupShift.y + Number(grpOff.getAttribute('y'))
+            - Number(grpChOff.getAttribute('y')),
+        }
+        : groupShift;
+      walk(kids, prefix, seen, content, onChart, onImage, onHyperlink, shift);
       return;
     }
 
@@ -1826,8 +1856,14 @@ const walk = (nodes, prefix, seen, content, onChart, onImage, onHyperlink) => {
       const offBox = xfrmBox && child(xfrmBox, NS.a, 'off');
       const extBox = xfrmBox && child(xfrmBox, NS.a, 'ext');
       if (offBox && extBox) {
-        offBox.setAttribute('x', String(Math.round(boxOverride[0] * EMU_PER_PX)));
-        offBox.setAttribute('y', String(Math.round(boxOverride[1] * EMU_PER_PX)));
+        // рамка задана в координатах листа, фигура в группе живёт
+        // в системе chOff — перенос группы вычитается
+        offBox.setAttribute(
+          'x', String(Math.round(boxOverride[0] * EMU_PER_PX - groupShift.x))
+        );
+        offBox.setAttribute(
+          'y', String(Math.round(boxOverride[1] * EMU_PER_PX - groupShift.y))
+        );
         extBox.setAttribute('cx', String(Math.round(boxOverride[2] * EMU_PER_PX)));
         extBox.setAttribute('cy', String(Math.round(boxOverride[3] * EMU_PER_PX)));
       }
@@ -1994,9 +2030,12 @@ const walk = (nodes, prefix, seen, content, onChart, onImage, onHyperlink) => {
       return;
     }
 
-    // ничего своего для этого блока нет — оставляем его пустым
+    // ничего своего для этого блока нет — оставляем его пустым.
+    // Рамка из данных страны — тоже контент: статика альтернативных
+    // блоков (ports_alt, rails_alt) переезжает на место без своего текста.
+    // Правило то же в content.js (hasContentFor) и fill_template.py.
     if (content.blankEmpty && !STRUCTURAL.has(id)
-      && !paragraphs && !chartData && !imageData) {
+      && !paragraphs && !chartData && !imageData && !boxOverride) {
       // карточка проекта: колонка с названиями строк остаётся, значения
       // пустеют. Правило то же в content.js и fill_template.py.
       if (tag === 'graphicFrame' && LABEL_TABLES.has(id)) {

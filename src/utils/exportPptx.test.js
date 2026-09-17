@@ -733,3 +733,63 @@ test('replaces the infrastructure map and drops the template crop', async () => 
   // обрезка шаблона подогнана под Мадагаскар — на своей карте она не нужна
   expect(picture.getElementsByTagNameNS(A, 'srcRect').length).toBe(0);
 });
+
+test('moves the parked islands block into place for an island country', async () => {
+  const source = fs.readFileSync(path.join(process.cwd(), 'public', 'sheet', 'template.pptx'));
+  global.fetch = jest.fn(async () => ({
+    ok: true,
+    arrayBuffer: async () => Uint8Array.from(source),
+  }));
+
+  // Кабо-Верде — островная страна (areIslands=yes): блок «Железные дороги»
+  // снят, «Межостровная связанность» встаёт на его место
+  const capeVerde = JSON.parse(fs.readFileSync(
+    path.join(process.cwd(), 'src', 'data', 'countries', 'CPV.json')
+  ));
+  const blob = await exportSheet(capeVerde, '/sheet/template.pptx');
+  const zip = await JSZip.loadAsync(await blobToArrayBuffer(blob));
+  const slide = xml(await zip.file('ppt/slides/slide2.xml').async('string'));
+
+  const byName = (tag, name) => Array.from(slide.getElementsByTagNameNS(P, tag))
+    .find((node) => node.getElementsByTagNameNS(P, 'cNvPr')[0]
+      ?.getAttribute('name') === name);
+
+  // родной блок снят целиком: ни длины сети, ни места в мире
+  expect(byName('sp', 'rail_km')).toBeUndefined();
+  expect(byName('sp', 'rail_km_rank')).toBeUndefined();
+
+  // заголовок альтернативы на месте, с шаблонным текстом
+  const title = byName('sp', 'islands_title');
+  expect(title).toBeDefined();
+  expect(Array.from(title.getElementsByTagNameNS(A, 't'))
+    .map((node) => node.textContent).join('')).toBe('Межостровная связанность');
+
+  // Группа rails_alt запаркована за краем листа ПЕРЕНОСОМ (off ≠ chOff):
+  // дети живут в старой системе координат. Абсолютная позиция считается
+  // как у PowerPoint — off группы + (off ребёнка − chOff) — и обязана
+  // совпасть с рамкой из данных страны (боксы пишет import_gdp.py).
+  const absolute = (node) => {
+    const off = node.getElementsByTagNameNS(A, 'off')[0];
+    let x = Number(off.getAttribute('x'));
+    let y = Number(off.getAttribute('y'));
+    for (let up = node.parentNode; up; up = up.parentNode) {
+      if (up.localName !== 'grpSp') continue;
+      const xfrm = Array.from(up.getElementsByTagNameNS(P, 'grpSpPr'))
+        .filter((pr) => pr.parentNode === up)
+        .map((pr) => pr.getElementsByTagNameNS(A, 'xfrm')[0])[0];
+      const grpOff = xfrm.getElementsByTagNameNS(A, 'off')[0];
+      const chOff = xfrm.getElementsByTagNameNS(A, 'chOff')[0];
+      x += Number(grpOff.getAttribute('x')) - Number(chOff.getAttribute('x'));
+      y += Number(grpOff.getAttribute('y')) - Number(chOff.getAttribute('y'));
+    }
+    return [x / EMU_PER_PX, y / EMU_PER_PX];
+  };
+
+  ['islands_title', 'islands_block_1', 'islands_block_2'].forEach((name) => {
+    const box = capeVerde.boxes[`p2-${name}`];
+    expect(box).toBeDefined();
+    const [x, y] = absolute(byName('sp', name));
+    expect(Math.abs(x - box[0])).toBeLessThan(1);
+    expect(Math.abs(y - box[1])).toBeLessThan(1);
+  });
+});

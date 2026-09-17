@@ -1940,6 +1940,37 @@ LEGEND_MIN_SIZE = 4.0  # мельче легенда нечитаема даже
 PX_PER_FONT_UNIT = 75  # sz="700" в XML — это 9.33 px листа
 
 
+# Высота строки вертикальной легенды-колонки: строки переносов внутри
+# пункта у PowerPoint плотнее, чем зазор между пунктами, поэтому множитель
+# меньше общего LEGEND_LINE_HEIGHT. Калибровка по шаблону: шесть пунктов
+# калорийности Мадагаскара стоят шаблонным кеглем 9,33 в боксе 74 px —
+# модель обязана их не ужимать. Копия LEGEND_VERTICAL_LINE в sheetChart.js.
+LEGEND_VERTICAL_LINE = 1.28
+
+
+def _legend_item_lines(name, column_width, size):
+    """Строк займёт пункт вертикальной легенды: жадный перенос по словам,
+    как его делает PowerPoint; первая строка короче на маркер.
+    Копия legendItemLines из sheetChart.js."""
+    words = [word for word in str(name).split() if word]
+    if not words:
+        return 1
+    lines = 1
+    room = column_width - LEGEND_MARKER * size
+    empty = True  # строка пока пуста — пробел перед словом не нужен
+    for word in words:
+        width = len(word) * LEGEND_GLYPH * size
+        needed = width if empty else width + LEGEND_GLYPH * size
+        if needed <= room:
+            room -= needed
+            empty = False
+            continue
+        lines += 1
+        room = column_width - width
+        empty = False
+    return lines
+
+
 def _legend_font_size(names, box_w, box_h, font_px, strict_width=False):
     """Кегль легенды, при котором в бокс влезают все пункты.
 
@@ -1964,6 +1995,18 @@ def _legend_font_size(names, box_w, box_h, font_px, strict_width=False):
             columns = len(names)
         else:
             columns = max(1, int(box_w * 0.98 / (longest * scale)))
+        if not inline and columns == 1 and not strict_width:
+            # вертикальная колонка: переносы длинных имён по словам тоже
+            # занимают высоту («Прочие растительные масла» у Гамбии
+            # растягивал легенду калорийности, и нижние пункты резались)
+            lines = sum(
+                _legend_item_lines(name, box_w * 0.98, size)
+                for name in names
+            )
+            if lines * LEGEND_VERTICAL_LINE * size <= box_h * 0.98:
+                return size
+            size -= 0.05
+            continue
         rows = math.ceil(len(names) / columns)
         # пункт шире своей колонки PowerPoint переносит на вторую строку,
         # и нижние пункты уходят за край бокса — у вертикальной легенды
@@ -2094,7 +2137,11 @@ def _fit_legend(root, data, box):
         or root.find(f'.//{{{C}}}pieChart') is not None
     names = list(data.get('categories') or []) if is_pie \
         else [series.get('name') for series in (data.get('series') or [])]
-    if manual is None or not box or not names or not all(names):
+    # ряды без имени в легенде не показываются (служебный столбец Африки
+    # у калорийности) — они не отключают подгонку и не занимают место.
+    # Правило то же в вебе (legendPayload) и exportPptx.js.
+    names = [name for name in names if str(name or '').strip()]
+    if manual is None or not box or not names:
         return
 
     sizes = legend.findall(f'{{{C}}}txPr//{{{A}}}defRPr')
@@ -2547,6 +2594,13 @@ def set_chart(part, data, box=None, ident=None):
         color = next_series.get('color')
         if color:
             _set_series_fill(ser, color)
+        # При сдвинутом составе рядов точечные заливки шаблона снимаются:
+        # они относятся к другим рядам (у Южного Судана пять продуктов,
+        # и «Ямс» красился перекрашенной точкой шаблонного «Маниока»).
+        # Правило то же в content.js (applyChart) и exportPptx.js.
+        if len(series_data) != template_count and not next_series.get('points'):
+            for point in ser.findall(f'{{{C}}}dPt'):
+                ser.remove(point)
         _set_point_fills(ser, next_series.get('points'))
 
     active_series = series_nodes[:len(series_data)]
@@ -2594,8 +2648,14 @@ def _fill_cache(cache, values):
 
 
 def walk(nodes, slide, content, ctx, prefix='', chart_workbooks=None,
-         image_replacements=None):
-    """Тот же обход, что в extract_layout: id объектов обязаны совпадать."""
+         image_replacements=None, group_shift=(0, 0)):
+    """Тот же обход, что в extract_layout: id объектов обязаны совпадать.
+
+    group_shift — накопленный перенос родительских групп (off − chOff, EMU):
+    группа, запаркованная за краем листа перетаскиванием (rails_alt),
+    хранит детей в старой системе координат, и абсолютную рамку из данных
+    страны надо переводить в неё, иначе PowerPoint уносит фигуру за край.
+    """
     if chart_workbooks is None:
         chart_workbooks = []
     if image_replacements is None:
@@ -2608,7 +2668,7 @@ def walk(nodes, slide, content, ctx, prefix='', chart_workbooks=None,
             if choice is not None:
                 walk(
                     list(choice), slide, content, ctx, prefix,
-                    chart_workbooks, image_replacements
+                    chart_workbooks, image_replacements, group_shift
                 )
             continue
 
@@ -2616,9 +2676,18 @@ def walk(nodes, slide, content, ctx, prefix='', chart_workbooks=None,
             if xfrm_of(node) is None:
                 continue
             children = [c for c in node if c.tag.split('}')[1] not in ('nvGrpSpPr', 'grpSpPr')]
+            grp_xfrm = node.find(f'{{{P}}}grpSpPr/{{{A}}}xfrm')
+            grp_off = grp_xfrm.find(f'{{{A}}}off') if grp_xfrm is not None else None
+            grp_ch_off = grp_xfrm.find(f'{{{A}}}chOff') if grp_xfrm is not None else None
+            shift = group_shift
+            if grp_off is not None and grp_ch_off is not None:
+                shift = (
+                    group_shift[0] + int(grp_off.get('x')) - int(grp_ch_off.get('x')),
+                    group_shift[1] + int(grp_off.get('y')) - int(grp_ch_off.get('y')),
+                )
             walk(
                 children, slide, content, ctx, prefix,
-                chart_workbooks, image_replacements
+                chart_workbooks, image_replacements, shift
             )
             continue
 
@@ -2648,8 +2717,12 @@ def walk(nodes, slide, content, ctx, prefix='', chart_workbooks=None,
             off_box = xfrm_box.find(f'{{{A}}}off') if xfrm_box is not None else None
             ext_box = xfrm_box.find(f'{{{A}}}ext') if xfrm_box is not None else None
             if off_box is not None and ext_box is not None:
-                off_box.set('x', str(round(box_override[0] * EMU_PER_PX)))
-                off_box.set('y', str(round(box_override[1] * EMU_PER_PX)))
+                # рамка задана в координатах листа, фигура в группе живёт
+                # в системе chOff — перенос группы вычитается
+                off_box.set('x', str(round(
+                    box_override[0] * EMU_PER_PX - group_shift[0])))
+                off_box.set('y', str(round(
+                    box_override[1] * EMU_PER_PX - group_shift[1])))
                 ext_box.set('cx', str(round(box_override[2] * EMU_PER_PX)))
                 ext_box.set('cy', str(round(box_override[3] * EMU_PER_PX)))
 

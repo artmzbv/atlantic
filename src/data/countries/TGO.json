@@ -1227,27 +1227,27 @@
   ],
   "p1-top_1_production_name": [
    [
-    ""
+    "Маниока"
    ]
   ],
   "p1-top_2_production_name": [
    [
-    ""
+    "Маниока"
    ]
   ],
   "p1-top_3_production_name": [
    [
-    ""
+    "Ямс"
    ]
   ],
   "p1-top_4_production_name": [
    [
-    ""
+    "Кукуруза"
    ]
   ],
   "p1-agro_others": [
    [
-    ""
+    "Остальные"
    ]
   ],
   "p2-airports_title": [
@@ -1964,6 +1964,13 @@
     "г."
    ]
   ],
+  "p1-agro_info": [
+   [
+    "Топ-4 культуры, 2022 г.",
+    ",",
+    " млн тонн"
+   ]
+  ],
   "p1-generation_title": [
    [
     "Основные источники энергии - газ и солнечная энергетика"
@@ -2067,6 +2074,32 @@
   "p2-exp_ru_title": [
    [
     "Импорт России, млн долл. США, 2024 г. "
+   ]
+  ],
+  "p2-food_africa_total": [
+   [
+    "2567 ккал "
+   ]
+  ],
+  "p2-food_country_total": [
+   [
+    "2596 ккал "
+   ]
+  ],
+  "p2-food_title": [
+   [
+    {
+     "t": "Основная культура – кукуруза",
+     "sz": 10.33
+    }
+   ]
+  ],
+  "p2-food_info": [
+   [
+    "Источники пищевой энергии, "
+   ],
+   [
+    "ккал на душу населения в день, 2022 г."
    ]
   ],
   "p1-top_com_1_rank": [
@@ -2902,7 +2935,135 @@
    "valUnit": 1
   },
   "p1-Диаграмма 3703": null,
-  "p1-agro_chart": null,
+  "p1-agro_chart": {
+   "categories": [
+    "Ресурсы",
+    "Использование",
+    "Ресурсы",
+    "Использование",
+    "Ресурсы",
+    "Использование",
+    "Ресурсы",
+    "Использование",
+    "Ресурсы",
+    "Использование"
+   ],
+   "labelNumFmt": "0",
+   "series": [
+    {
+     "values": [
+      null,
+      4.9,
+      null,
+      1.0,
+      null,
+      1.0,
+      null,
+      1.2,
+      null,
+      0.9
+     ],
+     "name": "Потребление и др.",
+     "color": "#112C3F"
+    },
+    {
+     "values": [
+      null,
+      1.6,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "name": "Переработка ",
+     "color": "#4190CB"
+    },
+    {
+     "values": [
+      null,
+      0.6,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "labels": {
+      "points": {
+       "1": {
+        "delete": true
+       }
+      }
+     },
+     "name": "Экспорт",
+     "color": "#C0DAEE"
+    },
+    {
+     "values": [
+      8.9,
+      null,
+      1.0,
+      null,
+      1.0,
+      null,
+      1.2,
+      null,
+      1.2,
+      null
+     ],
+     "name": "Производство",
+     "color": "#808080"
+    },
+    {
+     "values": [
+      null,
+      3.1,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      0.3
+     ],
+     "labels": {
+      "points": {
+       "9": {
+        "delete": true
+       }
+      }
+     },
+     "name": "Изменение запасов",
+     "color": "#BFBFBF"
+    },
+    {
+     "values": [
+      1.3,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "name": "Импорт",
+     "color": "#D9D9D9"
+    }
+   ],
+   "valUnit": 2,
+   "valMax": 12
+  },
   "p2-rail_usage_chart": {
    "categories": [
     "Того"
@@ -3616,11 +3777,77 @@
     }
    ],
    "empty": false
+  },
+  "p2-food_chart": {
+   "categories": [
+    "Африка",
+    "Того"
+   ],
+   "series": [
+    {
+     "name": "Прочее",
+     "values": [
+      null,
+      915.07
+     ],
+     "color": "#D9D9D980"
+    },
+    {
+     "name": "Ямс",
+     "values": [
+      null,
+      181.8
+     ],
+     "color": "#B3C5CE"
+    },
+    {
+     "name": "Сорго",
+     "values": [
+      null,
+      187.75
+     ],
+     "color": "#C0DAEE"
+    },
+    {
+     "name": "Рис",
+     "values": [
+      null,
+      286.22
+     ],
+     "color": "#80B5DC"
+    },
+    {
+     "name": "Маниок",
+     "values": [
+      null,
+      359.25
+     ],
+     "color": "#4190CB"
+    },
+    {
+     "name": "Кукуруза",
+     "values": [
+      null,
+      665.91
+     ],
+     "color": "#112C3F"
+    },
+    {
+     "name": "",
+     "values": [
+      2567.0
+     ],
+     "color": "#C0DAEE"
+    }
+   ]
   }
  },
  "boxes": {},
  "hidden": [
   "p2-TextBox 49",
+  "p2-islands_block_1",
+  "p2-islands_block_2",
+  "p2-islands_title",
   "p2-landlocked_ports_alternative_1",
   "p2-landlocked_ports_alternative_2",
   "p2-landlocked_ports_comments_ru",

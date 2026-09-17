@@ -458,6 +458,9 @@ FOOD_VALUE = ('top_1_food_value', 'top_2_food_value', 'top_3_food_Value',
               'top_4_food_value', 'top_5_food_value', 'top_6_food_value')
 
 
+FOOD_YEAR_COLUMN = 'food_year'
+
+
 GENERATION_CHART_ID = 'p1-generation_chart'
 
 
@@ -1175,6 +1178,63 @@ RAIL_KM_MIN = 12.0
 # длины, а подписи к полосам снимаются.
 RAIL_NOTE_ID = 'p2-TextBox 3630'
 
+# Альтернатива блоку «Железные дороги» для островных государств: обе части
+# нарисованы в шаблоне именованными группами. «rails» — родной блок с двумя
+# полосами, «rails_alt» — запаркованная за краем листа «Межостровная
+# связанность» (колонки islands_*). По areIslands одна группа прячется,
+# другая встаёт на её место; тексты — по конвенции id = имя колонки.
+RAILS_GROUP = 'rails'
+RAILS_ALT_GROUP = 'rails_alt'
+AREISLANDS_COLUMN = 'areIslands'
+ISLANDS_COLUMNS = ('islands_block_1', 'islands_block_2')
+# длина сети и место в мире стоят вне группы rails (в группе метрик),
+# но визуально — часть блока: у островной страны снимаются вместе с ним
+RAILS_EXTRA_IDS = (RAIL_KM_ID, RAIL_RANK_ID)
+
+RAILS_ELEMENTS = _group_elements(RAILS_GROUP)
+RAILS_ALT_ELEMENTS = _group_elements(RAILS_ALT_GROUP)
+
+
+def _are_islands(record):
+    return str(record.get(AREISLANDS_COLUMN) or '').strip().lower() in (
+        'yes', 'y', 'да')
+
+
+def build_rails_alt(record):
+    """Выбор блока железных дорог: родной или «Межостровная связанность».
+
+    Возвращает (тексты, рамки, скрытые блоки). У материковой страны
+    прячется вся группа rails_alt; у островной — группа rails вместе
+    с длиной сети и местом в мире, а альтернатива сдвигается на её место
+    (по верхне-левым углам групп). Пустая колонка оставляет строку пустой,
+    а не снимает её: в заполненности это дыра, которую видно в дропдауне,
+    а не «стране не применимо»."""
+    text = {}
+    boxes = {}
+    if not RAILS_ALT_ELEMENTS:
+        return text, boxes, []
+
+    if not _are_islands(record):
+        return text, boxes, [ident for ident, _, _ in RAILS_ALT_ELEMENTS]
+
+    rails_left = min(box[0] for _, box, _ in RAILS_ELEMENTS)
+    rails_top = min(box[1] for _, box, _ in RAILS_ELEMENTS)
+    alt_left = min(box[0] for _, box, _ in RAILS_ALT_ELEMENTS)
+    alt_top = min(box[1] for _, box, _ in RAILS_ALT_ELEMENTS)
+    dx = rails_left - alt_left
+    dy = rails_top - alt_top
+    for ident, box, _ in RAILS_ALT_ELEMENTS:
+        boxes[ident] = [box[0] + dx, box[1] + dy, box[2], box[3]]
+
+    for column in ISLANDS_COLUMNS:
+        ident = f'p2-{column}'
+        value = _project_value(record, column)
+        text[ident] = _pad_paragraphs(ident, [[value or '']])
+
+    hidden = [ident for ident, _, _ in RAILS_ELEMENTS] + list(RAILS_EXTRA_IDS)
+    return text, boxes, hidden
+
+
 # Блоки шаблона, снятые с листа у всех стран. Сейчас список пуст: заголовок
 # «В стране нехватка врачей» автор убрал из самого шаблона.
 HIDDEN_EVERYWHERE = []
@@ -1259,6 +1319,10 @@ AGRO_NAME_IDS = ['p1-top_1_production_name', 'p1-top_2_production_name',
                  'p1-top_3_production_name', 'p1-top_4_production_name']
 AGRO_OTHERS_ID = 'p1-agro_others'
 AGRO_OTHERS_NAME = 'Остальные'
+# подпись «Топ-4 культуры, NNNN г., млн тонн»: текст из шаблона,
+# год — из колонки agro_year (build_year_caption)
+AGRO_CAPTION_ID = 'p1-agro_info'
+AGRO_YEAR_COLUMN = 'agro_year'
 AGRO_PAIRS = 5
 # подпись на сегменте мельче 7% самой длинной полосы не помещается
 # и наезжает на соседнюю — снимается
@@ -1823,21 +1887,32 @@ def build_food(record, country_name):
     # снизу вверх: последний продукт списка лежит в основании столбца.
     # Цвет ряда берём тот, которым шаблон красит его блок в столбце страны:
     # у двух рядов заливка точки перекрыта, и легенда показывала чужой цвет.
+    # Продуктовые цвета — все, кроме последнего ряда шаблона (ряда Африки).
+    # При неполном списке продукты прижимаются к ВЕРХНИМ цветам стека:
+    # главный продукт остаётся тёмным, как в шаблоне, — иначе у страны
+    # с пятью продуктами гамма съезжала на позицию, и Южный Судан красил
+    # и главный продукт, и столбец Африки ярко-синим.
     colors = chart_point_colors(FOOD_CHART_ID, 1)
+    product_colors = colors[:-1]
+    shift = max(len(product_colors) - len(products), 0)
     series = [
         {
             'name': name,
             'values': [None, value],
-            **({'color': colors[index]} if index < len(colors) and colors[index] else {}),
+            **({'color': product_colors[index + shift]}
+               if index + shift < len(product_colors)
+               and product_colors[index + shift] else {}),
         }
         for index, (name, value) in enumerate(reversed(products))
     ]
+    # столбец Африки — всегда цвет последнего ряда шаблона (ряда Африки):
+    # цвет по позиции зависел бы от числа продуктов страны
     africa_color = chart_point_colors(FOOD_CHART_ID, 0)
     series.append({
         'name': '',
         'values': [round(africa, 2)],
-        **({'color': africa_color[len(series)]}
-           if len(series) < len(africa_color) and africa_color[len(series)] else {}),
+        **({'color': africa_color[-1]}
+           if africa_color and africa_color[-1] else {}),
     })
     return {
         'categories': [FOOD_AFRICA_CATEGORY, country_name],
@@ -1963,6 +2038,29 @@ def build_food_totals(record):
         )
         text[ident] = [[f'{amount}{FOOD_TOTAL_UNIT}']]
     return text
+
+
+def build_year_caption(ident, record, column):
+    """Подпись с годом: текст из шаблона, год — из колонки страны
+    (у части стран данные не шаблонного года, и он вводил бы
+    в заблуждение). При пропуске года хвост «, NNNN г.» снимается:
+    чужой год хуже отсутствия. Так собираются «Источники пищевой
+    энергии, … NNNN г.» (food_year) и «Топ-4 культуры, NNNN г.,
+    млн тонн» (agro_year)."""
+    caption = template_text(ident)
+    if not caption:
+        return {}
+    year = _edu_year(record.get(column))
+    return {ident: [
+        [re.sub(r'\b\d{4}\b', str(year), run) if year
+         else re.sub(r',?\s*\b\d{4}\s*г\.?', '', run)
+         for run in paragraph]
+        for paragraph in caption
+    ]}
+
+
+def build_food_caption(record):
+    return build_year_caption(FOOD_CAPTION_ID, record, FOOD_YEAR_COLUMN)
 
 
 def format_tourism_share(value):
@@ -4183,6 +4281,10 @@ def main():
         agro_text, agro_chart = build_agro(record or {})
         text.update(agro_text)
         charts[AGRO_CHART_ID] = agro_chart
+        # подпись блока — с годом данных страны
+        text.update(build_year_caption(
+            AGRO_CAPTION_ID, record or {}, AGRO_YEAR_COLUMN
+        ))
         # год скорости ШПД снова статичный текст шаблона: прежние импорты
         # записывали его в страну, и след надо вычистить, иначе пустое
         # значение перекрыло бы «2026 г.» из шаблона
@@ -4231,17 +4333,30 @@ def main():
         # следы старых имён комментариев (до переименования фигур автором)
         text.pop('p2-TextBox 111', None)
         text.pop('p2-TextBox 67', None)
-        # лист 2: альтернатива блоку «Порты» для стран без выхода к морю
-        ports_alt_text, ports_alt_boxes, ports_alt_hidden =             build_ports_alt(record or {})
+        # лист 2: альтернатива блоку «Порты» для стран без выхода к морю.
+        # Контент страны копится в её файле, поэтому следы альтернативных
+        # блоков (тексты и сдвинутые рамки) сначала вычищаются: страна,
+        # сменившая isSea/areIslands, не должна тащить старую разметку
+        for ident, _, _ in PORTS_ALT_ELEMENTS + RAILS_ALT_ELEMENTS:
+            text.pop(ident, None)
+            content.setdefault('boxes', {}).pop(ident, None)
+        ports_alt_text, ports_alt_boxes, ports_alt_hidden = \
+            build_ports_alt(record or {})
         text.update(ports_alt_text)
         content.setdefault('boxes', {}).update(ports_alt_boxes)
+        # лист 2: «Межостровная связанность» вместо «Железных дорог»
+        # у островных государств
+        rails_alt_text, rails_alt_boxes, rails_alt_hidden = \
+            build_rails_alt(record or {})
+        text.update(rails_alt_text)
+        content.setdefault('boxes', {}).update(rails_alt_boxes)
         # рамки и скрытые блоки — переопределения разметки из данных страны
         content.setdefault('boxes', {}).update(rail_boxes)
         # список скрытых блоков собирается импортом с нуля: устаревшие
         # записи из прежних прогонов не переживают перегенерацию
         content['hidden'] = sorted(
             set(rail_hidden) | set(HIDDEN_EVERYWHERE) | set(project_hidden)
-            | set(ports_alt_hidden)
+            | set(ports_alt_hidden) | set(rails_alt_hidden)
         )
         text.update(build_energy_text(record or {}, energy_box))
         # след бывшей энергетической колонки: её id теперь носит подпись
@@ -4350,9 +4465,8 @@ def main():
             charts[FOOD_CHART_ID] = food
             text.update(build_food_totals(record or {}))
             text.update(build_food_title(record or {}) or {})
-            caption = template_text(FOOD_CAPTION_ID)
-            if caption:
-                text[FOOD_CAPTION_ID] = caption
+            # подпись из шаблона, год — из food_year страны
+            text.update(build_food_caption(record or {}))
         else:
             charts.pop(FOOD_CHART_ID, None)
 

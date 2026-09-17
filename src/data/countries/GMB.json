@@ -1898,6 +1898,13 @@
     "г."
    ]
   ],
+  "p1-agro_info": [
+   [
+    "Топ-4 культуры, 2023 г.",
+    ",",
+    " млн тонн"
+   ]
+  ],
   "p2-TextBox 3598": [
    [
     ""
@@ -2006,6 +2013,32 @@
   "p2-imp_ru_title": [
    [
     "Экспорт России, млн долл. США, 2024 г. "
+   ]
+  ],
+  "p2-food_africa_total": [
+   [
+    "2556 ккал "
+   ]
+  ],
+  "p2-food_country_total": [
+   [
+    "2402 ккал "
+   ]
+  ],
+  "p2-food_title": [
+   [
+    {
+     "t": "Основная культура – рис",
+     "sz": 12.83
+    }
+   ]
+  ],
+  "p2-food_info": [
+   [
+    "Источники пищевой энергии, "
+   ],
+   [
+    "ккал на душу населения в день, 2023 г."
    ]
   ],
   "p1-top_com_1_rank": [
@@ -3528,11 +3561,77 @@
     }
    ],
    "empty": false
+  },
+  "p2-food_chart": {
+   "categories": [
+    "Африка",
+    "Гамбия"
+   ],
+   "series": [
+    {
+     "name": "Прочее",
+     "values": [
+      null,
+      554.45
+     ],
+     "color": "#D9D9D980"
+    },
+    {
+     "name": "Просо",
+     "values": [
+      null,
+      102.9
+     ],
+     "color": "#B3C5CE"
+    },
+    {
+     "name": "Прочие растительные масла",
+     "values": [
+      null,
+      103.57
+     ],
+     "color": "#C0DAEE"
+    },
+    {
+     "name": "Пшеница",
+     "values": [
+      null,
+      286.88
+     ],
+     "color": "#80B5DC"
+    },
+    {
+     "name": "Сахар",
+     "values": [
+      null,
+      469.42
+     ],
+     "color": "#4190CB"
+    },
+    {
+     "name": "Рис",
+     "values": [
+      null,
+      885.06
+     ],
+     "color": "#112C3F"
+    },
+    {
+     "name": "",
+     "values": [
+      2556.0
+     ],
+     "color": "#C0DAEE"
+    }
+   ]
   }
  },
  "boxes": {},
  "hidden": [
   "p2-TextBox 49",
+  "p2-islands_block_1",
+  "p2-islands_block_2",
+  "p2-islands_title",
   "p2-landlocked_ports_alternative_1",
   "p2-landlocked_ports_alternative_2",
   "p2-landlocked_ports_comments_ru",

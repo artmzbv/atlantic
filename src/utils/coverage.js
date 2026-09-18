@@ -37,8 +37,13 @@ const filledIds = (country) => {
   Object.entries(country.text || {}).forEach(([id, value]) => {
     if (!hidden.has(id) && textFilled(value)) ids.add(id);
   });
+  // диаграмма с флагом empty — нулевой тримап долга у страны без данных:
+  // ключ в файле есть, а показывать нечего, и это дыра, а не заполненный
+  // элемент (иначе блок «Финансы» закрыт у всех и данные его не двигают)
   Object.entries(country.charts || {}).forEach(([id, value]) => {
-    if (!hidden.has(id) && value !== null && value !== undefined) ids.add(id);
+    if (hidden.has(id) || value === null || value === undefined) return;
+    if (value.empty === true) return;
+    ids.add(id);
   });
   Object.entries(country.tables || {}).forEach(([id, value]) => {
     if (!hidden.has(id) && tableFilled(value)) ids.add(id);

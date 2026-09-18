@@ -128,6 +128,81 @@ TRADE_TITLES = {
 }
 
 
+# Строка над каждым графиком торговли: крупнейшая товарная группа стороны.
+# Фигура над импортом переименована по конвенции, над экспортом — ещё нет,
+# поэтому берётся её шаблонное имя (а если переименуют в export_subtitle,
+# подхватится оно). Кегль шаблонный: 13.33 px листа = 10 pt.
+# Полные названия товарных групп для подписей: в самих графиках группы
+# подписаны коротко («Растит. продукты»), а в строке над графиком нужна
+# развёрнутая форма со строчной буквы. Ключи совпадают с данными точь-в-точь;
+# группы, которых здесь нет (Медь, Руды, Табак и другие самодостаточные),
+# ставятся короткими — импорт сообщает о них в конце прогона.
+TRADE_GROUP_NAMES = {
+    'Растит. продукты': 'Продукты растительного происхождения',
+    'Химпром': 'Продукция химической промышленности',
+    'Машины и оборуд.': 'Машины и оборудование',
+    'Мех.оборудование': 'Механическое оборудование',
+    'Металлы': 'Металлы и изделия',
+    'Древесина': 'Древесина и изделия',
+    'Текстиль': 'Текстиль и изделия',
+    'Минпродукты*': 'Минеральные продукты '
+                    '(без топливно-энергетических товаров)',
+    'Топливо и энергия': 'Топливо и энергетические товары',
+    'Нефтепродукты, газ': 'Нефтепродукты и природный газ',
+    'Стройматериалы': 'Строительные материалы',
+    'Злаки': 'Зерновые культуры',
+    'Драгоценности': 'Драгоценные металлы',
+    'Эл.оборудование': 'Электрическое оборудование',
+    'Обувь, шляпы и галантерея': 'Обувь, головные уборы и галантерея',
+    'Суда': 'Суда и плавучие средства',
+    'Жиры и масла': 'Жиры и масла животного происхождения',
+    'Транспортные средства': 'Транспортные средства',
+    'Чёрные металлы': 'Черные металлы и изделия',
+    'Сахар': 'Сахар и кондитерские изделия',
+}
+TRADE_UNKNOWN_GROUPS = set()
+
+
+TRADE_SUBTITLES = {
+    'import': ('p1-import_subtitle', 'Главная группа импорта – {name}'),
+    'export': ('p1-export_subtitle', 'Главная группа экспорта – {name}'),
+}
+TRADE_SUBTITLE_FALLBACK = {'p1-export_subtitle': 'p1-TextBox 3613'}
+TRADE_SUBTITLE_FONT = 13.33
+
+
+def build_trade_subtitles(record):
+    """«Главная экспортная/импортная группа – …» по товарным итогам стороны."""
+    text = {}
+    for side, (ident, template) in TRADE_SUBTITLES.items():
+        if not template_text(ident):
+            ident = TRADE_SUBTITLE_FALLBACK.get(ident, ident)
+        best, best_value = '', 0.0
+        for number in range(1, TRADE_GROUPS + 1):
+            name = record.get(f'{side}_c{number}')
+            if is_missing(name):
+                continue
+            # в данных попадается неразрывный ноль-ширины (Живые животные)
+            name = str(name).replace('​', '').strip()
+            try:
+                value = float(record.get(f'{side}_c{number}_total'))
+            except (TypeError, ValueError):
+                continue
+            if name and value > best_value:
+                best, best_value = name, value
+        if not best:
+            text[ident] = [['']]
+            continue
+        full = TRADE_GROUP_NAMES.get(best)
+        if full is None:
+            TRADE_UNKNOWN_GROUPS.add(best)
+            full = best.rstrip('*').strip()
+        full = full[:1].lower() + full[1:]
+        text[ident] = [style_runs([template.format(name=full)],
+                                  TRADE_SUBTITLE_FONT)]
+    return text
+
+
 # Примечание к товарной группе «Минпродукты» под графиками торговли:
 # в шаблоне это авторский текст, поэтому у стран, кроме Мадагаскара,
 # блок пустел.
@@ -745,7 +820,17 @@ DEBT_BILATERAL_GROUP = 'Двусторонние\nорганизации'
 DEBT_CAPTION_ID = 'p1-debt_caption'
 
 
+# источник данных долга — из колонки debt_source (у большинства «МВФ»,
+# у Намибии и Сейшел — национальные ведомства)
+DEBT_SOURCE_ID = 'p1-debt_source'
+DEBT_SOURCE_COLUMN = 'debt_source'
+
+
 DEBT_MULTILATERAL_COLOR = '#80B5DC'
+
+
+# облигации — свой оттенок, светлее международных организаций
+DEBT_BONDS_COLOR = '#C0DAEE'
 
 
 # Год доступа к электроэнергии в таблице не хранится — он один для всех стран.
@@ -1360,6 +1445,7 @@ AGRO_CROP_NAMES = {
     'Sugar beet': 'Сахарная свёкла',
     'Soya beans': 'Соя',
     'Cocoa beans': 'Какао-бобы',
+    'Coffee, green': 'Кофе',
     'Beans, dry': 'Фасоль',
     'Lemons and limes': 'Лимоны и лаймы',
     'Pineapples': 'Ананасы',
@@ -1374,7 +1460,6 @@ AGRO_CROP_NAMES = {
     'Olives': 'Оливки',
     'Chillies and peppers, green (Capsicum spp. and Pimenta spp.)': 'Перец',
     'Cabbages': 'Капуста',
-    'Coffee, green': 'Кофе',
 }
 AGRO_UNKNOWN_CROPS = set()
 RAIL_CAPTION_IDS = ['p2-TextBox 3598', 'p2-TextBox 3626']
@@ -2400,15 +2485,19 @@ def build_debt_caption(record):
     Абзацы и прогоны повторяют шаблон: во втором абзаце риск лежит отдельным
     прогоном, у него своё начертание.
     """
+    # Ноль здесь означает незаполненную ячейку — та же конвенция, что у
+    # debt_level и top2_debt_country, — а не отсутствие долга: «0% ВВП»
+    # у Эритреи и Ливии читалось бы как факт.
     total = record.get('ppg_debt_to_gdp_pct')
-    if is_missing(total):
+    try:
+        share = None if is_missing(total) else float(total)
+    except (TypeError, ValueError):
+        share = None
+    if not share:
         уровень = f'Уровень внешнего долга в {DEBT_YEAR} г. – нет данных'
     else:
-        try:
-            уровень = (f'Уровень внешнего долга в {DEBT_YEAR} г. – '
-                       f'{float(total) * 100:.0f}% ВВП')
-        except (TypeError, ValueError):
-            уровень = f'Уровень внешнего долга в {DEBT_YEAR} г. – нет данных'
+        уровень = (f'Уровень внешнего долга в {DEBT_YEAR} г. – '
+                   f'{share * 100:.0f}% ВВП')
 
     # Без оценки риска вся строка снимается: «Риск невыплаты — n.a.»
     # читался бы как оценка, а пустая ячейка, ноль, прочерк или «n.a.»
@@ -2418,6 +2507,17 @@ def build_debt_caption(record):
     if риск.rstrip('.').lower() in ('', '0', '-', '—', 'n.a', 'na', 'n/a'):
         return {DEBT_CAPTION_ID: [[уровень], ['', '']]}
     return {DEBT_CAPTION_ID: [[уровень], ['Риск невыплаты - ', риск]]}
+
+
+def build_debt_source(record):
+    """Подпись «Источник: …» блока долга — из колонки debt_source.
+
+    При пропуске подпись снимается: шаблонный «МВФ, Всемирный банк»
+    у страны с другим источником вводил бы в заблуждение."""
+    source = record.get(DEBT_SOURCE_COLUMN)
+    if is_missing(source):
+        return {DEBT_SOURCE_ID: [['']]}
+    return {DEBT_SOURCE_ID: [[f'Источник: {str(source).strip()}']]}
 
 
 def build_debt_treemap(record):
@@ -2445,12 +2545,15 @@ def build_debt_treemap(record):
     nodes = [
         узел('Международные организации', 'Международные организации',
              multilateral, DEBT_MULTILATERAL_COLOR),
-        узел('Облигации', 'Облигации', num('bonds_gdp'), DEBT_MULTILATERAL_COLOR),
+        узел('Облигации', 'Облигации', num('bonds_gdp'), DEBT_BONDS_COLOR),
     ]
     for country, column in ((top1, 'top1_debt_value'), (top2, 'top2_debt_value')):
-        if is_missing(country):
+        # ноль или прочерк на месте страны — кредитора нет (у Сейшел
+        # top2 = 0): узел «0» с нулевой площадью в тримапе не нужен
+        name = '' if is_missing(country) else str(country).strip()
+        if name.rstrip('.').lower() in ('', '0', '-', '—', 'n.a', 'na', 'n/a'):
             continue
-        nodes.append(узел(DEBT_BILATERAL_GROUP, str(country).strip(),
+        nodes.append(узел(DEBT_BILATERAL_GROUP, name,
                           num(column), DEBT_BILATERAL_COLOR))
     nodes.append(узел(DEBT_BILATERAL_GROUP, 'Другие',
                       num('debt_others'), DEBT_BILATERAL_COLOR))
@@ -3089,7 +3192,11 @@ def build_agro(record):
         rest = max(round(prod + imp + stw - proc - exp - stb, 1), 0.0)
         return {'name': name, 'prod': prod, 'imp': imp, 'stw': stw,
                 'stb': stb, 'proc': proc, 'exp': exp, 'rest': rest,
-                'thr': round(prod + imp + stw, 1)}
+                'thr': round(prod + imp + stw, 1),
+                # у части стран данные FAO не сходятся и использование
+                # длиннее ресурсов — шкала и порог подписей обязаны
+                # покрывать обе стороны пары
+                'use': round(proc + exp + stb + rest, 1)}
 
     rows = []
     for name, prefix in named:
@@ -3124,7 +3231,7 @@ def build_agro(record):
         series['exp'][odd] = info['exp'] or None
         series['rest'][odd] = info['rest'] or None
 
-    floor = max(row['thr'] for row in rows) * AGRO_LABEL_MIN
+    floor = max(max(row['thr'], row['use']) for row in rows) * AGRO_LABEL_MIN
     def with_labels(values):
         deletes = {
             str(index): {'delete': True}
@@ -3154,15 +3261,22 @@ def build_agro(record):
                 item['color'] = color
         chart_series.append(item)
 
+    # Подписи обычно целые: десятые в маленьком блоке только шумят. Но если
+    # хоть одна видимая подпись округлилась бы до «0» (у Южного Судана таких
+    # пять), весь график переводится на десятые — «0» рядом с полосой
+    # читается как отсутствие объёма.
+    shown = [value for values in series.values() for value in values
+             if value is not None and value >= floor]
+    label_format = '0.0' if any(abs(value) < 0.5 for value in shown) else '0'
+
     chart = {
         'categories': ['Ресурсы', 'Использование'] * AGRO_PAIRS,
-        # полосы рисуются точными значениями (один знак), а подписи —
-        # целыми: десятые в маленьком блоке только шумят
-        'labelNumFmt': '0',
+        'labelNumFmt': label_format,
         'series': chart_series,
     }
-    # шкала по данным страны, как у ресурсов
-    top = max(row['thr'] for row in rows)
+    # шкала по данным страны, как у ресурсов; длиннейшей может оказаться
+    # и полоса использования (несведённые данные FAO)
+    top = max(max(row['thr'], row['use']) for row in rows)
     step = axis_step(top * 1.05, AGRO_TICKS, factors=AGRO_STEPS)
     if step:
         chart['valUnit'] = step
@@ -3664,10 +3778,12 @@ PROJECT_TABLE_ROWS = 6
 # Комментарии блока «Продовольствие и вода»: food_comment — под графиком
 # калорийности, water_comment — под графиком доступа к воде. Обе фигуры
 # переименованы автором в Области выделения по конвенции сшивки
-# «имя фигуры = имя колонки». Кегль ужимается под рамку при длинном тексте.
+# «имя фигуры = имя колонки». Кегль фиксирован и под рамку не ужимается —
+# бюджет знаков держится на стороне данных (см. КАРТА_СШИВКИ.md).
+# 12 px листа = 9 pt в PowerPoint, как и стоит в шаблоне.
 FOOD_COMMENT_ID = 'p2-food_comment'
 WATER_COMMENT_ID = 'p2-water_comment'
-FOOD_COMMENT_FONT = 8.0
+FOOD_COMMENT_FONT = 12.0
 
 
 def build_food_comments(record, food_box, water_box):
@@ -3688,8 +3804,17 @@ def build_food_comments(record, food_box, water_box):
 # страны в предложном падеже и буллиты из pr_ru_N со ссылкой на первом
 # глаголе. Субъект до глагола набирается жирным, как в шаблоне.
 RU_PROJECTS_ID = 'p2-pr_ru_list'
-RU_PROJECTS_FONT = 8.0
-RU_PROJECTS_TITLE_FONT = 10.0
+# слотов проектов в таблице: pr_ru_1..pr_ru_8 (последние три добавлены
+# 2026-09-18, ссылок _link у них нет)
+RU_PROJECTS_COUNT = 8
+# Кегль обоих списков проектов фиксирован: читаемость важнее вместимости,
+# поэтому под длинный текст он больше не ужимается — бюджет знаков держится
+# на стороне данных (см. КАРТА_СШИВКИ.md).
+# ВНИМАНИЕ: кегль здесь в пикселях листа, а PowerPoint показывает пункты —
+# 12 px = 9 pt, ровно как в шаблоне. Ставить сюда «9», увидев 9 в окне
+# PowerPoint, значит уменьшить текст на четверть.
+RU_PROJECTS_FONT = 12.0
+RU_PROJECTS_TITLE_FONT = 12.0
 COUNTRY_IN = {
     'DZA': 'в Алжире', 'AGO': 'в Анголе', 'BEN': 'в Бенине',
     'BWA': 'в Ботсване', 'BFA': 'в Буркина-Фасо', 'BDI': 'в Бурунди',
@@ -3717,6 +3842,8 @@ COUNTRY_IN = {
 def _project_value(record, column):
     raw = record.get(column)
     value = '' if is_missing(raw) else str(raw).strip()
+    # маркер списка рисует шаблон: «•» из ячейки давал бы второй подряд
+    value = value.lstrip('•').lstrip('-').strip() if value[:1] in ('•',) else value
     return '' if value in ('0', '0.0', '-', '—') else value
 
 
@@ -3861,9 +3988,7 @@ def build_invest_projects(record, box):
     # стиль прогонов задаётся явно: в шаблоне ссылки расставлены руками
     # по разным словам, и их подчёркивание наследовалось бы текстом
     plain = {'u': False, 'color': '#000000'}
-    size = min(INVEST_PROJECTS_FONT, energy_font_size(
-        [value for value, _ in items], box
-    ))
+    size = INVEST_PROJECTS_FONT
     paragraphs = []
     for value, href in items:
         # перенос строки внутри ячейки — отдельный абзац; ссылка ставится
@@ -3887,7 +4012,7 @@ def build_invest_projects(record, box):
 def build_ru_projects(record, code, box):
     """Список «Проекты России в …» на втором листе."""
     items = []
-    for index in range(1, 6):
+    for index in range(1, RU_PROJECTS_COUNT + 1):
         value = _project_value(record, f'pr_ru_{index}')
         if not value:
             continue
@@ -3898,17 +4023,21 @@ def build_ru_projects(record, code, box):
         return {RU_PROJECTS_ID: _pad_paragraphs(RU_PROJECTS_ID, [['']])}
 
     title = f'Проекты России {COUNTRY_IN.get(code, "в стране")}:'
+    # кегль ужимается под рамку, как у инвестпроектов: у Алжира восемь
+    # проектов, и при фиксированных 8 pt список обрезался снизу
     size = RU_PROJECTS_FONT
     # стиль прогонов задаётся явно: в шаблоне ссылка растянута на весь
     # абзац, и унаследованное подчёркивание расползалось за глагол
-    plain = {'u': False, 'color': '#000000'}
+    # жирность снимается явно: шаблонный прогон жирный, и весь список
+    # тяжелел, хотя это перечисление, а не заголовки
+    plain = {'u': False, 'b': False, 'color': '#000000'}
     paragraphs = [style_runs([title], RU_PROJECTS_TITLE_FONT)]
     for value, href in items:
         parts = linked_first_verb(value, href) \
             if href.lower().startswith(('http://', 'https://')) else [value]
         if len(parts) == 3:
             before, verb, after = parts
-            parts = ([{'t': before, 'b': True, **plain}] if before else []) \
+            parts = ([{'t': before, **plain}] if before else []) \
                 + [verb, {'t': after, **plain}]
         else:
             parts = [{'t': parts[0], **plain}]
@@ -4377,6 +4506,7 @@ def main():
         text.update(build_debt_caption(record or {}))
         text.update(DEBT_NOTE)
         charts[DEBT_TREEMAP_ID] = build_debt_treemap(record or {})
+        text.update(build_debt_source(record or {}))
 
         # прежний график торговли убран из шаблона — ключ не должен пережить
         # перегенерацию, иначе останется висеть в файле страны
@@ -4396,6 +4526,9 @@ def main():
         # подписи над графиками появляются только вместе с самими графиками
         for ident, title in TRADE_TITLES.items():
             text.pop(ident, None)
+        for ident, _ in TRADE_SUBTITLES.values():
+            text.pop(ident, None)
+            text.pop(TRADE_SUBTITLE_FALLBACK.get(ident, ident), None)
         if any(charts.get(chart_id) for chart_id, _ in TRADE_CHARTS.values()):
             year = trade_year(record or {})
             text.update({
@@ -4403,6 +4536,7 @@ def main():
                 for ident, title in TRADE_TITLES.items()
             })
             text.update(TRADE_NOTE)
+            text.update(build_trade_subtitles(record or {}))
         investors = build_investors(record or {}, investors_untranslated)
         text.pop(INVESTORS_TITLE_ID, None)
         if investors:
@@ -4539,6 +4673,10 @@ def main():
     if AGRO_UNKNOWN_CROPS:
         print('  культуры без перевода (пополните AGRO_CROP_NAMES):',
               ', '.join(sorted(AGRO_UNKNOWN_CROPS)))
+    if TRADE_UNKNOWN_GROUPS:
+        print('  товарные группы без полного названия '
+              '(пополните TRADE_GROUP_NAMES):',
+              ', '.join(sorted(TRADE_UNKNOWN_GROUPS)))
     print(f'  график роста ВВП: {gdp_written}')
     print(f'  структура ВВП: {treemap_written} '
           f'(с данными: {treemap_with_data})')

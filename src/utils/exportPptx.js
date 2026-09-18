@@ -552,6 +552,14 @@ const setParagraphs = (txBody, paragraphs, onHyperlink) => {
       texts = texts.runs;
     }
 
+    // абзац без текста маркер не рисует: списки проектов добиваются пустыми
+    // абзацами до числа абзацев шаблона, и PowerPoint оставлял под последним
+    // пунктом «сироту»-буллит
+    const blank = !(texts || []).some((item) => String(
+      (item && typeof item === 'object' ? item.t : item) ?? ''
+    ).trim());
+    if (blank) setBullet(paragraph, null, null);
+
     // текста больше, чем прогонов в шаблоне: дописываем копии последнего,
     // иначе хвост абзаца молча потерялся бы в выгрузке
     const existing = paragraphRuns(paragraph);
@@ -1322,8 +1330,8 @@ const setTreemapColors = (series, nodes) => {
       && ['dataLabels', 'dataId', 'layoutPr', 'axisId', 'extLst'].includes(node.localName)
   ) || null;
 
-  nodes.forEach((node, index) => {
-    const color = String(node.color || '').replace('#', '').toUpperCase();
+  const addPoint = (index, rawColor) => {
+    const color = String(rawColor || '').replace('#', '').toUpperCase();
     if (!/^[0-9A-F]{6}$/.test(color)) return;
 
     const point = series.ownerDocument.createElementNS(NS.cx, 'cx:dataPt');
@@ -1336,6 +1344,25 @@ const setTreemapColors = (series, nodes) => {
     shape.appendChild(fill);
     point.appendChild(shape);
     series.insertBefore(point, before);
+  };
+
+  // PowerPoint нумерует точки treemap обходом дерева: именованная ветка
+  // занимает свой индекс перед листьями, лист без родителя — один индекс
+  // (проверено рендером: dataPt по номерам листьев красил «Облигации»
+  // цветом соседней ветки). Ветка получает цвет своего первого листа,
+  // иначе листья без точки унаследовали бы чужой цвет.
+  let cxIndex = 0;
+  let previousParent = null;
+  nodes.forEach((node) => {
+    const parent = node.path.length > 1
+      ? node.path.slice(0, -1).join(' / ') : null;
+    if (parent !== null && parent !== previousParent) {
+      addPoint(cxIndex, node.color);
+      cxIndex += 1;
+    }
+    previousParent = parent;
+    addPoint(cxIndex, node.color);
+    cxIndex += 1;
   });
 };
 

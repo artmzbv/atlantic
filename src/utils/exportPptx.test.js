@@ -265,7 +265,30 @@ test('exports the country treemap hierarchy, labels, colors and workbook', async
   const visibility = chart.getElementsByTagNameNS(CX, 'visibility')[0];
   expect(visibility.getAttribute('categoryName')).toBe('1');
   expect(visibility.getAttribute('value')).toBe('1');
-  expect(chart.getElementsByTagNameNS(CX, 'dataPt')).toHaveLength(13);
+  // точки нумеруются обходом дерева: ветка «Услуги» занимает свой индекс
+  // перед листьями (PowerPoint сопоставляет dataPt именно так) и красится
+  // цветом первого листа
+  const dataPoints = Array.from(chart.getElementsByTagNameNS(CX, 'dataPt'))
+    .map((point) => ({
+      index: Number(point.getAttribute('idx')),
+      color: point.getElementsByTagNameNS(A, 'srgbClr')[0].getAttribute('val'),
+    }));
+  const expectedPoints = [];
+  let cxIndex = 0;
+  let previousParent = null;
+  treemap.nodes.forEach((node) => {
+    const parent = node.path.length > 1 ? node.path[0] : null;
+    const color = node.color.slice(1).toUpperCase();
+    if (parent !== null && parent !== previousParent) {
+      expectedPoints.push({ index: cxIndex, color });
+      cxIndex += 1;
+    }
+    previousParent = parent;
+    expectedPoints.push({ index: cxIndex, color });
+    cxIndex += 1;
+  });
+  expect(dataPoints).toEqual(expectedPoints);
+  expect(dataPoints).toHaveLength(14);
 
   const rels = xml(await zip.file('ppt/charts/_rels/chartEx1.xml.rels').async('string'));
   const relationship = Array.from(rels.getElementsByTagName('Relationship'))

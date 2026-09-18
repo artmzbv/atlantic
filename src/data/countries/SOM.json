@@ -1893,6 +1893,11 @@
     " млн тонн"
    ]
   ],
+  "p1-debt_source": [
+   [
+    "Источник: МВФ"
+   ]
+  ],
   "p1-TextBox 11": [
    [
     "Структура добавленной стоимости, 2022"
@@ -2086,6 +2091,22 @@
   "p1-export_title": [
    [
     "Экспорт, 2024 г."
+   ]
+  ],
+  "p1-import_subtitle": [
+   [
+    {
+     "t": "Главная группа импорта – продукты растительного происхождения",
+     "sz": 13.33
+    }
+   ]
+  ],
+  "p1-TextBox 3613": [
+   [
+    {
+     "t": "Главная группа экспорта – живые животные",
+     "sz": 13.33
+    }
    ]
   ],
   "p1-investors_title": [
@@ -2829,12 +2850,12 @@
     "Ресурсы",
     "Использование"
    ],
-   "labelNumFmt": "0",
+   "labelNumFmt": "0.0",
    "series": [
     {
      "values": [
       null,
-      12.9,
+      0.6,
       null,
       0.1,
       null,
@@ -2878,9 +2899,6 @@
      ],
      "labels": {
       "points": {
-       "1": {
-        "delete": true
-       },
        "9": {
         "delete": true
        }
@@ -2914,7 +2932,7 @@
     },
     {
      "values": [
-      12.7,
+      0.4,
       null,
       0.1,
       null,
@@ -2934,9 +2952,6 @@
         "delete": true
        },
        "6": {
-        "delete": true
-       },
-       "8": {
         "delete": true
        }
       }
@@ -2977,8 +2992,8 @@
      "color": "#D9D9D9"
     }
    ],
-   "valUnit": 5,
-   "valMax": 20
+   "valUnit": 0.5,
+   "valMax": 3.5
   },
   "p2-rail_usage_chart": null,
   "p2-rail_status_chart": null,
@@ -2998,7 +3013,7 @@
       "Облигации"
      ],
      "value": 0.0,
-     "color": "#80B5DC"
+     "color": "#C0DAEE"
     },
     {
      "path": [

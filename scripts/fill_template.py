@@ -1386,6 +1386,13 @@ def set_paragraphs(tx_body, paragraphs, slide):
             _set_bullet(paragraph, texts.get('bullet'), texts.get('marginLeft'))
             texts = texts.get('runs') or []
 
+        # абзац без текста маркер не рисует: списки проектов добиваются
+        # пустыми абзацами до числа абзацев шаблона, и PowerPoint оставлял
+        # под последним пунктом «сироту»-буллит
+        if not any(str((t.get('t') if isinstance(t, dict) else t) or '').strip()
+                   for t in texts):
+            _set_bullet(paragraph, None, None)
+
         # текста больше, чем прогонов в шаблоне: дописываем копии последнего,
         # иначе хвост абзаца молча потерялся бы в выгрузке
         while runs and len(runs) < len(texts):
@@ -2432,16 +2439,32 @@ def _set_treemap(root, data, box=None):
             f'{{{CX}}}layoutPr', f'{{{CX}}}axisId', f'{{{CX}}}extLst'
         }
     ), len(series))
-    for index, node in enumerate(nodes):
-        color = str(node.get('color') or '').replace('#', '').upper()
+    # PowerPoint нумерует точки treemap обходом дерева: именованная ветка
+    # занимает свой индекс перед листьями, лист без родителя — один индекс
+    # (проверено рендером: dataPt по номерам листьев красил «Облигации»
+    # цветом соседней ветки). Ветка получает цвет своего первого листа,
+    # иначе листья без точки унаследовали бы чужой цвет.
+    def add_point(index, color):
+        color = str(color or '').replace('#', '').upper()
         if len(color) != 6 or any(c not in '0123456789ABCDEF' for c in color):
-            continue
+            return
         point = etree.Element(f'{{{CX}}}dataPt', idx=str(index))
         shape = etree.SubElement(point, f'{{{CX}}}spPr')
         fill = etree.SubElement(shape, f'{{{A}}}solidFill')
         etree.SubElement(fill, f'{{{A}}}srgbClr', val=color)
+        nonlocal before
         series.insert(before, point)
         before += 1
+
+    cx_index = 0
+    previous_parent = None
+    for node, parent in zip(nodes, parents):
+        if parent is not None and parent != previous_parent:
+            add_point(cx_index, node.get('color'))
+            cx_index += 1
+        previous_parent = parent
+        add_point(cx_index, node.get('color'))
+        cx_index += 1
 
     labels = series.find(f'{{{CX}}}dataLabels')
     if labels is None:

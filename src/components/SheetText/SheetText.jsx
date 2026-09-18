@@ -92,7 +92,10 @@ const SheetText = ({ text, elementId }) => (
           position: paragraph.bullet ? 'relative' : undefined,
         }}
       >
-        {paragraph.bullet && paragraph.runs[0] && (
+        {/* абзац без текста маркер не рисует: списки проектов добиваются
+            пустыми абзацами до числа абзацев шаблона, и у страны с одним
+            проектом под ним висел «сирота»-буллит */}
+        {paragraph.bullet && paragraph.runs.some((run) => String(run.t ?? '').trim()) && (
           <span
             aria-hidden="true"
             style={{

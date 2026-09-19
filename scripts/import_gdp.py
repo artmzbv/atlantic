@@ -3944,7 +3944,7 @@ def build_projects(record):
 # простой (без жирного субъекта), кегль ужимается под рамку блока при
 # длинном списке; заголовок «Ключевые инвестпроекты» — разметка.
 INVEST_PROJECTS_ID = 'p1-inv_pr_list'
-INVEST_PROJECTS_FONT = 12.0
+INVEST_PROJECTS_FONT = 9.0
 
 _TEMPLATE_PARAGRAPH_COUNTS = None
 

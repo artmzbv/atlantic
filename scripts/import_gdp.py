@@ -933,28 +933,13 @@ HEADER_YEARS = {
 }
 
 
-POLITICS_BOX_LINES = 10   # строк, помещающихся в блок шаблона
-
-
-POLITICS_CHARS_PER_LINE = 32  # ширина блока в знаках при кегле шаблона
-
-
-POLITICS_FONT = 12.0      # кегль шаблона, px
+POLITICS_FONT = 12.0      # фиксированные 9 pt в PowerPoint, px при 96 dpi
 
 
 # Блок «Политика»: колонка politics хранит три строки вида «Метка: значение».
 # Метки уже набраны в шаблоне жирным, подставляются только значения; глава
 # правительства разложен на имя и роль в скобках — так свёрстан шаблон.
 POLITICS_ID = 'p1-pol_text'
-
-
-POLITICS_MIN_FONT = 9.33
-
-# Валютный союз из колонки union — строка «Входит в …» в конце блока
-# «Политика»; прочерк в колонке значит «не входит». Название склоняется
-# в винительный падеж: у CEMAC и UEMOA он совпадает с именительным,
-# «Зона рэнда» — нет.
-UNION_ACCUSATIVE = {'зона рэнда': 'Зону рэнда'}
 
 
 TERRITORY_CAPTION = 'территорий под эффективным контролем государства*'
@@ -3456,31 +3441,15 @@ def build_politics(record):
     while len(votes) < 2:
         votes.append('')
 
-    union = record.get('union')
-    union = '' if is_missing(union) else str(union).strip()
-    if union in ('-', '—'):
-        union = ''
-    member = f'Входит в {UNION_ACCUSATIVE.get(union.lower(), union)}' \
-        if union else ''
-
-    # длинные строки переносятся — кегль уменьшается, чтобы блок не разъехался
-    lines = 8 + (2 if member else 0)
-    for value in (who, tenure, came, *votes, member):
-        lines += max(0, -(-len(value) // POLITICS_CHARS_PER_LINE) - 1)
-    size = POLITICS_FONT if lines <= POLITICS_BOX_LINES else max(
-        POLITICS_MIN_FONT, round(POLITICS_FONT * POLITICS_BOX_LINES / lines, 2)
-    )
-
+    # Колонка union временно не используется в блоке «Политика».
     def run(text):
-        return [{'t': text, 'sz': size}]
+        return [{'t': text, 'sz': POLITICS_FONT}]
 
     paragraphs = [
         run('Фактический лидер'), run(who), run(tenure), run(came), [],
         run('Следующие выборы'), run(votes[0]), run(votes[1]),
     ]
-    if member:
-        paragraphs += [[], run(member)]
-    return {POLITICS_ID: paragraphs}
+    return {POLITICS_ID: _pad_paragraphs(POLITICS_ID, paragraphs)}
 
 
 def build_territory(record):

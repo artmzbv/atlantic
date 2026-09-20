@@ -1819,12 +1819,12 @@ const fixCardRows = (node) => {
 };
 
 // Обход дерева фигур: тот же порядок и те же правила, что в fill_template.py.
-// groupShift — накопленный перенос родительских групп (off − chOff, EMU):
+// groupShift — накопленные перенос и масштаб родительских групп:
 // группа, запаркованная за краем листа перетаскиванием (rails_alt), хранит
 // детей в старой системе координат, и абсолютную рамку из данных страны
 // надо переводить в неё, иначе PowerPoint уносит фигуру за край слайда.
 const walk = (nodes, prefix, seen, content, onChart, onImage, onHyperlink,
-  groupShift = { x: 0, y: 0 }) => {
+  groupShift = { x: 0, y: 0, sx: 1, sy: 1 }) => {
   nodes.forEach((node, index) => {
     const tag = node.localName;
 
@@ -1846,12 +1846,20 @@ const walk = (nodes, prefix, seen, content, onChart, onImage, onHyperlink,
       const grpXfrm = grpPr && child(grpPr, NS.a, 'xfrm');
       const grpOff = grpXfrm && child(grpXfrm, NS.a, 'off');
       const grpChOff = grpXfrm && child(grpXfrm, NS.a, 'chOff');
+      const grpExt = grpXfrm && child(grpXfrm, NS.a, 'ext');
+      const grpChExt = grpXfrm && child(grpXfrm, NS.a, 'chExt');
+      const sx = Number(grpChExt?.getAttribute('cx'))
+        ? Number(grpExt?.getAttribute('cx')) / Number(grpChExt.getAttribute('cx')) : 1;
+      const sy = Number(grpChExt?.getAttribute('cy'))
+        ? Number(grpExt?.getAttribute('cy')) / Number(grpChExt.getAttribute('cy')) : 1;
       const shift = grpOff && grpChOff
         ? {
-          x: groupShift.x + Number(grpOff.getAttribute('x'))
-            - Number(grpChOff.getAttribute('x')),
-          y: groupShift.y + Number(grpOff.getAttribute('y'))
-            - Number(grpChOff.getAttribute('y')),
+          x: groupShift.x + groupShift.sx * (Number(grpOff.getAttribute('x'))
+            - sx * Number(grpChOff.getAttribute('x'))),
+          y: groupShift.y + groupShift.sy * (Number(grpOff.getAttribute('y'))
+            - sy * Number(grpChOff.getAttribute('y'))),
+          sx: groupShift.sx * sx,
+          sy: groupShift.sy * sy,
         }
         : groupShift;
       walk(kids, prefix, seen, content, onChart, onImage, onHyperlink, shift);
@@ -1886,13 +1894,13 @@ const walk = (nodes, prefix, seen, content, onChart, onImage, onHyperlink,
         // рамка задана в координатах листа, фигура в группе живёт
         // в системе chOff — перенос группы вычитается
         offBox.setAttribute(
-          'x', String(Math.round(boxOverride[0] * EMU_PER_PX - groupShift.x))
+          'x', String(Math.round((boxOverride[0] * EMU_PER_PX - groupShift.x) / groupShift.sx))
         );
         offBox.setAttribute(
-          'y', String(Math.round(boxOverride[1] * EMU_PER_PX - groupShift.y))
+          'y', String(Math.round((boxOverride[1] * EMU_PER_PX - groupShift.y) / groupShift.sy))
         );
-        extBox.setAttribute('cx', String(Math.round(boxOverride[2] * EMU_PER_PX)));
-        extBox.setAttribute('cy', String(Math.round(boxOverride[3] * EMU_PER_PX)));
+        extBox.setAttribute('cx', String(Math.round(boxOverride[2] * EMU_PER_PX / groupShift.sx)));
+        extBox.setAttribute('cy', String(Math.round(boxOverride[3] * EMU_PER_PX / groupShift.sy)));
       }
     }
 

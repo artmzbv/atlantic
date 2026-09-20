@@ -2671,10 +2671,10 @@ def _fill_cache(cache, values):
 
 
 def walk(nodes, slide, content, ctx, prefix='', chart_workbooks=None,
-         image_replacements=None, group_shift=(0, 0)):
+         image_replacements=None, group_shift=(0, 0, 1, 1)):
     """Тот же обход, что в extract_layout: id объектов обязаны совпадать.
 
-    group_shift — накопленный перенос родительских групп (off − chOff, EMU):
+    group_shift — накопленные перенос и масштаб родительских групп:
     группа, запаркованная за краем листа перетаскиванием (rails_alt),
     хранит детей в старой системе координат, и абсолютную рамку из данных
     страны надо переводить в неё, иначе PowerPoint уносит фигуру за край.
@@ -2702,11 +2702,20 @@ def walk(nodes, slide, content, ctx, prefix='', chart_workbooks=None,
             grp_xfrm = node.find(f'{{{P}}}grpSpPr/{{{A}}}xfrm')
             grp_off = grp_xfrm.find(f'{{{A}}}off') if grp_xfrm is not None else None
             grp_ch_off = grp_xfrm.find(f'{{{A}}}chOff') if grp_xfrm is not None else None
+            grp_ext = grp_xfrm.find(f'{{{A}}}ext') if grp_xfrm is not None else None
+            grp_ch_ext = grp_xfrm.find(f'{{{A}}}chExt') if grp_xfrm is not None else None
+            sx = (int(grp_ext.get('cx')) / int(grp_ch_ext.get('cx'))
+                  if grp_ext is not None and grp_ch_ext is not None
+                  and int(grp_ch_ext.get('cx')) else 1)
+            sy = (int(grp_ext.get('cy')) / int(grp_ch_ext.get('cy'))
+                  if grp_ext is not None and grp_ch_ext is not None
+                  and int(grp_ch_ext.get('cy')) else 1)
             shift = group_shift
             if grp_off is not None and grp_ch_off is not None:
                 shift = (
-                    group_shift[0] + int(grp_off.get('x')) - int(grp_ch_off.get('x')),
-                    group_shift[1] + int(grp_off.get('y')) - int(grp_ch_off.get('y')),
+                    group_shift[0] + group_shift[2] * (int(grp_off.get('x')) - sx * int(grp_ch_off.get('x'))),
+                    group_shift[1] + group_shift[3] * (int(grp_off.get('y')) - sy * int(grp_ch_off.get('y'))),
+                    group_shift[2] * sx, group_shift[3] * sy,
                 )
             walk(
                 children, slide, content, ctx, prefix,
@@ -2743,11 +2752,11 @@ def walk(nodes, slide, content, ctx, prefix='', chart_workbooks=None,
                 # рамка задана в координатах листа, фигура в группе живёт
                 # в системе chOff — перенос группы вычитается
                 off_box.set('x', str(round(
-                    box_override[0] * EMU_PER_PX - group_shift[0])))
+                    (box_override[0] * EMU_PER_PX - group_shift[0]) / group_shift[2])))
                 off_box.set('y', str(round(
-                    box_override[1] * EMU_PER_PX - group_shift[1])))
-                ext_box.set('cx', str(round(box_override[2] * EMU_PER_PX)))
-                ext_box.set('cy', str(round(box_override[3] * EMU_PER_PX)))
+                    (box_override[1] * EMU_PER_PX - group_shift[1]) / group_shift[3])))
+                ext_box.set('cx', str(round(box_override[2] * EMU_PER_PX / group_shift[2])))
+                ext_box.set('cy', str(round(box_override[3] * EMU_PER_PX / group_shift[3])))
 
         treemap_chart = (content.get('charts') or {}).get(TREEMAP_ID)
         has_fresh_treemap = (

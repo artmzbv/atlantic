@@ -21,6 +21,32 @@ const P = 'http://schemas.openxmlformats.org/presentationml/2006/main';
 const R = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships';
 const EMU_PER_PX = 9525;
 
+test('places ports_alt at the ports slot through scaled nested groups', async () => {
+  const source = fs.readFileSync(path.join(process.cwd(), 'public/sheet/template.pptx'));
+  global.fetch = jest.fn(async () => ({ ok: true, arrayBuffer: async () => Uint8Array.from(source) }));
+  const country = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'src/data/countries/ZMB.json'), 'utf8'));
+  const blob = await exportSheet(country, '/sheet/template.pptx');
+  const zip = await JSZip.loadAsync(await blobToArrayBuffer(blob));
+  const slide = xml(await zip.file('ppt/slides/slide2.xml').async('string'));
+  for (const name of ['TextBox 49', 'ports_alt_title', 'landlocked_ports_general', 'landlocked_ports_alternative_1']) {
+    const shape = Array.from(slide.getElementsByTagNameNS(P, 'sp'))
+      .find(node => node.getElementsByTagNameNS(P, 'cNvPr')[0]?.getAttribute('name') === name);
+    expect(shape).toBeDefined();
+    const xfrm = shape.getElementsByTagNameNS(A, 'xfrm')[0];
+    const attr = (node, tag, field) => Number(node.getElementsByTagNameNS(A, tag)[0].getAttribute(field));
+    let box = [attr(xfrm, 'off', 'x'), attr(xfrm, 'off', 'y'), attr(xfrm, 'ext', 'cx'), attr(xfrm, 'ext', 'cy')];
+    for (let parent = shape.parentNode; parent; parent = parent.parentNode) {
+      if (parent.localName !== 'grpSp') continue;
+      const props = Array.from(parent.childNodes).find(node => node.localName === 'grpSpPr');
+      const sx = attr(props, 'ext', 'cx') / attr(props, 'chExt', 'cx');
+      const sy = attr(props, 'ext', 'cy') / attr(props, 'chExt', 'cy');
+      box = [attr(props, 'off', 'x') + (box[0] - attr(props, 'chOff', 'x')) * sx,
+        attr(props, 'off', 'y') + (box[1] - attr(props, 'chOff', 'y')) * sy, box[2] * sx, box[3] * sy];
+    }
+    box.forEach((value, index) => expect(value / EMU_PER_PX).toBeCloseTo(country.boxes[`p2-${name}`][index], 3));
+  }
+});
+
 const xml = (value) => new DOMParser().parseFromString(value, 'application/xml');
 
 // Часть диаграммы ищем по содержимому: PowerPoint перенумеровывает

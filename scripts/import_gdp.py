@@ -933,7 +933,7 @@ HEADER_YEARS = {
 }
 
 
-POLITICS_FONT = 12.0      # фиксированные 9 pt в PowerPoint, px при 96 dpi
+POLITICS_FONT = 10.67     # фиксированные 8 pt в PowerPoint, px при 96 dpi
 
 
 # Блок «Политика»: колонка politics хранит три строки вида «Метка: значение».
@@ -1352,6 +1352,7 @@ EDU_TILES = [
     {'value': 'p2-gov_exp_on_edu_%_gdp', 'year': 'p2-gov_exp_on_edu_%_gdp_year',
      'africa': 'p2-gov_sub_saharan_africa', 'caption': 'p2-gov_sub_saharan_africa_caption',
      'column': 'gov_exp_on_edu_%_gdp',
+     'suffix': ' % ВВП',
      'year_column': 'gov_exp_on_edu_%_gdp_year',
      'africa_column': 'gov_sub_saharan_africa',
      'africa_year_column': 'gov_sub_saharan_africa_year'},
@@ -2879,7 +2880,7 @@ def build_education(record):
     text = {}
     for tile in EDU_TILES:
         value = _edu_percent(record.get(tile['column']))
-        text[tile['value']] = [[f'{value} %']] if value else [['—']]
+        text[tile['value']] = [[f"{value}{tile.get('suffix', ' %')}"]] if value else [['—']]
         africa = _edu_percent(record.get(tile['africa_column']), fine=True)
         text[tile['africa']] = [[f'{africa}%']] if africa else [['—']]
         year = _edu_year(record.get(tile['year_column']))

@@ -95,10 +95,10 @@ export const fillStats = (countries) => {
       const gaps = [];
       let score = 0;
       blocks.forEach(([name, allMembers]) => {
-        // Трёх категорий ресурсов достаточно для полного блока:
+        // Двух категорий ресурсов достаточно для полного блока:
         // незанятые места под остальные ресурсы не снижают прогресс.
         if (name === 'Ресурсы' && ids.has(RESOURCE_CHART_ID)
-          && country.charts[RESOURCE_CHART_ID].categories?.length >= 3) {
+          && country.charts[RESOURCE_CHART_ID].categories?.length >= 2) {
           score += 1;
           return;
         }

@@ -12,10 +12,13 @@
 // у части стран) в него не входят — иначе 100% недостижимы ни для кого.
 
 import coverageElements from '../data/sheet/coverage_elements.json';
+import { RESOURCE_CHART_ID, ROADS_CHART_ID, ROADS_KM_IDS } from './constants/constants';
 
 const EMPTY_TEXT = new Set(['', '—', '-']);
+const PORT_CARD_IDS = ['p2-port_1_card', 'p2-port_2_card', 'p2-port_3_card'];
+const AIRPORT_CARD_IDS = ['p2-airport_1_card', 'p2-airport_2_card', 'p2-airport_3_card'];
 
-const textFilled = (value) => {
+const textValue = (value) => {
   let joined = '';
   (value || []).forEach((paragraph) => {
     if (paragraph === null || paragraph === undefined) return;
@@ -24,8 +27,10 @@ const textFilled = (value) => {
       joined += run && typeof run === 'object' ? (run.t ?? '') : String(run);
     });
   });
-  return !EMPTY_TEXT.has(joined.trim());
+  return joined.trim();
 };
+
+const textFilled = (value) => !EMPTY_TEXT.has(textValue(value));
 
 const tableFilled = (table) =>
   (table?.values || []).some((value) => String(value ?? '').trim() !== '');
@@ -58,6 +63,30 @@ export const fillStats = (countries) => {
   return countries
     .map((country) => {
       const ids = filledIds(country);
+      // «Нет» — заполненный ответ об отсутствии рейтинга; агентство
+      // для такого ответа не требуется.
+      if (ids.has('p1-sov_r')
+        && textValue(country.text?.['p1-sov_r']).toLowerCase() === 'нет') {
+        ids.add('p1-sov_sour');
+      }
+      // Одной заполненной карточки достаточно для всей секции портов.
+      // Остальные карточки и подписи не снижают её заполненность.
+      if (PORT_CARD_IDS.some((id) => ids.has(id))) {
+        [...PORT_CARD_IDS, 'p2-ports_title', 'p2-ports_caption']
+          .forEach((id) => ids.add(id));
+      }
+      // Одной заполненной карточки достаточно для всей секции аэропортов.
+      if (AIRPORT_CARD_IDS.some((id) => ids.has(id))) {
+        [...AIRPORT_CARD_IDS, 'p2-airports_title', 'p2-airports_caption']
+          .forEach((id) => ids.add(id));
+      }
+      // Трёх категорий автодорог достаточно: секция засчитывается
+      // целиком, включая незаполненные места под километраж.
+      // Остальные элементы транспорта проверяются отдельно.
+      if (ids.has(ROADS_CHART_ID)
+        && country.charts[ROADS_CHART_ID].categories?.length > 2) {
+        ROADS_KM_IDS.forEach((id) => ids.add(id));
+      }
       // скрытые данными элементы стране не применимы: у страны с морем
       // не требуются коридоры landlocked-альтернативы, и наоборот
       const hidden = new Set(country.hidden || []);
@@ -66,6 +95,13 @@ export const fillStats = (countries) => {
       const gaps = [];
       let score = 0;
       blocks.forEach(([name, allMembers]) => {
+        // Трёх категорий ресурсов достаточно для полного блока:
+        // незанятые места под остальные ресурсы не снижают прогресс.
+        if (name === 'Ресурсы' && ids.has(RESOURCE_CHART_ID)
+          && country.charts[RESOURCE_CHART_ID].categories?.length >= 3) {
+          score += 1;
+          return;
+        }
         const members = allMembers.filter((id) => !hidden.has(id));
         if (!members.length) {
           score += 1;

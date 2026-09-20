@@ -4,7 +4,7 @@ import JSZip from 'jszip';
 import bindings from '../data/bindings';
 import layout from '../data/sheet/layout.json';
 import kenya from '../data/countries/KEN.json';
-import { buildContent } from './content';
+import { applyContent, buildContent } from './content';
 import { exportSheet } from './exportPptx';
 import {
   labelColorOn,
@@ -62,6 +62,26 @@ const shapeText = (slide, name) => {
     .map((node) => node.textContent)
     .join('');
 };
+
+test.each([false, true])('exports reserve comment visibility: %s', async (visible) => {
+  const source = fs.readFileSync(path.join(process.cwd(), 'public', 'sheet', 'template.pptx'));
+  global.fetch = jest.fn(async () => ({ ok: true, arrayBuffer: async () => Uint8Array.from(source) }));
+  const ids = ['p1-res_star', 'p1-res_comment'];
+  const country = {
+    ...kenya,
+    text: { ...kenya.text, 'p1-res_star': [['*']], 'p1-res_comment': [['* Проверка резервов']] },
+    hidden: [...(kenya.hidden || []).filter(id => !ids.includes(id)), ...(visible ? [] : ids)],
+  };
+  const blob = await exportSheet(country, '/sheet/template.pptx');
+  const zip = await JSZip.loadAsync(await blobToArrayBuffer(blob));
+  const slide = xml(await zip.file('ppt/slides/slide1.xml').async('string'));
+  const names = Array.from(slide.getElementsByTagNameNS(P, 'cNvPr')).map(node => node.getAttribute('name'));
+  for (const name of ['res_star', 'res_comment']) expect(names.includes(name)).toBe(visible);
+  if (visible) {
+    expect(shapeText(slide, 'res_star')).toBe('*');
+    expect(shapeText(slide, 'res_comment')).toBe('* Проверка резервов');
+  }
+});
 
 test('exports all country points, matching axis and an internal workbook', async () => {
   const source = fs.readFileSync(path.join(process.cwd(), 'public', 'sheet', 'template.pptx'));
@@ -322,6 +342,16 @@ test('exports the country treemap hierarchy, labels, colors and workbook', async
   expect(slide).toContain('Источник: Африканский банк развития');
 
   const slideXml = xml(slide);
+  const explanation = 'X/54 – рейтинг среди стран Африки (без Западной Сахары)';
+  expect(shapeText(slideXml, 'sources_explanation')).toBe(explanation);
+  expect(shapeText(slideXml, 'Прямоугольник 39'))
+    .toBe('Источник: Африканский банк развития');
+  const webElement = applyContent(
+    layout.sheets[0].elements.find(element => element.id === 'p1-sources_explanation'),
+    buildContent(kenya, bindings)
+  );
+  expect(webElement.text.paragraphs.flatMap(paragraph => paragraph.runs)
+    .map(run => run.t).join('')).toBe(explanation);
   // структура ВВП остаётся нативным treemap PowerPoint: выгрузка больше
   // не рисует плитки фигурами, рамка диаграммы остаётся на слайде,
   // а данные заменены в chartEx (проверено выше)

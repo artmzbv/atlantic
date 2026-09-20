@@ -1,4 +1,6 @@
 import argparse
+import errno
+import time
 
 
 import datetime
@@ -850,10 +852,25 @@ ENERGY_RANKS = {
 # исключена). В шаблоне местами остался прежний «/55», поэтому подпись под
 # шапкой пересобирается вместе с самими местами.
 RANK_TOTAL = 54
-RANK_LEGEND_ID = 'p1-Прямоугольник 39#3'
+RANK_LEGEND_ID = 'p1-sources_explanation'
 RANK_LEGEND = {
-    RANK_LEGEND_ID: [[f'X/{RANK_TOTAL} – ', 'рейтинг среди стран Африки']],
+    RANK_LEGEND_ID: [[f'X/{RANK_TOTAL} – ', 'рейтинг среди стран Африки (без Западной Сахары)']],
 }
+
+RES_COMMENT_ID = 'p1-res_comment'
+RES_STAR_ID = 'p1-res_star'
+
+
+def build_res_comment(record):
+    """Примечание к резервам и звёздочка видны только при наличии текста."""
+    raw = record.get('res_comment')
+    value = '' if is_missing(raw) else str(raw).strip()
+    if not value:
+        return {RES_COMMENT_ID: [['']], RES_STAR_ID: [['']]}, [RES_COMMENT_ID, RES_STAR_ID]
+    return {
+        RES_COMMENT_ID: [[line] for line in value.splitlines()],
+        RES_STAR_ID: template_text(RES_STAR_ID) or [['*']],
+    }, []
 
 
 ENERGY_RANK_TOTAL = 54
@@ -1528,6 +1545,7 @@ HEADER_GENERATED_IDS = {
     GROWTH_BULLETS_ID,
     DEBT_CAPTION_ID,
     RANK_LEGEND_ID,
+    'p1-Прямоугольник 39#3',  # прежний ошибочный ID пояснения рейтинга
     *RESOURCE_RANK_IDS,
     *HEADER_VALUES.keys(),
     *HEADER_RANKS.keys(),
@@ -4405,6 +4423,8 @@ def main():
         if treemap and not treemap['empty']:
             text.update(TREEMAP_TEXT)
         text.update(build_header(record or {}, runs))
+        res_comment_text, res_comment_hidden = build_res_comment(record or {})
+        text.update(res_comment_text)
         text.update(build_energy(record or {}, runs))
         text.update(build_digital(record or {}, runs))
         text.update(build_digital_extra(record or {}, runs))
@@ -4487,6 +4507,7 @@ def main():
         content['hidden'] = sorted(
             set(rail_hidden) | set(HIDDEN_EVERYWHERE) | set(project_hidden)
             | set(ports_alt_hidden) | set(rails_alt_hidden)
+            | set(res_comment_hidden)
         )
         text.update(build_energy_text(record or {}, energy_box))
         # след бывшей энергетической колонки: её id теперь носит подпись
@@ -4645,8 +4666,18 @@ def main():
             treemap_written += 1
             if not treemap['empty']:
                 treemap_with_data += 1
-        with open(path, 'w', encoding='utf-8') as f:
-            json.dump(content, f, ensure_ascii=False, indent=1)
+        # На Windows файл иногда кратковременно недоступен для записи.
+        # Повторяем только открытие, не прерывая импорт остальных стран.
+        for attempt in range(6):
+            try:
+                output = open(path, 'w', encoding='utf-8')
+                break
+            except OSError as error:
+                if error.errno not in (errno.EINVAL, errno.EACCES) or attempt == 5:
+                    raise
+                time.sleep(0.2)
+        with output:
+            json.dump(content, output, ensure_ascii=False, indent=1)
         written.append(country['name'])
 
     with open(NOTES, 'w', encoding='utf-8') as f:

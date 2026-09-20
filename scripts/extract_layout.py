@@ -468,6 +468,12 @@ def table_of(table, theme_colors, theme_fonts):
             # удваиваются и таблица выходит из рамки шаблона
             if cell_text:
                 cell_text['pad'] = [0, 0, 0, 0]
+                # В таблице вертикальное выравнивание задаёт tcPr,
+                # а не bodyPr текстового блока.
+                cell_text['anchor'] = ANCHOR.get(
+                    tc_pr.get('anchor') if tc_pr is not None else None,
+                    'flex-start',
+                )
             cells.append({
                 'text': cell_text,
                 # слитая ячейка: span у головной, merged у продолжений

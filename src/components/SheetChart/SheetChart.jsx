@@ -16,6 +16,7 @@ import {
 } from 'recharts';
 import {
   GLYPH_WIDTH,
+  PIE_LABEL_MARGIN,
   LEGEND_MARKER,
   toRows,
   toSlices,
@@ -171,11 +172,12 @@ const scaleValues = (chart, stacked) => {
 };
 
 // Многострочная подпись: PowerPoint переносит категорию и значение построчно.
-const LabelLines = ({ x, y, lines, font, anchor = 'middle' }) => (
+const LabelLines = ({ x, y, lines, font, anchor = 'middle', centered = false }) => (
   <text
     x={x}
     y={y}
     textAnchor={anchor}
+    dominantBaseline={centered ? 'central' : undefined}
     fontSize={font?.sz || DEFAULT_LABEL_SIZE}
     fontWeight={font?.b ? 700 : 400}
     fill={font?.color || '#404040'}
@@ -183,7 +185,9 @@ const LabelLines = ({ x, y, lines, font, anchor = 'middle' }) => (
   >
     {lines.map((line, index) => (
       // строки подписи заданы порядком, одинаковый текст встречается — ключ по позиции
-      <tspan key={index} x={x} dy={index === 0 ? 0 : (font?.sz || DEFAULT_LABEL_SIZE) * 1.15}>
+      <tspan key={index} x={x} dy={index === 0
+        ? (centered ? -(lines.length - 1) * (font?.sz || DEFAULT_LABEL_SIZE) * 1.15 / 2 : 0)
+        : (font?.sz || DEFAULT_LABEL_SIZE) * 1.15}>
         {line}
       </tspan>
     ))}
@@ -697,41 +701,51 @@ const SheetChart = ({ chart, width, height, inset = 0 }) => {
       if (!lines) return null;
 
       const radian = -midAngle * (Math.PI / 180);
-      const radius = outerRadius + 10;
+      const radius = outerRadius + PIE_LABEL_MARGIN;
       let x = cx + Math.cos(radian) * radius;
       let y = cy + Math.sin(radian) * radius;
 
       const fontSize = labels?.font?.sz || DEFAULT_LABEL_SIZE;
-      const side = Math.cos(radian) >= 0 ? 1 : -1;
-      const anchor = side > 0 ? 'start' : 'end';
       // жирный Arial шире обычного примерно на пятую часть
       const glyph = labels?.font?.b ? 0.64 : GLYPH_WIDTH;
-      const textWidth = glyph * fontSize * lines[0].length + 2;
-
-      // Подпись прижимается внутрь рамки графика: svg обрезает всё снаружи,
-      // и у Египта «13%» слева уходило за край вместе с цифрами.
-      const clamp = () => {
-        if (anchor === 'start') x = Math.min(x, width - textWidth - 1);
-        if (anchor === 'end') x = Math.max(x, textWidth + 1);
-        y = Math.min(Math.max(y, fontSize), height - 2);
-      };
+      const textWidth = glyph * fontSize * Math.max(...lines.map(line => line.length)) + 2;
+      const textHeight = fontSize * 1.15 * lines.length;
       const box = () => ({
-        left: anchor === 'start' ? x : x - textWidth,
-        right: anchor === 'start' ? x + textWidth : x,
-        top: y - fontSize,
-        bottom: y + 2,
+        left: x - textWidth / 2,
+        right: x + textWidth / 2,
+        top: y - textHeight / 2,
+        bottom: y + textHeight / 2,
       });
       const overlaps = (a, b) => a.left < b.right && b.left < a.right
         && a.top < b.bottom && b.top < a.bottom;
 
-      clamp();
-      for (let attempt = 0; attempt < 40
-        && placedLabels.some((prev) => overlaps(prev, box())); attempt += 1) {
-        // вниз в нижней половине, вверх в верхней — дальше по окружности
-        y += (y >= cy ? 1 : -1) * 3;
-        const chord = radius * radius - (y - cy) * (y - cy);
-        x = chord > 0 ? cx + side * Math.sqrt(chord) : cx + side * 4;
-        clamp();
+      // Центр надписи стоит на биссектрисе сектора. При тесноте меняем
+      // только угол в пределах своей дуги: радиус у всех подписей один.
+      const fits = () => {
+        const bounds = box();
+        return bounds.left >= 0 && bounds.right <= width
+          && bounds.top >= 0 && bounds.bottom <= height
+          && !placedLabels.some(prev => overlaps(prev, bounds));
+      };
+      const maxShift = Math.min(30, share * 180 * 0.8);
+      let found = fits();
+      for (let degrees = 1; !found && degrees <= maxShift; degrees += 1) {
+        for (const direction of [1, -1]) {
+          const angle = radian + direction * degrees * Math.PI / 180;
+          x = cx + Math.cos(angle) * radius;
+          y = cy + Math.sin(angle) * radius;
+          if (fits()) { found = true; break; }
+        }
+      }
+      if (!found) {
+        // У кольца почти у верхнего края (например, Камерун, туризм)
+        // вся дуга подписи может лежать за контейнером. В таком случае
+        // сохранение радиуса уступает видимости: вмещаем всю надпись,
+        // а не только её центр. Обычные подписи остаются на окружности.
+        x = Math.min(width - textWidth / 2 - 1,
+          Math.max(textWidth / 2 + 1, cx + Math.cos(radian) * radius));
+        y = Math.min(height - textHeight / 2 - 1,
+          Math.max(textHeight / 2 + 1, cy + Math.sin(radian) * radius));
       }
       placedLabels.push(box());
 
@@ -741,7 +755,8 @@ const SheetChart = ({ chart, width, height, inset = 0 }) => {
           y={y}
           lines={lines}
           font={labels?.points?.[index]?.font || labels?.font}
-          anchor={anchor}
+          anchor="middle"
+          centered
         />
       );
     };

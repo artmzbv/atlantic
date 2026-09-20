@@ -1,8 +1,7 @@
 import React from 'react';
-import { TITLE_ID } from '../../utils/constants/constants';
 import './SheetText.css';
 
-const SheetRun = ({ run, elementId }) => {
+const SheetRun = ({ run }) => {
   const style = {
     fontSize: run.sz,
     fontWeight: run.b ? 700 : 400,
@@ -10,14 +9,9 @@ const SheetRun = ({ run, elementId }) => {
     textDecoration: run.u ? 'underline' : 'none',
     color: run.color,
     fontFamily: run.font,
-    // PowerPoint uses slightly tighter Arial metrics than Chromium.
-    // Keep explicit tracking from the source file; otherwise apply a
-    // small proportional correction so browser line breaks match PPTX.
-    letterSpacing:
-      run.spc ??
-      (elementId !== TITLE_ID && run.font?.toLowerCase() === 'arial'
-        ? `${-run.sz * 0.02}px`
-        : undefined),
+    // Не сжимаем текст эвристикой: межбуквенный интервал берётся из PPTX.
+    // Иначе подписи становятся короче оригинала и иначе переносятся.
+    letterSpacing: run.spc ?? 'normal',
   };
 
   if (run.href) {
@@ -47,7 +41,7 @@ const emptyParagraphHeight = (paragraphs, index) => {
 
 // Текстовый блок листа: абзацы и прогоны со стилями из PowerPoint.
 // Размеры уже переведены в пиксели, поэтому ничего не пересчитываем.
-const SheetText = ({ text, elementId }) => (
+const SheetText = ({ text }) => (
   <div
     className="sheet-text"
     style={{
@@ -116,7 +110,6 @@ const SheetText = ({ text, elementId }) => (
           <SheetRun
             key={runIndex}
             run={run}
-            elementId={elementId}
           />
         ))}
       </p>

@@ -10,7 +10,7 @@ import './Header.css';
 const Header = () => {
   const {
     country, countries, setCountry, page, setPage,
-    isEditing, setIsEditing, edits, resetAll,
+    isEditing, edits, resetAll,
   } = useSheet();
 
   const changed = countEdits(edits);
@@ -47,6 +47,7 @@ const Header = () => {
 
           <CountryNotes />
 
+          {/* Временно скрыто: кнопка ручного редактирования текста.
           <button
             type="button"
             className={`header__page ${isEditing ? 'header__page_active' : ''}`}
@@ -54,6 +55,7 @@ const Header = () => {
           >
             {isEditing ? 'Готово' : 'Править текст'}
           </button>
+          */}
 
           {isEditing && changed > 0 && (
             <>

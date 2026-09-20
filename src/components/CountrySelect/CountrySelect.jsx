@@ -129,6 +129,9 @@ const CountrySelect = ({ value, countries, onChange }) => {
                   />
                 </span>
                 <span className="country-select__percent">{`${row.percent}%`}</span>
+                <span className="country-select__roadmap">
+                  {`ДК: ${row.hasRoadmap ? 'есть' : 'нет'}`}
+                </span>
                 {row.gaps.length > 0 && (
                   <span className="country-select__miss">
                     {`Нет: ${row.gaps.map((gap) => (

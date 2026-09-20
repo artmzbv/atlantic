@@ -90,6 +90,10 @@ export const fillStats = (countries) => {
       // скрытые данными элементы стране не применимы: у страны с морем
       // не требуются коридоры landlocked-альтернативы, и наоборот
       const hidden = new Set(country.hidden || []);
+      const hasRoadmap = Object.entries(country.tables || {}).some(([id, table]) => (
+        /^p3-pr_\d+_table$/.test(id) && !hidden.has(id)
+        && (String(table?.name ?? '').trim() !== '' || tableFilled(table))
+      ));
       // вклад блока — доля его заполненных элементов; попутно собираются
       // пробелы для второй строки дропдауна
       const gaps = [];
@@ -123,6 +127,7 @@ export const fillStats = (countries) => {
       return {
         code: country.code,
         name: country.name,
+        hasRoadmap,
         filled: closed,
         total: totalBlocks,
         gaps,

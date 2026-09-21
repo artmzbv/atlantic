@@ -1358,8 +1358,8 @@ EDU_TILES = [
      'africa_year_column': 'gov_sub_saharan_africa_year'},
 ]
 EDU_AFRICA_CAPTION = 'среднее по Африке ниже Сахары'
-# проценты крупнее полутора сотен — след года, попавшего в колонку
-# значения; такие клетки читаются как пропуск
+# Защитный предел для расходов; к валовому охвату образованием
+# не применяется — исходные значения могут превышать 150%.
 EDU_PERCENT_CEILING = 150
 # ...а мельче 0,05% — по сути ноль (у Сомали в гос.расходах лежит 8e-06)
 EDU_PERCENT_FLOOR = 0.05
@@ -2844,7 +2844,7 @@ def build_rail(record, code, country_name, usage_palette, status_palette):
     return text, charts, boxes, hidden
 
 
-def _edu_percent(raw, fine=False):
+def _edu_percent(raw, fine=False, ceiling=EDU_PERCENT_CEILING):
     """Процент образования. Значения печатаются целыми («133»), как
     в шаблоне; средние по Африке мельче 10 держат один знак («3,3») —
     иначе пара «3 % — 3%» выглядела бы одинаковой. Проценты мельче
@@ -2856,7 +2856,8 @@ def _edu_percent(raw, fine=False):
         value = float(raw)
     except (TypeError, ValueError):
         return None
-    if value < EDU_PERCENT_FLOOR or value > EDU_PERCENT_CEILING:
+    if not math.isfinite(value) or value < EDU_PERCENT_FLOOR \
+            or (ceiling is not None and value > ceiling):
         return None
     if (fine and value < 10) or value < 1:
         rounded = round(value, 1)
@@ -2879,9 +2880,10 @@ def build_education(record):
     у высшего образования и гос. расходов — ещё и год среднего в подписи."""
     text = {}
     for tile in EDU_TILES:
-        value = _edu_percent(record.get(tile['column']))
+        ceiling = None if tile['column'].startswith('school_enrollment_') else EDU_PERCENT_CEILING
+        value = _edu_percent(record.get(tile['column']), ceiling=ceiling)
         text[tile['value']] = [[f"{value}{tile.get('suffix', ' %')}"]] if value else [['—']]
-        africa = _edu_percent(record.get(tile['africa_column']), fine=True)
+        africa = _edu_percent(record.get(tile['africa_column']), fine=True, ceiling=ceiling)
         text[tile['africa']] = [[f'{africa}%']] if africa else [['—']]
         year = _edu_year(record.get(tile['year_column']))
         text[tile['year']] = [[f'{year} г.']] if value and year else [['']]

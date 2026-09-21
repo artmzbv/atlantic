@@ -1,15 +1,14 @@
 """Обрезка служебных слайдов из PPTX.
 
-С листа 4 и далее в шаблоне живут раскладки карточек листа 3 (по слайду
-на каждое число проектов). В макет и в выгрузки страны они попадать
-не должны: в пакете остаются только первые SHEET_SLIDES слайдов.
+Кроме листов страны в шаблоне живут раскладки карточек листа 3 (по слайду
+на каждое число проектов) и свои листы 1 отдельных стран (метка
+sheet1_<ISO>). В выгрузку страны попадают только её три листа.
 
 Правится на уровне zip: удаляются части слайдов и их связи, ссылки
 из presentation.xml и [Content_Types].xml. Осиротевшие диаграммы и
 картинки остаются в пакете — PowerPoint на них не жалуется.
 """
 import os
-import re
 import shutil
 import tempfile
 import zipfile
@@ -27,41 +26,50 @@ CT_NS = 'http://schemas.openxmlformats.org/package/2006/content-types'
 def strip_extra_slides(path, keep=SHEET_SLIDES, keep_slides=None):
     """Оставить в PPTX первые keep слайдов; файл правится на месте.
 
-    keep_slides — явный набор номеров (например {1, 2, 7}: два листа
-    и выбранный вариант листа 3); тогда keep не используется.
+    keep_slides — явные номера слайдов в порядке показа (например [1, 3, 7]:
+    лист 1, лист 2 и выбранный вариант листа 3); тогда keep не используется.
+    Список задаёт и порядок листов в файле: свой лист 1 страны может стоять
+    в шаблоне где угодно, а в выгрузке он первый. Набор (set) — по возрастанию.
     """
-    keep_set = set(keep_slides) if keep_slides else set(range(1, keep + 1))
+    if not keep_slides:
+        wanted = list(range(1, keep + 1))
+    elif isinstance(keep_slides, (set, frozenset)):
+        wanted = sorted(keep_slides)
+    else:
+        wanted = list(keep_slides)
     with zipfile.ZipFile(path) as src:
-        names = src.namelist()
-        numbers = sorted(
-            int(re.search(r'slide(\d+)\.xml$', name).group(1))
-            for name in names
-            if re.fullmatch(r'ppt/slides/slide\d+\.xml', name)
-        )
-        extra = [number for number in numbers if number not in keep_set]
-        if not extra:
+        # слайды в порядке показа: sldIdLst → связь → часть слайда
+        rels_doc = etree.fromstring(src.read('ppt/_rels/presentation.xml.rels'))
+        targets = {rel.get('Id'): rel.get('Target') or '' for rel in rels_doc}
+        pres_doc = etree.fromstring(src.read('ppt/presentation.xml'))
+        sld_list = pres_doc.find(f'{{{P_NS}}}sldIdLst')
+        shown = list(sld_list)
+        kept = [shown[number - 1] for number in wanted if 0 < number <= len(shown)]
+        dropped = [sld for sld in shown if sld not in kept]
+        if not dropped and kept == shown:
             return 0
 
         drop = set()
-        for number in extra:
-            drop.add(f'ppt/slides/slide{number}.xml')
-            drop.add(f'ppt/slides/_rels/slide{number}.xml.rels')
-
-        # связи презентации: какие r:id ведут на удаляемые слайды
-        rels_doc = etree.fromstring(src.read('ppt/_rels/presentation.xml.rels'))
         dropped_ids = set()
+        for sld in dropped:
+            rel_id = sld.get(f'{{{R_NS}}}id')
+            dropped_ids.add(rel_id)
+            target = targets.get(rel_id, '')
+            part = target.lstrip('/') if target.startswith('/') else f'ppt/{target}'
+            folder, name = part.rsplit('/', 1)
+            drop.add(part)
+            drop.add(f'{folder}/_rels/{name}.rels')
+
+        # связи презентации на удаляемые слайды
         for rel in list(rels_doc):
-            target = rel.get('Target') or ''
-            match = re.fullmatch(r'slides/slide(\d+)\.xml', target)
-            if match and int(match.group(1)) not in keep_set:
-                dropped_ids.add(rel.get('Id'))
+            if rel.get('Id') in dropped_ids:
                 rels_doc.remove(rel)
 
-        pres_doc = etree.fromstring(src.read('ppt/presentation.xml'))
-        sld_list = pres_doc.find(f'{{{P_NS}}}sldIdLst')
-        for sld in list(sld_list):
-            if sld.get(f'{{{R_NS}}}id') in dropped_ids:
-                sld_list.remove(sld)
+        # оставшиеся слайды — в заданном порядке
+        for sld in shown:
+            sld_list.remove(sld)
+        for sld in kept:
+            sld_list.append(sld)
 
         types_doc = etree.fromstring(src.read('[Content_Types].xml'))
         for override in list(types_doc):
@@ -90,4 +98,4 @@ def strip_extra_slides(path, keep=SHEET_SLIDES, keep_slides=None):
                     data = src.read(item.filename)
                 dst.writestr(item, data)
     shutil.move(tmp, path)
-    return len(extra)
+    return len(dropped)

@@ -27,7 +27,7 @@ test('places ports_alt at the ports slot through scaled nested groups', async ()
   const country = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'src/data/countries/ZMB.json'), 'utf8'));
   const blob = await exportSheet(country, '/sheet/template.pptx');
   const zip = await JSZip.loadAsync(await blobToArrayBuffer(blob));
-  const slide = xml(await zip.file('ppt/slides/slide2.xml').async('string'));
+  const slide = xml(await zip.file((await pagePart(zip, 2)).slide).async('string'));
   for (const name of ['TextBox 49', 'ports_alt_title', 'landlocked_ports_general', 'landlocked_ports_alternative_1']) {
     const shape = Array.from(slide.getElementsByTagNameNS(P, 'sp'))
       .find(node => node.getElementsByTagNameNS(P, 'cNvPr')[0]?.getAttribute('name') === name);
@@ -68,6 +68,20 @@ const blobToArrayBuffer = (blob) => new Promise((resolve, reject) => {
   reader.onerror = () => reject(reader.error);
   reader.readAsArrayBuffer(blob);
 });
+
+// Часть слайда страницы page в выгрузке. Страницы идут в порядке показа
+// (sldIdLst), а имена частей остаются шаблонными: у страны без своего
+// листа 1 лист 2 лежит в slide3.xml — слайд 2 шаблона занят листом Гамбии.
+const pagePart = async (zip, page) => {
+  const pres = xml(await zip.file('ppt/presentation.xml').async('string'));
+  const rels = xml(await zip.file('ppt/_rels/presentation.xml.rels').async('string'));
+  const rId = pres.getElementsByTagNameNS(P, 'sldId')[page - 1].getAttributeNS(R, 'id');
+  const target = Array.from(rels.getElementsByTagName('Relationship'))
+    .find((node) => node.getAttribute('Id') === rId)
+    .getAttribute('Target');
+  const slide = `ppt/${target}`;
+  return { slide, rels: slide.replace('slides/', 'slides/_rels/').concat('.rels') };
+};
 
 const points = (series) => {
   // кэш значений ищем внутри c:val: у графика роста ВВП категории-годы
@@ -793,9 +807,10 @@ test('replaces the infrastructure map and drops the template crop', async () => 
     '/sheet/template.pptx'
   );
   const zip = await JSZip.loadAsync(await blobToArrayBuffer(blob));
-  const slide = xml(await zip.file('ppt/slides/slide2.xml').async('string'));
+  const page2 = await pagePart(zip, 2);
+  const slide = xml(await zip.file(page2.slide).async('string'));
   const rels = xml(
-    await zip.file('ppt/slides/_rels/slide2.xml.rels').async('string')
+    await zip.file(page2.rels).async('string')
   );
 
   const picture = Array.from(slide.getElementsByTagNameNS(P, 'pic'))
@@ -827,7 +842,7 @@ test('moves the parked islands block into place for an island country', async ()
   ));
   const blob = await exportSheet(capeVerde, '/sheet/template.pptx');
   const zip = await JSZip.loadAsync(await blobToArrayBuffer(blob));
-  const slide = xml(await zip.file('ppt/slides/slide2.xml').async('string'));
+  const slide = xml(await zip.file((await pagePart(zip, 2)).slide).async('string'));
 
   const byName = (tag, name) => Array.from(slide.getElementsByTagNameNS(P, tag))
     .find((node) => node.getElementsByTagNameNS(P, 'cNvPr')[0]
@@ -871,4 +886,179 @@ test('moves the parked islands block into place for an island country', async ()
     expect(Math.abs(x - box[0])).toBeLessThan(1);
     expect(Math.abs(y - box[1])).toBeLessThan(1);
   });
+});
+
+// Альтернативы общему примечанию под бубликом туризма (TOURISM_NOTE_ALTERNATIVES
+// в import_gdp.py): страна, её фигура и кусок её источника.
+const TOURISM_NOTE_ALTERNATIVES = [
+  ['GAB', 'tourism_note_gabon', 'институт статистики Габона'],
+  ['BDI', 'tourism_note_burundi', 'ЮНВТО'],
+];
+
+// Второй слайд выгрузки страны.
+const tourismSlide = async (country) => {
+  const source = fs.readFileSync(path.join(process.cwd(), 'public', 'sheet', 'template.pptx'));
+  global.fetch = jest.fn(async () => ({
+    ok: true,
+    arrayBuffer: async () => Uint8Array.from(source),
+  }));
+  const blob = await exportSheet(country, '/sheet/template.pptx');
+  const zip = await JSZip.loadAsync(await blobToArrayBuffer(blob));
+  return xml(await zip.file((await pagePart(zip, 2)).slide).async('string'));
+};
+
+// Фигура слайда по имени из Области выделения; снятой с листа — нет.
+const shapeNamed = (slide, name) => Array.from(slide.getElementsByTagNameNS(P, 'sp'))
+  .find((node) => node.getElementsByTagNameNS(P, 'cNvPr')[0]
+    ?.getAttribute('name') === name);
+
+// Левый верхний угол фигуры на листе, в px — как считает PowerPoint:
+// off фигуры переносится через каждую группу (off + (x − chOff) × ext/chExt).
+const absoluteOff = (shape) => {
+  const attr = (node, tag, field) => Number(node.getElementsByTagNameNS(A, tag)[0].getAttribute(field));
+  const own = shape.getElementsByTagNameNS(A, 'off')[0];
+  let x = Number(own.getAttribute('x'));
+  let y = Number(own.getAttribute('y'));
+  for (let up = shape.parentNode; up; up = up.parentNode) {
+    if (up.localName !== 'grpSp') continue;
+    const xfrm = Array.from(up.childNodes).find((node) => node.localName === 'grpSpPr')
+      .getElementsByTagNameNS(A, 'xfrm')[0];
+    x = attr(xfrm, 'off', 'x') + (x - attr(xfrm, 'chOff', 'x')) * (attr(xfrm, 'ext', 'cx') / attr(xfrm, 'chExt', 'cx'));
+    y = attr(xfrm, 'off', 'y') + (y - attr(xfrm, 'chOff', 'y')) * (attr(xfrm, 'ext', 'cy') / attr(xfrm, 'chExt', 'cy'));
+  }
+  return [x / EMU_PER_PX, y / EMU_PER_PX];
+};
+
+test.each(TOURISM_NOTE_ALTERNATIVES)(
+  'puts the %s tourism note in place of the common one',
+  async (code, name, source) => {
+    // Своё примечание (годы разбивки и источники) встаёт на место общего,
+    // общее и чужие альтернативы сняты. Альтернатива лежит вне групп,
+    // поэтому её off — уже координаты листа.
+    const country = JSON.parse(fs.readFileSync(
+      path.join(process.cwd(), 'src', 'data', 'countries', `${code}.json`)
+    ));
+    const slide = await tourismSlide(country);
+    expect(shapeNamed(slide, 'tourism_note')).toBeUndefined();
+    TOURISM_NOTE_ALTERNATIVES
+      .filter(([other]) => other !== code)
+      .forEach(([, otherName]) => expect(shapeNamed(slide, otherName)).toBeUndefined());
+    const note = shapeNamed(slide, name);
+    expect(note).toBeDefined();
+    expect(shapeText(slide, name)).toContain(source);
+    const [x, y] = layout.sheets
+      .flatMap((sheet) => sheet.elements)
+      .find((element) => element.id === 'p2-tourism_note').box;
+    const off = note.getElementsByTagNameNS(A, 'off')[0];
+    expect(Math.abs(Number(off.getAttribute('x')) / EMU_PER_PX - x)).toBeLessThan(1);
+    expect(Math.abs(Number(off.getAttribute('y')) / EMU_PER_PX - y)).toBeLessThan(1);
+  },
+);
+
+test('keeps the common tourism note for other countries', async () => {
+  // Кения: общее примечание с текстом шаблона, запаркованные альтернативы сняты
+  const slide = await tourismSlide(kenya);
+  TOURISM_NOTE_ALTERNATIVES.forEach(([, name]) => expect(shapeNamed(slide, name)).toBeUndefined());
+  expect(shapeText(slide, 'tourism_note')).toContain('включают отдых');
+  // и альтернатива всему блоку у чужой страны снята
+  expect(shapeNamed(slide, 'tourism_alt_info_liberia')).toBeUndefined();
+});
+
+// Выгрузка страны целиком: пакет и имена фигур каждой страницы.
+const exportPages = async (country) => {
+  const source = fs.readFileSync(path.join(process.cwd(), 'public', 'sheet', 'template.pptx'));
+  global.fetch = jest.fn(async () => ({
+    ok: true,
+    arrayBuffer: async () => Uint8Array.from(source),
+  }));
+  const blob = await exportSheet(country, '/sheet/template.pptx');
+  const zip = await JSZip.loadAsync(await blobToArrayBuffer(blob));
+  const pres = xml(await zip.file('ppt/presentation.xml').async('string'));
+  const pages = [];
+  for (let page = 1; page <= pres.getElementsByTagNameNS(P, 'sldId').length; page += 1) {
+    // eslint-disable-next-line no-await-in-loop
+    const part = await pagePart(zip, page);
+    // eslint-disable-next-line no-await-in-loop
+    const slide = xml(await zip.file(part.slide).async('string'));
+    const names = new Set(Array.from(slide.getElementsByTagNameNS(P, 'cNvPr'))
+      .map((node) => node.getAttribute('name')));
+    pages.push({ part, slide, names });
+  }
+  return { zip, pages };
+};
+
+test('exports the own sheet 1 of a country in place of the common one', async () => {
+  const gambia = JSON.parse(fs.readFileSync(
+    path.join(process.cwd(), 'src', 'data', 'countries', 'GMB.json')
+  ));
+  const { zip, pages } = await exportPages(gambia);
+  expect(pages).toHaveLength(3);
+
+  // лист 1 — слайд Гамбии: переводы вместо графика ресурсов, метки нет
+  const [{ part, slide, names }] = pages;
+  expect(names.has('rem_chart')).toBe(true);
+  expect(names.has('top_com_chart')).toBe(false);
+  expect(names.has('sheet1_GMB')).toBe(false);
+  expect(shapeText(slide, 'rem_title')).toBe(gambia.text['p1-rem_title'][0].join(''));
+  expect(pages[1].names.has('tourism')).toBe(true);
+
+  // круговая переводов — страны и доли Гамбии из данных
+  const rels = xml(await zip.file(part.rels).async('string'));
+  const frame = Array.from(slide.getElementsByTagNameNS(P, 'graphicFrame'))
+    .find((node) => node.getElementsByTagNameNS(P, 'cNvPr')[0]
+      ?.getAttribute('name') === 'rem_chart');
+  const rId = frame.getElementsByTagNameNS(C, 'chart')[0].getAttributeNS(R, 'id');
+  const target = Array.from(rels.getElementsByTagName('Relationship'))
+    .find((node) => node.getAttribute('Id') === rId)
+    .getAttribute('Target')
+    .replace('../', 'ppt/');
+  const chart = xml(await zip.file(target).async('string'));
+  const cached = (tag) => Array.from(chart.getElementsByTagNameNS(C, tag)[0]
+    .getElementsByTagNameNS(C, 'v')).map((node) => node.textContent);
+  expect(cached('cat')).toEqual(gambia.charts['p1-rem_chart'].categories);
+  expect(cached('val').map(Number)).toEqual(gambia.charts['p1-rem_chart'].series[0].values);
+
+  // Источник инвесторов привязан к источнику ресурсов (ALIGN_TOP_TO), а на
+  // листе Гамбии ресурсов нет: подпись остаётся у своего блока, как в вебе,
+  // а не уезжает к ориентиру общего листа.
+  const [, y] = absoluteOff(shapeNamed(slide, 'investors_source'));
+  const expected = layout.sheet1Variants.GMB.elements
+    .find((element) => element.id === 'p1-investors_source').box[1];
+  expect(Math.abs(y - expected)).toBeLessThan(1);
+});
+
+test('keeps the common sheet 1 for a country without its own', async () => {
+  const { pages } = await exportPages(kenya);
+  expect(pages).toHaveLength(3);
+  expect(pages[0].names.has('top_com_chart')).toBe(true);
+  expect(pages[0].names.has('rem_chart')).toBe(false);
+  expect(pages[1].names.has('tourism')).toBe(true);
+});
+
+test('puts the Liberia tourism block in place of the common one', async () => {
+  const liberia = JSON.parse(fs.readFileSync(
+    path.join(process.cwd(), 'src', 'data', 'countries', 'LBR.json')
+  ));
+  const { pages } = await exportPages(liberia);
+  const { slide, names } = pages[1];
+
+  // родной блок снят целиком — и плитки КПЭ во вложенных группах тоже
+  ['tourism_title', 'inbound_arrivals_title', 'tourism_info', 'tourism_note',
+    'inbound_arrivals_chart', 'total_visitors_mln', 'tour_dir_gdp', 'tour_dir_empl']
+    .forEach((name) => expect(names.has(name)).toBe(false));
+
+  // Альтернатива запаркована за краем листа переносом группы и встаёт
+  // на место блока по рамкам из данных страны (их пишет import_gdp.py).
+  ['tourism_alt_title_liberia', 'inbound_arrivals_title_alt_liberia', 'tourism_alt_info_liberia']
+    .forEach((name) => {
+      const box = liberia.boxes[`p2-${name}`];
+      const [x, y] = absoluteOff(shapeNamed(slide, name));
+      expect(Math.abs(x - box[0])).toBeLessThan(1);
+      expect(Math.abs(y - box[1])).toBeLessThan(1);
+    });
+  expect(shapeText(slide, 'inbound_arrivals_title_alt_liberia'))
+    .toBe('Туризм в Либерии находится на начальной стадии');
+  // ссылки авторского текста остаются на своих словах
+  expect(shapeNamed(slide, 'tourism_alt_info_liberia')
+    .getElementsByTagNameNS(A, 'hlinkClick').length).toBeGreaterThan(0);
 });

@@ -1,6 +1,7 @@
 import React, { useMemo } from 'react';
 import { useSheet } from '../../contexts/SheetContext';
 import layout from '../../data/sheet/layout.json';
+import { sheetOf } from '../../utils/content';
 import './Editor.css';
 
 // Панель правки текста выбранного блока.
@@ -9,8 +10,9 @@ import './Editor.css';
 // поэтому границы прогонов сохраняются: иначе при выгрузке в PPTX потерялись
 // бы жирные и подчёркнутые куски внутри абзаца.
 
-const findElement = (page, id) => {
-  const sheet = layout.sheets.find((item) => item.index === page);
+// лист тот же, что рисуется: у страны со своим листом 1 — её слайд
+const findElement = (page, country, id) => {
+  const sheet = sheetOf(layout, page, country);
   return sheet?.elements.find((element) => element.id === id) || null;
 };
 
@@ -22,12 +24,12 @@ const marksOf = (run) => [
 
 const Editor = () => {
   const {
-    page, selectedId, setSelectedId, content, edits, updateText, resetElement,
+    page, country, selectedId, setSelectedId, content, edits, updateText, resetElement,
   } = useSheet();
 
   const element = useMemo(
-    () => (selectedId ? findElement(page, selectedId) : null),
-    [page, selectedId]
+    () => (selectedId ? findElement(page, country, selectedId) : null),
+    [page, country, selectedId]
   );
 
   if (!element) {

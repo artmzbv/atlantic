@@ -1,7 +1,9 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import SheetElement from '../SheetElement/SheetElement';
 import { useSheet } from '../../contexts/SheetContext';
-import { applyContent, blankElement, hasContentFor } from '../../utils/content';
+import {
+  applyContent, blankElement, hasContentFor, sheetOf,
+} from '../../utils/content';
 import { columnTop, rankColumnRight, textLines } from '../../utils/sheetChart';
 import {
   RESOURCE_CHART_ID,
@@ -308,13 +310,8 @@ const Sheet = ({ page, children }) => {
   }, []);
 
   // Лист 3 у каждой страны — свой вариант раскладки (по числу карточек
-  // проектов, выбирает импорт); остальные листы одни на всех.
-  const sheetFor = (target) => (
-    target === 3 && layout.sheet3Variants
-      ? layout.sheet3Variants[String(country.sheet3)]
-        || layout.sheets.find((item) => item.index === 3)
-      : layout.sheets.find((item) => item.index === target)
-  );
+  // проектов, выбирает импорт), лист 1 — свой слайд страны, если он есть.
+  const sheetFor = (target) => sheetOf(layout, target, country);
 
   // Фон листа задан заливкой слайда: у первой страницы он светлее второй.
   const background = sheetFor(page)?.bg || '#FFFFFF';

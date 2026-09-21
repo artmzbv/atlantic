@@ -668,7 +668,9 @@ TOURISM_COUNT = 5
 TOURISM_GENITIVE = {
     'Алжир': 'Алжира',
     'Ангола': 'Анголы',
+    'Африка': 'Африки',
     'Бельгия': 'Бельгии',
+    'Ближний Восток': 'Ближнего Востока',
     'Бразилия': 'Бразилии',
     'Великобритания': 'Великобритании',
     'Германия': 'Германии',
@@ -729,14 +731,19 @@ TOURISM_NAME = 'inbound_arrivals_country_{number}'
 
 # Примечание и источник под бубликом: в шаблоне это авторский текст
 # Мадагаскара, поэтому у остальных стран блок пустел и белым пятном
-# перекрывал подпись нижнего сектора.
-TOURISM_NOTE = {
-    'p2-tourism_note': [
-        ['Прим: Въездные туристические прибытия, включая отдых, посещение '
-         'родственников, шопинг и деловые поездки, но исключая трудовую '
-         'миграцию.'],
-        ['Источник:', ' World Travel & Tourism Council '],
-    ],
+# перекрывал подпись нижнего сектора. Текст берётся из шаблона: правка
+# формулировки у автора доходит до всех стран с ближайшим импортом.
+TOURISM_NOTE_ID = 'p2-tourism_note'
+
+
+# Альтернативы общему примечанию: у Габона и Бурунди свои годы разбивки
+# по странам прибытия и свои источники. Автор рисует такое примечание
+# в шаблоне отдельной фигурой и паркует за правым краем листа, как ports_alt.
+# У своей страны альтернатива встаёт на место общего примечания, общее
+# снимается; у остальных стран альтернатива снимается целиком.
+TOURISM_NOTE_ALTERNATIVES = {
+    'GAB': 'p2-tourism_note_gabon',
+    'BDI': 'p2-tourism_note_burundi',
 }
 
 
@@ -1319,6 +1326,71 @@ def build_rails_alt(record):
         text[ident] = _pad_paragraphs(ident, [[value or '']])
 
     hidden = [ident for ident, _, _ in RAILS_ELEMENTS] + list(RAILS_EXTRA_IDS)
+    return text, boxes, hidden
+
+
+def _block_elements(group):
+    """Элементы блока-группы вместе с вложенными именованными группами.
+
+    Фигура помнит только ближайшую именованную группу, а плитки КПЭ
+    «Туризма» лежат в своих группах внутри блока; вложенность групп
+    extract_layout.py пишет в groupParents листа."""
+    with open(LAYOUT, encoding='utf-8') as f:
+        layout = json.load(f)
+    out = []
+    for sheet in layout['sheets']:
+        parents = sheet.get('groupParents') or {}
+
+        def inside(name):
+            while name:
+                if name == group:
+                    return True
+                name = parents.get(name)
+            return False
+
+        out += [(el['id'], el['box'], el.get('kind'))
+                for el in sheet.get('elements', []) if inside(el.get('group'))]
+    return out
+
+
+# Альтернатива блоку «Туризм» у отдельных стран: у Либерии вместо бублика
+# и плиток — авторский текст о туризме страны. Обе части нарисованы в шаблоне
+# именованными группами: «tourism» — родной блок (с группами плиток внутри),
+# «tourism_alt_<страна>» — альтернатива, запаркованная за краем листа. У своей
+# страны родной блок прячется целиком, альтернатива встаёт на его место
+# (по верхне-левым углам блоков); у остальных стран прячется альтернатива.
+TOURISM_GROUP = 'tourism'
+TOURISM_ALT_GROUPS = {
+    'LBR': 'tourism_alt_liberia',
+}
+TOURISM_ELEMENTS = _block_elements(TOURISM_GROUP)
+TOURISM_ALT_ELEMENTS = {
+    code: _block_elements(group) for code, group in TOURISM_ALT_GROUPS.items()
+}
+
+
+def build_tourism_alt(code):
+    """Выбор блока «Туризм»: родной или альтернатива страны.
+
+    Возвращает (тексты, рамки, скрытые блоки). Тексты альтернативы —
+    авторские из шаблона, прогонами: ссылки остаются на своих словах."""
+    text, boxes = {}, {}
+    hidden = [ident for other, elements in TOURISM_ALT_ELEMENTS.items()
+              if other != code for ident, _, _ in elements]
+    own = TOURISM_ALT_ELEMENTS.get(code)
+    if not own or not TOURISM_ELEMENTS:
+        return text, boxes, hidden
+
+    dx = min(box[0] for _, box, _ in TOURISM_ELEMENTS) \
+        - min(box[0] for _, box, _ in own)
+    dy = min(box[1] for _, box, _ in TOURISM_ELEMENTS) \
+        - min(box[1] for _, box, _ in own)
+    for ident, box, _ in own:
+        boxes[ident] = [box[0] + dx, box[1] + dy, box[2], box[3]]
+        paragraphs = template_text(ident)
+        if paragraphs:
+            text[ident] = paragraphs
+    hidden += [ident for ident, _, _ in TOURISM_ELEMENTS]
     return text, boxes, hidden
 
 
@@ -2236,6 +2308,126 @@ def build_tourism_total(record):
     return {TOURISM_TOTAL_ID: [['Всего'], [number], [unit]]}
 
 
+def build_tourism_note(code, has_tourism):
+    """Примечание под бубликом: общее или альтернатива своей страны.
+
+    Возвращает (тексты, рамки, скрытые блоки). Без разбивки по странам
+    прибытия примечания нет ни в каком виде. Оба примечания берут авторский
+    текст из шаблона; альтернатива встаёт на место общего (по верхне-левому
+    углу). Чужие альтернативы снимаются всегда: они запаркованы за краем
+    листа, и выгрузка унесла бы их за край слайда."""
+    own = TOURISM_NOTE_ALTERNATIVES.get(code) if has_tourism else None
+    own_box = element_box(own) if own else None
+    note_box = element_box(TOURISM_NOTE_ID)
+    if own_box is None or note_box is None:
+        # альтернативы нет в шаблоне — у страны общее примечание
+        own = None
+    hidden = [ident for ident in TOURISM_NOTE_ALTERNATIVES.values()
+              if ident != own]
+    if not has_tourism:
+        return {}, {}, hidden
+    if own is None:
+        note = template_text(TOURISM_NOTE_ID)
+        return ({TOURISM_NOTE_ID: note} if note else {}), {}, hidden
+    return (
+        {own: template_text(own)},
+        {own: [note_box[0], note_box[1], own_box[2], own_box[3]]},
+        hidden + [TOURISM_NOTE_ID],
+    )
+
+
+def _sheet1_variants():
+    """Свои листы 1 стран: код → объекты слайда по id, и id общего листа 1."""
+    with open(LAYOUT, encoding='utf-8') as f:
+        layout = json.load(f)
+    variants = {
+        code: {el['id']: el for el in sheet['elements']}
+        for code, sheet in (layout.get('sheet1Variants') or {}).items()
+    }
+    return variants, {el['id'] for el in layout['sheets'][0]['elements']}
+
+
+SHEET1_VARIANTS, SHEET1_IDS = _sheet1_variants()
+
+
+# Блок «Денежные переводы» живёт только на своём листе 1 страны: круговая
+# по странам-источникам (rem_coun_N — страна, rem_value_N — доля в %),
+# заголовок из rem_value (% ВВП) и rem_year, подпись над диаграммой —
+# авторская из шаблона (год разбивки в данных не хранится).
+REM_CHART_ID = 'p1-rem_chart'
+REM_TITLE_ID = 'p1-rem_title'
+REM_INFO_ID = 'p1-rem_info'
+REM_OTHERS = 'Прочие'
+# Хвост заголовка: у страны с наибольшими переводами в Африке — как у автора.
+# Формулировок для уровней rem_level пока нет: хвост не пишется, а импорт
+# перечисляет такие уровни в отчёте.
+REM_TOP_PHRASE = 'больше всего в Африке'
+REM_LEVEL_PHRASES = {}
+REM_UNKNOWN_LEVELS = set()
+
+
+def build_rem_chart(record):
+    """Круговая «Денежные переводы по странам-источникам».
+
+    Пары в табличном порядке: цвета точек закреплены в шаблоне за позициями,
+    как у туризма. «Прочие» берутся из таблицы, а без них добираются до 100%.
+    Доли нормируются к единице (формат подписей в шаблоне — 0%)."""
+    slices = []
+    number = 1
+    while f'rem_coun_{number}' in record:
+        name = record.get(f'rem_coun_{number}')
+        share = record.get(f'rem_value_{number}')
+        number += 1
+        # «0», «-» и «—» — пустая пара, как у карточек проектов
+        if is_missing(name) or str(name).strip() in ('0', '-', '—'):
+            continue
+        try:
+            share = float(share)
+        except (TypeError, ValueError):
+            continue
+        if share > 0:
+            slices.append((str(name).strip(), share))
+    if not slices:
+        return None
+
+    total = sum(share for _, share in slices)
+    if all(name != REM_OTHERS for name, _ in slices) and total < 99.95:
+        slices.append((REM_OTHERS, 100 - total))
+        total = 100.0
+    return {
+        'categories': [name for name, _ in slices],
+        'series': [{
+            'values': [round(share / total, 6) for _, share in slices],
+        }],
+    }
+
+
+def build_rem_title(record, top_value):
+    """«Денежные переводы в {год} г. составили {X}% ВВП – …».
+
+    Два прогона, как в шаблоне: первый жирный. У страны с наибольшей долей
+    переводов в ВВП среди стран Африки хвост «больше всего в Африке»."""
+    raw, year = record.get('rem_value'), record.get('rem_year')
+    if is_missing(raw) or is_missing(year):
+        return {}
+    try:
+        value = float(raw)
+        year = int(float(year))
+    except (TypeError, ValueError):
+        return {}
+
+    tail = f'{format_header_value(value, PERCENT, "%")} ВВП'
+    if top_value is not None and value >= top_value:
+        tail += f' – {REM_TOP_PHRASE}'
+    else:
+        level = str(record.get('rem_level') or '').strip()
+        if REM_LEVEL_PHRASES.get(level):
+            tail += f' – {REM_LEVEL_PHRASES[level]}'
+        elif level:
+            REM_UNKNOWN_LEVELS.add(level)
+    return {REM_TITLE_ID: [[f'Денежные переводы в {year} г. составили ', tail]]}
+
+
 def build_treemap(record):
     """Одинаковая иерархия отраслей для каждой страны.
 
@@ -2273,8 +2465,19 @@ def template_axis_step(ident):
     return None
 
 
+# Свой лист 1 страны, которую сейчас собирает импорт (layout.sheet1Variants):
+# рамки и тексты шаблона для объектов листа 1 берутся с её слайда —
+# тексты подгоняются под её раскладку. Заполняет main() на время страны.
+VARIANT_ELEMENTS = {}
+
+
 def element_box(ident):
-    """Рамка блока из макета, в px листа."""
+    """Рамка блока из макета, в px листа.
+
+    У страны со своим листом 1 объекты листа 1 берутся только с её слайда."""
+    if VARIANT_ELEMENTS and ident.startswith('p1-'):
+        el = VARIANT_ELEMENTS.get(ident)
+        return el['box'] if el else None
     with open(LAYOUT, encoding='utf-8') as f:
         layout = json.load(f)
     for sheet in layout['sheets']:
@@ -3961,6 +4164,30 @@ def _pad_paragraphs(ident, paragraphs):
     return paragraphs
 
 
+# Кегль списка инвестпроектов: тексты по странам расходятся вдвое, а рамка
+# одна. Пока текст влезает — шаблонный INVEST_PROJECTS_FONT, иначе меньше,
+# по площадной модели, как у описания энергосектора. Плотность снята
+# с браузерной вёрстки всех 54 стран (21.09.2026: 0,64–0,78 при кегле 9 px,
+# до 0,82 на подобранном мельче — там перенос строк съедает больше места)
+# и взята с запасом — список не должен вылезать из рамки.
+INVEST_PROJECTS_DENSITY = 0.86
+INVEST_PROJECTS_MIN = 6.67   # 5 pt — мельче список нечитаем
+
+
+def invest_projects_font_size(lines, box):
+    """Кегль списка инвестпроектов под рамку блока.
+
+    Пустые абзацы, которыми список добивается до шаблонного числа, тоже
+    занимают строку — считаются вместе с остальными."""
+    _, _, width, height = box
+    paragraphs = max(len(lines), _template_paragraph_count(INVEST_PROJECTS_ID))
+    length = sum(len(line) for line in lines) + paragraphs * TEXT_TAIL
+    size = math.sqrt(
+        (width - 19.2) * (height - 2) / (INVEST_PROJECTS_DENSITY * length)
+    )
+    return round(min(INVEST_PROJECTS_FONT, max(INVEST_PROJECTS_MIN, size)), 2)
+
+
 def build_invest_projects(record, box):
     """Список инвестпроектов страны в блоке «Ресурсы»."""
     items = []
@@ -3977,7 +4204,10 @@ def build_invest_projects(record, box):
     # стиль прогонов задаётся явно: в шаблоне ссылки расставлены руками
     # по разным словам, и их подчёркивание наследовалось бы текстом
     plain = {'u': False, 'color': '#000000'}
-    size = INVEST_PROJECTS_FONT
+    size = invest_projects_font_size(
+        [part.strip() for value, _ in items for part in value.split('\n') if part.strip()],
+        box,
+    )
     paragraphs = []
     for value, href in items:
         # перенос строки внутри ячейки — отдельный абзац; ссылка ставится
@@ -4142,17 +4372,22 @@ def template_text(ident):
     Нужен для подписей, одинаковых у всех стран: в шаблоне они авторские,
     поэтому без явной подстановки блок у остальных стран пустеет.
     """
+    def runs_of(el):
+        paragraphs = ((el.get('text') or {}).get('paragraphs') or [])
+        return [
+            [run.get('t', '') for run in paragraph.get('runs') or []]
+            for paragraph in paragraphs
+        ] or None
+
+    if VARIANT_ELEMENTS and ident.startswith('p1-'):
+        el = VARIANT_ELEMENTS.get(ident)
+        return runs_of(el) if el else None
     with open(LAYOUT, encoding='utf-8') as f:
         layout = json.load(f)
     for sheet in layout['sheets']:
         for el in sheet['elements']:
-            if el['id'] != ident:
-                continue
-            paragraphs = ((el.get('text') or {}).get('paragraphs') or [])
-            return [
-                [run.get('t', '') for run in paragraph.get('runs') or []]
-                for paragraph in paragraphs
-            ] or None
+            if el['id'] == ident:
+                return runs_of(el)
     return None
 
 
@@ -4340,6 +4575,14 @@ def main():
     }
     with open(LIST, encoding='utf-8') as f:
         countries = json.load(f)
+    # наибольшая доля переводов в ВВП среди стран Африки — для заголовка
+    rem_values = []
+    for record in table.values():
+        try:
+            rem_values.append(float(record.get('rem_value')))
+        except (TypeError, ValueError):
+            pass
+    rem_top = max(rem_values) if rem_values else None
 
     wanted = set(args.only.split(',')) if args.only else None
     written, skipped = [], []
@@ -4356,6 +4599,15 @@ def main():
 
         if wanted and country['code'] not in wanted:
             continue
+
+        # свой лист 1 страны (слайд с меткой sheet1_<ISO>): рамки и тексты
+        # шаблона для листа 1 берутся с него, тексты подгоняются под него
+        variant = SHEET1_VARIANTS.get(country['code'])
+        VARIANT_ELEMENTS.clear()
+        VARIANT_ELEMENTS.update(variant or {})
+        country_energy_box = element_box(ENERGY_TEXT_ID) or energy_box
+        country_invest_box = element_box(INVEST_PROJECTS_ID) \
+            or invest_projects_box
 
         gdp_chart = build_gdp_chart(record, country['name']) if record else None
         # Иерархия одинакова у всех стран, даже если источнику пока нечего
@@ -4445,7 +4697,7 @@ def main():
             record or {}, country['code'], ru_projects_box
         ))
         # лист 1: «Ключевые инвестпроекты» в блоке «Ресурсы» из inv_pr_N
-        text.update(build_invest_projects(record or {}, invest_projects_box))
+        text.update(build_invest_projects(record or {}, country_invest_box))
         # лист 2: комментарии под графиками еды и воды
         text.update(build_food_comments(
             record or {}, food_comment_box, water_comment_box
@@ -4479,7 +4731,7 @@ def main():
             | set(ports_alt_hidden) | set(rails_alt_hidden)
             | set(res_comment_hidden)
         )
-        text.update(build_energy_text(record or {}, energy_box))
+        text.update(build_energy_text(record or {}, country_energy_box))
         # след бывшей энергетической колонки: её id теперь носит подпись
         # «Источник: FAO» в сельском хозяйстве, пустота из старых импортов
         # затирала бы её
@@ -4540,13 +4792,56 @@ def main():
             charts.pop(INVESTORS_CHART_ID, None)
 
         tourism = build_tourism(record or {})
-        for ident in TOURISM_NOTE:
+        # следы прежних прогонов (текст и сдвинутая рамка альтернативы)
+        # вычищаются, как у ports_alt: примечание собирается с нуля
+        for ident in (TOURISM_NOTE_ID, *TOURISM_NOTE_ALTERNATIVES.values()):
             text.pop(ident, None)
+            content.setdefault('boxes', {}).pop(ident, None)
         text.pop(TOURISM_TOTAL_ID, None)
         text.pop(TOURISM_TITLE_ID, None)
+        note_text, note_boxes, note_hidden = build_tourism_note(
+            country['code'], bool(tourism)
+        )
+        text.update(note_text)
+        content['boxes'].update(note_boxes)
+        # список скрытых блоков уже собран выше с нуля — дополняется
+        content['hidden'] = sorted(set(content['hidden']) | set(note_hidden))
+
+        # Туризм целиком: родной блок или альтернатива страны (у Либерии —
+        # текст вместо бублика и плиток). Следы прежних прогонов вычищаются.
+        for elements in TOURISM_ALT_ELEMENTS.values():
+            for ident, _, _ in elements:
+                text.pop(ident, None)
+                content.setdefault('boxes', {}).pop(ident, None)
+        alt_text, alt_boxes, alt_hidden = build_tourism_alt(country['code'])
+        text.update(alt_text)
+        content['boxes'].update(alt_boxes)
+        content['hidden'] = sorted(set(content['hidden']) | set(alt_hidden))
+
+        # Денежные переводы — только на своём листе 1 страны с этим блоком.
+        # Следы прежних прогонов вычищаются: блок собирается с нуля.
+        for ident in (REM_TITLE_ID, REM_INFO_ID):
+            text.pop(ident, None)
+        charts.pop(REM_CHART_ID, None)
+        if REM_CHART_ID in VARIANT_ELEMENTS:
+            rem_chart = build_rem_chart(record or {})
+            # без данных диаграмма снимается явно: цифры шаблона — чужие
+            charts[REM_CHART_ID] = rem_chart
+            if rem_chart:
+                text.update(build_rem_title(record or {}, rem_top))
+                rem_info = template_text(REM_INFO_ID)
+                if rem_info:
+                    text[REM_INFO_ID] = rem_info
+        # фигуры общего листа 1, которых нет на своём листе страны, ей не
+        # применимы: снимаются и не считаются дырами в заполненности.
+        # Метка sheet1_<ISO> лежит на слайде за краем — в выгрузку не идёт.
+        if variant:
+            content['hidden'] = sorted(
+                set(content['hidden']) | (SHEET1_IDS - set(variant))
+                | {f'p1-sheet1_{country["code"]}'}
+            )
         if tourism:
             charts[TOURISM_CHART_ID] = tourism
-            text.update(TOURISM_NOTE)
             text.update(build_tourism_title(record or {}) or {})
         else:
             charts.pop(TOURISM_CHART_ID, None)
@@ -4674,6 +4969,10 @@ def main():
     if AGRO_UNKNOWN_CROPS:
         print('  культуры без перевода (пополните AGRO_CROP_NAMES):',
               ', '.join(sorted(AGRO_UNKNOWN_CROPS)))
+    if REM_UNKNOWN_LEVELS:
+        print('  уровни переводов без формулировки заголовка '
+              '(пополните REM_LEVEL_PHRASES):',
+              ', '.join(sorted(REM_UNKNOWN_LEVELS)))
     if TRADE_UNKNOWN_GROUPS:
         print('  товарные группы без полного названия '
               '(пополните TRADE_GROUP_NAMES):',

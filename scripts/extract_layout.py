@@ -77,6 +77,9 @@ FRAME_IDS = {
     # полупрозрачная плашка прогнозных лет (2026–2031) поверх графика
     # «Темпы роста ВВП» — одинакова у всех стран
     'p1-gdp_rect',
+    # источник под графиком «Темпы роста ВВП» («Источники: Африканский банк
+    # развития, МВФ», 41 знак) — одинаков у всех стран
+    'p1-gdp_source',
     # заголовок листа «Сотрудничество с Россией» — у всех стран один
     'p3-TextBox 3',
     # легенда карты «Логистика и инфраструктура»: образцы линий ж/д
@@ -1076,8 +1079,14 @@ def walk(nodes, slide, ctx, tf=None, prefix='', group=None):
             # именованная автором группа помечает свои фигуры: так импорт
             # двигает и прячет альтернативный блок целиком
             group_name = name_of(node)
+            named = _named(group_name)
+            # фигура помнит только ближайшую именованную группу, поэтому
+            # вложенность пишется отдельно: блок «Туризм» снимается вместе
+            # с группами плиток внутри него
+            if named and group and 'group_parents' in ctx:
+                ctx['group_parents'][group_name] = group
             out += walk(children, slide, ctx, combined, prefix,
-                        group_name if _named(group_name) else group)
+                        group_name if named else group)
             continue
 
         if tag not in ('sp', 'pic', 'cxnSp', 'graphicFrame'):
@@ -1285,6 +1294,49 @@ def is_structural(el, ctx):
     return False
 
 
+# Метка своего листа 1 страны: фигура sheet1_<ISO> (например, sheet1_GMB)
+# за краем слайда-копии листа 1.
+SHEET1_MARKER = re.compile(r'^sheet1_([A-Z]{3})$')
+
+
+def sheet1_marker(slide):
+    """Код страны из метки своего листа 1 или None."""
+    for nv in slide.shapes._spTree.iter(f'{{{P}}}cNvPr'):
+        match = SHEET1_MARKER.match(nv.get('name') or '')
+        if match:
+            return match.group(1)
+    return None
+
+
+def report_sheet1_variant(code, number, base, variant):
+    """Расхождения своего листа 1 страны с общим листом 1.
+
+    Правки листа 1 в шаблоне приходится повторять на копии страны: отчёт
+    показывает, каких фигур общего листа на копии нет, какие добавлены
+    и у каких одноимённых фигур другая группа — признак того, что дубли
+    имён легли в другом порядке и контент попадёт не в ту фигуру."""
+    base_by_id = {el['id']: el for el in base}
+    variant_by_id = {el['id']: el for el in variant}
+    missing = [ident for ident in base_by_id if ident not in variant_by_id]
+    added = [ident for ident in variant_by_id if ident not in base_by_id]
+    regrouped = [
+        ident for ident in variant_by_id
+        if ident in base_by_id
+        and base_by_id[ident].get('group') != variant_by_id[ident].get('group')
+    ]
+
+    def names(ids):
+        return ', '.join(ident.replace('p1-', '', 1) for ident in ids)
+
+    print(f'  лист 1 для {code}: слайд {number}, {len(variant)} объектов')
+    if missing:
+        print(f'    нет фигур общего листа ({len(missing)}): {names(missing)}')
+    if added:
+        print(f'    свои фигуры ({len(added)}): {names(added)}')
+    if regrouped:
+        print(f'    ВНИМАНИЕ: другая группа у одноимённых фигур: {names(regrouped)}')
+
+
 def main(path):
     os.makedirs(OUT_DATA, exist_ok=True)
     if os.path.isdir(OUT_IMG):
@@ -1308,26 +1360,40 @@ def main(path):
         'sheets': [],
     }
 
-    # Листы страны — первые три слайда; с третьего и далее в шаблоне живут
+    # Свой лист 1 страны — копия слайда 1 с меткой sheet1_<ISO>. Такие слайды
+    # стоят в шаблоне где угодно и в основную последовательность не входят:
+    # листы страны и варианты листа 3 — остальные слайды по порядку.
+    slides = list(prs.slides)
+    markers = {number: sheet1_marker(slide) for number, slide in enumerate(slides, 1)}
+    main_numbers = [number for number, code in markers.items() if not code]
+
+    # Листы страны — первые три основных слайда; с третьего и далее живут
     # варианты листа 3 (по слайду на каждое число карточек проектов).
-    for index, slide in enumerate(list(prs.slides)[:strip_slides.SHEET_SLIDES]):
+    for index, number in enumerate(main_numbers[:strip_slides.SHEET_SLIDES]):
+        slide = slides[number - 1]
         sp_tree = slide.shapes._spTree
         children = [c for c in sp_tree if c.tag.split('}')[1] not in ('nvGrpSpPr', 'grpSpPr')]
-        sheet['sheets'].append({
+        ctx['group_parents'] = {}
+        entry = {
             'index': index + 1,
+            # номер слайда в шаблоне: по нему выгрузки берут лист
+            'slide': number,
             'bg': background_of(slide, ctx['colors']),
             # префикс страницы: id объектов внутри слайда позиционные и совпадают
             'elements': walk(children, slide, ctx, prefix=f'p{index + 1}-'),
-        })
+        }
+        if ctx['group_parents']:
+            # вложенные именованные группы листа: группа → внешняя группа
+            entry['groupParents'] = ctx['group_parents']
+        sheet['sheets'].append(entry)
+    ctx.pop('group_parents', None)
 
-    # Варианты листа 3: слайды 3..N, ключ — число пар карточек на слайде.
+    # Варианты листа 3: основные слайды с третьего, ключ — число пар карточек.
     # Каждый вариант извлекается с префиксом p3- и своим счётчиком имён,
     # чтобы id пар совпадали между вариантами (p3-pr_1_title и т.д.).
     sheet['sheet3Variants'] = {}
-    for index, slide in enumerate(prs.slides):
-        number = index + 1
-        if number < strip_slides.SHEET_SLIDES:
-            continue
+    for number in main_numbers[strip_slides.SHEET_SLIDES - 1:]:
+        slide = slides[number - 1]
         variant_ctx = dict(ctx, ids={})
         sp_tree = slide.shapes._spTree
         children = [c for c in sp_tree if c.tag.split('}')[1] not in ('nvGrpSpPr', 'grpSpPr')]
@@ -1345,6 +1411,31 @@ def main(path):
             'elements': elements,
         }
     print('  вариантов листа 3:', sorted(map(int, sheet['sheet3Variants'])))
+
+    # Свои листы 1 стран: префикс p1- и свой счётчик имён, как у вариантов
+    # листа 3 — одноимённые фигуры получают те же id, что на общем листе 1,
+    # и контент страны ложится на них без изменений. Метка в макет не идёт.
+    sheet['sheet1Variants'] = {}
+    for number, code in markers.items():
+        if not code:
+            continue
+        if code in sheet['sheet1Variants']:
+            print(f'  ВНИМАНИЕ: два листа 1 для {code} — слайды '
+                  f'{sheet["sheet1Variants"][code]["slide"]} и {number}')
+        slide = slides[number - 1]
+        variant_ctx = dict(ctx, ids={}, group_parents={})
+        sp_tree = slide.shapes._spTree
+        children = [c for c in sp_tree if c.tag.split('}')[1] not in ('nvGrpSpPr', 'grpSpPr')]
+        elements = [el for el in walk(children, slide, variant_ctx, prefix='p1-')
+                    if not SHEET1_MARKER.match(el['name'] or '')]
+        sheet['sheet1Variants'][code] = {
+            'slide': number,
+            'bg': background_of(slide, ctx['colors']),
+            'elements': elements,
+            **({'groupParents': variant_ctx['group_parents']}
+               if variant_ctx['group_parents'] else {}),
+        }
+        report_sheet1_variant(code, number, sheet['sheets'][0]['elements'], elements)
 
     # шаблон кладём рядом с сайтом: из него браузер собирает выгрузку PPTX,
     # поэтому он обязан быть тем же файлом, из которого снят макет

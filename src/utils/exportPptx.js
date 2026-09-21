@@ -598,11 +598,16 @@ const setParagraphs = (txBody, paragraphs, onHyperlink) => {
   });
 };
 
+// Все объекты макета: общие листы и свои листы 1 стран.
+const ALL_ELEMENTS = [
+  ...layout.sheets.flatMap((sheet) => sheet.elements),
+  ...Object.values(layout.sheet1Variants || {}).flatMap((sheet) => sheet.elements),
+];
+
 // Каркас листа — рубрики, разделители, подвал. Размечен при разборе шаблона
 // (scripts/extract_layout.py), здесь только читаем флаг.
 const STRUCTURAL = new Set(
-  layout.sheets
-    .flatMap((sheet) => sheet.elements)
+  ALL_ELEMENTS
     .filter((element) => element.structural)
     .map((element) => element.id)
 );
@@ -612,8 +617,7 @@ const STRUCTURAL = new Set(
 // Определяем по макету: в XML у таких фигур есть пустой txBody, и по нему
 // их не отличить от текстового блока, который нужно оставить пустым.
 const DECORATION = new Set(
-  layout.sheets
-    .flatMap((sheet) => sheet.elements)
+  ALL_ELEMENTS
     .filter((element) => !element.structural && !element.text?.paragraphs?.length
       && element.kind !== 'chart' && element.kind !== 'image')
     .map((element) => element.id)
@@ -2213,13 +2217,26 @@ const walk = (nodes, prefix, seen, content, onChart, onImage, onHyperlink,
   });
 };
 
+// Свой лист 1 выгружаемой страны (layout.sheet1Variants): пока идёт её
+// выгрузка, объекты листа 1 берутся с её слайда — подгонка (места, выноски,
+// итоги) считает от её раскладки, а не от общего листа 1.
+let variantElements = null;
+
+// Объект макета по id. Пока выгружается страна со своим листом 1, объекты
+// листа 1 берутся только с её слайда: фигуры общего листа, которых у неё
+// нет, не годятся в ориентиры (иначе подпись уехала бы к чужому блоку).
+const layoutElement = (id) => {
+  if (variantElements && id.startsWith('p1-')) return variantElements.get(id) || null;
+  return layout.sheets
+    .flatMap((sheet) => sheet.elements)
+    .find((element) => element.id === id) || null;
+};
+
 // Рамка объекта из макета: по ней считаются раскладка легенды
 // и позиции надписей мест в блоке «Ресурсы».
-const elementBox = (id) => layout.sheets
-  .flatMap((sheet) => sheet.elements)
-  .find((element) => element.id === id)?.box || null;
+const elementBox = (id) => layoutElement(id)?.box || null;
 
-const RESOURCE_CHART_BOX = elementBox(RESOURCE_CHART_ID);
+const resourceChartBox = () => elementBox(RESOURCE_CHART_ID);
 
 // Формат и кегль подписей полос в блоке «Ресурсы»: у данных страны их нет,
 // а формат делений оси («5%») для оценки ширины «4,9%» не годится.
@@ -2237,24 +2254,21 @@ const RESOURCE_LABEL = (() => {
 })();
 
 // Ручная рамка области построения из макета (доли рамки графика).
-const chartPlot = (id) => layout.sheets
-  .flatMap((sheet) => sheet.elements)
-  .find((element) => element.id === id)?.chart?.plot || null;
+const chartPlot = (id) => layoutElement(id)?.chart?.plot || null;
 
-const chartAxis = (id) => layout.sheets
-  .flatMap((sheet) => sheet.elements)
-  .find((element) => element.id === id)?.chart?.axis || null;
+const chartAxis = (id) => layoutElement(id)?.chart?.axis || null;
 
 // Ставит надпись места напротив своей полосы: строки делят область
 // построения на равные полосы. Формула общая с веб-версией и fill_template.
 const alignResourceRank = (node, index, rows, chart) => {
-  if (!RESOURCE_CHART_BOX || !rows || index >= rows) return;
+  const chartBox = resourceChartBox();
+  if (!chartBox || !rows || index >= rows) return;
   const spPr = child(node, NS.p, 'spPr');
   const xfrm = spPr && child(spPr, NS.a, 'xfrm');
   const off = xfrm && child(xfrm, NS.a, 'off');
   const ext = xfrm && child(xfrm, NS.a, 'ext');
   if (!off || !ext) return;
-  const [, chartY, , chartH] = RESOURCE_CHART_BOX;
+  const [, chartY, , chartH] = chartBox;
   const band = (chartH - RESOURCE_PLOT.top - RESOURCE_PLOT.bottom) / rows;
   const centerPx = chartY + RESOURCE_PLOT.top + band * (index + 0.5);
   const height = Number(ext.getAttribute('cy'));
@@ -2266,14 +2280,15 @@ const alignResourceRank = (node, index, rows, chart) => {
 // Текст в шаблоне выровнен по левому краю рамки — прижимаем вправо, иначе
 // у страны с однозначными местами колонка уезжает от оси.
 const pinToAxis = (node, chart) => {
-  if (!RESOURCE_CHART_BOX) return;
+  const chartBox = resourceChartBox();
+  if (!chartBox) return;
   const spPr = child(node, NS.p, 'spPr');
   const xfrm = spPr && child(spPr, NS.a, 'xfrm');
   const off = xfrm && child(xfrm, NS.a, 'off');
   const ext = xfrm && child(xfrm, NS.a, 'ext');
   if (!off || !ext) return;
-  const [chartX, , chartW] = RESOURCE_CHART_BOX;
-  const textRight = rankColumnRight(chart, RESOURCE_CHART_BOX, {
+  const [chartX, , chartW] = chartBox;
+  const textRight = rankColumnRight(chart, chartBox, {
     plotRight: RESOURCE_PLOT.right,
     plotLeft: RESOURCE_PLOT_LEFT,
     gap: RESOURCE_RANK_GAP,
@@ -2298,9 +2313,7 @@ const pinToAxis = (node, chart) => {
 // в шаблоне блоки стоят впритык под однострочный заголовок Мадагаскара.
 const pushBelow = (node, anchorId, content, limitId) => {
   const box = elementBox(anchorId);
-  const element = layout.sheets
-    .flatMap((sheet) => sheet.elements)
-    .find((item) => item.id === anchorId);
+  const element = layoutElement(anchorId);
   const run = element?.text?.paragraphs?.[0]?.runs?.[0];
   if (!box || !run) return;
 
@@ -2485,9 +2498,32 @@ const keepOnlyPages = async (zip, pages) => {
     sldIdLst.removeChild(slideIds[index]);
   }
 
+  // оставшиеся слайды — в порядке страниц: свой лист 1 страны может стоять
+  // в шаблоне где угодно, а в выгрузке он первый
+  pages
+    .map((number) => slideIds[number - 1])
+    .filter(Boolean)
+    .forEach((node) => sldIdLst.appendChild(node));
+
   zip.file(presPath, serialize(presDoc));
   zip.file(presRelsPath, serialize(presRels));
   zip.file('[Content_Types].xml', serialize(types));
+};
+
+// Части слайдов в порядке показа: sldIdLst → связь → файл. Номера слайдов
+// в макете порядковые, и по ним нельзя собирать имя части.
+const slidePartsInOrder = async (zip) => {
+  const presDoc = parse(await zip.file('ppt/presentation.xml').async('string'));
+  const presRels = parse(await zip.file('ppt/_rels/presentation.xml.rels').async('string'));
+  const targets = {};
+  Array.from(presRels.getElementsByTagName('Relationship')).forEach((rel) => {
+    targets[rel.getAttribute('Id')] = rel.getAttribute('Target') || '';
+  });
+  const sldIdLst = presDoc.getElementsByTagNameNS(NS.p, 'sldIdLst')[0];
+  return children(sldIdLst, NS.p, 'sldId').map((sld) => {
+    const target = targets[sld.getAttributeNS(NS.r, 'id')] || '';
+    return target.startsWith('/') ? target.slice(1) : `ppt/${target}`;
+  });
 };
 
 // Карта rId → путь к части (диаграмме) для конкретного слайда.
@@ -2521,83 +2557,97 @@ export const exportSheet = async (country, templateUrl) => {
     blankEmpty: country.code !== TEMPLATE_COUNTRY,
   };
 
-  // лист 3 — вариант с числом карточек проектов страны (выбирает импорт):
-  // содержимое подставляется в его слайд, остальные варианты удаляются
-  const sheet3Slide = layout.sheet3Variants?.[String(country.sheet3 || 2)]?.slide ?? 3;
+  // Слайды страниц (номера в порядке показа): лист 1 — свой слайд страны,
+  // если он есть в шаблоне (метка sheet1_<ISO>); лист 3 — вариант с числом
+  // карточек проектов страны (выбирает импорт). Остальные слайды удаляются.
+  const sheet1Variant = layout.sheet1Variants?.[country.code] || null;
+  const pageSlides = {
+    1: sheet1Variant?.slide ?? layout.sheets[0]?.slide ?? 1,
+    2: layout.sheets[1]?.slide ?? 2,
+    3: layout.sheet3Variants?.[String(country.sheet3 || 2)]?.slide
+      ?? layout.sheets[2]?.slide ?? 3,
+  };
+  const slideParts = await slidePartsInOrder(zip);
+  variantElements = sheet1Variant
+    ? new Map(sheet1Variant.elements.map((element) => [element.id, element]))
+    : null;
 
-  for (const page of PAGES) {
-    const physical = page === 3 ? sheet3Slide : page;
-    const slidePath = `ppt/slides/slide${physical}.xml`;
-    const slideFile = zip.file(slidePath);
-    if (!slideFile) continue;
+  try {
+    for (const page of PAGES) {
+      const slidePath = slideParts[pageSlides[page] - 1];
+      const slideFile = slidePath && zip.file(slidePath);
+      if (!slideFile) continue;
 
-    const doc = parse(await slideFile.async('string'));
-    const relsPath = `ppt/slides/_rels/slide${physical}.xml.rels`;
-    const relsDoc = parse(await zip.file(relsPath).async('string'));
-    const rels = relsMap(relsDoc);
-    const spTree = doc.getElementsByTagNameNS(NS.p, 'spTree')[0];
-    const nodes = Array.from(spTree.childNodes).filter(
-      (n) => n.nodeType === 1 && n.localName !== 'nvGrpSpPr' && n.localName !== 'grpSpPr'
-    );
+      const doc = parse(await slideFile.async('string'));
+      const relsPath = `ppt/slides/_rels/${slidePath.split('/').pop()}.rels`;
+      const relsDoc = parse(await zip.file(relsPath).async('string'));
+      const rels = relsMap(relsDoc);
+      const spTree = doc.getElementsByTagNameNS(NS.p, 'spTree')[0];
+      const nodes = Array.from(spTree.childNodes).filter(
+        (n) => n.nodeType === 1 && n.localName !== 'nvGrpSpPr' && n.localName !== 'grpSpPr'
+      );
 
-    // диаграммы лежат отдельными частями — правим их после обхода слайда
-    const chartEdits = [];
-    const imageEdits = [];
-    walk(nodes, `p${page}-`, {}, content, (rId, data, box, id) => {
-      const target = rels[rId];
-      if (target) chartEdits.push({ target, data, box, id });
-    }, (rId, data) => {
-      const target = rels[rId];
-      if (target) imageEdits.push({ target, data });
-    }, (rId, href) => {
-      const relationships = Array.from(relsDoc.getElementsByTagName('Relationship'));
-      const relationship = relationships.find((node) => node.getAttribute('Id') === rId);
-      if (relationship) {
-        relationship.setAttribute('Target', href);
-        relationship.setAttribute('TargetMode', 'External');
-        return rId;
+      // диаграммы лежат отдельными частями — правим их после обхода слайда
+      const chartEdits = [];
+      const imageEdits = [];
+      walk(nodes, `p${page}-`, {}, content, (rId, data, box, id) => {
+        const target = rels[rId];
+        if (target) chartEdits.push({ target, data, box, id });
+      }, (rId, data) => {
+        const target = rels[rId];
+        if (target) imageEdits.push({ target, data });
+      }, (rId, href) => {
+        const relationships = Array.from(relsDoc.getElementsByTagName('Relationship'));
+        const relationship = relationships.find((node) => node.getAttribute('Id') === rId);
+        if (relationship) {
+          relationship.setAttribute('Target', href);
+          relationship.setAttribute('TargetMode', 'External');
+          return rId;
+        }
+
+        // Ссылки в шаблоне не было — заводим связь слайда сами, иначе
+        // подчёркнутый глагол в выгрузке никуда не ведёт.
+        const used = new Set(relationships.map((node) => node.getAttribute('Id')));
+        let next = relationships.length + 1;
+        while (used.has(`rId${next}`)) next += 1;
+        const created = relsDoc.createElementNS(PACKAGE_REL_NS, 'Relationship');
+        created.setAttribute('Id', `rId${next}`);
+        created.setAttribute('Type', HYPERLINK_REL);
+        created.setAttribute('Target', href);
+        created.setAttribute('TargetMode', 'External');
+        relsDoc.documentElement.appendChild(created);
+        return `rId${next}`;
+      });
+
+      for (const edit of chartEdits) {
+        const chartFile = zip.file(edit.target);
+        if (!chartFile) continue;
+        const chartDoc = parse(await chartFile.async('string'));
+        if (edit.data) {
+          setChart(chartDoc, edit.data, edit.box, edit.id);
+          await attachChartWorkbook(zip, edit.target, chartDoc, edit.data);
+        } else {
+          blankChart(chartDoc);
+        }
+        zip.file(edit.target, serialize(chartDoc));
       }
 
-      // Ссылки в шаблоне не было — заводим связь слайда сами, иначе
-      // подчёркнутый глагол в выгрузке никуда не ведёт.
-      const used = new Set(relationships.map((node) => node.getAttribute('Id')));
-      let next = relationships.length + 1;
-      while (used.has(`rId${next}`)) next += 1;
-      const created = relsDoc.createElementNS(PACKAGE_REL_NS, 'Relationship');
-      created.setAttribute('Id', `rId${next}`);
-      created.setAttribute('Type', HYPERLINK_REL);
-      created.setAttribute('Target', href);
-      created.setAttribute('TargetMode', 'External');
-      relsDoc.documentElement.appendChild(created);
-      return `rId${next}`;
-    });
-
-    for (const edit of chartEdits) {
-      const chartFile = zip.file(edit.target);
-      if (!chartFile) continue;
-      const chartDoc = parse(await chartFile.async('string'));
-      if (edit.data) {
-        setChart(chartDoc, edit.data, edit.box, edit.id);
-        await attachChartWorkbook(zip, edit.target, chartDoc, edit.data);
-      } else {
-        blankChart(chartDoc);
+      for (const edit of imageEdits) {
+        const imageResponse = await fetch(edit.data.url);
+        if (!imageResponse.ok) {
+          throw new Error(`карта не найдена (${imageResponse.status})`);
+        }
+        zip.file(edit.target, new Uint8Array(await imageResponse.arrayBuffer()));
       }
-      zip.file(edit.target, serialize(chartDoc));
+
+      zip.file(slidePath, serialize(doc));
+      zip.file(relsPath, serialize(relsDoc));
     }
-
-    for (const edit of imageEdits) {
-      const imageResponse = await fetch(edit.data.url);
-      if (!imageResponse.ok) {
-        throw new Error(`карта не найдена (${imageResponse.status})`);
-      }
-      zip.file(edit.target, new Uint8Array(await imageResponse.arrayBuffer()));
-    }
-
-    zip.file(slidePath, serialize(doc));
-    zip.file(relsPath, serialize(relsDoc));
+  } finally {
+    variantElements = null;
   }
 
-  await keepOnlyPages(zip, [1, 2, sheet3Slide]);
+  await keepOnlyPages(zip, PAGES.map((page) => pageSlides[page]));
 
   return zip.generateAsync({ type: 'blob', mimeType: MIME, compression: 'DEFLATE' });
 };

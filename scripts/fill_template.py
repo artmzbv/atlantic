@@ -125,15 +125,36 @@ RESOURCE_RANK_MIN_GAP = 8  # зазор между подписью полосы
 RESOURCE_RANK_TITLE_ID = 'p1-top_com_text'   # шапка «место в мире»
 
 
-def element_box(ident):
-    """Рамка объекта из макета, в px листа."""
+# Свой лист 1 выгружаемой страны (layout.sheet1Variants): объекты листа 1
+# берутся с её слайда — подгонка (места, выноски, итоги) считает от её
+# раскладки, а не от общего листа 1. Заполняет main().
+VARIANT_ELEMENTS = {}
+
+
+def load_layout():
     with open(LAYOUT, encoding='utf-8') as f:
-        layout = json.load(f)
-    for sheet in layout['sheets']:
+        return json.load(f)
+
+
+def layout_element(ident):
+    """Объект макета по id.
+
+    Пока выгружается страна со своим листом 1, объекты листа 1 берутся
+    только с её слайда: фигуры общего листа, которых у неё нет, не годятся
+    в ориентиры (иначе подпись уехала бы к чужому блоку)."""
+    if VARIANT_ELEMENTS and ident.startswith('p1-'):
+        return VARIANT_ELEMENTS.get(ident)
+    for sheet in load_layout()['sheets']:
         for el in sheet['elements']:
             if el['id'] == ident:
-                return el['box']
+                return el
     return None
+
+
+def element_box(ident):
+    """Рамка объекта из макета, в px листа."""
+    el = layout_element(ident)
+    return el['box'] if el else None
 
 
 def resource_chart_box():
@@ -204,30 +225,21 @@ def push_below(node, anchor_id, content, limit_id=None):
 
 def template_paragraphs(ident):
     """Абзацы блока из макета — строками прогонов."""
-    with open(LAYOUT, encoding='utf-8') as f:
-        layout = json.load(f)
-    for sheet in layout['sheets']:
-        for el in sheet['elements']:
-            if el['id'] != ident:
-                continue
-            return [
-                [run.get('t', '') for run in paragraph.get('runs') or []]
-                for paragraph in ((el.get('text') or {}).get('paragraphs') or [])
-            ]
-    return None
+    el = layout_element(ident)
+    if el is None:
+        return None
+    return [
+        [run.get('t', '') for run in paragraph.get('runs') or []]
+        for paragraph in ((el.get('text') or {}).get('paragraphs') or [])
+    ]
 
 
 def template_run_style(ident):
     """Кегль и жирность первого прогона блока в макете."""
-    with open(LAYOUT, encoding='utf-8') as f:
-        layout = json.load(f)
-    for sheet in layout['sheets']:
-        for el in sheet['elements']:
-            if el['id'] != ident:
-                continue
-            for paragraph in ((el.get('text') or {}).get('paragraphs') or []):
-                for run in paragraph.get('runs') or []:
-                    return float(run.get('sz') or 0), bool(run.get('b'))
+    el = layout_element(ident)
+    for paragraph in (((el or {}).get('text') or {}).get('paragraphs') or []):
+        for run in paragraph.get('runs') or []:
+            return float(run.get('sz') or 0), bool(run.get('b'))
     return None, False
 
 
@@ -376,24 +388,14 @@ def align_trade_totals(node, chart_id, rows):
 
 def chart_axis(ident):
     """Настройки осей диаграммы из макета — границы и шаг шкалы."""
-    with open(LAYOUT, encoding='utf-8') as f:
-        layout = json.load(f)
-    for sheet in layout['sheets']:
-        for el in sheet['elements']:
-            if el['id'] == ident and el.get('chart'):
-                return el['chart'].get('axis')
-    return None
+    el = layout_element(ident)
+    return el['chart'].get('axis') if el and el.get('chart') else None
 
 
 def chart_plot(ident):
     """Ручная рамка области построения из макета (доли рамки графика)."""
-    with open(LAYOUT, encoding='utf-8') as f:
-        layout = json.load(f)
-    for sheet in layout['sheets']:
-        for el in sheet['elements']:
-            if el['id'] == ident and el.get('chart'):
-                return el['chart'].get('plot')
-    return None
+    el = layout_element(ident)
+    return el['chart'].get('plot') if el and el.get('chart') else None
 
 
 def align_resource_rank(node, index, rows, chart_box, data=None):
@@ -1068,11 +1070,12 @@ def layout_ids():
     поэтому у страны без контента их убирают со слайда целиком. В XML у таких
     фигур есть пустой txBody, и отличить их там от текстового блока нельзя.
     """
-    with open(LAYOUT, encoding='utf-8') as f:
-        layout = json.load(f)
+    layout = load_layout()
+    # общие листы и свои листы 1 стран: у своего листа бывают свои фигуры
+    sheets = layout['sheets'] + list((layout.get('sheet1Variants') or {}).values())
 
     structural, decoration = set(), set()
-    for sheet in layout['sheets']:
+    for sheet in sheets:
         for el in sheet['elements']:
             if el.get('structural'):
                 structural.add(el['id'])
@@ -1208,13 +1211,22 @@ def _fix_card_rows(node):
         row.set('h', str(round((est + extra) * EMU_PER_PX)))
 
 
+def _sheet_slide(index):
+    """Номер слайда общего листа index в шаблоне (в порядке показа)."""
+    sheets = load_layout()['sheets']
+    return sheets[index - 1].get('slide', index) if len(sheets) >= index else index
+
+
 def _sheet3_slide(variant):
     """Физический номер слайда с вариантом листа 3 на variant карточек."""
-    layout_path = os.path.join(ROOT, 'src', 'data', 'sheet', 'layout.json')
-    with open(layout_path, encoding='utf-8') as f:
-        variants = json.load(f).get('sheet3Variants') or {}
+    variants = load_layout().get('sheet3Variants') or {}
     entry = variants.get(str(variant or 2))
-    return entry['slide'] if entry else 3
+    return entry['slide'] if entry else _sheet_slide(3)
+
+
+def _sheet1_variant(code):
+    """Свой лист 1 страны (слайд с меткой sheet1_<ISO>) или None."""
+    return (load_layout().get('sheet1Variants') or {}).get(code)
 
 
 def load_country(code):
@@ -3307,6 +3319,11 @@ def main():
     args = parser.parse_args()
 
     content = load_country(args.code)
+    # свой лист 1 страны: подгонка считает от его раскладки
+    sheet1_variant = _sheet1_variant(args.code)
+    VARIANT_ELEMENTS.clear()
+    if sheet1_variant:
+        VARIANT_ELEMENTS.update({el['id']: el for el in sheet1_variant['elements']})
     # содержимое шаблона принадлежит только своей стране
     content['blank_empty'] = args.code != TEMPLATE_COUNTRY
     content['structural'], content['decoration'] = layout_ids()
@@ -3325,10 +3342,15 @@ def main():
     out_path = args.out or os.path.join(ROOT, f'{content["name"]}_лист.pptx')
 
     shutil.copyfile(args.template, out_path)
-    # лист 3 — вариант с числом карточек страны: его слайд остаётся
-    # третьим в выгрузке, остальные варианты вычёркиваются
-    variant_slide = _sheet3_slide(content.get('sheet3'))
-    strip_slides.strip_extra_slides(out_path, keep_slides={1, 2, variant_slide})
+    # слайды страниц в этом порядке: свой лист 1 страны (если он есть),
+    # лист 2 и вариант листа 3 с числом карточек страны; остальные
+    # слайды шаблона вычёркиваются
+    page_slides = [
+        sheet1_variant['slide'] if sheet1_variant else _sheet_slide(1),
+        _sheet_slide(2),
+        _sheet3_slide(content.get('sheet3')),
+    ]
+    strip_slides.strip_extra_slides(out_path, keep_slides=page_slides)
     prs = Presentation(out_path)
     chart_workbooks = []
     image_replacements = []

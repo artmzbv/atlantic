@@ -341,6 +341,19 @@ export const blankElement = (element) => {
   return null;
 };
 
+// Лист страницы для страны: лист 1 — свой слайд страны, если он есть
+// в шаблоне (метка sheet1_<ISO>, см. extract_layout.py); лист 3 — вариант
+// по числу карточек проектов (выбирает импорт). Лист 2 один на всех.
+export const sheetOf = (layout, page, country) => {
+  const own = page === 1 && country?.code && layout.sheet1Variants?.[country.code];
+  if (own) return own;
+  if (page === 3 && layout.sheet3Variants) {
+    return layout.sheet3Variants[String(country?.sheet3)]
+      || layout.sheets.find((item) => item.index === 3);
+  }
+  return layout.sheets.find((item) => item.index === page);
+};
+
 // Собирает контент страны: ручные значения перекрывают вычисленные из данных.
 export const buildContent = (country, bindings) => {
   if (!country) return null;

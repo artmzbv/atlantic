@@ -960,8 +960,9 @@ test('keeps the common tourism note for other countries', async () => {
   const slide = await tourismSlide(kenya);
   TOURISM_NOTE_ALTERNATIVES.forEach(([, name]) => expect(shapeNamed(slide, name)).toBeUndefined());
   expect(shapeText(slide, 'tourism_note')).toContain('включают отдых');
-  // и альтернатива всему блоку у чужой страны снята
+  // и альтернативы целым блокам у чужих стран сняты
   expect(shapeNamed(slide, 'tourism_alt_info_liberia')).toBeUndefined();
+  expect(shapeNamed(slide, 'rails_alt_rwanda_text')).toBeUndefined();
 });
 
 // Выгрузка страны целиком: пакет и имена фигур каждой страницы.
@@ -1062,3 +1063,42 @@ test('puts the Liberia tourism block in place of the common one', async () => {
   expect(shapeNamed(slide, 'tourism_alt_info_liberia')
     .getElementsByTagNameNS(A, 'hlinkClick').length).toBeGreaterThan(0);
 });
+
+// Свои блоки «Железных дорог» (BLOCK_ALTERNATIVES в import_gdp.py).
+const RAILS_ALTERNATIVES = [
+  ['SSD', 'rails_alt_south_sudan'],
+  ['BDI', 'rails_alt_burundi'],
+  ['RWA', 'rails_alt_rwanda'],
+  ['NER', 'rails_alt_niger'],
+];
+
+test.each(RAILS_ALTERNATIVES)(
+  'puts the %s railways block in place of the common one',
+  async (code, group) => {
+    const country = JSON.parse(fs.readFileSync(
+      path.join(process.cwd(), 'src', 'data', 'countries', `${code}.json`)
+    ));
+    const { pages } = await exportPages(country);
+    const { slide, names } = pages[1];
+
+    // родной блок снят целиком: рубрика, полосы с подписями, примечание
+    // о коридорах, длина сети и место (вложенная группа metrics_13)
+    ['TextBox 27', 'rail_usage_chart', 'TextBox 3598', 'rail_status_chart', 'TextBox 3626',
+      'TextBox 3630', 'rail_km', 'rail_km_rank']
+      .forEach((name) => expect(names.has(name)).toBe(false));
+    RAILS_ALTERNATIVES
+      .filter(([other]) => other !== code)
+      .forEach(([, other]) => expect(names.has(`${other}_title`)).toBe(false));
+
+    // своя группа — на месте блока, заголовок ровно там, где рубрика
+    [`${group}_title`, `${group}_text`].forEach((name) => {
+      const box = country.boxes[`p2-${name}`];
+      const [x, y] = absoluteOff(shapeNamed(slide, name));
+      expect(Math.abs(x - box[0])).toBeLessThan(1);
+      expect(Math.abs(y - box[1])).toBeLessThan(1);
+    });
+    const rubric = layout.sheets[1].elements.find((element) => element.id === 'p2-TextBox 27').box;
+    expect(Math.abs(country.boxes[`p2-${group}_title`][0] - rubric[0])).toBeLessThan(0.5);
+    expect(Math.abs(country.boxes[`p2-${group}_title`][1] - rubric[1])).toBeLessThan(0.5);
+  },
+);

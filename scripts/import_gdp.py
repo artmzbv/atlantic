@@ -1353,44 +1353,60 @@ def _block_elements(group):
     return out
 
 
-# Альтернатива блоку «Туризм» у отдельных стран: у Либерии вместо бублика
-# и плиток — авторский текст о туризме страны. Обе части нарисованы в шаблоне
-# именованными группами: «tourism» — родной блок (с группами плиток внутри),
-# «tourism_alt_<страна>» — альтернатива, запаркованная за краем листа. У своей
-# страны родной блок прячется целиком, альтернатива встаёт на его место
-# (по верхне-левым углам блоков); у остальных стран прячется альтернатива.
-TOURISM_GROUP = 'tourism'
-TOURISM_ALT_GROUPS = {
-    'LBR': 'tourism_alt_liberia',
+# Свои блоки отдельных стран вместо общих: у Либерии вместо «Туризма» —
+# авторский текст о туризме, у Южного Судана, Бурунди и Руанды вместо
+# «Железных дорог» — текст о планах ж/д. Обе части нарисованы в шаблоне
+# именованными группами: родной блок (с вложенными группами — плитками,
+# метриками) и альтернатива страны, запаркованная за краем листа. У своей
+# страны родной блок прячется целиком, альтернатива встаёт на его место;
+# у остальных стран прячется альтернатива. Блоки совмещаются верхними
+# фигурами — рубриками: левый край блока «Железные дороги» задаёт диаграмма,
+# и по нему заголовок альтернативы уехал бы левее рубрик соседних блоков.
+BLOCK_ALTERNATIVES = {
+    'tourism': {
+        'LBR': 'tourism_alt_liberia',
+    },
+    'rails': {
+        'SSD': 'rails_alt_south_sudan',
+        'BDI': 'rails_alt_burundi',
+        'RWA': 'rails_alt_rwanda',
+        'NER': 'rails_alt_niger',
+    },
 }
-TOURISM_ELEMENTS = _block_elements(TOURISM_GROUP)
-TOURISM_ALT_ELEMENTS = {
-    code: _block_elements(group) for code, group in TOURISM_ALT_GROUPS.items()
+BLOCK_ELEMENTS = {block: _block_elements(block) for block in BLOCK_ALTERNATIVES}
+BLOCK_ALT_ELEMENTS = {
+    block: {code: _block_elements(group) for code, group in alternatives.items()}
+    for block, alternatives in BLOCK_ALTERNATIVES.items()
 }
 
 
-def build_tourism_alt(code):
-    """Выбор блока «Туризм»: родной или альтернатива страны.
+def _block_anchor(elements):
+    """Рамка верхней фигуры блока (рубрики); при равной высоте — левой."""
+    return min((box for _, box, _ in elements),
+               key=lambda box: (round(box[1], 1), box[0]))
+
+
+def build_block_alt(block, code):
+    """Выбор блока: родной или альтернатива страны.
 
     Возвращает (тексты, рамки, скрытые блоки). Тексты альтернативы —
     авторские из шаблона, прогонами: ссылки остаются на своих словах."""
     text, boxes = {}, {}
-    hidden = [ident for other, elements in TOURISM_ALT_ELEMENTS.items()
+    alternatives = BLOCK_ALT_ELEMENTS[block]
+    hidden = [ident for other, elements in alternatives.items()
               if other != code for ident, _, _ in elements]
-    own = TOURISM_ALT_ELEMENTS.get(code)
-    if not own or not TOURISM_ELEMENTS:
+    own, native = alternatives.get(code), BLOCK_ELEMENTS[block]
+    if not own or not native:
         return text, boxes, hidden
 
-    dx = min(box[0] for _, box, _ in TOURISM_ELEMENTS) \
-        - min(box[0] for _, box, _ in own)
-    dy = min(box[1] for _, box, _ in TOURISM_ELEMENTS) \
-        - min(box[1] for _, box, _ in own)
+    target, source = _block_anchor(native), _block_anchor(own)
+    dx, dy = target[0] - source[0], target[1] - source[1]
     for ident, box, _ in own:
         boxes[ident] = [box[0] + dx, box[1] + dy, box[2], box[3]]
         paragraphs = template_text(ident)
         if paragraphs:
             text[ident] = paragraphs
-    hidden += [ident for ident, _, _ in TOURISM_ELEMENTS]
+    hidden += [ident for ident, _, _ in native]
     return text, boxes, hidden
 
 
@@ -1483,6 +1499,13 @@ AGRO_OTHERS_NAME = 'Остальные'
 # год — из колонки agro_year (build_year_caption)
 AGRO_CAPTION_ID = 'p1-agro_info'
 AGRO_YEAR_COLUMN = 'agro_year'
+# У маленьких стран объёмы — десятки тысяч тонн: в млн т с одним знаком
+# все значения округлялись в ноль и диаграмма пустела. Им блок считается
+# в тыс. т — значения ×1000, в подписи «млн тонн» → «тыс. тонн».
+AGRO_THOUSANDS = {'STP', 'SYC', 'COM', 'CPV'}
+AGRO_UNIT = 'млн тонн'
+AGRO_UNIT_THOUSANDS = 'тыс. тонн'
+AGRO_UNIT_MISSING = set()
 AGRO_PAIRS = 5
 # подпись на сегменте мельче 7% самой длинной полосы не помещается
 # и наезжает на соседнюю — снимается
@@ -1540,9 +1563,9 @@ AGRO_UNKNOWN_CROPS = set()
 RAIL_CAPTION_IDS = ['p2-TextBox 3598', 'p2-TextBox 3626']
 RAIL_CORRIDORS = [
     (('KEN', 'UGA', 'COD', 'RWA', 'BDI', 'SSD', 'ETH'),
-     'Планируется международная железная дорога Кения – Уганда – ДР Конго – '
-     'Руанда – Бурунди – Южный Судан – Эфиопия (5,2 тыс. км), '
-     'проект на стадии обсуждения'),
+     'Рамка East African Railways Master Plan предусматривает развитие '
+     'интегрированной ж/д сети Восточной Африки. 5,2 тыс. км линий свяжут '
+     'Кению, Уганду, ДР Конго, Руанду, Бурунди, Южный Судан и Эфиопию.'),
     (('TZA', 'RWA', 'BDI'),
      'Планируется международная железная дорога Танзания – Руанда – Бурунди '
      '(612 км), проект на стадии обсуждения'),
@@ -2471,20 +2494,25 @@ def template_axis_step(ident):
 VARIANT_ELEMENTS = {}
 
 
-def element_box(ident):
-    """Рамка блока из макета, в px листа.
+def layout_element(ident):
+    """Элемент макета по id.
 
     У страны со своим листом 1 объекты листа 1 берутся только с её слайда."""
     if VARIANT_ELEMENTS and ident.startswith('p1-'):
-        el = VARIANT_ELEMENTS.get(ident)
-        return el['box'] if el else None
+        return VARIANT_ELEMENTS.get(ident)
     with open(LAYOUT, encoding='utf-8') as f:
         layout = json.load(f)
     for sheet in layout['sheets']:
         for el in sheet['elements']:
             if el['id'] == ident:
-                return el['box']
+                return el
     return None
+
+
+def element_box(ident):
+    """Рамка блока из макета, в px листа."""
+    el = layout_element(ident)
+    return el['box'] if el else None
 
 
 def _wrap_chunks(text):
@@ -3371,13 +3399,14 @@ def _agro_num(record, column):
         return None
 
 
-def build_agro(record):
+def build_agro(record, scale=1):
     """Блок «Сельское хозяйство»: пары полос «Ресурсы/Использование».
 
     Возвращает (тексты, диаграмма): тексты — переведённые названия культур
     в четырёх текстбоксах слева и «Остальные» в пятом, диаграмма — значения
     шести рядов по десяти категориям. None у диаграммы — явная пустота
     (у 11 стран данных ФАО нет), блок остаётся с одним заголовком.
+    scale — множитель единиц: данные в млн т, 1000 даёт тыс. т.
     """
     named = []
     for key in ('1', '2', '3', '4'):
@@ -3392,7 +3421,9 @@ def build_agro(record):
         return text, None
 
     def parts(prefix, name):
-        take = lambda col: round(_agro_num(record, f'{prefix}_{col}') or 0, 1)
+        take = lambda col: round(
+            (_agro_num(record, f'{prefix}_{col}') or 0) * scale, 1
+        )
         prod, imp = take('production_value'), take('import_value')
         proc, exp = take('processed_value'), take('export_value')
         stock = take('stock_value')
@@ -3491,6 +3522,24 @@ def build_agro(record):
         chart['valUnit'] = step
         chart['valMax'] = math.ceil(top * 1.05 / step) * step
     return text, chart
+
+
+def build_agro_caption(record, code):
+    """Подпись «Топ-4 культуры, NNNN г., млн тонн»: год страны, а у стран
+    из AGRO_THOUSANDS — «тыс. тонн». Нет единицы в шаблонной подписи —
+    страна попадает в отчёт импорта."""
+    caption = build_year_caption(AGRO_CAPTION_ID, record, AGRO_YEAR_COLUMN)
+    if code not in AGRO_THOUSANDS or AGRO_CAPTION_ID not in caption:
+        return caption
+    paragraphs = caption[AGRO_CAPTION_ID]
+    if not any(AGRO_UNIT in run for paragraph in paragraphs
+               for run in paragraph):
+        AGRO_UNIT_MISSING.add(code)
+        return caption
+    return {AGRO_CAPTION_ID: [
+        [run.replace(AGRO_UNIT, AGRO_UNIT_THOUSANDS) for run in paragraph]
+        for paragraph in paragraphs
+    ]}
 
 
 def build_energy_text(record, box):
@@ -4169,21 +4218,35 @@ def _pad_paragraphs(ident, paragraphs):
 # по площадной модели, как у описания энергосектора. Плотность снята
 # с браузерной вёрстки всех 54 стран (21.09.2026: 0,64–0,78 при кегле 9 px,
 # до 0,82 на подобранном мельче — там перенос строк съедает больше места)
-# и взята с запасом — список не должен вылезать из рамки.
+# и взята с запасом — список не должен вылезать из рамки. С маркерами
+# в шаблоне (22.09.2026) ширина берётся за вычетом отступа под маркер;
+# проверено на всех 54 странах: запас до низа рамки не меньше 14,9 px.
 INVEST_PROJECTS_DENSITY = 0.86
 INVEST_PROJECTS_MIN = 6.67   # 5 pt — мельче список нечитаем
+
+
+def bullet_indent(ident):
+    """Отступ текста под маркер списка в шаблоне, px: на него строка
+    абзаца уже рамки. Без маркера — 0."""
+    el = layout_element(ident)
+    paragraphs = ((el or {}).get('text') or {}).get('paragraphs') or []
+    if not paragraphs or not paragraphs[0].get('bullet'):
+        return 0
+    return paragraphs[0].get('marginLeft') or 0
 
 
 def invest_projects_font_size(lines, box):
     """Кегль списка инвестпроектов под рамку блока.
 
     Пустые абзацы, которыми список добивается до шаблонного числа, тоже
-    занимают строку — считаются вместе с остальными."""
+    занимают строку — считаются вместе с остальными. Строка уже рамки на
+    поля надписи и на отступ под маркер."""
     _, _, width, height = box
+    width -= 19.2 + bullet_indent(INVEST_PROJECTS_ID)
     paragraphs = max(len(lines), _template_paragraph_count(INVEST_PROJECTS_ID))
     length = sum(len(line) for line in lines) + paragraphs * TEXT_TAIL
     size = math.sqrt(
-        (width - 19.2) * (height - 2) / (INVEST_PROJECTS_DENSITY * length)
+        width * (height - 2) / (INVEST_PROJECTS_DENSITY * length)
     )
     return round(min(INVEST_PROJECTS_FONT, max(INVEST_PROJECTS_MIN, size)), 2)
 
@@ -4379,16 +4442,8 @@ def template_text(ident):
             for paragraph in paragraphs
         ] or None
 
-    if VARIANT_ELEMENTS and ident.startswith('p1-'):
-        el = VARIANT_ELEMENTS.get(ident)
-        return runs_of(el) if el else None
-    with open(LAYOUT, encoding='utf-8') as f:
-        layout = json.load(f)
-    for sheet in layout['sheets']:
-        for el in sheet['elements']:
-            if el['id'] == ident:
-                return runs_of(el)
-    return None
+    el = layout_element(ident)
+    return runs_of(el) if el else None
 
 
 def to_share(value):
@@ -4650,13 +4705,13 @@ def main():
         text.update(build_energy(record or {}, runs))
         text.update(build_digital(record or {}, runs))
         text.update(build_digital_extra(record or {}, runs))
-        agro_text, agro_chart = build_agro(record or {})
+        agro_text, agro_chart = build_agro(
+            record or {}, 1000 if country['code'] in AGRO_THOUSANDS else 1
+        )
         text.update(agro_text)
         charts[AGRO_CHART_ID] = agro_chart
-        # подпись блока — с годом данных страны
-        text.update(build_year_caption(
-            AGRO_CAPTION_ID, record or {}, AGRO_YEAR_COLUMN
-        ))
+        # подпись блока — с годом данных страны и её единицами
+        text.update(build_agro_caption(record or {}, country['code']))
         # год скорости ШПД снова статичный текст шаблона: прежние импорты
         # записывали его в страну, и след надо вычистить, иначе пустое
         # значение перекрыло бы «2026 г.» из шаблона
@@ -4807,16 +4862,18 @@ def main():
         # список скрытых блоков уже собран выше с нуля — дополняется
         content['hidden'] = sorted(set(content['hidden']) | set(note_hidden))
 
-        # Туризм целиком: родной блок или альтернатива страны (у Либерии —
-        # текст вместо бублика и плиток). Следы прежних прогонов вычищаются.
-        for elements in TOURISM_ALT_ELEMENTS.values():
-            for ident, _, _ in elements:
-                text.pop(ident, None)
-                content.setdefault('boxes', {}).pop(ident, None)
-        alt_text, alt_boxes, alt_hidden = build_tourism_alt(country['code'])
-        text.update(alt_text)
-        content['boxes'].update(alt_boxes)
-        content['hidden'] = sorted(set(content['hidden']) | set(alt_hidden))
+        # Блоки целиком: родной или свой блок страны (у Либерии — текст вместо
+        # «Туризма», у Южного Судана, Бурунди, Руанды — вместо «Железных
+        # дорог»). Следы прежних прогонов вычищаются.
+        for block in BLOCK_ALTERNATIVES:
+            for elements in BLOCK_ALT_ELEMENTS[block].values():
+                for ident, _, _ in elements:
+                    text.pop(ident, None)
+                    content.setdefault('boxes', {}).pop(ident, None)
+            alt_text, alt_boxes, alt_hidden = build_block_alt(block, country['code'])
+            text.update(alt_text)
+            content['boxes'].update(alt_boxes)
+            content['hidden'] = sorted(set(content['hidden']) | set(alt_hidden))
 
         # Денежные переводы — только на своём листе 1 страны с этим блоком.
         # Следы прежних прогонов вычищаются: блок собирается с нуля.
@@ -4966,6 +5023,9 @@ def main():
         print('  способы прихода к власти без склонения '
               '(пополните ENTRY_ACCUSATIVE):',
               ', '.join(sorted(POLITICS_UNKNOWN_ENTRIES)))
+    if AGRO_UNIT_MISSING:
+        print(f'  в подписи {AGRO_CAPTION_ID} нет «{AGRO_UNIT}» — единицы '
+              'не переведены в тыс. т:', ', '.join(sorted(AGRO_UNIT_MISSING)))
     if AGRO_UNKNOWN_CROPS:
         print('  культуры без перевода (пополните AGRO_CROP_NAMES):',
               ', '.join(sorted(AGRO_UNKNOWN_CROPS)))

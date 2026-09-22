@@ -290,6 +290,14 @@ def line_of(sp_pr, theme_colors):
 ALIGN = {'l': 'left', 'ctr': 'center', 'r': 'right', 'just': 'justify'}
 ANCHOR = {'t': 'flex-start', 'ctr': 'center', 'b': 'flex-end'}
 
+# Маркеры списков из символьных шрифтов — в тот же знак Юникода, чтобы веб
+# рисовал то, что видно в PowerPoint (галерея маркеров PowerPoint).
+# В выгрузки идёт разметка шаблона, там шрифт маркера остаётся свой.
+SYMBOL_BULLETS = {
+    'Wingdings': {'§': '▪', 'l': '●', 'n': '■', 'q': '❑', 'v': '❖', 'Ø': '➢', 'ü': '✓'},
+    'Symbol': {'·': '•'},
+}
+
 
 def run_style(r, p, tx_body, theme_colors, theme_fonts, font_scale):
     """Эффективные свойства прогона: rPr → pPr/defRPr → lstStyle → дефолт."""
@@ -401,6 +409,11 @@ def text_of(tx_body, theme_colors, theme_fonts):
             bullet_node = ppr.find(f'{{{A}}}buChar')
             if bullet_node is not None:
                 bullet = bullet_node.get('char')
+                # маркер из символьного шрифта: в PowerPoint «§» в Wingdings —
+                # квадратик, а браузер без этого шрифта нарисовал бы сам «§»
+                bullet_font = ppr.find(f'{{{A}}}buFont')
+                typeface = (bullet_font.get('typeface') or '') if bullet_font is not None else ''
+                bullet = SYMBOL_BULLETS.get(typeface, {}).get(bullet, bullet)
                 margin_left = int(ppr.get('marL') or 0) / EMU_IN * DPI
 
         paragraphs.append({

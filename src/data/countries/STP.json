@@ -1602,13 +1602,56 @@
   ],
   "p2-pr_ru_list": [
    [
-    ""
+    {
+     "t": "Проекты России в Сан-Томе и Принсипи:",
+     "sz": 12.0
+    }
    ],
    [
-    ""
+    {
+     "t": "Россия и Сан-Томе и Принсипи ",
+     "u": false,
+     "b": false,
+     "color": "#000000",
+     "sz": 10.67
+    },
+    {
+     "t": "подписали",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://interfax.com/newsroom/top-stories/102026/",
+     "sz": 10.67
+    },
+    {
+     "t": " в апреле 2024 г. бессрочное соглашение о военном сотрудничестве: подготовка кадров, логистика, обмен опытом, учения и заходы кораблей и военных воздушных судов.",
+     "u": false,
+     "b": false,
+     "color": "#000000",
+     "sz": 10.67
+    }
    ],
    [
-    ""
+    {
+     "t": "У России и Сан-Томе и Принсипи ",
+     "u": false,
+     "b": false,
+     "color": "#000000",
+     "sz": 10.67
+    },
+    {
+     "t": "действует",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://russiaun.ru/en/news/01052026",
+     "sz": 10.67
+    },
+    {
+     "t": " соглашение о взаимном признании образования и квалификаций, которое создает правовую базу для учебных обменов и подготовки специалистов.",
+     "u": false,
+     "b": false,
+     "color": "#000000",
+     "sz": 10.67
+    }
    ]
   ],
   "p1-inv_pr_list": [
@@ -1841,7 +1884,7 @@
    [
     "Топ-4 культуры, 2023 г.",
     ",",
-    " млн тонн"
+    " тыс. тонн"
    ]
   ],
   "p1-debt_source": [
@@ -3053,39 +3096,53 @@
     {
      "values": [
       null,
+      15.6,
       null,
+      5.4,
       null,
+      10.9,
       null,
+      0.3,
       null,
-      null,
-      null,
-      null,
-      null,
-      null
+      41.1
      ],
+     "labels": {
+      "points": {
+       "7": {
+        "delete": true
+       }
+      }
+     },
      "name": "Потребление и др.",
      "color": "#112C3F"
     },
     {
      "values": [
       null,
+      1.0,
       null,
       null,
       null,
       null,
       null,
-      null,
-      null,
+      22.5,
       null,
       null
      ],
+     "labels": {
+      "points": {
+       "1": {
+        "delete": true
+       }
+      }
+     },
      "name": "Переработка ",
      "color": "#4190CB"
     },
     {
      "values": [
       null,
-      null,
+      3.6,
       null,
       null,
       null,
@@ -3100,15 +3157,15 @@
     },
     {
      "values": [
+      18.5,
       null,
+      5.4,
       null,
+      10.9,
       null,
+      26.4,
       null,
-      null,
-      null,
-      null,
-      null,
-      null,
+      41.1,
       null
      ],
      "name": "Производство",
@@ -3117,22 +3174,29 @@
     {
      "values": [
       null,
+      0.3,
       null,
       null,
       null,
       null,
       null,
-      null,
-      null,
+      3.6,
       null,
       null
      ],
+     "labels": {
+      "points": {
+       "1": {
+        "delete": true
+       }
+      }
+     },
      "name": "Изменение запасов",
      "color": "#BFBFBF"
     },
     {
      "values": [
-      null,
+      2.0,
       null,
       null,
       null,
@@ -3143,10 +3207,19 @@
       null,
       null
      ],
+     "labels": {
+      "points": {
+       "0": {
+        "delete": true
+       }
+      }
+     },
      "name": "Импорт",
      "color": "#D9D9D9"
     }
-   ]
+   ],
+   "valUnit": 10,
+   "valMax": 50
   },
   "p2-rail_usage_chart": null,
   "p2-rail_status_chart": null,
@@ -3831,6 +3904,14 @@
   "p2-rail_km_rank",
   "p2-rail_status_chart",
   "p2-rail_usage_chart",
+  "p2-rails_alt_burundi_text",
+  "p2-rails_alt_burundi_title",
+  "p2-rails_alt_niger_text",
+  "p2-rails_alt_niger_title",
+  "p2-rails_alt_rwanda_text",
+  "p2-rails_alt_rwanda_title",
+  "p2-rails_alt_south_sudan_text",
+  "p2-rails_alt_south_sudan_title",
   "p2-tourism_alt_info_liberia",
   "p2-tourism_alt_title_liberia",
   "p2-tourism_note_burundi",

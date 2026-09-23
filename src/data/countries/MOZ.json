@@ -2042,6 +2042,14 @@
     ""
    ]
   ],
+  "p2-tr_ru_source": [
+   [
+    "Источник: ",
+    "UN Comtrade ",
+    "",
+    ""
+   ]
+  ],
   "p1-TextBox 11": [
    [
     "Структура добавленной стоимости, 2022"
@@ -2284,14 +2292,19 @@
     "Доступ к воде – низкий"
    ]
   ],
+  "p2-TextBox 48": [
+   [
+    "млн чел."
+   ]
+  ],
   "p2-imp_ru_title": [
    [
-    "Экспорт России, млн долл. США, 2024 г. "
+    "Экспорт России, млн долл. США"
    ]
   ],
   "p2-exp_ru_title": [
    [
-    "Импорт России, тыс. долл. США, 2024 г. "
+    "Импорт России, тыс. долл. США"
    ]
   ],
   "p2-food_africa_total": [
@@ -3392,20 +3405,20 @@
     "Ресурсы",
     "Использование"
    ],
-   "labelNumFmt": "0",
+   "labelNumFmt": "0.0",
    "series": [
     {
      "values": [
       null,
-      3.3,
+      3.29,
       null,
-      0.9,
+      0.94,
       null,
-      0.2,
+      0.24,
       null,
-      0.4,
+      0.37,
       null,
-      7.3
+      7.28
      ],
      "labels": {
       "points": {
@@ -3427,11 +3440,11 @@
       null,
       null,
       null,
-      1.4,
+      1.38,
       null,
-      1.9,
+      1.91,
       null,
-      0.3
+      0.33
      ],
      "labels": {
       "points": {
@@ -3446,30 +3459,37 @@
     {
      "values": [
       null,
-      0.8,
+      0.77,
       null,
       null,
       null,
       null,
       null,
-      null,
+      0.02,
       null,
       null
      ],
+     "labels": {
+      "points": {
+       "7": {
+        "delete": true
+       }
+      }
+     },
      "name": "Экспорт",
      "color": "#C0DAEE"
     },
     {
      "values": [
-      4.6,
+      4.59,
       null,
-      0.9,
+      0.93,
       null,
-      1.6,
+      1.62,
       null,
-      2.1,
+      2.12,
       null,
-      7.6,
+      7.61,
       null
      ],
      "name": "Производство",
@@ -3500,19 +3520,22 @@
     },
     {
      "values": [
-      1.0,
+      0.97,
+      null,
+      0.01,
       null,
       null,
       null,
-      null,
-      null,
-      0.2,
+      0.17,
       null,
       null,
       null
      ],
      "labels": {
       "points": {
+       "2": {
+        "delete": true
+       },
        "6": {
         "delete": true
        }
@@ -3884,6 +3907,7 @@
     "2025",
     "2050"
    ],
+   "labelNumFmt": "#,##0,",
    "series": [
     {
      "name": "Люди до 15 лет",
@@ -3891,7 +3915,20 @@
       8168.71,
       15737.98,
       21840.69
-     ]
+     ],
+     "labels": {
+      "points": {
+       "0": {
+        "numFmt": "#,##0,"
+       },
+       "1": {
+        "numFmt": "#,##0,"
+       },
+       "2": {
+        "numFmt": "#,##0,"
+       }
+      }
+     }
     },
     {
      "name": "Люди в возрасте 15-59 лет",
@@ -3899,7 +3936,20 @@
       9174.69,
       18434.73,
       37994.74
-     ]
+     ],
+     "labels": {
+      "points": {
+       "0": {
+        "numFmt": "#,##0,"
+       },
+       "1": {
+        "numFmt": "#,##0,"
+       },
+       "2": {
+        "numFmt": "#,##0,"
+       }
+      }
+     }
     },
     {
      "name": "Люди старше 60 лет",
@@ -3907,7 +3957,20 @@
       786.25,
       1458.94,
       3695.52
-     ]
+     ],
+     "labels": {
+      "points": {
+       "0": {
+        "numFmt": "#,##0,"
+       },
+       "1": {
+        "numFmt": "#,##0,"
+       },
+       "2": {
+        "numFmt": "#,##0,"
+       }
+      }
+     }
     },
     {
      "name": "Медианный возраст, лет (пр. ось)",
@@ -3928,15 +3991,31 @@
    ],
    "valNumFmt": "#,##0",
    "valUnit": 25.0,
+   "labelNumFmt": "#,##0",
    "series": [
     {
-     "name": "2024",
      "values": [
       0.02,
       1.28,
       42.25,
       121.07
-     ]
+     ],
+     "labels": {
+      "points": {
+       "0": {
+        "numFmt": "#,##0.00"
+       },
+       "1": {
+        "numFmt": "#,##0.0"
+       },
+       "2": {
+        "numFmt": "#,##0"
+       },
+       "3": {
+        "numFmt": "#,##0"
+       }
+      }
+     }
     }
    ]
   },
@@ -3946,12 +4025,19 @@
    ],
    "valNumFmt": "#,##0",
    "valUnit": 100,
+   "labelNumFmt": "#,##0",
    "series": [
     {
-     "name": "2024",
      "values": [
       270.0
-     ]
+     ],
+     "labels": {
+      "points": {
+       "0": {
+        "numFmt": "#,##0"
+       }
+      }
+     }
     }
    ]
   },
@@ -3986,7 +4072,14 @@
      "values": [
       0.00404
      ],
-     "color": "#80B5DC"
+     "color": "#80B5DC",
+     "labels": {
+      "points": {
+       "0": {
+        "delete": true
+       }
+      }
+     }
     },
     {
      "name": "Гидроэнергетика",
@@ -4305,7 +4398,10 @@
   "p1-res_comment",
   "p1-res_star",
   "p2-TextBox 49",
+  "p2-exp_ru_chart_alt",
+  "p2-exp_ru_title_alt",
   "p2-inbound_arrivals_title_alt_liberia",
+  "p2-isImportTitle",
   "p2-islands_block_1",
   "p2-islands_block_2",
   "p2-islands_title",
@@ -4328,6 +4424,7 @@
   "p2-tourism_alt_title_liberia",
   "p2-tourism_note_burundi",
   "p2-tourism_note_gabon",
+  "p2-tr_ru_source#2",
   "p2-Рисунок 134",
   "p2-Рисунок 140",
   "p2-Рисунок 92"

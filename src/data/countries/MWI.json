@@ -1747,7 +1747,7 @@
     "1"
    ],
    [
-    "0"
+    "0,3"
    ],
    [
     "1"
@@ -1838,6 +1838,14 @@
   ],
   "p1-res_star": [
    [
+    ""
+   ]
+  ],
+  "p2-tr_ru_source": [
+   [
+    "Источник: ",
+    "UN Comtrade ",
+    "",
     ""
    ]
   ],
@@ -2107,14 +2115,19 @@
     "Доступ к воде – средний"
    ]
   ],
+  "p2-TextBox 48": [
+   [
+    "млн чел."
+   ]
+  ],
   "p2-imp_ru_title": [
    [
-    "Экспорт России, млн долл. США, 2024 г. "
+    "Экспорт России, млн долл. США"
    ]
   ],
   "p2-exp_ru_title": [
    [
-    "Импорт России, млн долл. США, 2024 г. "
+    "Импорт России, млн долл. США"
    ]
   ],
   "p2-food_africa_total": [
@@ -3220,20 +3233,20 @@
     "Ресурсы",
     "Использование"
    ],
-   "labelNumFmt": "0",
+   "labelNumFmt": "0.0",
    "series": [
     {
      "values": [
       null,
-      8.1,
+      8.07,
       null,
-      0.5,
+      0.57,
       null,
       0.9,
       null,
-      0.6,
+      0.57,
       null,
-      7.9
+      7.93
      ],
      "labels": {
       "points": {
@@ -3251,13 +3264,13 @@
     {
      "values": [
       null,
-      1.5,
+      1.54,
       null,
-      2.1,
+      2.08,
       null,
-      2.7,
+      2.72,
       null,
-      5.6,
+      5.62,
       null,
       null
      ],
@@ -3267,7 +3280,7 @@
     {
      "values": [
       null,
-      0.2,
+      0.21,
       null,
       null,
       null,
@@ -3289,15 +3302,15 @@
     },
     {
      "values": [
-      9.7,
+      9.67,
       null,
-      2.6,
+      2.65,
       null,
-      3.5,
+      3.51,
       null,
       6.2,
       null,
-      7.6,
+      7.61,
       null
      ],
      "name": "Производство",
@@ -3305,19 +3318,22 @@
     },
     {
      "values": [
+      0.02,
       null,
       null,
       null,
-      null,
-      0.1,
-      null,
+      0.08,
       null,
       null,
-      0.3,
+      null,
+      0.32,
       null
      ],
      "labels": {
       "points": {
+       "0": {
+        "delete": true
+       },
        "4": {
         "delete": true
        },
@@ -3331,11 +3347,11 @@
     },
     {
      "values": [
-      0.1,
+      0.13,
       null,
       null,
       null,
-      null,
+      0.03,
       null,
       null,
       null,
@@ -3345,6 +3361,9 @@
      "labels": {
       "points": {
        "0": {
+        "delete": true
+       },
+       "4": {
         "delete": true
        }
       }
@@ -3736,6 +3755,7 @@
     "2025",
     "2050"
    ],
+   "labelNumFmt": "#,##0,",
    "series": [
     {
      "name": "Люди до 15 лет",
@@ -3743,7 +3763,20 @@
       5224.51,
       8914.55,
       11381.16
-     ]
+     ],
+     "labels": {
+      "points": {
+       "0": {
+        "numFmt": "#,##0,"
+       },
+       "1": {
+        "numFmt": "#,##0,"
+       },
+       "2": {
+        "numFmt": "#,##0,"
+       }
+      }
+     }
     },
     {
      "name": "Люди в возрасте 15-59 лет",
@@ -3751,7 +3784,20 @@
       5530.17,
       12407.18,
       23085.45
-     ]
+     ],
+     "labels": {
+      "points": {
+       "0": {
+        "numFmt": "#,##0,"
+       },
+       "1": {
+        "numFmt": "#,##0,"
+       },
+       "2": {
+        "numFmt": "#,##0,"
+       }
+      }
+     }
     },
     {
      "name": "Люди старше 60 лет",
@@ -3759,7 +3805,20 @@
       561.26,
       894.39,
       2895.08
-     ]
+     ],
+     "labels": {
+      "points": {
+       "0": {
+        "numFmt": "#,##0,"
+       },
+       "1": {
+        "numFmt": "#,##0,"
+       },
+       "2": {
+        "numFmt": "#,##0,"
+       }
+      }
+     }
     },
     {
      "name": "Медианный возраст, лет (пр. ось)",
@@ -3780,15 +3839,31 @@
    ],
    "valNumFmt": "#,##0",
    "valUnit": 10,
+   "labelNumFmt": "#,##0",
    "series": [
     {
-     "name": "2024",
      "values": [
       0.02,
       0.03,
       25.05,
       26.12
-     ]
+     ],
+     "labels": {
+      "points": {
+       "0": {
+        "numFmt": "#,##0.00"
+       },
+       "1": {
+        "numFmt": "#,##0.00"
+       },
+       "2": {
+        "numFmt": "#,##0"
+       },
+       "3": {
+        "numFmt": "#,##0"
+       }
+      }
+     }
     }
    ]
   },
@@ -3798,14 +3873,24 @@
     "Табак"
    ],
    "valNumFmt": "#,##0",
-   "valUnit": 1.0,
+   "valUnit": 1,
+   "labelNumFmt": "#,##0",
    "series": [
     {
-     "name": "2024",
      "values": [
       0.42,
       4.93
-     ]
+     ],
+     "labels": {
+      "points": {
+       "0": {
+        "numFmt": "#,##0.0"
+       },
+       "1": {
+        "numFmt": "#,##0"
+       }
+      }
+     }
     }
    ]
   },
@@ -3890,7 +3975,14 @@
       1e-06,
       5e-06,
       2.9e-05
-     ]
+     ],
+     "labels": {
+      "points": {
+       "0": {
+        "delete": true
+       }
+      }
+     }
     }
    ],
    "valCeiling": 1,
@@ -4218,7 +4310,10 @@
   "p1-res_comment",
   "p1-res_star",
   "p2-TextBox 3604",
+  "p2-exp_ru_chart_alt",
+  "p2-exp_ru_title_alt",
   "p2-inbound_arrivals_title_alt_liberia",
+  "p2-isImportTitle",
   "p2-islands_block_1",
   "p2-islands_block_2",
   "p2-islands_title",
@@ -4240,6 +4335,7 @@
   "p2-tourism_alt_title_liberia",
   "p2-tourism_note_burundi",
   "p2-tourism_note_gabon",
+  "p2-tr_ru_source#2",
   "p2-Рисунок 140",
   "p2-Рисунок 3618",
   "p2-Рисунок 3621",

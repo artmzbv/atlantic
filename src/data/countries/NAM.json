@@ -2034,7 +2034,7 @@
    [
     "Топ-4 культуры, 2023 г.",
     ",",
-    " млн тонн"
+    " тыс. тонн"
    ]
   ],
   "p1-debt_source": [
@@ -2049,6 +2049,14 @@
   ],
   "p1-res_star": [
    [
+    ""
+   ]
+  ],
+  "p2-tr_ru_source": [
+   [
+    "Источник: ",
+    "UN Comtrade ",
+    "",
     ""
    ]
   ],
@@ -2294,14 +2302,19 @@
     "Доступ к воде – средний"
    ]
   ],
+  "p2-TextBox 48": [
+   [
+    "млн чел."
+   ]
+  ],
   "p2-imp_ru_title": [
    [
-    "Экспорт России, млн долл. США, 2024 г. "
+    "Экспорт России, млн долл. США"
    ]
   ],
   "p2-exp_ru_title": [
    [
-    "Импорт России, млн долл. США, 2024 г. "
+    "Импорт России, млн долл. США"
    ]
   ],
   "p2-food_africa_total": [
@@ -3394,67 +3407,100 @@
     "Ресурсы",
     "Использование"
    ],
-   "labelNumFmt": "0.0",
+   "labelNumFmt": "0",
    "series": [
     {
      "values": [
       null,
-      0.2,
+      146.66,
       null,
+      20.99,
       null,
+      14.6,
       null,
+      64.1,
       null,
-      null,
-      0.1,
-      null,
-      0.4
+      373.66
      ],
+     "labels": {
+      "points": {
+       "3": {
+        "delete": true
+       },
+       "5": {
+        "delete": true
+       }
+      }
+     },
      "name": "Потребление и др.",
      "color": "#112C3F"
     },
     {
      "values": [
       null,
-      0.2,
+      199.15,
       null,
       null,
       null,
+      4.64,
       null,
-      null,
-      0.2,
+      197.65,
       null,
       null
      ],
+     "labels": {
+      "points": {
+       "5": {
+        "delete": true
+       }
+      }
+     },
      "name": "Переработка ",
      "color": "#4190CB"
     },
     {
      "values": [
       null,
+      19.01,
       null,
+      7.97,
       null,
+      20.49,
       null,
-      null,
-      null,
-      null,
-      null,
+      0.08,
       null,
       null
      ],
+     "labels": {
+      "points": {
+       "1": {
+        "delete": true
+       },
+       "3": {
+        "delete": true
+       },
+       "5": {
+        "delete": true
+       },
+       "7": {
+        "delete": true
+       }
+      }
+     },
      "name": "Экспорт",
      "color": "#C0DAEE"
     },
     {
      "values": [
-      0.2,
+      157.35,
       null,
+      26.28,
       null,
+      38.94,
       null,
+      105.61,
       null,
-      null,
-      0.1,
-      null,
-      0.4,
+      373.66,
       null
      ],
      "name": "Производство",
@@ -3463,38 +3509,58 @@
     {
      "values": [
       null,
+      4.02,
       null,
       null,
       null,
       null,
       null,
-      null,
-      null,
+      12.0,
       null,
       null
      ],
+     "labels": {
+      "points": {
+       "1": {
+        "delete": true
+       },
+       "7": {
+        "delete": true
+       }
+      }
+     },
      "name": "Изменение запасов",
      "color": "#BFBFBF"
     },
     {
      "values": [
-      0.2,
+      211.49,
       null,
+      2.68,
       null,
+      0.79,
       null,
-      null,
-      null,
-      0.2,
+      168.21,
       null,
       null,
       null
      ],
+     "labels": {
+      "points": {
+       "2": {
+        "delete": true
+       },
+       "4": {
+        "delete": true
+       }
+      }
+     },
      "name": "Импорт",
      "color": "#D9D9D9"
     }
    ],
-   "valUnit": 0.1,
-   "valMax": 0.5
+   "valUnit": 100,
+   "valMax": 400
   },
   "p2-rail_usage_chart": {
    "categories": [
@@ -3867,6 +3933,7 @@
     "2025",
     "2050"
    ],
+   "labelNumFmt": "#,##0,",
    "series": [
     {
      "name": "Люди до 15 лет",
@@ -3874,7 +3941,20 @@
       755.14,
       1133.54,
       1241.81
-     ]
+     ],
+     "labels": {
+      "points": {
+       "0": {
+        "numFmt": "#,##0,"
+       },
+       "1": {
+        "numFmt": "#,##0,"
+       },
+       "2": {
+        "numFmt": "#,##0,"
+       }
+      }
+     }
     },
     {
      "name": "Люди в возрасте 15-59 лет",
@@ -3882,7 +3962,20 @@
       975.8,
       1773.14,
       2787.43
-     ]
+     ],
+     "labels": {
+      "points": {
+       "0": {
+        "numFmt": "#,##0,"
+       },
+       "1": {
+        "numFmt": "#,##0,"
+       },
+       "2": {
+        "numFmt": "#,##0,"
+       }
+      }
+     }
     },
     {
      "name": "Люди старше 60 лет",
@@ -3890,7 +3983,20 @@
       87.71,
       186.14,
       483.06
-     ]
+     ],
+     "labels": {
+      "points": {
+       "0": {
+        "numFmt": "#,##0,"
+       },
+       "1": {
+        "numFmt": "#,##0,"
+       },
+       "2": {
+        "numFmt": "#,##0,"
+       }
+      }
+     }
     },
     {
      "name": "Медианный возраст, лет (пр. ось)",
@@ -3904,8 +4010,8 @@
   },
   "p2-imp_ru_chart": {
    "categories": [
-    "Металлы",
     "Прочее",
+    "Металлы",
     "Растит. продукты",
     "Машины и оборуд.",
     "Удобрения",
@@ -3913,9 +4019,9 @@
    ],
    "valNumFmt": "#,##0",
    "valUnit": 5,
+   "labelNumFmt": "#,##0",
    "series": [
     {
-     "name": "2024",
      "values": [
       0.01,
       0.01,
@@ -3923,34 +4029,81 @@
       0.39,
       11.99,
       13.96
-     ]
+     ],
+     "labels": {
+      "points": {
+       "0": {
+        "numFmt": "#,##0.00"
+       },
+       "1": {
+        "numFmt": "#,##0.00"
+       },
+       "2": {
+        "numFmt": "#,##0.0"
+       },
+       "3": {
+        "numFmt": "#,##0.0"
+       },
+       "4": {
+        "numFmt": "#,##0"
+       },
+       "5": {
+        "numFmt": "#,##0"
+       }
+      }
+     }
     }
    ]
   },
   "p2-exp_ru_chart": {
    "categories": [
+    "Прочее",
     "Топливо и энергетика",
     "Кожевенное сырье, пушнина и изделия",
     "Машины и оборуд.",
-    "Прочее",
     "Растит. продукты",
     "Фрукты, орехи",
     "Рыба"
    ],
    "valNumFmt": "#,##0",
-   "valUnit": 1.0,
+   "valUnit": 1,
+   "labelNumFmt": "#,##0",
    "series": [
     {
-     "name": "2024",
      "values": [
+      0.09,
       0.04,
       0.06,
       0.06,
-      0.09,
       0.18,
       1.47,
       3.71
-     ]
+     ],
+     "labels": {
+      "points": {
+       "0": {
+        "numFmt": "#,##0.0"
+       },
+       "1": {
+        "numFmt": "#,##0.00"
+       },
+       "2": {
+        "numFmt": "#,##0.0"
+       },
+       "3": {
+        "numFmt": "#,##0.0"
+       },
+       "4": {
+        "numFmt": "#,##0.0"
+       },
+       "5": {
+        "numFmt": "#,##0.0"
+       },
+       "6": {
+        "numFmt": "#,##0"
+       }
+      }
+     }
     }
    ]
   },
@@ -4300,7 +4453,10 @@
   "p1-res_comment",
   "p1-res_star",
   "p2-TextBox 49",
+  "p2-exp_ru_chart_alt",
+  "p2-exp_ru_title_alt",
   "p2-inbound_arrivals_title_alt_liberia",
+  "p2-isImportTitle",
   "p2-islands_block_1",
   "p2-islands_block_2",
   "p2-islands_title",
@@ -4323,6 +4479,7 @@
   "p2-tourism_alt_title_liberia",
   "p2-tourism_note_burundi",
   "p2-tourism_note_gabon",
+  "p2-tr_ru_source#2",
   "p2-Рисунок 134",
   "p2-Рисунок 140",
   "p2-Рисунок 92"

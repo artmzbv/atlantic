@@ -369,8 +369,21 @@ DEBT_NOTE = {
 DEBT_YEAR = '2024'
 
 
-# Возрастные группы населения приходят тысячами человек.
+# Возрастные группы населения лежат в таблице миллионами человек.
+# Ось диаграммы в шаблоне подписана «единицами отображения» — тысячами,
+# то есть делит значения на 1000. Поэтому у обычной страны данные
+# переводятся в тысячи человек (ось читается миллионами), а у страны
+# меньше миллиона жителей — в человек (ось читается тысячами):
+# «0 млн» вместо населения Сейшел ничего не говорит.
 POPULATION_SCALE = 1000
+POPULATION_SCALE_SMALL = 1000 * 1000
+POPULATION_THOUSANDS_BELOW = 1      # млн человек
+# подписи сегментов делятся на тысячу так же, как ось: хвостовая запятая
+# в формате числа — деление на 1000 (и в PowerPoint, и в выгрузках)
+POPULATION_LABEL_FMT = '#,##0,'
+POPULATION_UNIT_ID = 'p2-TextBox 48'
+POPULATION_UNIT_MILLION = 'млн чел.'
+POPULATION_UNIT_THOUSAND = 'тыс. чел.'
 
 
 # Блок «Интро»: колонки таблицы и границы кегля. Формулировки у стран
@@ -654,7 +667,68 @@ RU_TRADE_COUNT = 10
 RU_TRADE_TICKS = 5  # делений на оси: чаще подписи сливаются в сплошную строку
 
 
-RU_TRADE_YEAR = '2024'
+# Деления оси только целые: при дробном шаге (0,25) подписи целыми числами
+# повторялись — «0 0 0 1 1 1 2»
+RU_TRADE_AXIS_MIN_STEP = 1
+
+
+# Суммы мельче этого (в млн) считаются в тысячах: в миллионах такие позиции
+# сливаются в пару неразличимых подписей
+RU_TRADE_THOUSANDS_BELOW = 3
+
+
+# год торговли с Россией — из колонки страны: данные обновляются
+# не у всех сразу, и общий год вводил бы в заблуждение. При пропуске
+# хвост «, NNNN г.» снимается, а ряд диаграммы остаётся с именем шаблона
+# (на листе оно не видно: легенды у графика нет)
+RU_TRADE_YEAR_COLUMN = 'trade_ru_year'
+# Подпись под диаграммами: «Источник: UN Comtrade по данным <страны>» —
+# чью таможенную статистику взяли. Страна в родительном падеже лежит
+# в trade_ru_source, место под неё в шаблоне помечено XXX; без колонки
+# хвост «по данным XXX» снимается
+RU_TRADE_SOURCE_ID = 'p2-tr_ru_source'
+# Альтернатива правой диаграмме: у страны с isExport = yes вместо
+# структуры экспорта (группа exp_ru) показывается динамика импорта
+# России за EXPORT_ALT_YEARS. Блок запаркован за правым краем листа
+# и встаёт на место родного по верхним фигурам; у остальных стран
+# прячется он. Копия подписи источника (tr_ru_source#2) не ставится:
+# под блоком уже стоит общая.
+EXPORT_ALT_FLAG_COLUMN = 'isExport'
+EXPORT_ALT_FLAG_ON = 'yes'
+EXPORT_ALT_TITLE_COLUMN = 'isExportTitle'
+EXPORT_ALT_VALUE_COLUMN = 'exp_alt_ru_{year}'
+EXPORT_ALT_YEARS = tuple(str(year) for year in range(2014, 2022))
+EXPORT_ALT_HEAD_ID = 'p2-isImportTitle'
+EXPORT_ALT_TITLE_ID = 'p2-exp_ru_title_alt'
+EXPORT_ALT_CHART_ID = 'p2-exp_ru_chart_alt'
+EXPORT_ALT_SOURCE_ID = 'p2-tr_ru_source#2'
+EXPORT_ALT_IDS = (EXPORT_ALT_HEAD_ID, EXPORT_ALT_TITLE_ID,
+                  EXPORT_ALT_CHART_ID, EXPORT_ALT_SOURCE_ID)
+EXPORT_ALT_NATIVE_IDS = ('p2-exp_ru_title', 'p2-exp_ru_chart')
+EXPORT_ALT_TITLE = 'Импорт России, {unit}, {years} гг. '
+EXPORT_ALT_TICKS = 5
+# значения лежат тысячами долларов, но разброс от сотни долларов
+# (Джибути) до 15,7 млн (Ботсвана) — единица выбирается по максимуму,
+# как у основных диаграмм блока
+EXPORT_ALT_MILLION_FROM = 3000
+EXPORT_ALT_THOUSAND_FROM = 3
+# подписи оси у крупных сумм длиннее, чем рамка запаркованной диаграммы:
+# ей добавляется место до колонки «Проекты России»
+EXPORT_ALT_CHART_WIDEN = 12
+RU_TRADE_SOURCE_COLUMN = 'trade_ru_source'
+RU_TRADE_SOURCE_MARK = 'XXX'
+RU_TRADE_SOURCE_TAIL = 'по данным'
+# сборная позиция всегда внизу диаграммы, как «Остальные» в сельском
+# хозяйстве: по величине она попадала в середину списка
+RU_TRADE_OTHERS = {'Прочее', 'Прочие'}
+# Подписи полос: формат у каждой свой, иначе десятые у крупных позиций
+# только шумят, а целые превращают мелкие в «0» — «0» у полосы читается
+# как отсутствие поставок. Крупные пишутся целыми, позиции мельче трёх —
+# десятыми, а те, у которых и десятые дали бы ноль, — сотыми.
+RU_TRADE_LABEL = '#,##0'
+RU_TRADE_LABEL_TENTHS = '#,##0.0'
+RU_TRADE_LABEL_HUNDREDTHS = '#,##0.00'
+RU_TRADE_TENTHS_BELOW = 3
 
 
 # Бублик «Главные туристы» на втором листе: пять стран и «Прочие».
@@ -1499,10 +1573,11 @@ AGRO_OTHERS_NAME = 'Остальные'
 # год — из колонки agro_year (build_year_caption)
 AGRO_CAPTION_ID = 'p1-agro_info'
 AGRO_YEAR_COLUMN = 'agro_year'
-# У маленьких стран объёмы — десятки тысяч тонн: в млн т с одним знаком
-# все значения округлялись в ноль и диаграмма пустела. Им блок считается
-# в тыс. т — значения ×1000, в подписи «млн тонн» → «тыс. тонн».
-AGRO_THOUSANDS = {'STP', 'SYC', 'COM', 'CPV'}
+# У маленьких стран объёмы — десятки тысяч тонн: в млн т все значения
+# округлялись в ноль и диаграмма пустела. Единица выбирается по самой
+# длинной полосе: меньше AGRO_THOUSANDS_BELOW млн т — блок считается
+# в тыс. т (значения ×1000, в подписи «млн тонн» → «тыс. тонн»).
+AGRO_THOUSANDS_BELOW = 3
 AGRO_UNIT = 'млн тонн'
 AGRO_UNIT_THOUSANDS = 'тыс. тонн'
 AGRO_UNIT_MISSING = set()
@@ -1635,6 +1710,17 @@ HEADER_GENERATED_IDS = {
 }
 
 
+def percent_label_deletes(values, decimals):
+    """Подписи долей, которые при формате блока округлились бы до нуля:
+    «0%» у полосы читается как отсутствие, поэтому подпись снимается."""
+    floor = 0.5 / (100 * 10 ** decimals)
+    return {
+        str(index): {'delete': True}
+        for index, value in enumerate(values)
+        if value is not None and 0 < value < floor
+    }
+
+
 def resource_scale(top):
     """Наименьший шаг и форматы оси и подписей для максимальной доли."""
     percent = top * 100
@@ -1683,7 +1769,8 @@ def build_resources(record):
     if названия:
         chart = {
             'categories': list(reversed(названия)),
-            'series': [{'name': 'Share in %', 'values': list(reversed(доли))}],
+            'series': [{'name': 'Share in %',
+                        'values': list(reversed(доли))}],
             # выше 100% доля мировой добычи не поднимается: запас под колонку
             # мест у ЮАР иначе увёл бы шкалу на 120%
             'valCeiling': 1,
@@ -1703,6 +1790,14 @@ def build_resources(record):
         chart['valNumFmt'] = axis_format
         if label_format:
             chart['labelNumFmt'] = label_format
+        # доля, которая и с этим форматом читалась бы как «0,0%»,
+        # остаётся без подписи
+        deletes = percent_label_deletes(
+            chart['series'][0]['values'],
+            len((label_format or '0.0%').split('.')[-1].rstrip('%')),
+        )
+        if deletes:
+            chart['series'][0]['labels'] = {'points': deletes}
         step = axis_step(
             top * RESOURCE_HEADROOM, RESOURCE_TICKS,
             factors=RESOURCE_STEPS, minimum=minimum,
@@ -1846,14 +1941,20 @@ def build_generation(record, country_name, colors):
         return None
 
     ramp = generation_ramp(colors, len(shares))
-    series = [
-        {
+    series = []
+    for index, (column, value) in enumerate(shares):
+        values = [round(value / total, 6)]
+        item = {
             'name': column,
-            'values': [round(value / total, 6)],
+            'values': values,
             'color': ramp[index] if index < len(ramp) else None,
         }
-        for index, (column, value) in enumerate(shares)
-    ]
+        # подписи в шаблоне целыми процентами: доля мельче половины
+        # процента осталась бы «0%» на сегменте
+        deletes = percent_label_deletes(values, 0)
+        if deletes:
+            item['labels'] = {'points': deletes}
+        series.append(item)
     # единственная категория не показывается (ось категорий скрыта)
     return {'categories': [country_name], 'series': series}
 
@@ -1980,6 +2081,23 @@ def axis_step(top, ticks, factors=(1, 2, 2.5, 5), minimum=None):
     return 10 * power
 
 
+def population_thousands(record):
+    """Считать ли население тысячами человек: по самому населённому году."""
+    top = 0.0
+    for year in POPULATION_YEARS:
+        total = 0.0
+        for _, column in POPULATION_GROUPS:
+            raw = record.get(column.format(year=year))
+            if is_missing(raw):
+                continue
+            try:
+                total += float(raw)
+            except (TypeError, ValueError):
+                continue
+        top = max(top, total)
+    return 0 < top < POPULATION_THOUSANDS_BELOW
+
+
 def build_population(record):
     """Возрастная структура населения по годам и медианный возраст."""
     def row(column, scale=1):
@@ -1995,16 +2113,139 @@ def build_population(record):
                 values.append(None)
         return values
 
+    scale = POPULATION_SCALE_SMALL if population_thousands(record)         else POPULATION_SCALE
     series = []
     for name, column in POPULATION_GROUPS:
-        values = row(column, POPULATION_SCALE)
+        values = row(column, scale)
         if all(value is None for value in values):
             return None
-        series.append({'name': name, 'values': values})
+        # формат ставится каждой подписи: общий выгрузки не перебивают,
+        # раз в шаблоне у подписей задан свой
+        series.append({'name': name, 'values': values, 'labels': {'points': {
+            str(index): {'numFmt': POPULATION_LABEL_FMT}
+            for index, value in enumerate(values) if value is not None
+        }}})
 
     median_name, median_column = POPULATION_MEDIAN
     series.append({'name': median_name, 'values': row(median_column)})
-    return {'categories': list(POPULATION_YEARS), 'series': series}
+    return {'categories': list(POPULATION_YEARS),
+            # подписи сегментов и ось читаются в одних единицах
+            'labelNumFmt': POPULATION_LABEL_FMT,
+            'series': series}
+
+
+def ru_trade_label_format(value):
+    """Формат подписи одной полосы (RU_TRADE_LABEL*)."""
+    if value >= RU_TRADE_TENTHS_BELOW:
+        return RU_TRADE_LABEL
+    return RU_TRADE_LABEL_TENTHS if round(value, 1)         else RU_TRADE_LABEL_HUNDREDTHS
+
+
+def ru_trade_year(record):
+    """Год торговли с Россией из tr_ru_year; при пропуске None."""
+    return _edu_year(record.get(RU_TRADE_YEAR_COLUMN))
+
+
+def ru_trade_caption(columns, unit, year):
+    """Подпись диаграммы торговли с Россией: единица по величине сумм
+    и год страны; без года хвост «, NNNN г.» снимается."""
+    title = columns['title']
+    if not year:
+        title = re.sub(r',?\s*\{year\}\s*г\.\s*', '', title)
+        return title.format(unit=unit)
+    return title.format(unit=unit, year=year)
+
+
+def export_alt_on(record):
+    """Показывать ли динамику импорта вместо структуры экспорта."""
+    raw = record.get(EXPORT_ALT_FLAG_COLUMN)
+    return not is_missing(raw)         and str(raw).strip().lower() == EXPORT_ALT_FLAG_ON
+
+
+def build_export_alt(record):
+    """Динамика импорта России по годам вместо структуры экспорта.
+
+    Возвращает (тексты, диаграммы, рамки, скрытые). У страны без флага
+    блок прячется целиком, у страны с флагом — прячется родной."""
+    if not export_alt_on(record):
+        return {}, {}, {}, list(EXPORT_ALT_IDS)
+
+    years, values = [], []
+    for year in EXPORT_ALT_YEARS:
+        raw = record.get(EXPORT_ALT_VALUE_COLUMN.format(year=year))
+        if is_missing(raw):
+            continue
+        try:
+            values.append(round(float(raw), 2))
+        except (TypeError, ValueError):
+            continue
+        years.append(year)
+    if not values:
+        return {}, {}, {}, list(EXPORT_ALT_IDS)
+
+    top = max(values)
+    if top >= EXPORT_ALT_MILLION_FROM:
+        scale, unit = 0.001, 'млн долл. США'
+    elif top < EXPORT_ALT_THOUSAND_FROM:
+        scale, unit = 1000, 'долл. США'
+    else:
+        scale, unit = 1, 'тыс. долл. США'
+    values = [round(value * scale, 2) for value in values]
+
+    # блок встаёт на место родного: верхние фигуры совмещаются
+    native = element_box(EXPORT_ALT_NATIVE_IDS[0])
+    head = element_box(EXPORT_ALT_HEAD_ID)
+    boxes = {}
+    if native and head:
+        dx, dy = native[0] - head[0], native[1] - head[1]
+        for ident in EXPORT_ALT_IDS:
+            if ident == EXPORT_ALT_SOURCE_ID:
+                continue
+            box = element_box(ident)
+            if box:
+                width = box[2] + (EXPORT_ALT_CHART_WIDEN
+                                  if ident == EXPORT_ALT_CHART_ID else 0)
+                boxes[ident] = [box[0] + dx, box[1] + dy, width, box[3]]
+
+    raw_head = record.get(EXPORT_ALT_TITLE_COLUMN)
+    head_text = '' if is_missing(raw_head) else str(raw_head).strip()
+    # «0» в колонке заголовка — тоже пропуск
+    if head_text in ('0', '0.0'):
+        head_text = ''
+    span = years[0] if years[0] == years[-1] else f'{years[0]}-{years[-1]}'
+    text = {
+        EXPORT_ALT_HEAD_ID: [[head_text]],
+        EXPORT_ALT_TITLE_ID: [[EXPORT_ALT_TITLE.format(unit=unit,
+                                                        years=span)]],
+    }
+    chart = {
+        'categories': years,
+        'valNumFmt': '#,##0',
+        'series': [{'values': values}],
+    }
+    step = axis_step(max(values) * 1.05, EXPORT_ALT_TICKS, minimum=1)
+    if step:
+        chart['valUnit'] = step
+    return (text, {EXPORT_ALT_CHART_ID: chart}, boxes,
+            list(EXPORT_ALT_NATIVE_IDS) + [EXPORT_ALT_SOURCE_ID])
+
+
+def build_ru_trade_source(record, has_charts):
+    """Подпись источника под блоком торговли с Россией."""
+    paragraphs = template_text(RU_TRADE_SOURCE_ID)
+    if not paragraphs:
+        return {}
+    if not has_charts:
+        return {RU_TRADE_SOURCE_ID: [['']]}
+    raw = record.get(RU_TRADE_SOURCE_COLUMN)
+    country = '' if is_missing(raw) else str(raw).strip()
+    return {RU_TRADE_SOURCE_ID: [
+        ['' if not country and (RU_TRADE_SOURCE_MARK in run
+                                or RU_TRADE_SOURCE_TAIL in run)
+         else run.replace(RU_TRADE_SOURCE_MARK, country)
+         for run in paragraph]
+        for paragraph in paragraphs
+    ]}
 
 
 def build_ru_trade(record, columns):
@@ -2021,26 +2262,38 @@ def build_ru_trade(record, columns):
             continue
         if value <= 0:
             continue
-        items.append((str(name_raw).strip(), round(value, 2)))
+        items.append((str(name_raw).strip(), value))
 
     if not items:
         return None, None
 
-    # снизу вверх по возрастанию: крупнейшая позиция оказывается сверху
-    items.sort(key=lambda item: item[1])
+    # снизу вверх по возрастанию: крупнейшая позиция оказывается сверху,
+    # сборная «Прочее» — всегда нижней полосой, какой бы она ни была
+    items.sort(key=lambda item: (item[0] not in RU_TRADE_OTHERS, item[1]))
     top = max(value for _, value in items)
-    thousands = top < 1
+    thousands = top < RU_TRADE_THOUSANDS_BELOW
     scale = 1000 if thousands else 1
+    year = ru_trade_year(record)
+    values = [round(value * scale, 2) for _, value in items]
+    series = {'values': values}
+    if year:
+        series['name'] = str(year)
+    # формат задаётся каждой полосе: у правой диаграммы в шаблоне стоит
+    # свой формат подписей, и выгрузки не дают перебить его общим —
+    # иначе на сайте «46», а в PPTX «46,3»
+    series['labels'] = {'points': {
+        str(index): {'numFmt': ru_trade_label_format(value)}
+        for index, value in enumerate(values)
+    }}
     chart = {
         'categories': [name for name, _ in items],
         # ось — только целыми: десятые доли на делениях зашумляют график,
         # а сами подписи полос берут дробный формат из шаблона
         'valNumFmt': '#,##0',
-        'valUnit': axis_step(top * scale, RU_TRADE_TICKS),
-        'series': [{
-            'name': RU_TRADE_YEAR,
-            'values': [round(value * scale, 2) for _, value in items],
-        }],
+        'valUnit': axis_step(top * scale, RU_TRADE_TICKS,
+                             minimum=RU_TRADE_AXIS_MIN_STEP),
+        'labelNumFmt': RU_TRADE_LABEL,
+        'series': [series],
     }
     return chart, ('тыс.' if thousands else 'млн')
 
@@ -2947,9 +3200,21 @@ def build_airports(record, code):
         if not status_star_used and (international or own_footnote):
             status_word += '*'
             status_star_used = True
-        capacity = whole(record.get(f'airport_{number}_value'))
-        capacity_text = (f'{capacity:,}'.replace(',', ' ')
-                         if capacity is not None else '—')
+        # ёмкость лежит уже в тысячах человек: у малых аэропортов она
+        # меньше единицы, и целыми такая карточка читалась как «0»
+        raw_capacity = record.get(f'airport_{number}_value')
+        capacity = None
+        if not is_missing(raw_capacity):
+            try:
+                capacity = float(raw_capacity)
+            except (TypeError, ValueError):
+                capacity = None
+        if capacity is None:
+            capacity_text = '—'
+        elif abs(capacity) >= 1:
+            capacity_text = f'{int(round(capacity)):,}'.replace(',', ' ')
+        else:
+            capacity_text = format_keeping_nonzero(capacity)
         star = '**' if number == 1 else ''
         text[ident] = [
             [f'г. {str(city).strip()}'],
@@ -3207,7 +3472,8 @@ def build_ports(record):
             )
         share = lambda raw: (  # noqa: E731
             'нет данных' if ships == 0
-            else f'{int(round(value))}%' if (value := number(raw)) is not None else '—'
+            else f'{format_keeping_nonzero(value)}%'
+            if (value := number(raw)) is not None else '—'
         )
         industries = [
             str(record.get(f'industry_{k}_{n}')).strip()
@@ -3399,6 +3665,19 @@ def _agro_num(record, column):
         return None
 
 
+def agro_thousands(record):
+    """Считать ли блок в тыс. т: по самой длинной полосе пары
+    «Ресурсы/Использование» среди топ-4 культур и «Остальных»."""
+    top = 0.0
+    for prefix in ('top_1', 'top_2', 'top_3', 'top_4', 'others'):
+        take = lambda col: _agro_num(record, f'{prefix}_{col}') or 0
+        stock = take('stock_value')
+        resources = take('production_value') + take('import_value')             + max(-stock, 0)
+        use = take('processed_value') + take('export_value')             + max(stock, 0)
+        top = max(top, resources, use)
+    return 0 < top < AGRO_THOUSANDS_BELOW
+
+
 def build_agro(record, scale=1):
     """Блок «Сельское хозяйство»: пары полос «Ресурсы/Использование».
 
@@ -3421,22 +3700,24 @@ def build_agro(record, scale=1):
         return text, None
 
     def parts(prefix, name):
-        take = lambda col: round(
-            (_agro_num(record, f'{prefix}_{col}') or 0) * scale, 1
-        )
+        # значения остаются как в данных: округление только при выводе.
+        # Раньше слагаемые округлялись до десятых сразу, и остаток
+        # «Потребление и др.» собирал ошибки — у Гамбии 6,9 тыс. т риса
+        # превращались в 100 тыс. т
+        take = lambda col: (_agro_num(record, f'{prefix}_{col}') or 0) * scale
         prod, imp = take('production_value'), take('import_value')
         proc, exp = take('processed_value'), take('export_value')
         stock = take('stock_value')
         stw = -stock if stock < 0 else 0.0
         stb = stock if stock > 0 else 0.0
-        rest = max(round(prod + imp + stw - proc - exp - stb, 1), 0.0)
+        rest = max(prod + imp + stw - proc - exp - stb, 0.0)
         return {'name': name, 'prod': prod, 'imp': imp, 'stw': stw,
                 'stb': stb, 'proc': proc, 'exp': exp, 'rest': rest,
-                'thr': round(prod + imp + stw, 1),
+                'thr': prod + imp + stw,
                 # у части стран данные FAO не сходятся и использование
                 # длиннее ресурсов — шкала и порог подписей обязаны
                 # покрывать обе стороны пары
-                'use': round(proc + exp + stb + rest, 1)}
+                'use': proc + exp + stb + rest}
 
     rows = []
     for name, prefix in named:
@@ -3461,15 +3742,20 @@ def build_agro(record, scale=1):
     slots = [None] * (2 * AGRO_PAIRS)
     series = {key: list(slots) for key in
               ('prod', 'stock', 'imp', 'rest', 'proc', 'exp')}
+    # в диаграмму значения идут округлёнными до сотых: полосы складываются
+    # из них, и мельче сотой доли единицы сегмент всё равно не виден
+    def segment(value):
+        return round(value, 2) or None
+
     for pair, info in enumerate(reversed(rows)):
         even, odd = 2 * pair, 2 * pair + 1
-        series['prod'][even] = info['prod'] or None
-        series['imp'][even] = info['imp'] or None
-        series['stock'][even] = info['stw'] or None
-        series['stock'][odd] = info['stb'] or None
-        series['proc'][odd] = info['proc'] or None
-        series['exp'][odd] = info['exp'] or None
-        series['rest'][odd] = info['rest'] or None
+        series['prod'][even] = segment(info['prod'])
+        series['imp'][even] = segment(info['imp'])
+        series['stock'][even] = segment(info['stw'])
+        series['stock'][odd] = segment(info['stb'])
+        series['proc'][odd] = segment(info['proc'])
+        series['exp'][odd] = segment(info['exp'])
+        series['rest'][odd] = segment(info['rest'])
 
     floor = max(max(row['thr'], row['use']) for row in rows) * AGRO_LABEL_MIN
     def with_labels(values):
@@ -3507,7 +3793,7 @@ def build_agro(record, scale=1):
     # читается как отсутствие объёма.
     shown = [value for values in series.values() for value in values
              if value is not None and value >= floor]
-    label_format = '0.0' if any(abs(value) < 0.5 for value in shown) else '0'
+    label_format = '0.0' if any(abs(value) < 0.95 for value in shown) else '0'
 
     chart = {
         'categories': ['Ресурсы', 'Использование'] * AGRO_PAIRS,
@@ -3524,12 +3810,12 @@ def build_agro(record, scale=1):
     return text, chart
 
 
-def build_agro_caption(record, code):
-    """Подпись «Топ-4 культуры, NNNN г., млн тонн»: год страны, а у стран
-    из AGRO_THOUSANDS — «тыс. тонн». Нет единицы в шаблонной подписи —
-    страна попадает в отчёт импорта."""
+def build_agro_caption(record, code, thousands):
+    """Подпись «Топ-4 культуры, NNNN г., млн тонн»: год страны, а у блока
+    в тыс. т — «тыс. тонн». Нет единицы в шаблонной подписи — страна
+    попадает в отчёт импорта."""
     caption = build_year_caption(AGRO_CAPTION_ID, record, AGRO_YEAR_COLUMN)
-    if code not in AGRO_THOUSANDS or AGRO_CAPTION_ID not in caption:
+    if not thousands or AGRO_CAPTION_ID not in caption:
         return caption
     paragraphs = caption[AGRO_CAPTION_ID]
     if not any(AGRO_UNIT in run for paragraph in paragraphs
@@ -3722,11 +4008,32 @@ def build_territory(record):
     return {TERRITORY_ID: [[f'{percent}%'], [TERRITORY_CAPTION]]}
 
 
-def format_trade_total(value):
-    """Объём товарной группы: млн долл. США целыми, как в шаблоне."""
+def format_keeping_nonzero(value, digits=0, limit=2):
+    """Число текстом: целым, как в шаблоне, но ненулевая величина не
+    превращается в «0» — знаков после запятой добавляется столько,
+    сколько нужно, чтобы показать её (не больше limit).
+
+    У товарных групп объём бывает 0,3 млн долл., у морских долей — 0,1%,
+    у аэропорта — 0,2 тыс. чел.; целыми все они читались как отсутствие.
+    """
     if value is None:
         return ''
-    return f'{decimal.Decimal(str(value)).quantize(decimal.Decimal(1), rounding=decimal.ROUND_HALF_UP):f}'
+    amount = decimal.Decimal(str(value))
+    step = decimal.Decimal(1).scaleb(-digits)
+    rounded = amount.quantize(step, rounding=decimal.ROUND_HALF_UP)
+    if rounded == 0 and amount != 0:
+        if digits < limit:
+            return format_keeping_nonzero(value, digits + 1, limit)
+        # мельче последнего знака: «0,00» соврало бы про отсутствие
+        step = f'{decimal.Decimal(1).scaleb(-limit):f}'.replace('.', ',')
+        return f'>-{step}' if amount < 0 else f'<{step}'
+    text = f'{rounded:f}'
+    return text.replace('.', ',') if digits else text
+
+
+def format_trade_total(value):
+    """Объём товарной группы: млн долл. США целыми, как в шаблоне."""
+    return format_keeping_nonzero(value)
 
 
 def build_trade_flow(record, side, partner_colors, others_color, partners):
@@ -4705,13 +5012,16 @@ def main():
         text.update(build_energy(record or {}, runs))
         text.update(build_digital(record or {}, runs))
         text.update(build_digital_extra(record or {}, runs))
+        agro_thousand = agro_thousands(record or {})
         agro_text, agro_chart = build_agro(
-            record or {}, 1000 if country['code'] in AGRO_THOUSANDS else 1
+            record or {}, 1000 if agro_thousand else 1
         )
         text.update(agro_text)
         charts[AGRO_CHART_ID] = agro_chart
         # подпись блока — с годом данных страны и её единицами
-        text.update(build_agro_caption(record or {}, country['code']))
+        text.update(build_agro_caption(
+            record or {}, country['code'], agro_thousand
+        ))
         # год скорости ШПД снова статичный текст шаблона: прежние импорты
         # записывали его в страну, и след надо вычистить, иначе пустое
         # значение перекрыло бы «2026 г.» из шаблона
@@ -4918,21 +5228,44 @@ def main():
             charts.pop(WATER_CHART_ID, None)
 
         population = build_population(record or {})
+        text.pop(POPULATION_UNIT_ID, None)
         if population:
             charts[POPULATION_CHART_ID] = population
+            text[POPULATION_UNIT_ID] = [[
+                POPULATION_UNIT_THOUSAND
+                if population_thousands(record or {})
+                else POPULATION_UNIT_MILLION
+            ]]
         else:
             charts.pop(POPULATION_CHART_ID, None)
 
+        ru_trade_charts = False
         for chart_id, columns in RU_TRADE.items():
             ru_trade, unit = build_ru_trade(record or {}, columns)
             text.pop(columns['caption'], None)
             if ru_trade:
                 charts[chart_id] = ru_trade
-                text[columns['caption']] = [[columns['title'].format(
-                    unit=unit, year=RU_TRADE_YEAR
+                ru_trade_charts = True
+                text[columns['caption']] = [[ru_trade_caption(
+                    columns, unit, ru_trade_year(record or {})
                 )]]
             else:
                 charts.pop(chart_id, None)
+        text.update(build_ru_trade_source(record or {}, ru_trade_charts))
+
+        # лист 2: динамика импорта России вместо структуры экспорта.
+        # След прошлых прогонов вычищается, как у прочих альтернатив:
+        # страна, сменившая isExport, не должна тащить старую разметку
+        export_alt = build_export_alt(record or {})
+        alt_text, alt_charts, alt_boxes, alt_hidden = export_alt
+        for ident in EXPORT_ALT_IDS:
+            text.pop(ident, None)
+            charts.pop(ident, None)
+            content.setdefault('boxes', {}).pop(ident, None)
+        text.update(alt_text)
+        charts.update(alt_charts)
+        content.setdefault('boxes', {}).update(alt_boxes)
+        content['hidden'] = sorted(set(content['hidden']) | set(alt_hidden))
 
         food = build_food(record or {}, country['name'])
         for ident in (FOOD_AFRICA_TOTAL_ID, FOOD_COUNTRY_TOTAL_ID):

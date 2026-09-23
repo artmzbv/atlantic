@@ -1252,12 +1252,12 @@
   ],
   "p1-top_3_production_name": [
    [
-    "Томаты"
+    "Картофель"
    ]
   ],
   "p1-top_4_production_name": [
    [
-    "Картофель"
+    "Томаты"
    ]
   ],
   "p1-agro_others": [
@@ -1901,7 +1901,7 @@
    [
     "Топ-4 культуры, 2023 г.",
     ",",
-    " млн тонн"
+    " тыс. тонн"
    ]
   ],
   "p1-debt_source": [
@@ -1916,6 +1916,14 @@
   ],
   "p1-res_star": [
    [
+    ""
+   ]
+  ],
+  "p2-tr_ru_source": [
+   [
+    "Источник: ",
+    "UN Comtrade ",
+    "",
     ""
    ]
   ],
@@ -2181,14 +2189,19 @@
     "Доступ к воде – высокий"
    ]
   ],
+  "p2-TextBox 48": [
+   [
+    "млн чел."
+   ]
+  ],
   "p2-imp_ru_title": [
    [
-    "Экспорт России, тыс. долл. США, 2024 г. "
+    "Экспорт России, тыс. долл. США"
    ]
   ],
   "p2-exp_ru_title": [
    [
-    "Импорт России, тыс. долл. США, 2024 г. "
+    "Импорт России, тыс. долл. США"
    ]
   ],
   "p2-food_africa_total": [
@@ -3232,72 +3245,117 @@
     "Ресурсы",
     "Использование"
    ],
-   "labelNumFmt": "0.0",
+   "labelNumFmt": "0",
    "series": [
     {
      "values": [
       null,
-      0.3,
+      270.05,
       null,
+      20.4,
       null,
+      22.23,
       null,
+      32.92,
       null,
-      null,
-      null,
-      null,
-      0.3
+      292.41
      ],
+     "labels": {
+      "points": {
+       "3": {
+        "delete": true
+       },
+       "5": {
+        "delete": true
+       },
+       "7": {
+        "delete": true
+       }
+      }
+     },
      "name": "Потребление и др.",
      "color": "#112C3F"
     },
     {
      "values": [
       null,
-      0.2,
+      160.55,
       null,
       null,
       null,
+      0.47,
       null,
       null,
       null,
-      null,
-      2.2
+      2160.25
      ],
+     "labels": {
+      "points": {
+       "1": {
+        "delete": true
+       },
+       "5": {
+        "delete": true
+       }
+      }
+     },
      "name": "Переработка ",
      "color": "#4190CB"
     },
     {
      "values": [
       null,
+      15.83,
       null,
       null,
       null,
+      0.06,
       null,
-      null,
-      null,
-      null,
+      0.01,
       null,
       null
      ],
+     "labels": {
+      "points": {
+       "1": {
+        "delete": true
+       },
+       "5": {
+        "delete": true
+       },
+       "7": {
+        "delete": true
+       }
+      }
+     },
      "name": "Экспорт",
      "color": "#C0DAEE"
     },
     {
      "values": [
-      0.1,
+      104.2,
       null,
+      20.38,
       null,
+      13.72,
       null,
+      32.91,
       null,
-      null,
-      null,
-      null,
-      2.5,
+      2452.65,
       null
      ],
      "labels": {
       "points": {
        "0": {
+        "delete": true
+       },
+       "2": {
+        "delete": true
+       },
+       "4": {
+        "delete": true
+       },
+       "6": {
         "delete": true
        }
       }
@@ -3308,7 +3366,7 @@
     {
      "values": [
       null,
-      null,
+      22.88,
       null,
       null,
       null,
@@ -3318,28 +3376,48 @@
       null,
       null
      ],
+     "labels": {
+      "points": {
+       "1": {
+        "delete": true
+       }
+      }
+     },
      "name": "Изменение запасов",
      "color": "#BFBFBF"
     },
     {
      "values": [
-      0.4,
+      365.11,
       null,
+      0.02,
       null,
+      9.03,
       null,
-      null,
-      null,
-      null,
+      0.03,
       null,
       null,
       null
      ],
+     "labels": {
+      "points": {
+       "2": {
+        "delete": true
+       },
+       "4": {
+        "delete": true
+       },
+       "6": {
+        "delete": true
+       }
+      }
+     },
      "name": "Импорт",
      "color": "#D9D9D9"
     }
    ],
-   "valUnit": 0.5,
-   "valMax": 3.0
+   "valUnit": 500,
+   "valMax": 3000
   },
   "p2-rail_usage_chart": null,
   "p2-rail_status_chart": null,
@@ -3667,6 +3745,7 @@
     "2025",
     "2050"
    ],
+   "labelNumFmt": "#,##0,",
    "series": [
     {
      "name": "Люди до 15 лет",
@@ -3674,7 +3753,20 @@
       311.24,
       184.37,
       126.39
-     ]
+     ],
+     "labels": {
+      "points": {
+       "0": {
+        "numFmt": "#,##0,"
+       },
+       "1": {
+        "numFmt": "#,##0,"
+       },
+       "2": {
+        "numFmt": "#,##0,"
+       }
+      }
+     }
     },
     {
      "name": "Люди в возрасте 15-59 лет",
@@ -3682,7 +3774,20 @@
       798.43,
       823.31,
       607.35
-     ]
+     ],
+     "labels": {
+      "points": {
+       "0": {
+        "numFmt": "#,##0,"
+       },
+       "1": {
+        "numFmt": "#,##0,"
+       },
+       "2": {
+        "numFmt": "#,##0,"
+       }
+      }
+     }
     },
     {
      "name": "Люди старше 60 лет",
@@ -3690,7 +3795,20 @@
       106.96,
       260.6,
       373.46
-     ]
+     ],
+     "labels": {
+      "points": {
+       "0": {
+        "numFmt": "#,##0,"
+       },
+       "1": {
+        "numFmt": "#,##0,"
+       },
+       "2": {
+        "numFmt": "#,##0,"
+       }
+      }
+     }
     },
     {
      "name": "Медианный возраст, лет (пр. ось)",
@@ -3715,9 +3833,9 @@
    ],
    "valNumFmt": "#,##0",
    "valUnit": 100,
+   "labelNumFmt": "#,##0",
    "series": [
     {
-     "name": "2024",
      "values": [
       20.0,
       40.0,
@@ -3727,7 +3845,35 @@
       190.0,
       200.0,
       490.0
-     ]
+     ],
+     "labels": {
+      "points": {
+       "0": {
+        "numFmt": "#,##0"
+       },
+       "1": {
+        "numFmt": "#,##0"
+       },
+       "2": {
+        "numFmt": "#,##0"
+       },
+       "3": {
+        "numFmt": "#,##0"
+       },
+       "4": {
+        "numFmt": "#,##0"
+       },
+       "5": {
+        "numFmt": "#,##0"
+       },
+       "6": {
+        "numFmt": "#,##0"
+       },
+       "7": {
+        "numFmt": "#,##0"
+       }
+      }
+     }
     }
    ]
   },
@@ -3740,15 +3886,31 @@
    ],
    "valNumFmt": "#,##0",
    "valUnit": 200,
+   "labelNumFmt": "#,##0",
    "series": [
     {
-     "name": "2024",
      "values": [
       10.0,
       10.0,
       100.0,
       580.0
-     ]
+     ],
+     "labels": {
+      "points": {
+       "0": {
+        "numFmt": "#,##0"
+       },
+       "1": {
+        "numFmt": "#,##0"
+       },
+       "2": {
+        "numFmt": "#,##0"
+       },
+       "3": {
+        "numFmt": "#,##0"
+       }
+      }
+     }
     }
    ]
   },
@@ -3776,7 +3938,14 @@
      "values": [
       0.00293
      ],
-     "color": "#2E6893"
+     "color": "#2E6893",
+     "labels": {
+      "points": {
+       "0": {
+        "delete": true
+       }
+      }
+     }
     },
     {
      "name": "Биоэнергетика",
@@ -4111,7 +4280,10 @@
   "p2-TextBox 3626",
   "p2-TextBox 3630",
   "p2-TextBox 49",
+  "p2-exp_ru_chart_alt",
+  "p2-exp_ru_title_alt",
   "p2-inbound_arrivals_title_alt_liberia",
+  "p2-isImportTitle",
   "p2-landlocked_ports_alternative_1",
   "p2-landlocked_ports_alternative_2",
   "p2-landlocked_ports_comments_ru",
@@ -4135,6 +4307,7 @@
   "p2-tourism_alt_title_liberia",
   "p2-tourism_note_burundi",
   "p2-tourism_note_gabon",
+  "p2-tr_ru_source#2",
   "p2-Рисунок 134",
   "p2-Рисунок 140",
   "p2-Рисунок 92"

@@ -1387,52 +1387,52 @@
   ],
   "p2-school_enrollment_primary": [
    [
-    "113 %"
+    "156 %"
    ]
   ],
   "p2-primary_sub_saharan_africa": [
    [
-    "94%"
+    "96%"
    ]
   ],
   "p2-school_enrollment_primary_year": [
    [
-    "2010 г."
+    "2018 г."
    ]
   ],
   "p2-school_enrollment_secondary": [
    [
-    "—"
+    "66 %"
    ]
   ],
   "p2-secondary_sub_saharan_africa": [
    [
-    "—"
+    "43%"
    ]
   ],
   "p2-school_enrollment_secondary_year": [
    [
-    ""
+    "2018 г."
    ]
   ],
   "p2-school_enrollment_tertiary": [
    [
-    "—"
+    "4 %"
    ]
   ],
   "p2-tertiary_sub_saharan_africa": [
    [
-    "—"
+    "9,1%"
    ]
   ],
   "p2-school_enrollment_tertiary_year": [
    [
-    ""
+    "2018 г."
    ]
   ],
   "p2-tertiary_sub_saharan_africa_caption": [
    [
-    "среднее по Африке ниже Сахары"
+    "среднее по Африке ниже Сахары в 2018 г."
    ]
   ],
   "p2-gov_exp_on_edu_%_gdp": [
@@ -1850,7 +1850,7 @@
    [
     "Топ-4 культуры, 2023 г.",
     ",",
-    " млн тонн"
+    " тыс. тонн"
    ]
   ],
   "p1-debt_source": [
@@ -1866,6 +1866,14 @@
   "p1-res_star": [
    [
     "*"
+   ]
+  ],
+  "p2-tr_ru_source": [
+   [
+    "Источник: ",
+    "UN Comtrade ",
+    "",
+    ""
    ]
   ],
   "p1-TextBox 11": [
@@ -2093,6 +2101,26 @@
   "p2-water_title": [
    [
     "Доступ к воде – низкий"
+   ]
+  ],
+  "p2-TextBox 48": [
+   [
+    "млн чел."
+   ]
+  ],
+  "p2-imp_ru_title": [
+   [
+    "Экспорт России, тыс. долл. США"
+   ]
+  ],
+  "p2-isImportTitle": [
+   [
+    "Импорт не превышал 200 тыс. долл. США"
+   ]
+  ],
+  "p2-exp_ru_title_alt": [
+   [
+    "Импорт России, тыс. долл. США, 2014-2021 гг. "
    ]
   ],
   "p2-food_africa_total": [
@@ -2953,36 +2981,46 @@
     "Ресурсы",
     "Использование"
    ],
-   "labelNumFmt": "0.0",
+   "labelNumFmt": "0",
    "series": [
     {
      "values": [
       null,
-      0.3,
+      287.59,
       null,
-      0.1,
+      87.23,
       null,
+      51.55,
       null,
+      7.23,
       null,
-      null,
-      null,
-      null
+      14.08
      ],
+     "labels": {
+      "points": {
+       "7": {
+        "delete": true
+       },
+       "9": {
+        "delete": true
+       }
+      }
+     },
      "name": "Потребление и др.",
      "color": "#112C3F"
     },
     {
      "values": [
       null,
-      0.2,
+      185.36,
       null,
       null,
       null,
       null,
       null,
-      0.1,
+      136.5,
       null,
-      0.2
+      212.5
      ],
      "name": "Переработка ",
      "color": "#4190CB"
@@ -2990,30 +3028,37 @@
     {
      "values": [
       null,
+      0.35,
       null,
       null,
       null,
-      null,
-      0.1,
+      63.02,
       null,
       null,
       null,
       null
      ],
+     "labels": {
+      "points": {
+       "1": {
+        "delete": true
+       }
+      }
+     },
      "name": "Экспорт",
      "color": "#C0DAEE"
     },
     {
      "values": [
-      0.5,
+      467.01,
       null,
-      0.1,
+      87.23,
       null,
-      0.1,
+      114.56,
       null,
-      0.1,
+      143.82,
       null,
-      0.2,
+      226.4,
       null
      ],
      "name": "Производство",
@@ -3021,22 +3066,33 @@
     },
     {
      "values": [
+      0.01,
       null,
       null,
       null,
       null,
       null,
       null,
-      null,
-      null,
+      0.08,
       null,
       null
      ],
+     "labels": {
+      "points": {
+       "0": {
+        "delete": true
+       },
+       "7": {
+        "delete": true
+       }
+      }
+     },
      "name": "Изменение запасов",
      "color": "#BFBFBF"
     },
     {
      "values": [
+      6.28,
       null,
       null,
       null,
@@ -3044,16 +3100,25 @@
       null,
       null,
       null,
-      null,
-      null,
+      0.18,
       null
      ],
+     "labels": {
+      "points": {
+       "0": {
+        "delete": true
+       },
+       "8": {
+        "delete": true
+       }
+      }
+     },
      "name": "Импорт",
      "color": "#D9D9D9"
     }
    ],
-   "valUnit": 0.1,
-   "valMax": 0.6000000000000001
+   "valUnit": 100,
+   "valMax": 500
   },
   "p2-rail_usage_chart": null,
   "p2-rail_status_chart": null,
@@ -3311,6 +3376,7 @@
     "2025",
     "2050"
    ],
+   "labelNumFmt": "#,##0,",
    "series": [
     {
      "name": "Люди до 15 лет",
@@ -3318,7 +3384,20 @@
       551.32,
       862.13,
       1000.75
-     ]
+     ],
+     "labels": {
+      "points": {
+       "0": {
+        "numFmt": "#,##0,"
+       },
+       "1": {
+        "numFmt": "#,##0,"
+       },
+       "2": {
+        "numFmt": "#,##0,"
+       }
+      }
+     }
     },
     {
      "name": "Люди в возрасте 15-59 лет",
@@ -3326,7 +3405,20 @@
       619.19,
       1275.18,
       2134.6
-     ]
+     ],
+     "labels": {
+      "points": {
+       "0": {
+        "numFmt": "#,##0,"
+       },
+       "1": {
+        "numFmt": "#,##0,"
+       },
+       "2": {
+        "numFmt": "#,##0,"
+       }
+      }
+     }
     },
     {
      "name": "Люди старше 60 лет",
@@ -3334,7 +3426,20 @@
       64.24,
       112.2,
       303.26
-     ]
+     ],
+     "labels": {
+      "points": {
+       "0": {
+        "numFmt": "#,##0,"
+       },
+       "1": {
+        "numFmt": "#,##0,"
+       },
+       "2": {
+        "numFmt": "#,##0,"
+       }
+      }
+     }
     },
     {
      "name": "Медианный возраст, лет (пр. ось)",
@@ -3625,11 +3730,92 @@
      "color": "#C0DAEE"
     }
    ]
+  },
+  "p2-imp_ru_chart": {
+   "categories": [
+    "Навигационные приборы и компасы",
+    "Провода и кабели",
+    "Кровь, сыворотки и вакцины"
+   ],
+   "valNumFmt": "#,##0",
+   "valUnit": 20,
+   "labelNumFmt": "#,##0",
+   "series": [
+    {
+     "values": [
+      6.05,
+      50.62,
+      84.39
+     ],
+     "labels": {
+      "points": {
+       "0": {
+        "numFmt": "#,##0"
+       },
+       "1": {
+        "numFmt": "#,##0"
+       },
+       "2": {
+        "numFmt": "#,##0"
+       }
+      }
+     }
+    }
+   ]
+  },
+  "p2-exp_ru_chart_alt": {
+   "categories": [
+    "2014",
+    "2015",
+    "2016",
+    "2017",
+    "2018",
+    "2019",
+    "2020",
+    "2021"
+   ],
+   "valNumFmt": "#,##0",
+   "series": [
+    {
+     "values": [
+      104.36,
+      0.0,
+      0.21,
+      0.45,
+      0.02,
+      85.39,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "valUnit": 25.0
   }
  },
- "boxes": {},
+ "boxes": {
+  "p2-isImportTitle": [
+   408.03,
+   1299.31,
+   308.27,
+   24.23
+  ],
+  "p2-exp_ru_title_alt": [
+   416.43000000000006,
+   1325.9699999999998,
+   329.89,
+   22.62
+  ],
+  "p2-exp_ru_chart_alt": [
+   408.03,
+   1345.36,
+   295.46,
+   160.83
+  ]
+ },
  "hidden": [
   "p2-TextBox 49",
+  "p2-exp_ru_chart",
+  "p2-exp_ru_title",
   "p2-inbound_arrivals_title_alt_liberia",
   "p2-islands_block_1",
   "p2-islands_block_2",
@@ -3653,6 +3839,7 @@
   "p2-tourism_alt_title_liberia",
   "p2-tourism_note_burundi",
   "p2-tourism_note_gabon",
+  "p2-tr_ru_source#2",
   "p2-Рисунок 134",
   "p2-Рисунок 140",
   "p2-Рисунок 92"

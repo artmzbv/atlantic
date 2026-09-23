@@ -61,7 +61,9 @@ export const labelText = ({ labels, category, value, percent, seriesName, index 
   // всегда массив строк: подпись может быть многострочной
   if (manual?.text) return manual.text.split('\n');
 
-  const format = makeFormatter(labels?.numFmt);
+  // формат может стоять у самой точки: в торговле с Россией крупные
+  // позиции пишутся целыми, а мелкие — десятыми и сотыми
+  const format = makeFormatter(manual?.numFmt || labels?.numFmt);
   const parts = [];
   if (labels?.showSer && seriesName) parts.push(seriesName);
   if (labels?.showCat && category) parts.push(category);

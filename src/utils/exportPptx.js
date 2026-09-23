@@ -918,7 +918,10 @@ const labelFlags = ['showVal', 'showCatName', 'showSerName', 'showPercent'];
 const labelsEnabled = (labels) =>
   labelFlags.some((name) => child(labels, NS.c, name)?.getAttribute('val') === '1');
 
-const upsertLabelDelete = (labels, index) => {
+// Подпись одной точки: dLbl с её номером. Разметка шаблона расставлена
+// под цифры Мадагаскара, поэтому от найденной подписи остаётся только
+// номер — остальное собирается заново.
+const upsertLabel = (labels, index) => {
   let label = children(labels, NS.c, 'dLbl').find(
     (item) => Number(child(item, NS.c, 'idx')?.getAttribute('val')) === index
   );
@@ -933,16 +936,51 @@ const upsertLabelDelete = (labels, index) => {
     labels.insertBefore(label, firstNonLabel);
   }
 
-  // PowerPoint записывает скрытую подпись как минимальный dLbl: idx + delete.
-  // Сочетание delete с оставшимся manualLayout из шаблона считается повреждением.
   Array.from(label.childNodes).forEach((node) => {
     if (!(node.nodeType === 1 && node.namespaceURI === NS.c && node.localName === 'idx')) {
       label.removeChild(node);
     }
   });
+  return label;
+};
+
+const upsertLabelDelete = (labels, index) => {
+  // PowerPoint записывает скрытую подпись как минимальный dLbl: idx + delete.
+  // Сочетание delete с оставшимся manualLayout из шаблона считается повреждением.
+  const label = upsertLabel(labels, index);
   const deleted = labels.ownerDocument.createElementNS(NS.c, 'c:delete');
   deleted.setAttribute('val', '1');
   label.appendChild(deleted);
+};
+
+// Свой формат числа у одной подписи: в торговле с Россией крупные позиции
+// пишутся целыми, а мелкие — десятыми и сотыми, иначе они читаются как «0».
+// Порядок узлов внутри dLbl задан схемой OOXML, флаги показа обязательны:
+// без них PowerPoint считает подпись пустой. Правило то же, что в
+// sheetChart.js и fill_template.py.
+const POINT_LABEL_FLAGS = [
+  ['showLegendKey', '0'], ['showVal', '1'], ['showCatName', '0'],
+  ['showSerName', '0'], ['showPercent', '0'], ['showBubbleSize', '0'],
+];
+
+const upsertLabelFormat = (labels, index, formatCode) => {
+  const doc = labels.ownerDocument;
+  const label = upsertLabel(labels, index);
+  const numFmt = doc.createElementNS(NS.c, 'c:numFmt');
+  numFmt.setAttribute('formatCode', formatCode);
+  numFmt.setAttribute('sourceLinked', '0');
+  label.appendChild(numFmt);
+  const position = child(labels, NS.c, 'dLblPos');
+  if (position) {
+    const copy = doc.createElementNS(NS.c, 'c:dLblPos');
+    copy.setAttribute('val', position.getAttribute('val'));
+    label.appendChild(copy);
+  }
+  POINT_LABEL_FLAGS.forEach(([name, value]) => {
+    const flag = doc.createElementNS(NS.c, `c:${name}`);
+    flag.setAttribute('val', value);
+    label.appendChild(flag);
+  });
 };
 
 const setLabelFormat = (labels, formatCode) => {
@@ -996,6 +1034,7 @@ const syncDataLabels = (doc, seriesNodes, data) => {
       children(labels, NS.c, 'dLbl').forEach((label) => labels.removeChild(label));
       Object.entries(manualPoints || {}).forEach(([index, point]) => {
         if (point?.delete) upsertLabelDelete(labels, Number(index));
+        else if (point?.numFmt) upsertLabelFormat(labels, Number(index), point.numFmt);
       });
     }
 

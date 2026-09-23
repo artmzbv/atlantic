@@ -1780,7 +1780,10 @@ def _set_label_format(labels, format_code):
     number_format.set('sourceLinked', '0')
 
 
-def _upsert_label_delete(labels, index):
+def _upsert_label(labels, index):
+    """Подпись одной точки: dLbl с её номером. Разметка шаблона расставлена
+    под цифры Мадагаскара, поэтому от найденной подписи остаётся только
+    номер — остальное собирается заново."""
     label = next((
         item for item in labels.findall(f'{{{C}}}dLbl')
         if item.find(f'{{{C}}}idx') is not None
@@ -1795,13 +1798,42 @@ def _upsert_label_delete(labels, index):
         ), len(labels))
         labels.insert(position, label)
 
-    # PowerPoint хранит скрытую подпись как минимальный dLbl: idx + delete.
-    # delete вместе со старым manualLayout повреждает диаграмму.
     for node in list(label):
         if node.tag != f'{{{C}}}idx':
             label.remove(node)
+    return label
+
+
+# Порядок узлов внутри dLbl задан схемой OOXML, флаги показа обязательны:
+# без них PowerPoint считает подпись пустой. Копия POINT_LABEL_FLAGS
+# из src/utils/exportPptx.js.
+POINT_LABEL_FLAGS = (
+    ('showLegendKey', '0'), ('showVal', '1'), ('showCatName', '0'),
+    ('showSerName', '0'), ('showPercent', '0'), ('showBubbleSize', '0'),
+)
+
+
+def _upsert_label_delete(labels, index):
+    # PowerPoint хранит скрытую подпись как минимальный dLbl: idx + delete.
+    # delete вместе со старым manualLayout повреждает диаграмму.
+    label = _upsert_label(labels, index)
     deleted = etree.SubElement(label, f'{{{C}}}delete')
     deleted.set('val', '1')
+
+
+def _upsert_label_format(labels, index, format_code):
+    """Свой формат числа у одной подписи: в торговле с Россией крупные
+    позиции пишутся целыми, а мелкие — десятыми и сотыми, иначе они
+    читаются как «0». Правило то же, что в sheetChart.js и exportPptx.js."""
+    label = _upsert_label(labels, index)
+    number_format = etree.SubElement(label, f'{{{C}}}numFmt')
+    number_format.set('formatCode', format_code)
+    number_format.set('sourceLinked', '0')
+    position = labels.find(f'{{{C}}}dLblPos')
+    if position is not None:
+        etree.SubElement(label, f'{{{C}}}dLblPos', val=position.get('val'))
+    for name, value in POINT_LABEL_FLAGS:
+        etree.SubElement(label, f'{{{C}}}{name}', val=value)
 
 
 def _label_color_on(fill):
@@ -1915,6 +1947,10 @@ def _sync_data_labels(root, series_nodes, data):
             for index, point in manual_points.items():
                 if (point or {}).get('delete'):
                     _upsert_label_delete(labels, int(index))
+                elif (point or {}).get('numFmt'):
+                    _upsert_label_format(
+                        labels, int(index), point['numFmt']
+                    )
 
         series_format = ser.findtext(
             f'.//{{{C}}}val/{{{C}}}numRef/'

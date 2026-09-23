@@ -1,3 +1,7 @@
+// Каждый тест распаковывает и пересобирает весь шаблон: под нагрузкой
+// пятисекундного лимита Jest не хватает, и набор падал по таймауту.
+jest.setTimeout(30000);
+
 import fs from 'fs';
 import path from 'path';
 import JSZip from 'jszip';
@@ -198,7 +202,9 @@ test('exports all country points, matching axis and an internal workbook', async
 
   const slideXml = await zip.file('ppt/slides/slide1.xml').async('string');
   const slide = xml(slideXml);
-  expect(shapeText(slide, 'title')).toBe('КЕНИЯ: ');
+  // заголовок листа уходит в выгрузку целиком, прогонами шаблона
+  expect(shapeText(slide, 'title'))
+    .toBe(kenya.text['p1-title'][0].map((run) => run.t).join(''));
   expect(shapeText(slide, 'fert')).toBe('3,2');
   expect(shapeText(slide, 'fert_rank')).toBe('41/54');
   expect(shapeText(slide, 'gdp_ppp_rank')).toBe('7/54');
@@ -1102,3 +1108,37 @@ test.each(RAILS_ALTERNATIVES)(
     expect(Math.abs(country.boxes[`p2-${group}_title`][1] - rubric[1])).toBeLessThan(0.5);
   },
 );
+
+test('gives every bar of the Russia trade chart its own label format', async () => {
+  const source = fs.readFileSync(path.join(process.cwd(), 'public', 'sheet', 'template.pptx'));
+  global.fetch = jest.fn(async () => ({
+    ok: true,
+    arrayBuffer: async () => Uint8Array.from(source),
+  }));
+
+  const kenyaForExport = { ...kenya, data: { code: kenya.code, name: kenya.name } };
+  const content = buildContent(kenyaForExport, bindings);
+  const blob = await exportSheet(
+    { ...kenyaForExport, text: content.text, charts: content.charts, images: content.images },
+    '/sheet/template.pptx'
+  );
+  const zip = await JSZip.loadAsync(await blobToArrayBuffer(blob));
+
+  // крупные позиции подписываются целыми, мелкие — десятыми, а те,
+  // у которых и десятые дали бы «0», — сотыми (build_ru_trade)
+  const expected = kenya.charts['p2-imp_ru_chart'];
+  const chart = xml(await zip.file(await findChartPart(zip, 'Удобрения', 'Злаки')).async('string'));
+  const series = chart.getElementsByTagNameNS(C, 'ser')[0];
+  const labels = series.getElementsByTagNameNS(C, 'dLbls')[0];
+  const formats = Object.fromEntries(
+    Array.from(labels.getElementsByTagNameNS(C, 'dLbl')).map((label) => [
+      label.getElementsByTagNameNS(C, 'idx')[0].getAttribute('val'),
+      label.getElementsByTagNameNS(C, 'numFmt')[0].getAttribute('formatCode'),
+    ])
+  );
+  expected.series[0].values.forEach((value, index) => {
+    const decimals = value >= 3 ? '' : (Math.round(value * 10) ? '.0' : '.00');
+    expect(formats[String(index)]).toBe(`#,##0${decimals}`);
+  });
+  expect(new Set(Object.values(formats)).size).toBeGreaterThan(1);
+});

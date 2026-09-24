@@ -1055,6 +1055,40 @@ def make_id(node, ctx, prefix, position):
     return key if seen[key] == 1 else f'{key}#{seen[key]}'
 
 
+def on_sheet(box, size):
+    """Попадает ли рамка на лист: запаркованные блоки лежат целиком
+    за его краем."""
+    x, y, w, h = box
+    return x + w > 0 and x < size[0] and y + h > 0 and y < size[1]
+
+
+def prefer_on_sheet_ids(elements, size):
+    """Тёзкам базовый id достаётся тому, кто стоит на листе.
+
+    Имена в запаркованных альтернативах повторяют родные нарочно —
+    у Лесото та же диаграмма добычи, что у всех. Раньше базовый id
+    забирала фигура, которая раньше встретилась в файле, и у копии
+    за краем листа оказывались данные всех стран, а настоящая пустела.
+    """
+    по_имени = {}
+    for element in elements:
+        по_имени.setdefault(element['id'].split('#')[0], []).append(element)
+    for base, группа in по_имени.items():
+        if len(группа) < 2:
+            continue
+        родной = next((e for e in группа if e['id'] == base), None)
+        if родной is None or on_sheet(родной['box'], size):
+            continue
+        замена = next(
+            (e for e in группа if e is not родной and on_sheet(e['box'], size)),
+            None,
+        )
+        if замена is None:
+            continue
+        родной['id'], замена['id'] = замена['id'], родной['id']
+    return elements
+
+
 # Автогенерированные PowerPoint имена фигур: всё, что автор не называл
 # сам в Области выделения. Осмысленно названные фигуры — часть сшивки.
 AUTO_NAME = re.compile(
@@ -1393,7 +1427,10 @@ def main(path):
             'slide': number,
             'bg': background_of(slide, ctx['colors']),
             # префикс страницы: id объектов внутри слайда позиционные и совпадают
-            'elements': walk(children, slide, ctx, prefix=f'p{index + 1}-'),
+            'elements': prefer_on_sheet_ids(
+                walk(children, slide, ctx, prefix=f'p{index + 1}-'),
+                (sheet['w'], sheet['h']),
+            ),
         }
         if ctx['group_parents']:
             # вложенные именованные группы листа: группа → внешняя группа

@@ -1060,13 +1060,26 @@ const SheetChart = ({ chart, width, height, inset = 0 }) => {
     );
     const lineBand = (width - lineAxisWidth - (common.margin.right || 0))
       / Math.max(rows.length, 1);
+    // шаг подписей категорий: по ширине самой длинной из них
+    const catSize = chart.axis?.catFont?.sz || 9.33;
+    const catRoom = Math.max(...rows.map((row) => String(row.label ?? '').length), 1)
+      * catSize * 0.6 + 6;
+    const lineCategoryStep = Math.max(
+      1,
+      Math.ceil(rows.length / Math.max(
+        Math.floor((width - lineAxisWidth) / catRoom), 1
+      ))
+    );
     return (
       <div className="sheet-chart__line-wrap" style={{ width, height }}>
         <LineChart {...common} data={rows}>
           {chart.axis?.valGrid && <CartesianGrid stroke="#D9D9D9" vertical={false} />}
           <XAxis
             dataKey="label"
-            interval={0}
+            // PowerPoint прореживает подписи категорий, когда они не
+            // помещаются: у добычи Лесото девять лет в узкой рамке
+            // сливались в «201620172018…». Считаем, сколько влезает.
+            interval={lineCategoryStep - 1}
             tick={catTick}
             tickLine={tickLineProps(chart.axis?.catLine, chart.axis?.catTick)}
             axisLine={axisLineProps(chart.axis?.catLine) || { stroke: '#D9D9D9' }}

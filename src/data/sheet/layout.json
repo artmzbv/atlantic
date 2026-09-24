@@ -4946,6 +4946,714 @@
      }
     },
     {
+     "id": "p1-top_com_chart#2",
+     "name": "top_com_chart",
+     "group": "top_com_alt_lesotho",
+     "box": [
+      -371.85,
+      1038.29,
+      359.88,
+      42.04
+     ],
+     "kind": "chart",
+     "chart": {
+      "kind": "bar",
+      "plot": {
+       "x": 0.24,
+       "y": 0.070268,
+       "w": 0.720602560661227,
+       "h": 0.80699
+      },
+      "barDir": "bar",
+      "grouping": "clustered",
+      "holeSize": null,
+      "gapWidth": 50,
+      "overlap": null,
+      "categories": [
+       "Ювелирные алмазы"
+      ],
+      "categoriesOuter": null,
+      "series": [
+       {
+        "name": "Share in %",
+        "format": "0.0%",
+        "values": [
+         0.010588
+        ],
+        "color": "#4190CB",
+        "points": {},
+        "labels": {
+         "showVal": true,
+         "showCat": false,
+         "showPercent": false,
+         "showSer": false,
+         "position": "outEnd",
+         "numFmt": "0.0%",
+         "font": {
+          "sz": 9.33,
+          "b": false,
+          "color": "#404040"
+         },
+         "points": {}
+        },
+        "kind": "bar"
+       }
+      ],
+      "legend": null,
+      "shapes": null,
+      "labels": {
+       "showVal": false,
+       "showCat": false,
+       "showPercent": false,
+       "showSer": false,
+       "position": null,
+       "numFmt": null,
+       "font": null,
+       "points": {}
+      },
+      "axis": {
+       "valVisible": true,
+       "valGrid": false,
+       "valFormat": "0%",
+       "valFont": {
+        "sz": 9.33,
+        "b": false,
+        "color": null
+       },
+       "valMin": 0.0,
+       "valMax": 0.015000000000000003,
+       "valUnit": 0.01,
+       "valLine": {
+        "color": "#000000",
+        "w": 0.67,
+        "dash": null
+       },
+       "valTick": "out",
+       "catVisible": true,
+       "catFont": {
+        "sz": 8.0,
+        "b": false,
+        "color": null
+       },
+       "catLine": {
+        "color": "#000000",
+        "w": 0.67,
+        "dash": null
+       },
+       "catTick": "none"
+      },
+      "axis2": null,
+      "font": {
+       "sz": null,
+       "b": false,
+       "color": null
+      }
+     }
+    },
+    {
+     "id": "p1-top_com_text#2",
+     "name": "top_com_text",
+     "group": "top_com_alt_lesotho",
+     "box": [
+      -66.93,
+      1010.18,
+      54.96,
+      35.54
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "right",
+        "runs": [
+         {
+          "t": "место",
+          "sz": 10.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       },
+       {
+        "align": "right",
+        "runs": [
+         {
+          "t": "в мире",
+          "sz": 10.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     },
+     "structural": true
+    },
+    {
+     "id": "p1-top_com_info#2",
+     "name": "top_com_info",
+     "group": "top_com_alt_lesotho",
+     "box": [
+      -369.26,
+      1016.64,
+      169.41,
+      22.62
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Доля мировой добычи, 2024 г.",
+          "sz": 10.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       0.0,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     }
+    },
+    {
+     "id": "p1-top_com_subtitle#2",
+     "name": "top_com_subtitle",
+     "group": "top_com_alt_lesotho",
+     "box": [
+      -378.7,
+      997.09,
+      208.85,
+      25.85
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Добывающий сектор",
+          "sz": 13.33,
+          "b": true,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 4.0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     },
+     "structural": true
+    },
+    {
+     "id": "p1-top_com_source#2",
+     "name": "top_com_source",
+     "group": "top_com_alt_lesotho",
+     "box": [
+      -378.7,
+      1071.68,
+      144.79,
+      19.39
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Источник:",
+          "sz": 8.0,
+          "b": false,
+          "i": true,
+          "u": false,
+          "color": "#595959",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": " World Mining data",
+          "sz": 8.0,
+          "b": false,
+          "i": true,
+          "u": false,
+          "color": "#595959",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     },
+     "structural": true
+    },
+    {
+     "id": "p1-top_com_1_rank#2",
+     "name": "top_com_1_rank",
+     "group": "top_com_alt_lesotho",
+     "box": [
+      -58.47,
+      1042.07,
+      38.05,
+      19.17
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "right",
+        "runs": [
+         {
+          "t": "8-е",
+          "sz": 9.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Calibri",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     }
+    },
+    {
+     "id": "p1-top_com_alt_lesotho_text",
+     "name": "top_com_alt_lesotho_text",
+     "group": "top_com_alt_lesotho",
+     "box": [
+      -202.43,
+      1086.14,
+      202.43,
+      156.72
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "В Лесото четыре алмазных рудника",
+          "sz": 9.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": "▪",
+        "marginLeft": 18.0
+       },
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "После выхода крупнейшего, Ликхобонга, на эксплуатацию добыча выросла и достигла пика в 2018 г. (65% всей добычи) ",
+          "sz": 9.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": "▪",
+        "marginLeft": 18.0
+       },
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Пандемия привела к консервации рудника. После его перезапуска в 2022 г. добыча вернулась к 1 млн карат в 2023 г. ",
+          "sz": 9.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": "▪",
+        "marginLeft": 18.0
+       },
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "В 2024 г. добыча снова снизилась на фоне слабого мирового рынка. В октябре Ликхобонг вновь был законсервирован.",
+          "sz": 9.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": "▪",
+        "marginLeft": 18.0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     }
+    },
+    {
+     "id": "p1-top_com_alt_lesotho_prod",
+     "name": "top_com_alt_lesotho_prod",
+     "group": "top_com_alt_lesotho",
+     "box": [
+      -378.7,
+      1104.35,
+      182.47,
+      126.07
+     ],
+     "kind": "chart",
+     "chart": {
+      "kind": "line",
+      "plot": {
+       "x": 0.15922051732684422,
+       "y": 0.02941089370452763,
+       "w": 0.8063032310396107,
+       "h": 0.8030766624733178
+      },
+      "barDir": null,
+      "grouping": "standard",
+      "holeSize": null,
+      "gapWidth": null,
+      "overlap": null,
+      "categories": [
+       "2016",
+       "2017",
+       "2018",
+       "2019",
+       "2020",
+       "2021",
+       "2022",
+       "2023",
+       "2024"
+      ],
+      "categoriesOuter": null,
+      "series": [
+       {
+        "name": "Добыча Лесото, тыс. карат",
+        "format": "0",
+        "values": [
+         0.342,
+         1.1264,
+         1.2943,
+         1.1135,
+         0.48119999999999996,
+         0.3395,
+         0.5482,
+         1.0102,
+         0.6959
+        ],
+        "color": "#4190CB",
+        "points": {},
+        "labels": {
+         "showVal": true,
+         "showCat": false,
+         "showPercent": false,
+         "showSer": false,
+         "position": "t",
+         "numFmt": "#,##0.0",
+         "font": {
+          "sz": 8.0,
+          "b": true,
+          "color": "#4190CB"
+         },
+         "points": {
+          "4": {
+           "dx": -0.17782142943448856,
+           "dy": 0.010576291286052038
+          },
+          "6": {
+           "dx": -0.025519533349213638,
+           "dy": 0.015293150643862961
+          }
+         }
+        },
+        "kind": "line"
+       }
+      ],
+      "legend": null,
+      "shapes": null,
+      "labels": {
+       "showVal": false,
+       "showCat": false,
+       "showPercent": false,
+       "showSer": false,
+       "position": null,
+       "numFmt": null,
+       "font": null,
+       "points": {}
+      },
+      "axis": {
+       "valVisible": true,
+       "valGrid": false,
+       "valFormat": "0.0",
+       "valFont": {
+        "sz": 8.0,
+        "b": false,
+        "color": "#595959"
+       },
+       "valUnit": 0.5,
+       "valLine": {
+        "color": "#808080",
+        "w": 0.67,
+        "dash": null
+       },
+       "valTick": "out",
+       "catVisible": true,
+       "catFont": {
+        "sz": 8.0,
+        "b": false,
+        "color": "#595959"
+       },
+       "catLine": {
+        "color": "#D9D9D9",
+        "w": 1.0,
+        "dash": null
+       },
+       "catTick": "none"
+      },
+      "axis2": null,
+      "font": {
+       "sz": null,
+       "b": false,
+       "color": null
+      }
+     }
+    },
+    {
+     "id": "p1-top_com_alt_source",
+     "name": "top_com_alt_source",
+     "group": "top_com_alt_lesotho",
+     "box": [
+      -378.7,
+      1229.06,
+      144.79,
+      19.39
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Источник:",
+          "sz": 8.0,
+          "b": false,
+          "i": true,
+          "u": false,
+          "color": "#595959",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": " Kimberley Process",
+          "sz": 8.0,
+          "b": false,
+          "i": true,
+          "u": false,
+          "color": "#595959",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     },
+     "structural": true
+    },
+    {
+     "id": "p1-top_com_info_alt_lesotho_prod",
+     "name": "top_com_info_alt_lesotho_prod",
+     "group": "top_com_alt_lesotho",
+     "box": [
+      -369.26,
+      1084.95,
+      169.41,
+      22.62
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Добыча ",
+          "sz": 10.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "алмазов, млн карат",
+          "sz": 10.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       0.0,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     },
+     "structural": true
+    },
+    {
      "id": "p1-top_com_chart",
      "name": "top_com_chart",
      "group": "top_com",
@@ -23928,7 +24636,7 @@
      "name": "exp_ru_chart_alt_senegal",
      "group": "exp_ru_senegal",
      "box": [
-      1932.88,
+      1887.16,
       1346.74,
       340.16,
       161.83
@@ -24119,8 +24827,8 @@
      "name": "exp_ru_title_alt_senegal",
      "group": "exp_ru_senegal",
      "box": [
-      1932.88,
-      1324.12,
+      1886.57,
+      1323.46,
       329.89,
       22.62
      ],
@@ -24164,8 +24872,8 @@
      "name": "ExportTitle_senegal",
      "group": "exp_ru_senegal",
      "box": [
-      1922.61,
-      1304.39,
+      1876.89,
+      1290.39,
       308.27,
       24.23
      ],
@@ -24210,7 +24918,7 @@
      "name": "tr_ru_source",
      "group": "exp_ru_senegal",
      "box": [
-      1931.27,
+      1885.56,
       1507.3,
       204.62,
       19.39
@@ -24288,6 +24996,365 @@
        4.8
       ],
       "wrap": true
+     }
+    },
+    {
+     "id": "p2-exp_ru_title_alt_liberia",
+     "name": "exp_ru_title_alt_liberia",
+     "group": "exp_ru_liberia",
+     "box": [
+      2307.73,
+      1324.12,
+      329.89,
+      22.62
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Импорт России из Либерии, млн долл. США, 2014-2024 гг.",
+          "sz": 10.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       0.0,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     }
+    },
+    {
+     "id": "p2-ExportTitle_liberia",
+     "name": "ExportTitle_liberia",
+     "group": "exp_ru_liberia",
+     "box": [
+      2297.46,
+      1293.23,
+      353.35,
+      38.78
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Каучук ",
+          "sz": 12.0,
+          "b": true,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "–",
+          "sz": 12.0,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": " ",
+          "sz": 12.0,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "продукт импорта. Импорт авиатехники, вероятно, был связан с завершением миссии ООН.",
+          "sz": 12.0,
+          "b": true,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     }
+    },
+    {
+     "id": "p2-tr_ru_source#5",
+     "name": "tr_ru_source",
+     "group": "exp_ru_liberia",
+     "box": [
+      2306.13,
+      1503.3,
+      204.62,
+      19.39
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Источник: ",
+          "sz": 8.0,
+          "b": false,
+          "i": true,
+          "u": false,
+          "color": "#595959",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "UN Comtrade ",
+          "sz": 8.0,
+          "b": false,
+          "i": true,
+          "u": false,
+          "color": "#595959",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "по данным",
+          "sz": 8.0,
+          "b": false,
+          "i": true,
+          "u": false,
+          "color": "#595959",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": " ",
+          "sz": 8.0,
+          "b": false,
+          "i": true,
+          "u": false,
+          "color": "#595959",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "России",
+          "sz": 8.0,
+          "b": false,
+          "i": true,
+          "u": false,
+          "color": "#595959",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     }
+    },
+    {
+     "id": "p2-exp_ru_chart_alt_liberia",
+     "name": "exp_ru_chart_alt_liberia",
+     "group": "exp_ru_liberia",
+     "box": [
+      2302.43,
+      1342.96,
+      340.16,
+      161.76
+     ],
+     "kind": "chart",
+     "chart": {
+      "kind": "bar",
+      "plot": {
+       "x": 0.06090723878029386,
+       "y": 0.05057560569166571,
+       "w": 0.6580362710736305,
+       "h": 0.8377933541017654
+      },
+      "barDir": "col",
+      "grouping": "stacked",
+      "holeSize": null,
+      "gapWidth": 50,
+      "overlap": 100,
+      "categories": [
+       "2014",
+       "2015",
+       "2016",
+       "2017",
+       "2018",
+       "2019",
+       "2020",
+       "2021"
+      ],
+      "categoriesOuter": null,
+      "series": [
+       {
+        "name": "Прочее",
+        "format": "#,##0",
+        "values": [
+         0.0165,
+         0.0,
+         0.0,
+         0.0015,
+         0.0009,
+         0.0037,
+         0.010199999999999999,
+         0.004900000000000001
+        ],
+        "color": "#C0DAEE",
+        "points": {},
+        "labels": null,
+        "kind": "bar"
+       },
+       {
+        "name": "Каучук",
+        "format": "#,##0",
+        "values": [
+         2.2454,
+         0.49319999999999997,
+         0.21980000000000002,
+         1.9598,
+         1.5166,
+         1.7752999999999999,
+         3.3110999999999997,
+         5.1803
+        ],
+        "color": "#4190CB",
+        "points": {},
+        "labels": null,
+        "kind": "bar"
+       },
+       {
+        "name": "Летательные\nаппараты",
+        "format": "#,##0",
+        "values": [
+         0.0,
+         0.0,
+         0.0,
+         2.9701,
+         2.964,
+         0.0,
+         0.0,
+         0.0
+        ],
+        "color": "#112C3F",
+        "points": {},
+        "labels": null,
+        "kind": "bar"
+       }
+      ],
+      "legend": {
+       "pos": "r",
+       "font": {
+        "sz": 9.33,
+        "b": false,
+        "color": "#595959"
+       },
+       "box": {
+        "x": 0.7400798089984841,
+        "y": 0.17911631197016886,
+        "w": 0.20753130886844062,
+        "h": 0.6136303764517321
+       }
+      },
+      "shapes": null,
+      "labels": {
+       "showVal": false,
+       "showCat": false,
+       "showPercent": false,
+       "showSer": false,
+       "position": null,
+       "numFmt": null,
+       "font": null,
+       "points": {}
+      },
+      "axis": {
+       "valVisible": true,
+       "valGrid": false,
+       "valFormat": "0",
+       "valFont": {
+        "sz": 9.33,
+        "b": false,
+        "color": "#595959"
+       },
+       "valMin": 0.0,
+       "valMax": 5.3,
+       "valLine": {
+        "color": "#C6D3DA",
+        "w": 1.0,
+        "dash": null
+       },
+       "valTick": "out",
+       "catVisible": true,
+       "catFont": {
+        "sz": 9.33,
+        "b": false,
+        "color": "#595959"
+       },
+       "catLine": {
+        "color": "#D9D9D9",
+        "w": 1.0,
+        "dash": null
+       },
+       "catTick": "none"
+      },
+      "axis2": null,
+      "font": {
+       "sz": null,
+       "b": false,
+       "color": null
+      }
      }
     }
    ],

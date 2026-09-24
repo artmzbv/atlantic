@@ -480,7 +480,7 @@ TREEMAP_SECTORS = [
     ('Промышленность', None, '#4190CB'),
     ('ЖКХ', None, '#26587E'),
     ('Строительство', None, '#326F9F'),
-    ('Торговля', 'Услуги', '#80B5DC'),
+    ('Торговля, гостиницы и рестораны', 'Услуги', '#80B5DC'),
     ('Транспорт, склады и коммуникации', 'Услуги', '#80B5DC'),
     ('Финансы, страхование, бизнес и недвижимость', 'Услуги', '#80B5DC'),
     ('Гос. услуги и безопасность', 'Услуги', '#80B5DC'),
@@ -1486,6 +1486,10 @@ BLOCK_ALTERNATIVES = {
     },
     'exp_ru': {
         'SEN': 'exp_ru_senegal',
+        'LBR': 'exp_ru_liberia',
+    },
+    'top_com': {
+        'LSO': 'top_com_alt_lesotho',
     },
 }
 # Подпись источника у блока общая, а в запаркованных группах лежат её
@@ -1530,23 +1534,21 @@ def page_elements(page):
     return _PAGE_ELEMENTS[page]
 
 
-def _block_right_limit(boxes, skip):
-    """Левый край ближайшей соседней фигуры справа от блока.
+def _block_right_limit(ident, box, skip):
+    """Левый край ближайшей соседней фигуры справа от этой.
 
     Соседей ищем среди объектов того же листа, которые стоят правее
-    блока и попадают в те же строки. Без соседа ограничения нет.
+    и попадают в те же строки. Полосу берём по самой фигуре, а не по
+    всему блоку: иначе у Лесото ограничением становился агро-график,
+    задевающий блок нижним краем. Без соседа ограничения нет.
     """
-    if not boxes:
-        return None
-    page = int(next(iter(boxes)).split('-')[0][1:])
-    left = min(box[0] for box in boxes.values())
-    top = min(box[1] for box in boxes.values())
-    bottom = max(box[1] + box[3] for box in boxes.values())
+    page = int(ident.split('-')[0][1:])
+    left, top, bottom = box[0], box[1], box[1] + box[3]
     limit = None
-    for ident, box in page_elements(page):
-        if ident in skip:
+    for other, other_box in page_elements(page):
+        if other in skip:
             continue
-        x, y, _, height = box[0], box[1], box[2], box[3]
+        x, y, _, height = other_box
         if x < left + BLOCK_ALT_NEIGHBOUR_FROM:
             continue
         if y + height <= top or y >= bottom:
@@ -1564,17 +1566,20 @@ def _block_anchor(elements):
 def build_block_alt(block, code):
     """Выбор блока: родной или альтернатива страны.
 
-    Возвращает (тексты, диаграммы, рамки, скрытые блоки). Содержимое
-    альтернативы — авторское из шаблона: тексты прогонами (ссылки
-    остаются на своих словах), диаграммы рядами со своими цветами —
-    у неродной страны они иначе пустеют."""
-    text, charts, boxes = {}, {}, {}
+    Возвращает (тексты, диаграммы, рамки, скрытые блоки, тёзки).
+    Содержимое альтернативы — авторское из шаблона: тексты прогонами
+    (ссылки остаются на своих словах), диаграммы рядами со своими
+    цветами — у неродной страны они иначе пустеют. Фигуры, названные
+    как в родном блоке (у Лесото та же диаграмма доли мировой добычи),
+    возвращаются тёзками: им кладётся содержимое страны."""
+    text, charts, boxes, clones = {}, {}, {}, {}
     alternatives = BLOCK_ALT_ELEMENTS[block]
     hidden = [ident for other, elements in alternatives.items()
               if other != code for ident, _, _ in elements]
     own, native = alternatives.get(code), BLOCK_ELEMENTS[block]
     if not own or not native:
-        return text, charts, boxes, hidden
+        return text, charts, boxes, hidden, clones
+    родные = {ident for ident, _, _ in native}
 
     target, anchor = _block_anchor(native), _block_anchor(own)
     dx, dy = target[0] - anchor[0], target[1] - anchor[1]
@@ -1586,6 +1591,10 @@ def build_block_alt(block, code):
             hidden.append(ident)
             continue
         boxes[ident] = [box[0] + dx, box[1] + dy, box[2], box[3]]
+        if base != ident and base in родные:
+            # тёзка родной фигуры: содержимое у них одно и то же
+            clones[ident] = base
+            continue
         paragraphs = template_text(ident)
         if paragraphs:
             text[ident] = paragraphs
@@ -1605,18 +1614,19 @@ def build_block_alt(block, code):
                 ]
     # до соседней колонки альтернатива не дотягивается: запаркованная
     # диаграмма Сенегала на 55 px шире родной и накрывала «Проекты России»
+    # подрезаем только диаграммы: у них край жёсткий (легенда упиралась
+    # в «Проекты России»), а текст переносится внутри своей рамки,
+    # и сужение лишь добавляет ему строк
     skip = {ident for ident, _, _ in native} | set(boxes)
-    limit = _block_right_limit(boxes, skip)
-    if limit is not None:
-        # подрезаем только диаграммы: у них край жёсткий (легенда упиралась
-        # в «Проекты России»), а текст переносится внутри своей рамки,
-        # и сужение лишь добавляет ему строк
-        charts_only = {ident for ident, _, kind in own if kind == 'chart'}
-        for ident, box in boxes.items():
-            if ident in charts_only:
-                box[2] = min(box[2], max(limit - BLOCK_ALT_GAP - box[0], 1))
+    for ident, _, kind in own:
+        if kind != 'chart' or ident not in boxes:
+            continue
+        box = boxes[ident]
+        limit = _block_right_limit(ident, box, skip)
+        if limit is not None:
+            box[2] = min(box[2], max(limit - BLOCK_ALT_GAP - box[0], 1))
     hidden += [ident for ident, _, _ in native]
-    return text, charts, boxes, hidden
+    return text, charts, boxes, hidden, clones
 
 
 # Блоки шаблона, снятые с листа у всех стран. Сейчас список пуст: заголовок
@@ -5495,11 +5505,16 @@ def main():
                     text.pop(ident, None)
                     charts.pop(ident, None)
                     content.setdefault('boxes', {}).pop(ident, None)
-            alt_text, alt_charts, alt_boxes, alt_hidden = build_block_alt(
-                block, country['code']
-            )
+            alt_text, alt_charts, alt_boxes, alt_hidden, alt_clones = \
+                build_block_alt(block, country['code'])
             text.update(alt_text)
             charts.update(alt_charts)
+            # тёзкам родных фигур — то же содержимое страны
+            for ident, base in alt_clones.items():
+                if base in text:
+                    text[ident] = text[base]
+                if charts.get(base) is not None:
+                    charts[ident] = charts[base]
             content['boxes'].update(alt_boxes)
             content['hidden'] = sorted(set(content['hidden']) | set(alt_hidden))
 

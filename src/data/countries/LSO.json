@@ -1112,6 +1112,37 @@
     " World Travel & Tourism Council "
    ]
   ],
+  "p1-top_com_alt_lesotho_text": [
+   [
+    "В Лесото четыре алмазных рудника"
+   ],
+   [
+    "После выхода крупнейшего, Ликхобонга, на эксплуатацию добыча выросла и достигла пика в 2018 г. (65% всей добычи) "
+   ],
+   [
+    "Пандемия привела к консервации рудника. После его перезапуска в 2022 г. добыча вернулась к 1 млн карат в 2023 г. "
+   ],
+   [
+    "В 2024 г. добыча снова снизилась на фоне слабого мирового рынка. В октябре Ликхобонг вновь был законсервирован."
+   ]
+  ],
+  "p1-top_com_alt_source": [
+   [
+    "Источник:",
+    " Kimberley Process"
+   ]
+  ],
+  "p1-top_com_info_alt_lesotho_prod": [
+   [
+    "Добыча ",
+    "алмазов, млн карат"
+   ]
+  ],
+  "p1-top_com_info#2": [
+   [
+    "Доля мировой добычи, 2024 г."
+   ]
+  ],
   "p2-inbound_arrivals_title": [
    [
     "Больше всего поездок из ЮАР и Тайваня"
@@ -2039,7 +2070,7 @@
     {
      "path": [
       "Услуги",
-      "Торговля"
+      "Торговля, гостиницы и рестораны"
      ],
      "value": 0.112643,
      "color": "#80B5DC"
@@ -2187,6 +2218,54 @@
     }
    ]
   },
+  "p1-top_com_alt_lesotho_prod": {
+   "categories": [
+    "2016",
+    "2017",
+    "2018",
+    "2019",
+    "2020",
+    "2021",
+    "2022",
+    "2023",
+    "2024"
+   ],
+   "series": [
+    {
+     "values": [
+      0.342,
+      1.1264,
+      1.2943,
+      1.1135,
+      0.48119999999999996,
+      0.3395,
+      0.5482,
+      1.0102,
+      0.6959
+     ],
+     "name": "Добыча Лесото, тыс. карат",
+     "color": "#4190CB"
+    }
+   ]
+  },
+  "p1-top_com_chart#2": {
+   "categories": [
+    "Ювелирные алмазы"
+   ],
+   "series": [
+    {
+     "name": "Share in %",
+     "values": [
+      0.010588
+     ]
+    }
+   ],
+   "valCeiling": 1,
+   "valHeadroom": 0.5,
+   "rankChars": 3,
+   "valNumFmt": "0%",
+   "valUnit": 0.01
+  },
   "p2-exp_ru_chart_alt": {
    "categories": [
     "2014",
@@ -2271,6 +2350,66 @@
    248.85,
    54.93
   ],
+  "p1-top_com_chart#2": [
+   54.65999999999997,
+   1038.29,
+   359.88,
+   42.04
+  ],
+  "p1-top_com_text#2": [
+   359.58,
+   1010.18,
+   54.96,
+   35.54
+  ],
+  "p1-top_com_info#2": [
+   57.25,
+   1016.64,
+   169.41,
+   22.62
+  ],
+  "p1-top_com_subtitle#2": [
+   47.81,
+   997.09,
+   208.85,
+   25.85
+  ],
+  "p1-top_com_source#2": [
+   47.81,
+   1071.68,
+   144.79,
+   19.39
+  ],
+  "p1-top_com_1_rank#2": [
+   368.03999999999996,
+   1042.07,
+   38.05,
+   19.17
+  ],
+  "p1-top_com_alt_lesotho_text": [
+   224.07999999999998,
+   1086.14,
+   202.43,
+   156.72
+  ],
+  "p1-top_com_alt_lesotho_prod": [
+   47.81,
+   1104.35,
+   182.47,
+   126.07
+  ],
+  "p1-top_com_alt_source": [
+   47.81,
+   1229.06,
+   144.79,
+   19.39
+  ],
+  "p1-top_com_info_alt_lesotho_prod": [
+   57.25,
+   1084.95,
+   169.41,
+   22.62
+  ],
   "p2-isExportTitle": [
    408.03,
    1299.31,
@@ -2293,11 +2432,29 @@
  "hidden": [
   "p1-res_comment",
   "p1-res_star",
+  "p1-top_com_10_rank",
+  "p1-top_com_1_rank",
+  "p1-top_com_2_rank",
+  "p1-top_com_3_rank",
+  "p1-top_com_4_rank",
+  "p1-top_com_5_rank",
+  "p1-top_com_6_rank",
+  "p1-top_com_7_rank",
+  "p1-top_com_8_rank",
+  "p1-top_com_9_rank",
+  "p1-top_com_chart",
+  "p1-top_com_info",
+  "p1-top_com_source",
+  "p1-top_com_subtitle",
+  "p1-top_com_text",
+  "p2-ExportTitle_liberia",
   "p2-ExportTitle_senegal",
   "p2-TextBox 3604",
   "p2-exp_ru_chart",
+  "p2-exp_ru_chart_alt_liberia",
   "p2-exp_ru_chart_alt_senegal",
   "p2-exp_ru_title",
+  "p2-exp_ru_title_alt_liberia",
   "p2-exp_ru_title_alt_senegal",
   "p2-imp_ru_chart_alt",
   "p2-imp_ru_title_alt",
@@ -2329,6 +2486,7 @@
   "p2-tr_ru_source#2",
   "p2-tr_ru_source#3",
   "p2-tr_ru_source#4",
+  "p2-tr_ru_source#5",
   "p2-Рисунок 134",
   "p2-Рисунок 140",
   "p2-Рисунок 3618",

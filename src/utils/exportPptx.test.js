@@ -1142,3 +1142,64 @@ test('gives every bar of the Russia trade chart its own label format', async () 
   });
   expect(new Set(Object.values(formats)).size).toBeGreaterThan(1);
 });
+
+// Динамика торговли вместо товарной структуры (TRADE_ALT в import_gdp.py).
+test('puts both trade dynamics charts in place of the structure ones', async () => {
+  const country = JSON.parse(fs.readFileSync(
+    path.join(process.cwd(), 'src', 'data', 'countries', 'COM.json')
+  ));
+  const { pages } = await exportPages(country);
+  const { slide, names } = pages[1];
+
+  // родные диаграммы обеих сторон сняты вместе с подписями
+  ['imp_ru_chart', 'imp_ru_title', 'exp_ru_chart', 'exp_ru_title']
+    .forEach((name) => expect(names.has(name)).toBe(false));
+  // запаркованные копии подписи источника не ставятся: общая уже под блоком
+  expect(Array.from(names).filter((name) => name === 'tr_ru_source')).toHaveLength(1);
+
+  // заголовок и подпись каждой стороны стоят по рамкам из данных
+  ['imp_ru_title_alt', 'exp_ru_title_alt'].forEach((name) => {
+    expect(names.has(name)).toBe(true);
+    expect(names.has(name.replace('title', 'chart'))).toBe(true);
+    const box = country.boxes[`p2-${name}`];
+    const [x, y] = absoluteOff(shapeNamed(slide, name));
+    expect(Math.abs(x - box[0])).toBeLessThan(1);
+    expect(Math.abs(y - box[1])).toBeLessThan(1);
+  });
+
+  // у левой стороны подпись говорит про экспорт России, у правой — про импорт
+  expect(shapeText(slide, 'imp_ru_title_alt')).toContain('Экспорт России');
+  expect(shapeText(slide, 'exp_ru_title_alt')).toContain('Импорт России');
+  expect(shapeText(slide, 'imp_ru_title_alt')).toContain('2014-2021');
+});
+
+// Свой блок «Импорт России» у Сенегала (BLOCK_ALTERNATIVES['exp_ru']).
+test('puts the Senegal import block with its own chart in place of the common one', async () => {
+  const country = JSON.parse(fs.readFileSync(
+    path.join(process.cwd(), 'src', 'data', 'countries', 'SEN.json')
+  ));
+  const { zip, pages } = await exportPages(country);
+  const { slide, names } = pages[1];
+
+  // родная структура экспорта снята, копия подписи источника не ставится
+  ['exp_ru_chart', 'exp_ru_title'].forEach((name) => expect(names.has(name)).toBe(false));
+  expect(Array.from(names).filter((name) => name === 'tr_ru_source')).toHaveLength(1);
+
+  // свои тексты стоят по рамкам из данных
+  ['ExportTitle_senegal', 'exp_ru_title_alt_senegal'].forEach((name) => {
+    const box = country.boxes[`p2-${name}`];
+    const [x, y] = absoluteOff(shapeNamed(slide, name));
+    expect(Math.abs(x - box[0])).toBeLessThan(1);
+    expect(Math.abs(y - box[1])).toBeLessThan(1);
+  });
+  expect(shapeText(slide, 'ExportTitle_senegal')).toContain('Помидоры');
+
+  // авторские ряды диаграммы уходят в выгрузку: у неродной страны
+  // они иначе пустеют
+  const expected = country.charts['p2-exp_ru_chart_alt_senegal'];
+  const chart = xml(await zip.file(await findChartPart(zip, 'Помидоры', 'Титан')).async('string'));
+  const series = Array.from(chart.getElementsByTagNameNS(C, 'ser'));
+  expect(series).toHaveLength(expected.series.length);
+  expect(points(series[1]).map((point) => point.value))
+    .toEqual(expected.series[1].values);
+});

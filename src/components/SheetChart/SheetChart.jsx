@@ -1048,9 +1048,18 @@ const SheetChart = ({ chart, width, height, inset = 0 }) => {
     // PowerPoint ставит точки линейного графика по центрам полос категорий
     // (crossBetween="between"): первая точка отстоит от оси на полполосы,
     // а последняя — от правого края, и подпись «2031» не режется.
-    const lineBand = columnPlot
-      ? (width - columnPlot.left - (common.margin.right || 0)) / Math.max(rows.length, 1)
-      : 0;
+    // Без ручной рамки области построения ширину под подписи оси считаем
+    // по самой длинной из них: фиксированных 26 px хватало «80», но не
+    // «1 000», и первая цифра срезалась краем рисунка.
+    const valueTickLabels = (valueAxisProps.ticks || [])
+      .map((value) => String(format(value)));
+    const lineAxisWidth = columnPlot ? columnPlot.left : Math.max(
+      26,
+      Math.round(Math.max(0, ...valueTickLabels.map((text) => text.length))
+        * (chart.axis?.valFont?.sz || 9.33) * 0.58) + 8
+    );
+    const lineBand = (width - lineAxisWidth - (common.margin.right || 0))
+      / Math.max(rows.length, 1);
     return (
       <div className="sheet-chart__line-wrap" style={{ width, height }}>
         <LineChart {...common} data={rows}>
@@ -1071,7 +1080,7 @@ const SheetChart = ({ chart, width, height, inset = 0 }) => {
               tickLine={tickLineProps(chart.axis?.valLine, chart.axis?.valTick)}
               axisLine={axisLineProps(chart.axis?.valLine)}
               tickFormatter={format}
-              width={columnPlot ? columnPlot.left : 26}
+              width={lineAxisWidth}
             />
           )}
           {chart.series.map((series, index) => (

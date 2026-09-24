@@ -76,6 +76,10 @@ LAYOUT = os.path.join(ROOT, 'src', 'data', 'sheet', 'layout.json')
 # Заметки агентств — справочник для дашборда, на лист они не попадают,
 # поэтому лежат отдельным файлом, а не в контенте страны.
 NOTES = os.path.join(ROOT, 'src', 'data', 'notes.json')
+# Список колонок прошлого прогона: переименованная колонка иначе просто
+# отдаёт пустоту, и подпись исчезает у всех стран разом (так дважды
+# пропадал год торговли с Россией)
+COLUMNS = os.path.join(ROOT, 'src', 'data', 'columns.json')
 
 
 NOTES_COLUMNS = {
@@ -381,6 +385,9 @@ POPULATION_THOUSANDS_BELOW = 1      # млн человек
 # подписи сегментов делятся на тысячу так же, как ось: хвостовая запятая
 # в формате числа — деление на 1000 (и в PowerPoint, и в выгрузках)
 POPULATION_LABEL_FMT = '#,##0,'
+# сегмент мельче единицы отображения без десятых читается как «0»
+POPULATION_LABEL_TENTHS = '#,##0.0,'
+POPULATION_AXIS_TICKS = 5
 POPULATION_UNIT_ID = 'p2-TextBox 48'
 POPULATION_UNIT_MILLION = 'млн чел.'
 POPULATION_UNIT_THOUSAND = 'тыс. чел.'
@@ -681,7 +688,10 @@ RU_TRADE_THOUSANDS_BELOW = 3
 # не у всех сразу, и общий год вводил бы в заблуждение. При пропуске
 # хвост «, NNNN г.» снимается, а ряд диаграммы остаётся с именем шаблона
 # (на листе оно не видно: легенды у графика нет)
-RU_TRADE_YEAR_COLUMN = 'trade_ru_year'
+# Колонку года и колонку страны-источника автор переименовывал, и старое
+# имя молча давало пустоту — год пропадал со всех подписей разом. Поэтому
+# имена перечислены, а отсутствие всех вариантов уходит в отчёт импорта.
+RU_TRADE_YEAR_COLUMNS = ('tr_ru_year', 'trade_ru_year')
 # Подпись под диаграммами: «Источник: UN Comtrade по данным <страны>» —
 # чью таможенную статистику взяли. Страна в родительном падеже лежит
 # в trade_ru_source, место под неё в шаблоне помечено XXX; без колонки
@@ -689,33 +699,61 @@ RU_TRADE_YEAR_COLUMN = 'trade_ru_year'
 RU_TRADE_SOURCE_ID = 'p2-tr_ru_source'
 # Альтернатива правой диаграмме: у страны с isExport = yes вместо
 # структуры экспорта (группа exp_ru) показывается динамика импорта
-# России за EXPORT_ALT_YEARS. Блок запаркован за правым краем листа
+# России за TRADE_ALT_YEARS. Блок запаркован за правым краем листа
 # и встаёт на место родного по верхним фигурам; у остальных стран
 # прячется он. Копия подписи источника (tr_ru_source#2) не ставится:
 # под блоком уже стоит общая.
-EXPORT_ALT_FLAG_COLUMN = 'isExport'
-EXPORT_ALT_FLAG_ON = 'yes'
-EXPORT_ALT_TITLE_COLUMN = 'isExportTitle'
-EXPORT_ALT_VALUE_COLUMN = 'exp_alt_ru_{year}'
-EXPORT_ALT_YEARS = tuple(str(year) for year in range(2014, 2022))
-EXPORT_ALT_HEAD_ID = 'p2-isImportTitle'
-EXPORT_ALT_TITLE_ID = 'p2-exp_ru_title_alt'
-EXPORT_ALT_CHART_ID = 'p2-exp_ru_chart_alt'
-EXPORT_ALT_SOURCE_ID = 'p2-tr_ru_source#2'
-EXPORT_ALT_IDS = (EXPORT_ALT_HEAD_ID, EXPORT_ALT_TITLE_ID,
-                  EXPORT_ALT_CHART_ID, EXPORT_ALT_SOURCE_ID)
-EXPORT_ALT_NATIVE_IDS = ('p2-exp_ru_title', 'p2-exp_ru_chart')
-EXPORT_ALT_TITLE = 'Импорт России, {unit}, {years} гг. '
-EXPORT_ALT_TICKS = 5
+TRADE_ALT_FLAG_ON = ('yes', 'да', 'true', '1', '1.0')
+TRADE_ALT_YEARS = tuple(str(year) for year in range(2014, 2022))
+# Обе диаграммы блока заменяются одинаково; запаркованные копии названы
+# в шаблоне по стороне. Подписи источника у обеих копий зовутся так же,
+# как общая, поэтому у них id со счётчиком (#2 и #3). Заголовок подписи
+# повторяет основную: imp_ru — экспорт России в страну, exp_ru — импорт
+# России из страны.
+TRADE_ALT = {
+    'imp_ru': {
+        'flag': 'isImport',
+        'head_column': 'isImportTitle',
+        'value_column': 'imp_alt_ru_{year}',
+        'head': 'p2-isImportTitle',
+        'title': 'p2-imp_ru_title_alt',
+        'chart': 'p2-imp_ru_chart_alt',
+        'source': 'p2-tr_ru_source#2',
+        'native': ('p2-imp_ru_title', 'p2-imp_ru_chart'),
+        'caption': 'Экспорт России, {unit}, {years} гг. ',
+    },
+    'exp_ru': {
+        'flag': 'isExport',
+        'head_column': 'isExportTitle',
+        'value_column': 'exp_alt_ru_{year}',
+        'head': 'p2-isExportTitle',
+        'title': 'p2-exp_ru_title_alt',
+        'chart': 'p2-exp_ru_chart_alt',
+        'source': 'p2-tr_ru_source#3',
+        'native': ('p2-exp_ru_title', 'p2-exp_ru_chart'),
+        'caption': 'Импорт России, {unit}, {years} гг. ',
+    },
+}
+TRADE_ALT_IDS = tuple(
+    ident for side in TRADE_ALT.values()
+    for ident in (side['head'], side['title'], side['chart'], side['source'])
+)
+TRADE_ALT_TICKS = 5
 # значения лежат тысячами долларов, но разброс от сотни долларов
 # (Джибути) до 15,7 млн (Ботсвана) — единица выбирается по максимуму,
 # как у основных диаграмм блока
-EXPORT_ALT_MILLION_FROM = 3000
-EXPORT_ALT_THOUSAND_FROM = 3
-# подписи оси у крупных сумм длиннее, чем рамка запаркованной диаграммы:
-# ей добавляется место до колонки «Проекты России»
-EXPORT_ALT_CHART_WIDEN = 12
-RU_TRADE_SOURCE_COLUMN = 'trade_ru_source'
+TRADE_ALT_MILLION_FROM = 3000
+TRADE_ALT_THOUSAND_FROM = 3
+# подписи оси у крупных сумм не помещаются в рамку запаркованной
+# диаграммы: ей добавляется место слева под подписи и справа под
+# последний год — до колонки «Проекты России»
+TRADE_ALT_CHART_LEFT = 12
+TRADE_ALT_CHART_RIGHT = 12
+# заголовок страны свободной длины: в рамке шаблона одна строка, и
+# двухстрочный наезжал на подпись под собой
+TRADE_ALT_HEAD_GLYPH = 0.64   # средняя ширина знака жирного Arial в кеглях
+TRADE_ALT_HEAD_LINE = 1.2
+RU_TRADE_SOURCE_COLUMNS = ('tr_ru_country_source', 'trade_ru_source')
 RU_TRADE_SOURCE_MARK = 'XXX'
 RU_TRADE_SOURCE_TAIL = 'по данным'
 # сборная позиция всегда внизу диаграммы, как «Остальные» в сельском
@@ -1446,12 +1484,75 @@ BLOCK_ALTERNATIVES = {
         'RWA': 'rails_alt_rwanda',
         'NER': 'rails_alt_niger',
     },
+    'exp_ru': {
+        'SEN': 'exp_ru_senegal',
+    },
+}
+# Подпись источника у блока общая, а в запаркованных группах лежат её
+# копии: обычно их не ставим, иначе под блоком окажется две строки.
+BLOCK_ALT_SKIP = (RU_TRADE_SOURCE_ID,)
+# Но у торговли стороны считаны по разной статистике: у Сенегала левая
+# диаграмма — по данным страны, а его блок справа — по данным России.
+# Тогда копия из группы ставится, а общая подпись уходит под левую
+# диаграмму, с тем же отступом от края своего блока.
+BLOCK_ALT_SOURCE = {
+    'exp_ru': {'copy': RU_TRADE_SOURCE_ID, 'anchor': 'p2-imp_ru_title'},
 }
 BLOCK_ELEMENTS = {block: _block_elements(block) for block in BLOCK_ALTERNATIVES}
 BLOCK_ALT_ELEMENTS = {
     block: {code: _block_elements(group) for code, group in alternatives.items()}
     for block, alternatives in BLOCK_ALTERNATIVES.items()
 }
+
+
+# насколько альтернатива обязана не доходить до соседней фигуры
+BLOCK_ALT_GAP = 4
+# соседи ближе этого к левому краю блока — это его же строки подписей,
+# а не соседняя колонка
+BLOCK_ALT_NEIGHBOUR_FROM = 40
+
+_PAGE_ELEMENTS = {}
+
+
+def page_elements(page):
+    """Рамки объектов листа: (id, box). Нужны, чтобы понять, докуда
+    альтернатива может тянуться вправо."""
+    if page not in _PAGE_ELEMENTS:
+        with open(LAYOUT, encoding='utf-8') as f:
+            layout = json.load(f)
+        items = []
+        for index, sheet in enumerate(layout['sheets'], start=1):
+            if index != page:
+                continue
+            for element in sheet.get('elements') or []:
+                items.append((element['id'], element['box']))
+        _PAGE_ELEMENTS[page] = items
+    return _PAGE_ELEMENTS[page]
+
+
+def _block_right_limit(boxes, skip):
+    """Левый край ближайшей соседней фигуры справа от блока.
+
+    Соседей ищем среди объектов того же листа, которые стоят правее
+    блока и попадают в те же строки. Без соседа ограничения нет.
+    """
+    if not boxes:
+        return None
+    page = int(next(iter(boxes)).split('-')[0][1:])
+    left = min(box[0] for box in boxes.values())
+    top = min(box[1] for box in boxes.values())
+    bottom = max(box[1] + box[3] for box in boxes.values())
+    limit = None
+    for ident, box in page_elements(page):
+        if ident in skip:
+            continue
+        x, y, _, height = box[0], box[1], box[2], box[3]
+        if x < left + BLOCK_ALT_NEIGHBOUR_FROM:
+            continue
+        if y + height <= top or y >= bottom:
+            continue
+        limit = x if limit is None else min(limit, x)
+    return limit
 
 
 def _block_anchor(elements):
@@ -1463,25 +1564,59 @@ def _block_anchor(elements):
 def build_block_alt(block, code):
     """Выбор блока: родной или альтернатива страны.
 
-    Возвращает (тексты, рамки, скрытые блоки). Тексты альтернативы —
-    авторские из шаблона, прогонами: ссылки остаются на своих словах."""
-    text, boxes = {}, {}
+    Возвращает (тексты, диаграммы, рамки, скрытые блоки). Содержимое
+    альтернативы — авторское из шаблона: тексты прогонами (ссылки
+    остаются на своих словах), диаграммы рядами со своими цветами —
+    у неродной страны они иначе пустеют."""
+    text, charts, boxes = {}, {}, {}
     alternatives = BLOCK_ALT_ELEMENTS[block]
     hidden = [ident for other, elements in alternatives.items()
               if other != code for ident, _, _ in elements]
     own, native = alternatives.get(code), BLOCK_ELEMENTS[block]
     if not own or not native:
-        return text, boxes, hidden
+        return text, charts, boxes, hidden
 
-    target, source = _block_anchor(native), _block_anchor(own)
-    dx, dy = target[0] - source[0], target[1] - source[1]
+    target, anchor = _block_anchor(native), _block_anchor(own)
+    dx, dy = target[0] - anchor[0], target[1] - anchor[1]
+    двусторонний = BLOCK_ALT_SOURCE.get(block)
     for ident, box, _ in own:
+        base = ident.split('#')[0]
+        своя_подпись = двусторонний and base == двусторонний['copy']
+        if base in BLOCK_ALT_SKIP and not своя_подпись:
+            hidden.append(ident)
+            continue
         boxes[ident] = [box[0] + dx, box[1] + dy, box[2], box[3]]
         paragraphs = template_text(ident)
         if paragraphs:
             text[ident] = paragraphs
+        chart = template_chart(ident)
+        if chart:
+            charts[ident] = chart
+        if своя_подпись:
+            # общая подпись уходит под другую диаграмму блока: у копии
+            # берём её отступ от левого края альтернативы
+            anchor_box = element_box(двусторонний['anchor'])
+            common_box = element_box(двусторонний['copy'])
+            if anchor_box and common_box:
+                inset = box[0] - min(item[0] for _, item, _ in own)
+                boxes[двусторонний['copy']] = [
+                    anchor_box[0] + inset, common_box[1],
+                    common_box[2], common_box[3],
+                ]
+    # до соседней колонки альтернатива не дотягивается: запаркованная
+    # диаграмма Сенегала на 55 px шире родной и накрывала «Проекты России»
+    skip = {ident for ident, _, _ in native} | set(boxes)
+    limit = _block_right_limit(boxes, skip)
+    if limit is not None:
+        # подрезаем только диаграммы: у них край жёсткий (легенда упиралась
+        # в «Проекты России»), а текст переносится внутри своей рамки,
+        # и сужение лишь добавляет ему строк
+        charts_only = {ident for ident, _, kind in own if kind == 'chart'}
+        for ident, box in boxes.items():
+            if ident in charts_only:
+                box[2] = min(box[2], max(limit - BLOCK_ALT_GAP - box[0], 1))
     hidden += [ident for ident, _, _ in native]
-    return text, boxes, hidden
+    return text, charts, boxes, hidden
 
 
 # Блоки шаблона, снятые с листа у всех стран. Сейчас список пуст: заголовок
@@ -1560,8 +1695,9 @@ HEALTH_TILES = [
 # парами «Ресурсы/Использование» (двухуровневые подписи; внешний уровень
 # прикрыт текстбоксами названий культур) и 6 рядов. Категории и имена
 # рядов статичны, страна подставляет только значения — млн т с одним
-# знаком. Ряд «Изменение запасов» ложится на сторону своего знака:
-# изъятие — в ресурсы, пополнение — в использование. «Потребление и др.» —
+# знаком. Ряд «Изменение запасов» ложится на ту сторону, при которой
+# пара сходится: знак в данных сторону не задаёт (у Чада изъятием
+# оказывается плюс, у Ботсваны минус). «Потребление и др.» —
 # остаток тождества, считается от округлённых слагаемых, чтобы пары полос
 # оставались равной длины и после округления.
 AGRO_CHART_ID = 'p1-agro_chart'
@@ -2122,28 +2258,57 @@ def build_population(record):
         # формат ставится каждой подписи: общий выгрузки не перебивают,
         # раз в шаблоне у подписей задан свой
         series.append({'name': name, 'values': values, 'labels': {'points': {
-            str(index): {'numFmt': POPULATION_LABEL_FMT}
+            str(index): {'numFmt': POPULATION_LABEL_FMT if value >= 950
+                         else POPULATION_LABEL_TENTHS}
             for index, value in enumerate(values) if value is not None
         }}})
 
     median_name, median_column = POPULATION_MEDIAN
     series.append({'name': median_name, 'values': row(median_column)})
-    return {'categories': list(POPULATION_YEARS),
-            # подписи сегментов и ось читаются в одних единицах
-            'labelNumFmt': POPULATION_LABEL_FMT,
-            'series': series}
+    chart = {'categories': list(POPULATION_YEARS),
+             # подписи сегментов и ось читаются в одних единицах
+             'labelNumFmt': POPULATION_LABEL_FMT,
+             'series': series}
+    # шаг оси задаётся вместе с данными: на автоматическом делении
+    # в полмиллиона подписи оси («0,5 млн») округлялись до «0»
+    top = max(
+        sum(value for value in column if value)
+        for column in zip(*[item['values'] for item in series[:-1]])
+    )
+    step = axis_step(top * 1.05, POPULATION_AXIS_TICKS)
+    if step:
+        chart['valUnit'] = step
+        if step < 1000:
+            chart['valNumFmt'] = '#,##0.0'
+    return chart
 
 
 def ru_trade_label_format(value):
     """Формат подписи одной полосы (RU_TRADE_LABEL*)."""
     if value >= RU_TRADE_TENTHS_BELOW:
         return RU_TRADE_LABEL
-    return RU_TRADE_LABEL_TENTHS if round(value, 1)         else RU_TRADE_LABEL_HUNDREDTHS
+    return RU_TRADE_LABEL_TENTHS if round(value, 1) \
+        else RU_TRADE_LABEL_HUNDREDTHS
+
+
+MISSING_COLUMNS = set()
+
+
+def column_value(record, names):
+    """Значение первой существующей колонки из перечисленных.
+
+    Нет ни одной — имена уходят в отчёт импорта: переименование колонки
+    иначе просто опустошает подпись у всех стран."""
+    for name in names:
+        if name in record:
+            return record.get(name)
+    MISSING_COLUMNS.add(' / '.join(names))
+    return None
 
 
 def ru_trade_year(record):
     """Год торговли с Россией из tr_ru_year; при пропуске None."""
-    return _edu_year(record.get(RU_TRADE_YEAR_COLUMN))
+    return _edu_year(column_value(record, RU_TRADE_YEAR_COLUMNS))
 
 
 def ru_trade_caption(columns, unit, year):
@@ -2156,78 +2321,114 @@ def ru_trade_caption(columns, unit, year):
     return title.format(unit=unit, year=year)
 
 
-def export_alt_on(record):
-    """Показывать ли динамику импорта вместо структуры экспорта."""
-    raw = record.get(EXPORT_ALT_FLAG_COLUMN)
-    return not is_missing(raw)         and str(raw).strip().lower() == EXPORT_ALT_FLAG_ON
+def trade_alt_on(record, side):
+    """Показывать ли динамику вместо товарной структуры этой стороны."""
+    raw = record.get(side['flag'])
+    return not is_missing(raw) \
+        and str(raw).strip().lower() in TRADE_ALT_FLAG_ON
 
 
-def build_export_alt(record):
-    """Динамика импорта России по годам вместо структуры экспорта.
+def trade_alt_head_overflow(side, text):
+    """На сколько заголовок страны выше своей рамки в шаблоне."""
+    box = element_box(side['head'])
+    if not box or not text:
+        return 0.0
+    element = layout_element(side['head']) or {}
+    paragraphs = ((element.get('text') or {}).get('paragraphs') or [{}])
+    runs = paragraphs[0].get('runs') or [{}]
+    size = runs[0].get('sz') or 12.0
+    room = box[2] - 19.2
+    per_line = max(int(room / (TRADE_ALT_HEAD_GLYPH * size)), 1)
+    lines = _wrapped_lines(text, per_line)
+    height = lines * size * TRADE_ALT_HEAD_LINE
+    return round(max(0.0, height - (box[3] - 6)), 1)
+
+
+def build_trade_alt(record, side):
+    """Динамика торговли с Россией по годам вместо товарной структуры.
 
     Возвращает (тексты, диаграммы, рамки, скрытые). У страны без флага
     блок прячется целиком, у страны с флагом — прячется родной."""
-    if not export_alt_on(record):
-        return {}, {}, {}, list(EXPORT_ALT_IDS)
+    own = [side['head'], side['title'], side['chart'], side['source']]
+    if not trade_alt_on(record, side):
+        return {}, {}, {}, own
 
-    years, values = [], []
-    for year in EXPORT_ALT_YEARS:
-        raw = record.get(EXPORT_ALT_VALUE_COLUMN.format(year=year))
-        if is_missing(raw):
-            continue
+    # значения остаются как в данных: округляются уже после выбора
+    # единицы, иначе тысячи долларов округлялись бы десятками
+    raw_values = []
+    for year in TRADE_ALT_YEARS:
+        raw = record.get(side['value_column'].format(year=year))
         try:
-            values.append(round(float(raw), 2))
+            raw_values.append(None if is_missing(raw) else float(raw))
         except (TypeError, ValueError):
-            continue
-        years.append(year)
-    if not values:
-        return {}, {}, {}, list(EXPORT_ALT_IDS)
+            raw_values.append(None)
+    if not any(value is not None for value in raw_values):
+        return {}, {}, {}, own
+    # год без данных остаётся на оси пустым местом: выкидывать его —
+    # значит молча сдвинуть шкалу времени
+    filled = [year for year, value in zip(TRADE_ALT_YEARS, raw_values)
+              if value is not None]
+    years = list(TRADE_ALT_YEARS)
 
-    top = max(values)
-    if top >= EXPORT_ALT_MILLION_FROM:
+    top = max(value for value in raw_values if value is not None)
+    if top >= TRADE_ALT_MILLION_FROM:
         scale, unit = 0.001, 'млн долл. США'
-    elif top < EXPORT_ALT_THOUSAND_FROM:
+    elif top < TRADE_ALT_THOUSAND_FROM:
         scale, unit = 1000, 'долл. США'
     else:
         scale, unit = 1, 'тыс. долл. США'
-    values = [round(value * scale, 2) for value in values]
+    values = [None if value is None else round(value * scale, 2)
+              for value in raw_values]
 
-    # блок встаёт на место родного: верхние фигуры совмещаются
-    native = element_box(EXPORT_ALT_NATIVE_IDS[0])
-    head = element_box(EXPORT_ALT_HEAD_ID)
-    boxes = {}
-    if native and head:
-        dx, dy = native[0] - head[0], native[1] - head[1]
-        for ident in EXPORT_ALT_IDS:
-            if ident == EXPORT_ALT_SOURCE_ID:
-                continue
-            box = element_box(ident)
-            if box:
-                width = box[2] + (EXPORT_ALT_CHART_WIDEN
-                                  if ident == EXPORT_ALT_CHART_ID else 0)
-                boxes[ident] = [box[0] + dx, box[1] + dy, width, box[3]]
-
-    raw_head = record.get(EXPORT_ALT_TITLE_COLUMN)
+    raw_head = record.get(side['head_column'])
     head_text = '' if is_missing(raw_head) else str(raw_head).strip()
     # «0» в колонке заголовка — тоже пропуск
     if head_text in ('0', '0.0'):
         head_text = ''
-    span = years[0] if years[0] == years[-1] else f'{years[0]}-{years[-1]}'
+
+    # блок встаёт на место родного: верхние фигуры совмещаются
+    native = element_box(side['native'][0])
+    head = element_box(side['head'])
+    boxes = {}
+    if native and head:
+        dx, dy = native[0] - head[0], native[1] - head[1]
+        for ident in (side['head'], side['title'], side['chart']):
+            box = element_box(ident)
+            if not box:
+                continue
+            left = TRADE_ALT_CHART_LEFT if ident == side['chart'] else 0
+            right = TRADE_ALT_CHART_RIGHT if ident == side['chart'] else 0
+            boxes[ident] = [box[0] + dx - left, box[1] + dy,
+                            box[2] + left + right, box[3]]
+        # длинный заголовок занимает две строки: подпись и диаграмма
+        # съезжают вниз ровно на переполнение, диаграмма на столько же
+        # ниже — иначе строки наезжают друг на друга
+        extra = trade_alt_head_overflow(side, head_text)
+        if extra:
+            for ident in (side['title'], side['chart']):
+                if ident in boxes:
+                    boxes[ident][1] += extra
+            if side['chart'] in boxes:
+                boxes[side['chart']][3] -= extra
+    single = filled[0] == filled[-1]
+    span = filled[0] if single else f'{filled[0]}-{filled[-1]}'
+    caption = side['caption'].format(unit=unit, years=span)
+    if single:
+        caption = caption.replace(' гг.', ' г.')
     text = {
-        EXPORT_ALT_HEAD_ID: [[head_text]],
-        EXPORT_ALT_TITLE_ID: [[EXPORT_ALT_TITLE.format(unit=unit,
-                                                        years=span)]],
+        side['head']: [[head_text]],
+        side['title']: [[caption]],
     }
     chart = {
         'categories': years,
         'valNumFmt': '#,##0',
         'series': [{'values': values}],
     }
-    step = axis_step(max(values) * 1.05, EXPORT_ALT_TICKS, minimum=1)
+    step = axis_step(top * scale * 1.05, TRADE_ALT_TICKS, minimum=1)
     if step:
         chart['valUnit'] = step
-    return (text, {EXPORT_ALT_CHART_ID: chart}, boxes,
-            list(EXPORT_ALT_NATIVE_IDS) + [EXPORT_ALT_SOURCE_ID])
+    return (text, {side['chart']: chart}, boxes,
+            list(side['native']) + [side['source']])
 
 
 def build_ru_trade_source(record, has_charts):
@@ -2237,7 +2438,7 @@ def build_ru_trade_source(record, has_charts):
         return {}
     if not has_charts:
         return {RU_TRADE_SOURCE_ID: [['']]}
-    raw = record.get(RU_TRADE_SOURCE_COLUMN)
+    raw = column_value(record, RU_TRADE_SOURCE_COLUMNS)
     country = '' if is_missing(raw) else str(raw).strip()
     return {RU_TRADE_SOURCE_ID: [
         ['' if not country and (RU_TRADE_SOURCE_MARK in run
@@ -2281,8 +2482,11 @@ def build_ru_trade(record, columns):
     # формат задаётся каждой полосе: у правой диаграммы в шаблоне стоит
     # свой формат подписей, и выгрузки не дают перебить его общим —
     # иначе на сайте «46», а в PPTX «46,3»
+    # полоса, которая и с сотыми читается как «0,00», остаётся без
+    # подписи: число там всё равно ничего не сообщает
     series['labels'] = {'points': {
-        str(index): {'numFmt': ru_trade_label_format(value)}
+        str(index): ({'delete': True} if round(value, 2) == 0
+                     else {'numFmt': ru_trade_label_format(value)})
         for index, value in enumerate(values)
     }}
     chart = {
@@ -3665,16 +3869,39 @@ def _agro_num(record, column):
         return None
 
 
+def agro_sides(prod, imp, proc, exp, stock):
+    """Запасы на ту сторону, при которой пара сходится.
+
+    Возвращает (изъятие в ресурсы, пополнение в использование, остаток).
+    Знак в колонке сторону не задаёт: у Чада изъятием оказывается плюс,
+    у Ботсваны минус, и выбор по знаку оставлял одну из стран с полосой
+    «Использование» длиннее ресурсов и без «Потребления и др.».
+    """
+    amount = abs(stock)
+    # плюс в данных — изъятие; переворачиваем, только если так остаток
+    # уходит в минус, то есть пара заведомо не сходится
+    to_resources = stock > 0
+    if prod + imp + (amount if to_resources else -amount) - proc - exp < 0:
+        to_resources = not to_resources
+    withdrawal = amount if to_resources else 0.0
+    build_up = 0.0 if to_resources else amount
+    rest = max(prod + imp + withdrawal - proc - exp - build_up, 0.0)
+    return withdrawal, build_up, rest
+
+
 def agro_thousands(record):
     """Считать ли блок в тыс. т: по самой длинной полосе пары
     «Ресурсы/Использование» среди топ-4 культур и «Остальных»."""
     top = 0.0
     for prefix in ('top_1', 'top_2', 'top_3', 'top_4', 'others'):
         take = lambda col: _agro_num(record, f'{prefix}_{col}') or 0
-        stock = take('stock_value')
-        resources = take('production_value') + take('import_value')             + max(-stock, 0)
-        use = take('processed_value') + take('export_value')             + max(stock, 0)
-        top = max(top, resources, use)
+        prod, imp = take('production_value'), take('import_value')
+        proc, exp = take('processed_value'), take('export_value')
+        withdrawal, build_up, rest = agro_sides(
+            prod, imp, proc, exp, take('stock_value')
+        )
+        top = max(top, prod + imp + withdrawal,
+                  proc + exp + build_up + rest)
     return 0 < top < AGRO_THOUSANDS_BELOW
 
 
@@ -3707,10 +3934,11 @@ def build_agro(record, scale=1):
         take = lambda col: (_agro_num(record, f'{prefix}_{col}') or 0) * scale
         prod, imp = take('production_value'), take('import_value')
         proc, exp = take('processed_value'), take('export_value')
-        stock = take('stock_value')
-        stw = -stock if stock < 0 else 0.0
-        stb = stock if stock > 0 else 0.0
-        rest = max(prod + imp + stw - proc - exp - stb, 0.0)
+        # сторона запасов — по балансу пары (agro_sides): у Чада
+        # «Остальные» 1,2 млн т иначе уходили в использование и полосы
+        # расходились на треть, у Ботсваны так же ломалось сорго
+        stw, stb, rest = agro_sides(prod, imp, proc, exp,
+                                    take('stock_value'))
         return {'name': name, 'prod': prod, 'imp': imp, 'stw': stw,
                 'stb': stb, 'proc': proc, 'exp': exp, 'rest': rest,
                 'thr': prod + imp + stw,
@@ -3726,8 +3954,9 @@ def build_agro(record, scale=1):
             AGRO_UNKNOWN_CROPS.add(name)
             translated = name
         rows.append(parts(prefix, translated))
-    # культуры по убыванию оборота, «Остальные» — нижней парой
-    rows.sort(key=lambda item: -item['thr'])
+    # культуры по убыванию длинной полосы пары, «Остальные» — нижней:
+    # по одним ресурсам порядок расходился с тем, что видно на листе
+    rows.sort(key=lambda item: -max(item['thr'], item['use']))
     rows.append(parts('others', AGRO_OTHERS_NAME))
 
     text = {}
@@ -4678,6 +4907,45 @@ def is_missing(value):
     return isinstance(value, str) and value.strip().startswith('#')
 
 
+_LAYOUT_IDS = None
+STALE_IDS = set()
+
+
+def layout_ids():
+    """Все id объектов макета — основных листов и вариантов."""
+    global _LAYOUT_IDS
+    if _LAYOUT_IDS is None:
+        with open(LAYOUT, encoding='utf-8') as f:
+            layout = json.load(f)
+        sheets = list(layout['sheets'])
+        for group in ('sheet1Variants', 'sheet3Variants'):
+            sheets += list((layout.get(group) or {}).values())
+        _LAYOUT_IDS = {
+            element['id'] for sheet in sheets
+            for element in sheet.get('elements') or []
+        }
+    return _LAYOUT_IDS
+
+
+def drop_stale_ids(content):
+    """Убрать из контента страны id, которых в макете больше нет.
+
+    Фигуру переименовали — прежние тексты и рамки иначе остаются в файле
+    страны навсегда и однажды всплывают на чужом объекте."""
+    known = layout_ids()
+    for key in ('text', 'charts', 'boxes', 'tables', 'images'):
+        section = content.get(key)
+        if not isinstance(section, dict):
+            continue
+        for ident in [i for i in section if i not in known]:
+            STALE_IDS.add(ident)
+            section.pop(ident)
+    # список скрытых не трогаем: он и так собирается заново каждый импорт,
+    # а в нём нарочно лежат id, которых в макете нет, — например маркер
+    # своего листа страны (p1-sheet1_GMB)
+    return content
+
+
 def read_table():
     """Строки таблицы по названию страны в варианте МВФ."""
     wb = openpyxl.load_workbook(SOURCE, read_only=True, data_only=True)
@@ -4708,6 +4976,8 @@ def read_table():
         for index, name in enumerate(header)
     ]
 
+    report_columns(header)
+
     table = {}
     for row in rows[1:]:
         record = dict(zip(header, row))
@@ -4715,6 +4985,25 @@ def read_table():
         if name:
             table[str(name).strip()] = record
     return table
+
+
+def report_columns(header):
+    """Что стало с колонками таблицы со времени прошлого импорта."""
+    names = sorted({name for name in header if name})
+    previous = None
+    if os.path.exists(COLUMNS):
+        with open(COLUMNS, encoding='utf-8') as f:
+            previous = json.load(f)
+    if previous is not None:
+        gone = sorted(set(previous) - set(names))
+        added = sorted(set(names) - set(previous))
+        if gone:
+            print('  колонок больше нет (проверьте, что на них не завязаны '
+                  'подписи):', ', '.join(gone))
+        if added:
+            print('  новые колонки:', ', '.join(added))
+    with open(COLUMNS, 'w', encoding='utf-8') as f:
+        json.dump(names, f, ensure_ascii=False, indent=1)
 
 
 def style_runs(runs, size):
@@ -4751,6 +5040,31 @@ def template_text(ident):
 
     el = layout_element(ident)
     return runs_of(el) if el else None
+
+
+def template_chart(ident):
+    """Диаграмма блока из макета: категории, ряды и цвета, как в шаблоне.
+
+    Нужна альтернативам с авторскими цифрами — у Сенегала ряды импорта
+    лежат в самой диаграмме шаблона, и без явной подстановки она
+    у неродной страны пустеет.
+    """
+    element = layout_element(ident) or {}
+    chart = element.get('chart') or {}
+    series = []
+    for item in chart.get('series') or []:
+        values = [value for value in (item.get('values') or [])]
+        if not any(value is not None for value in values):
+            continue
+        entry = {'values': values}
+        for key in ('name', 'color'):
+            if item.get(key):
+                entry[key] = item[key]
+        series.append(entry)
+    if not series:
+        return None
+    return {'categories': list(chart.get('categories') or []),
+            'series': series}
 
 
 def to_share(value):
@@ -5179,9 +5493,13 @@ def main():
             for elements in BLOCK_ALT_ELEMENTS[block].values():
                 for ident, _, _ in elements:
                     text.pop(ident, None)
+                    charts.pop(ident, None)
                     content.setdefault('boxes', {}).pop(ident, None)
-            alt_text, alt_boxes, alt_hidden = build_block_alt(block, country['code'])
+            alt_text, alt_charts, alt_boxes, alt_hidden = build_block_alt(
+                block, country['code']
+            )
             text.update(alt_text)
+            charts.update(alt_charts)
             content['boxes'].update(alt_boxes)
             content['hidden'] = sorted(set(content['hidden']) | set(alt_hidden))
 
@@ -5228,7 +5546,9 @@ def main():
             charts.pop(WATER_CHART_ID, None)
 
         population = build_population(record or {})
-        text.pop(POPULATION_UNIT_ID, None)
+        # без диаграммы подпись единиц остаётся от шаблона и висит
+        # над пустым местом
+        text[POPULATION_UNIT_ID] = [['']]
         if population:
             charts[POPULATION_CHART_ID] = population
             text[POPULATION_UNIT_ID] = [[
@@ -5251,21 +5571,26 @@ def main():
                 )]]
             else:
                 charts.pop(chart_id, None)
-        text.update(build_ru_trade_source(record or {}, ru_trade_charts))
-
-        # лист 2: динамика импорта России вместо структуры экспорта.
-        # След прошлых прогонов вычищается, как у прочих альтернатив:
-        # страна, сменившая isExport, не должна тащить старую разметку
-        export_alt = build_export_alt(record or {})
-        alt_text, alt_charts, alt_boxes, alt_hidden = export_alt
-        for ident in EXPORT_ALT_IDS:
+        # лист 2: динамика торговли вместо товарной структуры — своя
+        # у каждой стороны. След прошлых прогонов вычищается, как у прочих
+        # альтернатив: страна, сменившая флаг, не тащит старую разметку
+        for ident in TRADE_ALT_IDS:
             text.pop(ident, None)
             charts.pop(ident, None)
             content.setdefault('boxes', {}).pop(ident, None)
-        text.update(alt_text)
-        charts.update(alt_charts)
-        content.setdefault('boxes', {}).update(alt_boxes)
-        content['hidden'] = sorted(set(content['hidden']) | set(alt_hidden))
+        for side in TRADE_ALT.values():
+            alt_text, alt_charts, alt_boxes, alt_hidden = \
+                build_trade_alt(record or {}, side)
+            text.update(alt_text)
+            charts.update(alt_charts)
+            content.setdefault('boxes', {}).update(alt_boxes)
+            content['hidden'] = sorted(
+                set(content['hidden']) | set(alt_hidden)
+            )
+            ru_trade_charts = ru_trade_charts or bool(alt_charts)
+        # подпись источника — под любыми диаграммами блока, хоть
+        # товарной структурой, хоть динамикой
+        text.update(build_ru_trade_source(record or {}, ru_trade_charts))
 
         food = build_food(record or {}, country['name'])
         for ident in (FOOD_AFRICA_TOTAL_ID, FOOD_COUNTRY_TOTAL_ID):
@@ -5332,7 +5657,8 @@ def main():
                     raise
                 time.sleep(0.2)
         with output:
-            json.dump(content, output, ensure_ascii=False, indent=1)
+            json.dump(drop_stale_ids(content), output,
+                      ensure_ascii=False, indent=1)
         written.append(country['name'])
 
     with open(NOTES, 'w', encoding='utf-8') as f:
@@ -5356,6 +5682,12 @@ def main():
         print('  способы прихода к власти без склонения '
               '(пополните ENTRY_ACCUSATIVE):',
               ', '.join(sorted(POLITICS_UNKNOWN_ENTRIES)))
+    if STALE_IDS:
+        print('  выброшены следы переименованных фигур:',
+              ', '.join(sorted(STALE_IDS)))
+    if MISSING_COLUMNS:
+        print('  колонок нет в data.xlsx (подписи остались без значения):',
+              '; '.join(sorted(MISSING_COLUMNS)))
     if AGRO_UNIT_MISSING:
         print(f'  в подписи {AGRO_CAPTION_ID} нет «{AGRO_UNIT}» — единицы '
               'не переведены в тыс. т:', ', '.join(sorted(AGRO_UNIT_MISSING)))

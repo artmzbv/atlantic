@@ -23386,6 +23386,7 @@
     {
      "id": "p2-isImportTitle",
      "name": "isImportTitle",
+     "group": "imp_ru_alt",
      "box": [
       1144.98,
       1301.15,
@@ -23429,8 +23430,9 @@
      "structural": true
     },
     {
-     "id": "p2-exp_ru_title_alt",
-     "name": "exp_ru_title_alt",
+     "id": "p2-imp_ru_title_alt",
+     "name": "imp_ru_title_alt",
+     "group": "imp_ru_alt",
      "box": [
       1153.38,
       1327.81,
@@ -23445,7 +23447,7 @@
         "align": "left",
         "runs": [
          {
-          "t": "Импорт России из Мадагаскара, тыс. долл. США, 2014-2024 гг.",
+          "t": "Импорт Мадагаскара из России, тыс. долл. США, 2014-2024 гг.",
           "sz": 10.67,
           "b": false,
           "i": false,
@@ -23473,8 +23475,9 @@
      }
     },
     {
-     "id": "p2-exp_ru_chart_alt",
-     "name": "exp_ru_chart_alt",
+     "id": "p2-imp_ru_chart_alt",
+     "name": "imp_ru_chart_alt",
+     "group": "imp_ru_alt",
      "box": [
       1144.98,
       1347.2,
@@ -23572,8 +23575,274 @@
     {
      "id": "p2-tr_ru_source#2",
      "name": "tr_ru_source",
+     "group": "imp_ru_alt",
      "box": [
       1153.38,
+      1508.03,
+      204.62,
+      19.39
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Источник: ",
+          "sz": 8.0,
+          "b": false,
+          "i": true,
+          "u": false,
+          "color": "#595959",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "UN Comtrade ",
+          "sz": 8.0,
+          "b": false,
+          "i": true,
+          "u": false,
+          "color": "#595959",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "по данным",
+          "sz": 8.0,
+          "b": false,
+          "i": true,
+          "u": false,
+          "color": "#595959",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": " XXX",
+          "sz": 8.0,
+          "b": false,
+          "i": true,
+          "u": false,
+          "color": "#595959",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     },
+     "structural": true
+    },
+    {
+     "id": "p2-isExportTitle",
+     "name": "isExportTitle",
+     "group": "exp_ru_alt",
+     "box": [
+      1508.38,
+      1301.15,
+      308.27,
+      24.23
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Заголовок",
+          "sz": 12.0,
+          "b": true,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     },
+     "structural": true
+    },
+    {
+     "id": "p2-exp_ru_title_alt",
+     "name": "exp_ru_title_alt",
+     "group": "exp_ru_alt",
+     "box": [
+      1516.79,
+      1327.81,
+      329.89,
+      22.62
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Импорт России из Мадагаскара, тыс. долл. США, 2014-2024 гг.",
+          "sz": 10.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       0.0,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     }
+    },
+    {
+     "id": "p2-exp_ru_chart_alt",
+     "name": "exp_ru_chart_alt",
+     "group": "exp_ru_alt",
+     "box": [
+      1508.38,
+      1347.2,
+      283.46,
+      160.83
+     ],
+     "kind": "chart",
+     "chart": {
+      "kind": "line",
+      "plot": null,
+      "barDir": null,
+      "grouping": "standard",
+      "holeSize": null,
+      "gapWidth": null,
+      "overlap": null,
+      "categories": [
+       "2014",
+       "2015",
+       "2016",
+       "2017",
+       "2018",
+       "2019",
+       "2020",
+       "2021"
+      ],
+      "categoriesOuter": null,
+      "series": [
+       {
+        "name": "Series 1",
+        "format": "#,##0",
+        "values": [
+         37.446,
+         4.613,
+         35.26965,
+         8.84371,
+         4.66716,
+         6.42208,
+         7.66367,
+         74.56939
+        ],
+        "color": "#4190CB",
+        "points": {},
+        "labels": null,
+        "kind": "line"
+       }
+      ],
+      "legend": null,
+      "shapes": null,
+      "labels": {
+       "showVal": false,
+       "showCat": false,
+       "showPercent": false,
+       "showSer": false,
+       "position": null,
+       "numFmt": null,
+       "font": null,
+       "points": {}
+      },
+      "axis": {
+       "valVisible": true,
+       "valGrid": false,
+       "valFormat": "#,##0",
+       "valFont": {
+        "sz": 9.33,
+        "b": false,
+        "color": "#595959"
+       },
+       "valLine": {
+        "color": "#BFBFBF",
+        "w": 0.67,
+        "dash": null
+       },
+       "valTick": "out",
+       "catVisible": true,
+       "catFont": {
+        "sz": 9.33,
+        "b": false,
+        "color": "#595959"
+       },
+       "catLine": {
+        "color": "#D9D9D9",
+        "w": 1.0,
+        "dash": null
+       },
+       "catTick": "none"
+      },
+      "axis2": null,
+      "font": {
+       "sz": null,
+       "b": false,
+       "color": null
+      }
+     }
+    },
+    {
+     "id": "p2-tr_ru_source#3",
+     "name": "tr_ru_source",
+     "group": "exp_ru_alt",
+     "box": [
+      1516.79,
       1508.03,
       204.62,
       19.39
@@ -23653,6 +23922,373 @@
       "wrap": true
      },
      "structural": true
+    },
+    {
+     "id": "p2-exp_ru_chart_alt_senegal",
+     "name": "exp_ru_chart_alt_senegal",
+     "group": "exp_ru_senegal",
+     "box": [
+      1932.88,
+      1346.74,
+      340.16,
+      161.83
+     ],
+     "kind": "chart",
+     "chart": {
+      "kind": "bar",
+      "plot": {
+       "x": 0.06434938271604938,
+       "y": 0.06467592592592593,
+       "w": 0.6072222222222221,
+       "h": 0.8262958333333333
+      },
+      "barDir": "col",
+      "grouping": "stacked",
+      "holeSize": null,
+      "gapWidth": 50,
+      "overlap": 100,
+      "categories": [
+       "2014",
+       "2015",
+       "2016",
+       "2017",
+       "2018",
+       "2019",
+       "2020",
+       "2021"
+      ],
+      "categoriesOuter": null,
+      "series": [
+       {
+        "name": "Прочее",
+        "format": "0.0",
+        "values": [
+         0.022951,
+         0.07122900000000001,
+         0.04521858999999999,
+         0.036632200000000004,
+         0.08423679,
+         0.11336916999999999,
+         0.01510114,
+         0.08847514999999997
+        ],
+        "color": "#C6D3DA",
+        "points": {},
+        "labels": null,
+        "kind": "bar"
+       },
+       {
+        "name": "Помидоры",
+        "format": "0.0",
+        "values": [
+         5.198409,
+         3.884229,
+         5.535493179999999,
+         6.69232337,
+         5.5907222,
+         2.96737362,
+         1.97900558,
+         2.41730939
+        ],
+        "color": "#C0DAEE",
+        "points": {},
+        "labels": null,
+        "kind": "bar"
+       },
+       {
+        "name": "Медные отходы и лом",
+        "format": "0.0",
+        "values": [
+         0.0,
+         0.0,
+         0.0,
+         0.0,
+         0.0,
+         0.0,
+         0.51922386,
+         0.60129389
+        ],
+        "color": "#80B5DC",
+        "points": {},
+        "labels": null,
+        "kind": "bar"
+       },
+       {
+        "name": "Манго, финики и др. ",
+        "format": "0.0",
+        "values": [
+         0.016481000000000003,
+         0.016143,
+         0.0505405,
+         0.0339891,
+         0.28002171,
+         0.5072192,
+         0.30536318,
+         0.45128473
+        ],
+        "color": "#4190CB",
+        "points": {},
+        "labels": null,
+        "kind": "bar"
+       },
+       {
+        "name": "Титан",
+        "format": "0.0",
+        "values": [
+         1.7455640000000001,
+         0.215018,
+         0.0030503300000000004,
+         0.0,
+         0.02117598,
+         0.08747788,
+         0.0,
+         0.0
+        ],
+        "color": "#0C1D2A",
+        "points": {
+         "0": "#112C3F"
+        },
+        "labels": null,
+        "kind": "bar"
+       }
+      ],
+      "legend": {
+       "pos": "r",
+       "font": {
+        "sz": 9.33,
+        "b": false,
+        "color": "#595959"
+       },
+       "box": {
+        "x": 0.6911703703703705,
+        "y": 0.0,
+        "w": 0.2853111111111111,
+        "h": 0.9956423213186307
+       }
+      },
+      "shapes": null,
+      "labels": {
+       "showVal": false,
+       "showCat": false,
+       "showPercent": false,
+       "showSer": false,
+       "position": null,
+       "numFmt": null,
+       "font": null,
+       "points": {}
+      },
+      "axis": {
+       "valVisible": true,
+       "valGrid": false,
+       "valFormat": "0",
+       "valFont": {
+        "sz": 9.33,
+        "b": false,
+        "color": "#595959"
+       },
+       "valMax": 7.0,
+       "valLine": {
+        "color": "#C6D3DA",
+        "w": 1.0,
+        "dash": null
+       },
+       "valTick": "out",
+       "catVisible": true,
+       "catFont": {
+        "sz": 9.33,
+        "b": false,
+        "color": "#595959"
+       },
+       "catLine": {
+        "color": "#D9D9D9",
+        "w": 1.0,
+        "dash": null
+       },
+       "catTick": "none"
+      },
+      "axis2": null,
+      "font": {
+       "sz": null,
+       "b": false,
+       "color": null
+      }
+     }
+    },
+    {
+     "id": "p2-exp_ru_title_alt_senegal",
+     "name": "exp_ru_title_alt_senegal",
+     "group": "exp_ru_senegal",
+     "box": [
+      1932.88,
+      1324.12,
+      329.89,
+      22.62
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Импорт России из Сенегала, млн долл. США, 2014-2024 гг.",
+          "sz": 10.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       0.0,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     }
+    },
+    {
+     "id": "p2-ExportTitle_senegal",
+     "name": "ExportTitle_senegal",
+     "group": "exp_ru_senegal",
+     "box": [
+      1922.61,
+      1304.39,
+      308.27,
+      24.23
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Помидоры – главный продукт импорта",
+          "sz": 12.0,
+          "b": true,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     },
+     "structural": true
+    },
+    {
+     "id": "p2-tr_ru_source#4",
+     "name": "tr_ru_source",
+     "group": "exp_ru_senegal",
+     "box": [
+      1931.27,
+      1507.3,
+      204.62,
+      19.39
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Источник: ",
+          "sz": 8.0,
+          "b": false,
+          "i": true,
+          "u": false,
+          "color": "#595959",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "UN Comtrade ",
+          "sz": 8.0,
+          "b": false,
+          "i": true,
+          "u": false,
+          "color": "#595959",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "по данным",
+          "sz": 8.0,
+          "b": false,
+          "i": true,
+          "u": false,
+          "color": "#595959",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": " ",
+          "sz": 8.0,
+          "b": false,
+          "i": true,
+          "u": false,
+          "color": "#595959",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "России",
+          "sz": 8.0,
+          "b": false,
+          "i": true,
+          "u": false,
+          "color": "#595959",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     }
     }
    ],
    "groupParents": {

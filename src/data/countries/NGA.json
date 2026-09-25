@@ -16,52 +16,6 @@
     "* Минпродукты - без топливно-энергетических товаров"
    ]
   ],
-  "p2-TextBox 15": [
-   [
-    "3%"
-   ]
-  ],
-  "p2-TextBox 10": [
-   [
-    "202",
-    "5",
-    " ",
-    "г."
-   ]
-  ],
-  "p2-TextBox 16": [
-   [
-    "среднее по Африке "
-   ]
-  ],
-  "p2-TextBox 18": [
-   [
-    "2,1%"
-   ]
-  ],
-  "p2-TextBox 34": [
-   [
-    "202",
-    "5",
-    " ",
-    "г."
-   ]
-  ],
-  "p2-TextBox 38": [
-   [
-    "Прямой вклад туризма в занятость, % общей занятости"
-   ]
-  ],
-  "p2-TextBox 20": [
-   [
-    "среднее по Африке "
-   ]
-  ],
-  "p2-TextBox 3630": [
-   [
-    ""
-   ]
-  ],
   "p2-water_comment": [
    [
     {
@@ -615,22 +569,6 @@
     "г."
    ]
   ],
-  "p2-rail_km": [
-   [
-    {
-     "t": "2,1 тыс. км",
-     "sz": 16.0
-    }
-   ],
-   [
-    "действующих ж/д"
-   ]
-  ],
-  "p2-rail_km_rank": [
-   [
-    "13/54"
-   ]
-  ],
   "p3-pr_1_title": [
    [
     "Проект 1."
@@ -916,16 +854,6 @@
     "22"
    ]
   ],
-  "p2-tour_dir_gdp": [
-   [
-    "0,7%"
-   ]
-  ],
-  "p2-tour_dir_empl": [
-   [
-    "0,7%"
-   ]
-  ],
   "p2-roads_km_1": [
    [
     "15 654"
@@ -996,6 +924,78 @@
   "p2-TextBox 48": [
    [
     "млн чел."
+   ]
+  ],
+  "p2-tour_dir_gdp": [
+   [
+    "0,7%"
+   ]
+  ],
+  "p2-TextBox 15": [
+   [
+    "3%"
+   ]
+  ],
+  "p2-TextBox 10": [
+   [
+    "202",
+    "5",
+    " ",
+    "г."
+   ]
+  ],
+  "p2-TextBox 16": [
+   [
+    "среднее по Африке "
+   ]
+  ],
+  "p2-tour_dir_empl": [
+   [
+    "0,7%"
+   ]
+  ],
+  "p2-TextBox 18": [
+   [
+    "2,1%"
+   ]
+  ],
+  "p2-TextBox 34": [
+   [
+    "202",
+    "5",
+    " ",
+    "г."
+   ]
+  ],
+  "p2-TextBox 38": [
+   [
+    "Прямой вклад туризма в занятость, % общей занятости"
+   ]
+  ],
+  "p2-TextBox 20": [
+   [
+    "среднее по Африке "
+   ]
+  ],
+  "p2-rail_km": [
+   [
+    {
+     "t": "2,1 тыс. км",
+     "sz": 16.0
+    }
+   ],
+   [
+    "действующих ж/д"
+   ]
+  ],
+  "p2-rail_km_rank": [
+   [
+    "13/54"
+   ]
+  ],
+  "p2-TextBox 3630": [
+   [
+    ""
    ]
   ],
   "p1-TextBox 11": [
@@ -1508,97 +1508,6 @@
    "valUnit": 20,
    "valMax": 100
   },
-  "p2-rail_usage_chart": {
-   "categories": [
-    "Нигерия"
-   ],
-   "series": [
-    {
-     "name": "грузовые",
-     "values": [
-      0.015797
-     ],
-     "color": "#112C3F",
-     "labels": {
-      "points": {
-       "0": {
-        "delete": true
-       }
-      }
-     }
-    },
-    {
-     "name": "смешанные",
-     "values": [
-      0.962815
-     ],
-     "color": "#C0DAEE"
-    },
-    {
-     "name": "пассажирские",
-     "values": [
-      0.021387
-     ],
-     "color": "#80B5DC",
-     "labels": {
-      "points": {
-       "0": {
-        "delete": true
-       }
-      }
-     }
-    }
-   ]
-  },
-  "p2-rail_status_chart": {
-   "categories": [
-    "Нигерия"
-   ],
-   "series": [
-    {
-     "name": "активно",
-     "values": [
-      0.499726
-     ],
-     "color": "#C0DAEE"
-    },
-    {
-     "name": "строится",
-     "values": [
-      0.004519
-     ],
-     "color": "#173A54",
-     "labels": {
-      "points": {
-       "0": {
-        "delete": true
-       }
-      }
-     }
-    },
-    {
-     "name": "на реконструкции",
-     "values": [
-      0.442233
-     ],
-     "color": "#2E3F47"
-    },
-    {
-     "name": "неизвестно",
-     "values": [
-      0.053522
-     ],
-     "color": "#0C1D2A",
-     "labels": {
-      "points": {
-       "0": {
-        "delete": true
-       }
-      }
-     }
-    }
-   ]
-  },
   "p1-debt_treemap": {
    "nodes": [
     {
@@ -1874,28 +1783,6 @@
     }
    ]
   },
-  "p2-inbound_arrivals_chart": {
-   "categories": [
-    "Нигер",
-    "США",
-    "Индия",
-    "Китай",
-    "Великобритания",
-    "Прочие"
-   ],
-   "series": [
-    {
-     "values": [
-      0.03,
-      0.03,
-      0.03,
-      0.03,
-      0.03,
-      0.85
-     ]
-    }
-   ]
-  },
   "p2-water_chart": {
    "categories": [
     "Африка\nюжнее Сахары",
@@ -2052,39 +1939,6 @@
     }
    ]
   },
-  "p2-exp_ru_chart": {
-   "categories": [
-    "Масличные семена",
-    "Растит. продукты",
-    "Живые растения"
-   ],
-   "valNumFmt": "#,##0",
-   "valUnit": 200,
-   "labelNumFmt": "#,##0",
-   "series": [
-    {
-     "values": [
-      240.0,
-      260.0,
-      1000.0
-     ],
-     "name": "2024",
-     "labels": {
-      "points": {
-       "0": {
-        "numFmt": "#,##0"
-       },
-       "1": {
-        "numFmt": "#,##0"
-       },
-       "2": {
-        "numFmt": "#,##0"
-       }
-      }
-     }
-    }
-   ]
-  },
   "p1-generation_chart": {
    "categories": [
     "Нигерия"
@@ -2166,42 +2020,6 @@
      ]
     }
    ]
-  },
-  "p1-top_com_chart": {
-   "categories": [
-    "Цинк",
-    "Тальк, стеатит и пирофиллит",
-    "Свинец",
-    "Циркон",
-    "РЗМ",
-    "Природный газ",
-    "Нефть",
-    "Бериллий (конц.)",
-    "Олово",
-    "Тантал"
-   ],
-   "series": [
-    {
-     "name": "Share in %",
-     "values": [
-      0.003291,
-      0.006723,
-      0.007019,
-      0.009844,
-      0.01005,
-      0.010685,
-      0.016882,
-      0.01963,
-      0.042924,
-      0.068444
-     ]
-    }
-   ],
-   "valCeiling": 1,
-   "valHeadroom": 0.5,
-   "rankChars": 4,
-   "valNumFmt": "0%",
-   "valUnit": 0.02
   },
   "p1-gdp_chart": {
    "categories": [
@@ -2435,22 +2253,260 @@
      "color": "#C0DAEE"
     }
    ]
+  },
+  "p2-inbound_arrivals_chart": {
+   "categories": [
+    "Нигер",
+    "США",
+    "Индия",
+    "Китай",
+    "Великобритания",
+    "Прочие"
+   ],
+   "series": [
+    {
+     "values": [
+      0.03,
+      0.03,
+      0.03,
+      0.03,
+      0.03,
+      0.85
+     ]
+    }
+   ]
+  },
+  "p2-exp_ru_chart": {
+   "categories": [
+    "Масличные семена",
+    "Растит. продукты",
+    "Живые растения"
+   ],
+   "valNumFmt": "#,##0",
+   "valUnit": 200,
+   "labelNumFmt": "#,##0",
+   "series": [
+    {
+     "values": [
+      240.0,
+      260.0,
+      1000.0
+     ],
+     "name": "2024",
+     "labels": {
+      "points": {
+       "0": {
+        "numFmt": "#,##0"
+       },
+       "1": {
+        "numFmt": "#,##0"
+       },
+       "2": {
+        "numFmt": "#,##0"
+       }
+      }
+     }
+    }
+   ]
+  },
+  "p1-top_com_chart": {
+   "categories": [
+    "Цинк",
+    "Тальк, стеатит и пирофиллит",
+    "Свинец",
+    "Циркон",
+    "РЗМ",
+    "Природный газ",
+    "Нефть",
+    "Бериллий (конц.)",
+    "Олово",
+    "Тантал"
+   ],
+   "series": [
+    {
+     "name": "Share in %",
+     "values": [
+      0.003291,
+      0.006723,
+      0.007019,
+      0.009844,
+      0.01005,
+      0.010685,
+      0.016882,
+      0.01963,
+      0.042924,
+      0.068444
+     ]
+    }
+   ],
+   "valCeiling": 1,
+   "valHeadroom": 0.5,
+   "rankChars": 4,
+   "valNumFmt": "0%",
+   "valUnit": 0.02
+  },
+  "p2-rail_usage_chart": {
+   "categories": [
+    "Нигерия"
+   ],
+   "series": [
+    {
+     "name": "грузовые",
+     "values": [
+      0.015797
+     ],
+     "color": "#112C3F",
+     "labels": {
+      "points": {
+       "0": {
+        "delete": true
+       }
+      }
+     }
+    },
+    {
+     "name": "смешанные",
+     "values": [
+      0.962815
+     ],
+     "color": "#C0DAEE"
+    },
+    {
+     "name": "пассажирские",
+     "values": [
+      0.021387
+     ],
+     "color": "#80B5DC",
+     "labels": {
+      "points": {
+       "0": {
+        "delete": true
+       }
+      }
+     }
+    }
+   ]
+  },
+  "p2-rail_status_chart": {
+   "categories": [
+    "Нигерия"
+   ],
+   "series": [
+    {
+     "name": "активно",
+     "values": [
+      0.499726
+     ],
+     "color": "#C0DAEE"
+    },
+    {
+     "name": "строится",
+     "values": [
+      0.004519
+     ],
+     "color": "#173A54",
+     "labels": {
+      "points": {
+       "0": {
+        "delete": true
+       }
+      }
+     }
+    },
+    {
+     "name": "на реконструкции",
+     "values": [
+      0.442233
+     ],
+     "color": "#2E3F47"
+    },
+    {
+     "name": "неизвестно",
+     "values": [
+      0.053522
+     ],
+     "color": "#0C1D2A",
+     "labels": {
+      "points": {
+       "0": {
+        "delete": true
+       }
+      }
+     }
+    }
+   ]
   }
  },
  "boxes": {},
  "hidden": [
   "p1-res_comment",
   "p1-res_star",
+  "p1-top_com_10_rank#2",
+  "p1-top_com_10_rank#3",
+  "p1-top_com_10_rank#4",
   "p1-top_com_1_rank#2",
+  "p1-top_com_1_rank#3",
+  "p1-top_com_1_rank#4",
+  "p1-top_com_1_rank#5",
+  "p1-top_com_2_rank#2",
+  "p1-top_com_2_rank#3",
+  "p1-top_com_2_rank#4",
+  "p1-top_com_3_rank#2",
+  "p1-top_com_3_rank#3",
+  "p1-top_com_4_rank#2",
+  "p1-top_com_4_rank#3",
+  "p1-top_com_4_rank#4",
+  "p1-top_com_5_rank#2",
+  "p1-top_com_5_rank#3",
+  "p1-top_com_6_rank#2",
+  "p1-top_com_6_rank#3",
+  "p1-top_com_6_rank#4",
+  "p1-top_com_7_rank#2",
+  "p1-top_com_7_rank#3",
+  "p1-top_com_7_rank#4",
+  "p1-top_com_8_rank#2",
+  "p1-top_com_8_rank#3",
+  "p1-top_com_8_rank#4",
+  "p1-top_com_9_rank#2",
+  "p1-top_com_9_rank#3",
+  "p1-top_com_9_rank#4",
+  "p1-top_com_alt_chad_prod",
+  "p1-top_com_alt_chad_text",
+  "p1-top_com_alt_eswatini_prod",
+  "p1-top_com_alt_eswatini_text",
   "p1-top_com_alt_lesotho_prod",
   "p1-top_com_alt_lesotho_text",
   "p1-top_com_alt_source",
+  "p1-top_com_alt_source#2",
+  "p1-top_com_alt_source#3",
+  "p1-top_com_alt_source#4",
+  "p1-top_com_alt_south_sudan_prod",
+  "p1-top_com_alt_south_sudan_text",
   "p1-top_com_chart#2",
+  "p1-top_com_chart#3",
+  "p1-top_com_chart#4",
+  "p1-top_com_chart#5",
+  "p1-top_com_chart#6",
   "p1-top_com_info#2",
+  "p1-top_com_info#3",
+  "p1-top_com_info#4",
+  "p1-top_com_info#5",
+  "p1-top_com_info_alt_chad_prod",
+  "p1-top_com_info_alt_eswatini_prod",
   "p1-top_com_info_alt_lesotho_prod",
+  "p1-top_com_info_alt_south_sudan_prod",
   "p1-top_com_source#2",
+  "p1-top_com_source#3",
+  "p1-top_com_source#4",
+  "p1-top_com_source#5",
   "p1-top_com_subtitle#2",
+  "p1-top_com_subtitle#3",
+  "p1-top_com_subtitle#4",
+  "p1-top_com_subtitle#5",
   "p1-top_com_text#2",
+  "p1-top_com_text#3",
+  "p1-top_com_text#4",
+  "p1-top_com_text#5",
   "p2-ExportTitle_liberia",
   "p2-ExportTitle_senegal",
   "p2-TextBox 49",

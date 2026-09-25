@@ -1441,6 +1441,10 @@ def build_rails_alt(record):
     return text, boxes, hidden
 
 
+# насколько вложенная группа может выступать за рамку своего блока
+BLOCK_NESTED_GAP = 40
+
+
 def _block_elements(group):
     """Элементы блока-группы вместе с вложенными именованными группами.
 
@@ -1453,15 +1457,40 @@ def _block_elements(group):
     for sheet in layout['sheets']:
         parents = sheet.get('groupParents') or {}
 
-        def inside(name):
+        def inside(el):
+            # путь групп у фигуры точен даже при совпадении имён
+            path = el.get('groupPath')
+            if path is not None:
+                return group in path
+            name = el.get('group')
             while name:
                 if name == group:
                     return True
                 name = parents.get(name)
             return False
 
+        свои = [el for el in sheet.get('elements', [])
+                if el.get('group') == group and inside(el)]
+        вложенные = [el for el in sheet.get('elements', [])
+                     if el.get('group') != group and inside(el)]
+        # Имена вложенных групп тоже повторяются: у блока Южного Судана
+        # своя копия группы рангов «top_com_list», и по одному имени
+        # в блок попадали настоящие ранги листа — их уносило за край.
+        # Берём из вложенных только те, что лежат рядом со своим блоком.
+        if свои and вложенные:
+            left = min(el['box'][0] for el in свои)
+            right = max(el['box'][0] + el['box'][2] for el in свои)
+            top = min(el['box'][1] for el in свои)
+            bottom = max(el['box'][1] + el['box'][3] for el in свои)
+            вложенные = [
+                el for el in вложенные
+                if el['box'][0] + el['box'][2] > left - BLOCK_NESTED_GAP
+                and el['box'][0] < right + BLOCK_NESTED_GAP
+                and el['box'][1] + el['box'][3] > top - BLOCK_NESTED_GAP
+                and el['box'][1] < bottom + BLOCK_NESTED_GAP
+            ]
         out += [(el['id'], el['box'], el.get('kind'))
-                for el in sheet.get('elements', []) if inside(el.get('group'))]
+                for el in свои + вложенные]
     return out
 
 
@@ -1490,6 +1519,9 @@ BLOCK_ALTERNATIVES = {
     },
     'top_com': {
         'LSO': 'top_com_alt_lesotho',
+        'SWZ': 'top_com_alt_eswatini',
+        'SSD': 'top_com_alt_south_sudan',
+        'TCD': 'top_com_alt_chad',
     },
 }
 # Подпись источника у блока общая, а в запаркованных группах лежат её
@@ -1557,6 +1589,27 @@ def _block_right_limit(ident, box, skip):
     return limit
 
 
+def _chart_drawn_right(ident):
+    """Докуда диаграмма рисует — доля ширины своей рамки.
+
+    В рамке справа остаётся пустое поле: у полос «Доли мировой добычи»
+    ось кончается на 87% ширины. Подрезка по рамке уводила область
+    построения влево, и надпись места повисала за концом оси (у Чада
+    на 8 px, у Эсватини на 9), поэтому меряем по области построения
+    и легенде.
+    """
+    element = layout_element(ident)
+    chart = (element or {}).get('chart') or {}
+    plot = chart.get('plot')
+    legend = (chart.get('legend') or {}).get('box')
+    edges = []
+    if plot:
+        edges.append((plot.get('x') or 0) + (plot.get('w') or 1))
+    if legend:
+        edges.append((legend.get('x') or 0) + (legend.get('w') or 0))
+    return max(edges) if edges else 1.0
+
+
 def _block_anchor(elements):
     """Рамка верхней фигуры блока (рубрики); при равной высоте — левой."""
     return min((box for _, box, _ in elements),
@@ -1584,7 +1637,25 @@ def build_block_alt(block, code):
     target, anchor = _block_anchor(native), _block_anchor(own)
     dx, dy = target[0] - anchor[0], target[1] - anchor[1]
     двусторонний = BLOCK_ALT_SOURCE.get(block)
+    # в группе оказались две одноимённые диаграммы — пустая копия и
+    # рабочая (у Эсватини так вышло при переделке блока): оставляем ту,
+    # в которой есть ряды, пустую прячем, иначе они лягут друг на друга
+    лишние = set()
+    одноимённые = {}
+    for ident, _, kind in own:
+        if kind == 'chart':
+            одноимённые.setdefault(ident.split('#')[0], []).append(ident)
+    for идентификаторы in одноимённые.values():
+        if len(идентификаторы) < 2:
+            continue
+        с_рядами = [i for i in идентификаторы if template_chart(i)]
+        оставить = с_рядами[0] if с_рядами else идентификаторы[0]
+        лишние |= {i for i in идентификаторы if i != оставить}
+
     for ident, box, _ in own:
+        if ident in лишние:
+            hidden.append(ident)
+            continue
         base = ident.split('#')[0]
         своя_подпись = двусторонний and base == двусторонний['copy']
         if base in BLOCK_ALT_SKIP and not своя_подпись:
@@ -1612,6 +1683,11 @@ def build_block_alt(block, code):
                     anchor_box[0] + inset, common_box[1],
                     common_box[2], common_box[3],
                 ]
+                # обе строки «Источник:» стоят рядом под своими
+                # диаграммами: у копии в группе автор увёл её ниже
+                # (у Сенегала на 8 px, за нижний край блока), поэтому
+                # берём строку общей подписи
+                boxes[ident][1] = common_box[1]
     # до соседней колонки альтернатива не дотягивается: запаркованная
     # диаграмма Сенегала на 55 px шире родной и накрывала «Проекты России»
     # подрезаем только диаграммы: у них край жёсткий (легенда упиралась
@@ -1624,7 +1700,9 @@ def build_block_alt(block, code):
         box = boxes[ident]
         limit = _block_right_limit(ident, box, skip)
         if limit is not None:
-            box[2] = min(box[2], max(limit - BLOCK_ALT_GAP - box[0], 1))
+            drawn = _chart_drawn_right(ident)
+            room = (limit - BLOCK_ALT_GAP - box[0]) / drawn
+            box[2] = min(box[2], max(room, 1))
     hidden += [ident for ident, _, _ in native]
     return text, charts, boxes, hidden, clones
 
@@ -5496,25 +5574,32 @@ def main():
         # список скрытых блоков уже собран выше с нуля — дополняется
         content['hidden'] = sorted(set(content['hidden']) | set(note_hidden))
 
+        клоны = {}
         # Блоки целиком: родной или свой блок страны (у Либерии — текст вместо
         # «Туризма», у Южного Судана, Бурунди, Руанды — вместо «Железных
         # дорог»). Следы прежних прогонов вычищаются.
         for block in BLOCK_ALTERNATIVES:
+            # следы прошлых прогонов — и у альтернатив, и у родного блока:
+            # состав блока в шаблоне меняется, и рамка, сдвинутая прежней
+            # версией, иначе остаётся в файле страны навсегда
             for elements in BLOCK_ALT_ELEMENTS[block].values():
                 for ident, _, _ in elements:
                     text.pop(ident, None)
                     charts.pop(ident, None)
                     content.setdefault('boxes', {}).pop(ident, None)
+            # у родного блока вычищаются только рамки: тексты и диаграммы
+            # ему заново кладут сборщики, а вот рамка, сдвинутая прежней
+            # версией блока, иначе остаётся в файле страны навсегда
+            for ident, _, _ in BLOCK_ELEMENTS[block]:
+                content.setdefault('boxes', {}).pop(ident, None)
             alt_text, alt_charts, alt_boxes, alt_hidden, alt_clones = \
                 build_block_alt(block, country['code'])
             text.update(alt_text)
             charts.update(alt_charts)
-            # тёзкам родных фигур — то же содержимое страны
-            for ident, base in alt_clones.items():
-                if base in text:
-                    text[ident] = text[base]
-                if charts.get(base) is not None:
-                    charts[ident] = charts[base]
+            # тёзки родных фигур наполняются в самом конце: содержимое
+            # блока кладут сборщики ниже по коду, и копия, снятая здесь,
+            # была бы от прошлого прогона (а рангов не было бы вовсе)
+            клоны.update(alt_clones)
             content['boxes'].update(alt_boxes)
             content['hidden'] = sorted(set(content['hidden']) | set(alt_hidden))
 
@@ -5661,6 +5746,14 @@ def main():
             treemap_written += 1
             if not treemap['empty']:
                 treemap_with_data += 1
+        # Тёзкам родных фигур — то же содержимое страны: копируем после
+        # всех сборщиков, иначе в копию попадает прошлый прогон
+        for ident, base in клоны.items():
+            if base in text:
+                text[ident] = text[base]
+            if charts.get(base) is not None:
+                charts[ident] = charts[base]
+
         # На Windows файл иногда кратковременно недоступен для записи.
         # Повторяем только открытие, не прерывая импорт остальных стран.
         for attempt in range(6):

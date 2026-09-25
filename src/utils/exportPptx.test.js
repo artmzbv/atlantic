@@ -280,7 +280,11 @@ test('exports the resources chart with country commodities and ranks', async () 
   );
   const zip = await JSZip.loadAsync(await blobToArrayBuffer(blob));
 
-  const chart = xml(await zip.file(await findChartPart(zip, 'Share in %')).async('string'));
+  // у блока Лесото копия этой диаграммы со своим рядом «Share in %»,
+  // поэтому часть ищем ещё и по первому ресурсу страны
+  const chart = xml(await zip.file(await findChartPart(
+    zip, 'Share in %', kenya.charts['p1-top_com_chart'].categories[0]
+  )).async('string'));
   const category = chart.getElementsByTagNameNS(C, 'cat')[0];
   const labels = Array.from(category.getElementsByTagNameNS(C, 'pt'))
     .map((point) => point.getElementsByTagNameNS(C, 'v')[0].textContent);
@@ -972,6 +976,20 @@ test('keeps the common tourism note for other countries', async () => {
 });
 
 // Выгрузка страны целиком: пакет и имена фигур каждой страницы.
+// Часть диаграммы по имени фигуры: в шаблоне лежат одноимённые копии,
+// и поиск по содержимому попадает не в ту.
+const chartPartOf = async (zip, page, name) => {
+  const frame = Array.from(page.slide.getElementsByTagNameNS(P, 'graphicFrame'))
+    .find((node) => node.getElementsByTagNameNS(P, 'cNvPr')[0]
+      ?.getAttribute('name') === name);
+  const rId = Array.from(frame.getElementsByTagName('*'))
+    .map((node) => node.getAttributeNS(R, 'id')).find(Boolean);
+  const rels = xml(await zip.file(page.part.rels).async('string'));
+  const target = Array.from(rels.getElementsByTagName('Relationship'))
+    .find((node) => node.getAttribute('Id') === rId).getAttribute('Target');
+  return `ppt/charts/${target.split('/').pop()}`;
+};
+
 const exportPages = async (country) => {
   const source = fs.readFileSync(path.join(process.cwd(), 'public', 'sheet', 'template.pptx'));
   global.fetch = jest.fn(async () => ({
@@ -1202,4 +1220,97 @@ test('puts the Senegal import block with its own chart in place of the common on
   expect(series).toHaveLength(expected.series.length);
   expect(points(series[1]).map((point) => point.value))
     .toEqual(expected.series[1].values);
+});
+
+test('puts the Chad resources block in place of the common one', async () => {
+  const country = JSON.parse(fs.readFileSync(
+    path.join(process.cwd(), 'src', 'data', 'countries', 'TCD.json')
+  ));
+  const { zip, pages } = await exportPages(country);
+  const { slide, names } = pages[0];
+
+  // от родного блока на листе остаётся ровно один набор фигур —
+  // тот, что пришёл из альтернативы
+  ['top_com_alt_chad_text', 'top_com_info_alt_chad_prod'].forEach((name) => {
+    expect(names.has(name)).toBe(true);
+  });
+  expect(Array.from(names).filter((name) => name === 'top_com_subtitle')).toHaveLength(1);
+
+  // свои фигуры стоят по рамкам из данных
+  ['top_com_alt_chad_text', 'top_com_info_alt_chad_prod'].forEach((name) => {
+    const box = country.boxes[`p1-${name}`];
+    const [x, y] = absoluteOff(shapeNamed(slide, name));
+    expect(Math.abs(x - box[0])).toBeLessThan(1);
+    expect(Math.abs(y - box[1])).toBeLessThan(1);
+  });
+  // тёзка родной надписи места получает ранг страны, а не текст шаблона
+  expect(shapeText(slide, 'top_com_1_rank'))
+    .toBe(country.text['p1-top_com_1_rank#5'][0][0]);
+
+  // у доли мировой добычи полоса под областью построения тоньше строки:
+  // подписи оси значений сняты, как и в вебе. Часть ищем по связи самой
+  // фигуры: одноимённых диаграмм в шаблоне несколько
+  const share = xml(await zip.file(
+    await chartPartOf(zip, pages[0], 'top_com_chart')
+  ).async('string'));
+  const valueAxis = share.getElementsByTagNameNS(C, 'valAx')[0];
+  expect(valueAxis.getElementsByTagNameNS(C, 'tickLblPos')[0].getAttribute('val'))
+    .toBe('none');
+
+  // девять лет добычи не помещаются в рамку: шаг подписей записан в файл
+  const production = xml(await zip.file(
+    await chartPartOf(zip, pages[0], 'top_com_alt_chad_prod')
+  ).async('string'));
+  const categoryAxis = production.getElementsByTagNameNS(C, 'catAx')[0];
+  expect(categoryAxis.getElementsByTagNameNS(C, 'tickLblSkip')[0].getAttribute('val'))
+    .toBe('2');
+});
+
+test('keeps the template scale on the second axis and the series format on labels', async () => {
+  const country = JSON.parse(fs.readFileSync(
+    path.join(process.cwd(), 'src', 'data', 'countries', 'TCD.json')
+  ));
+  const { zip, pages } = await exportPages(country);
+
+  // у комбинированной диаграммы населения шаг из данных принадлежит левой
+  // оси: правая (медианный возраст) держит шкалу шаблона, иначе на ней
+  // появлялось деление «10000» при шкале 0–45
+  const population = xml(await zip.file(
+    await chartPartOf(zip, pages[1], 'pop_chart')
+  ).async('string'));
+  const axes = Array.from(population.getElementsByTagNameNS(C, 'valAx'));
+  expect(axes).toHaveLength(2);
+  const unitOf = (axis) => Number(
+    axis.getElementsByTagNameNS(C, 'majorUnit')[0]?.getAttribute('val')
+  );
+  const maxOf = (axis) => Number(
+    axis.getElementsByTagNameNS(C, 'max')[0]?.getAttribute('val')
+  );
+  expect(unitOf(axes[0])).toBe(country.charts['p2-pop_chart'].valUnit);
+  expect(maxOf(axes[1])).toBe(45);
+  expect(unitOf(axes[1])).toBe(10);
+
+  // формат делений — такое же переопределение страны: второй оси он не
+  // достаётся, иначе на возрасте стояло бы «0,0 10,0 20,0»
+  const eswatini = JSON.parse(fs.readFileSync(
+    path.join(process.cwd(), 'src', 'data', 'countries', 'SWZ.json')
+  ));
+  const swz = await exportPages(eswatini);
+  const swzChart = xml(await swz.zip.file(
+    await chartPartOf(swz.zip, swz.pages[1], 'pop_chart')
+  ).async('string'));
+  const swzAxes = Array.from(swzChart.getElementsByTagNameNS(C, 'valAx'));
+  const formatOf = (axis) => axis.getElementsByTagNameNS(C, 'numFmt')[0]
+    ?.getAttribute('formatCode');
+  expect(formatOf(swzAxes[0])).toBe(eswatini.charts['p2-pop_chart'].valNumFmt);
+  expect(formatOf(swzAxes[1])).toBe('#,##0');
+
+  // формат подписей берётся из значений ряда, а не из кэша категорий:
+  // у диаграммы добычи категории — числовые годы
+  const production = xml(await zip.file(
+    await chartPartOf(zip, pages[0], 'top_com_alt_chad_prod')
+  ).async('string'));
+  const labels = production.getElementsByTagNameNS(C, 'dLbls')[0];
+  expect(labels.getElementsByTagNameNS(C, 'numFmt')[0].getAttribute('formatCode'))
+    .toBe('0.0');
 });

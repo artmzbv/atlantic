@@ -136,6 +136,41 @@ def load_layout():
         return json.load(f)
 
 
+_NAME_IDS = None
+
+
+def name_ids():
+    """Соответствие «страница, имя, номер по порядку» → id из макета.
+
+    Тёзки в шаблоне есть нарочно (у блока Лесото та же диаграмма доли
+    мировой добычи), и базовый id отдан фигуре на листе, а не первой
+    в файле. Выгрузка обязана попадать в те же объекты, поэтому берёт
+    готовое соответствие из макета, а не нумерует сама.
+    """
+    global _NAME_IDS
+    if _NAME_IDS is None:
+        with open(LAYOUT, encoding='utf-8') as f:
+            layout = json.load(f)
+        sheets = list(layout['sheets'])
+        for group in ('sheet1Variants', 'sheet3Variants'):
+            sheets += list((layout.get(group) or {}).values())
+        _NAME_IDS = {}
+        for sheet in sheets:
+            for element in sheet.get('elements') or []:
+                prefix = element['id'].split('-')[0] + '-'
+                key = (prefix, element.get('name'), element.get('nameIndex'))
+                _NAME_IDS.setdefault(key, element['id'])
+    return _NAME_IDS
+
+
+def layout_id(ident, node, ctx, prefix):
+    """id объекта из макета — по имени фигуры и её номеру по порядку."""
+    name = ident.split('#')[0][len(prefix):]
+    return name_ids().get(
+        (prefix, name, ctx.get('name_index', 1)), ident
+    )
+
+
 def layout_element(ident):
     """Объект макета по id.
 
@@ -1669,9 +1704,28 @@ def _category_width(data, width):
     return min(width * 0.45, LEGEND_GLYPH * 9.33 * longest + 10)
 
 
+def _primary_axes(root):
+    """Оси первой диаграммы области построения.
+
+    У комбинированной диаграммы населения столбцы стоят на левой оси,
+    а медианный возраст — на правой, своим порядком величин. Шаг,
+    максимум и потолок из данных относятся только к главной оси:
+    шаг 10 тыс. человек на оси возраста давал деление «10000» при
+    шкале 0–45. Правило то же в exportPptx.js.
+    """
+    plot = root.find(f'.//{{{C}}}plotArea')
+    if plot is None:
+        return None
+    for node in plot:
+        if etree.QName(node).localname in PLOT_TAGS:
+            return {axis.get('val') for axis in node.findall(f'{{{C}}}axId')}
+    return None
+
+
 def _set_value_axis_scale(root, data, box=None):
     grouping = root.find(f'.//{{{C}}}grouping')
     axis_groups = _axis_series(root, data)
+    primary = _primary_axes(root)
     for axis in root.iter(f'{{{C}}}valAx'):
         scaling = axis.find(f'{{{C}}}scaling')
         if scaling is None:
@@ -1680,6 +1734,9 @@ def _set_value_axis_scale(root, data, box=None):
         own = axis.find(f'{{{C}}}axId')
         axis_values = axis_groups.get(own.get('val')) if own is not None else None
         values = axis_values if axis_values else _chart_scale_values(root, data)
+        # вторая ось комбинированной диаграммы держит шкалу шаблона
+        главная = (primary is None or own is None
+                   or own.get('val') in primary)
         # У стопроцентного стека шкала по определению 0–100%: в шаблоне
         # граница не задана, и лишняя миллионная от округления долей
         # уводила ось на 120%.
@@ -1688,16 +1745,17 @@ def _set_value_axis_scale(root, data, box=None):
             'val_min': 0 if percent else _numeric_attr(scaling, 'min'),
             # максимум страна может задать сама: у сельского хозяйства
             # шаблонная ось зафиксирована под цифры Мадагаскара
-            'val_max': data.get('valMax') if data.get('valMax') is not None
+            'val_max': data.get('valMax') if главная and data.get('valMax') is not None
             else (1 if percent else _numeric_attr(scaling, 'max')),
             # шаг оси страна может задать сама: у торговли с Россией суммы
             # разного порядка, и шаблонный шаг давал то десяток делений,
             # то одно
-            'val_unit': data.get('valUnit') or _numeric_attr(axis, 'majorUnit'),
+            'val_unit': (data.get('valUnit') if главная else None)
+            or _numeric_attr(axis, 'majorUnit'),
             # потолок шкалы: доля мировой добычи не бывает больше 100%
-            'val_ceiling': data.get('valCeiling'),
+            'val_ceiling': data.get('valCeiling') if главная else None,
             # запас до конца оси в долях деления (у ресурсов — половина)
-            'val_headroom': data.get('valHeadroom'),
+            'val_headroom': data.get('valHeadroom') if главная else None,
         })
         if scale is None:
             continue
@@ -1715,8 +1773,10 @@ def _set_value_axis_scale(root, data, box=None):
                 if label_pos is not None:
                     label_pos.set('val', 'low')
 
-        # страна может переопределить формат делений оси (ресурсы: «0%»)
-        val_fmt = data.get('valNumFmt')
+        # страна может переопределить формат делений оси (ресурсы: «0%»);
+        # как шаг и максимум, он относится только к главной оси — иначе
+        # ось медианного возраста получала «0,0 10,0 20,0»
+        val_fmt = data.get('valNumFmt') if главная else None
         if val_fmt:
             number_format = axis.find(f'{{{C}}}numFmt')
             if number_format is None:
@@ -1726,6 +1786,120 @@ def _set_value_axis_scale(root, data, box=None):
                 axis.insert(index, number_format)
             number_format.set('formatCode', val_fmt)
             number_format.set('sourceLinked', '0')
+
+
+def _hide_thin_value_labels(root, box, ident):
+    """Прячет подписи оси значений, когда полоса под областью построения
+    тоньше строки.
+
+    У запаркованных блоков ресурсов (Лесото, Эсватини, Южный Судан) график
+    высотой 39 px, а под осью ручной рамкой оставлено 5 px: PowerPoint
+    писал подписи поверх подписи под графиком. Правило то же в веб-версии
+    (SheetChart.jsx, valueTickRoom) и в exportPptx.js.
+    """
+    if not box or not ident or ident == RESOURCE_CHART_ID:
+        return
+    horizontal = root.find(f'.//{{{C}}}barChart/{{{C}}}barDir[@val="bar"]')
+    plot = chart_plot(ident)
+    if horizontal is None or not plot:
+        return
+    bottom = box[3] * (1 - (plot.get('y') or 0) - (plot.get('h') or 1))
+    font = (chart_axis(ident) or {}).get('valFont') or {}
+    if bottom >= (font.get('sz') or 9.33) * 1.2:
+        return
+    for axis in root.iter(f'{{{C}}}valAx'):
+        position = axis.find(f'{{{C}}}tickLblPos')
+        if position is not None:
+            position.set('val', 'none')
+
+
+def _tick_label(value, code):
+    """Подпись деления оси — копия makeFormatter из src/utils/sheetChart.js."""
+    decimals = 0
+    if '.' in code:
+        decimals = len(code.split('.', 1)[1].split('%')[0].rstrip('_-" '))
+    number = value * 100 if '%' in code else value
+    text = f'{number:,.{decimals}f}'
+    # разряды разделяются, только если так задано в формате («#,##0»);
+    # формата нет — значит разделяются, как в formatNumber веб-версии
+    if code and ',' not in code and '\\ ' not in code:
+        text = text.replace(',', '')
+    else:
+        text = text.replace(',', '\u00a0')
+    return text + ('%' if '%' in code else '')
+
+
+def _value_tick_labels(root):
+    """Подписи делений оси значений по шкале, уже записанной в файл."""
+    axis = next(iter(root.iter(f'{{{C}}}valAx')), None)
+    if axis is None:
+        return []
+    scaling = axis.find(f'{{{C}}}scaling')
+    minimum = _numeric_attr(scaling, 'min') if scaling is not None else None
+    maximum = _numeric_attr(scaling, 'max') if scaling is not None else None
+    step = _numeric_attr(axis, 'majorUnit')
+    if minimum is None or maximum is None or not step:
+        return []
+    number_format = axis.find(f'{{{C}}}numFmt')
+    code = (number_format.get('formatCode') or '') if number_format is not None else ''
+    labels, value = [], minimum
+    while value <= maximum + step / 1000 and len(labels) < 100:
+        labels.append(_tick_label(value, code))
+        value += step
+    return labels
+
+
+def _line_category_step(root, data, box, ident):
+    """Шаг подписей категорий линейного графика.
+
+    Копия lineCategoryStep из SheetChart.jsx: девять лет в рамке 185 px
+    (добыча Лесото, Эсватини, Южного Судана) слились бы в «201620172018»,
+    и веб показывает каждый второй год. PowerPoint прореживает подписи
+    по-своему, поэтому шаг пишется в файл явно. Правило то же
+    в exportPptx.js.
+    """
+    categories = data.get('categories') or []
+    if not box or not ident or len(categories) < 2:
+        return 1
+    if root.find(f'.//{{{C}}}lineChart') is None:
+        return 1
+    axis = chart_axis(ident) or {}
+    width = box[2]
+    plot = chart_plot(ident)
+    if plot:
+        axis_width = round((plot.get('x') or 0) * width)
+    else:
+        size = (axis.get('valFont') or {}).get('sz') or 9.33
+        longest = max((len(text) for text in _value_tick_labels(root)), default=0)
+        axis_width = max(26, round(longest * size * 0.58) + 8)
+    cat_size = (axis.get('catFont') or {}).get('sz') or 9.33
+    room = max((len(str(name)) for name in categories), default=1) * cat_size * 0.6 + 6
+    fits = max(math.floor((width - axis_width) / room), 1)
+    return max(1, math.ceil(len(categories) / fits))
+
+
+def _set_category_label_skip(root, step):
+    """Пишет шаг подписей категорий (c:tickLblSkip) в оси категорий."""
+    for axis in root.iter(f'{{{C}}}catAx'):
+        node = axis.find(f'{{{C}}}tickLblSkip')
+        if step <= 1:
+            if node is not None:
+                axis.remove(node)
+            continue
+        if node is None:
+            node = etree.Element(f'{{{C}}}tickLblSkip')
+            # порядок детей оси задан схемой: tickLblSkip идёт после
+            # lblOffset и перед tickMarkSkip/noMultiLvlLbl
+            anchor = axis.find(f'{{{C}}}tickMarkSkip')
+            if anchor is None:
+                anchor = axis.find(f'{{{C}}}noMultiLvlLbl')
+            if anchor is None:
+                anchor = axis.find(f'{{{C}}}extLst')
+            if anchor is not None:
+                anchor.addprevious(node)
+            else:
+                axis.append(node)
+        node.set('val', str(step))
 
 
 def _is_missing(value):
@@ -2619,6 +2793,11 @@ def set_chart(part, data, box=None, ident=None):
     series_data = data.get('series') or []
     series_nodes = list(root.iter(f'{{{C}}}ser'))
     template_count = len(series_nodes)
+    # Диаграмма без единого ряда в шаблоне (пустая копия в запаркованном
+    # блоке): копировать нечего, поэтому оставляем её как есть — иначе
+    # выгрузка падала на первой же такой стране
+    if not series_nodes:
+        return
 
     # Рядов в данных больше, чем в шаблоне (третий вид перевозок у железных
     # дорог): недостающие дописываются копиями последнего со своими
@@ -2683,6 +2862,8 @@ def set_chart(part, data, box=None, ident=None):
     _set_value_axis_scale(root, data, box)
     _sync_data_labels(root, active_series, data)
     _hide_tight_labels(root, active_series, data, box)
+    _hide_thin_value_labels(root, box, ident)
+    _set_category_label_skip(root, _line_category_step(root, data, box, ident))
     _set_pie_label_offsets(root, data, box, chart_plot(ident) if ident else None)
     _hide_small_pie_labels(root, data)
     _show_legend_entries(root, len(series_data), data)
@@ -2776,7 +2957,7 @@ def walk(nodes, slide, content, ctx, prefix='', chart_workbooks=None,
         if xfrm_of(node) is None:
             continue
 
-        ident = make_id(node, ctx, prefix, i)
+        ident = layout_id(make_id(node, ctx, prefix, i), node, ctx, prefix)
 
         # Блок снят с листа целиком (hidden): пустые места диаграмм под
         # примечанием о железных дорогах. Правило то же в Sheet.jsx
@@ -3068,7 +3249,11 @@ def walk(nodes, slide, content, ctx, prefix='', chart_workbooks=None,
                     break
             if rid:
                 part = slide.part.related_part(rid)
-                set_chart(part, chart_data, element_box(ident), ident)
+                # рамка страны: по ней же выгрузка двигает саму фигуру,
+                # и по ней веб считает правила диаграммы
+                set_chart(part, chart_data,
+                          (content.get('boxes') or {}).get(ident)
+                          or element_box(ident), ident)
                 chart_workbooks.append((
                     str(part.partname).lstrip('/'),
                     chart_data
@@ -3363,7 +3548,10 @@ def main():
     # содержимое шаблона принадлежит только своей стране
     content['blank_empty'] = args.code != TEMPLATE_COUNTRY
     content['structural'], content['decoration'] = layout_ids()
-    content['resource_chart_box'] = resource_chart_box()
+    content['resource_chart_box'] = (
+        (content.get('boxes') or {}).get(RESOURCE_CHART_ID)
+        or resource_chart_box()
+    )
     content['resource_rows'] = len(
         (content['charts'].get(RESOURCE_CHART_ID) or {}).get('categories') or []
     )

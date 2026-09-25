@@ -16,52 +16,6 @@
     "* Минпродукты - без топливно-энергетических товаров"
    ]
   ],
-  "p2-TextBox 15": [
-   [
-    "3%"
-   ]
-  ],
-  "p2-TextBox 10": [
-   [
-    "202",
-    "5",
-    " ",
-    "г."
-   ]
-  ],
-  "p2-TextBox 16": [
-   [
-    "среднее по Африке "
-   ]
-  ],
-  "p2-TextBox 18": [
-   [
-    "2,1%"
-   ]
-  ],
-  "p2-TextBox 34": [
-   [
-    "202",
-    "5",
-    " ",
-    "г."
-   ]
-  ],
-  "p2-TextBox 38": [
-   [
-    "Прямой вклад туризма в занятость, % общей занятости"
-   ]
-  ],
-  "p2-TextBox 20": [
-   [
-    "среднее по Африке "
-   ]
-  ],
-  "p2-TextBox 3630": [
-   [
-    ""
-   ]
-  ],
   "p2-water_comment": [
    [
     {
@@ -527,22 +481,6 @@
     "г."
    ]
   ],
-  "p2-rail_km": [
-   [
-    {
-     "t": "341 км",
-     "sz": 16.0
-    }
-   ],
-   [
-    "действующих ж/д"
-   ]
-  ],
-  "p2-rail_km_rank": [
-   [
-    "28/54"
-   ]
-  ],
   "p3-pr_1_title": [
    [
     "Проект 1."
@@ -777,16 +715,6 @@
     "33"
    ]
   ],
-  "p2-tour_dir_gdp": [
-   [
-    "2,3%"
-   ]
-  ],
-  "p2-tour_dir_empl": [
-   [
-    "2,4%"
-   ]
-  ],
   "p2-roads_km_1": [
    [
     "533"
@@ -857,6 +785,78 @@
   "p2-TextBox 48": [
    [
     "млн чел."
+   ]
+  ],
+  "p2-tour_dir_gdp": [
+   [
+    "2,3%"
+   ]
+  ],
+  "p2-TextBox 15": [
+   [
+    "3%"
+   ]
+  ],
+  "p2-TextBox 10": [
+   [
+    "202",
+    "5",
+    " ",
+    "г."
+   ]
+  ],
+  "p2-TextBox 16": [
+   [
+    "среднее по Африке "
+   ]
+  ],
+  "p2-tour_dir_empl": [
+   [
+    "2,4%"
+   ]
+  ],
+  "p2-TextBox 18": [
+   [
+    "2,1%"
+   ]
+  ],
+  "p2-TextBox 34": [
+   [
+    "202",
+    "5",
+    " ",
+    "г."
+   ]
+  ],
+  "p2-TextBox 38": [
+   [
+    "Прямой вклад туризма в занятость, % общей занятости"
+   ]
+  ],
+  "p2-TextBox 20": [
+   [
+    "среднее по Африке "
+   ]
+  ],
+  "p2-rail_km": [
+   [
+    {
+     "t": "341 км",
+     "sz": 16.0
+    }
+   ],
+   [
+    "действующих ж/д"
+   ]
+  ],
+  "p2-rail_km_rank": [
+   [
+    "28/54"
+   ]
+  ],
+  "p2-TextBox 3630": [
+   [
+    ""
    ]
   ],
   "p1-TextBox 11": [
@@ -1099,6 +1099,31 @@
     " World Travel & Tourism Council "
    ]
   ],
+  "p1-top_com_alt_eswatini_text": [
+   [
+    "Основу угольной отрасли составляет рудник Малома, производящий антрацит для металлургической промышленности ЮАР. Развиваются и другие месторождения."
+   ],
+   [
+    "После спада в конце 2010-х добыча начала расти благодаря освоению новых участков и возобновлению работы остановленных шахт."
+   ],
+   [
+    "В 2025 г. добыча снизилась до 463 тыс. тонн на фоне сокращения спроса со стороны ЮАР"
+   ]
+  ],
+  "p1-top_com_alt_source#2": [
+   [
+    "Источник:",
+    " ",
+    "ЦБ Эсватини",
+    ", ",
+    "оценки ТРИМ"
+   ]
+  ],
+  "p1-top_com_info_alt_eswatini_prod": [
+   [
+    "Добыча угля, тыс. тонн"
+   ]
+  ],
   "p2-inbound_arrivals_title": [
    [
     "Больше всего поездок из ЮАР и Мозамбика"
@@ -1234,6 +1259,16 @@
   "p1-top_com_info": [
    [
     "Доля мировой добычи, 2024 г."
+   ]
+  ],
+  "p1-top_com_info#3": [
+   [
+    "Доля мировой добычи, 2024 г."
+   ]
+  ],
+  "p1-top_com_1_rank#3": [
+   [
+    "38-е"
    ]
   ]
  },
@@ -1417,48 +1452,6 @@
    ],
    "valUnit": 1.0,
    "valMax": 6.0
-  },
-  "p2-rail_usage_chart": {
-   "categories": [
-    "Эсватини"
-   ],
-   "series": [
-    {
-     "name": "грузовые",
-     "values": [
-      1.0
-     ],
-     "color": "#112C3F"
-    }
-   ]
-  },
-  "p2-rail_status_chart": {
-   "categories": [
-    "Эсватини"
-   ],
-   "series": [
-    {
-     "name": "активно",
-     "values": [
-      0.997207
-     ],
-     "color": "#C0DAEE"
-    },
-    {
-     "name": "не используется",
-     "values": [
-      0.002793
-     ],
-     "color": "#112C3F",
-     "labels": {
-      "points": {
-       "0": {
-        "delete": true
-       }
-      }
-     }
-    }
-   ]
   },
   "p1-debt_treemap": {
    "nodes": [
@@ -1733,28 +1726,6 @@
     }
    ]
   },
-  "p2-inbound_arrivals_chart": {
-   "categories": [
-    "ЮАР",
-    "Мозамбик",
-    "Франция",
-    "Великобритания",
-    "Германия",
-    "Прочие"
-   ],
-   "series": [
-    {
-     "values": [
-      0.181818,
-      0.020202,
-      0.010101,
-      0.010101,
-      0.010101,
-      0.767677
-     ]
-    }
-   ]
-  },
   "p2-water_chart": {
    "categories": [
     "Африка\nюжнее Сахары",
@@ -1887,29 +1858,6 @@
     }
    ]
   },
-  "p2-exp_ru_chart": {
-   "categories": [
-    "Фрукты, орехи"
-   ],
-   "valNumFmt": "#,##0",
-   "valUnit": 100,
-   "labelNumFmt": "#,##0",
-   "series": [
-    {
-     "values": [
-      330.0
-     ],
-     "name": "2023",
-     "labels": {
-      "points": {
-       "0": {
-        "numFmt": "#,##0"
-       }
-      }
-     }
-    }
-   ]
-  },
   "p1-generation_chart": {
    "categories": [
     "Эсватини"
@@ -1977,25 +1925,6 @@
      ]
     }
    ]
-  },
-  "p1-top_com_chart": {
-   "categories": [
-    "Уголь (энерг.)"
-   ],
-   "series": [
-    {
-     "name": "Share in %",
-     "values": [
-      6.9e-05
-     ]
-    }
-   ],
-   "valCeiling": 1,
-   "valHeadroom": 0.5,
-   "rankChars": 4,
-   "valNumFmt": "0.00%",
-   "labelNumFmt": "0.00%",
-   "valUnit": 0.0001
   },
   "p1-gdp_chart": {
    "categories": [
@@ -2230,6 +2159,161 @@
      "color": "#C0DAEE"
     }
    ]
+  },
+  "p2-inbound_arrivals_chart": {
+   "categories": [
+    "ЮАР",
+    "Мозамбик",
+    "Франция",
+    "Великобритания",
+    "Германия",
+    "Прочие"
+   ],
+   "series": [
+    {
+     "values": [
+      0.181818,
+      0.020202,
+      0.010101,
+      0.010101,
+      0.010101,
+      0.767677
+     ]
+    }
+   ]
+  },
+  "p2-exp_ru_chart": {
+   "categories": [
+    "Фрукты, орехи"
+   ],
+   "valNumFmt": "#,##0",
+   "valUnit": 100,
+   "labelNumFmt": "#,##0",
+   "series": [
+    {
+     "values": [
+      330.0
+     ],
+     "name": "2023",
+     "labels": {
+      "points": {
+       "0": {
+        "numFmt": "#,##0"
+       }
+      }
+     }
+    }
+   ]
+  },
+  "p1-top_com_chart": {
+   "categories": [
+    "Уголь (энерг.)"
+   ],
+   "series": [
+    {
+     "name": "Share in %",
+     "values": [
+      6.9e-05
+     ]
+    }
+   ],
+   "valCeiling": 1,
+   "valHeadroom": 0.5,
+   "rankChars": 4,
+   "valNumFmt": "0.00%",
+   "labelNumFmt": "0.00%",
+   "valUnit": 0.0001
+  },
+  "p2-rail_usage_chart": {
+   "categories": [
+    "Эсватини"
+   ],
+   "series": [
+    {
+     "name": "грузовые",
+     "values": [
+      1.0
+     ],
+     "color": "#112C3F"
+    }
+   ]
+  },
+  "p2-rail_status_chart": {
+   "categories": [
+    "Эсватини"
+   ],
+   "series": [
+    {
+     "name": "активно",
+     "values": [
+      0.997207
+     ],
+     "color": "#C0DAEE"
+    },
+    {
+     "name": "не используется",
+     "values": [
+      0.002793
+     ],
+     "color": "#112C3F",
+     "labels": {
+      "points": {
+       "0": {
+        "delete": true
+       }
+      }
+     }
+    }
+   ]
+  },
+  "p1-top_com_alt_eswatini_prod": {
+   "categories": [
+    "2017",
+    "2018",
+    "2019",
+    "2020",
+    "2021",
+    "2022",
+    "2023",
+    "2024",
+    "2025"
+   ],
+   "series": [
+    {
+     "values": [
+      202.3,
+      144.3,
+      109.9,
+      161.8,
+      162.7,
+      215.581,
+      393.328,
+      492.356,
+      463.095
+     ],
+     "name": "Добыча Эсватини, тыс. тонн",
+     "color": "#4190CB"
+    }
+   ]
+  },
+  "p1-top_com_chart#4": {
+   "categories": [
+    "Уголь (энерг.)"
+   ],
+   "series": [
+    {
+     "name": "Share in %",
+     "values": [
+      6.9e-05
+     ]
+    }
+   ],
+   "valCeiling": 1,
+   "valHeadroom": 0.5,
+   "rankChars": 4,
+   "valNumFmt": "0.00%",
+   "labelNumFmt": "0.00%",
+   "valUnit": 0.0001
   }
  },
  "boxes": {
@@ -2292,21 +2376,142 @@
    466.47,
    248.85,
    54.93
+  ],
+  "p1-top_com_alt_eswatini_prod": [
+   53.74000000000001,
+   1097.46,
+   190.02,
+   139.88
+  ],
+  "p1-top_com_text#3": [
+   359.58000000000004,
+   1010.18,
+   54.96,
+   35.54
+  ],
+  "p1-top_com_info#3": [
+   57.250000000000114,
+   1016.64,
+   169.41,
+   22.62
+  ],
+  "p1-top_com_subtitle#3": [
+   47.81000000000006,
+   997.09,
+   208.85,
+   25.85
+  ],
+  "p1-top_com_source#3": [
+   47.81000000000006,
+   1071.68,
+   144.79,
+   19.39
+  ],
+  "p1-top_com_1_rank#3": [
+   368.0400000000001,
+   1042.07,
+   38.05,
+   19.17
+  ],
+  "p1-top_com_alt_eswatini_text": [
+   232.7500000000001,
+   1086.14,
+   204.41,
+   145.41
+  ],
+  "p1-top_com_alt_source#2": [
+   47.81000000000006,
+   1229.06,
+   168.45,
+   19.39
+  ],
+  "p1-top_com_info_alt_eswatini_prod": [
+   57.250000000000114,
+   1084.95,
+   169.41,
+   22.62
+  ],
+  "p1-top_com_chart#4": [
+   53.74000000000001,
+   1038.46,
+   393.32,
+   39.87
   ]
  },
  "hidden": [
   "p1-res_comment",
   "p1-res_star",
+  "p1-top_com_10_rank",
+  "p1-top_com_10_rank#2",
+  "p1-top_com_10_rank#3",
+  "p1-top_com_10_rank#4",
+  "p1-top_com_1_rank",
   "p1-top_com_1_rank#2",
+  "p1-top_com_1_rank#4",
+  "p1-top_com_1_rank#5",
+  "p1-top_com_2_rank",
+  "p1-top_com_2_rank#2",
+  "p1-top_com_2_rank#3",
+  "p1-top_com_2_rank#4",
+  "p1-top_com_3_rank",
+  "p1-top_com_3_rank#2",
+  "p1-top_com_3_rank#3",
+  "p1-top_com_4_rank",
+  "p1-top_com_4_rank#2",
+  "p1-top_com_4_rank#3",
+  "p1-top_com_4_rank#4",
+  "p1-top_com_5_rank",
+  "p1-top_com_5_rank#2",
+  "p1-top_com_5_rank#3",
+  "p1-top_com_6_rank",
+  "p1-top_com_6_rank#2",
+  "p1-top_com_6_rank#3",
+  "p1-top_com_6_rank#4",
+  "p1-top_com_7_rank",
+  "p1-top_com_7_rank#2",
+  "p1-top_com_7_rank#3",
+  "p1-top_com_7_rank#4",
+  "p1-top_com_8_rank",
+  "p1-top_com_8_rank#2",
+  "p1-top_com_8_rank#3",
+  "p1-top_com_8_rank#4",
+  "p1-top_com_9_rank",
+  "p1-top_com_9_rank#2",
+  "p1-top_com_9_rank#3",
+  "p1-top_com_9_rank#4",
+  "p1-top_com_alt_chad_prod",
+  "p1-top_com_alt_chad_text",
   "p1-top_com_alt_lesotho_prod",
   "p1-top_com_alt_lesotho_text",
   "p1-top_com_alt_source",
+  "p1-top_com_alt_source#3",
+  "p1-top_com_alt_source#4",
+  "p1-top_com_alt_south_sudan_prod",
+  "p1-top_com_alt_south_sudan_text",
+  "p1-top_com_chart",
   "p1-top_com_chart#2",
+  "p1-top_com_chart#3",
+  "p1-top_com_chart#5",
+  "p1-top_com_chart#6",
+  "p1-top_com_info",
   "p1-top_com_info#2",
+  "p1-top_com_info#4",
+  "p1-top_com_info#5",
+  "p1-top_com_info_alt_chad_prod",
   "p1-top_com_info_alt_lesotho_prod",
+  "p1-top_com_info_alt_south_sudan_prod",
+  "p1-top_com_source",
   "p1-top_com_source#2",
+  "p1-top_com_source#4",
+  "p1-top_com_source#5",
+  "p1-top_com_subtitle",
   "p1-top_com_subtitle#2",
+  "p1-top_com_subtitle#4",
+  "p1-top_com_subtitle#5",
+  "p1-top_com_text",
   "p1-top_com_text#2",
+  "p1-top_com_text#4",
+  "p1-top_com_text#5",
   "p2-ExportTitle_liberia",
   "p2-ExportTitle_senegal",
   "p2-TextBox 3604",

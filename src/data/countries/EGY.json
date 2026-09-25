@@ -16,52 +16,6 @@
     "* Минпродукты - без топливно-энергетических товаров"
    ]
   ],
-  "p2-TextBox 15": [
-   [
-    "3%"
-   ]
-  ],
-  "p2-TextBox 10": [
-   [
-    "202",
-    "5",
-    " ",
-    "г."
-   ]
-  ],
-  "p2-TextBox 16": [
-   [
-    "среднее по Африке "
-   ]
-  ],
-  "p2-TextBox 18": [
-   [
-    "2,1%"
-   ]
-  ],
-  "p2-TextBox 34": [
-   [
-    "202",
-    "5",
-    " ",
-    "г."
-   ]
-  ],
-  "p2-TextBox 38": [
-   [
-    "Прямой вклад туризма в занятость, % общей занятости"
-   ]
-  ],
-  "p2-TextBox 20": [
-   [
-    "среднее по Африке "
-   ]
-  ],
-  "p2-TextBox 3630": [
-   [
-    ""
-   ]
-  ],
   "p2-water_comment": [
    [
     {
@@ -591,22 +545,6 @@
     "г."
    ]
   ],
-  "p2-rail_km": [
-   [
-    {
-     "t": "4,2 тыс. км",
-     "sz": 16.0
-    }
-   ],
-   [
-    "действующих ж/д"
-   ]
-  ],
-  "p2-rail_km_rank": [
-   [
-    "3/54"
-   ]
-  ],
   "p3-pr_1_title": [
    [
     "Проект 1."
@@ -861,16 +799,6 @@
     "789"
    ]
   ],
-  "p2-tour_dir_gdp": [
-   [
-    "5,5%"
-   ]
-  ],
-  "p2-tour_dir_empl": [
-   [
-    "5,8%"
-   ]
-  ],
   "p2-roads_km_1": [
    [
     "31 286"
@@ -941,6 +869,78 @@
   "p2-TextBox 48": [
    [
     "млн чел."
+   ]
+  ],
+  "p2-tour_dir_gdp": [
+   [
+    "5,5%"
+   ]
+  ],
+  "p2-TextBox 15": [
+   [
+    "3%"
+   ]
+  ],
+  "p2-TextBox 10": [
+   [
+    "202",
+    "5",
+    " ",
+    "г."
+   ]
+  ],
+  "p2-TextBox 16": [
+   [
+    "среднее по Африке "
+   ]
+  ],
+  "p2-tour_dir_empl": [
+   [
+    "5,8%"
+   ]
+  ],
+  "p2-TextBox 18": [
+   [
+    "2,1%"
+   ]
+  ],
+  "p2-TextBox 34": [
+   [
+    "202",
+    "5",
+    " ",
+    "г."
+   ]
+  ],
+  "p2-TextBox 38": [
+   [
+    "Прямой вклад туризма в занятость, % общей занятости"
+   ]
+  ],
+  "p2-TextBox 20": [
+   [
+    "среднее по Африке "
+   ]
+  ],
+  "p2-rail_km": [
+   [
+    {
+     "t": "4,2 тыс. км",
+     "sz": 16.0
+    }
+   ],
+   [
+    "действующих ж/д"
+   ]
+  ],
+  "p2-rail_km_rank": [
+   [
+    "3/54"
+   ]
+  ],
+  "p2-TextBox 3630": [
+   [
+    ""
    ]
   ],
   "p1-TextBox 11": [
@@ -1450,76 +1450,6 @@
    "valUnit": 10,
    "valMax": 60
   },
-  "p2-rail_usage_chart": {
-   "categories": [
-    "Египет"
-   ],
-   "series": [
-    {
-     "name": "грузовые",
-     "values": [
-      0.130881
-     ],
-     "color": "#112C3F"
-    },
-    {
-     "name": "смешанные",
-     "values": [
-      0.869119
-     ],
-     "color": "#C0DAEE"
-    }
-   ]
-  },
-  "p2-rail_status_chart": {
-   "categories": [
-    "Египет"
-   ],
-   "series": [
-    {
-     "name": "активно",
-     "values": [
-      0.835744
-     ],
-     "color": "#C0DAEE"
-    },
-    {
-     "name": "строится",
-     "values": [
-      0.000115
-     ],
-     "color": "#173A54",
-     "labels": {
-      "points": {
-       "0": {
-        "delete": true
-       }
-      }
-     }
-    },
-    {
-     "name": "не используется",
-     "values": [
-      0.137138
-     ],
-     "color": "#112C3F"
-    },
-    {
-     "name": "на реконструкции",
-     "values": [
-      0.027004
-     ],
-     "color": "#2E3F47",
-     "labels": {
-      "points": {
-       "0": {
-        "delete": true
-       }
-      }
-     }
-    }
-   ]
-  },
   "p1-debt_treemap": {
    "nodes": [
     {
@@ -1795,28 +1725,6 @@
     }
    ]
   },
-  "p2-inbound_arrivals_chart": {
-   "categories": [
-    "Саудовская Аравия",
-    "Россия",
-    "Германия",
-    "Израиль",
-    "Ливия",
-    "Прочие"
-   ],
-   "series": [
-    {
-     "values": [
-      0.13,
-      0.13,
-      0.08,
-      0.07,
-      0.05,
-      0.54
-     ]
-    }
-   ]
-  },
   "p2-water_chart": {
    "categories": [
     "Африка\nюжнее Сахары",
@@ -1988,74 +1896,6 @@
     }
    ]
   },
-  "p2-exp_ru_chart": {
-   "categories": [
-    "Прочее",
-    "Минеральные продукты без топливно-энергетических товаров",
-    "Текстиль",
-    "Стройматериалы",
-    "Машины и оборуд.",
-    "Металлы",
-    "Химпром",
-    "Растит. продукты",
-    "Овощи",
-    "Фрукты, орехи"
-   ],
-   "valNumFmt": "#,##0",
-   "valUnit": 100,
-   "labelNumFmt": "#,##0",
-   "series": [
-    {
-     "values": [
-      0.76,
-      0.34,
-      1.34,
-      3.63,
-      4.48,
-      5.92,
-      28.87,
-      31.52,
-      111.35,
-      418.56
-     ],
-     "name": "2024",
-     "labels": {
-      "points": {
-       "0": {
-        "numFmt": "#,##0.0"
-       },
-       "1": {
-        "numFmt": "#,##0.0"
-       },
-       "2": {
-        "numFmt": "#,##0.0"
-       },
-       "3": {
-        "numFmt": "#,##0"
-       },
-       "4": {
-        "numFmt": "#,##0"
-       },
-       "5": {
-        "numFmt": "#,##0"
-       },
-       "6": {
-        "numFmt": "#,##0"
-       },
-       "7": {
-        "numFmt": "#,##0"
-       },
-       "8": {
-        "numFmt": "#,##0"
-       },
-       "9": {
-        "numFmt": "#,##0"
-       }
-      }
-     }
-    }
-   ]
-  },
   "p1-generation_chart": {
    "categories": [
     "Египет"
@@ -2130,42 +1970,6 @@
      ]
     }
    ]
-  },
-  "p1-top_com_chart": {
-   "categories": [
-    "Сера",
-    "Тальк, стеатит и пирофиллит",
-    "Гипс и ангидрит",
-    "Алюминий",
-    "Каолин",
-    "Золото",
-    "Полевой шпат",
-    "Нефть",
-    "Природный газ",
-    "Фосфатное сырье"
-   ],
-   "series": [
-    {
-     "name": "Share in %",
-     "values": [
-      0.000955,
-      0.002689,
-      0.004133,
-      0.004156,
-      0.004499,
-      0.004734,
-      0.005502,
-      0.006765,
-      0.011336,
-      0.020704
-     ]
-    }
-   ],
-   "valCeiling": 1,
-   "valHeadroom": 0.5,
-   "rankChars": 4,
-   "valNumFmt": "0%",
-   "valUnit": 0.01
   },
   "p1-gdp_chart": {
    "categories": [
@@ -2399,22 +2203,274 @@
      "color": "#C0DAEE"
     }
    ]
+  },
+  "p2-inbound_arrivals_chart": {
+   "categories": [
+    "Саудовская Аравия",
+    "Россия",
+    "Германия",
+    "Израиль",
+    "Ливия",
+    "Прочие"
+   ],
+   "series": [
+    {
+     "values": [
+      0.13,
+      0.13,
+      0.08,
+      0.07,
+      0.05,
+      0.54
+     ]
+    }
+   ]
+  },
+  "p2-exp_ru_chart": {
+   "categories": [
+    "Прочее",
+    "Минеральные продукты без топливно-энергетических товаров",
+    "Текстиль",
+    "Стройматериалы",
+    "Машины и оборуд.",
+    "Металлы",
+    "Химпром",
+    "Растит. продукты",
+    "Овощи",
+    "Фрукты, орехи"
+   ],
+   "valNumFmt": "#,##0",
+   "valUnit": 100,
+   "labelNumFmt": "#,##0",
+   "series": [
+    {
+     "values": [
+      0.76,
+      0.34,
+      1.34,
+      3.63,
+      4.48,
+      5.92,
+      28.87,
+      31.52,
+      111.35,
+      418.56
+     ],
+     "name": "2024",
+     "labels": {
+      "points": {
+       "0": {
+        "numFmt": "#,##0.0"
+       },
+       "1": {
+        "numFmt": "#,##0.0"
+       },
+       "2": {
+        "numFmt": "#,##0.0"
+       },
+       "3": {
+        "numFmt": "#,##0"
+       },
+       "4": {
+        "numFmt": "#,##0"
+       },
+       "5": {
+        "numFmt": "#,##0"
+       },
+       "6": {
+        "numFmt": "#,##0"
+       },
+       "7": {
+        "numFmt": "#,##0"
+       },
+       "8": {
+        "numFmt": "#,##0"
+       },
+       "9": {
+        "numFmt": "#,##0"
+       }
+      }
+     }
+    }
+   ]
+  },
+  "p1-top_com_chart": {
+   "categories": [
+    "Сера",
+    "Тальк, стеатит и пирофиллит",
+    "Гипс и ангидрит",
+    "Алюминий",
+    "Каолин",
+    "Золото",
+    "Полевой шпат",
+    "Нефть",
+    "Природный газ",
+    "Фосфатное сырье"
+   ],
+   "series": [
+    {
+     "name": "Share in %",
+     "values": [
+      0.000955,
+      0.002689,
+      0.004133,
+      0.004156,
+      0.004499,
+      0.004734,
+      0.005502,
+      0.006765,
+      0.011336,
+      0.020704
+     ]
+    }
+   ],
+   "valCeiling": 1,
+   "valHeadroom": 0.5,
+   "rankChars": 4,
+   "valNumFmt": "0%",
+   "valUnit": 0.01
+  },
+  "p2-rail_usage_chart": {
+   "categories": [
+    "Египет"
+   ],
+   "series": [
+    {
+     "name": "грузовые",
+     "values": [
+      0.130881
+     ],
+     "color": "#112C3F"
+    },
+    {
+     "name": "смешанные",
+     "values": [
+      0.869119
+     ],
+     "color": "#C0DAEE"
+    }
+   ]
+  },
+  "p2-rail_status_chart": {
+   "categories": [
+    "Египет"
+   ],
+   "series": [
+    {
+     "name": "активно",
+     "values": [
+      0.835744
+     ],
+     "color": "#C0DAEE"
+    },
+    {
+     "name": "строится",
+     "values": [
+      0.000115
+     ],
+     "color": "#173A54",
+     "labels": {
+      "points": {
+       "0": {
+        "delete": true
+       }
+      }
+     }
+    },
+    {
+     "name": "не используется",
+     "values": [
+      0.137138
+     ],
+     "color": "#112C3F"
+    },
+    {
+     "name": "на реконструкции",
+     "values": [
+      0.027004
+     ],
+     "color": "#2E3F47",
+     "labels": {
+      "points": {
+       "0": {
+        "delete": true
+       }
+      }
+     }
+    }
+   ]
   }
  },
  "boxes": {},
  "hidden": [
   "p1-res_comment",
   "p1-res_star",
+  "p1-top_com_10_rank#2",
+  "p1-top_com_10_rank#3",
+  "p1-top_com_10_rank#4",
   "p1-top_com_1_rank#2",
+  "p1-top_com_1_rank#3",
+  "p1-top_com_1_rank#4",
+  "p1-top_com_1_rank#5",
+  "p1-top_com_2_rank#2",
+  "p1-top_com_2_rank#3",
+  "p1-top_com_2_rank#4",
+  "p1-top_com_3_rank#2",
+  "p1-top_com_3_rank#3",
+  "p1-top_com_4_rank#2",
+  "p1-top_com_4_rank#3",
+  "p1-top_com_4_rank#4",
+  "p1-top_com_5_rank#2",
+  "p1-top_com_5_rank#3",
+  "p1-top_com_6_rank#2",
+  "p1-top_com_6_rank#3",
+  "p1-top_com_6_rank#4",
+  "p1-top_com_7_rank#2",
+  "p1-top_com_7_rank#3",
+  "p1-top_com_7_rank#4",
+  "p1-top_com_8_rank#2",
+  "p1-top_com_8_rank#3",
+  "p1-top_com_8_rank#4",
+  "p1-top_com_9_rank#2",
+  "p1-top_com_9_rank#3",
+  "p1-top_com_9_rank#4",
+  "p1-top_com_alt_chad_prod",
+  "p1-top_com_alt_chad_text",
+  "p1-top_com_alt_eswatini_prod",
+  "p1-top_com_alt_eswatini_text",
   "p1-top_com_alt_lesotho_prod",
   "p1-top_com_alt_lesotho_text",
   "p1-top_com_alt_source",
+  "p1-top_com_alt_source#2",
+  "p1-top_com_alt_source#3",
+  "p1-top_com_alt_source#4",
+  "p1-top_com_alt_south_sudan_prod",
+  "p1-top_com_alt_south_sudan_text",
   "p1-top_com_chart#2",
+  "p1-top_com_chart#3",
+  "p1-top_com_chart#4",
+  "p1-top_com_chart#5",
+  "p1-top_com_chart#6",
   "p1-top_com_info#2",
+  "p1-top_com_info#3",
+  "p1-top_com_info#4",
+  "p1-top_com_info#5",
+  "p1-top_com_info_alt_chad_prod",
+  "p1-top_com_info_alt_eswatini_prod",
   "p1-top_com_info_alt_lesotho_prod",
+  "p1-top_com_info_alt_south_sudan_prod",
   "p1-top_com_source#2",
+  "p1-top_com_source#3",
+  "p1-top_com_source#4",
+  "p1-top_com_source#5",
   "p1-top_com_subtitle#2",
+  "p1-top_com_subtitle#3",
+  "p1-top_com_subtitle#4",
+  "p1-top_com_subtitle#5",
   "p1-top_com_text#2",
+  "p1-top_com_text#3",
+  "p1-top_com_text#4",
+  "p1-top_com_text#5",
   "p2-ExportTitle_liberia",
   "p2-ExportTitle_senegal",
   "p2-TextBox 49",

@@ -1052,14 +1052,17 @@ def make_id(node, ctx, prefix, position):
     key = f'{prefix}{name}'
     seen = ctx.setdefault('ids', {})
     seen[key] = seen.get(key, 0) + 1
+    # номер фигуры по порядку в файле: по нему выгрузки находят её id
+    # в макете, даже если базовый id ушёл тёзке с листа
+    ctx['name_index'] = seen[key]
     return key if seen[key] == 1 else f'{key}#{seen[key]}'
 
 
 def on_sheet(box, size):
-    """Попадает ли рамка на лист: запаркованные блоки лежат целиком
-    за его краем."""
+    """Стоит ли фигура на листе: у запаркованного блока середина рамки
+    остаётся за краем, даже если он задел лист уголком."""
     x, y, w, h = box
-    return x + w > 0 and x < size[0] and y + h > 0 and y < size[1]
+    return 0 <= x + w / 2 <= size[0] and 0 <= y + h / 2 <= size[1]
 
 
 def prefer_on_sheet_ids(elements, size):
@@ -1086,6 +1089,8 @@ def prefer_on_sheet_ids(elements, size):
         if замена is None:
             continue
         родной['id'], замена['id'] = замена['id'], родной['id']
+        print(f'  базовый id {base} отдан фигуре на листе, '
+              f'запаркованной досталось {родной["id"]}')
     return elements
 
 
@@ -1102,7 +1107,7 @@ def _named(name):
     return bool(name) and not AUTO_NAME.match(name)
 
 
-def walk(nodes, slide, ctx, tf=None, prefix='', group=None):
+def walk(nodes, slide, ctx, tf=None, prefix='', group=None, path=()):
     """Обход дерева фигур прямо по XML: сохраняет порядок отрисовки
     и видит mc:AlternateContent, который python-pptx пропускает."""
     out = []
@@ -1113,7 +1118,7 @@ def walk(nodes, slide, ctx, tf=None, prefix='', group=None):
             # современные объекты (treemap) лежат в mc:Choice
             choice = node.find(f'{{{MC}}}Choice')
             if choice is not None:
-                out += walk(list(choice), slide, ctx, tf, prefix, group)
+                out += walk(list(choice), slide, ctx, tf, prefix, group, path)
             continue
 
         if tag == 'grpSp':
@@ -1133,7 +1138,8 @@ def walk(nodes, slide, ctx, tf=None, prefix='', group=None):
             if named and group and 'group_parents' in ctx:
                 ctx['group_parents'][group_name] = group
             out += walk(children, slide, ctx, combined, prefix,
-                        group_name if named else group)
+                        group_name if named else group,
+                        path + (group_name,) if named else path)
             continue
 
         if tag not in ('sp', 'pic', 'cxnSp', 'graphicFrame'):
@@ -1156,6 +1162,12 @@ def walk(nodes, slide, ctx, tf=None, prefix='', group=None):
         el = {
             'id': make_id(node, ctx, prefix, i),
             'name': name_of(node),
+            # какой по счёту тёзкой идёт фигура в файле шаблона
+            'nameIndex': ctx.get('name_index', 1),
+            # цепочка именованных групп снаружи внутрь: имена групп тоже
+            # повторяются (копия «top_com_list» в блоке Южного Судана),
+            # и по одному имени блок собирался с чужими фигурами
+            **({'groupPath': list(path)} if path else {}),
             **({'group': group} if group else {}),
             'box': [
                 round(x / EMU_IN * DPI, 2), round(y / EMU_IN * DPI, 2),
@@ -1476,7 +1488,10 @@ def main(path):
         variant_ctx = dict(ctx, ids={}, group_parents={})
         sp_tree = slide.shapes._spTree
         children = [c for c in sp_tree if c.tag.split('}')[1] not in ('nvGrpSpPr', 'grpSpPr')]
-        elements = [el for el in walk(children, slide, variant_ctx, prefix='p1-')
+        elements = [el for el in prefer_on_sheet_ids(
+            walk(children, slide, variant_ctx, prefix='p1-'),
+            (sheet['w'], sheet['h']),
+        )
                     if not SHEET1_MARKER.match(el['name'] or '')]
         sheet['sheet1Variants'][code] = {
             'slide': number,

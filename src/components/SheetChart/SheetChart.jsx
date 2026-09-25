@@ -988,6 +988,13 @@ const SheetChart = ({ chart, width, height, inset = 0 }) => {
     left: chart.plot.x * width,
     right: (1 - chart.plot.x - chart.plot.w) * width,
   } : null);
+  // Под подписи оси значений у горизонтальных полос отведена полоса
+  // ручной рамки. Когда она тоньше строки (у блока Лесото под осью 5 px),
+  // подписи вылезали из рамки на соседний текст — там ось остаётся
+  // без подписей: одна полоса и так подписана значением.
+  const valueTickRoom = insets
+    ? insets.bottom >= (chart.axis?.valFont?.sz || 9.33) * 1.2
+    : true;
   // Справа оставляем столько же, сколько отвёл PowerPoint ручной рамкой:
   // иначе последняя подпись оси («100%») центрируется по краю рисунка
   // и обрезается наполовину.
@@ -1175,7 +1182,7 @@ const SheetChart = ({ chart, width, height, inset = 0 }) => {
             {...valueAxisProps}
             type="number"
             hide={chart.axis?.valVisible === false}
-            tick={valTick}
+            tick={valueTickRoom ? valTick : false}
             tickLine={tickLineProps(chart.axis?.valLine, chart.axis?.valTick)}
             axisLine={axisLineProps(chart.axis?.valLine)}
             tickFormatter={format}
@@ -1238,7 +1245,13 @@ const SheetChart = ({ chart, width, height, inset = 0 }) => {
             <YAxis
               yAxisId="right"
               orientation="right"
-              domain={[chart.axis2?.valMin ?? 0, chart.axis2?.valMax ?? 'auto']}
+              // границы берём у посчитанной шкалы, а не у шаблонной рамки:
+              // у Маврикия медианный возраст 2050 года (49,1) выходил за
+              // шаблонные 45, деления «50» и «60» пропадали, а точка линии
+              // уезжала выше области построения. Ту же шкалу пишут обе выгрузки
+              domain={secondScale
+                ? [secondScale.min, secondScale.max]
+                : [chart.axis2?.valMin ?? 0, chart.axis2?.valMax ?? 'auto']}
               ticks={secondTicks}
               tick={axisTick(chart.axis2?.valFont)}
               tickLine={tickLineProps(chart.axis2?.valLine, chart.axis2?.valTick)}

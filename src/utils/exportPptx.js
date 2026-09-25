@@ -34,6 +34,7 @@ import {
   columnTop,
   textLines,
   legendLayout,
+  makeFormatter,
   niceScale,
   rankColumnRight,
   pieLabelOffsets,
@@ -135,10 +136,27 @@ const shapeName = (node, position) => {
   return name || `shape${position}`;
 };
 
+// Тёзки в шаблоне есть нарочно (у блока Лесото та же диаграмма доли
+// мировой добычи), и базовый id отдан фигуре на листе, а не первой
+// в файле. Нумеруем по порядку, как extract_layout.py, а сам id берём
+// из макета — иначе содержимое уходит в запаркованную копию.
+let nameIds = null;
+const layoutIds = () => {
+  if (!nameIds) {
+    nameIds = new Map(ALL_ELEMENTS.map((element) => [
+      `${element.id.split('-')[0]}-|${element.name}|${element.nameIndex || 1}`,
+      element.id,
+    ]));
+  }
+  return nameIds;
+};
+
 const makeId = (node, seen, prefix, position) => {
-  const key = `${prefix}${shapeName(node, position)}`;
+  const name = shapeName(node, position);
+  const key = `${prefix}${name}`;
   seen[key] = (seen[key] || 0) + 1;
-  return seen[key] === 1 ? key : `${key}#${seen[key]}`;
+  const fallback = seen[key] === 1 ? key : `${key}#${seen[key]}`;
+  return layoutIds().get(`${prefix}|${name}|${seen[key]}`) || fallback;
 };
 
 const appendElement = (parent, namespace, qualifiedName, attributes = {}) => {
@@ -836,9 +854,23 @@ const setResourcePlotArea = (doc, box) => {
   append('h', ((height - RESOURCE_PLOT.top - RESOURCE_PLOT.bottom) / height).toFixed(6));
 };
 
+// Оси первой диаграммы области построения: у комбинированной диаграммы
+// населения вторая ось (медианный возраст) живёт своим порядком величин,
+// и шаг, максимум и потолок из данных к ней не относятся. Правило то же
+// в fill_template.py.
+const primaryAxes = (doc) => {
+  const plotArea = doc.getElementsByTagNameNS(NS.c, 'plotArea')[0];
+  if (!plotArea) return null;
+  const plot = Array.from(plotArea.childNodes).find((node) => node.nodeType === 1
+    && node.namespaceURI === NS.c && PLOT_TAGS.includes(node.localName));
+  if (!plot) return null;
+  return new Set(children(plot, NS.c, 'axId').map((node) => node.getAttribute('val')));
+};
+
 const setValueAxisScale = (doc, data, box) => {
   const fallback = chartScaleValues(doc, data);
   const byAxis = axisSeriesValues(doc, data);
+  const primary = primaryAxes(doc);
   // подписи за краем горизонтальной полосы просят запас шкалы —
   // правило то же, что в веб-отрисовке
   const grouping = doc.getElementsByTagNameNS(NS.c, 'grouping')[0]?.getAttribute('val');
@@ -850,6 +882,8 @@ const setValueAxisScale = (doc, data, box) => {
     // диаграммы населения левая и правая оси живут в разных порядках величин
     const own = child(axis, NS.c, 'axId')?.getAttribute('val');
     const values = own && byAxis[own]?.length ? byAxis[own] : fallback;
+    // вторая ось комбинированной диаграммы держит шкалу шаблона
+    const isPrimary = !primary || !own || primary.has(own);
 
     // У стопроцентного стека шкала по определению 0–100%: в шаблоне граница
     // не задана, и лишняя миллионная от округления долей уводила ось на 120%.
@@ -858,14 +892,16 @@ const setValueAxisScale = (doc, data, box) => {
       valMin: percent ? 0 : numericAttribute(scaling, 'min'),
       // максимум страна может задать сама: у сельского хозяйства
       // шаблонная ось зафиксирована под цифры Мадагаскара
-      valMax: data.valMax ?? (percent ? 1 : numericAttribute(scaling, 'max')),
+      valMax: (isPrimary ? data.valMax : undefined)
+        ?? (percent ? 1 : numericAttribute(scaling, 'max')),
       // шаг оси страна может задать сама: у торговли с Россией суммы разного
       // порядка, и шаблонный шаг давал то десяток делений, то одно
-      valUnit: data.valUnit ?? numericAttribute(axis, 'majorUnit'),
+      valUnit: (isPrimary ? data.valUnit : undefined)
+        ?? numericAttribute(axis, 'majorUnit'),
       // потолок шкалы: доля мировой добычи не бывает больше 100%
-      valCeiling: data.valCeiling,
+      valCeiling: isPrimary ? data.valCeiling : undefined,
       // запас до конца оси в долях деления (у ресурсов — половина)
-      valHeadroom: data.valHeadroom,
+      valHeadroom: isPrimary ? data.valHeadroom : undefined,
     });
     if (!scale) return;
 
@@ -884,8 +920,10 @@ const setValueAxisScale = (doc, data, box) => {
       setNumericAttribute(axis, 'majorUnit', scale.ticks[1] - scale.ticks[0]);
     }
 
-    // страна может переопределить формат делений оси (ресурсы: «0%»)
-    if (data.valNumFmt) {
+    // страна может переопределить формат делений оси (ресурсы: «0%»);
+    // как шаг и максимум, он относится только к главной оси — иначе ось
+    // медианного возраста получала «0,0 10,0 20,0»
+    if (isPrimary && data.valNumFmt) {
       let numberFormat = child(axis, NS.c, 'numFmt');
       if (!numberFormat) {
         numberFormat = axis.ownerDocument.createElementNS(NS.c, 'c:numFmt');
@@ -1038,7 +1076,11 @@ const syncDataLabels = (doc, seriesNodes, data) => {
       });
     }
 
-    const seriesFormat = ser
+    // формат ищем в значениях ряда: у диаграмм с числовыми категориями
+    // (годы добычи) первым в ряду идёт кэш КАТЕГОРИЙ, и подписи значений
+    // скатывались к формату оси — «6» вместо «6,3». Путь тот же,
+    // что в fill_template.py
+    const seriesFormat = (child(ser, NS.c, 'val') || ser)
       .getElementsByTagNameNS(NS.c, 'numCache')[0]
       ?.getElementsByTagNameNS(NS.c, 'formatCode')[0]
       ?.textContent;
@@ -1197,6 +1239,95 @@ const setPieLabelOffsets = (doc, data, box, plot) => {
       child(manual, NS.c, 'x')?.setAttribute('val', offset.x.toFixed(6));
       child(manual, NS.c, 'y')?.setAttribute('val', offset.y.toFixed(6));
     });
+  });
+};
+
+// Прячет подписи оси значений, когда полоса под областью построения тоньше
+// строки: у запаркованных блоков ресурсов под осью 5 px, и PowerPoint писал
+// подписи поверх подписи под графиком. Правило то же в SheetChart.jsx
+// (valueTickRoom) и в fill_template.py.
+const hideThinValueLabels = (doc, box, id) => {
+  if (!box || !id || id === RESOURCE_CHART_ID) return;
+  const bars = doc.getElementsByTagNameNS(NS.c, 'barChart')[0];
+  if (!bars || child(bars, NS.c, 'barDir')?.getAttribute('val') !== 'bar') return;
+  const plot = chartPlot(id);
+  if (!plot) return;
+  const bottom = box[3] * (1 - (plot.y || 0) - (plot.h ?? 1));
+  if (bottom >= (chartAxis(id)?.valFont?.sz || 9.33) * 1.2) return;
+  Array.from(doc.getElementsByTagNameNS(NS.c, 'valAx')).forEach((axis) => {
+    const position = child(axis, NS.c, 'tickLblPos');
+    if (position) position.setAttribute('val', 'none');
+  });
+};
+
+// Шаг подписей категорий линейного графика — копия lineCategoryStep из
+// SheetChart.jsx: девять лет в рамке 185 px (добыча Лесото, Эсватини, Южного
+// Судана) веб показывает через один, а PowerPoint прореживает их по-своему,
+// поэтому шаг пишется в файл явно. Правило то же в fill_template.py.
+const valueTickLabels = (doc) => {
+  const axis = doc.getElementsByTagNameNS(NS.c, 'valAx')[0];
+  if (!axis) return [];
+  const scaling = child(axis, NS.c, 'scaling');
+  const minimum = numericAttribute(scaling, 'min');
+  const maximum = numericAttribute(scaling, 'max');
+  const step = numericAttribute(axis, 'majorUnit');
+  if (minimum === null || maximum === null || !step) return [];
+  const format = makeFormatter(child(axis, NS.c, 'numFmt')?.getAttribute('formatCode') || '');
+  const labels = [];
+  for (let value = minimum; value <= maximum + step / 1000 && labels.length < 100; value += step) {
+    labels.push(String(format(value)));
+  }
+  return labels;
+};
+
+const lineCategoryStep = (doc, data, box, id) => {
+  const categories = data.categories || [];
+  if (!box || !id || categories.length < 2) return 1;
+  if (!doc.getElementsByTagNameNS(NS.c, 'lineChart')[0]) return 1;
+  const width = box[2];
+  const plot = chartPlot(id);
+  const axis = chartAxis(id) || {};
+  const axisWidth = plot
+    ? Math.round((plot.x || 0) * width)
+    : Math.max(26, Math.round(Math.max(0, ...valueTickLabels(doc).map((text) => text.length))
+      * (axis.valFont?.sz || 9.33) * 0.58) + 8);
+  const catSize = axis.catFont?.sz || 9.33;
+  const room = Math.max(...categories.map((name) => String(name ?? '').length), 1) * catSize * 0.6 + 6;
+  const fits = Math.max(Math.floor((width - axisWidth) / room), 1);
+  return Math.max(1, Math.ceil(categories.length / fits));
+};
+
+const setCategoryLabelSkip = (doc, step) => {
+  Array.from(doc.getElementsByTagNameNS(NS.c, 'catAx')).forEach((axis) => {
+    const node = child(axis, NS.c, 'tickLblSkip');
+    if (step <= 1) {
+      if (node) axis.removeChild(node);
+      return;
+    }
+    if (node) { node.setAttribute('val', String(step)); return; }
+    const fresh = doc.createElementNS(NS.c, 'c:tickLblSkip');
+    fresh.setAttribute('val', String(step));
+    // порядок детей оси задан схемой: tickLblSkip идёт после lblOffset
+    // и перед tickMarkSkip/noMultiLvlLbl
+    const anchor = child(axis, NS.c, 'tickMarkSkip')
+      || child(axis, NS.c, 'noMultiLvlLbl')
+      || child(axis, NS.c, 'extLst');
+    if (anchor) axis.insertBefore(fresh, anchor);
+    else axis.appendChild(fresh);
+  });
+};
+
+// Содержимое ячейки таблицы карточки проекта: в заглушках автора за
+// текстом идёт пустой абзац — он раздувал строку в PowerPoint, и таблицы
+// наезжали друг на друга. Веб заменяет содержимое одним абзацем, выгрузка
+// делает так же. Правило то же в fill_template.py (_set_cell).
+const setTableCell = (cell, value) => {
+  const body = children(cell, NS.a, 'txBody')[0];
+  if (body) {
+    children(body, NS.a, 'p').slice(1).forEach((extra) => body.removeChild(extra));
+  }
+  Array.from(cell.getElementsByTagNameNS(NS.a, 't')).forEach((text, index) => {
+    text.textContent = index === 0 ? value : '';
   });
 };
 
@@ -1560,6 +1691,10 @@ const setChart = (doc, data, box, id) => {
   const seriesData = data.series || [];
   const seriesNodes = Array.from(doc.getElementsByTagNameNS(NS.c, 'ser'));
   const templateCount = seriesNodes.length;
+  // Диаграмма без единого ряда в шаблоне (пустая копия в запаркованном
+  // блоке): копировать нечего, оставляем её как есть — правило то же
+  // в fill_template.py
+  if (!templateCount) return;
 
   // Рядов в данных больше, чем в шаблоне (третий вид перевозок у железных
   // дорог): недостающие дописываются копиями последнего со своими
@@ -1635,6 +1770,8 @@ const setChart = (doc, data, box, id) => {
   setValueAxisScale(doc, data, box);
   syncDataLabels(doc, activeSeries, data);
   hideTightLabels(doc, activeSeries, data, box);
+  hideThinValueLabels(doc, box, id);
+  setCategoryLabelSkip(doc, lineCategoryStep(doc, data, box, id));
   setPieLabelOffsets(doc, data, box, id ? chartPlot(id) : null);
   hideSmallPieLabels(doc, data);
   showLegendEntries(doc, seriesData.length, data);
@@ -2048,20 +2185,14 @@ const walk = (nodes, prefix, seen, content, onChart, onImage, onHyperlink,
       Array.from(node.getElementsByTagNameNS(NS.a, 'tr')).forEach((row, rowIndex) => {
         if (offset && rowIndex === 0) {
           children(row, NS.a, 'tc').slice(0, 1).forEach((cell) => {
-            Array.from(cell.getElementsByTagNameNS(NS.a, 't'))
-              .forEach((text, textIndex) => {
-                text.textContent = textIndex === 0 ? tableValues.name : '';
-              });
+            setTableCell(cell, tableValues.name);
           });
           return;
         }
         const value = values[rowIndex - offset];
         if (value === undefined) return;
         children(row, NS.a, 'tc').slice(1).forEach((cell) => {
-          Array.from(cell.getElementsByTagNameNS(NS.a, 't'))
-            .forEach((text, textIndex) => {
-              text.textContent = textIndex === 0 ? value : '';
-            });
+          setTableCell(cell, value);
         });
       });
       if (tableValues.cols) {
@@ -2155,7 +2286,8 @@ const walk = (nodes, prefix, seen, content, onChart, onImage, onHyperlink,
 
     // шапка колонки мест едет влево вместе с числами
     if (id === RESOURCE_RANK_TITLE_ID && content.charts?.[RESOURCE_CHART_ID]) {
-      pinToAxis(node, content.charts[RESOURCE_CHART_ID]);
+      pinToAxis(node, content.charts[RESOURCE_CHART_ID],
+        content.boxes?.[RESOURCE_CHART_ID]);
     }
 
     const alignTo = ALIGN_TOP_TO.find((item) => item.id === id);
@@ -2180,7 +2312,8 @@ const walk = (nodes, prefix, seen, content, onChart, onImage, onHyperlink,
         const rankIndex = RESOURCE_RANK_IDS.indexOf(id);
         if (rankIndex !== -1) {
           const resources = content.charts?.[RESOURCE_CHART_ID];
-          alignResourceRank(node, rankIndex, resources?.categories?.length || 0, resources);
+          alignResourceRank(node, rankIndex, resources?.categories?.length || 0, resources,
+            content.boxes?.[RESOURCE_CHART_ID]);
         }
         const totals = TRADE_TOTALS.find((item) => item.totals === id);
         if (totals) {
@@ -2248,7 +2381,9 @@ const walk = (nodes, prefix, seen, content, onChart, onImage, onHyperlink,
           return Boolean(rId);
         });
       }
-      if (rId) onChart(rId, chartData, elementBox(id), id);
+      // рамка страны: по ней же выгрузка двигает саму фигуру,
+      // и по ней веб считает правила диаграммы
+      if (rId) onChart(rId, chartData, content.boxes?.[id] || elementBox(id), id);
       // структура ВВП остаётся нативным treemap PowerPoint: setChart уже
       // заменил его chartEx-данные данными страны, раскладку рисует сам
       // PowerPoint — как у графика долга
@@ -2275,7 +2410,9 @@ const layoutElement = (id) => {
 // и позиции надписей мест в блоке «Ресурсы».
 const elementBox = (id) => layoutElement(id)?.box || null;
 
-const resourceChartBox = () => elementBox(RESOURCE_CHART_ID);
+// рамка страны важнее макетной: по ней выгрузка ставит саму диаграмму,
+// и по ней же веб считает полосы строк
+const resourceChartBox = (override) => override || elementBox(RESOURCE_CHART_ID);
 
 // Формат и кегль подписей полос в блоке «Ресурсы»: у данных страны их нет,
 // а формат делений оси («5%») для оценки ширины «4,9%» не годится.
@@ -2299,8 +2436,8 @@ const chartAxis = (id) => layoutElement(id)?.chart?.axis || null;
 
 // Ставит надпись места напротив своей полосы: строки делят область
 // построения на равные полосы. Формула общая с веб-версией и fill_template.
-const alignResourceRank = (node, index, rows, chart) => {
-  const chartBox = resourceChartBox();
+const alignResourceRank = (node, index, rows, chart, override) => {
+  const chartBox = resourceChartBox(override);
   if (!chartBox || !rows || index >= rows) return;
   const spPr = child(node, NS.p, 'spPr');
   const xfrm = spPr && child(spPr, NS.a, 'xfrm');
@@ -2312,14 +2449,14 @@ const alignResourceRank = (node, index, rows, chart) => {
   const centerPx = chartY + RESOURCE_PLOT.top + band * (index + 0.5);
   const height = Number(ext.getAttribute('cy'));
   off.setAttribute('y', String(Math.round(centerPx * EMU_PER_PX - height / 2)));
-  pinToAxis(node, chart);
+  pinToAxis(node, chart, override);
 };
 
 // Колонка мест стоит над осью X: правый край текста упирается в её конец.
 // Текст в шаблоне выровнен по левому краю рамки — прижимаем вправо, иначе
 // у страны с однозначными местами колонка уезжает от оси.
-const pinToAxis = (node, chart) => {
-  const chartBox = resourceChartBox();
+const pinToAxis = (node, chart, override) => {
+  const chartBox = resourceChartBox(override);
   if (!chartBox) return;
   const spPr = child(node, NS.p, 'spPr');
   const xfrm = spPr && child(spPr, NS.a, 'xfrm');

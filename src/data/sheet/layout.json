@@ -21355,7 +21355,7 @@
      "box": [
       45.68,
       597.17,
-      484.3,
+      480.0,
       25.85
      ],
      "kind": "text",
@@ -21402,9 +21402,9 @@
      ],
      "group": "tourism",
      "box": [
-      46.5,
+      46.49,
       613.11,
-      282.06,
+      279.56,
       21.0
      ],
      "kind": "text",
@@ -21472,9 +21472,9 @@
      ],
      "group": "tourism",
      "box": [
-      46.5,
+      46.49,
       810.9,
-      451.1,
+      447.1,
       38.78
      ],
      "kind": "text",
@@ -21551,9 +21551,9 @@
      ],
      "group": "tourism",
      "box": [
-      53.99,
+      53.92,
       637.05,
-      302.25,
+      299.57,
       181.39
      ],
      "kind": "chart",
@@ -21685,9 +21685,9 @@
      ],
      "group": "tourism",
      "box": [
-      105.5,
+      104.97,
       692.23,
-      72.75,
+      72.1,
       53.32
      ],
      "kind": "text",
@@ -21775,9 +21775,9 @@
      ],
      "group": "metrics_15",
      "box": [
-      351.68,
+      348.96,
       761.37,
-      82.37,
+      81.64,
       29.08
      ],
      "kind": "text",
@@ -21835,9 +21835,9 @@
      ],
      "group": "metrics_15",
      "box": [
-      351.48,
+      348.77,
       716.54,
-      146.46,
+      145.16,
       48.47
      ],
      "kind": "text",
@@ -21885,9 +21885,9 @@
      ],
      "group": "metrics_15",
      "box": [
-      352.31,
+      349.59,
       783.78,
-      77.98,
+      77.29,
       17.77
      ],
      "kind": "text",
@@ -21965,9 +21965,9 @@
      ],
      "group": "metrics_15",
      "box": [
-      407.36,
+      404.15,
       762.98,
-      94.89,
+      94.04,
       25.85
      ],
      "kind": "text",
@@ -22015,9 +22015,9 @@
      ],
      "group": "metrics_15",
      "box": [
-      405.16,
+      401.97,
       780.26,
-      68.45,
+      67.84,
       25.85
      ],
      "kind": "text",
@@ -22066,9 +22066,9 @@
      ],
      "group": "metrics_14",
      "box": [
-      351.68,
+      348.96,
       673.5,
-      82.37,
+      81.64,
       29.08
      ],
      "kind": "text",
@@ -22126,9 +22126,9 @@
      ],
      "group": "metrics_14",
      "box": [
-      351.48,
+      348.77,
       640.93,
-      146.46,
+      145.16,
       35.54
      ],
      "kind": "text",
@@ -22177,9 +22177,9 @@
      ],
      "group": "metrics_14",
      "box": [
-      404.91,
+      401.72,
       676.73,
-      94.89,
+      94.04,
       25.85
      ],
      "kind": "text",
@@ -22227,9 +22227,9 @@
      ],
      "group": "metrics_14",
      "box": [
-      402.71,
+      399.54,
       694.0,
-      68.45,
+      67.84,
       25.85
      ],
      "kind": "text",
@@ -22278,9 +22278,9 @@
      ],
      "group": "metrics_14",
      "box": [
-      352.31,
+      349.59,
       695.81,
-      77.98,
+      77.29,
       17.77
      ],
      "kind": "text",
@@ -22357,9 +22357,9 @@
      ],
      "group": "tourism",
      "box": [
-      54.67,
+      54.59,
       575.63,
-      69.33,
+      68.72,
       25.85
      ],
      "fill": "#FFFFFF",
@@ -31529,8 +31529,8 @@
      "structural": true
     },
     {
-     "id": "p2-Chart 61",
-     "name": "Chart 61",
+     "id": "p2-tourism_alt_chart_mauritania",
+     "name": "tourism_alt_chart_mauritania",
      "nameIndex": 1,
      "groupPath": [
       "tourism_alt_mauritania"
@@ -32073,6 +32073,604 @@
        4.8
       ],
       "wrap": true
+     }
+    },
+    {
+     "id": "p2-tourism_alt_title_south_sudan",
+     "name": "tourism_alt_title_south_sudan",
+     "nameIndex": 1,
+     "groupPath": [
+      "tourism_alt_south_sudan"
+     ],
+     "group": "tourism_alt_south_sudan",
+     "box": [
+      -2144.7,
+      575.44,
+      68.18,
+      25.85
+     ],
+     "fill": "#FFFFFF",
+     "kind": "shape",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Туризм",
+          "sz": 13.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#404040",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     },
+     "structural": true
+    },
+    {
+     "id": "p2-inbound_arrivals_title_alt_south_sudan",
+     "name": "inbound_arrivals_title_alt_south_sudan",
+     "nameIndex": 1,
+     "groupPath": [
+      "tourism_alt_south_sudan"
+     ],
+     "group": "tourism_alt_south_sudan",
+     "box": [
+      -2153.53,
+      596.37,
+      418.79,
+      38.78
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Доходы от туризма – лишь ",
+          "sz": 12.0,
+          "b": true,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "25 млн долл. США",
+          "sz": 12.0,
+          "b": true,
+          "i": false,
+          "u": true,
+          "color": "#AD1B66",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": " в 2022 г. У соседних Судана и Эфиопии – 1 и 3,8 млрд долл. США, соответственно.",
+          "sz": 12.0,
+          "b": true,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     }
+    },
+    {
+     "id": "p2-tourism_info_alt_south_sudan",
+     "name": "tourism_info_alt_south_sudan",
+     "nameIndex": 1,
+     "groupPath": [
+      "tourism_alt_south_sudan"
+     ],
+     "group": "tourism_alt_south_sudan",
+     "box": [
+      -2152.97,
+      624.98,
+      277.37,
+      21.0
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Доходы от международного туризма, млн долл. США",
+          "sz": 9.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     }
+    },
+    {
+     "id": "p2-tourism_note_alt_south_sudan",
+     "name": "tourism_note_alt_south_sudan",
+     "nameIndex": 1,
+     "groupPath": [
+      "tourism_alt_south_sudan"
+     ],
+     "group": "tourism_alt_south_sudan",
+     "box": [
+      -2153.13,
+      792.1,
+      425.91,
+      19.39
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Источник:",
+          "sz": 8.0,
+          "b": false,
+          "i": true,
+          "u": false,
+          "color": "#595959",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": " ",
+          "sz": 8.0,
+          "b": false,
+          "i": true,
+          "u": false,
+          "color": "#595959",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "Межправительственный орган по вопросам развития Восточной Африки",
+          "sz": 8.0,
+          "b": false,
+          "i": true,
+          "u": false,
+          "color": "#595959",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     }
+    },
+    {
+     "id": "p2-tourism_alt_info_south_sudan",
+     "name": "tourism_alt_info_south_sudan",
+     "nameIndex": 1,
+     "groupPath": [
+      "tourism_alt_south_sudan"
+     ],
+     "group": "tourism_alt_south_sudan",
+     "box": [
+      -1944.46,
+      633.77,
+      239.35,
+      168.02
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "При природном туристическом потенциале туристическая отрасль неразвита. Несколько местных компаний ",
+          "sz": 9.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "проводят",
+          "sz": 9.33,
+          "b": false,
+          "i": false,
+          "u": true,
+          "color": "#AD1B66",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": " около 200 коротких туров в год",
+          "sz": 9.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": "▪",
+        "marginLeft": 18.0
+       },
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "В 2024 г. ",
+          "sz": 9.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "принят",
+          "sz": 9.33,
+          "b": false,
+          "i": false,
+          "u": true,
+          "color": "#AD1B66",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": " новый закон о туризме, а в 2025 г. ",
+          "sz": 9.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "запущена",
+          "sz": 9.33,
+          "b": false,
+          "i": false,
+          "u": true,
+          "color": "#AD1B66",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": " система классификации гостиниц ",
+          "sz": 9.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": "▪",
+        "marginLeft": 18.0
+       },
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Сектор ",
+          "sz": 9.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "сдерживают",
+          "sz": 9.33,
+          "b": false,
+          "i": false,
+          "u": true,
+          "color": "#AD1B66",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": " проблемы безопасности, слабая инфраструктура и дефицит кадров ",
+          "sz": 9.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": "▪",
+        "marginLeft": 18.0
+       },
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Ключевой ресурс – парк ",
+          "sz": 9.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "Бома–Бадингило",
+          "sz": 9.33,
+          "b": false,
+          "i": false,
+          "u": true,
+          "color": "#AD1B66",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": ", (место миграции 6 млн антилоп). В 2026 г. Он стал первым объектом наследия ЮНЕСКО в стране и одновременно внесен в список наследия под угрозой",
+          "sz": 9.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": "▪",
+        "marginLeft": 18.0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     }
+    },
+    {
+     "id": "p2-tourism_alt_chart_south_sudan",
+     "name": "tourism_alt_chart_south_sudan",
+     "nameIndex": 1,
+     "groupPath": [
+      "tourism_alt_south_sudan"
+     ],
+     "group": "tourism_alt_south_sudan",
+     "box": [
+      -2148.59,
+      641.43,
+      211.37,
+      160.36
+     ],
+     "kind": "chart",
+     "chart": {
+      "kind": "line",
+      "plot": {
+       "x": 0.09958254289313706,
+       "y": 0.07413012516688565,
+       "w": 0.8789258538136014,
+       "h": 0.769534375789324
+      },
+      "barDir": null,
+      "grouping": "standard",
+      "holeSize": null,
+      "gapWidth": null,
+      "overlap": null,
+      "categories": [
+       "2015",
+       "2016",
+       "2017",
+       "2018",
+       "2019",
+       "2020",
+       "2021",
+       "2022"
+      ],
+      "categoriesOuter": null,
+      "series": [
+       {
+        "name": "Поступления от международного туризма (млн долл. США)",
+        "format": "General",
+        "values": [
+         22.0,
+         24.0,
+         26.0,
+         12.0
+        ],
+        "color": "#4190CB",
+        "points": {},
+        "labels": {
+         "showVal": true,
+         "showCat": false,
+         "showPercent": false,
+         "showSer": false,
+         "position": "t",
+         "numFmt": null,
+         "font": {
+          "sz": 10.67,
+          "b": true,
+          "color": "#4190CB"
+         },
+         "points": {
+          "3": {
+           "delete": true
+          }
+         }
+        },
+        "kind": "line"
+       },
+       {
+        "name": "Поступления от международного туризма (млн долл. США)",
+        "format": "General",
+        "values": [
+         null,
+         null,
+         null,
+         12.0,
+         null,
+         null,
+         null,
+         25.0
+        ],
+        "color": "#4190CB",
+        "points": {},
+        "labels": {
+         "showVal": true,
+         "showCat": false,
+         "showPercent": false,
+         "showSer": false,
+         "position": "b",
+         "numFmt": null,
+         "font": {
+          "sz": 12.0,
+          "b": true,
+          "color": "#4190CB"
+         },
+         "points": {}
+        },
+        "kind": "line"
+       }
+      ],
+      "legend": null,
+      "shapes": null,
+      "labels": {
+       "showVal": false,
+       "showCat": false,
+       "showPercent": false,
+       "showSer": false,
+       "position": null,
+       "numFmt": null,
+       "font": null,
+       "points": {}
+      },
+      "axis": {
+       "valVisible": true,
+       "valGrid": false,
+       "valFormat": "General",
+       "valFont": {
+        "sz": 9.33,
+        "b": false,
+        "color": "#595959"
+       },
+       "valLine": {
+        "color": "#BFBFBF",
+        "w": 1.0,
+        "dash": null
+       },
+       "valTick": "out",
+       "catVisible": true,
+       "catFont": {
+        "sz": 9.33,
+        "b": false,
+        "color": "#595959"
+       },
+       "catLine": {
+        "color": "#BFBFBF",
+        "w": 1.0,
+        "dash": null
+       },
+       "catTick": "none"
+      },
+      "axis2": null,
+      "font": {
+       "sz": null,
+       "b": false,
+       "color": null
+      }
      }
     }
    ],
@@ -87395,7 +87993,7 @@
         "align": "left",
         "runs": [
          {
-          "t": "Структура добавленной стоимости,в 2022 г.",
+          "t": "Структура добавленной стоимости в 2022 г.",
           "sz": 10.67,
           "b": false,
           "i": false,

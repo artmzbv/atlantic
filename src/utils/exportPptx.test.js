@@ -400,8 +400,7 @@ test('exports the country treemap hierarchy, labels, colors and workbook', async
   const slideXml = xml(slide);
   const explanation = 'X/54 – рейтинг среди стран Африки (без Западной Сахары)';
   expect(shapeText(slideXml, 'sources_explanation')).toBe(explanation);
-  expect(shapeText(slideXml, 'Прямоугольник 39'))
-    .toBe('Источник: Африканский банк развития');
+  expect(shapeText(slideXml, 'gdp_str_source')).toBe(treemapSource);
   const webElement = applyContent(
     layout.sheets[0].elements.find(element => element.id === 'p1-sources_explanation'),
     buildContent(kenya, bindings)

@@ -1548,6 +1548,7 @@ BLOCK_ALTERNATIVES = {
         'DJI': 'tourism_alt_djibouti',
         # блок назван mauritania и по содержанию про Мавританию (MRT)
         'MRT': 'tourism_alt_mauritania',
+        'SSD': 'tourism_alt_south_sudan',
     },
     'rails': {
         'SSD': 'rails_alt_south_sudan',
@@ -1580,6 +1581,14 @@ BLOCK_ELEMENTS = {block: _block_elements(block) for block in BLOCK_ALTERNATIVES}
 BLOCK_ALT_ELEMENTS = {
     block: {code: _block_elements(group) for code, group in alternatives.items()}
     for block, alternatives in BLOCK_ALTERNATIVES.items()
+}
+
+
+# Формат подписей точек у диаграмм запаркованных блоков: в шаблоне
+# формата нет («General»), и дробный турпоток Мавритании округлялся
+# до целых — «5» вместо «5,2» — и в вебе, и в обеих выгрузках.
+BLOCK_ALT_LABEL_FORMATS = {
+    'p2-Chart 61': '0.0',   # количество туристов в Мавританию, тыс. чел.
 }
 
 
@@ -1713,6 +1722,13 @@ def build_block_alt(block, code):
             text[ident] = paragraphs
         chart = template_chart(ident)
         if chart:
+            формат = BLOCK_ALT_LABEL_FORMATS.get(ident)
+            if формат:
+                # формат читают по-разному: веб берёт его у ряда,
+                # выгрузки — у диаграммы, поэтому пишем в оба места
+                chart['labelNumFmt'] = формат
+                for series in chart.get('series') or []:
+                    series['format'] = формат
             charts[ident] = chart
         if своя_подпись:
             # общая подпись уходит под другую диаграмму блока: у копии

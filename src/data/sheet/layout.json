@@ -6938,8 +6938,8 @@
      "structural": true
     },
     {
-     "id": "p1-Прямоугольник 39",
-     "name": "Прямоугольник 39",
+     "id": "p1-gdp_str_source",
+     "name": "gdp_str_source",
      "nameIndex": 1,
      "groupPath": [
       "str_econ"
@@ -6959,7 +6959,17 @@
         "align": "left",
         "runs": [
          {
-          "t": "Источник: Институт статистики Мадагаскара",
+          "t": "Источник: ",
+          "sz": 8.0,
+          "b": false,
+          "i": true,
+          "u": false,
+          "color": "#595959",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "Африканский банк развития",
           "sz": 8.0,
           "b": false,
           "i": true,
@@ -6987,8 +6997,8 @@
      }
     },
     {
-     "id": "p1-TextBox 11",
-     "name": "TextBox 11",
+     "id": "p1-gdp_str_year",
+     "name": "gdp_str_year",
      "nameIndex": 1,
      "groupPath": [
       "str_econ"
@@ -14191,363 +14201,6 @@
      "structural": true
     },
     {
-     "id": "p1-top_com_2_rank#4",
-     "name": "top_com_2_rank",
-     "nameIndex": 4,
-     "groupPath": [
-      "top_com_alt_chad",
-      "top_com_alt_chad",
-      "top_com_list"
-     ],
-     "group": "top_com_list",
-     "box": [
-      -1393.41,
-      1021.5,
-      48.68,
-      7.39
-     ],
-     "kind": "text",
-     "geom": "rect",
-     "text": {
-      "paragraphs": [
-       {
-        "align": "left",
-        "runs": [
-         {
-          "t": "​",
-          "sz": 9.33,
-          "b": false,
-          "i": false,
-          "u": false,
-          "color": "#000000",
-          "font": "Calibri",
-          "spc": null
-         }
-        ],
-        "lineSpacing": null,
-        "spaceBefore": 0,
-        "spaceAfter": 0,
-        "bullet": null,
-        "marginLeft": 0
-       }
-      ],
-      "anchor": "flex-start",
-      "pad": [
-       9.6,
-       4.8,
-       9.6,
-       4.8
-      ],
-      "wrap": true
-     }
-    },
-    {
-     "id": "p1-top_com_4_rank#4",
-     "name": "top_com_4_rank",
-     "nameIndex": 4,
-     "groupPath": [
-      "top_com_alt_chad",
-      "top_com_alt_chad",
-      "top_com_list"
-     ],
-     "group": "top_com_list",
-     "box": [
-      -1393.41,
-      1033.04,
-      39.59,
-      6.33
-     ],
-     "kind": "text",
-     "geom": "rect",
-     "text": {
-      "paragraphs": [
-       {
-        "align": "left",
-        "runs": [
-         {
-          "t": "​",
-          "sz": 9.33,
-          "b": false,
-          "i": false,
-          "u": false,
-          "color": "#000000",
-          "font": "Calibri",
-          "spc": null
-         }
-        ],
-        "lineSpacing": null,
-        "spaceBefore": 0,
-        "spaceAfter": 0,
-        "bullet": null,
-        "marginLeft": 0
-       }
-      ],
-      "anchor": "flex-start",
-      "pad": [
-       9.6,
-       4.8,
-       9.6,
-       4.8
-      ],
-      "wrap": true
-     }
-    },
-    {
-     "id": "p1-top_com_6_rank#4",
-     "name": "top_com_6_rank",
-     "nameIndex": 4,
-     "groupPath": [
-      "top_com_alt_chad",
-      "top_com_alt_chad",
-      "top_com_list"
-     ],
-     "group": "top_com_list",
-     "box": [
-      -1393.41,
-      1046.78,
-      39.59,
-      6.23
-     ],
-     "kind": "text",
-     "geom": "rect",
-     "text": {
-      "paragraphs": [
-       {
-        "align": "left",
-        "runs": [
-         {
-          "t": "​",
-          "sz": 9.33,
-          "b": false,
-          "i": false,
-          "u": false,
-          "color": "#000000",
-          "font": "Calibri",
-          "spc": null
-         }
-        ],
-        "lineSpacing": null,
-        "spaceBefore": 0,
-        "spaceAfter": 0,
-        "bullet": null,
-        "marginLeft": 0
-       }
-      ],
-      "anchor": "flex-start",
-      "pad": [
-       9.6,
-       4.8,
-       9.6,
-       4.8
-      ],
-      "wrap": true
-     }
-    },
-    {
-     "id": "p1-top_com_7_rank#4",
-     "name": "top_com_7_rank",
-     "nameIndex": 4,
-     "groupPath": [
-      "top_com_alt_chad",
-      "top_com_alt_chad",
-      "top_com_list"
-     ],
-     "group": "top_com_list",
-     "box": [
-      -1393.41,
-      1053.29,
-      39.59,
-      6.33
-     ],
-     "kind": "text",
-     "geom": "rect",
-     "text": {
-      "paragraphs": [
-       {
-        "align": "left",
-        "runs": [
-         {
-          "t": "​",
-          "sz": 9.33,
-          "b": false,
-          "i": false,
-          "u": false,
-          "color": "#000000",
-          "font": "Calibri",
-          "spc": null
-         }
-        ],
-        "lineSpacing": null,
-        "spaceBefore": 0,
-        "spaceAfter": 0,
-        "bullet": null,
-        "marginLeft": 0
-       }
-      ],
-      "anchor": "flex-start",
-      "pad": [
-       9.6,
-       4.8,
-       9.6,
-       4.8
-      ],
-      "wrap": true
-     }
-    },
-    {
-     "id": "p1-top_com_8_rank#4",
-     "name": "top_com_8_rank",
-     "nameIndex": 4,
-     "groupPath": [
-      "top_com_alt_chad",
-      "top_com_alt_chad",
-      "top_com_list"
-     ],
-     "group": "top_com_list",
-     "box": [
-      -1393.41,
-      1059.51,
-      39.59,
-      6.33
-     ],
-     "kind": "text",
-     "geom": "rect",
-     "text": {
-      "paragraphs": [
-       {
-        "align": "left",
-        "runs": [
-         {
-          "t": "​",
-          "sz": 9.33,
-          "b": false,
-          "i": false,
-          "u": false,
-          "color": "#000000",
-          "font": "Calibri",
-          "spc": null
-         }
-        ],
-        "lineSpacing": null,
-        "spaceBefore": 0,
-        "spaceAfter": 0,
-        "bullet": null,
-        "marginLeft": 0
-       }
-      ],
-      "anchor": "flex-start",
-      "pad": [
-       9.6,
-       4.8,
-       9.6,
-       4.8
-      ],
-      "wrap": true
-     }
-    },
-    {
-     "id": "p1-top_com_9_rank#4",
-     "name": "top_com_9_rank",
-     "nameIndex": 4,
-     "groupPath": [
-      "top_com_alt_chad",
-      "top_com_alt_chad",
-      "top_com_list"
-     ],
-     "group": "top_com_list",
-     "box": [
-      -1393.41,
-      1065.36,
-      39.59,
-      6.33
-     ],
-     "kind": "text",
-     "geom": "rect",
-     "text": {
-      "paragraphs": [
-       {
-        "align": "left",
-        "runs": [
-         {
-          "t": "​",
-          "sz": 9.33,
-          "b": false,
-          "i": false,
-          "u": false,
-          "color": "#000000",
-          "font": "Calibri",
-          "spc": null
-         }
-        ],
-        "lineSpacing": null,
-        "spaceBefore": 0,
-        "spaceAfter": 0,
-        "bullet": null,
-        "marginLeft": 0
-       }
-      ],
-      "anchor": "flex-start",
-      "pad": [
-       9.6,
-       4.8,
-       9.6,
-       4.8
-      ],
-      "wrap": true
-     }
-    },
-    {
-     "id": "p1-top_com_10_rank#4",
-     "name": "top_com_10_rank",
-     "nameIndex": 4,
-     "groupPath": [
-      "top_com_alt_chad",
-      "top_com_alt_chad",
-      "top_com_list"
-     ],
-     "group": "top_com_list",
-     "box": [
-      -1393.41,
-      1070.36,
-      39.59,
-      6.23
-     ],
-     "kind": "text",
-     "geom": "rect",
-     "text": {
-      "paragraphs": [
-       {
-        "align": "left",
-        "runs": [
-         {
-          "t": "​",
-          "sz": 9.33,
-          "b": false,
-          "i": false,
-          "u": false,
-          "color": "#000000",
-          "font": "Calibri",
-          "spc": null
-         }
-        ],
-        "lineSpacing": null,
-        "spaceBefore": 0,
-        "spaceAfter": 0,
-        "bullet": null,
-        "marginLeft": 0
-       }
-      ],
-      "anchor": "flex-start",
-      "pad": [
-       9.6,
-       4.8,
-       9.6,
-       4.8
-      ],
-      "wrap": true
-     }
-    },
-    {
      "id": "p1-top_com_alt_chad_prod",
      "name": "top_com_alt_chad_prod",
      "nameIndex": 1,
@@ -14688,7 +14341,7 @@
      "nameIndex": 1,
      "box": [
       53.99,
-      847.7,
+      849.66,
       1005.35,
       0.0
      ],
@@ -19861,13 +19514,9 @@
      "id": "p2-TextBox 62",
      "name": "TextBox 62",
      "nameIndex": 1,
-     "groupPath": [
-      "digital"
-     ],
-     "group": "digital",
      "box": [
-      530.1,
-      828.66,
+      500.14,
+      809.11,
       154.73,
       21.0
      ],
@@ -19928,88 +19577,18 @@
      "structural": true
     },
     {
-     "id": "p2-data_centers",
-     "name": "data_centers",
-     "nameIndex": 1,
-     "groupPath": [
-      "digital"
-     ],
-     "group": "digital",
-     "box": [
-      529.69,
-      803.13,
-      267.4,
-      22.62
-     ],
-     "kind": "text",
-     "geom": "rect",
-     "text": {
-      "paragraphs": [
-       {
-        "align": "left",
-        "runs": [
-         {
-          "t": "В стране находится ",
-          "sz": 10.67,
-          "b": false,
-          "i": false,
-          "u": false,
-          "color": "#000000",
-          "font": "Arial",
-          "spc": null
-         },
-         {
-          "t": "3 ",
-          "sz": 10.67,
-          "b": false,
-          "i": false,
-          "u": false,
-          "color": "#000000",
-          "font": "Arial",
-          "spc": null
-         },
-         {
-          "t": "ЦОДа",
-          "sz": 10.67,
-          "b": false,
-          "i": false,
-          "u": false,
-          "color": "#000000",
-          "font": "Arial",
-          "spc": null
-         }
-        ],
-        "lineSpacing": null,
-        "spaceBefore": 0,
-        "spaceAfter": 0,
-        "bullet": null,
-        "marginLeft": 0
-       }
-      ],
-      "anchor": "flex-start",
-      "pad": [
-       9.6,
-       4.8,
-       9.6,
-       4.8
-      ],
-      "wrap": true
-     }
-    },
-    {
      "id": "p2-TextBox 100",
      "name": "TextBox 100",
      "nameIndex": 1,
      "groupPath": [
-      "digital",
       "metrics_23"
      ],
      "group": "metrics_23",
      "box": [
-      927.64,
-      786.15,
-      168.69,
-      35.54
+      874.23,
+      705.27,
+      139.84,
+      32.31
      ],
      "kind": "text",
      "geom": "rect",
@@ -20020,7 +19599,7 @@
         "runs": [
          {
           "t": "Активные пользователи соц. сетей, % населения",
-          "sz": 10.67,
+          "sz": 9.33,
           "b": true,
           "i": false,
           "u": false,
@@ -20052,15 +19631,14 @@
      "name": "social_users",
      "nameIndex": 1,
      "groupPath": [
-      "digital",
       "metrics_23"
      ],
      "group": "metrics_23",
      "box": [
-      927.36,
-      813.07,
+      873.95,
+      732.2,
       82.37,
-      29.08
+      27.47
      ],
      "kind": "text",
      "geom": "rect",
@@ -20071,7 +19649,7 @@
         "runs": [
          {
           "t": "13",
-          "sz": 16.0,
+          "sz": 14.67,
           "b": false,
           "i": false,
           "u": false,
@@ -20081,7 +19659,7 @@
          },
          {
           "t": "%",
-          "sz": 16.0,
+          "sz": 14.67,
           "b": false,
           "i": false,
           "u": false,
@@ -20112,15 +19690,14 @@
      "name": "social_users_rank",
      "nameIndex": 1,
      "groupPath": [
-      "digital",
       "metrics_23"
      ],
      "group": "metrics_23",
      "box": [
-      982.8,
-      813.59,
+      929.39,
+      732.72,
       63.22,
-      27.47
+      25.85
      ],
      "kind": "text",
      "geom": "rect",
@@ -20131,7 +19708,7 @@
         "runs": [
          {
           "t": "3",
-          "sz": 14.67,
+          "sz": 13.33,
           "b": false,
           "i": false,
           "u": false,
@@ -20141,7 +19718,7 @@
          },
          {
           "t": "7",
-          "sz": 14.67,
+          "sz": 13.33,
           "b": false,
           "i": false,
           "u": false,
@@ -20151,7 +19728,7 @@
          },
          {
           "t": "/54",
-          "sz": 14.67,
+          "sz": 13.33,
           "b": false,
           "i": false,
           "u": false,
@@ -20182,13 +19759,12 @@
      "name": "social_users_year",
      "nameIndex": 1,
      "groupPath": [
-      "digital",
       "metrics_23"
      ],
      "group": "metrics_23",
      "box": [
-      929.86,
-      833.18,
+      876.45,
+      752.3,
       77.98,
       17.77
      ],
@@ -20242,15 +19818,14 @@
      "name": "broad_mob_conn",
      "nameIndex": 1,
      "groupPath": [
-      "digital",
       "metrics_22"
      ],
      "group": "metrics_22",
      "box": [
-      926.23,
-      747.78,
-      92.68,
-      39.25
+      742.09,
+      731.2,
+      80.96,
+      27.47
      ],
      "kind": "text",
      "geom": "rect",
@@ -20261,7 +19836,7 @@
         "runs": [
          {
           "t": "66%",
-          "sz": 16.0,
+          "sz": 14.67,
           "b": false,
           "i": false,
           "u": false,
@@ -20292,15 +19867,14 @@
      "name": "TextBox 97",
      "nameIndex": 1,
      "groupPath": [
-      "digital",
       "metrics_22"
      ],
      "group": "metrics_22",
      "box": [
-      926.01,
-      721.24,
-      148.44,
-      35.54
+      741.9,
+      705.03,
+      133.98,
+      32.31
      ],
      "kind": "text",
      "geom": "rect",
@@ -20311,7 +19885,7 @@
         "runs": [
          {
           "t": "Моб",
-          "sz": 10.67,
+          "sz": 9.33,
           "b": true,
           "i": false,
           "u": false,
@@ -20321,7 +19895,7 @@
          },
          {
           "t": ". ",
-          "sz": 10.67,
+          "sz": 9.33,
           "b": true,
           "i": false,
           "u": false,
@@ -20331,7 +19905,7 @@
          },
          {
           "t": "подключения 3",
-          "sz": 10.67,
+          "sz": 9.33,
           "b": true,
           "i": false,
           "u": false,
@@ -20341,7 +19915,7 @@
          },
          {
           "t": "G+",
-          "sz": 10.67,
+          "sz": 9.33,
           "b": true,
           "i": false,
           "u": false,
@@ -20350,28 +19924,8 @@
           "spc": null
          },
          {
-          "t": ", ",
-          "sz": 10.67,
-          "b": true,
-          "i": false,
-          "u": false,
-          "color": "#000000",
-          "font": "Arial",
-          "spc": null
-         }
-        ],
-        "lineSpacing": null,
-        "spaceBefore": 0,
-        "spaceAfter": 0,
-        "bullet": null,
-        "marginLeft": 0
-       },
-       {
-        "align": "left",
-        "runs": [
-         {
-          "t": "% моб. подключений",
-          "sz": 10.67,
+          "t": ", % моб. подключений",
+          "sz": 9.33,
           "b": true,
           "i": false,
           "u": false,
@@ -20403,15 +19957,14 @@
      "name": "broad_mob_conn_rank",
      "nameIndex": 1,
      "groupPath": [
-      "digital",
       "metrics_22"
      ],
      "group": "metrics_22",
      "box": [
-      979.35,
-      749.77,
-      106.76,
-      37.07
+      788.49,
+      732.8,
+      93.26,
+      26.66
      ],
      "kind": "text",
      "geom": "rect",
@@ -20422,7 +19975,7 @@
         "runs": [
          {
           "t": "31/54",
-          "sz": 14.67,
+          "sz": 13.33,
           "b": false,
           "i": false,
           "u": false,
@@ -20453,15 +20006,14 @@
      "name": "broad_mob_conn_year",
      "nameIndex": 1,
      "groupPath": [
-      "digital",
       "metrics_22"
      ],
      "group": "metrics_22",
      "box": [
-      928.71,
-      768.56,
-      87.74,
-      17.77
+      744.25,
+      750.54,
+      76.64,
+      16.16
      ],
      "kind": "text",
      "geom": "rect",
@@ -20472,7 +20024,7 @@
         "runs": [
          {
           "t": "202",
-          "sz": 6.67,
+          "sz": 5.33,
           "b": false,
           "i": false,
           "u": false,
@@ -20482,7 +20034,7 @@
          },
          {
           "t": "5 г.",
-          "sz": 6.67,
+          "sz": 5.33,
           "b": false,
           "i": false,
           "u": false,
@@ -20513,15 +20065,14 @@
      "name": "ind_mob",
      "nameIndex": 1,
      "groupPath": [
-      "digital",
       "metrics_21"
      ],
      "group": "metrics_21",
      "box": [
-      925.59,
-      682.87,
+      874.9,
+      605.86,
       60.54,
-      29.08
+      27.47
      ],
      "kind": "text",
      "geom": "rect",
@@ -20532,7 +20083,7 @@
         "runs": [
          {
           "t": "66%",
-          "sz": 16.0,
+          "sz": 14.67,
           "b": false,
           "i": false,
           "u": false,
@@ -20563,15 +20114,14 @@
      "name": "TextBox 90",
      "nameIndex": 1,
      "groupPath": [
-      "digital",
       "metrics_21"
      ],
      "group": "metrics_21",
      "box": [
-      925.39,
-      657.04,
-      168.69,
-      35.54
+      874.66,
+      580.66,
+      122.91,
+      32.31
      ],
      "kind": "text",
      "geom": "rect",
@@ -20582,7 +20132,7 @@
         "runs": [
          {
           "t": "Моб",
-          "sz": 10.67,
+          "sz": 9.33,
           "b": true,
           "i": false,
           "u": false,
@@ -20592,7 +20142,7 @@
          },
          {
           "t": ". ",
-          "sz": 10.67,
+          "sz": 9.33,
           "b": true,
           "i": false,
           "u": false,
@@ -20602,7 +20152,7 @@
          },
          {
           "t": "подключения, ",
-          "sz": 10.67,
+          "sz": 9.33,
           "b": true,
           "i": false,
           "u": false,
@@ -20622,7 +20172,7 @@
         "runs": [
          {
           "t": "% населения",
-          "sz": 10.67,
+          "sz": 9.33,
           "b": true,
           "i": false,
           "u": false,
@@ -20654,15 +20204,14 @@
      "name": "ind_mob_rank",
      "nameIndex": 1,
      "groupPath": [
-      "digital",
       "metrics_21"
      ],
      "group": "metrics_21",
      "box": [
-      978.82,
-      684.91,
-      94.89,
-      27.47
+      920.5,
+      606.78,
+      57.71,
+      25.85
      ],
      "kind": "text",
      "geom": "rect",
@@ -20673,7 +20222,7 @@
         "runs": [
          {
           "t": "31/54",
-          "sz": 14.67,
+          "sz": 13.33,
           "b": false,
           "i": false,
           "u": false,
@@ -20704,13 +20253,12 @@
      "name": "ind_mob_year",
      "nameIndex": 1,
      "groupPath": [
-      "digital",
       "metrics_21"
      ],
      "group": "metrics_21",
      "box": [
-      927.78,
-      704.26,
+      876.27,
+      626.94,
       77.98,
       17.77
      ],
@@ -20764,15 +20312,14 @@
      "name": "speed",
      "nameIndex": 1,
      "groupPath": [
-      "digital",
       "metrics_20"
      ],
      "group": "metrics_20",
      "box": [
-      926.23,
-      621.85,
-      92.68,
-      29.08
+      875.39,
+      668.62,
+      87.31,
+      27.47
      ],
      "kind": "text",
      "geom": "rect",
@@ -20783,7 +20330,7 @@
         "runs": [
          {
           "t": "26",
-          "sz": 16.0,
+          "sz": 14.67,
           "b": false,
           "i": false,
           "u": false,
@@ -20814,15 +20361,14 @@
      "name": "TextBox 3707",
      "nameIndex": 1,
      "groupPath": [
-      "digital",
       "metrics_20"
      ],
      "group": "metrics_20",
      "box": [
-      926.01,
-      595.31,
-      148.44,
-      35.54
+      875.18,
+      642.09,
+      139.84,
+      32.31
      ],
      "kind": "text",
      "geom": "rect",
@@ -20833,7 +20379,7 @@
         "runs": [
          {
           "t": "Скорость загрузки по ШПД, Мбит/с",
-          "sz": 10.67,
+          "sz": 9.33,
           "b": true,
           "i": false,
           "u": false,
@@ -20865,14 +20411,13 @@
      "name": "TextBox 3705",
      "nameIndex": 1,
      "groupPath": [
-      "digital",
       "metrics_20"
      ],
      "group": "metrics_20",
      "box": [
-      928.71,
-      642.62,
-      87.74,
+      875.79,
+      689.4,
+      49.44,
       17.77
      ],
      "kind": "text",
@@ -20926,14 +20471,13 @@
      "name": "TextBox 3709",
      "nameIndex": 1,
      "groupPath": [
-      "digital",
       "metrics_20"
      ],
      "group": "metrics_20",
      "box": [
-      979.74,
-      625.24,
-      71.34,
+      925.8,
+      672.01,
+      67.21,
       25.85
      ],
      "kind": "text",
@@ -20977,15 +20521,14 @@
      "name": "TextBox 3710",
      "nameIndex": 1,
      "groupPath": [
-      "digital",
       "metrics_20"
      ],
      "group": "metrics_20",
      "box": [
-      977.54,
-      642.51,
-      81.75,
-      17.77
+      923.73,
+      689.29,
+      77.01,
+      16.16
      ],
      "kind": "text",
      "geom": "rect",
@@ -20996,279 +20539,7 @@
         "runs": [
          {
           "t": "среднее по миру",
-          "sz": 6.67,
-          "b": false,
-          "i": false,
-          "u": false,
-          "color": "#4D6977",
-          "font": "Arial",
-          "spc": null
-         }
-        ],
-        "lineSpacing": null,
-        "spaceBefore": 0,
-        "spaceAfter": 0,
-        "bullet": null,
-        "marginLeft": 0
-       }
-      ],
-      "anchor": "flex-start",
-      "pad": [
-       9.6,
-       4.8,
-       9.6,
-       4.8
-      ],
-      "wrap": true
-     },
-     "structural": true
-    },
-    {
-     "id": "p2-TextBox 141",
-     "name": "TextBox 141",
-     "nameIndex": 1,
-     "groupPath": [
-      "digital",
-      "metrics_19"
-     ],
-     "group": "metrics_19",
-     "box": [
-      774.59,
-      786.15,
-      168.69,
-      35.54
-     ],
-     "kind": "text",
-     "geom": "rect",
-     "text": {
-      "paragraphs": [
-       {
-        "align": "left",
-        "runs": [
-         {
-          "t": "Объем цифровой коммерции, % ВВП",
-          "sz": 10.67,
-          "b": true,
-          "i": false,
-          "u": false,
-          "color": "#000000",
-          "font": "Arial",
-          "spc": null
-         }
-        ],
-        "lineSpacing": null,
-        "spaceBefore": 0,
-        "spaceAfter": 0,
-        "bullet": null,
-        "marginLeft": 0
-       }
-      ],
-      "anchor": "flex-start",
-      "pad": [
-       9.6,
-       4.8,
-       9.6,
-       4.8
-      ],
-      "wrap": true
-     },
-     "structural": true
-    },
-    {
-     "id": "p2-d_pay_%",
-     "name": "d_pay_%",
-     "nameIndex": 1,
-     "groupPath": [
-      "digital",
-      "metrics_19"
-     ],
-     "group": "metrics_19",
-     "box": [
-      774.3,
-      813.07,
-      82.37,
-      29.08
-     ],
-     "kind": "text",
-     "geom": "rect",
-     "text": {
-      "paragraphs": [
-       {
-        "align": "left",
-        "runs": [
-         {
-          "t": "13",
-          "sz": 16.0,
-          "b": false,
-          "i": false,
-          "u": false,
-          "color": "#000000",
-          "font": "Arial",
-          "spc": null
-         },
-         {
-          "t": "%",
-          "sz": 16.0,
-          "b": false,
-          "i": false,
-          "u": false,
-          "color": "#000000",
-          "font": "Arial",
-          "spc": null
-         }
-        ],
-        "lineSpacing": null,
-        "spaceBefore": 0,
-        "spaceAfter": 0,
-        "bullet": null,
-        "marginLeft": 0
-       }
-      ],
-      "anchor": "flex-start",
-      "pad": [
-       9.6,
-       4.8,
-       9.6,
-       4.8
-      ],
-      "wrap": true
-     }
-    },
-    {
-     "id": "p2-d_pay_%_value",
-     "name": "d_pay_%_value",
-     "nameIndex": 1,
-     "groupPath": [
-      "digital",
-      "metrics_19"
-     ],
-     "group": "metrics_19",
-     "box": [
-      829.74,
-      815.16,
-      63.22,
-      27.47
-     ],
-     "kind": "text",
-     "geom": "rect",
-     "text": {
-      "paragraphs": [
-       {
-        "align": "left",
-        "runs": [
-         {
-          "t": "7%",
-          "sz": 14.67,
-          "b": false,
-          "i": false,
-          "u": false,
-          "color": "#4D6977",
-          "font": "Arial",
-          "spc": null
-         }
-        ],
-        "lineSpacing": null,
-        "spaceBefore": 0,
-        "spaceAfter": 0,
-        "bullet": null,
-        "marginLeft": 0
-       }
-      ],
-      "anchor": "flex-start",
-      "pad": [
-       9.6,
-       4.8,
-       9.6,
-       4.8
-      ],
-      "wrap": true
-     }
-    },
-    {
-     "id": "p2-d_pay_%_year",
-     "name": "d_pay_%_year",
-     "nameIndex": 1,
-     "groupPath": [
-      "digital",
-      "metrics_19"
-     ],
-     "group": "metrics_19",
-     "box": [
-      776.81,
-      833.18,
-      77.98,
-      17.77
-     ],
-     "kind": "text",
-     "geom": "rect",
-     "text": {
-      "paragraphs": [
-       {
-        "align": "left",
-        "runs": [
-         {
-          "t": "202",
-          "sz": 6.67,
-          "b": false,
-          "i": false,
-          "u": false,
-          "color": "#000000",
-          "font": "Arial",
-          "spc": null
-         },
-         {
-          "t": "5 г.",
-          "sz": 6.67,
-          "b": false,
-          "i": false,
-          "u": false,
-          "color": "#000000",
-          "font": "Arial",
-          "spc": null
-         }
-        ],
-        "lineSpacing": null,
-        "spaceBefore": 0,
-        "spaceAfter": 0,
-        "bullet": null,
-        "marginLeft": 0
-       }
-      ],
-      "anchor": "flex-start",
-      "pad": [
-       9.6,
-       4.8,
-       9.6,
-       4.8
-      ],
-      "wrap": true
-     }
-    },
-    {
-     "id": "p2-TextBox 164",
-     "name": "TextBox 164",
-     "nameIndex": 1,
-     "groupPath": [
-      "digital",
-      "metrics_19"
-     ],
-     "group": "metrics_19",
-     "box": [
-      828.35,
-      831.39,
-      81.75,
-      17.77
-     ],
-     "kind": "text",
-     "geom": "rect",
-     "text": {
-      "paragraphs": [
-       {
-        "align": "left",
-        "runs": [
-         {
-          "t": "среднее по миру",
-          "sz": 6.67,
+          "sz": 5.33,
           "b": false,
           "i": false,
           "u": false,
@@ -21300,15 +20571,14 @@
      "name": "made_rec_paym",
      "nameIndex": 1,
      "groupPath": [
-      "digital",
       "metrics_18"
      ],
      "group": "metrics_18",
      "box": [
-      778.64,
-      750.35,
-      67.95,
-      29.08
+      744.81,
+      788.52,
+      58.44,
+      27.47
      ],
      "kind": "text",
      "geom": "rect",
@@ -21319,7 +20589,7 @@
         "runs": [
          {
           "t": "1,1",
-          "sz": 16.0,
+          "sz": 14.67,
           "b": false,
           "i": false,
           "u": false,
@@ -21350,15 +20620,14 @@
      "name": "TextBox 138",
      "nameIndex": 1,
      "groupPath": [
-      "digital",
       "metrics_18"
      ],
      "group": "metrics_18",
      "box": [
-      778.47,
-      721.35,
-      162.6,
-      35.54
+      744.67,
+      760.87,
+      139.84,
+      32.31
      ],
      "kind": "text",
      "geom": "rect",
@@ -21369,7 +20638,7 @@
         "runs": [
          {
           "t": "Доля населения, исп. цифровые платежи, %",
-          "sz": 10.67,
+          "sz": 9.33,
           "b": true,
           "i": false,
           "u": false,
@@ -21401,15 +20670,14 @@
      "name": "benchmark_made_rec_paym_value",
      "nameIndex": 1,
      "groupPath": [
-      "digital",
       "metrics_18"
      ],
      "group": "metrics_18",
      "box": [
-      831.81,
-      750.87,
-      78.27,
-      27.47
+      790.55,
+      788.9,
+      67.32,
+      26.66
      ],
      "kind": "text",
      "geom": "rect",
@@ -21420,7 +20688,7 @@
         "runs": [
          {
           "t": "36%",
-          "sz": 14.67,
+          "sz": 13.33,
           "b": false,
           "i": false,
           "u": false,
@@ -21451,14 +20719,13 @@
      "name": "made_rec_paym_year",
      "nameIndex": 1,
      "groupPath": [
-      "digital",
       "metrics_18"
      ],
      "group": "metrics_18",
      "box": [
-      780.45,
-      771.74,
-      64.33,
+      746.37,
+      810.48,
+      55.32,
       17.77
      ],
      "kind": "text",
@@ -21511,15 +20778,14 @@
      "name": "TextBox 165",
      "nameIndex": 1,
      "groupPath": [
-      "digital",
       "metrics_18"
      ],
      "group": "metrics_18",
      "box": [
-      831.64,
-      768.28,
-      92.72,
-      25.85
+      790.4,
+      807.49,
+      79.74,
+      22.62
      ],
      "kind": "text",
      "geom": "rect",
@@ -21530,7 +20796,7 @@
         "runs": [
          {
           "t": "среднее по Африке ниже Сахары в 2024 г.",
-          "sz": 6.67,
+          "sz": 5.33,
           "b": false,
           "i": false,
           "u": false,
@@ -21562,15 +20828,14 @@
      "name": "price_mob_internet",
      "nameIndex": 1,
      "groupPath": [
-      "digital",
       "metrics_17"
      ],
      "group": "metrics_17",
      "box": [
-      777.86,
-      685.45,
-      67.95,
-      29.08
+      742.8,
+      669.79,
+      62.93,
+      27.47
      ],
      "kind": "text",
      "geom": "rect",
@@ -21581,7 +20846,7 @@
         "runs": [
          {
           "t": "1,1",
-          "sz": 16.0,
+          "sz": 14.67,
           "b": false,
           "i": false,
           "u": false,
@@ -21612,15 +20877,14 @@
      "name": "TextBox 132",
      "nameIndex": 1,
      "groupPath": [
-      "digital",
       "metrics_17"
      ],
      "group": "metrics_17",
      "box": [
-      777.7,
-      657.06,
-      151.01,
-      35.54
+      742.65,
+      642.99,
+      139.84,
+      32.31
      ],
      "kind": "text",
      "geom": "rect",
@@ -21631,7 +20895,7 @@
         "runs": [
          {
           "t": "Цена 1 ГБ моб. данных, ",
-          "sz": 10.67,
+          "sz": 9.33,
           "b": true,
           "i": false,
           "u": false,
@@ -21651,7 +20915,7 @@
         "runs": [
          {
           "t": "долл. США",
-          "sz": 10.67,
+          "sz": 9.33,
           "b": true,
           "i": false,
           "u": false,
@@ -21683,15 +20947,14 @@
      "name": "price_mob_internet_rank",
      "nameIndex": 1,
      "groupPath": [
-      "digital",
       "metrics_17"
      ],
      "group": "metrics_17",
      "box": [
-      830.57,
-      687.95,
-      78.27,
-      27.47
+      791.6,
+      672.29,
+      72.49,
+      25.85
      ],
      "kind": "text",
      "geom": "rect",
@@ -21702,7 +20965,7 @@
         "runs": [
          {
           "t": "3",
-          "sz": 14.67,
+          "sz": 13.33,
           "b": false,
           "i": false,
           "u": false,
@@ -21712,7 +20975,7 @@
          },
          {
           "t": "0",
-          "sz": 14.67,
+          "sz": 13.33,
           "b": false,
           "i": false,
           "u": false,
@@ -21722,7 +20985,7 @@
          },
          {
           "t": "/54",
-          "sz": 14.67,
+          "sz": 13.33,
           "b": false,
           "i": false,
           "u": false,
@@ -21753,14 +21016,13 @@
      "name": "price_mob_internet_year",
      "nameIndex": 1,
      "groupPath": [
-      "digital",
       "metrics_17"
      ],
      "group": "metrics_17",
      "box": [
-      779.67,
-      706.83,
-      64.33,
+      744.47,
+      692.77,
+      59.57,
       17.77
      ],
      "kind": "text",
@@ -21813,15 +21075,14 @@
      "name": "ind_internet",
      "nameIndex": 1,
      "groupPath": [
-      "digital",
       "metrics_16"
      ],
      "group": "metrics_16",
      "box": [
-      777.89,
-      622.28,
-      82.37,
-      29.08
+      744.85,
+      607.77,
+      72.83,
+      27.47
      ],
      "kind": "text",
      "geom": "rect",
@@ -21832,7 +21093,7 @@
         "runs": [
          {
           "t": "19%",
-          "sz": 16.0,
+          "sz": 14.67,
           "b": false,
           "i": false,
           "u": false,
@@ -21863,15 +21124,14 @@
      "name": "TextBox 3587",
      "nameIndex": 1,
      "groupPath": [
-      "digital",
       "metrics_16"
      ],
      "group": "metrics_16",
      "box": [
-      777.7,
-      596.01,
-      158.18,
-      35.54
+      744.68,
+      580.66,
+      139.3,
+      32.31
      ],
      "kind": "text",
      "geom": "rect",
@@ -21882,7 +21142,7 @@
         "runs": [
          {
           "t": "Пользователи Интернета, % населения",
-          "sz": 10.67,
+          "sz": 9.33,
           "b": true,
           "i": false,
           "u": false,
@@ -21914,15 +21174,14 @@
      "name": "ind_internet_rank",
      "nameIndex": 1,
      "groupPath": [
-      "digital",
       "metrics_16"
      ],
      "group": "metrics_16",
      "box": [
-      831.13,
-      624.69,
-      94.89,
-      27.47
+      791.92,
+      609.53,
+      83.89,
+      26.66
      ],
      "kind": "text",
      "geom": "rect",
@@ -21933,7 +21192,7 @@
         "runs": [
          {
           "t": "44/54",
-          "sz": 14.67,
+          "sz": 13.33,
           "b": false,
           "i": false,
           "u": false,
@@ -21964,14 +21223,13 @@
      "name": "ind_internet_year",
      "nameIndex": 1,
      "groupPath": [
-      "digital",
       "metrics_16"
      ],
      "group": "metrics_16",
      "box": [
-      780.09,
-      642.38,
-      77.98,
+      746.8,
+      628.61,
+      68.94,
       17.77
      ],
      "kind": "text",
@@ -22040,262 +21298,11 @@
      }
     },
     {
-     "id": "p2-Прямоугольник 3635",
-     "name": "Прямоугольник 3635",
-     "nameIndex": 1,
-     "groupPath": [
-      "digital",
-      "digital_map"
-     ],
-     "group": "digital_map",
-     "box": [
-      540.25,
-      614.69,
-      236.88,
-      186.39
-     ],
-     "line": {
-      "color": "#000000",
-      "w": 1.0,
-      "dash": null
-     },
-     "kind": "shape",
-     "geom": "rect",
-     "structural": true
-    },
-    {
-     "id": "p2-TextBox 61",
-     "name": "TextBox 61",
-     "nameIndex": 1,
-     "groupPath": [
-      "digital",
-      "digital_map"
-     ],
-     "group": "digital_map",
-     "box": [
-      530.1,
-      597.03,
-      234.41,
-      21.0
-     ],
-     "kind": "text",
-     "geom": "rect",
-     "text": {
-      "paragraphs": [
-       {
-        "align": "left",
-        "runs": [
-         {
-          "t": "Международные оптоволоконные кабели",
-          "sz": 9.33,
-          "b": false,
-          "i": false,
-          "u": false,
-          "color": "#000000",
-          "font": "Arial",
-          "spc": null
-         }
-        ],
-        "lineSpacing": null,
-        "spaceBefore": 0,
-        "spaceAfter": 0,
-        "bullet": null,
-        "marginLeft": 0
-       }
-      ],
-      "anchor": "flex-start",
-      "pad": [
-       9.6,
-       4.8,
-       9.6,
-       4.8
-      ],
-      "wrap": true
-     },
-     "structural": true
-    },
-    {
-     "id": "p2-digit_map",
-     "name": "digit_map",
-     "nameIndex": 1,
-     "groupPath": [
-      "digital",
-      "digital_map"
-     ],
-     "group": "digital_map",
-     "box": [
-      540.87,
-      614.92,
-      236.27,
-      167.08
-     ],
-     "kind": "image",
-     "image": {
-      "src": "image15.png"
-     }
-    },
-    {
-     "id": "p2-Прямая соединительная линия 3637",
-     "name": "Прямая соединительная линия 3637",
-     "nameIndex": 1,
-     "groupPath": [
-      "digital",
-      "digital_map"
-     ],
-     "group": "digital_map",
-     "box": [
-      544.95,
-      792.54,
-      11.34,
-      0.0
-     ],
-     "line": {
-      "color": "#D8A5A3",
-      "w": 4.0,
-      "dash": null
-     },
-     "kind": "line",
-     "flipH": false,
-     "flipV": false,
-     "structural": true
-    },
-    {
-     "id": "p2-TextBox 68",
-     "name": "TextBox 68",
-     "nameIndex": 1,
-     "groupPath": [
-      "digital",
-      "digital_map"
-     ],
-     "group": "digital_map",
-     "box": [
-      549.77,
-      781.36,
-      127.33,
-      21.0
-     ],
-     "kind": "text",
-     "geom": "rect",
-     "text": {
-      "paragraphs": [
-       {
-        "align": "left",
-        "runs": [
-         {
-          "t": "оптоволоконные кабели",
-          "sz": 9.33,
-          "b": false,
-          "i": false,
-          "u": false,
-          "color": "#000000",
-          "font": "Arial",
-          "spc": null
-         }
-        ],
-        "lineSpacing": null,
-        "spaceBefore": 0,
-        "spaceAfter": 0,
-        "bullet": null,
-        "marginLeft": 0
-       }
-      ],
-      "anchor": "flex-start",
-      "pad": [
-       9.6,
-       4.8,
-       9.6,
-       4.8
-      ],
-      "wrap": true
-     },
-     "structural": true
-    },
-    {
-     "id": "p2-Овал 110",
-     "name": "Овал 110",
-     "nameIndex": 1,
-     "groupPath": [
-      "digital",
-      "digital_map"
-     ],
-     "group": "digital_map",
-     "box": [
-      675.04,
-      787.9,
-      7.56,
-      7.56
-     ],
-     "fill": "#000000",
-     "line": {
-      "color": "#000000",
-      "w": 0.67,
-      "dash": null
-     },
-     "kind": "shape",
-     "geom": "ellipse",
-     "structural": true
-    },
-    {
-     "id": "p2-TextBox 112",
-     "name": "TextBox 112",
-     "nameIndex": 1,
-     "groupPath": [
-      "digital",
-      "digital_map"
-     ],
-     "group": "digital_map",
-     "box": [
-      676.02,
-      780.2,
-      92.65,
-      21.0
-     ],
-     "kind": "text",
-     "geom": "rect",
-     "text": {
-      "paragraphs": [
-       {
-        "align": "left",
-        "runs": [
-         {
-          "t": "крупные города",
-          "sz": 9.33,
-          "b": false,
-          "i": false,
-          "u": false,
-          "color": "#000000",
-          "font": "Arial",
-          "spc": null
-         }
-        ],
-        "lineSpacing": null,
-        "spaceBefore": 0,
-        "spaceAfter": 0,
-        "bullet": null,
-        "marginLeft": 0
-       }
-      ],
-      "anchor": "flex-start",
-      "pad": [
-       9.6,
-       4.8,
-       9.6,
-       4.8
-      ],
-      "wrap": true
-     },
-     "structural": true
-    },
-    {
      "id": "p2-digital_title",
      "name": "digital_title",
      "nameIndex": 1,
-     "groupPath": [
-      "digital"
-     ],
-     "group": "digital",
      "box": [
-      538.8,
+      508.84,
       575.63,
       160.03,
       25.85
@@ -22409,6 +21416,26 @@
         "runs": [
          {
           "t": "Въездные туристические прибытия, доля в %",
+          "sz": 9.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": ", 2025 ",
+          "sz": 9.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "г.",
           "sz": 9.33,
           "b": false,
           "i": false,
@@ -23557,7 +22584,7 @@
      ],
      "kind": "image",
      "image": {
-      "src": "image16.png"
+      "src": "image15.png"
      },
      "structural": true
     },
@@ -23925,7 +22952,7 @@
      ],
      "kind": "image",
      "image": {
-      "src": "image16.png"
+      "src": "image15.png"
      },
      "structural": true
     },
@@ -24134,7 +23161,7 @@
      ],
      "kind": "image",
      "image": {
-      "src": "image16.png"
+      "src": "image15.png"
      },
      "structural": true
     },
@@ -24402,7 +23429,7 @@
      ],
      "kind": "image",
      "image": {
-      "svg": "image17.svg"
+      "svg": "image16.svg"
      },
      "structural": true
     },
@@ -24700,7 +23727,7 @@
      ],
      "kind": "image",
      "image": {
-      "svg": "image17.svg"
+      "svg": "image16.svg"
      },
      "structural": true
     },
@@ -25158,7 +24185,7 @@
      ],
      "kind": "image",
      "image": {
-      "svg": "image17.svg"
+      "svg": "image16.svg"
      },
      "structural": true
     },
@@ -26503,7 +25530,7 @@
      },
      "kind": "image",
      "image": {
-      "src": "image18.png",
+      "src": "image17.png",
       "crop": {
        "l": 0.33487,
        "t": 0.17248,
@@ -26896,7 +25923,7 @@
      ],
      "kind": "image",
      "image": {
-      "src": "image16.png"
+      "src": "image15.png"
      },
      "structural": true
     },
@@ -26990,7 +26017,7 @@
      ],
      "kind": "image",
      "image": {
-      "src": "image19.png"
+      "src": "image18.png"
      },
      "structural": true
     },
@@ -27387,7 +26414,7 @@
      ],
      "kind": "image",
      "image": {
-      "svg": "image20.svg"
+      "svg": "image19.svg"
      },
      "structural": true
     },
@@ -27486,7 +26513,7 @@
      ],
      "kind": "image",
      "image": {
-      "svg": "image20.svg"
+      "svg": "image19.svg"
      },
      "structural": true
     },
@@ -27566,7 +26593,7 @@
      ],
      "kind": "image",
      "image": {
-      "svg": "image20.svg"
+      "svg": "image19.svg"
      },
      "structural": true
     },
@@ -30610,6 +29637,2443 @@
        "color": null
       }
      }
+    },
+    {
+     "id": "p2-mode_IPS_ru",
+     "name": "mode_IPS_ru",
+     "nameIndex": 1,
+     "groupPath": [
+      "metrics"
+     ],
+     "group": "metrics",
+     "box": [
+      873.98,
+      792.98,
+      87.65,
+      21.0
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Межсекторная",
+          "sz": 9.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     },
+     "structural": true
+    },
+    {
+     "id": "p2-TextBox 3518",
+     "name": "TextBox 3518",
+     "nameIndex": 1,
+     "groupPath": [
+      "metrics"
+     ],
+     "group": "metrics",
+     "box": [
+      873.8,
+      763.57,
+      123.28,
+      32.31
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Система мгновенных платежей",
+          "sz": 9.33,
+          "b": true,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     },
+     "structural": true
+    },
+    {
+     "id": "p2-mode_IPS_ru_year",
+     "name": "mode_IPS_ru_year",
+     "nameIndex": 1,
+     "groupPath": [
+      "metrics"
+     ],
+     "group": "metrics",
+     "box": [
+      874.21,
+      810.89,
+      51.74,
+      17.77
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "202",
+          "sz": 6.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "6 г.",
+          "sz": 6.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     }
+    },
+    {
+     "id": "p2-status_id",
+     "name": "status_id",
+     "nameIndex": 1,
+     "groupPath": [
+      "metrics"
+     ],
+     "group": "metrics",
+     "box": [
+      1005.49,
+      725.94,
+      94.67,
+      32.31
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "План/",
+          "sz": 9.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       },
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Пилот",
+          "sz": 9.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     },
+     "structural": true
+    },
+    {
+     "id": "p2-TextBox 3716",
+     "name": "TextBox 3716",
+     "nameIndex": 1,
+     "groupPath": [
+      "metrics"
+     ],
+     "group": "metrics",
+     "box": [
+      1005.62,
+      705.03,
+      94.5,
+      22.62
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Цифровой ",
+          "sz": 10.67,
+          "b": true,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "ID",
+          "sz": 10.67,
+          "b": true,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     },
+     "structural": true
+    },
+    {
+     "id": "p2-status_id_year",
+     "name": "status_id_year",
+     "nameIndex": 1,
+     "groupPath": [
+      "metrics"
+     ],
+     "group": "metrics",
+     "box": [
+      1006.86,
+      751.96,
+      87.74,
+      17.77
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "на ",
+          "sz": 6.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "202",
+          "sz": 6.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "6 г.",
+          "sz": 6.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     }
+    },
+    {
+     "id": "p2-status_dpi",
+     "name": "status_dpi",
+     "nameIndex": 1,
+     "groupPath": [
+      "metrics"
+     ],
+     "group": "metrics",
+     "box": [
+      1006.25,
+      669.57,
+      86.81,
+      21.0
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Введена",
+          "sz": 9.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     },
+     "structural": true
+    },
+    {
+     "id": "p2-TextBox 3725",
+     "name": "TextBox 3725",
+     "nameIndex": 1,
+     "groupPath": [
+      "metrics"
+     ],
+     "group": "metrics",
+     "box": [
+      1006.13,
+      640.16,
+      78.9,
+      32.31
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Платформа ",
+          "sz": 9.33,
+          "b": true,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       },
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "госуслуг",
+          "sz": 9.33,
+          "b": true,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     },
+     "structural": true
+    },
+    {
+     "id": "p2-status_dpi_year",
+     "name": "status_dpi_year",
+     "nameIndex": 1,
+     "groupPath": [
+      "metrics"
+     ],
+     "group": "metrics",
+     "box": [
+      1005.96,
+      685.41,
+      50.75,
+      17.77
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "на ",
+          "sz": 6.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "202",
+          "sz": 6.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "6 г.",
+          "sz": 6.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     }
+    },
+    {
+     "id": "p2-Прямоугольник 3635",
+     "name": "Прямоугольник 3635",
+     "nameIndex": 1,
+     "groupPath": [
+      "digital_map"
+     ],
+     "group": "digital_map",
+     "box": [
+      510.71,
+      614.69,
+      236.88,
+      186.39
+     ],
+     "line": {
+      "color": "#000000",
+      "w": 1.0,
+      "dash": null
+     },
+     "kind": "shape",
+     "geom": "rect",
+     "structural": true
+    },
+    {
+     "id": "p2-TextBox 3713",
+     "name": "TextBox 3713",
+     "nameIndex": 1,
+     "groupPath": [
+      "digital_map"
+     ],
+     "group": "digital_map",
+     "box": [
+      500.56,
+      597.03,
+      234.41,
+      21.0
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Международные оптоволоконные кабели",
+          "sz": 9.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     },
+     "structural": true
+    },
+    {
+     "id": "p2-digit_map",
+     "name": "digit_map",
+     "nameIndex": 1,
+     "groupPath": [
+      "digital_map"
+     ],
+     "group": "digital_map",
+     "box": [
+      511.32,
+      614.92,
+      236.27,
+      167.08
+     ],
+     "kind": "image",
+     "image": {
+      "src": "image20.png"
+     }
+    },
+    {
+     "id": "p2-Прямая соединительная линия 3637",
+     "name": "Прямая соединительная линия 3637",
+     "nameIndex": 1,
+     "groupPath": [
+      "digital_map"
+     ],
+     "group": "digital_map",
+     "box": [
+      515.4,
+      792.54,
+      11.34,
+      0.0
+     ],
+     "line": {
+      "color": "#D8A5A3",
+      "w": 4.0,
+      "dash": null
+     },
+     "kind": "line",
+     "flipH": false,
+     "flipV": false,
+     "structural": true
+    },
+    {
+     "id": "p2-TextBox 3728",
+     "name": "TextBox 3728",
+     "nameIndex": 1,
+     "groupPath": [
+      "digital_map"
+     ],
+     "group": "digital_map",
+     "box": [
+      520.22,
+      781.36,
+      127.33,
+      21.0
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "оптоволоконные кабели",
+          "sz": 9.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     },
+     "structural": true
+    },
+    {
+     "id": "p2-Овал 110",
+     "name": "Овал 110",
+     "nameIndex": 1,
+     "groupPath": [
+      "digital_map"
+     ],
+     "group": "digital_map",
+     "box": [
+      645.5,
+      787.9,
+      7.56,
+      7.56
+     ],
+     "fill": "#000000",
+     "line": {
+      "color": "#000000",
+      "w": 0.67,
+      "dash": null
+     },
+     "kind": "shape",
+     "geom": "ellipse",
+     "structural": true
+    },
+    {
+     "id": "p2-TextBox 3722",
+     "name": "TextBox 3722",
+     "nameIndex": 1,
+     "groupPath": [
+      "digital_map"
+     ],
+     "group": "digital_map",
+     "box": [
+      646.48,
+      780.2,
+      92.65,
+      21.0
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "крупные города",
+          "sz": 9.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     },
+     "structural": true
+    },
+    {
+     "id": "p2-datacenters",
+     "name": "datacenters",
+     "nameIndex": 1,
+     "groupPath": [
+      "metrics"
+     ],
+     "group": "metrics",
+     "box": [
+      1006.17,
+      605.39,
+      94.67,
+      27.47
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "1",
+          "sz": 14.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     }
+    },
+    {
+     "id": "p2-TextBox 3734",
+     "name": "TextBox 3734",
+     "nameIndex": 1,
+     "groupPath": [
+      "metrics"
+     ],
+     "group": "metrics",
+     "box": [
+      1006.3,
+      580.64,
+      94.5,
+      32.31
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Количество",
+          "sz": 9.33,
+          "b": true,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       },
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "ЦОДов",
+          "sz": 9.33,
+          "b": true,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     },
+     "structural": true
+    },
+    {
+     "id": "p2-tourism_alt_title_djibouti",
+     "name": "tourism_alt_title_djibouti",
+     "nameIndex": 1,
+     "groupPath": [
+      "tourism_alt_djibouti"
+     ],
+     "group": "tourism_alt_djibouti",
+     "box": [
+      -1076.83,
+      569.08,
+      69.33,
+      25.85
+     ],
+     "fill": "#FFFFFF",
+     "kind": "shape",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Туризм",
+          "sz": 13.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#404040",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     },
+     "structural": true
+    },
+    {
+     "id": "p2-inbound_arrivals_chart_alt_djibouti",
+     "name": "inbound_arrivals_chart_alt_djibouti",
+     "nameIndex": 1,
+     "groupPath": [
+      "tourism_alt_djibouti"
+     ],
+     "group": "tourism_alt_djibouti",
+     "box": [
+      -1083.27,
+      629.79,
+      302.67,
+      179.32
+     ],
+     "kind": "chart",
+     "chart": {
+      "kind": "doughnut",
+      "plot": {
+       "x": 0.05239355050638369,
+       "y": 0.051878609755597764,
+       "w": 0.5306948927177566,
+       "h": 0.8843173242716221
+      },
+      "barDir": null,
+      "grouping": null,
+      "holeSize": 60,
+      "gapWidth": null,
+      "overlap": null,
+      "categories": [
+       "Франция",
+       "Остальные страны Европы",
+       "США",
+       "Прочие"
+      ],
+      "categoriesOuter": null,
+      "series": [
+       {
+        "name": "",
+        "format": "0%",
+        "values": [
+         0.38,
+         0.29,
+         0.08,
+         0.2500000000000001
+        ],
+        "color": null,
+        "points": {
+         "0": "#112C3F",
+         "1": "#4190CB",
+         "2": "#80B5DC",
+         "3": "#D9D9D9",
+         "4": "#B3C5CE",
+         "5": "#D9D9D9B8"
+        },
+        "labels": {
+         "showVal": true,
+         "showCat": false,
+         "showPercent": false,
+         "showSer": false,
+         "position": null,
+         "numFmt": null,
+         "font": {
+          "sz": 12.0,
+          "b": true,
+          "color": "#000000"
+         },
+         "points": {
+          "0": {
+           "dx": 0.061674158562249795,
+           "dy": -0.1858850323030131
+          },
+          "1": {
+           "dx": -0.09251123784337471,
+           "dy": 0.1040956180896872
+          },
+          "2": {
+           "dx": -0.0792953467228926,
+           "dy": 0.052047809044843664
+          },
+          "3": {
+           "dx": -0.0837006437630533,
+           "dy": -0.09666021679756681
+          }
+         }
+        },
+        "kind": "doughnut"
+       }
+      ],
+      "legend": {
+       "pos": "r",
+       "font": {
+        "sz": 9.33,
+        "b": false,
+        "color": "#595959"
+       },
+       "box": {
+        "x": 0.6638487796806888,
+        "y": 0.08962527333881719,
+        "w": 0.2919612347735417,
+        "h": 0.8501028954155191
+       }
+      },
+      "shapes": null,
+      "labels": {
+       "showVal": true,
+       "showCat": false,
+       "showPercent": false,
+       "showSer": false,
+       "position": null,
+       "numFmt": null,
+       "font": null,
+       "points": {}
+      },
+      "axis": {},
+      "axis2": null,
+      "font": {
+       "sz": null,
+       "b": false,
+       "color": null
+      }
+     }
+    },
+    {
+     "id": "p2-tourism_note_alt_djibouti",
+     "name": "tourism_note_alt_djibouti",
+     "nameIndex": 1,
+     "groupPath": [
+      "tourism_alt_djibouti"
+     ],
+     "group": "tourism_alt_djibouti",
+     "box": [
+      -1083.27,
+      813.79,
+      154.73,
+      19.39
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Источник:",
+          "sz": 8.0,
+          "b": false,
+          "i": true,
+          "u": false,
+          "color": "#595959",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": " Oxford Business Group",
+          "sz": 8.0,
+          "b": false,
+          "i": true,
+          "u": false,
+          "color": "#595959",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     },
+     "structural": true
+    },
+    {
+     "id": "p2-total_visitors_mln_alt_djibouti",
+     "name": "total_visitors_mln_alt_djibouti",
+     "nameIndex": 1,
+     "groupPath": [
+      "tourism_alt_djibouti"
+     ],
+     "group": "tourism_alt_djibouti",
+     "box": [
+      -1044.52,
+      692.77,
+      107.95,
+      53.32
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "center",
+        "runs": [
+         {
+          "t": "Всего ",
+          "sz": 12.0,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       },
+       {
+        "align": "center",
+        "runs": [
+         {
+          "t": "114",
+          "sz": 12.0,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": " ",
+          "sz": 12.0,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       },
+       {
+        "align": "center",
+        "runs": [
+         {
+          "t": "тыс. чел.",
+          "sz": 12.0,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     }
+    },
+    {
+     "id": "p2-tourism_info_alt_djibouti",
+     "name": "tourism_info_alt_djibouti",
+     "nameIndex": 1,
+     "groupPath": [
+      "tourism_alt_djibouti"
+     ],
+     "group": "tourism_alt_djibouti",
+     "box": [
+      -1085.29,
+      613.19,
+      282.06,
+      21.0
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Число иностранных гостей гостиниц, доля в %",
+          "sz": 9.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": ", 2025 ",
+          "sz": 9.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "г.",
+          "sz": 9.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     }
+    },
+    {
+     "id": "p2-TextBox 3744",
+     "name": "TextBox 3744",
+     "nameIndex": 1,
+     "groupPath": [
+      "tourism_alt_djibouti"
+     ],
+     "group": "tourism_alt_djibouti",
+     "box": [
+      -732.99,
+      683.99,
+      68.45,
+      25.85
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "среднее по Африке ",
+          "sz": 6.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#4D6977",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     },
+     "structural": true
+    },
+    {
+     "id": "p2-tour_dir_gdp_alt_djibouti",
+     "name": "tour_dir_gdp_alt_djibouti",
+     "nameIndex": 1,
+     "groupPath": [
+      "tourism_alt_djibouti"
+     ],
+     "group": "tourism_alt_djibouti",
+     "box": [
+      -784.02,
+      663.48,
+      82.37,
+      29.08
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "2,5",
+          "sz": 16.0,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "%",
+          "sz": 16.0,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     }
+    },
+    {
+     "id": "p2-TextBox 3738",
+     "name": "TextBox 3738",
+     "nameIndex": 1,
+     "groupPath": [
+      "tourism_alt_djibouti"
+     ],
+     "group": "tourism_alt_djibouti",
+     "box": [
+      -784.22,
+      630.91,
+      146.46,
+      35.54
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Прямой вклад туризма в ВВП, % ВВП",
+          "sz": 10.67,
+          "b": true,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     },
+     "structural": true
+    },
+    {
+     "id": "p2-TextBox 3742",
+     "name": "TextBox 3742",
+     "nameIndex": 1,
+     "groupPath": [
+      "tourism_alt_djibouti"
+     ],
+     "group": "tourism_alt_djibouti",
+     "box": [
+      -730.79,
+      666.71,
+      94.89,
+      25.85
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "3%",
+          "sz": 13.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#4D6977",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     }
+    },
+    {
+     "id": "p2-TextBox 3746",
+     "name": "TextBox 3746",
+     "nameIndex": 1,
+     "groupPath": [
+      "tourism_alt_djibouti"
+     ],
+     "group": "tourism_alt_djibouti",
+     "box": [
+      -783.39,
+      685.8,
+      77.98,
+      17.77
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "2023 ",
+          "sz": 6.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "г.",
+          "sz": 6.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     }
+    },
+    {
+     "id": "p2-tour_dir_empl_alt_djibouti",
+     "name": "tour_dir_empl_alt_djibouti",
+     "nameIndex": 1,
+     "groupPath": [
+      "tourism_alt_djibouti"
+     ],
+     "group": "tourism_alt_djibouti",
+     "box": [
+      -783.2,
+      762.53,
+      82.37,
+      29.08
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "5,4%",
+          "sz": 16.0,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     }
+    },
+    {
+     "id": "p2-TextBox 3754",
+     "name": "TextBox 3754",
+     "nameIndex": 1,
+     "groupPath": [
+      "tourism_alt_djibouti"
+     ],
+     "group": "tourism_alt_djibouti",
+     "box": [
+      -783.39,
+      717.71,
+      146.46,
+      48.47
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Прямой вклад туризма в занятость, % общей занятости",
+          "sz": 10.67,
+          "b": true,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     }
+    },
+    {
+     "id": "p2-TextBox 3756",
+     "name": "TextBox 3756",
+     "nameIndex": 1,
+     "groupPath": [
+      "tourism_alt_djibouti"
+     ],
+     "group": "tourism_alt_djibouti",
+     "box": [
+      -727.52,
+      764.15,
+      94.89,
+      25.85
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "2,6%",
+          "sz": 13.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#4D6977",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     }
+    },
+    {
+     "id": "p2-TextBox 3758",
+     "name": "TextBox 3758",
+     "nameIndex": 1,
+     "groupPath": [
+      "tourism_alt_djibouti"
+     ],
+     "group": "tourism_alt_djibouti",
+     "box": [
+      -729.72,
+      781.42,
+      68.45,
+      25.85
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "среднее по Африке ",
+          "sz": 6.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#4D6977",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     },
+     "structural": true
+    },
+    {
+     "id": "p2-TextBox 3760",
+     "name": "TextBox 3760",
+     "nameIndex": 1,
+     "groupPath": [
+      "tourism_alt_djibouti"
+     ],
+     "group": "tourism_alt_djibouti",
+     "box": [
+      -781.83,
+      791.36,
+      77.98,
+      17.77
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "2017-18",
+          "sz": 6.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": " ",
+          "sz": 6.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "г.",
+          "sz": 6.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     }
+    },
+    {
+     "id": "p2-inbound_arrivals_title_alt_djibouti",
+     "name": "inbound_arrivals_title_alt_djibouti",
+     "nameIndex": 1,
+     "groupPath": [
+      "tourism_alt_djibouti"
+     ],
+     "group": "tourism_alt_djibouti",
+     "box": [
+      -1085.29,
+      595.5,
+      287.24,
+      25.85
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Больше всего поездок из Франции ",
+          "sz": 13.33,
+          "b": true,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     },
+     "structural": true
+    },
+    {
+     "id": "p2-Chart 61",
+     "name": "Chart 61",
+     "nameIndex": 1,
+     "groupPath": [
+      "tourism_alt_mauritania"
+     ],
+     "group": "tourism_alt_mauritania",
+     "box": [
+      -1646.4,
+      630.04,
+      231.39,
+      171.01
+     ],
+     "kind": "chart",
+     "chart": {
+      "kind": "line",
+      "plot": null,
+      "barDir": null,
+      "grouping": "standard",
+      "holeSize": null,
+      "gapWidth": null,
+      "overlap": null,
+      "categories": [
+       "2018",
+       "2019",
+       "2020",
+       "2021",
+       "2022",
+       "2023"
+      ],
+      "categoriesOuter": null,
+      "series": [
+       {
+        "name": "Количество иностранных туристов (тыс. чел.)",
+        "format": "General",
+        "values": [
+         null,
+         null,
+         null,
+         null,
+         4.5,
+         5.2
+        ],
+        "color": "#4190CB",
+        "points": {},
+        "labels": {
+         "showVal": true,
+         "showCat": false,
+         "showPercent": false,
+         "showSer": false,
+         "position": "t",
+         "numFmt": null,
+         "font": {
+          "sz": 12.0,
+          "b": true,
+          "color": "#4190CB"
+         },
+         "points": {}
+        },
+        "kind": "line"
+       },
+       {
+        "name": "",
+        "format": "General",
+        "values": [
+         4.0,
+         null,
+         null,
+         null,
+         4.5
+        ],
+        "color": "#4190CB",
+        "points": {},
+        "labels": {
+         "showVal": true,
+         "showCat": false,
+         "showPercent": false,
+         "showSer": false,
+         "position": "t",
+         "numFmt": null,
+         "font": {
+          "sz": 12.0,
+          "b": true,
+          "color": "#4190CB"
+         },
+         "points": {}
+        },
+        "kind": "line"
+       }
+      ],
+      "legend": null,
+      "shapes": null,
+      "labels": {
+       "showVal": false,
+       "showCat": false,
+       "showPercent": false,
+       "showSer": false,
+       "position": null,
+       "numFmt": null,
+       "font": null,
+       "points": {}
+      },
+      "axis": {
+       "valVisible": true,
+       "valGrid": false,
+       "valFormat": "General",
+       "valFont": {
+        "sz": 9.33,
+        "b": false,
+        "color": "#595959"
+       },
+       "valLine": {
+        "color": "#BFBFBF",
+        "w": 1.0,
+        "dash": null
+       },
+       "valTick": "out",
+       "catVisible": true,
+       "catFont": {
+        "sz": 9.33,
+        "b": false,
+        "color": "#595959"
+       },
+       "catLine": {
+        "color": "#BFBFBF",
+        "w": 1.0,
+        "dash": null
+       },
+       "catTick": "none"
+      },
+      "axis2": null,
+      "font": {
+       "sz": null,
+       "b": false,
+       "color": null
+      }
+     }
+    },
+    {
+     "id": "p2-tourism_alt_title_mauritania",
+     "name": "tourism_alt_title_mauritania",
+     "nameIndex": 1,
+     "groupPath": [
+      "tourism_alt_mauritania"
+     ],
+     "group": "tourism_alt_mauritania",
+     "box": [
+      -1646.4,
+      571.43,
+      69.33,
+      25.85
+     ],
+     "fill": "#FFFFFF",
+     "kind": "shape",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Туризм",
+          "sz": 13.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#404040",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     },
+     "structural": true
+    },
+    {
+     "id": "p2-inbound_arrivals_title_alt_mauritania",
+     "name": "inbound_arrivals_title_alt_mauritania",
+     "nameIndex": 1,
+     "groupPath": [
+      "tourism_alt_mauritania"
+     ],
+     "group": "tourism_alt_mauritania",
+     "box": [
+      -1654.81,
+      597.28,
+      287.24,
+      25.85
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Международный турпоток ограничен",
+          "sz": 13.33,
+          "b": true,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     },
+     "structural": true
+    },
+    {
+     "id": "p2-tourism_info_alt_mauritania",
+     "name": "tourism_info_alt_mauritania",
+     "nameIndex": 1,
+     "groupPath": [
+      "tourism_alt_mauritania"
+     ],
+     "group": "tourism_alt_mauritania",
+     "box": [
+      -1654.81,
+      616.08,
+      282.06,
+      21.0
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Количество туристов в Мавританию, тыс. чел",
+          "sz": 9.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     }
+    },
+    {
+     "id": "p2-tourism_note_alt_mauritania",
+     "name": "tourism_note_alt_mauritania",
+     "nameIndex": 1,
+     "groupPath": [
+      "tourism_alt_mauritania"
+     ],
+     "group": "tourism_alt_mauritania",
+     "box": [
+      -1654.97,
+      792.6,
+      220.11,
+      19.39
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Источник:",
+          "sz": 8.0,
+          "b": false,
+          "i": true,
+          "u": false,
+          "color": "#595959",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": " ",
+          "sz": 8.0,
+          "b": false,
+          "i": true,
+          "u": false,
+          "color": "#595959",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "Министерство экономики Мавритании",
+          "sz": 8.0,
+          "b": false,
+          "i": true,
+          "u": false,
+          "color": "#595959",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     }
+    },
+    {
+     "id": "p2-tourism_alt_info_mauritania",
+     "name": "tourism_alt_info_mauritania",
+     "nameIndex": 1,
+     "groupPath": [
+      "tourism_alt_mauritania"
+     ],
+     "group": "tourism_alt_mauritania",
+     "box": [
+      -1426.29,
+      623.13,
+      222.29,
+      179.33
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Власти ",
+          "sz": 9.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "проводят",
+          "sz": 9.33,
+          "b": false,
+          "i": false,
+          "u": true,
+          "color": "#AD1B66",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": " реформу отрасли",
+          "sz": 9.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": ".",
+          "sz": 9.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": " В 2024 г. была подготовлена стратегия развития туризма и проект нового закона, а в 2025 г. запущена национальная система классификации гостиниц",
+          "sz": 9.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": "▪",
+        "marginLeft": 18.0
+       },
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Сектор ",
+          "sz": 9.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "сдерживают",
+          "sz": 9.33,
+          "b": false,
+          "i": false,
+          "u": true,
+          "color": "#AD1B66",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": " слабая транспортная связанность тур. объектов, недостаток инфраструктуры и низкое качество услуг.",
+          "sz": 9.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": "▪",
+        "marginLeft": 18.0
+       },
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Главное туристическое направление страны – Адрар, откуда ",
+          "sz": 9.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "идут",
+          "sz": 9.33,
+          "b": false,
+          "i": false,
+          "u": true,
+          "color": "#AD1B66",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": " туристические маршруты. ",
+          "sz": 9.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": "▪",
+        "marginLeft": 18.0
+       },
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Зимой летают чартеры из Парижа. В сезоне 2025/26 было всего 12 таких рейсов, через них регион посетили 1 344 туриста 19 национальностей ",
+          "sz": 9.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": "▪",
+        "marginLeft": 18.0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     }
     }
    ],
    "groupParents": {
@@ -30625,15 +32089,6 @@
     "metrics_26": "edu",
     "metrics_25": "edu",
     "metrics_24": "edu",
-    "metrics_23": "digital",
-    "metrics_22": "digital",
-    "metrics_21": "digital",
-    "metrics_20": "digital",
-    "metrics_19": "digital",
-    "metrics_18": "digital",
-    "metrics_17": "digital",
-    "metrics_16": "digital",
-    "digital_map": "digital",
     "metrics_15": "tourism",
     "metrics_14": "tourism",
     "metrics_13": "rails"
@@ -85930,7 +87385,7 @@
       45.1,
       998.91,
       317.81,
-      23.72
+      22.62
      ],
      "kind": "text",
      "geom": "rect",
@@ -85940,7 +87395,7 @@
         "align": "left",
         "runs": [
          {
-          "t": "Структура добавленной стоимости, 2022",
+          "t": "Структура добавленной стоимости,в 2022 г.",
           "sz": 10.67,
           "b": false,
           "i": false,

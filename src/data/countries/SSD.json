@@ -148,16 +148,6 @@
     "2025 г."
    ]
   ],
-  "p2-d_pay_%": [
-   [
-    "—"
-   ]
-  ],
-  "p2-d_pay_%_year": [
-   [
-    ""
-   ]
-  ],
   "p2-made_rec_paym": [
    [
     "2%"
@@ -172,16 +162,6 @@
   "p2-benchmark_made_rec_paym_value": [
    [
     "36%"
-   ]
-  ],
-  "p2-d_pay_%_value": [
-   [
-    "7%"
-   ]
-  ],
-  "p2-data_centers": [
-   [
-    "В стране нет ЦОДов"
    ]
   ],
   "p1-top_1_production_name": [
@@ -919,12 +899,59 @@
     "Рамка East African Railways Master Plan предусматривает развитие интегрированной ж/д сети Восточной Африки. 5,2 тыс. км линий свяжут Кению, Уганду, ДР Конго, Руанду, Бурунди, Южный Судан и Эфиопию."
    ]
   ],
-  "p1-TextBox 11": [
+  "p2-mode_IPS_ru": [
    [
-    "Структура добавленной стоимости, 2022"
+    {
+     "t": "Нет",
+     "sz": 10.67
+    }
    ]
   ],
-  "p1-Прямоугольник 39": [
+  "p2-status_id": [
+   [
+    {
+     "t": "Нет",
+     "sz": 10.67
+    }
+   ],
+   [
+    ""
+   ]
+  ],
+  "p2-status_dpi": [
+   [
+    {
+     "t": "План/пилот",
+     "sz": 10.67
+    }
+   ]
+  ],
+  "p2-status_dpi_year": [
+   [
+    "на 2024 г."
+   ]
+  ],
+  "p2-datacenters": [
+   [
+    "0"
+   ]
+  ],
+  "p2-mode_IPS_ru_year": [
+   [
+    "2026 г."
+   ]
+  ],
+  "p2-status_id_year": [
+   [
+    "на 2024 г."
+   ]
+  ],
+  "p1-gdp_str_year": [
+   [
+    "Структура ВВП по добавленной стоимости в 2022 г."
+   ]
+  ],
+  "p1-gdp_str_source": [
    [
     "Источник: Африканский банк развития"
    ]
@@ -2512,33 +2539,26 @@
   "p1-res_star",
   "p1-top_com_10_rank",
   "p1-top_com_10_rank#3",
-  "p1-top_com_10_rank#4",
   "p1-top_com_1_rank",
   "p1-top_com_1_rank#2",
   "p1-top_com_1_rank#3",
   "p1-top_com_1_rank#5",
   "p1-top_com_2_rank",
   "p1-top_com_2_rank#3",
-  "p1-top_com_2_rank#4",
   "p1-top_com_3_rank",
   "p1-top_com_3_rank#3",
   "p1-top_com_4_rank",
   "p1-top_com_4_rank#3",
-  "p1-top_com_4_rank#4",
   "p1-top_com_5_rank",
   "p1-top_com_5_rank#3",
   "p1-top_com_6_rank",
   "p1-top_com_6_rank#3",
-  "p1-top_com_6_rank#4",
   "p1-top_com_7_rank",
   "p1-top_com_7_rank#3",
-  "p1-top_com_7_rank#4",
   "p1-top_com_8_rank",
   "p1-top_com_8_rank#3",
-  "p1-top_com_8_rank#4",
   "p1-top_com_9_rank",
   "p1-top_com_9_rank#3",
-  "p1-top_com_9_rank#4",
   "p1-top_com_alt_chad_prod",
   "p1-top_com_alt_chad_text",
   "p1-top_com_alt_eswatini_prod",
@@ -2572,6 +2592,7 @@
   "p1-top_com_text#2",
   "p1-top_com_text#3",
   "p1-top_com_text#5",
+  "p2-Chart 61",
   "p2-ExportTitle_liberia",
   "p2-ExportTitle_senegal",
   "p2-TextBox 27",
@@ -2579,6 +2600,14 @@
   "p2-TextBox 3604",
   "p2-TextBox 3626",
   "p2-TextBox 3630",
+  "p2-TextBox 3738",
+  "p2-TextBox 3742",
+  "p2-TextBox 3744",
+  "p2-TextBox 3746",
+  "p2-TextBox 3754",
+  "p2-TextBox 3756",
+  "p2-TextBox 3758",
+  "p2-TextBox 3760",
   "p2-exp_ru_chart_alt",
   "p2-exp_ru_chart_alt_liberia",
   "p2-exp_ru_chart_alt_senegal",
@@ -2587,7 +2616,10 @@
   "p2-exp_ru_title_alt_senegal",
   "p2-imp_ru_chart_alt",
   "p2-imp_ru_title_alt",
+  "p2-inbound_arrivals_chart_alt_djibouti",
+  "p2-inbound_arrivals_title_alt_djibouti",
   "p2-inbound_arrivals_title_alt_liberia",
+  "p2-inbound_arrivals_title_alt_mauritania",
   "p2-isExportTitle",
   "p2-isImportTitle",
   "p2-islands_block_1",
@@ -2611,8 +2643,18 @@
   "p2-rails_alt_niger_title",
   "p2-rails_alt_rwanda_text",
   "p2-rails_alt_rwanda_title",
+  "p2-total_visitors_mln_alt_djibouti",
+  "p2-tour_dir_empl_alt_djibouti",
+  "p2-tour_dir_gdp_alt_djibouti",
   "p2-tourism_alt_info_liberia",
+  "p2-tourism_alt_info_mauritania",
+  "p2-tourism_alt_title_djibouti",
   "p2-tourism_alt_title_liberia",
+  "p2-tourism_alt_title_mauritania",
+  "p2-tourism_info_alt_djibouti",
+  "p2-tourism_info_alt_mauritania",
+  "p2-tourism_note_alt_djibouti",
+  "p2-tourism_note_alt_mauritania",
   "p2-tourism_note_burundi",
   "p2-tourism_note_gabon",
   "p2-tr_ru_source#2",

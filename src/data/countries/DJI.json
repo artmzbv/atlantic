@@ -148,16 +148,6 @@
     "2025 г."
    ]
   ],
-  "p2-d_pay_%": [
-   [
-    "—"
-   ]
-  ],
-  "p2-d_pay_%_year": [
-   [
-    ""
-   ]
-  ],
   "p2-made_rec_paym": [
    [
     "—"
@@ -171,16 +161,6 @@
   "p2-benchmark_made_rec_paym_value": [
    [
     "36%"
-   ]
-  ],
-  "p2-d_pay_%_value": [
-   [
-    "7%"
-   ]
-  ],
-  "p2-data_centers": [
-   [
-    "В стране находится 3 ЦОДа"
    ]
   ],
   "p1-top_1_production_name": [
@@ -906,12 +886,59 @@
     ""
    ]
   ],
-  "p1-TextBox 11": [
+  "p2-mode_IPS_ru": [
    [
-    "Структура добавленной стоимости, 2022"
+    {
+     "t": "Нет",
+     "sz": 10.67
+    }
    ]
   ],
-  "p1-Прямоугольник 39": [
+  "p2-status_id": [
+   [
+    {
+     "t": "План/пилот",
+     "sz": 10.67
+    }
+   ],
+   [
+    ""
+   ]
+  ],
+  "p2-status_dpi": [
+   [
+    {
+     "t": "План/пилот",
+     "sz": 10.67
+    }
+   ]
+  ],
+  "p2-status_dpi_year": [
+   [
+    "на 2024 г."
+   ]
+  ],
+  "p2-datacenters": [
+   [
+    "3"
+   ]
+  ],
+  "p2-mode_IPS_ru_year": [
+   [
+    "2026 г."
+   ]
+  ],
+  "p2-status_id_year": [
+   [
+    "на 2024 г."
+   ]
+  ],
+  "p1-gdp_str_year": [
+   [
+    "Структура ВВП по добавленной стоимости в 2022 г."
+   ]
+  ],
+  "p1-gdp_str_source": [
    [
     "Источник: Африканский банк развития"
    ]
@@ -1111,6 +1138,95 @@
   "p1-investors_title": [
    [
     "Ключевые инвесторы - Маврикий и Китай"
+   ]
+  ],
+  "p2-tourism_alt_title_djibouti": [
+   [
+    "Туризм"
+   ]
+  ],
+  "p2-tourism_note_alt_djibouti": [
+   [
+    "Источник:",
+    " Oxford Business Group"
+   ]
+  ],
+  "p2-total_visitors_mln_alt_djibouti": [
+   [
+    "Всего "
+   ],
+   [
+    "114",
+    " "
+   ],
+   [
+    "тыс. чел."
+   ]
+  ],
+  "p2-tourism_info_alt_djibouti": [
+   [
+    "Число иностранных гостей гостиниц, доля в %",
+    ", 2025 ",
+    "г."
+   ]
+  ],
+  "p2-TextBox 3744": [
+   [
+    "среднее по Африке "
+   ]
+  ],
+  "p2-tour_dir_gdp_alt_djibouti": [
+   [
+    "2,5",
+    "%"
+   ]
+  ],
+  "p2-TextBox 3738": [
+   [
+    "Прямой вклад туризма в ВВП, % ВВП"
+   ]
+  ],
+  "p2-TextBox 3742": [
+   [
+    "3%"
+   ]
+  ],
+  "p2-TextBox 3746": [
+   [
+    "2023 ",
+    "г."
+   ]
+  ],
+  "p2-tour_dir_empl_alt_djibouti": [
+   [
+    "5,4%"
+   ]
+  ],
+  "p2-TextBox 3754": [
+   [
+    "Прямой вклад туризма в занятость, % общей занятости"
+   ]
+  ],
+  "p2-TextBox 3756": [
+   [
+    "2,6%"
+   ]
+  ],
+  "p2-TextBox 3758": [
+   [
+    "среднее по Африке "
+   ]
+  ],
+  "p2-TextBox 3760": [
+   [
+    "2017-18",
+    " ",
+    "г."
+   ]
+  ],
+  "p2-inbound_arrivals_title_alt_djibouti": [
+   [
+    "Больше всего поездок из Франции "
    ]
   ],
   "p2-water_caption": [
@@ -2161,6 +2277,24 @@
     }
    ]
   },
+  "p2-inbound_arrivals_chart_alt_djibouti": {
+   "categories": [
+    "Франция",
+    "Остальные страны Европы",
+    "США",
+    "Прочие"
+   ],
+   "series": [
+    {
+     "values": [
+      0.38,
+      0.29,
+      0.08,
+      0.2500000000000001
+     ]
+    }
+   ]
+  },
   "p2-exp_ru_chart_alt": {
    "categories": [
     "2014",
@@ -2191,6 +2325,102 @@
   }
  },
  "boxes": {
+  "p2-tourism_alt_title_djibouti": [
+   54.67000000000007,
+   575.63,
+   69.33,
+   25.85
+  ],
+  "p2-inbound_arrivals_chart_alt_djibouti": [
+   48.23000000000002,
+   636.3399999999999,
+   302.67,
+   179.32
+  ],
+  "p2-tourism_note_alt_djibouti": [
+   48.23000000000002,
+   820.3399999999999,
+   154.73,
+   19.39
+  ],
+  "p2-total_visitors_mln_alt_djibouti": [
+   86.98000000000002,
+   699.3199999999999,
+   107.95,
+   53.32
+  ],
+  "p2-tourism_info_alt_djibouti": [
+   46.210000000000036,
+   619.74,
+   282.06,
+   21.0
+  ],
+  "p2-TextBox 3744": [
+   398.51,
+   690.54,
+   68.45,
+   25.85
+  ],
+  "p2-tour_dir_gdp_alt_djibouti": [
+   347.48,
+   670.03,
+   82.37,
+   29.08
+  ],
+  "p2-TextBox 3738": [
+   347.28,
+   637.4599999999999,
+   146.46,
+   35.54
+  ],
+  "p2-TextBox 3742": [
+   400.71000000000004,
+   673.26,
+   94.89,
+   25.85
+  ],
+  "p2-TextBox 3746": [
+   348.11,
+   692.3499999999999,
+   77.98,
+   17.77
+  ],
+  "p2-tour_dir_empl_alt_djibouti": [
+   348.29999999999995,
+   769.0799999999999,
+   82.37,
+   29.08
+  ],
+  "p2-TextBox 3754": [
+   348.11,
+   724.26,
+   146.46,
+   48.47
+  ],
+  "p2-TextBox 3756": [
+   403.98,
+   770.6999999999999,
+   94.89,
+   25.85
+  ],
+  "p2-TextBox 3758": [
+   401.78,
+   787.9699999999999,
+   68.45,
+   25.85
+  ],
+  "p2-TextBox 3760": [
+   349.66999999999996,
+   797.91,
+   77.98,
+   17.77
+  ],
+  "p2-inbound_arrivals_title_alt_djibouti": [
+   46.210000000000036,
+   602.05,
+   287.24,
+   25.85
+  ],
   "p2-isExportTitle": [
    408.03,
    1299.31,
@@ -2215,33 +2445,26 @@
   "p1-res_star",
   "p1-top_com_10_rank#2",
   "p1-top_com_10_rank#3",
-  "p1-top_com_10_rank#4",
   "p1-top_com_1_rank#2",
   "p1-top_com_1_rank#3",
   "p1-top_com_1_rank#4",
   "p1-top_com_1_rank#5",
   "p1-top_com_2_rank#2",
   "p1-top_com_2_rank#3",
-  "p1-top_com_2_rank#4",
   "p1-top_com_3_rank#2",
   "p1-top_com_3_rank#3",
   "p1-top_com_4_rank#2",
   "p1-top_com_4_rank#3",
-  "p1-top_com_4_rank#4",
   "p1-top_com_5_rank#2",
   "p1-top_com_5_rank#3",
   "p1-top_com_6_rank#2",
   "p1-top_com_6_rank#3",
-  "p1-top_com_6_rank#4",
   "p1-top_com_7_rank#2",
   "p1-top_com_7_rank#3",
-  "p1-top_com_7_rank#4",
   "p1-top_com_8_rank#2",
   "p1-top_com_8_rank#3",
-  "p1-top_com_8_rank#4",
   "p1-top_com_9_rank#2",
   "p1-top_com_9_rank#3",
-  "p1-top_com_9_rank#4",
   "p1-top_com_alt_chad_prod",
   "p1-top_com_alt_chad_text",
   "p1-top_com_alt_eswatini_prod",
@@ -2279,8 +2502,17 @@
   "p1-top_com_text#3",
   "p1-top_com_text#4",
   "p1-top_com_text#5",
+  "p2-Chart 61",
   "p2-ExportTitle_liberia",
   "p2-ExportTitle_senegal",
+  "p2-TextBox 10",
+  "p2-TextBox 13",
+  "p2-TextBox 15",
+  "p2-TextBox 16",
+  "p2-TextBox 18",
+  "p2-TextBox 20",
+  "p2-TextBox 34",
+  "p2-TextBox 38",
   "p2-TextBox 49",
   "p2-exp_ru_chart",
   "p2-exp_ru_chart_alt_liberia",
@@ -2290,7 +2522,10 @@
   "p2-exp_ru_title_alt_senegal",
   "p2-imp_ru_chart_alt",
   "p2-imp_ru_title_alt",
+  "p2-inbound_arrivals_chart",
+  "p2-inbound_arrivals_title",
   "p2-inbound_arrivals_title_alt_liberia",
+  "p2-inbound_arrivals_title_alt_mauritania",
   "p2-isImportTitle",
   "p2-islands_block_1",
   "p2-islands_block_2",
@@ -2310,10 +2545,20 @@
   "p2-rails_alt_rwanda_title",
   "p2-rails_alt_south_sudan_text",
   "p2-rails_alt_south_sudan_title",
+  "p2-total_visitors_mln",
+  "p2-tour_dir_empl",
+  "p2-tour_dir_gdp",
   "p2-tourism_alt_info_liberia",
+  "p2-tourism_alt_info_mauritania",
   "p2-tourism_alt_title_liberia",
+  "p2-tourism_alt_title_mauritania",
+  "p2-tourism_info",
+  "p2-tourism_info_alt_mauritania",
+  "p2-tourism_note",
+  "p2-tourism_note_alt_mauritania",
   "p2-tourism_note_burundi",
   "p2-tourism_note_gabon",
+  "p2-tourism_title",
   "p2-tr_ru_source#2",
   "p2-tr_ru_source#3",
   "p2-tr_ru_source#4",

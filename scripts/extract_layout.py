@@ -1103,11 +1103,19 @@ AUTO_NAME = re.compile(
 )
 
 
+# «null» PowerPoint даёт контейнерам, собранным не руками (вставка из
+# другого файла): такие группы у нас лежат за краем листа с остатками
+# прежней вёрстки. Осмысленным именем это не считается — иначе остатки
+# попадают в макет и забирают себе id живых фигур.
+JUNK_NAMES = {'null'}
+
+
 def _named(name):
-    return bool(name) and not AUTO_NAME.match(name)
+    return (bool(name) and name.strip().lower() not in JUNK_NAMES
+            and not AUTO_NAME.match(name))
 
 
-def walk(nodes, slide, ctx, tf=None, prefix='', group=None, path=()):
+def walk(nodes, slide, ctx, tf=None, prefix='', group=None, path=(), junk=False):
     """Обход дерева фигур прямо по XML: сохраняет порядок отрисовки
     и видит mc:AlternateContent, который python-pptx пропускает."""
     out = []
@@ -1118,7 +1126,7 @@ def walk(nodes, slide, ctx, tf=None, prefix='', group=None, path=()):
             # современные объекты (treemap) лежат в mc:Choice
             choice = node.find(f'{{{MC}}}Choice')
             if choice is not None:
-                out += walk(list(choice), slide, ctx, tf, prefix, group, path)
+                out += walk(list(choice), slide, ctx, tf, prefix, group, path, junk)
             continue
 
         if tag == 'grpSp':
@@ -1139,7 +1147,8 @@ def walk(nodes, slide, ctx, tf=None, prefix='', group=None, path=()):
                 ctx['group_parents'][group_name] = group
             out += walk(children, slide, ctx, combined, prefix,
                         group_name if named else group,
-                        path + (group_name,) if named else path)
+                        path + (group_name,) if named else path,
+                        junk or (group_name or '').strip().lower() in JUNK_NAMES)
             continue
 
         if tag not in ('sp', 'pic', 'cxnSp', 'graphicFrame'):
@@ -1154,8 +1163,17 @@ def walk(nodes, slide, ctx, tf=None, prefix='', group=None, path=()):
         if x + w < 0 or y + h < 0 or x > ctx['sheet_w'] or y > ctx['sheet_h']:
             # мусор за пределами листа; но осмысленно названные фигуры
             # и содержимое именованных групп — это «запаркованные»
-            # альтернативные блоки сшивки, они остаются в макете
-            if not (_named(name_of(node)) or group):
+            # альтернативные блоки сшивки, они остаются в макете.
+            # Содержимое контейнера «null» — всегда мусор: там лежат
+            # остатки прежней вёрстки, и живые id (p2-d_pay_%) забирали
+            # себе именно они
+            if junk or not (_named(name_of(node)) or group):
+                # счётчик тёзок двигаем даже для выброшенного: выгрузки
+                # идут по тому же дереву и считают все фигуры, а находят
+                # id в макете по номеру тёзки (nameIndex). Без этого
+                # шага «Переместить назад» у контейнера «null» уводил
+                # данные живой фигуры в запаркованную копию
+                make_id(node, ctx, prefix, i)
                 continue
 
         sp_pr = node.find(f'{{{P}}}spPr')

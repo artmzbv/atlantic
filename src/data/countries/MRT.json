@@ -148,16 +148,6 @@
     "2025 г."
    ]
   ],
-  "p2-d_pay_%": [
-   [
-    "—"
-   ]
-  ],
-  "p2-d_pay_%_year": [
-   [
-    ""
-   ]
-  ],
   "p2-made_rec_paym": [
    [
     "18%"
@@ -172,16 +162,6 @@
   "p2-benchmark_made_rec_paym_value": [
    [
     "36%"
-   ]
-  ],
-  "p2-d_pay_%_value": [
-   [
-    "7%"
-   ]
-  ],
-  "p2-data_centers": [
-   [
-    "В стране находится 1 ЦОД"
    ]
   ],
   "p1-top_1_production_name": [
@@ -934,12 +914,59 @@
     ""
    ]
   ],
-  "p1-TextBox 11": [
+  "p2-mode_IPS_ru": [
    [
-    "Структура добавленной стоимости, 2022"
+    {
+     "t": "Нет",
+     "sz": 10.67
+    }
    ]
   ],
-  "p1-Прямоугольник 39": [
+  "p2-status_id": [
+   [
+    {
+     "t": "План/пилот",
+     "sz": 10.67
+    }
+   ],
+   [
+    ""
+   ]
+  ],
+  "p2-status_dpi": [
+   [
+    {
+     "t": "План/пилот",
+     "sz": 10.67
+    }
+   ]
+  ],
+  "p2-status_dpi_year": [
+   [
+    "на 2024 г."
+   ]
+  ],
+  "p2-datacenters": [
+   [
+    "1"
+   ]
+  ],
+  "p2-mode_IPS_ru_year": [
+   [
+    "2026 г."
+   ]
+  ],
+  "p2-status_id_year": [
+   [
+    "на 2025 г."
+   ]
+  ],
+  "p1-gdp_str_year": [
+   [
+    "Структура ВВП по добавленной стоимости в 2022 г."
+   ]
+  ],
+  "p1-gdp_str_source": [
    [
     "Источник: Африканский банк развития"
    ]
@@ -1139,6 +1166,50 @@
   "p1-investors_title": [
    [
     "Ключевые инвесторы - Нидерланды и ЮАР"
+   ]
+  ],
+  "p2-tourism_alt_title_mauritania": [
+   [
+    "Туризм"
+   ]
+  ],
+  "p2-inbound_arrivals_title_alt_mauritania": [
+   [
+    "Международный турпоток ограничен"
+   ]
+  ],
+  "p2-tourism_info_alt_mauritania": [
+   [
+    "Количество туристов в Мавританию, тыс. чел"
+   ]
+  ],
+  "p2-tourism_note_alt_mauritania": [
+   [
+    "Источник:",
+    " ",
+    "Министерство экономики Мавритании"
+   ]
+  ],
+  "p2-tourism_alt_info_mauritania": [
+   [
+    "Власти ",
+    "проводят",
+    " реформу отрасли",
+    ".",
+    " В 2024 г. была подготовлена стратегия развития туризма и проект нового закона, а в 2025 г. запущена национальная система классификации гостиниц"
+   ],
+   [
+    "Сектор ",
+    "сдерживают",
+    " слабая транспортная связанность тур. объектов, недостаток инфраструктуры и низкое качество услуг."
+   ],
+   [
+    "Главное туристическое направление страны – Адрар, откуда ",
+    "идут",
+    " туристические маршруты. "
+   ],
+   [
+    "Зимой летают чартеры из Парижа. В сезоне 2025/26 было всего 12 таких рейсов, через них регион посетили 1 344 туриста 19 национальностей "
    ]
   ],
   "p2-water_caption": [
@@ -2231,41 +2302,105 @@
      "color": "#C0DAEE"
     }
    ]
+  },
+  "p2-Chart 61": {
+   "categories": [
+    "2018",
+    "2019",
+    "2020",
+    "2021",
+    "2022",
+    "2023"
+   ],
+   "series": [
+    {
+     "values": [
+      null,
+      null,
+      null,
+      null,
+      4.5,
+      5.2
+     ],
+     "name": "Количество иностранных туристов (тыс. чел.)",
+     "color": "#4190CB"
+    },
+    {
+     "values": [
+      4.0,
+      null,
+      null,
+      null,
+      4.5
+     ],
+     "color": "#4190CB"
+    }
+   ]
   }
  },
- "boxes": {},
+ "boxes": {
+  "p2-Chart 61": [
+   54.67000000000007,
+   634.24,
+   231.39,
+   171.01
+  ],
+  "p2-tourism_alt_title_mauritania": [
+   54.67000000000007,
+   575.63,
+   69.33,
+   25.85
+  ],
+  "p2-inbound_arrivals_title_alt_mauritania": [
+   46.26000000000022,
+   601.48,
+   287.24,
+   25.85
+  ],
+  "p2-tourism_info_alt_mauritania": [
+   46.26000000000022,
+   620.2800000000001,
+   282.06,
+   21.0
+  ],
+  "p2-tourism_note_alt_mauritania": [
+   46.100000000000136,
+   796.8000000000001,
+   220.11,
+   19.39
+  ],
+  "p2-tourism_alt_info_mauritania": [
+   274.7800000000002,
+   627.33,
+   222.29,
+   179.33
+  ]
+ },
  "hidden": [
   "p1-res_comment",
   "p1-res_star",
   "p1-top_com_10_rank#2",
   "p1-top_com_10_rank#3",
-  "p1-top_com_10_rank#4",
   "p1-top_com_1_rank#2",
   "p1-top_com_1_rank#3",
   "p1-top_com_1_rank#4",
   "p1-top_com_1_rank#5",
   "p1-top_com_2_rank#2",
   "p1-top_com_2_rank#3",
-  "p1-top_com_2_rank#4",
   "p1-top_com_3_rank#2",
   "p1-top_com_3_rank#3",
   "p1-top_com_4_rank#2",
   "p1-top_com_4_rank#3",
-  "p1-top_com_4_rank#4",
   "p1-top_com_5_rank#2",
   "p1-top_com_5_rank#3",
   "p1-top_com_6_rank#2",
   "p1-top_com_6_rank#3",
-  "p1-top_com_6_rank#4",
   "p1-top_com_7_rank#2",
   "p1-top_com_7_rank#3",
-  "p1-top_com_7_rank#4",
   "p1-top_com_8_rank#2",
   "p1-top_com_8_rank#3",
-  "p1-top_com_8_rank#4",
   "p1-top_com_9_rank#2",
   "p1-top_com_9_rank#3",
-  "p1-top_com_9_rank#4",
   "p1-top_com_alt_chad_prod",
   "p1-top_com_alt_chad_text",
   "p1-top_com_alt_eswatini_prod",
@@ -2305,6 +2440,22 @@
   "p1-top_com_text#5",
   "p2-ExportTitle_liberia",
   "p2-ExportTitle_senegal",
+  "p2-TextBox 10",
+  "p2-TextBox 13",
+  "p2-TextBox 15",
+  "p2-TextBox 16",
+  "p2-TextBox 18",
+  "p2-TextBox 20",
+  "p2-TextBox 34",
+  "p2-TextBox 3738",
+  "p2-TextBox 3742",
+  "p2-TextBox 3744",
+  "p2-TextBox 3746",
+  "p2-TextBox 3754",
+  "p2-TextBox 3756",
+  "p2-TextBox 3758",
+  "p2-TextBox 3760",
+  "p2-TextBox 38",
   "p2-TextBox 49",
   "p2-exp_ru_chart_alt",
   "p2-exp_ru_chart_alt_liberia",
@@ -2314,6 +2465,10 @@
   "p2-exp_ru_title_alt_senegal",
   "p2-imp_ru_chart_alt",
   "p2-imp_ru_title_alt",
+  "p2-inbound_arrivals_chart",
+  "p2-inbound_arrivals_chart_alt_djibouti",
+  "p2-inbound_arrivals_title",
+  "p2-inbound_arrivals_title_alt_djibouti",
   "p2-inbound_arrivals_title_alt_liberia",
   "p2-isExportTitle",
   "p2-isImportTitle",
@@ -2335,10 +2490,22 @@
   "p2-rails_alt_rwanda_title",
   "p2-rails_alt_south_sudan_text",
   "p2-rails_alt_south_sudan_title",
+  "p2-total_visitors_mln",
+  "p2-total_visitors_mln_alt_djibouti",
+  "p2-tour_dir_empl",
+  "p2-tour_dir_empl_alt_djibouti",
+  "p2-tour_dir_gdp",
+  "p2-tour_dir_gdp_alt_djibouti",
   "p2-tourism_alt_info_liberia",
+  "p2-tourism_alt_title_djibouti",
   "p2-tourism_alt_title_liberia",
+  "p2-tourism_info",
+  "p2-tourism_info_alt_djibouti",
+  "p2-tourism_note",
+  "p2-tourism_note_alt_djibouti",
   "p2-tourism_note_burundi",
   "p2-tourism_note_gabon",
+  "p2-tourism_title",
   "p2-tr_ru_source#2",
   "p2-tr_ru_source#3",
   "p2-tr_ru_source#4",

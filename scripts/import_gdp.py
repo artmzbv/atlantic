@@ -98,10 +98,13 @@ TEMPLATE_COUNTRY = 'MDG'
 TREEMAP_CHART_ID = 'p1-gdp_structure_treemap'
 
 
-TREEMAP_TITLE_ID = 'p1-TextBox 11'
+# Подпись и источник структуры ВВП: на общем листе фигуры названы по
+# колонкам, а на своём листе Гамбии остались прежние служебные имена —
+# пишем в ту, что есть у страны в макете.
+TREEMAP_TITLE_IDS = ('p1-gdp_str_year', 'p1-TextBox 11')
 
 
-TREEMAP_SOURCE_ID = 'p1-Прямоугольник 39'
+TREEMAP_SOURCE_IDS = ('p1-gdp_str_source', 'p1-Прямоугольник 39')
 
 
 GROWTH_BULLETS_ID = 'p1-gdp_note'
@@ -465,11 +468,13 @@ TERRITORY_NOTE = {
 }
 
 
-# Подписи treemap «Структура ВВП»: общие для всех стран.
-TREEMAP_TEXT = {
-    TREEMAP_TITLE_ID: [['Структура добавленной стоимости, 2022']],
-    TREEMAP_SOURCE_ID: [['Источник: Африканский банк развития']],
-}
+# Подписи treemap «Структура ВВП»: надпись авторская, из шаблона —
+# меняются только год (gdp_str_year) и название источника
+# (gdp_str_source). У одной страны год и источник свои, поэтому
+# прежний общий текст «…, 2022 / Африканский банк развития» убран.
+TREEMAP_TEXT_IDS = TREEMAP_TITLE_IDS + TREEMAP_SOURCE_IDS
+TREEMAP_YEAR_COLUMNS = ('gdp_str_year',)
+TREEMAP_SOURCE_COLUMNS = ('gdp_str_source',)
 
 
 # Названия колонок намеренно совпадают с data.xlsx точь-в-точь.
@@ -1166,11 +1171,45 @@ DIGITAL_PAYM_YEAR_ID = 'p2-made_rec_paym_year'
 DIGITAL_PAYM_BENCH_ID = 'p2-benchmark_made_rec_paym_value'
 DIGITAL_COMMERCE_ID = 'p2-d_pay_%'
 DIGITAL_COMMERCE_BENCH_ID = 'p2-d_pay_%_value'
-DATACENTERS_ID = 'p2-data_centers'
+DATACENTERS_ID = 'p2-datacenters'
 DIGITAL_STATIC_YEARS = {
     DIGITAL_PRICE_ID: 'p2-price_mob_internet_year',
     DIGITAL_COMMERCE_ID: 'p2-d_pay_%_year',
 }
+
+# Строки цифровой инфраструктуры под плитками: система мгновенных платежей,
+# цифровой ID и платформа госуслуг. В таблице лежит готовый текст
+# («Межсекторная», «План/пилот», «Нет»), поэтому он идёт на лист как есть.
+# Год у ID и госуслуг свой и пишется в форме шаблона — «(на NNNN г.)»;
+# у СМП колонки года нет, и «(на 2025 г.)» остаётся текстом шаблона.
+DIGITAL_STATUS_TEXTS = {
+    'p2-mode_IPS_ru': 'mode_IPS_ru',
+    'p2-status_id': 'status_id',
+    'p2-status_dpi': 'status_dpi',
+}
+# Фигуру госуслуг в шаблоне звали то status_dps_year, то status_dpi_year:
+# принимаем оба имени, чтобы переименование ничего не роняло. Форма подписи
+# у каждой фигуры своя («2026 г.» у СМП, «на 2026 г.» у госуслуг) и берётся
+# из шаблона — в ней заменяются только цифры года.
+DIGITAL_STATUS_YEARS = {
+    'p2-status_id_year': 'status_id_year',
+    'p2-status_dps_year': 'status_dpi_year',
+    'p2-status_dpi_year': 'status_dpi_year',
+}
+# Год СМП колонки не имеет: он один для всех и берётся из шаблона —
+# иначе фигура пустеет у всех стран, кроме Мадагаскара
+DIGITAL_IPS_YEAR_ID = 'p2-mode_IPS_ru_year'
+# «План/пилот» в рамке госуслуг (68 px) не помещался и переносился на
+# вторую строку, поверх строки ЦОДов: кегль подбирается под рамку, как
+# у длины железных дорог. Ниже кегля года «(на 2025 г.)» не опускаемся.
+DIGITAL_STATUS_SIZE = 10.67
+DIGITAL_STATUS_MIN = 6.67
+# Ширина знаков Arial в долях кегля: средней по строке не хватало —
+# «План/пилот» и «Межсекторная СМП и для мобильных денег» расходятся
+# по ширине вдвое. Считаем по классам знаков, с запасом 8% на неточность
+# (замеры в браузере: оценка занижает ширину на 4–5%).
+DIGITAL_STATUS_PAD = 19.2     # боковые поля рамки: по 9,6 px с каждой стороны
+DIGITAL_STATUS_MARGIN = 1.04  # запас на неточность оценки (замеры: ±2%)
 
 
 # Блок «Аэропорты»: интро с числом аэропортов и до трёх карточек — город,
@@ -1506,6 +1545,9 @@ def _block_elements(group):
 BLOCK_ALTERNATIVES = {
     'tourism': {
         'LBR': 'tourism_alt_liberia',
+        'DJI': 'tourism_alt_djibouti',
+        # блок назван mauritania и по содержанию про Мавританию (MRT)
+        'MRT': 'tourism_alt_mauritania',
     },
     'rails': {
         'SSD': 'rails_alt_south_sudan',
@@ -2770,6 +2812,35 @@ def build_food_totals(record):
     return text
 
 
+def build_treemap_caption(record):
+    """Подпись и источник структуры ВВП.
+
+    Текст берётся из шаблона: у заголовка меняется год из gdp_str_year,
+    у источника — название после «Источник: » из gdp_str_source. Без
+    источника строка снимается: чужой источник хуже отсутствия.
+    """
+    text = {}
+    for ident in TREEMAP_TITLE_IDS:
+        if template_text(ident):
+            text.update(build_year_caption(
+                ident, record, TREEMAP_YEAR_COLUMNS[0]
+            ))
+    raw = column_value(record, TREEMAP_SOURCE_COLUMNS)
+    source = '' if is_missing(raw) else str(raw).strip()
+    for ident in TREEMAP_SOURCE_IDS:
+        template = template_text(ident)
+        if not template:
+            continue
+        if not source:
+            text[ident] = [['']]
+            continue
+        runs = template[0]
+        head, separator, _ = ''.join(runs).partition(': ')
+        line = f'{head}{separator}{source}' if separator else source
+        text[ident] = [split_runs(line, len(runs))]
+    return text
+
+
 def build_year_caption(ident, record, column):
     """Подпись с годом: текст из шаблона, год — из колонки страны
     (у части стран данные не шаблонного года, и он вводил бы
@@ -3829,7 +3900,7 @@ def _digital_template_year(ident):
     if _DIGITAL_TEMPLATE_YEARS is None:
         with open(LAYOUT, encoding='utf-8') as f:
             layout = json.load(f)
-        wanted = set(DIGITAL_STATIC_YEARS.values())
+        wanted = set(DIGITAL_STATIC_YEARS.values()) | {DIGITAL_IPS_YEAR_ID}
         _DIGITAL_TEMPLATE_YEARS = {}
         for sheet in layout['sheets']:
             for el in sheet['elements']:
@@ -3839,6 +3910,60 @@ def _digital_template_year(ident):
                         run['t'] for p in paragraphs[:1] for run in p['runs']
                     )
     return _DIGITAL_TEMPLATE_YEARS.get(ident, '')
+
+
+def _digital_status_year(ident, raw, count):
+    """Подпись года у строки цифровой инфраструктуры.
+
+    Форму задаёт шаблон — у СМП «2026 г.», у госуслуг «на 2026 г.»,
+    поэтому берём его текст и меняем в нём только цифры. Прогоны
+    сохраняем: в шаблоне год разбит на два («202» и «6 г.»).
+    """
+    try:
+        year = None if is_missing(raw) else int(float(raw))
+    except (TypeError, ValueError):
+        year = None
+    if year is None:
+        return [['']]
+    template = template_text(ident)
+    joined = ''.join(template[0]) if template else ''
+    if not re.search(r'\d{4}', joined):
+        return [split_year_runs(year, count)]
+    return [split_runs(re.sub(r'\d{4}', str(year), joined), count)]
+
+
+def _text_width_em(text):
+    """Ширина строки в долях кегля: прописные Arial заметно шире строчных."""
+    total = 0.0
+    for char in text:
+        if char == ' ':
+            total += 0.278
+        elif char in ',.;:/()-«»+':
+            total += 0.3
+        elif char.isdigit():
+            total += 0.556
+        elif char.isupper():
+            total += 0.72
+        else:
+            total += 0.56
+    return total
+
+
+def _digital_status_size(value, box):
+    """Кегль значения строки цифровой инфраструктуры.
+
+    Место в рамке даёт ровно одну строку — соседняя строка блока идёт
+    на 12,7 px ниже, и перенос ложится поверх неё. Поэтому кегль
+    уменьшается по ширине текста, а не по числу строк, и не опускается
+    ниже кегля года рядом.
+    """
+    if not box or not value:
+        return DIGITAL_STATUS_SIZE
+    room = box[2] - DIGITAL_STATUS_PAD
+    width = _text_width_em(value) * DIGITAL_STATUS_SIZE * DIGITAL_STATUS_MARGIN
+    if room <= 0 or width <= room:
+        return DIGITAL_STATUS_SIZE
+    return max(round(DIGITAL_STATUS_SIZE * room / width, 2), DIGITAL_STATUS_MIN)
 
 
 def _share_percent(raw):
@@ -3913,19 +4038,34 @@ def build_digital_extra(record, runs):
         bench = _share_percent(record.get(value_column))
         text[ident] = [[bench]] if bench else [['']]
 
+    # Строки «СМП / Цифровой ID / Госуслуги»: подписи стоят слева
+    # отдельными фигурами шаблона, поэтому на лист идёт только значение.
+    for ident, column in DIGITAL_STATUS_TEXTS.items():
+        raw = record.get(column)
+        # строки идут через 12,7 px: перенос в данных встаёт поверх
+        # соседней строки, поэтому значение всегда одной строкой
+        value = ' '.join(str(raw).split()) if not is_missing(raw) else ''
+        size = _digital_status_size(value, element_box(ident))
+        # в шаблоне у значения может быть два абзаца («План/» и «Пилот»):
+        # лишние гасим, иначе к значению страны прилипает хвост шаблона
+        tail = [[''] for _ in (template_text(ident) or [[]])[1:]]
+        text[ident] = ([style_runs([value], size)] if value else [['']]) + tail
+
+    for ident, column in DIGITAL_STATUS_YEARS.items():
+        text[ident] = _digital_status_year(ident, record.get(column),
+                                           runs.get(ident, 1))
+
+    # В шаблоне у строки ЦОДов своя подпись «Количество ЦОДов :»,
+    # поэтому на листе стоит одно число, а не фраза
     raw_count = record.get('data_centers')
     try:
         count = None if is_missing(raw_count) else int(float(raw_count))
     except (TypeError, ValueError):
         count = None
-    if count is None:
-        text[DATACENTERS_ID] = [['']]
-    elif count == 0:
-        text[DATACENTERS_ID] = [['В стране нет ЦОДов']]
-    else:
-        text[DATACENTERS_ID] = [
-            [f'В стране находится {count} {_datacenters_word(count)}']
-        ]
+    text[DATACENTERS_ID] = [['']] if count is None else [[str(count)]]
+
+    # год СМП один для всех: из шаблона
+    text[DIGITAL_IPS_YEAR_ID] = [[_digital_template_year(DIGITAL_IPS_YEAR_ID)]]
     return text
 
 
@@ -5404,10 +5544,10 @@ def main():
         # подпись «Структура добавленной стоимости» над пустой диаграммой
         # обещала бы данные, которых нет. Старые ключи вычищаются, иначе
         # они переживут перегенерацию после исчезновения данных.
-        for ident in TREEMAP_TEXT:
+        for ident in TREEMAP_TEXT_IDS:
             text.pop(ident, None)
         if treemap and not treemap['empty']:
-            text.update(TREEMAP_TEXT)
+            text.update(build_treemap_caption(record or {}))
         text.update(build_header(record or {}, runs))
         res_comment_text, res_comment_hidden = build_res_comment(record or {})
         text.update(res_comment_text)

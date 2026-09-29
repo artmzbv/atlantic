@@ -388,8 +388,14 @@ test('exports the country treemap hierarchy, labels, colors and workbook', async
     );
   }
   expect(slide).not.toContain('Банки и страхование');
-  expect(slide).toContain('Структура добавленной стоимости, 2022');
-  expect(slide).toContain('Источник: Африканский банк развития');
+  // подпись и источник структуры ВВП приходят из данных страны:
+  // год из gdp_str_year, название после «Источник: » из gdp_str_source
+  const treemapCaption = kenya.text['p1-gdp_str_year'][0].join('');
+  const treemapSource = kenya.text['p1-gdp_str_source'][0].join('');
+  expect(treemapCaption).toMatch(/\d{4}/);
+  expect(treemapSource).toMatch(/^Источник: \S/);
+  expect(slide).toContain(treemapCaption);
+  expect(slide).toContain(treemapSource);
 
   const slideXml = xml(slide);
   const explanation = 'X/54 – рейтинг среди стран Африки (без Западной Сахары)';

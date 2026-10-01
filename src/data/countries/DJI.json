@@ -987,7 +987,7 @@
   ],
   "p1-gdp_ppp_rank": [
    [
-    "45",
+    "46",
     "/54"
    ]
   ],
@@ -1229,6 +1229,92 @@
     "Больше всего поездок из Франции "
    ]
   ],
+  "p2-TextBox 3761": [
+   [
+    "Порты"
+   ]
+  ],
+  "p2-port_comment_djibouti": [
+   [
+    "Джибути служит главным морским выходом Эфиопии: через его порты проходит более 95% внешней торговли страны"
+   ]
+  ],
+  "p2-metrics_18_alt_name": [
+   [
+    "Место в индексе цифровых финуслуг"
+   ]
+  ],
+  "p2-gsma_dig_cons_rank": [
+   [
+    "38/54"
+   ]
+  ],
+  "p2-metrics_18_alt_year": [
+   [
+    "2025 г."
+   ]
+  ],
+  "p2-metrics_18_alt_comment": [
+   [
+    "Входит в рейтинг Digital Africa Index от ",
+    "GSMA"
+   ]
+  ],
+  "p1-top_com_info_alt_djibouti": [
+   [
+    "Выплаты за аренду земли под военные базы, млн долл. США / год"
+   ]
+  ],
+  "p1-top_com_alt_source_djibouti": [
+   [
+    "Источник: оценки ТРИМ, JICA Ogata Research Institute"
+   ]
+  ],
+  "p1-top_com_alt_djibouti": [
+   [
+    "Франция"
+   ],
+   [
+    "На базе ",
+    "находится",
+    " 1 500 военнослужащих"
+   ],
+   [
+    "США"
+   ],
+   [
+    "На базе ",
+    "находится",
+    " 4 000 чел. персонала (военные + гражданские + подрядчики)"
+   ],
+   [
+    "Китай"
+   ],
+   [
+    "По некоторым ",
+    "оценкам",
+    ", база может разместить до 2 000 чел. военнослужащих. В 2026 г. Китай ",
+    "провел",
+    " модернизацию базы."
+   ],
+   [],
+   [
+    "Япония"
+   ],
+   [
+    "На базе ",
+    "находится",
+    " 90-100 военнослужащих"
+   ],
+   [
+    "Италия"
+   ],
+   [
+    "На базе ",
+    "находится",
+    " 117 военослужащих"
+   ]
+  ],
   "p2-water_caption": [
    [
     "Доступ к улучшенным источникам воды (менее 30 мин. на поход туда-обратно), доля населения, 2024 г."
@@ -1346,6 +1432,80 @@
    ]
   ],
   "p1-top_com_10_rank": [
+   [
+    ""
+   ]
+  ],
+  "p2-ports_title#2": [
+   [
+    "В стране действует ",
+    "1 ",
+    "порт"
+   ]
+  ],
+  "p2-port_1_card#2": [
+   [
+    "Джибути",
+    " (1 246 судов в год)"
+   ],
+   [
+    "Доля морского импорта – ",
+    "100%",
+    ", экспорта – ",
+    "100%"
+   ],
+   [
+    "Основные проходящие отраслевые группы торговли",
+    ":"
+   ],
+   [
+    {
+     "t": "● ",
+     "sz": 10.67
+    },
+    {
+     "t": "Раст. продукты ",
+     "sz": 9.33
+    },
+    {
+     "t": "● ",
+     "sz": 10.67
+    },
+    {
+     "t": "Минпродукты ",
+     "sz": 9.33
+    },
+    {
+     "t": "● ",
+     "sz": 10.67
+    },
+    {
+     "t": "Химпром ",
+     "sz": 9.33
+    }
+   ]
+  ],
+  "p1-top_com_1_rank#6": [
+   [
+    ""
+   ]
+  ],
+  "p1-top_com_2_rank#4": [
+   [
+    ""
+   ]
+  ],
+  "p1-top_com_5_rank#4": [
+   [
+    ""
+   ]
+  ],
+  "p1-top_com_7_rank#4": [
+   [
+    ""
+   ]
+  ],
+  "p1-top_com_10_rank#4": [
    [
     ""
    ]
@@ -1628,7 +1788,7 @@
       0.476052,
       0.2586,
       0.264774,
-      0.0003,
+      0.0,
       0.0085
      ],
      "color": "#4190CB"
@@ -1644,7 +1804,7 @@
       0.053195,
       0.1529,
       0.136886,
-      0.0647,
+      0.0,
       0.1404
      ],
      "color": "#80B5DC"
@@ -1660,7 +1820,7 @@
       0.054395,
       0.0492,
       0.088491,
-      0.0179,
+      0.019144,
       0.4044
      ],
      "color": "#C0DAEE"
@@ -1676,7 +1836,7 @@
       0.332367,
       0.0101,
       0.0003,
-      0.2312,
+      0.247273,
       0.0643
      ],
      "color": "#C0DAEECC"
@@ -1692,7 +1852,7 @@
       0.083592,
       0.5269,
       0.509449,
-      0.6859,
+      0.733583,
       0.3147
      ],
      "color": "#D9D9D9B8"
@@ -2295,6 +2455,28 @@
     }
    ]
   },
+  "p1-top_com_chart_alt_djibouti": {
+   "categories": [
+    "Италия",
+    "Япония",
+    "Китай",
+    "США",
+    "Франция"
+   ],
+   "series": [
+    {
+     "values": [
+      3.0,
+      3.5,
+      20.0,
+      63.0,
+      85.0
+     ],
+     "name": "Годовые выплаты",
+     "color": "#4190CB"
+    }
+   ]
+  },
   "p2-exp_ru_chart_alt": {
    "categories": [
     "2014",
@@ -2421,6 +2603,120 @@
    287.24,
    25.85
   ],
+  "p2-TextBox 3761": [
+   471.9200000000001,
+   314.31,
+   129.23,
+   24.23
+  ],
+  "p2-ports_title#2": [
+   471.9200000000001,
+   331.32,
+   281.23,
+   21.0
+  ],
+  "p2-Рисунок 55#2": [
+   478.75,
+   377.01,
+   15.12,
+   15.12
+  ],
+  "p2-port_1_card#2": [
+   489.01,
+   372.62,
+   277.24,
+   58.16
+  ],
+  "p2-port_comment_djibouti": [
+   485.43000000000006,
+   466.79,
+   272.31,
+   43.62
+  ],
+  "p2-metrics_18_alt_name": [
+   744.67,
+   760.87,
+   166.66,
+   35.54
+  ],
+  "p2-gsma_dig_cons_rank": [
+   744.67,
+   788.9,
+   67.32,
+   26.66
+  ],
+  "p2-metrics_18_alt_year": [
+   744.67,
+   807.49,
+   116.62,
+   16.16
+  ],
+  "p2-metrics_18_alt_comment": [
+   744.67,
+   816.21,
+   136.33,
+   16.16
+  ],
+  "p1-top_com_chart_alt_djibouti": [
+   51.26000000000022,
+   1049.0500000000002,
+   207.23,
+   173.31
+  ],
+  "p1-top_com_info_alt_djibouti": [
+   56.76999999999998,
+   1033.04,
+   358.51,
+   21.32
+  ],
+  "p1-top_com_alt_source_djibouti": [
+   46.51999999999998,
+   1220.7199999999998,
+   278.66,
+   18.28
+  ],
+  "p1-top_com_alt_djibouti": [
+   258.48000000000025,
+   1052.2399999999998,
+   174.82,
+   155.35
+  ],
+  "p1-top_com_1_rank#6": [
+   344.2700000000002,
+   1039.52,
+   32.05,
+   18.07
+  ],
+  "p1-top_com_2_rank#4": [
+   344.2700000000002,
+   1055.83,
+   39.41,
+   21.1
+  ],
+  "p1-top_com_5_rank#4": [
+   344.2700000000002,
+   1109.9499999999998,
+   32.05,
+   18.07
+  ],
+  "p1-top_com_7_rank#4": [
+   344.2700000000002,
+   1146.6,
+   32.05,
+   18.07
+  ],
+  "p1-top_com_10_rank#4": [
+   344.2700000000002,
+   1195.3400000000001,
+   32.05,
+   17.8
+  ],
+  "p1-top_com_subtitle#6": [
+   47.809999999999945,
+   997.09,
+   395.56,
+   42.01
+  ],
   "p2-isExportTitle": [
    408.03,
    1299.31,
@@ -2443,26 +2739,37 @@
  "hidden": [
   "p1-res_comment",
   "p1-res_star",
+  "p1-sources_metrics_alt_south_sudan",
+  "p1-top_com_10_rank",
   "p1-top_com_10_rank#2",
   "p1-top_com_10_rank#3",
+  "p1-top_com_1_rank",
   "p1-top_com_1_rank#2",
   "p1-top_com_1_rank#3",
   "p1-top_com_1_rank#4",
   "p1-top_com_1_rank#5",
+  "p1-top_com_2_rank",
   "p1-top_com_2_rank#2",
   "p1-top_com_2_rank#3",
+  "p1-top_com_3_rank",
   "p1-top_com_3_rank#2",
   "p1-top_com_3_rank#3",
+  "p1-top_com_4_rank",
   "p1-top_com_4_rank#2",
   "p1-top_com_4_rank#3",
+  "p1-top_com_5_rank",
   "p1-top_com_5_rank#2",
   "p1-top_com_5_rank#3",
+  "p1-top_com_6_rank",
   "p1-top_com_6_rank#2",
   "p1-top_com_6_rank#3",
+  "p1-top_com_7_rank",
   "p1-top_com_7_rank#2",
   "p1-top_com_7_rank#3",
+  "p1-top_com_8_rank",
   "p1-top_com_8_rank#2",
   "p1-top_com_8_rank#3",
+  "p1-top_com_9_rank",
   "p1-top_com_9_rank#2",
   "p1-top_com_9_rank#3",
   "p1-top_com_alt_chad_prod",
@@ -2477,11 +2784,13 @@
   "p1-top_com_alt_source#4",
   "p1-top_com_alt_south_sudan_prod",
   "p1-top_com_alt_south_sudan_text",
+  "p1-top_com_chart",
   "p1-top_com_chart#2",
   "p1-top_com_chart#3",
   "p1-top_com_chart#4",
   "p1-top_com_chart#5",
   "p1-top_com_chart#6",
+  "p1-top_com_info",
   "p1-top_com_info#2",
   "p1-top_com_info#3",
   "p1-top_com_info#4",
@@ -2490,14 +2799,17 @@
   "p1-top_com_info_alt_eswatini_prod",
   "p1-top_com_info_alt_lesotho_prod",
   "p1-top_com_info_alt_south_sudan_prod",
+  "p1-top_com_source",
   "p1-top_com_source#2",
   "p1-top_com_source#3",
   "p1-top_com_source#4",
   "p1-top_com_source#5",
+  "p1-top_com_subtitle",
   "p1-top_com_subtitle#2",
   "p1-top_com_subtitle#3",
   "p1-top_com_subtitle#4",
   "p1-top_com_subtitle#5",
+  "p1-top_com_text",
   "p1-top_com_text#2",
   "p1-top_com_text#3",
   "p1-top_com_text#4",
@@ -2506,13 +2818,17 @@
   "p2-ExportTitle_senegal",
   "p2-TextBox 10",
   "p2-TextBox 13",
+  "p2-TextBox 138",
   "p2-TextBox 15",
   "p2-TextBox 16",
+  "p2-TextBox 165",
   "p2-TextBox 18",
   "p2-TextBox 20",
   "p2-TextBox 34",
+  "p2-TextBox 3604",
   "p2-TextBox 38",
   "p2-TextBox 49",
+  "p2-benchmark_made_rec_paym_value",
   "p2-exp_ru_chart",
   "p2-exp_ru_chart_alt_liberia",
   "p2-exp_ru_chart_alt_senegal",
@@ -2534,11 +2850,29 @@
   "p2-landlocked_ports_alternative_2",
   "p2-landlocked_ports_comments_ru",
   "p2-landlocked_ports_general",
+  "p2-made_rec_paym",
+  "p2-made_rec_paym_year",
+  "p2-port_1_card",
+  "p2-port_2_card",
+  "p2-port_3_card",
   "p2-ports_alt_caption",
   "p2-ports_alt_caption#2",
   "p2-ports_alt_title",
+  "p2-ports_caption",
+  "p2-ports_title",
   "p2-rails_alt_burundi_text",
   "p2-rails_alt_burundi_title",
+  "p2-rails_alt_car_text",
+  "p2-rails_alt_car_title",
+  "p2-rails_alt_chad_text",
+  "p2-rails_alt_chad_title",
+  "p2-rails_alt_gambia_subtitle",
+  "p2-rails_alt_gambia_subtitle#2",
+  "p2-rails_alt_gambia_text",
+  "p2-rails_alt_gambia_text#2",
+  "p2-rails_alt_mali_text",
+  "p2-rails_alt_mali_title",
+  "p2-rails_alt_mali_title#2",
   "p2-rails_alt_niger_text",
   "p2-rails_alt_niger_title",
   "p2-rails_alt_rwanda_text",
@@ -2571,6 +2905,9 @@
   "p2-tr_ru_source#5",
   "p2-Рисунок 134",
   "p2-Рисунок 140",
+  "p2-Рисунок 3618",
+  "p2-Рисунок 3621",
+  "p2-Рисунок 55",
   "p2-Рисунок 92"
  ],
  "tables": {

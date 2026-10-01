@@ -82,7 +82,10 @@ const SheetText = ({ text }) => (
           lineHeight: text.rowPitch ? 1.2 : (paragraph.lineSpacing || undefined),
           marginTop: text.rowPitch ? 0 : (paragraph.spaceBefore || undefined),
           marginBottom: text.rowPitch ? 0 : (paragraph.spaceAfter || undefined),
-          paddingLeft: paragraph.bullet ? paragraph.marginLeft : undefined,
+          // отступ абзаца нужен и без маркера: у железных дорог Чада
+          // маршруты набраны вторым уровнем списка — без буллита, но
+          // со сдвигом вправо, как в PowerPoint
+          paddingLeft: paragraph.marginLeft || undefined,
           position: paragraph.bullet ? 'relative' : undefined,
         }}
       >

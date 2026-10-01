@@ -984,7 +984,7 @@
   ],
   "p1-gdp_pc_ppp_rank": [
    [
-    "52/54"
+    "53/54"
    ]
   ],
   "p1-sov_r": [
@@ -1517,7 +1517,7 @@
       0.0086,
       0.009799,
       0.0221,
-      0.0614,
+      0.020224,
       0.691569
      ],
      "color": "#173A54"
@@ -1533,7 +1533,7 @@
       0.3152,
       0.014999,
       0.1077,
-      0.2997,
+      0.186265,
       0.0012
      ],
      "color": "#4190CB"
@@ -1549,7 +1549,7 @@
       0.1159,
       0.227977,
       0.2131,
-      0.008,
+      0.00588,
       0.068407
      ],
      "color": "#80B5DC"
@@ -1565,7 +1565,7 @@
       0.0916,
       0.053795,
       0.1403,
-      0.1092,
+      0.136328,
       0.013501
      ],
      "color": "#C0DAEE"
@@ -1581,7 +1581,7 @@
       0.0,
       0.0015,
       0.114,
-      0.0001,
+      0.000125,
       0.174117
      ],
      "color": "#C0DAEECC"
@@ -1597,7 +1597,7 @@
       0.4687,
       0.691931,
       0.4028,
-      0.5216,
+      0.651178,
       0.051205
      ],
      "color": "#D9D9D9B8"
@@ -2359,30 +2359,37 @@
  "hidden": [
   "p1-res_comment",
   "p1-res_star",
+  "p1-sources_metrics_alt_south_sudan",
   "p1-top_com_10_rank#2",
   "p1-top_com_10_rank#3",
+  "p1-top_com_10_rank#4",
   "p1-top_com_1_rank#2",
   "p1-top_com_1_rank#3",
   "p1-top_com_1_rank#4",
   "p1-top_com_1_rank#5",
+  "p1-top_com_1_rank#6",
   "p1-top_com_2_rank#2",
   "p1-top_com_2_rank#3",
+  "p1-top_com_2_rank#4",
   "p1-top_com_3_rank#2",
   "p1-top_com_3_rank#3",
   "p1-top_com_4_rank#2",
   "p1-top_com_4_rank#3",
   "p1-top_com_5_rank#2",
   "p1-top_com_5_rank#3",
+  "p1-top_com_5_rank#4",
   "p1-top_com_6_rank#2",
   "p1-top_com_6_rank#3",
   "p1-top_com_7_rank#2",
   "p1-top_com_7_rank#3",
+  "p1-top_com_7_rank#4",
   "p1-top_com_8_rank#2",
   "p1-top_com_8_rank#3",
   "p1-top_com_9_rank#2",
   "p1-top_com_9_rank#3",
   "p1-top_com_alt_chad_prod",
   "p1-top_com_alt_chad_text",
+  "p1-top_com_alt_djibouti",
   "p1-top_com_alt_eswatini_prod",
   "p1-top_com_alt_eswatini_text",
   "p1-top_com_alt_lesotho_prod",
@@ -2391,6 +2398,7 @@
   "p1-top_com_alt_source#2",
   "p1-top_com_alt_source#3",
   "p1-top_com_alt_source#4",
+  "p1-top_com_alt_source_djibouti",
   "p1-top_com_alt_south_sudan_prod",
   "p1-top_com_alt_south_sudan_text",
   "p1-top_com_chart#2",
@@ -2398,11 +2406,13 @@
   "p1-top_com_chart#4",
   "p1-top_com_chart#5",
   "p1-top_com_chart#6",
+  "p1-top_com_chart_alt_djibouti",
   "p1-top_com_info#2",
   "p1-top_com_info#3",
   "p1-top_com_info#4",
   "p1-top_com_info#5",
   "p1-top_com_info_alt_chad_prod",
+  "p1-top_com_info_alt_djibouti",
   "p1-top_com_info_alt_eswatini_prod",
   "p1-top_com_info_alt_lesotho_prod",
   "p1-top_com_info_alt_south_sudan_prod",
@@ -2414,6 +2424,7 @@
   "p1-top_com_subtitle#3",
   "p1-top_com_subtitle#4",
   "p1-top_com_subtitle#5",
+  "p1-top_com_subtitle#6",
   "p1-top_com_text#2",
   "p1-top_com_text#3",
   "p1-top_com_text#4",
@@ -2433,12 +2444,14 @@
   "p2-TextBox 3756",
   "p2-TextBox 3758",
   "p2-TextBox 3760",
+  "p2-TextBox 3761",
   "p2-exp_ru_chart_alt",
   "p2-exp_ru_chart_alt_liberia",
   "p2-exp_ru_chart_alt_senegal",
   "p2-exp_ru_title_alt",
   "p2-exp_ru_title_alt_liberia",
   "p2-exp_ru_title_alt_senegal",
+  "p2-gsma_dig_cons_rank",
   "p2-imp_ru_chart_alt",
   "p2-imp_ru_title_alt",
   "p2-inbound_arrivals_chart_alt_djibouti",
@@ -2452,15 +2465,32 @@
   "p2-islands_block_2",
   "p2-islands_title",
   "p2-landlocked_ports_alternative_2",
+  "p2-metrics_18_alt_comment",
+  "p2-metrics_18_alt_name",
+  "p2-metrics_18_alt_year",
   "p2-port_1_card",
+  "p2-port_1_card#2",
   "p2-port_2_card",
   "p2-port_3_card",
+  "p2-port_comment_djibouti",
   "p2-ports_caption",
   "p2-ports_title",
+  "p2-ports_title#2",
   "p2-rail_km",
   "p2-rail_km_rank",
   "p2-rail_status_chart",
   "p2-rail_usage_chart",
+  "p2-rails_alt_car_text",
+  "p2-rails_alt_car_title",
+  "p2-rails_alt_chad_text",
+  "p2-rails_alt_chad_title",
+  "p2-rails_alt_gambia_subtitle",
+  "p2-rails_alt_gambia_subtitle#2",
+  "p2-rails_alt_gambia_text",
+  "p2-rails_alt_gambia_text#2",
+  "p2-rails_alt_mali_text",
+  "p2-rails_alt_mali_title",
+  "p2-rails_alt_mali_title#2",
   "p2-rails_alt_niger_text",
   "p2-rails_alt_niger_title",
   "p2-rails_alt_rwanda_text",
@@ -2494,7 +2524,8 @@
   "p2-Рисунок 140",
   "p2-Рисунок 3618",
   "p2-Рисунок 3621",
-  "p2-Рисунок 55"
+  "p2-Рисунок 55",
+  "p2-Рисунок 55#2"
  ],
  "tables": {
   "p3-pr_1_table": {

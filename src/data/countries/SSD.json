@@ -946,6 +946,11 @@
     "на 2024 г."
    ]
   ],
+  "p1-sources_metrics_alt_south_sudan": [
+   [
+    "Источник: Всемирный Банк, МВФ, 2025 г., СКР – 2024 г."
+   ]
+  ],
   "p1-gdp_str_year": [
    [
     "Структура ВВП по добавленной стоимости в 2022 г."
@@ -958,7 +963,7 @@
   ],
   "p1-gdp_ppp": [
    [
-    "0,00"
+    "17,9"
    ]
   ],
   "p1-gdp_n": [
@@ -978,9 +983,9 @@
   ],
   "p1-gdp_pc_ppp": [
    [
-    "0",
+    "1",
     ",",
-    "0"
+    "5"
    ]
   ],
   "p1-fert": [
@@ -995,12 +1000,12 @@
   ],
   "p1-tr_b": [
    [
-    "—"
+    "6%"
    ]
   ],
   "p1-gdp_ppp_rank": [
    [
-    "53",
+    "42",
     "/54"
    ]
   ],
@@ -1026,7 +1031,7 @@
   ],
   "p1-gdp_pc_ppp_rank": [
    [
-    "53/54"
+    "51/54"
    ]
   ],
   "p1-sov_r": [
@@ -1047,7 +1052,10 @@
   ],
   "p1-tr_b_year": [
    [
-    ""
+    "202",
+    "4",
+    " ",
+    "г."
    ]
   ],
   "p1-sources_explanation": [
@@ -1822,12 +1830,18 @@
   },
   "p1-investors_chart": {
    "categories": [
-    "Другие страны"
+    "Китай",
+    "Кувейт",
+    "Норвегия",
+    "Италия"
    ],
    "series": [
     {
      "values": [
-      1.0
+      0.785778,
+      0.176237,
+      0.024224,
+      0.013761
      ]
     }
    ]
@@ -2296,7 +2310,6 @@
   "p2-exp_ru_chart": {
    "categories": [
     "Прочее",
-    "Телефоны и оборудование связи",
     "Насосы для жидкостей",
     "Газовые турбины и турбодвигатели"
    ],
@@ -2307,7 +2320,6 @@
     {
      "values": [
       3.52,
-      0.0,
       0.01,
       0.02
      ],
@@ -2318,12 +2330,9 @@
         "numFmt": "#,##0"
        },
        "1": {
-        "delete": true
-       },
-       "2": {
         "numFmt": "#,##0.00"
        },
-       "3": {
+       "2": {
         "numFmt": "#,##0.00"
        }
       }
@@ -2439,6 +2448,12 @@
   }
  },
  "boxes": {
+  "p1-sources_metrics_alt_south_sudan": [
+   523.38,
+   355.39,
+   236.76,
+   19.45
+  ],
   "p2-TextBox 49": [
    471.9200000000001,
    314.31,
@@ -2659,30 +2674,37 @@
  "hidden": [
   "p1-res_comment",
   "p1-res_star",
+  "p1-sources_metrics",
   "p1-top_com_10_rank",
   "p1-top_com_10_rank#3",
+  "p1-top_com_10_rank#4",
   "p1-top_com_1_rank",
   "p1-top_com_1_rank#2",
   "p1-top_com_1_rank#3",
   "p1-top_com_1_rank#5",
+  "p1-top_com_1_rank#6",
   "p1-top_com_2_rank",
   "p1-top_com_2_rank#3",
+  "p1-top_com_2_rank#4",
   "p1-top_com_3_rank",
   "p1-top_com_3_rank#3",
   "p1-top_com_4_rank",
   "p1-top_com_4_rank#3",
   "p1-top_com_5_rank",
   "p1-top_com_5_rank#3",
+  "p1-top_com_5_rank#4",
   "p1-top_com_6_rank",
   "p1-top_com_6_rank#3",
   "p1-top_com_7_rank",
   "p1-top_com_7_rank#3",
+  "p1-top_com_7_rank#4",
   "p1-top_com_8_rank",
   "p1-top_com_8_rank#3",
   "p1-top_com_9_rank",
   "p1-top_com_9_rank#3",
   "p1-top_com_alt_chad_prod",
   "p1-top_com_alt_chad_text",
+  "p1-top_com_alt_djibouti",
   "p1-top_com_alt_eswatini_prod",
   "p1-top_com_alt_eswatini_text",
   "p1-top_com_alt_lesotho_prod",
@@ -2690,16 +2712,19 @@
   "p1-top_com_alt_source",
   "p1-top_com_alt_source#2",
   "p1-top_com_alt_source#4",
+  "p1-top_com_alt_source_djibouti",
   "p1-top_com_chart",
   "p1-top_com_chart#2",
   "p1-top_com_chart#3",
   "p1-top_com_chart#4",
   "p1-top_com_chart#6",
+  "p1-top_com_chart_alt_djibouti",
   "p1-top_com_info",
   "p1-top_com_info#2",
   "p1-top_com_info#3",
   "p1-top_com_info#5",
   "p1-top_com_info_alt_chad_prod",
+  "p1-top_com_info_alt_djibouti",
   "p1-top_com_info_alt_eswatini_prod",
   "p1-top_com_info_alt_lesotho_prod",
   "p1-top_com_source",
@@ -2710,6 +2735,7 @@
   "p1-top_com_subtitle#2",
   "p1-top_com_subtitle#3",
   "p1-top_com_subtitle#5",
+  "p1-top_com_subtitle#6",
   "p1-top_com_text",
   "p1-top_com_text#2",
   "p1-top_com_text#3",
@@ -2736,6 +2762,7 @@
   "p2-TextBox 3756",
   "p2-TextBox 3758",
   "p2-TextBox 3760",
+  "p2-TextBox 3761",
   "p2-TextBox 38",
   "p2-exp_ru_chart_alt",
   "p2-exp_ru_chart_alt_liberia",
@@ -2743,6 +2770,7 @@
   "p2-exp_ru_title_alt",
   "p2-exp_ru_title_alt_liberia",
   "p2-exp_ru_title_alt_senegal",
+  "p2-gsma_dig_cons_rank",
   "p2-imp_ru_chart_alt",
   "p2-imp_ru_title_alt",
   "p2-inbound_arrivals_chart",
@@ -2758,18 +2786,35 @@
   "p2-islands_title",
   "p2-landlocked_ports_alternative_1",
   "p2-landlocked_ports_alternative_2",
+  "p2-metrics_18_alt_comment",
+  "p2-metrics_18_alt_name",
+  "p2-metrics_18_alt_year",
   "p2-port_1_card",
+  "p2-port_1_card#2",
   "p2-port_2_card",
   "p2-port_3_card",
+  "p2-port_comment_djibouti",
   "p2-ports_alt_caption#2",
   "p2-ports_caption",
   "p2-ports_title",
+  "p2-ports_title#2",
   "p2-rail_km",
   "p2-rail_km_rank",
   "p2-rail_status_chart",
   "p2-rail_usage_chart",
   "p2-rails_alt_burundi_text",
   "p2-rails_alt_burundi_title",
+  "p2-rails_alt_car_text",
+  "p2-rails_alt_car_title",
+  "p2-rails_alt_chad_text",
+  "p2-rails_alt_chad_title",
+  "p2-rails_alt_gambia_subtitle",
+  "p2-rails_alt_gambia_subtitle#2",
+  "p2-rails_alt_gambia_text",
+  "p2-rails_alt_gambia_text#2",
+  "p2-rails_alt_mali_text",
+  "p2-rails_alt_mali_title",
+  "p2-rails_alt_mali_title#2",
   "p2-rails_alt_niger_text",
   "p2-rails_alt_niger_title",
   "p2-rails_alt_rwanda_text",
@@ -2803,7 +2848,8 @@
   "p2-Рисунок 140",
   "p2-Рисунок 3618",
   "p2-Рисунок 3621",
-  "p2-Рисунок 55"
+  "p2-Рисунок 55",
+  "p2-Рисунок 55#2"
  ],
  "tables": {
   "p3-pr_1_table": {

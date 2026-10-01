@@ -416,6 +416,26 @@ def text_of(tx_body, theme_colors, theme_fonts):
                 bullet = SYMBOL_BULLETS.get(typeface, {}).get(bullet, bullet)
                 margin_left = int(ppr.get('marL') or 0) / EMU_IN * DPI
 
+        # Маркер бывает задан не в абзаце, а в списковом стиле фигуры
+        # (lstStyle/lvlNpPr): так набраны буллиты железных дорог Мали.
+        # PowerPoint такой маркер рисует, поэтому берём и его — но только
+        # для своего уровня списка: у Чада маршруты набраны вторым
+        # уровнем (lvl="1"), а стиль задан лишь первому, и маркера там
+        # нет. Абзац может и явно отказаться от маркера (buNone).
+        depth = int(ppr.get('lvl') or 0) if ppr is not None else 0
+        if bullet is None and (ppr is None or ppr.find(f'{{{A}}}buNone') is None):
+            level = tx_body.find(f'{{{A}}}lstStyle/{{{A}}}lvl{depth + 1}pPr')
+            bullet_node = level.find(f'{{{A}}}buChar') if level is not None else None
+            if bullet_node is not None:
+                bullet = bullet_node.get('char')
+                bullet_font = level.find(f'{{{A}}}buFont')
+                typeface = (bullet_font.get('typeface') or '') if bullet_font is not None else ''
+                bullet = SYMBOL_BULLETS.get(typeface, {}).get(bullet, bullet)
+                margin_left = int(level.get('marL') or 0) / EMU_IN * DPI
+        # отступ абзаца важен и без маркера: маршруты Чада сдвинуты вправо
+        if ppr is not None and ppr.get('marL'):
+            margin_left = int(ppr.get('marL')) / EMU_IN * DPI
+
         paragraphs.append({
             'align': ALIGN.get(align, 'left'),
             'runs': runs,

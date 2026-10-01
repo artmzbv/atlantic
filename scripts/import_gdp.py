@@ -1484,12 +1484,18 @@ def build_rails_alt(record):
 BLOCK_NESTED_GAP = 40
 
 
-def _block_elements(group):
+def _block_elements(group, exclude=()):
     """Элементы блока-группы вместе с вложенными именованными группами.
 
     Фигура помнит только ближайшую именованную группу, а плитки КПЭ
     «Туризма» лежат в своих группах внутри блока; вложенность групп
-    extract_layout.py пишет в groupParents листа."""
+    extract_layout.py пишет в groupParents листа.
+
+    exclude — имена групп, содержимое которых в блок не входит: внутри
+    запаркованных альтернатив автор повторяет имя родного блока
+    (в «top_com_alt_djibouti» лежит своя группа «top_com»), и без
+    этого фильтра альтернатива попадала в состав родного блока
+    и сдвигала его саму на себя."""
     with open(LAYOUT, encoding='utf-8') as f:
         layout = json.load(f)
     out = []
@@ -1500,6 +1506,8 @@ def _block_elements(group):
             # путь групп у фигуры точен даже при совпадении имён
             path = el.get('groupPath')
             if path is not None:
+                if exclude and any(name in exclude for name in path):
+                    return False
                 return group in path
             name = el.get('group')
             while name:
@@ -1542,6 +1550,24 @@ def _block_elements(group):
 # у остальных стран прячется альтернатива. Блоки совмещаются верхними
 # фигурами — рубриками: левый край блока «Железные дороги» задаёт диаграмма,
 # и по нему заголовок альтернативы уехал бы левее рубрик соседних блоков.
+# Альтернатива, которую выбирает не страна, а отсутствие данных:
+# ключ вместо кода страны.
+BLOCK_ALT_NO_DATA = '—нет-данных—'
+# Блок → колонка, пустота которой включает альтернативу.
+BLOCK_ALT_WHEN_EMPTY = {
+    'metrics_18': 'made_rec_paym',
+}
+# Значение альтернативной плитки – место в индексе GSMA. Раньше фигура
+# звалась тёзкой бенчмарка родной плитки, теперь – по колонке; принимаем
+# оба имени. Пишется после копирования тёзок: пока имя было тёзкой,
+# туда попадал бенчмарк «36%».
+METRICS_18_ALT_VALUE_IDS = (
+    'p2-gsma_dig_cons_rank',
+    'p2-benchmark_made_rec_paym_value#2',
+)
+METRICS_18_ALT_RANK_COLUMNS = ('gsma_dig_cons_rank',)
+
+
 BLOCK_ALTERNATIVES = {
     'tourism': {
         'LBR': 'tourism_alt_liberia',
@@ -1555,18 +1581,45 @@ BLOCK_ALTERNATIVES = {
         'BDI': 'rails_alt_burundi',
         'RWA': 'rails_alt_rwanda',
         'NER': 'rails_alt_niger',
+        'MLI': 'rails_alt_mali',
+        'GMB': 'rails_alt_gambia',
+        'CAF': 'rails_alt_car',
+        'TCD': 'rails_alt_chad',
     },
     'exp_ru': {
         'SEN': 'exp_ru_senegal',
         'LBR': 'exp_ru_liberia',
+    },
+    # у Джибути один порт и свой комментарий: родной блок «Порты»
+    # заменяется целиком (landlocked-альтернатива ports_alt тут ни при чём)
+    'ports': {
+        'DJI': 'ports_alt_djibouti',
+    },
+    # плитка цифровых платежей: у семи стран доли нет, и вместо неё
+    # встаёт место в индексе цифровых финуслуг GSMA. Выбор идёт не по
+    # стране, а по данным, поэтому вместо кода страны стоит метка
+    'metrics_18': {
+        BLOCK_ALT_NO_DATA: 'metrics_18_alt',
     },
     'top_com': {
         'LSO': 'top_com_alt_lesotho',
         'SWZ': 'top_com_alt_eswatini',
         'SSD': 'top_com_alt_south_sudan',
         'TCD': 'top_com_alt_chad',
+        'DJI': 'top_com_alt_djibouti',
     },
 }
+# Одиночные подписи со своим вариантом у страны: дублёр лежит за краем
+# листа, у своей страны он встаёт на место родной фигуры (со своей
+# шириной — текст длиннее), а родная снимается. У остальных стран дублёр
+# снимается сам. Это не блок: группы вокруг такой фигуры нет.
+SINGLE_ALTERNATIVES = {
+    'p1-sources_metrics': {
+        'SSD': 'p1-sources_metrics_alt_south_sudan',
+    },
+}
+
+
 # Подпись источника у блока общая, а в запаркованных группах лежат её
 # копии: обычно их не ставим, иначе под блоком окажется две строки.
 BLOCK_ALT_SKIP = (RU_TRADE_SOURCE_ID,)
@@ -1577,7 +1630,16 @@ BLOCK_ALT_SKIP = (RU_TRADE_SOURCE_ID,)
 BLOCK_ALT_SOURCE = {
     'exp_ru': {'copy': RU_TRADE_SOURCE_ID, 'anchor': 'p2-imp_ru_title'},
 }
-BLOCK_ELEMENTS = {block: _block_elements(block) for block in BLOCK_ALTERNATIVES}
+# имена всех запаркованных альтернатив: их содержимое не принадлежит
+# родным блокам, даже если внутри повторено имя родной группы
+BLOCK_ALT_GROUPS = frozenset(
+    group for alternatives in BLOCK_ALTERNATIVES.values()
+    for group in alternatives.values()
+)
+BLOCK_ELEMENTS = {
+    block: _block_elements(block, exclude=BLOCK_ALT_GROUPS)
+    for block in BLOCK_ALTERNATIVES
+}
 BLOCK_ALT_ELEMENTS = {
     block: {code: _block_elements(group) for code, group in alternatives.items()}
     for block, alternatives in BLOCK_ALTERNATIVES.items()
@@ -1665,6 +1727,30 @@ def _block_anchor(elements):
     """Рамка верхней фигуры блока (рубрики); при равной высоте — левой."""
     return min((box for _, box, _ in elements),
                key=lambda box: (round(box[1], 1), box[0]))
+
+
+def build_single_alt(code):
+    """Замена одиночной подписи своим вариантом страны.
+
+    Возвращает текст, рамки и список снятых фигур: у своей страны на
+    месте родной стоит дублёр, у остальных дублёр снят.
+    """
+    text, boxes, hidden = {}, {}, []
+    for native, alternatives in SINGLE_ALTERNATIVES.items():
+        for country, ident in alternatives.items():
+            if country != code:
+                hidden.append(ident)
+                continue
+            hidden.append(native)
+            paragraphs = template_text(ident)
+            if paragraphs:
+                text[ident] = paragraphs
+            native_box, alt_box = element_box(native), element_box(ident)
+            if native_box and alt_box:
+                boxes[ident] = [
+                    native_box[0], native_box[1], alt_box[2], alt_box[3]
+                ]
+    return text, boxes, hidden
 
 
 def build_block_alt(block, code):
@@ -3982,6 +4068,15 @@ def _digital_status_size(value, box):
     return max(round(DIGITAL_STATUS_SIZE * room / width, 2), DIGITAL_STATUS_MIN)
 
 
+def _number_or_none(raw):
+    """Число из колонки или None. В таблице пропуск бывает текстом
+    («нет данных»), а не пустой ячейкой."""
+    try:
+        return None if is_missing(raw) else float(raw)
+    except (TypeError, ValueError):
+        return None
+
+
 def _share_percent(raw):
     """Доля единицы (0,137) → проценты целым («14%»); пропуск — None."""
     try:
@@ -5735,6 +5830,13 @@ def main():
         # «Туризма», у Южного Судана, Бурунди, Руанды — вместо «Железных
         # дорог»). Следы прежних прогонов вычищаются.
         for block in BLOCK_ALTERNATIVES:
+            # альтернативу может включать не страна, а пустая колонка
+            block_code = country['code']
+            empty_column = BLOCK_ALT_WHEN_EMPTY.get(block)
+            if empty_column and _number_or_none(
+                column_value(record or {}, (empty_column,))
+            ) is None:
+                block_code = BLOCK_ALT_NO_DATA
             # следы прошлых прогонов — и у альтернатив, и у родного блока:
             # состав блока в шаблоне меняется, и рамка, сдвинутая прежней
             # версией, иначе остаётся в файле страны навсегда
@@ -5749,7 +5851,7 @@ def main():
             for ident, _, _ in BLOCK_ELEMENTS[block]:
                 content.setdefault('boxes', {}).pop(ident, None)
             alt_text, alt_charts, alt_boxes, alt_hidden, alt_clones = \
-                build_block_alt(block, country['code'])
+                build_block_alt(block, block_code)
             text.update(alt_text)
             charts.update(alt_charts)
             # тёзки родных фигур наполняются в самом конце: содержимое
@@ -5758,6 +5860,14 @@ def main():
             клоны.update(alt_clones)
             content['boxes'].update(alt_boxes)
             content['hidden'] = sorted(set(content['hidden']) | set(alt_hidden))
+
+        # Одиночные подписи со своим вариантом у страны (источник метрик
+        # шапки у Южного Судана): дублёр встаёт на место родной фигуры
+        single_text, single_boxes, single_hidden = \
+            build_single_alt(country['code'])
+        text.update(single_text)
+        content.setdefault('boxes', {}).update(single_boxes)
+        content['hidden'] = sorted(set(content['hidden']) | set(single_hidden))
 
         # Денежные переводы — только на своём листе 1 страны с этим блоком.
         # Следы прежних прогонов вычищаются: блок собирается с нуля.
@@ -5909,6 +6019,17 @@ def main():
                 text[ident] = text[base]
             if charts.get(base) is not None:
                 charts[ident] = charts[base]
+
+        # Место в индексе цифровых финуслуг: фигура названа тёзкой
+        # бенчмарка родной плитки, поэтому значение кладём после копирования
+        # тёзок — иначе в плитку попадал бы бенчмарк «36%»
+        for ident in METRICS_18_ALT_VALUE_IDS:
+            if ident not in text:
+                continue
+            место = column_value(record or {}, METRICS_18_ALT_RANK_COLUMNS)
+            text[ident] = [['']] if is_missing(место) else [
+                split_rank_runs(место, runs.get(ident, 1))
+            ]
 
         # На Windows файл иногда кратковременно недоступен для записи.
         # Повторяем только открытие, не прерывая импорт остальных стран.

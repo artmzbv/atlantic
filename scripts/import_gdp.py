@@ -80,6 +80,8 @@ NOTES = os.path.join(ROOT, 'src', 'data', 'notes.json')
 # отдаёт пустоту, и подпись исчезает у всех стран разом (так дважды
 # пропадал год торговли с Россией)
 COLUMNS = os.path.join(ROOT, 'src', 'data', 'columns.json')
+# Список элементов для прогресса заполнения в выпадающем списке стран.
+COVERAGE = os.path.join(ROOT, 'src', 'data', 'sheet', 'coverage_elements.json')
 
 
 NOTES_COLUMNS = {
@@ -1163,7 +1165,11 @@ DIGITAL_YEARS = {
 # у всех стран, даже без значения). Годы цены и коммерции — тоже
 # текст шаблона: колонок под них нет; год берётся оттуда и
 # показывается только при заполненном значении.
-DIGITAL_SPEED_ID = 'p2-speed'
+# Плитка скорости ШПД: фигуру и колонку переименовали под Ookla,
+# прежние имена принимаются, чтобы не ломаться на полпути
+DIGITAL_SPEED_IDS = ('p2-median_speed_fixed_internet_ookla', 'p2-speed')
+DIGITAL_SPEED_COLUMNS = ('median_speed_fixed_internet_ookla',
+                         'speed_fixed_internet')
 DIGITAL_PRICE_ID = 'p2-price_mob_internet'
 DIGITAL_PRICE_RANK_ID = 'p2-price_mob_internet_rank'
 DIGITAL_PAYM_ID = 'p2-made_rec_paym'
@@ -1556,16 +1562,24 @@ BLOCK_ALT_NO_DATA = '—нет-данных—'
 # Блок → колонка, пустота которой включает альтернативу.
 BLOCK_ALT_WHEN_EMPTY = {
     'metrics_18': 'made_rec_paym',
+    'metrics_20': 'median_speed_fixed_internet_ookla',
 }
-# Значение альтернативной плитки – место в индексе GSMA. Раньше фигура
-# звалась тёзкой бенчмарка родной плитки, теперь – по колонке; принимаем
-# оба имени. Пишется после копирования тёзок: пока имя было тёзкой,
-# туда попадал бенчмарк «36%».
-METRICS_18_ALT_VALUE_IDS = (
-    'p2-gsma_dig_cons_rank',
-    'p2-benchmark_made_rec_paym_value#2',
-)
-METRICS_18_ALT_RANK_COLUMNS = ('gsma_dig_cons_rank',)
+# Значения альтернативных плиток: id фигуры → (колонка, вид значения).
+# Пишутся после копирования тёзок: у плитки индекса GSMA фигура раньше
+# звалась тёзкой бенчмарка родной плитки, и туда попадал её «36%».
+# «rank» печатается как «N/54», «number» – целым числом.
+BLOCK_ALT_VALUES = {
+    'p2-gsma_dig_cons_rank': ('gsma_dig_cons_rank', 'rank'),
+    'p2-benchmark_made_rec_paym_value#2': ('gsma_dig_cons_rank', 'rank'),
+    'p2-average_speed_fixed_internet_ispreview':
+        ('average_speed_fixed_internet_ispreview', 'number'),
+    # в шаблоне имя фигуры задвоено – принимаем и его, и обычное
+    'p2-average_speed_fixed_internet_ispreview_rank'
+    'average_speed_fixed_internet_ispreview_rank':
+        ('average_speed_fixed_internet_ispreview_rank', 'rank'),
+    'p2-average_speed_fixed_internet_ispreview_rank':
+        ('average_speed_fixed_internet_ispreview_rank', 'rank'),
+}
 
 
 BLOCK_ALTERNATIVES = {
@@ -1601,6 +1615,11 @@ BLOCK_ALTERNATIVES = {
     'metrics_18': {
         BLOCK_ALT_NO_DATA: 'metrics_18_alt',
     },
+    # плитка скорости ШПД: у пяти стран нет медианы Ookla, и вместо неё
+    # встаёт средняя скорость по ISPreview с местом в рейтинге
+    'metrics_20': {
+        BLOCK_ALT_NO_DATA: 'metrics_20_alt',
+    },
     'top_com': {
         'LSO': 'top_com_alt_lesotho',
         'SWZ': 'top_com_alt_eswatini',
@@ -1617,6 +1636,14 @@ SINGLE_ALTERNATIVES = {
     'p1-sources_metrics': {
         'SSD': 'p1-sources_metrics_alt_south_sudan',
     },
+}
+# То же, но выбор не по стране, а по пустой колонке: сноска об источнике
+# скорости ШПД идёт за своей плиткой (Ookla или M-Lab).
+SINGLE_ALT_WHEN_EMPTY = {
+    'p2-median_speed_fixed_internet_ookla_source': (
+        'p2-average_speed_fixed_internet_ispreview_source',
+        'median_speed_fixed_internet_ookla',
+    ),
 }
 
 
@@ -1729,27 +1756,37 @@ def _block_anchor(elements):
                key=lambda box: (round(box[1], 1), box[0]))
 
 
-def build_single_alt(code):
-    """Замена одиночной подписи своим вариантом страны.
+def build_single_alt(code, record=None):
+    """Замена одиночной подписи своим вариантом.
 
-    Возвращает текст, рамки и список снятых фигур: у своей страны на
-    месте родной стоит дублёр, у остальных дублёр снят.
+    Вариант выбирает либо страна (SINGLE_ALTERNATIVES), либо пустая
+    колонка (SINGLE_ALT_WHEN_EMPTY). Возвращает текст, рамки и список
+    снятых фигур: на месте родной стоит дублёр, у остальных стран
+    дублёр снят.
     """
+    пары = [(native, ident, country == code)
+            for native, alternatives in SINGLE_ALTERNATIVES.items()
+            for country, ident in alternatives.items()]
+    пары += [
+        (native, ident,
+         _number_or_none(column_value(record or {}, (column,))) is None)
+        for native, (ident, column) in SINGLE_ALT_WHEN_EMPTY.items()
+    ]
+
     text, boxes, hidden = {}, {}, []
-    for native, alternatives in SINGLE_ALTERNATIVES.items():
-        for country, ident in alternatives.items():
-            if country != code:
-                hidden.append(ident)
-                continue
-            hidden.append(native)
-            paragraphs = template_text(ident)
-            if paragraphs:
-                text[ident] = paragraphs
-            native_box, alt_box = element_box(native), element_box(ident)
-            if native_box and alt_box:
-                boxes[ident] = [
-                    native_box[0], native_box[1], alt_box[2], alt_box[3]
-                ]
+    for native, ident, своя in пары:
+        if not своя:
+            hidden.append(ident)
+            continue
+        hidden.append(native)
+        paragraphs = template_text(ident)
+        if paragraphs:
+            text[ident] = paragraphs
+        native_box, alt_box = element_box(native), element_box(ident)
+        if native_box and alt_box:
+            boxes[ident] = [
+                native_box[0], native_box[1], alt_box[2], alt_box[3]
+            ]
     return text, boxes, hidden
 
 
@@ -4118,8 +4155,16 @@ def build_digital_extra(record, runs):
             return None
         return None if value is None else format_header_value(value, rule)
 
-    speed = number('speed_fixed_internet', ((0, 0),))
-    text[DIGITAL_SPEED_ID] = [[speed]] if speed else [['—']]
+    speed = number(
+        next((c for c in DIGITAL_SPEED_COLUMNS if c in record),
+             DIGITAL_SPEED_COLUMNS[0]),
+        ((0, 0),)
+    )
+    # пишем только в ту фигуру, что есть в макете: иначе прежнее имя
+    # каждый импорт попадает в «следы переименованных фигур»
+    for ident in DIGITAL_SPEED_IDS:
+        if ident in layout_ids_all():
+            text[ident] = [[speed]] if speed else [['—']]
 
     values = {
         DIGITAL_PRICE_ID: number('price_mob_internet', ((10, 0), (0, 1))),
@@ -5326,6 +5371,49 @@ def read_table():
     return table
 
 
+def report_coverage():
+    """Мёртвые id в списке прогресса.
+
+    Переименовали фигуру в шаблоне – в coverage_elements.json остаётся
+    старое имя, элемент не заполняется ни у кого, и 100% пропадает
+    сразу у всех стран. Проверка печатает такие id при каждом импорте.
+    """
+    if not os.path.exists(COVERAGE):
+        return
+    with open(COVERAGE, encoding='utf-8') as f:
+        coverage = json.load(f)
+    известные = layout_ids_all()
+    мёртвые = {
+        block: [ident for ident in idents if ident not in известные]
+        for block, idents in (coverage.get('blocks') or {}).items()
+    }
+    мёртвые = {block: ids for block, ids in мёртвые.items() if ids}
+    if not мёртвые:
+        return
+    print('  ВНИМАНИЕ: в прогрессе (coverage_elements.json) фигуры, '
+          'которых нет в макете – 100% не достижимы ни у кого:')
+    for block, ids in sorted(мёртвые.items()):
+        print(f'    {block}: ' + ', '.join(sorted(ids)))
+
+
+_LAYOUT_IDS_ALL = None
+
+
+def layout_ids_all():
+    """Все id макета, включая свои листы стран."""
+    global _LAYOUT_IDS_ALL
+    if _LAYOUT_IDS_ALL is None:
+        with open(LAYOUT, encoding='utf-8') as f:
+            layout = json.load(f)
+        известные = {el['id'] for sheet in layout['sheets']
+                     for el in sheet.get('elements') or []}
+        for variants in ('sheet1Variants', 'sheet3Variants'):
+            for sheet in (layout.get(variants) or {}).values():
+                известные |= {el['id'] for el in sheet.get('elements') or []}
+        _LAYOUT_IDS_ALL = известные
+    return _LAYOUT_IDS_ALL
+
+
 def report_columns(header):
     """Что стало с колонками таблицы со времени прошлого импорта."""
     names = sorted({name for name in header if name})
@@ -5864,7 +5952,7 @@ def main():
         # Одиночные подписи со своим вариантом у страны (источник метрик
         # шапки у Южного Судана): дублёр встаёт на место родной фигуры
         single_text, single_boxes, single_hidden = \
-            build_single_alt(country['code'])
+            build_single_alt(country['code'], record or {})
         text.update(single_text)
         content.setdefault('boxes', {}).update(single_boxes)
         content['hidden'] = sorted(set(content['hidden']) | set(single_hidden))
@@ -6023,13 +6111,18 @@ def main():
         # Место в индексе цифровых финуслуг: фигура названа тёзкой
         # бенчмарка родной плитки, поэтому значение кладём после копирования
         # тёзок — иначе в плитку попадал бы бенчмарк «36%»
-        for ident in METRICS_18_ALT_VALUE_IDS:
+        for ident, (column, вид) in BLOCK_ALT_VALUES.items():
             if ident not in text:
                 continue
-            место = column_value(record or {}, METRICS_18_ALT_RANK_COLUMNS)
-            text[ident] = [['']] if is_missing(место) else [
-                split_rank_runs(место, runs.get(ident, 1))
-            ]
+            значение = column_value(record or {}, (column,))
+            if is_missing(значение):
+                text[ident] = [['']]
+            elif вид == 'rank':
+                text[ident] = [split_rank_runs(значение, runs.get(ident, 1))]
+            else:
+                text[ident] = [[format_header_value(
+                    float(значение), ((0, 0),)
+                )]]
 
         # На Windows файл иногда кратковременно недоступен для записи.
         # Повторяем только открытие, не прерывая импорт остальных стран.
@@ -6073,6 +6166,7 @@ def main():
     if MISSING_COLUMNS:
         print('  колонок нет в data.xlsx (подписи остались без значения):',
               '; '.join(sorted(MISSING_COLUMNS)))
+    report_coverage()
     if AGRO_UNIT_MISSING:
         print(f'  в подписи {AGRO_CAPTION_ID} нет «{AGRO_UNIT}» — единицы '
               'не переведены в тыс. т:', ', '.join(sorted(AGRO_UNIT_MISSING)))

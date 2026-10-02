@@ -133,11 +133,6 @@
     "/54"
    ]
   ],
-  "p2-speed": [
-   [
-    "—"
-   ]
-  ],
   "p2-price_mob_internet": [
    [
     "4,1"
@@ -901,6 +896,18 @@
     "на 2024 г."
    ]
   ],
+  "p2-median_speed_fixed_internet_ookla": [
+   [
+    "—"
+   ]
+  ],
+  "p2-average_speed_fixed_internet_ispreview_source": [
+   [
+    "*Источник",
+    ":",
+    " M-Lab"
+   ]
+  ],
   "p1-gdp_str_year": [
    [
     "Структура ВВП по добавленной стоимости в 2022 г."
@@ -1191,9 +1198,7 @@
     "реализован. "
    ],
    [
-    "В 2017 ",
-    "г. дочка ",
-    "китайской ",
+    "В 2017 г. дочка китайской ",
     "CSRG ",
     "получила",
     " заказ на новое ТЭО.   В 2026 г. ",
@@ -1204,6 +1209,27 @@
   "p2-rails_alt_chad_title": [
    [
     "Железные дороги"
+   ]
+  ],
+  "p2-average_speed_fixed_internet_ispreview": [
+   [
+    "10"
+   ]
+  ],
+  "p2-TextBox 3484": [
+   [
+    "Средняя скорость загрузки по ШПД, Мбит/с*"
+   ]
+  ],
+  "p2-TextBox 3485": [
+   [
+    "2024",
+    " г."
+   ]
+  ],
+  "p2-average_speed_fixed_internet_ispreview_rankaverage_speed_fixed_internet_ispreview_rank": [
+   [
+    "20/54"
    ]
   ],
   "p1-top_com_alt_chad_text": [
@@ -2421,6 +2447,12 @@
   }
  },
  "boxes": {
+  "p2-average_speed_fixed_internet_ispreview_source": [
+   745.53,
+   828.66,
+   134.21,
+   19.39
+  ],
   "p2-TextBox 49": [
    471.9200000000001,
    314.31,
@@ -2486,6 +2518,30 @@
    83.14,
    146.39,
    24.23
+  ],
+  "p2-average_speed_fixed_internet_ispreview": [
+   875.3799999999998,
+   668.62,
+   51.83,
+   27.47
+  ],
+  "p2-TextBox 3484": [
+   875.18,
+   642.09,
+   139.84,
+   32.31
+  ],
+  "p2-TextBox 3485": [
+   875.7899999999998,
+   689.4,
+   49.44,
+   17.77
+  ],
+  "p2-average_speed_fixed_internet_ispreview_rankaverage_speed_fixed_internet_ispreview_rank": [
+   925.7899999999998,
+   672.01,
+   67.21,
+   25.85
   ],
   "p1-top_com_chart#6": [
    56.409999999999854,
@@ -2676,6 +2732,10 @@
   "p2-TextBox 3604",
   "p2-TextBox 3626",
   "p2-TextBox 3630",
+  "p2-TextBox 3705",
+  "p2-TextBox 3707",
+  "p2-TextBox 3709",
+  "p2-TextBox 3710",
   "p2-TextBox 3738",
   "p2-TextBox 3742",
   "p2-TextBox 3744",
@@ -2706,6 +2766,8 @@
   "p2-islands_title",
   "p2-landlocked_ports_alternative_1",
   "p2-landlocked_ports_alternative_2",
+  "p2-median_speed_fixed_internet_ookla",
+  "p2-median_speed_fixed_internet_ookla_source",
   "p2-metrics_18_alt_comment",
   "p2-metrics_18_alt_name",
   "p2-metrics_18_alt_year",

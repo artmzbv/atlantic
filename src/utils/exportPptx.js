@@ -1220,7 +1220,10 @@ const hideSmallPieLabels = (doc, data) => {
 // Подписи круговой встают за краем кольца по углу своего сектора: шаблонные
 // сдвиги посчитаны под доли Мадагаскара и у другой страны уводят процент
 // в чужой сектор.
+// У диаграмм запаркованных блоков доли шаблонные, а подписи автор
+// расставил руками (keepLabelOffsets) — там сдвиги не трогаем.
 const setPieLabelOffsets = (doc, data, box, plot) => {
+  if (data.keepLabelOffsets) return;
   if (!doc.getElementsByTagNameNS(NS.c, 'doughnutChart').length
     && !doc.getElementsByTagNameNS(NS.c, 'pieChart').length) return;
   const holeNode = doc.getElementsByTagNameNS(NS.c, 'holeSize')[0];

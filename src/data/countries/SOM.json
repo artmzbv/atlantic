@@ -844,12 +844,12 @@
   ],
   "p1-res_comment": [
    [
-    ""
+    "https://www.imf.org/-/media/files/publications/cr/2025/english/1somea2025002-source-pdf.pdf"
    ]
   ],
   "p1-res_star": [
    [
-    ""
+    "*"
    ]
   ],
   "p2-tr_ru_source": [
@@ -1030,7 +1030,7 @@
   ],
   "p1-res": [
    [
-    "—"
+    "0,2"
    ]
   ],
   "p1-tr_b": [
@@ -1081,7 +1081,8 @@
   ],
   "p1-res_year": [
    [
-    ""
+    "2025 ",
+    "г."
    ]
   ],
   "p1-tr_b_year": [
@@ -1200,6 +1201,58 @@
   "p1-investors_title": [
    [
     "Ключевые инвесторы - Турция и Великобритания"
+   ]
+  ],
+  "p2-tourism_alt_title_somalia": [
+   [
+    "Туризм"
+   ]
+  ],
+  "p2-inbound_arrivals_title_alt_somalia": [
+   [
+    "Туристический рынок не развит. "
+   ],
+   [
+    "Спрос поддерживается диаспорой"
+   ]
+  ],
+  "p2-tourism_info_alt_somalia": [
+   [
+    "Сомалийская диаспора по регионам, 2024 г. "
+   ]
+  ],
+  "p2-tourism_note_alt_somalia": [
+   [
+    "Источник:",
+    " ",
+    "ООН"
+   ]
+  ],
+  "p2-tourism_alt_info_somalia": [
+   [
+    "В 2019 г. правительство ",
+    "одобрило",
+    " новую National Tourism Policy с целью восстановить отрасль и к 2030 г. вернуть Сомали на международный туристический рынок"
+   ],
+   [],
+   [
+    "Власти ",
+    "оценивают",
+    " гостиничную вместимость страны в 100 тыс. мест, что ниже существующего спроса."
+   ],
+   [],
+   [
+    "Численность иностранных посетителей в 2024 г. ",
+    "составляла",
+    " лишь 10 тыс"
+   ]
+  ],
+  "p2-total_visitors_mln_alt_somalia": [
+   [
+    "1,9 "
+   ],
+   [
+    "млн чел"
    ]
   ],
   "p2-water_caption": [
@@ -2258,12 +2311,79 @@
    ]
   },
   "p2-rail_usage_chart": null,
-  "p2-rail_status_chart": null
+  "p2-rail_status_chart": null,
+  "p2-tourism_chart_somalia": {
+   "categories": [
+    "Восточная Африка",
+    "Ближний Восток",
+    "Европа",
+    "Северная Африка",
+    "Южная Африка",
+    "Северная Америка ",
+    "Прочие"
+   ],
+   "series": [
+    {
+     "values": [
+      0.49657986127256026,
+      0.1950155869464361,
+      0.16738324256016499,
+      0.09303397303360106,
+      0.02217820472681771,
+      0.017910780876568125,
+      0.00789835058385178
+     ],
+     "name": "share"
+    }
+   ],
+   "keepLabelOffsets": true
+  }
  },
- "boxes": {},
+ "boxes": {
+  "p2-tourism_chart_somalia": [
+   46.69000000000051,
+   644.53,
+   259.28,
+   169.45
+  ],
+  "p2-tourism_alt_title_somalia": [
+   54.590000000000146,
+   575.63,
+   68.18,
+   25.85
+  ],
+  "p2-inbound_arrivals_title_alt_somalia": [
+   45.76000000000022,
+   596.56,
+   421.13,
+   38.78
+  ],
+  "p2-tourism_info_alt_somalia": [
+   46.320000000000164,
+   626.8699999999999,
+   221.35,
+   21.0
+  ],
+  "p2-tourism_note_alt_somalia": [
+   46.16000000000031,
+   792.29,
+   425.91,
+   19.39
+  ],
+  "p2-tourism_alt_info_somalia": [
+   285.1600000000003,
+   632.67,
+   200.39,
+   168.02
+  ],
+  "p2-total_visitors_mln_alt_somalia": [
+   96.80000000000018,
+   702.5699999999999,
+   70.99,
+   38.78
+  ]
+ },
  "hidden": [
-  "p1-res_comment",
-  "p1-res_star",
   "p1-sources_metrics_alt_south_sudan",
   "p1-top_com_10_rank#2",
   "p1-top_com_10_rank#3",
@@ -2336,6 +2456,13 @@
   "p1-top_com_text#5",
   "p2-ExportTitle_liberia",
   "p2-ExportTitle_senegal",
+  "p2-TextBox 10",
+  "p2-TextBox 13",
+  "p2-TextBox 15",
+  "p2-TextBox 16",
+  "p2-TextBox 18",
+  "p2-TextBox 20",
+  "p2-TextBox 34",
   "p2-TextBox 3484",
   "p2-TextBox 3485",
   "p2-TextBox 3738",
@@ -2347,6 +2474,7 @@
   "p2-TextBox 3758",
   "p2-TextBox 3760",
   "p2-TextBox 3761",
+  "p2-TextBox 38",
   "p2-TextBox 49",
   "p2-average_speed_fixed_internet_ispreview",
   "p2-average_speed_fixed_internet_ispreview_rankaverage_speed_fixed_internet_ispreview_rank",
@@ -2360,7 +2488,9 @@
   "p2-gsma_dig_cons_rank",
   "p2-imp_ru_chart_alt",
   "p2-imp_ru_title_alt",
+  "p2-inbound_arrivals_chart",
   "p2-inbound_arrivals_chart_alt_djibouti",
+  "p2-inbound_arrivals_title",
   "p2-inbound_arrivals_title_alt_djibouti",
   "p2-inbound_arrivals_title_alt_liberia",
   "p2-inbound_arrivals_title_alt_mauritania",
@@ -2402,8 +2532,11 @@
   "p2-rails_alt_rwanda_title",
   "p2-rails_alt_south_sudan_text",
   "p2-rails_alt_south_sudan_title",
+  "p2-total_visitors_mln",
   "p2-total_visitors_mln_alt_djibouti",
+  "p2-tour_dir_empl",
   "p2-tour_dir_empl_alt_djibouti",
+  "p2-tour_dir_gdp",
   "p2-tour_dir_gdp_alt_djibouti",
   "p2-tourism_alt_chart_mauritania",
   "p2-tourism_alt_chart_south_sudan",
@@ -2414,14 +2547,17 @@
   "p2-tourism_alt_title_liberia",
   "p2-tourism_alt_title_mauritania",
   "p2-tourism_alt_title_south_sudan",
+  "p2-tourism_info",
   "p2-tourism_info_alt_djibouti",
   "p2-tourism_info_alt_mauritania",
   "p2-tourism_info_alt_south_sudan",
+  "p2-tourism_note",
   "p2-tourism_note_alt_djibouti",
   "p2-tourism_note_alt_mauritania",
   "p2-tourism_note_alt_south_sudan",
   "p2-tourism_note_burundi",
   "p2-tourism_note_gabon",
+  "p2-tourism_title",
   "p2-tr_ru_source#2",
   "p2-tr_ru_source#3",
   "p2-tr_ru_source#4",

@@ -1589,6 +1589,7 @@ BLOCK_ALTERNATIVES = {
         # блок назван mauritania и по содержанию про Мавританию (MRT)
         'MRT': 'tourism_alt_mauritania',
         'SSD': 'tourism_alt_south_sudan',
+        'SOM': 'tourism_alt_somalia',
     },
     'rails': {
         'SSD': 'rails_alt_south_sudan',
@@ -5490,8 +5491,14 @@ def template_chart(ident):
         series.append(entry)
     if not series:
         return None
-    return {'categories': list(chart.get('categories') or []),
-            'series': series}
+    готово = {'categories': list(chart.get('categories') or []),
+              'series': series}
+    # круговую диаграмму автор подписал руками (у диаспоры Сомали «50%»
+    # уведено вверх от легенды): сдвиги подписей остаются шаблонными,
+    # а не пересчитываются по долям — и в вебе, и в обеих выгрузках
+    if chart.get('kind') in ('pie', 'doughnut'):
+        готово['keepLabelOffsets'] = True
+    return готово
 
 
 def to_share(value):

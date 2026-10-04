@@ -684,6 +684,11 @@ const SheetChart = ({ chart, width, height, inset = 0 }) => {
         bottom: (box.y + box.h) * height + 2,
       });
     }
+    // Авторская диаграмма из шаблона: подписи расставлены руками,
+    // сдвиг хранится долями рамки — ставим их туда, где их поставил автор,
+    // а не на окружность. Так же поступают обе выгрузки.
+    const manualOffset = (index) => (chart.keepLabelOffsets
+      ? labels?.points?.[index] : null);
     const renderLabel = ({ cx, cy, midAngle, outerRadius, index }) => {
       const slice = slices[index];
       const share = total ? slice.value / total : 0;
@@ -704,6 +709,22 @@ const SheetChart = ({ chart, width, height, inset = 0 }) => {
       const radius = outerRadius + PIE_LABEL_MARGIN;
       let x = cx + Math.cos(radian) * radius;
       let y = cy + Math.sin(radian) * radius;
+
+      // ручной сдвиг автора: отсчитывается от середины кольца, как в PowerPoint
+      const manual = manualOffset(index);
+      if (manual && (manual.dx !== undefined || manual.dy !== undefined)) {
+        const middle = (outerRadius + inner) / 2;
+        return (
+          <LabelLines
+            x={cx + Math.cos(radian) * middle + (manual.dx || 0) * width}
+            y={cy + Math.sin(radian) * middle + (manual.dy || 0) * height}
+            lines={lines}
+            font={labels?.points?.[index]?.font || labels?.font}
+            anchor="middle"
+            centered
+          />
+        );
+      }
 
       const fontSize = labels?.font?.sz || DEFAULT_LABEL_SIZE;
       // жирный Arial шире обычного примерно на пятую часть

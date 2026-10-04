@@ -36170,6 +36170,621 @@
       "wrap": true
      },
      "structural": true
+    },
+    {
+     "id": "p2-tourism_chart_somalia",
+     "name": "tourism_chart_somalia",
+     "nameIndex": 1,
+     "groupPath": [
+      "tourism_alt_somalia"
+     ],
+     "group": "tourism_alt_somalia",
+     "box": [
+      -2732.2,
+      644.34,
+      259.28,
+      169.45
+     ],
+     "kind": "chart",
+     "chart": {
+      "kind": "doughnut",
+      "plot": {
+       "x": 0.0997524654495033,
+       "y": 0.10184183559039975,
+       "w": 0.46466550937891155,
+       "h": 0.7491056614387978
+      },
+      "barDir": null,
+      "grouping": null,
+      "holeSize": 60,
+      "gapWidth": null,
+      "overlap": null,
+      "categories": [
+       "Восточная Африка",
+       "Ближний Восток",
+       "Европа",
+       "Северная Африка",
+       "Южная Африка",
+       "Северная Америка ",
+       "Прочие"
+      ],
+      "categoriesOuter": null,
+      "series": [
+       {
+        "name": "share",
+        "format": "0%",
+        "values": [
+         0.49657986127256026,
+         0.1950155869464361,
+         0.16738324256016499,
+         0.09303397303360106,
+         0.02217820472681771,
+         0.017910780876568125,
+         0.00789835058385178
+        ],
+        "color": null,
+        "points": {
+         "0": "#112C3F",
+         "1": "#4190CB",
+         "2": "#80B5DC",
+         "3": "#C0DAEE",
+         "4": "#C0DAEECC",
+         "5": "#C0DAEE80",
+         "6": "#F2F2F2"
+        },
+        "labels": {
+         "showVal": true,
+         "showCat": false,
+         "showPercent": false,
+         "showSer": false,
+         "position": null,
+         "numFmt": null,
+         "font": {
+          "sz": 10.67,
+          "b": true,
+          "color": null
+         },
+         "points": {
+          "0": {
+           "dx": 0.009229222527834667,
+           "dy": -0.2969371305083759
+          },
+          "1": {
+           "dx": -0.07494320249417274,
+           "dy": 0.07723994038321601
+          },
+          "2": {
+           "dx": -0.09263810494834672,
+           "dy": 0.0
+          },
+          "3": {
+           "dx": -0.059723811240397516,
+           "dy": -0.08998278855197077
+          },
+          "4": {
+           "dx": -0.03011497424541546,
+           "dy": -0.10894388126207373
+          },
+          "5": {
+           "dx": 0.00798085566434246,
+           "dy": -0.11063838487474303
+          },
+          "6": {
+           "delete": true
+          }
+         }
+        },
+        "kind": "doughnut"
+       }
+      ],
+      "legend": {
+       "pos": "r",
+       "font": {
+        "sz": 8.0,
+        "b": false,
+        "color": "#595959"
+       },
+       "box": {
+        "x": 0.6012184274996274,
+        "y": 0.03934222281700228,
+        "w": 0.34997411667136163,
+        "h": 0.7866536310703192
+       }
+      },
+      "shapes": null,
+      "labels": {
+       "showVal": false,
+       "showCat": false,
+       "showPercent": false,
+       "showSer": false,
+       "position": null,
+       "numFmt": null,
+       "font": null,
+       "points": {}
+      },
+      "axis": {},
+      "axis2": null,
+      "font": {
+       "sz": null,
+       "b": false,
+       "color": null
+      }
+     }
+    },
+    {
+     "id": "p2-tourism_alt_title_somalia",
+     "name": "tourism_alt_title_somalia",
+     "nameIndex": 1,
+     "groupPath": [
+      "tourism_alt_somalia"
+     ],
+     "group": "tourism_alt_somalia",
+     "box": [
+      -2724.3,
+      575.44,
+      68.18,
+      25.85
+     ],
+     "fill": "#FFFFFF",
+     "kind": "shape",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Туризм",
+          "sz": 13.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#404040",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     },
+     "structural": true
+    },
+    {
+     "id": "p2-inbound_arrivals_title_alt_somalia",
+     "name": "inbound_arrivals_title_alt_somalia",
+     "nameIndex": 1,
+     "groupPath": [
+      "tourism_alt_somalia"
+     ],
+     "group": "tourism_alt_somalia",
+     "box": [
+      -2733.13,
+      596.37,
+      421.13,
+      38.78
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Туристический рынок не развит. ",
+          "sz": 12.0,
+          "b": true,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       },
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Спрос поддерживается диаспорой",
+          "sz": 12.0,
+          "b": true,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     }
+    },
+    {
+     "id": "p2-tourism_info_alt_somalia",
+     "name": "tourism_info_alt_somalia",
+     "nameIndex": 1,
+     "groupPath": [
+      "tourism_alt_somalia"
+     ],
+     "group": "tourism_alt_somalia",
+     "box": [
+      -2732.57,
+      626.68,
+      221.35,
+      21.0
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Сомалийская диаспора по регионам, 2024 г. ",
+          "sz": 9.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     }
+    },
+    {
+     "id": "p2-tourism_note_alt_somalia",
+     "name": "tourism_note_alt_somalia",
+     "nameIndex": 1,
+     "groupPath": [
+      "tourism_alt_somalia"
+     ],
+     "group": "tourism_alt_somalia",
+     "box": [
+      -2732.73,
+      792.1,
+      425.91,
+      19.39
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Источник:",
+          "sz": 8.0,
+          "b": false,
+          "i": true,
+          "u": false,
+          "color": "#595959",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": " ",
+          "sz": 8.0,
+          "b": false,
+          "i": true,
+          "u": false,
+          "color": "#595959",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "ООН",
+          "sz": 8.0,
+          "b": false,
+          "i": true,
+          "u": false,
+          "color": "#595959",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     },
+     "structural": true
+    },
+    {
+     "id": "p2-tourism_alt_info_somalia",
+     "name": "tourism_alt_info_somalia",
+     "nameIndex": 1,
+     "groupPath": [
+      "tourism_alt_somalia"
+     ],
+     "group": "tourism_alt_somalia",
+     "box": [
+      -2493.73,
+      632.48,
+      200.39,
+      168.02
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "В 2019 г. правительство ",
+          "sz": 9.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "одобрило",
+          "sz": 9.33,
+          "b": false,
+          "i": false,
+          "u": true,
+          "color": "#AD1B66",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": " новую National Tourism Policy с целью восстановить отрасль и к 2030 г. вернуть Сомали на международный туристический рынок",
+          "sz": 9.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": "▪",
+        "marginLeft": 18.0
+       },
+       {
+        "align": "left",
+        "runs": [],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": "▪",
+        "marginLeft": 18.0
+       },
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Власти ",
+          "sz": 9.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "оценивают",
+          "sz": 9.33,
+          "b": false,
+          "i": false,
+          "u": true,
+          "color": "#AD1B66",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": " гостиничную вместимость страны в 100 тыс. мест, что ниже существующего спроса.",
+          "sz": 9.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": "▪",
+        "marginLeft": 18.0
+       },
+       {
+        "align": "left",
+        "runs": [],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": "▪",
+        "marginLeft": 18.0
+       },
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Численность иностранных посетителей в 2024 г. ",
+          "sz": 9.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "составляла",
+          "sz": 9.33,
+          "b": false,
+          "i": false,
+          "u": true,
+          "color": "#AD1B66",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": " лишь 10 тыс",
+          "sz": 9.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": "▪",
+        "marginLeft": 18.0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     }
+    },
+    {
+     "id": "p2-total_visitors_mln_alt_somalia",
+     "name": "total_visitors_mln_alt_somalia",
+     "nameIndex": 1,
+     "groupPath": [
+      "tourism_alt_somalia"
+     ],
+     "group": "tourism_alt_somalia",
+     "box": [
+      -2682.09,
+      702.38,
+      70.99,
+      38.78
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "center",
+        "runs": [
+         {
+          "t": "1,9 ",
+          "sz": 12.0,
+          "b": true,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       },
+       {
+        "align": "center",
+        "runs": [
+         {
+          "t": "млн чел",
+          "sz": 12.0,
+          "b": true,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     }
     }
    ],
    "groupParents": {

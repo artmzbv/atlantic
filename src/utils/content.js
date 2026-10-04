@@ -95,6 +95,7 @@ const applyChart = (chart, replacement) => {
       valCeiling: replacement.valCeiling ?? chart.valCeiling,
       valHeadroom: replacement.valHeadroom ?? chart.valHeadroom,
       labelNumFmt: replacement.labelNumFmt ?? chart.labelNumFmt,
+      keepLabelOffsets: replacement.keepLabelOffsets ?? chart.keepLabelOffsets,
       rankChars: replacement.rankChars ?? chart.rankChars,
       categories: replacement.categories || chart.categories,
     };
@@ -127,6 +128,9 @@ const applyChart = (chart, replacement) => {
     // потолок шкалы и длина меток мест — по ним считается запас справа
     valCeiling: replacement.valCeiling ?? chart.valCeiling,
     valHeadroom: replacement.valHeadroom ?? chart.valHeadroom,
+    // у авторской круговой из запаркованного блока подписи расставлены
+    // руками: веб ставит их туда же, а не на окружность
+    keepLabelOffsets: replacement.keepLabelOffsets ?? chart.keepLabelOffsets,
     labelNumFmt: replacement.labelNumFmt ?? chart.labelNumFmt,
     rankChars: replacement.rankChars ?? chart.rankChars,
     categories: replacement.categories || chart.categories,

@@ -2463,7 +2463,13 @@ def _pie_label_offsets(values, box, plot, hole):
 
 
 def _set_pie_label_offsets(root, data, box, plot):
-    """Проставляет подписям круговой сдвиги, посчитанные по её долям."""
+    """Проставляет подписям круговой сдвиги, посчитанные по её долям.
+
+    У диаграмм запаркованных блоков доли шаблонные, а подписи автор
+    расставил руками (keepLabelOffsets) — там сдвиги не трогаем.
+    """
+    if data.get('keepLabelOffsets'):
+        return
     if root.find(f'.//{{{C}}}doughnutChart') is None \
             and root.find(f'.//{{{C}}}pieChart') is None:
         return

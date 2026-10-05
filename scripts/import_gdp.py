@@ -1604,6 +1604,7 @@ BLOCK_ALTERNATIVES = {
         'LBY': 'rails_alt_lybia',
         'SOM': 'rails_alt_somalia',
         'GNB': 'rails_alt_guinea_bissau',
+        'GNQ': 'rails_alt_eq_guinea',
     },
     'exp_ru': {
         'SEN': 'exp_ru_senegal',

@@ -867,7 +867,7 @@
     "Источник: ",
     "UN Comtrade ",
     "по данным",
-    " Экваториальной Гвинеи"
+    " России"
    ]
   ],
   "p2-TextBox 48": [
@@ -1220,6 +1220,33 @@
     "Ключевые инвесторы - Китай и Южная Корея"
    ]
   ],
+  "p2-rails_alt_eq_guinea_text": [
+   [
+    "В Экваториальной Гвинее нет",
+    " ",
+    "действующих железных дорог."
+   ],
+   [
+    "В 2026 г. власти впервые ",
+    "начали",
+    " прорабатывать ж/д линию от порта Бата к границе с Камеруном на севере и с Габоном – на юге. Рассматриваются два маршрута линии. "
+   ],
+   [
+    "Власти ",
+    "хотят",
+    " превратить порт Бата в региональный выход к морю для стран CEMAC, включая ЦАР и Чад. "
+   ],
+   [
+    "Финансирование ",
+    "не выделено",
+    ". Всемирный банк выразил готовность предоставить техническую помощь и содействовать привлечению других стран CEMAC. Стоимость, длина линии, подрядчик и сроки строительства не названы"
+   ]
+  ],
+  "p2-rails_alt_eq_guinea_title": [
+   [
+    "Железные дороги"
+   ]
+  ],
   "p2-metrics_18_alt_name": [
    [
     "Место в индексе цифровых финуслуг"
@@ -1272,9 +1299,19 @@
     "Доступ к воде – средний"
    ]
   ],
+  "p2-isImportTitle": [
+   [
+    "Скачок в 2018 г., вероятно, связан с продажей военного вертолета. Остальное - машины, оборудование, раст. продукты и др."
+   ]
+  ],
+  "p2-imp_ru_title_alt": [
+   [
+    "Экспорт России, млн долл. США, 2014-2021 гг. "
+   ]
+  ],
   "p2-isExportTitle": [
    [
-    ""
+    "Скачок в 2018 г., вероятно, вызван разовой поставкой метанола экогвинейской AMPCO"
    ]
   ],
   "p2-exp_ru_title_alt": [
@@ -1992,6 +2029,34 @@
   },
   "p2-rail_usage_chart": null,
   "p2-rail_status_chart": null,
+  "p2-imp_ru_chart_alt": {
+   "categories": [
+    "2014",
+    "2015",
+    "2016",
+    "2017",
+    "2018",
+    "2019",
+    "2020",
+    "2021"
+   ],
+   "valNumFmt": "#,##0",
+   "series": [
+    {
+     "values": [
+      1.8,
+      1.28,
+      1.37,
+      0.51,
+      34.23,
+      0.44,
+      0.58,
+      1.58
+     ]
+    }
+   ],
+   "valUnit": 10
+  },
   "p2-exp_ru_chart_alt": {
    "categories": [
     "2014",
@@ -2027,6 +2092,18 @@
    828.66,
    134.21,
    19.39
+  ],
+  "p2-rails_alt_eq_guinea_text": [
+   788.2799999999997,
+   100.74,
+   325.04,
+   147.02
+  ],
+  "p2-rails_alt_eq_guinea_title": [
+   787.6599999999999,
+   83.14,
+   140.55,
+   24.23
   ],
   "p2-metrics_18_alt_name": [
    744.67,
@@ -2076,6 +2153,24 @@
    67.21,
    25.85
   ],
+  "p2-isImportTitle": [
+   76.00999999999999,
+   1302.42,
+   308.27,
+   24.23
+  ],
+  "p2-imp_ru_title_alt": [
+   84.41000000000008,
+   1368.48,
+   329.89,
+   22.62
+  ],
+  "p2-imp_ru_chart_alt": [
+   64.00999999999999,
+   1387.8700000000001,
+   307.46,
+   121.43
+  ],
   "p2-isExportTitle": [
    408.03,
    1299.31,
@@ -2084,15 +2179,15 @@
   ],
   "p2-exp_ru_title_alt": [
    416.4399999999998,
-   1325.9699999999998,
+   1350.9699999999998,
    329.89,
    22.62
   ],
   "p2-exp_ru_chart_alt": [
    396.03,
-   1345.36,
+   1370.36,
    307.46,
-   160.83
+   135.83
   ]
  },
  "hidden": [
@@ -2170,6 +2265,10 @@
   "p2-ExportTitle_senegal",
   "p2-TextBox 138",
   "p2-TextBox 165",
+  "p2-TextBox 27",
+  "p2-TextBox 3598",
+  "p2-TextBox 3626",
+  "p2-TextBox 3630",
   "p2-TextBox 3705",
   "p2-TextBox 3707",
   "p2-TextBox 3709",
@@ -2191,15 +2290,14 @@
   "p2-exp_ru_title",
   "p2-exp_ru_title_alt_liberia",
   "p2-exp_ru_title_alt_senegal",
-  "p2-imp_ru_chart_alt",
-  "p2-imp_ru_title_alt",
+  "p2-imp_ru_chart",
+  "p2-imp_ru_title",
   "p2-inbound_arrivals_chart_alt_djibouti",
   "p2-inbound_arrivals_title_alt_djibouti",
   "p2-inbound_arrivals_title_alt_liberia",
   "p2-inbound_arrivals_title_alt_mauritania",
   "p2-inbound_arrivals_title_alt_somalia",
   "p2-inbound_arrivals_title_alt_south_sudan",
-  "p2-isImportTitle",
   "p2-islands_block_1",
   "p2-islands_block_2",
   "p2-islands_title",
@@ -2217,6 +2315,10 @@
   "p2-ports_alt_caption#2",
   "p2-ports_alt_title",
   "p2-ports_title#2",
+  "p2-rail_km",
+  "p2-rail_km_rank",
+  "p2-rail_status_chart",
+  "p2-rail_usage_chart",
   "p2-rails_alt_burundi_text",
   "p2-rails_alt_burundi_title",
   "p2-rails_alt_car_text",

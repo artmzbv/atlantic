@@ -1600,6 +1600,10 @@ BLOCK_ALTERNATIVES = {
         'GMB': 'rails_alt_gambia',
         'CAF': 'rails_alt_car',
         'TCD': 'rails_alt_chad',
+        # имя группы в шаблоне написано как «lybia»
+        'LBY': 'rails_alt_lybia',
+        'SOM': 'rails_alt_somalia',
+        'GNB': 'rails_alt_guinea_bissau',
     },
     'exp_ru': {
         'SEN': 'exp_ru_senegal',

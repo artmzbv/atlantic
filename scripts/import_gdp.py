@@ -31,6 +31,7 @@ import openpyxl
 
 
 from extract_layout import ROOT  # noqa: E402
+from arial_widths import ширина_текста  # noqa: E402
 
 
 """Данные ВВП из data.xlsx → диаграммы листа для каждой страны.
@@ -4813,6 +4814,7 @@ def _variant_cards():
                             cells.append(None)
                             continue
                         size = 16.0
+                        bold = False
                         text = []
                         for p in ((cell.get('text') or {})
                                   .get('paragraphs') or []):
@@ -4821,10 +4823,12 @@ def _variant_cards():
                             for r in (p.get('runs') or []):
                                 if r.get('sz'):
                                     size = r['sz']
+                                    bold = bool(r.get('b'))
                                     break
                         cells.append({
                             'text': '\n'.join(text),
                             'size': size,
+                            'bold': bold,
                             'span': cell.get('span') or 1,
                             'margins': cell['margins'],
                         })
@@ -4838,30 +4842,39 @@ def _variant_cards():
     return cards
 
 
-PROJECT_CARD_GLYPH = 0.60  # калибровано по браузерному переносу
 PROJECT_CARD_LINE = 1.2
 PROJECT_CARD_MIN_SCALE = 0.6  # мельче 60% кегля карточка нечитаема
 
 
-def _card_text_lines(text, per_line):
+def _card_text_lines(text, usable, size, bold=False):
+    """Сколько строк займёт текст в ячейке шириной usable.
+
+    Слова укладываются по настоящим ширинам знаков Arial. Прежняя
+    модель считала любой знак в 0.6 кегля, тогда как средний знак
+    русского текста — 0.51: длинные значения получали строк на пятую
+    часть больше настоящего. Под текстом оставалась пустота (у
+    «Предлагаемого проекта» Мали — 37 px), а кегль карточки ужимался
+    сильнее, чем нужно.
+    """
     lines = 0
     for chunk in (text or '').split('\n'):
-        words = chunk.split()
         lines += 1
-        length = 0
-        for word in words:
-            add = len(word) + (1 if length else 0)
-            if length + add > per_line and length:
+        length = 0.0
+        пробел = ширина_текста(' ', size, bold)
+        for word in chunk.split():
+            слово = ширина_текста(word, size, bold)
+            отступ = пробел if length else 0.0
+            if length + отступ + слово > usable and length:
                 lines += 1
-                length = len(word)
+                length = слово
             else:
-                length += add
+                length += отступ + слово
     return max(lines, 1)
 
 
 def _card_height(card, texts, scale):
-    """Высота карточки при данном масштабе кегля: текстовая модель
-    выгрузок (0.53 кегля на знак, 1.2 строки)."""
+    """Высота карточки при данном масштабе кегля: перенос по ширинам
+    знаков Arial, межстрочный 1.2 — как рисует браузер."""
     total = 0.0
     for row_index, row in enumerate(card['rows']):
         est = 0.0
@@ -4875,11 +4888,11 @@ def _card_height(card, texts, scale):
             mar_t, mar_r, mar_b, mar_l = cell['margins']
             size = cell['size'] * scale
             usable = max(width - mar_l - mar_r, 10)
-            per_line = max(int(usable / (size * PROJECT_CARD_GLYPH)), 1)
             text = texts.get((row_index, column - cell['span']),
                              cell['text'])
-            est = max(est, _card_text_lines(text, per_line) * size
-                      * PROJECT_CARD_LINE + mar_t + mar_b)
+            est = max(est, _card_text_lines(text, usable, size,
+                                            cell.get('bold'))
+                      * size * PROJECT_CARD_LINE + mar_t + mar_b)
         total += est
     return total
 
@@ -4889,21 +4902,29 @@ def _card_scale(card, name, values):
 
     Целевая высота — 92% слота: браузерные метрики текста чуть шире
     модели, и без запаса впритык подобранный кегль резал последнюю
-    строку."""
+    строку.
+
+    Ищем двоичным поиском. Пропорция («высота больше слота во столько
+    раз — во столько же уменьшим кегль») промахивается мимо цели: с
+    кеглем падает и высота строки, и число переносов, то есть высота
+    убывает быстрее линейного. Прикидка уводила кегль ниже нужного, а
+    у длинных карточек — сразу за пол: у Мадагаскара обе большие
+    карточки стояли на 0.6, занимая 72% слота.
+    """
     target = card['slot'] * 0.92
     texts = {(0, 0): name}
     for index, value in enumerate(values):
         texts[(index + 1, 1)] = value
-    scale = 1.0
-    for _ in range(6):
-        height = _card_height(card, texts, scale)
-        if height <= target + 0.5:
-            break
-        scale = max(scale * target / height,
-                    PROJECT_CARD_MIN_SCALE)
-        if scale == PROJECT_CARD_MIN_SCALE:
-            break
-    return round(scale, 3)
+    if _card_height(card, texts, 1.0) <= target + 0.5:
+        return 1.0
+    мелкий, крупный = PROJECT_CARD_MIN_SCALE, 1.0
+    for _ in range(14):
+        середина = (мелкий + крупный) / 2
+        if _card_height(card, texts, середина) <= target + 0.5:
+            мелкий = середина
+        else:
+            крупный = середина
+    return round(мелкий, 3)
 
 
 def _card_row_heights(card, name, values, scale):
@@ -4926,11 +4947,11 @@ def _card_row_heights(card, name, values, scale):
             mar_t, mar_r, mar_b, mar_l = cell['margins']
             size = cell['size'] * scale
             usable = max(width - mar_l - mar_r, 10)
-            per_line = max(int(usable / (size * PROJECT_CARD_GLYPH)), 1)
             text = texts.get((row_index, column - cell['span']),
                              cell['text'])
-            est = max(est, _card_text_lines(text, per_line) * size
-                      * PROJECT_CARD_LINE + mar_t + mar_b)
+            est = max(est, _card_text_lines(text, usable, size,
+                                            cell.get('bold'))
+                      * size * PROJECT_CARD_LINE + mar_t + mar_b)
         estimates.append(est)
     extra = max(card['slot'] - sum(estimates), 0) / max(len(estimates), 1)
     return [round(est + extra, 1) for est in estimates]
@@ -5075,6 +5096,17 @@ def build_projects(record):
     chosen = next((n for n in PROJECT_VARIANTS if n >= count),
                   PROJECT_MAX or 0)
 
+    # Кегль общий для всех карточек листа: соседние карточки с разным
+    # кеглем читаются как куски разных документов. Берём наименьший из
+    # подобранных — он вмещает текст в каждый слот.
+    общий_масштаб = 1.0
+    for position in range(1, min(count, chosen) + 1):
+        card = PROJECT_CARDS.get(chosen, {}).get(f'p3-pr_{position}_table')
+        if not card:
+            continue
+        name, blocks = filled[position - 1][3], filled[position - 1][4]
+        общий_масштаб = min(общий_масштаб, _card_scale(card, name, blocks))
+
     # заполненные проекты занимают слоты варианта подряд — даже если
     # в данных нумерация с дырками, на листе карточки идут без пропусков
     for position in range(1, chosen + 1):
@@ -5090,7 +5122,7 @@ def build_projects(record):
             # и обе выгрузки
             card = PROJECT_CARDS.get(chosen, {}).get(table_id)
             if card:
-                scale = _card_scale(card, name, blocks)
+                scale = общий_масштаб
                 if scale < 1:
                     tables[table_id]['scale'] = scale
                 tables[table_id]['rowHeights'] = _card_row_heights(

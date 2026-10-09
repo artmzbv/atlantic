@@ -2183,9 +2183,27 @@ const walk = (nodes, prefix, seen, content, onChart, onImage, onHyperlink,
     // и fill_template.py.
     if (tag === 'graphicFrame' && tableValues) {
       const values = tableValues.values || [];
+      // cells: страна меняет обе колонки (острова и доля населения)
+      const tableCells = tableValues.cells;
+      // dropRows: строки, которых у страны нет, снимаются целиком —
+      // иначе под данными висят пустые линейки
+      (tableValues.dropRows || []).slice().sort((a, b) => b - a).forEach((index) => {
+        const rows = Array.from(node.getElementsByTagNameNS(NS.a, 'tr'));
+        if (rows[index]) rows[index].parentNode.removeChild(rows[index]);
+      });
       // строка-название есть только у карточек нового образца
       const offset = tableValues.name === undefined ? 0 : 1;
       Array.from(node.getElementsByTagNameNS(NS.a, 'tr')).forEach((row, rowIndex) => {
+        if (tableCells) {
+          const cells = tableCells[rowIndex];
+          if (cells) {
+            children(row, NS.a, 'tc').forEach((cell, cellIndex) => {
+              const value = cells[cellIndex];
+              if (value !== undefined && value !== null) setTableCell(cell, value);
+            });
+          }
+          return;
+        }
         if (offset && rowIndex === 0) {
           children(row, NS.a, 'tc').slice(0, 1).forEach((cell) => {
             setTableCell(cell, tableValues.name);

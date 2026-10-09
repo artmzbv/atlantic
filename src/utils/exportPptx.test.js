@@ -894,13 +894,34 @@ test('moves the parked islands block into place for an island country', async ()
     return [x / EMU_PER_PX, y / EMU_PER_PX];
   };
 
-  ['islands_title', 'islands_block_1', 'islands_block_2'].forEach((name) => {
+  ['islands_title', 'islands_text_1'].forEach((name) => {
     const box = capeVerde.boxes[`p2-${name}`];
     expect(box).toBeDefined();
     const [x, y] = absolute(byName('sp', name));
     expect(Math.abs(x - box[0])).toBeLessThan(1);
     expect(Math.abs(y - box[1])).toBeLessThan(1);
   });
+
+  // подпись под таблицей — числа страны в шаблонной форме
+  expect(Array.from(byName('sp', 'islands_text_1').getElementsByTagNameNS(A, 't'))
+    .map((node) => node.textContent).join(''))
+    .toBe('Всего островов – 18, обитаемых – 9');
+
+  // таблица долей населения: обе колонки из данных страны
+  const table = byName('graphicFrame', 'rails_alt_islands_pop_share');
+  expect(table).toBeDefined();
+  const rows = Array.from(table.getElementsByTagNameNS(A, 'tr')).map((row) => (
+    Array.from(row.getElementsByTagNameNS(A, 'tc'))
+      .map((cell) => Array.from(cell.getElementsByTagNameNS(A, 't'))
+        .map((node) => node.textContent).join(''))
+  ));
+  expect(rows).toEqual([
+    ['Остров', '% населения'],
+    ['Сантьягу', '56%'],
+    ['Сан-Висенти', '15%'],
+    ['Сал', '7%'],
+    ['Прочие', '22%'],
+  ]);
 });
 
 // Альтернативы общему примечанию под бубликом туризма (TOURISM_NOTE_ALTERNATIVES

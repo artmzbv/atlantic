@@ -1436,9 +1436,16 @@ RAIL_NOTE_ID = 'p2-TextBox 3630'
 # связанность» (колонки islands_*). По areIslands одна группа прячется,
 # другая встаёт на её место; тексты — по конвенции id = имя колонки.
 RAILS_GROUP = 'rails'
-RAILS_ALT_GROUP = 'rails_alt'
+RAILS_ALT_GROUP = 'rails_alt_islands'
 AREISLANDS_COLUMN = 'areIslands'
-ISLANDS_COLUMNS = ('islands_block_1', 'islands_block_2')
+# подпись «Всего островов – N, обитаемых – M» и таблица долей населения
+ISLANDS_TEXT_ID = 'p2-islands_text_1'
+ISLANDS_NOTE_ID = 'p2-isl_text'
+ISLANDS_TITLE = 'islands_title'
+ISLANDS_TABLE_ID = 'p2-rails_alt_islands_pop_share'
+ISLANDS_TOTAL_COLUMNS = ('isl_total', 'iles_total')
+ISLANDS_INHABITED_COLUMNS = ('isl_inhabited', 'iles_inhabited')
+ISLANDS_COUNT = 4
 # длина сети и место в мире стоят вне группы rails (в группе метрик),
 # но визуально — часть блока: у островной страны снимаются вместе с ним
 RAILS_EXTRA_IDS = (RAIL_KM_ID, RAIL_RANK_ID)
@@ -1452,22 +1459,204 @@ def _are_islands(record):
         'yes', 'y', 'да')
 
 
+def _islands_count_text(record):
+    """Строка «Всего островов – 18, обитаемых – 9» с числами страны.
+
+    Форма берётся из шаблона, подменяются только числа: у Маврикия
+    островов «100+», поэтому значение подставляется как есть, без
+    приведения к числу.
+    """
+    paragraphs = template_text(ISLANDS_TEXT_ID)
+    всего = column_value(record, ISLANDS_TOTAL_COLUMNS)
+    обитаемых = column_value(record, ISLANDS_INHABITED_COLUMNS)
+    if paragraphs is None or (is_missing(всего) and is_missing(обитаемых)):
+        return None
+    числа = [всего, обитаемых]
+    прогоны = []
+    for прогон in paragraphs[0]:
+        if re.search(r'\d', прогон) and числа:
+            значение = числа.pop(0)
+            прогон = re.sub(r'\d[\d\s+]*',
+                            '' if is_missing(значение) else _plain_number(значение),
+                            прогон, count=1)
+        прогоны.append(прогон)
+    return [прогоны]
+
+
+def _plain_number(value):
+    """Число из таблицы в подпись: целое печатается без дробной части."""
+    if isinstance(value, str):
+        return value.strip()
+    try:
+        число = float(value)
+    except (TypeError, ValueError):
+        return str(value).strip()
+    return str(int(число)) if число == int(число) else f'{число:g}'.replace('.', ',')
+
+
+def build_islands_table(record):
+    """Строки таблицы «Остров — % населения»: до четырёх островов.
+
+    Доли лежат долями единицы (0,557), в таблице шаблона стоят проценты.
+    Пустые позиции (у Маврикия и Сан-Томе их две) выбрасываются, лишние
+    строки шаблона очищаются — иначе под реальными островами остаются
+    чужие «Сал» и «7%».
+    """
+    строки = []
+    for номер in range(1, ISLANDS_COUNT + 1):
+        имя = column_value(record, (f'isl_{номер}',))
+        доля = _number_or_none(column_value(record, (f'isl_{номер}_share',)))
+        if is_missing(имя) or str(имя).strip() in ('0', '') or not доля:
+            continue
+        строки.append([str(имя).strip(), f'{round(доля * 100)}%'])
+    if not строки:
+        return None
+    # строка 0 — шапка «Остров / % населения», её не трогаем
+    ячейки = [None] + строки
+    элемент = layout_element(ISLANDS_TABLE_ID) or {}
+    таблица = элемент.get('table') or {}
+    всего_строк = len(таблица.get('rows') or [])
+    лишние = всего_строк - len(ячейки)
+    ячейки += [['', ''] for _ in range(лишние)]
+    итог = {'cells': ячейки}
+    if лишние > 0:
+        # лишние строки шаблона снимаются целиком: у Маврикия островов
+        # два, а строк четыре — пустые линейки под данными не нужны
+        итог['dropRows'] = list(range(всего_строк - лишние, всего_строк))
+    return итог
+
+
+# Ссылка внутри строки об островном сообщении: автор ставит её прямо
+# в тексте — «(link:https://…)» или просто «(https://…)». В блоках
+# инвестпроектов ссылка живёт отдельной колонкой и вешается на первый
+# глагол; здесь делаем так же, а скобки из текста убираем.
+ISLANDS_LINK = re.compile(r'\s*\((?:link:)?\s*(https?://[^\s)]+)\s*\)')
+
+
+ISLANDS_NOTE_MIN_SCALE = 0.66   # мельче строка уже не читается
+# у Комор в колонке почти семьсот знаков с шестью ссылками, и на
+# 0,72 кегля строка вылезала из рамки на пиксель
+
+
+ISLANDS_NOTE_GAP = 6   # зазор до следующей рубрики
+
+
+def _next_block_top(рамка):
+    """Верх ближайшей фигуры под строкой об островах в той же колонке.
+
+    Сам блок «Железные дороги» у островной страны снят, поэтому его
+    фигуры границей не считаются: иначе примечание о международных
+    дорогах держало бы строку на 42 px выше, чем есть место.
+    """
+    снятые = {ident for ident, _, _ in RAILS_ELEMENTS} | set(RAILS_EXTRA_IDS)
+    левый, верх = рамка[0], рамка[1] + рамка[3]
+    правый = рамка[0] + рамка[2]
+    ниже = [
+        box[1] for ident, box in page_elements(2)
+        if ident not in снятые
+        and box[1] >= верх - 1
+        and box[0] < правый - ISLANDS_NOTE_GAP
+        and box[0] + box[2] > левый + ISLANDS_NOTE_GAP
+    ]
+    return round(min(ниже) - ISLANDS_NOTE_GAP, 1) if ниже else None
+
+
+def _note_lines(прогоны, полезно, кегль):
+    """Сколько строк займут прогоны в колонке шириной polezno."""
+    текст = ''.join(часть if isinstance(часть, str) else часть.get('t', '')
+                    for часть in прогоны)
+    строк = 0
+    for кусок in текст.split('\n'):
+        строк += 1
+        длина = 0.0
+        пробел = ширина_текста(' ', кегль)
+        for слово in кусок.split():
+            ширина = ширина_текста(слово, кегль)
+            отступ = пробел if длина else 0.0
+            if длина + отступ + ширина > полезно and длина:
+                строк += 1
+                длина = ширина
+            else:
+                длина += отступ + ширина
+    return max(строк, 1)
+
+
+def _fit_islands_note(прогоны, рамка):
+    """Растянуть рамку строки об островах по блоку и ужать кегль под неё.
+
+    В шаблоне фигура нарисована под короткую фразу (127×66 px), а у
+    Сан-Томе в колонке четыре предложения с двумя ссылками — текст
+    уходил на 140 px ниже рамки, на блок портов. Рамку опускаем до
+    нижнего края «Железных дорог», а кегль подбираем по ширинам Arial,
+    как у карточек проектов.
+    """
+    # Снизу строка может занять всё до следующей рубрики («Аэропорты»):
+    # у Комор и Сан-Томе в колонке по полтысячи знаков, и места под
+    # блоком «Железные дороги» им не хватает даже на минимальном кегле.
+    низ_блока = max(box[1] + box[3] for _, box, _ in RAILS_ELEMENTS)
+    предел = _next_block_top(рамка) or низ_блока
+    рамка[3] = max(рамка[3], round(max(низ_блока, предел) - рамка[1], 1))
+
+    элемент = layout_element(ISLANDS_NOTE_ID) or {}
+    поля = (элемент.get('text') or {}).get('pad') or [0, 0, 0, 0]
+    кегль = next((
+        прогон.get('sz')
+        for абзац in ((элемент.get('text') or {}).get('paragraphs') or [])
+        for прогон in (абзац.get('runs') or []) if прогон.get('sz')), 9.33)
+    полезно = max(рамка[2] - поля[0] - поля[2], 10)
+    # запас в строку: браузер переносит чуть щедрее модели, и у Комор
+    # текст вылезал из рамки на пиксель
+    высота = max(рамка[3] - поля[1] - поля[3] - PROJECT_CARD_LINE * кегль, 10)
+
+    масштаб = 1.0
+    # шаг 0,02 от единицы до пола — итераций берём с запасом
+    for _ in range(40):
+        строк = _note_lines(прогоны, полезно, кегль * масштаб)
+        if строк * кегль * масштаб * PROJECT_CARD_LINE <= высота:
+            break
+        масштаб = max(масштаб - 0.02, ISLANDS_NOTE_MIN_SCALE)
+        if масштаб == ISLANDS_NOTE_MIN_SCALE:
+            break
+    if масштаб >= 1:
+        return прогоны
+    размер = round(кегль * масштаб, 2)
+    return [
+        {'t': часть, 'sz': размер} if isinstance(часть, str)
+        else {**часть, 'sz': размер}
+        for часть in прогоны
+    ]
+
+
+def build_islands_note(record):
+    """Строка о межостровном сообщении: текст колонки со ссылками."""
+    значение = column_value(record, ('isl_text',))
+    if is_missing(значение):
+        return None
+    текст = str(значение).strip()
+    # «0» в ячейке значит «нечего сказать», как и в остальных колонках
+    if текст in ('0', '-', '—'):
+        return None
+    прогоны = inline_linked(текст)
+    return [прогоны] if прогоны else None
+
+
 def build_rails_alt(record):
     """Выбор блока железных дорог: родной или «Межостровная связанность».
 
-    Возвращает (тексты, рамки, скрытые блоки). У материковой страны
-    прячется вся группа rails_alt; у островной — группа rails вместе
-    с длиной сети и местом в мире, а альтернатива сдвигается на её место
-    (по верхне-левым углам групп). Пустая колонка оставляет строку пустой,
-    а не снимает её: в заполненности это дыра, которую видно в дропдауне,
-    а не «стране не применимо»."""
+    Возвращает (тексты, рамки, скрытые блоки, таблицы). У материковой
+    страны прячется вся группа rails_alt_islands вместе с таблицей долей;
+    у островной — группа rails вместе с длиной сети и местом в мире,
+    а альтернатива сдвигается на её место по верхне-левым углам групп.
+    """
     text = {}
     boxes = {}
+    tables = {}
     if not RAILS_ALT_ELEMENTS:
-        return text, boxes, []
+        return text, boxes, [], tables
 
     if not _are_islands(record):
-        return text, boxes, [ident for ident, _, _ in RAILS_ALT_ELEMENTS]
+        снятые = [ident for ident, _, _ in RAILS_ALT_ELEMENTS]
+        return text, boxes, снятые + [ISLANDS_TABLE_ID], tables
 
     rails_left = min(box[0] for _, box, _ in RAILS_ELEMENTS)
     rails_top = min(box[1] for _, box, _ in RAILS_ELEMENTS)
@@ -1477,14 +1666,36 @@ def build_rails_alt(record):
     dy = rails_top - alt_top
     for ident, box, _ in RAILS_ALT_ELEMENTS:
         boxes[ident] = [box[0] + dx, box[1] + dy, box[2], box[3]]
+    # таблица долей населения лежит рядом с группой, а не внутри неё:
+    # двигаем её тем же вектором, иначе она осталась бы за краем листа
+    рамка = element_box(ISLANDS_TABLE_ID)
+    if рамка:
+        boxes[ISLANDS_TABLE_ID] = [рамка[0] + dx, рамка[1] + dy, рамка[2], рамка[3]]
 
-    for column in ISLANDS_COLUMNS:
-        ident = f'p2-{column}'
-        value = _project_value(record, column)
-        text[ident] = _pad_paragraphs(ident, [[value or '']])
+    подпись = _islands_count_text(record)
+    if подпись:
+        text[ISLANDS_TEXT_ID] = подпись
+    # строка о межостровном сообщении: у Маврикия колонка пуста —
+    # фигура остаётся на листе пустой, а не с текстом шаблона
+    заметка = build_islands_note(record)
+    if заметка and ISLANDS_NOTE_ID in boxes:
+        заметка = [_fit_islands_note(заметка[0], boxes[ISLANDS_NOTE_ID])]
+    # в шаблоне у фигуры четыре абзаца-рыбы: лишние гасим, иначе под
+    # текстом страны остаётся «Текст Текст Текст»
+    text[ISLANDS_NOTE_ID] = _pad_paragraphs(ISLANDS_NOTE_ID,
+                                            заметка if заметка else [['']])
+    строки = build_islands_table(record)
+    if строки:
+        tables[ISLANDS_TABLE_ID] = строки
+        # подпись шире своей рамки у Маврикия («Всего островов – 100+»):
+        # даём ей ширину заголовка блока, иначе строка переносится
+        заголовок = element_box(f'p2-{ISLANDS_TITLE}')
+        if заголовок and ISLANDS_TEXT_ID in boxes:
+            boxes[ISLANDS_TEXT_ID][2] = max(boxes[ISLANDS_TEXT_ID][2],
+                                            заголовок[2])
 
     hidden = [ident for ident, _, _ in RAILS_ELEMENTS] + list(RAILS_EXTRA_IDS)
-    return text, boxes, hidden
+    return text, boxes, hidden, tables
 
 
 # насколько вложенная группа может выступать за рамку своего блока
@@ -1560,10 +1771,22 @@ def _block_elements(group, exclude=()):
 # Альтернатива, которую выбирает не страна, а отсутствие данных:
 # ключ вместо кода страны.
 BLOCK_ALT_NO_DATA = '—нет-данных—'
-# Блок → колонка, пустота которой включает альтернативу.
+# Блок → (колонка, вид значения), пустота которой включает альтернативу.
+# «number» — пустым считается всё, что не число (в таблице пропуск бывает
+# текстом «нет данных»), «text» — пустая ячейка или ошибка Excel: названия
+# ресурсов — слова, и числовая проверка сочла бы их пропуском у всех.
 BLOCK_ALT_WHEN_EMPTY = {
-    'metrics_18': 'made_rec_paym',
-    'metrics_20': 'median_speed_fixed_internet_ookla',
+    'metrics_18': ('made_rec_paym', 'number'),
+    'metrics_20': ('median_speed_fixed_internet_ookla', 'number'),
+    # нет ни одного добытого ресурса — вместо «Добывающего сектора»
+    # встаёт «Рыболовство»
+    'top_com': ('com_1', 'text'),
+}
+# Страны, которым альтернатива по данным ставится вопреки таблице:
+# у Кабо-Верде и Маврикия добыча есть (соль), но на листе нужнее
+# рыболовство.
+BLOCK_ALT_FORCED = {
+    'top_com': ('CPV', 'MUS'),
 }
 # Значения альтернативных плиток: id фигуры → (колонка, вид значения).
 # Пишутся после копирования тёзок: у плитки индекса GSMA фигура раньше
@@ -1591,6 +1814,7 @@ BLOCK_ALTERNATIVES = {
         'MRT': 'tourism_alt_mauritania',
         'SSD': 'tourism_alt_south_sudan',
         'SOM': 'tourism_alt_somalia',
+        'GNB': 'tourism_alt_guinea_bissau',
     },
     'rails': {
         'SSD': 'rails_alt_south_sudan',
@@ -1627,7 +1851,11 @@ BLOCK_ALTERNATIVES = {
     'metrics_20': {
         BLOCK_ALT_NO_DATA: 'metrics_20_alt',
     },
+    # у шести приморских стран добывающего сектора нет: Гамбия,
+    # Гвинея-Бисау, Коморы, Сан-Томе и Принсипи, Сейшелы, Сомали —
+    # у них на месте блока стоит вылов по видам рыб
     'top_com': {
+        BLOCK_ALT_NO_DATA: 'fishing',
         'LSO': 'top_com_alt_lesotho',
         'SWZ': 'top_com_alt_eswatini',
         'SSD': 'top_com_alt_south_sudan',
@@ -2145,6 +2373,155 @@ def resource_scale(top):
     # где иначе на каждой полосе стояло бы «0,0%»
     label_format = axis_format if decimals > 1 else None
     return minimum, axis_format, label_format
+
+
+# Вылов по видам рыб — блок «Рыболовство» вместо «Добывающего сектора».
+# Пять крупнейших видов и «Прочие»; в таблице колонки названы и с хвостом
+# «_catch» (лист fish), и без него (сводный лист), принимаем оба имени.
+FISHING_CHART_ID = 'p1-fishing_catch_chart'
+FISHING_TITLE_ID = 'p1-fishing_title'
+FISHING_SOURCE_ID = 'p1-fishing_catch_chart_source'
+# вторая диаграмма блока — переработанная продукция
+FISHING_PROCESSED_CHART_ID = 'p1-fishing_processed_chart'
+FISHING_PROCESSED_INFO_ID = 'p1-fishing_processed_info'
+FISHING_PROCESSED_COUNT = 3
+# подписи оси значений рисуются чуть ниже рамки диаграммы (замерено
+# в браузере: 5,3 px) — этот запас учитывается, когда блок вписывают
+# в габарит «Добывающего сектора»
+FISHING_AXIS_PAD = 6
+# «Другие рыбы» — такая же корзина, как «Прочие», и своей полосы не
+# заслуживает: её улов уходит в «Прочие», а полос остаётся пять.
+# «Рыбы без уточнения вида» — отдельная позиция FAO, её не трогаем.
+FISHING_OTHER_FISH = 'другие рыбы'
+FISHING_OTHERS = 'Прочие'
+# Вместо вложенного блока «Переработанная продукция» у страны может
+# стоять своя врезка — одна текстовая фигура, запаркованная рядом
+# с блоком. Диаграмма и её подпись тогда снимаются, а врезка встаёт
+# в левый верхний угол блока, оставаясь своей ширины и высоты.
+# Имён у врезки может быть несколько: берётся первое, которое есть
+# в макете — так переименование фигуры в шаблоне не ломает страницу.
+FISHING_PROCESSED_ALT = {
+    'SOM': ('p1-fishing_processed_alt_somalia',),
+    'GNB': ('p1-fishing_processed_alt_guinea_bissau',),
+    'COM': ('p1-fishing_processed_alt_comoros',),
+    'STP': ('p1-fishing_processed_alt_san_tome',),
+}
+
+
+def fishing_processed_alt(code):
+    """Id врезки о переработке у страны: первое имя, которое есть в макете."""
+    for ident in FISHING_PROCESSED_ALT.get(code, ()):
+        if element_box(ident):
+            return ident
+    return None
+# в шаблоне рубрика блока осталась заполнителем «XXX»
+FISHING_TITLE = 'Рыболовство'
+FISHING_COUNT = 5
+# делений оси не больше четырёх: вылов меряется десятками тысяч тонн,
+# и автоматический шаг ставил подписи «80000 100000 120000» вплотную
+FISHING_TICKS = 4
+FISHING_HEADROOM = 1.12  # запас под подпись самой длинной полосы
+# десятая нужна улову мельче пяти тысяч тонн: у Сан-Томе весь ряд
+# лежит между 0,4 и 1,9 тыс. т, и целые свели бы четыре полосы из
+# шести к «1». Крупные подписываются целыми — формат у каждой подписи
+# свой (labels.points), как в блоке торговли с Россией
+FISHING_DECIMAL_BELOW = 5
+# ...а сотая — улову мельче пятидесяти тонн: у Кабо-Верде моллюски
+# и «прочие» (36 и 28 т) с одной десятой подписаны «0,0», и полоса
+# читается как пустая
+FISHING_CENT_BELOW = 0.05
+
+
+def _fishing_rows(record, колонки):
+    """Пары «название — величина» для диаграмм блока «Рыболовство».
+
+    Пустые строки и нули выброшены: у Сомали все четыре позиции
+    переработки названы, но стоят нулями, а у Сан-Томе «Меч-рыба
+    замороженная» повторена дважды с нулём — полоса нулевой длины
+    только путает.
+    """
+    пары = []
+    for имена, величины in колонки:
+        имя = column_value(record, имена)
+        величина = _number_or_none(column_value(record, величины))
+        if is_missing(имя) or not величина:
+            continue
+        пары.append((str(имя).strip(), величина))
+    return пары
+
+
+def _fishing_scale(chart, величины):
+    """Шаг оси и форматы подписей. Деления целые; улов мельче пяти тысяч
+    тонн подписан десятой — иначе ряд Сан-Томе (0,4–1,9) свёлся бы к
+    «1», а у Сейшел рядом со «128» стояли бы «1,0». Формат у каждой
+    подписи свой, как в блоке торговли с Россией."""
+    шаг = axis_step(max(величины) * FISHING_HEADROOM, FISHING_TICKS)
+    if шаг:
+        chart['valUnit'] = шаг
+    chart['labelNumFmt'] = '0'
+    chart['valNumFmt'] = '0.0' if шаг and шаг < 1 else '0'
+    дробные = {
+        str(индекс): {'numFmt': '0.00' if величина < FISHING_CENT_BELOW
+                      else '0.0'}
+        for индекс, величина in enumerate(величины)
+        if величина < FISHING_DECIMAL_BELOW
+    }
+    for series in chart['series']:
+        series['format'] = chart['labelNumFmt']
+        if дробные:
+            labels = series.setdefault('labels', {})
+            labels['points'] = {**(labels.get('points') or {}), **дробные}
+
+
+def build_fishing_processed(record, chart):
+    """Ряды диаграммы переработанной продукции: три позиции и «Прочие».
+
+    Колонка «прочих» названа не по общему образцу — value_4_others.
+    """
+    колонки = [((f'name_{n}_processed',), (f'value_{n}_processed',))
+               for n in range(1, FISHING_PROCESSED_COUNT + 1)]
+    колонки.append((('name_others_processed',), ('value_4_others',)))
+    пары = _fishing_rows(record, колонки)
+    if not пары or not chart or not chart.get('series'):
+        return None
+    chart['categories'] = [имя for имя, _ in reversed(пары)]
+    chart['series'][0]['values'] = [величина for _, величина in reversed(пары)]
+    _fishing_scale(chart, chart['series'][0]['values'])
+    return chart
+
+
+def build_fishing(record, chart):
+    """Ряды диаграммы вылова: пять крупнейших видов и «Прочие».
+
+    Полосы идут сверху вниз от крупнейшего улова, поэтому порядок
+    переворачивается — как у диаграммы ресурсов. Значения кладутся
+    как есть, в тоннах живого веса: так они стоят и в самом шаблоне.
+    """
+    колонки = [((f'name_{n}_catch', f'name_{n}'),
+                (f'value_{n}_catch', f'value_{n}'))
+               for n in range(1, FISHING_COUNT + 1)]
+    колонки.append((('name_others',), ('value_others',)))
+    пары = _fishing_rows(record, колонки)
+
+    имя_прочих = column_value(record, ('name_others',))
+    имя_прочих = (str(имя_прочих).strip() if not is_missing(имя_прочих)
+                  else FISHING_OTHERS)
+    виды, прочие = [], 0.0
+    for имя, величина in пары:
+        if имя.lower() == FISHING_OTHER_FISH or имя == имя_прочих:
+            прочие += величина
+        else:
+            виды.append((имя, величина))
+    if прочие:
+        виды.append((имя_прочих, прочие))
+    пары = виды
+
+    if not пары or not chart or not chart.get('series'):
+        return None
+    chart['categories'] = [имя for имя, _ in reversed(пары)]
+    chart['series'][0]['values'] = [величина for _, величина in reversed(пары)]
+    _fishing_scale(chart, chart['series'][0]['values'])
+    return chart
 
 
 def build_resources(record):
@@ -3932,6 +4309,34 @@ def build_health(record, runs):
     return text
 
 
+# Ссылка, вписанная прямо в текст: «… предлагают построить
+# (https://…) новый порт». Скобки уходят, ссылка вешается на слово
+# перед ними — так же, как её ставит автор в строке об островах.
+INLINE_LINK = re.compile(
+    r'([а-яёa-z0-9][а-яёa-z0-9-]*)\s*\((?:link:)?\s*(https?://[^\s)]+)\s*\)',
+    re.IGNORECASE,
+)
+
+
+def inline_linked(text):
+    """Текст со ссылками в скобках → прогоны: каждая ссылка на слово перед ней.
+
+    Ссылок в строке бывает несколько (у Сан-Томе их две: про отмену
+    парома и про авиарейсы), поэтому проходим по всем, а не по первой.
+    Скобки без адреса — «(время полета - 30–45 минут)» — не трогаем.
+    """
+    текст = str(text or '').strip()
+    прогоны = []
+    позиция = 0
+    for совпадение in INLINE_LINK.finditer(текст):
+        прогоны.append(текст[позиция:совпадение.start(1)])
+        прогоны.append({'t': совпадение.group(1), 'u': True,
+                        'color': LINK_COLOR, 'href': совпадение.group(2)})
+        позиция = совпадение.end()
+    прогоны.append(текст[позиция:])
+    return [часть for часть in прогоны if часть != '']
+
+
 def build_ports(record):
     """Блок «Порты»: интро, заголовок «Топ-3 порта» и карточки из data.xlsx."""
     empty_card = [[''], [''], [''], ['']]
@@ -3962,6 +4367,14 @@ def build_ports(record):
     ]]
     text[PORTS_TOP_ID] = [['Топ-3 порта' if total > 3 else '']]
 
+    # комментарий для порта без данных — один на страну: ставим его
+    # в первую такую карточку, иначе один и тот же текст повторялся бы
+    # под каждым портом (у Сьерра-Леоне их два)
+    комментарий = column_value(record, ('port_na_comment',))
+    комментарий = ('' if is_missing(комментарий)
+                   or str(комментарий).strip() in ('0', '-', '—')
+                   else str(комментарий).strip())
+
     for k, ident in enumerate(PORT_CARD_IDS, start=1):
         name = record.get(f'port_{k}_name')
         if is_missing(name) or not isinstance(name, str) or not name.strip():
@@ -3973,6 +4386,8 @@ def build_ports(record):
         if ships is None:
             ships_text = ''
         elif ships == 0:
+            # «(нет данных)» остаётся у названия и с комментарием: меняется
+            # только строка под ним — вместо пустых долей текст автора
             ships_text = ' (нет данных)'
         else:
             ships_text = (
@@ -3994,10 +4409,17 @@ def build_ports(record):
         for industry in industries:
             bullets.append({'t': '● ', 'sz': PORT_BULLET_SIZE})
             bullets.append({'t': f'{industry} ', 'sz': PORT_TEXT_SIZE})
+        если_нет_данных = ships == 0 and комментарий
+        вторая_строка = (inline_linked(комментарий) if если_нет_данных else
+                         ['Доля морского импорта – ',
+                          share(record.get(f'import_maritime_{k}')),
+                          ', экспорта – ',
+                          share(record.get(f'export_maritime_{k}'))])
+        if если_нет_данных:
+            комментарий = ''
         text[ident] = [
             [name.strip(), ships_text],
-            ['Доля морского импорта – ', share(record.get(f'import_maritime_{k}')),
-             ', экспорта – ', share(record.get(f'export_maritime_{k}'))],
+            вторая_строка,
             ['Основные проходящие отраслевые группы торговли', ':'] if industries else [''],
             bullets or [''],
         ]
@@ -5862,16 +6284,21 @@ def main():
         for ident, _, _ in PORTS_ALT_ELEMENTS + RAILS_ALT_ELEMENTS:
             text.pop(ident, None)
             content.setdefault('boxes', {}).pop(ident, None)
+        content.setdefault('boxes', {}).pop(ISLANDS_TABLE_ID, None)
         ports_alt_text, ports_alt_boxes, ports_alt_hidden = \
             build_ports_alt(record or {})
         text.update(ports_alt_text)
         content.setdefault('boxes', {}).update(ports_alt_boxes)
         # лист 2: «Межостровная связанность» вместо «Железных дорог»
         # у островных государств
-        rails_alt_text, rails_alt_boxes, rails_alt_hidden = \
+        rails_alt_text, rails_alt_boxes, rails_alt_hidden, rails_alt_tables = \
             build_rails_alt(record or {})
         text.update(rails_alt_text)
         content.setdefault('boxes', {}).update(rails_alt_boxes)
+        # таблица долей населения по островам: у материковой страны
+        # остаётся шаблонной и снимается вместе с блоком
+        content.setdefault('tables', {}).pop(ISLANDS_TABLE_ID, None)
+        content.setdefault('tables', {}).update(rails_alt_tables)
         # рамки и скрытые блоки — переопределения разметки из данных страны
         content.setdefault('boxes', {}).update(rail_boxes)
         # список скрытых блоков собирается импортом с нуля: устаревшие
@@ -5880,6 +6307,10 @@ def main():
             set(rail_hidden) | set(HIDDEN_EVERYWHERE) | set(project_hidden)
             | set(ports_alt_hidden) | set(rails_alt_hidden)
             | set(res_comment_hidden)
+            # врезка о переработке — только у своей страны
+            | {ident for code, idents in FISHING_PROCESSED_ALT.items()
+               for ident in idents
+               if code != country['code'] and element_box(ident)}
         )
         text.update(build_energy_text(record or {}, country_energy_box))
         # след бывшей энергетической колонки: её id теперь носит подпись
@@ -5964,11 +6395,15 @@ def main():
         for block in BLOCK_ALTERNATIVES:
             # альтернативу может включать не страна, а пустая колонка
             block_code = country['code']
-            empty_column = BLOCK_ALT_WHEN_EMPTY.get(block)
-            if empty_column and _number_or_none(
-                column_value(record or {}, (empty_column,))
-            ) is None:
-                block_code = BLOCK_ALT_NO_DATA
+            empty_column, вид = BLOCK_ALT_WHEN_EMPTY.get(block, (None, None))
+            # свой блок страны важнее: у Чада и Джибути ресурсов в
+            # таблице нет, но у них есть собственная версия блока
+            if empty_column and block_code not in BLOCK_ALTERNATIVES[block]:
+                сырое = column_value(record or {}, (empty_column,))
+                пусто = (is_missing(сырое) if вид == 'text'
+                         else _number_or_none(сырое) is None)
+                if пусто or block_code in BLOCK_ALT_FORCED.get(block, ()):
+                    block_code = BLOCK_ALT_NO_DATA
             # следы прошлых прогонов — и у альтернатив, и у родного блока:
             # состав блока в шаблоне меняется, и рамка, сдвинутая прежней
             # версией, иначе остаётся в файле страны навсегда
@@ -6121,6 +6556,63 @@ def main():
         for ident in (INTRO_TITLE_ID, INTRO_TEXT_ID):
             text.pop(ident, None)
         text.update(build_intro(record or {}, country['name']))
+
+        if FISHING_CHART_ID in charts:
+            # блок «Рыболовство» включён вместо «Добывающего сектора»:
+            # у диаграммы из шаблона остаются цвета и оформление,
+            # а ряды — страны. Без данных улова диаграмма снимается:
+            # чужие цифры под названием страны недопустимы
+            рамки = content.setdefault('boxes', {})
+            charts[FISHING_CHART_ID] = build_fishing(
+                record or {}, charts[FISHING_CHART_ID])
+            text[FISHING_TITLE_ID] = [[FISHING_TITLE]]
+            # переработка есть не везде: у Гвинеи-Бисау и Комор позиций
+            # нет вовсе, у Сомали они названы, но стоят нулями — тогда
+            # снимается и диаграмма, и подпись над ней. Подпись живёт
+            # в шаблоне своей фигурой, поэтому проверка не привязана
+            # к тому, лежит ли диаграмма в блоке
+            своя_врезка = fishing_processed_alt(country['code'])
+            переработка = None if своя_врезка else build_fishing_processed(
+                record or {}, charts.get(FISHING_PROCESSED_CHART_ID)
+                or template_chart(FISHING_PROCESSED_CHART_ID))
+            if FISHING_PROCESSED_CHART_ID in charts:
+                charts[FISHING_PROCESSED_CHART_ID] = переработка
+            if not переработка:
+                content['hidden'] = sorted(
+                    set(content.get('hidden') or [])
+                    | {FISHING_PROCESSED_CHART_ID, FISHING_PROCESSED_INFO_ID})
+            if своя_врезка:
+                # блок «Рыболовство» к этому времени уже перенесён на лист,
+                # поэтому угол берём у его перенесённых рамок, а не у макета
+                углы = [рамки[ident] for ident
+                        in (FISHING_PROCESSED_INFO_ID, FISHING_PROCESSED_CHART_ID)
+                        if ident in рамки]
+                своя = element_box(своя_врезка)
+                if углы and своя:
+                    рамки[своя_врезка] = [
+                        min(угол[0] for угол in углы),
+                        min(угол[1] for угол in углы),
+                        своя[2], своя[3],
+                    ]
+                paragraphs = template_text(своя_врезка)
+                if paragraphs:
+                    text[своя_врезка] = paragraphs
+            # блок выше родного: вставая заголовком на место
+            # «Добывающего сектора», он свешивается ниже, и строка
+            # «Источник: FAO FishStat» вместе с осью вылова ложились на
+            # заголовок «Сельское хозяйство». Источник поднимаем к нижнему
+            # краю родного блока, нижнюю диаграмму на столько же укорачиваем
+            низ = max(box[1] + box[3] for _, box, _ in BLOCK_ELEMENTS['top_com'])
+            рамка = рамки.get(FISHING_SOURCE_ID)
+            if рамка:
+                перелёт = рамка[1] + рамка[3] - низ
+                if перелёт > 0:
+                    рамка[1] = round(рамка[1] - перелёт, 1)
+            рамка = рамки.get(FISHING_CHART_ID)
+            if рамка:
+                перелёт = рамка[1] + рамка[3] + FISHING_AXIS_PAD - низ
+                if перелёт > 0:
+                    рамка[3] = round(рамка[3] - перелёт, 1)
 
         resources_chart, resources_text = build_resources(record or {})
         text.update(resources_text)

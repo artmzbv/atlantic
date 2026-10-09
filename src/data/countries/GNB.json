@@ -921,6 +921,18 @@
     " M-Lab"
    ]
   ],
+  "p1-fishing_processed_alt_guinea_bissau": [
+   [
+    "Рыбопереработывающей промышленность  ",
+    "отсутствует",
+    ". Переработка ограничивается традиционной сушкой и копчением. "
+   ],
+   [
+    "В стране также нет полноценного промышленного порта: рыбы, выловленная иностранными судами, обычно ",
+    "выгружается",
+    " и перерабатывается за рубежом. Стоимость такого вылова сопоставима с 20% ВВП страны."
+   ]
+  ],
   "p1-gdp_str_year": [
    [
     "Структура ВВП по добавленной стоимости в 2022 г."
@@ -1138,6 +1150,96 @@
     "Ключевые инвесторы - Сенегал и Турция"
    ]
   ],
+  "p2-tourism_alt_title_guinea_bissau": [
+   [
+    "Туризм"
+   ]
+  ],
+  "p2-tourism_alt_info_guinea_bissau": [
+   [
+    "Туризм ",
+    "находится",
+    " на начальной стадии. В 2024 г. Минтуризма сообщало о планах создать систему статистики для подсчета числа туристов"
+   ],
+   [
+    "Число иностранных туристов ",
+    "выросло",
+    " с 8 тыс. чел. в 2001 г. до 52 тыс. в 2019 г. "
+   ],
+   [
+    "Туризм – ",
+    "преимущественно",
+    " внутренний и региональный. Среди европейцев выделяются Португалия и Франция"
+   ],
+   [
+    "На столицу ",
+    "приходится",
+    " 46% средств размещения страны, что связано в т.ч. с деловым туризмом."
+   ],
+   [
+    "На архипелаг Бижагош (пляжный отдых и экотуризм) приходится 26% средств размещения. В 2025 г. территории архипелага включены в список ЮНЕСКО. "
+   ],
+   [
+    "На архипелаге сохраняются риски безопасности: острова ",
+    "являются",
+    " важным перевалочным пунктом международного наркотрафика"
+   ]
+  ],
+  "p2-tour_dir_gdp_alt_guinea_bissau": [
+   [
+    "<1,5",
+    "%"
+   ]
+  ],
+  "p2-TextBox 3782": [
+   [
+    "Прямой вклад туризма в ВВП, % ВВП"
+   ]
+  ],
+  "p2-TextBox 3784": [
+   [
+    "4,3%"
+   ]
+  ],
+  "p2-TextBox 3786": [
+   [
+    "среднее по Африке "
+   ]
+  ],
+  "p2-TextBox 3788": [
+   [
+    "20",
+    "19",
+    " ",
+    "г."
+   ]
+  ],
+  "p2-tour_dir_empl_alt_guinea_bissau": [
+   [
+    "0,5%"
+   ]
+  ],
+  "p2-TextBox 3793": [
+   [
+    "Прямой вклад туризма в занятость, % общей занятости"
+   ]
+  ],
+  "p2-TextBox 3795": [
+   [
+    "2018 ",
+    "г."
+   ]
+  ],
+  "p2-TextBox 3797": [
+   [
+    "2,1%"
+   ]
+  ],
+  "p2-TextBox 3799": [
+   [
+    "среднее по Африке "
+   ]
+  ],
   "p2-rails_alt_guinea_bissau_text": [
    [
     "В Гвинее-Бисау нет",
@@ -1212,6 +1314,36 @@
   "p2-average_speed_fixed_internet_ispreview_rankaverage_speed_fixed_internet_ispreview_rank": [
    [
     "8/54"
+   ]
+  ],
+  "p1-fishing_catch_info": [
+   [
+    "Вылов",
+    ", ",
+    "тыс. тонн",
+    ", 2024",
+    " г."
+   ]
+  ],
+  "p1-fishing_catch_chart_source": [
+   [
+    "Источник: ",
+    "FAO ",
+    "FishStat"
+   ]
+  ],
+  "p1-fishing_title": [
+   [
+    "Рыболовство"
+   ]
+  ],
+  "p1-fishing_processed_info": [
+   [
+    "Переработанная продукция",
+    " ",
+    "тыс. тонн",
+    ", 2024",
+    " г."
    ]
   ],
   "p2-water_caption": [
@@ -2134,6 +2266,49 @@
   },
   "p2-rail_usage_chart": null,
   "p2-rail_status_chart": null,
+  "p1-fishing_catch_chart": {
+   "categories": [
+    "Прочие",
+    "Рыбы без уточнения вида",
+    "Ворчуны и сладкогубы",
+    "Ставриды, каранксы и сериолы",
+    "Сельди, сардины и анчоусы"
+   ],
+   "series": [
+    {
+     "values": [
+      4.375,
+      2.83,
+      3.89,
+      4.015,
+      39.0
+     ],
+     "name": "#REF!",
+     "color": "#4190CB",
+     "format": "0",
+     "labels": {
+      "points": {
+       "0": {
+        "numFmt": "0.0"
+       },
+       "1": {
+        "numFmt": "0.0"
+       },
+       "2": {
+        "numFmt": "0.0"
+       },
+       "3": {
+        "numFmt": "0.0"
+       }
+      }
+     }
+    }
+   ],
+   "valUnit": 20,
+   "labelNumFmt": "0",
+   "valNumFmt": "0"
+  },
+  "p1-fishing_processed_chart": null,
   "p2-exp_ru_chart_alt": {
    "categories": [
     "2014",
@@ -2169,6 +2344,84 @@
    828.66,
    134.21,
    19.39
+  ],
+  "p1-fishing_processed_alt_guinea_bissau": [
+   47.809999999999945,
+   1022.36,
+   313.7,
+   100.17
+  ],
+  "p2-tourism_alt_title_guinea_bissau": [
+   54.590000000000146,
+   575.63,
+   71.39,
+   25.85
+  ],
+  "p2-tourism_alt_info_guinea_bissau": [
+   177.80999999999995,
+   600.61,
+   323.78,
+   203.57
+  ],
+  "p2-tour_dir_gdp_alt_guinea_bissau": [
+   46.309999999999945,
+   634.21,
+   81.64,
+   29.08
+  ],
+  "p2-TextBox 3782": [
+   46.11999999999989,
+   601.6400000000001,
+   145.16,
+   35.54
+  ],
+  "p2-TextBox 3784": [
+   99.07000000000016,
+   637.44,
+   94.04,
+   25.85
+  ],
+  "p2-TextBox 3786": [
+   96.88999999999987,
+   654.72,
+   67.84,
+   25.85
+  ],
+  "p2-TextBox 3788": [
+   46.940000000000055,
+   656.5300000000001,
+   77.29,
+   17.77
+  ],
+  "p2-tour_dir_empl_alt_guinea_bissau": [
+   41.86000000000013,
+   735.24,
+   81.64,
+   29.08
+  ],
+  "p2-TextBox 3793": [
+   41.67000000000007,
+   690.4200000000001,
+   145.16,
+   48.47
+  ],
+  "p2-TextBox 3795": [
+   42.48999999999978,
+   757.6600000000001,
+   77.29,
+   17.77
+  ],
+  "p2-TextBox 3797": [
+   97.05000000000018,
+   736.86,
+   94.04,
+   25.85
+  ],
+  "p2-TextBox 3799": [
+   94.86999999999989,
+   754.1400000000001,
+   67.84,
+   25.85
   ],
   "p2-rails_alt_guinea_bissau_text": [
    788.2799999999997,
@@ -2230,6 +2483,42 @@
    67.21,
    25.85
   ],
+  "p1-fishing_catch_info": [
+   54.799999999999955,
+   1137.77,
+   184.78,
+   22.62
+  ],
+  "p1-fishing_catch_chart_source": [
+   61.33000000000004,
+   1239.6,
+   278.66,
+   19.39
+  ],
+  "p1-fishing_catch_chart": [
+   54.799999999999955,
+   1157.47,
+   303.13,
+   95.5
+  ],
+  "p1-fishing_title": [
+   47.809999999999945,
+   997.09,
+   208.85,
+   25.85
+  ],
+  "p1-fishing_processed_info": [
+   54.799999999999955,
+   1022.36,
+   288.58,
+   22.62
+  ],
+  "p1-fishing_processed_chart": [
+   47.809999999999945,
+   1047.51,
+   313.39,
+   83.85
+  ],
   "p2-isExportTitle": [
    408.03,
    1299.31,
@@ -2250,32 +2539,47 @@
   ]
  },
  "hidden": [
+  "p1-fishing_processed_alt_comoros",
+  "p1-fishing_processed_alt_san_tome",
+  "p1-fishing_processed_alt_somalia",
+  "p1-fishing_processed_chart",
+  "p1-fishing_processed_info",
   "p1-sources_metrics_alt_south_sudan",
+  "p1-top_com_10_rank",
   "p1-top_com_10_rank#2",
   "p1-top_com_10_rank#3",
   "p1-top_com_10_rank#4",
+  "p1-top_com_1_rank",
   "p1-top_com_1_rank#2",
   "p1-top_com_1_rank#3",
   "p1-top_com_1_rank#4",
   "p1-top_com_1_rank#5",
   "p1-top_com_1_rank#6",
+  "p1-top_com_2_rank",
   "p1-top_com_2_rank#2",
   "p1-top_com_2_rank#3",
   "p1-top_com_2_rank#4",
+  "p1-top_com_3_rank",
   "p1-top_com_3_rank#2",
   "p1-top_com_3_rank#3",
+  "p1-top_com_4_rank",
   "p1-top_com_4_rank#2",
   "p1-top_com_4_rank#3",
+  "p1-top_com_5_rank",
   "p1-top_com_5_rank#2",
   "p1-top_com_5_rank#3",
   "p1-top_com_5_rank#4",
+  "p1-top_com_6_rank",
   "p1-top_com_6_rank#2",
   "p1-top_com_6_rank#3",
+  "p1-top_com_7_rank",
   "p1-top_com_7_rank#2",
   "p1-top_com_7_rank#3",
   "p1-top_com_7_rank#4",
+  "p1-top_com_8_rank",
   "p1-top_com_8_rank#2",
   "p1-top_com_8_rank#3",
+  "p1-top_com_9_rank",
   "p1-top_com_9_rank#2",
   "p1-top_com_9_rank#3",
   "p1-top_com_alt_chad_prod",
@@ -2292,12 +2596,14 @@
   "p1-top_com_alt_source_djibouti",
   "p1-top_com_alt_south_sudan_prod",
   "p1-top_com_alt_south_sudan_text",
+  "p1-top_com_chart",
   "p1-top_com_chart#2",
   "p1-top_com_chart#3",
   "p1-top_com_chart#4",
   "p1-top_com_chart#5",
   "p1-top_com_chart#6",
   "p1-top_com_chart_alt_djibouti",
+  "p1-top_com_info",
   "p1-top_com_info#2",
   "p1-top_com_info#3",
   "p1-top_com_info#4",
@@ -2307,24 +2613,34 @@
   "p1-top_com_info_alt_eswatini_prod",
   "p1-top_com_info_alt_lesotho_prod",
   "p1-top_com_info_alt_south_sudan_prod",
+  "p1-top_com_source",
   "p1-top_com_source#2",
   "p1-top_com_source#3",
   "p1-top_com_source#4",
   "p1-top_com_source#5",
+  "p1-top_com_subtitle",
   "p1-top_com_subtitle#2",
   "p1-top_com_subtitle#3",
   "p1-top_com_subtitle#4",
   "p1-top_com_subtitle#5",
   "p1-top_com_subtitle#6",
+  "p1-top_com_text",
   "p1-top_com_text#2",
   "p1-top_com_text#3",
   "p1-top_com_text#4",
   "p1-top_com_text#5",
   "p2-ExportTitle_liberia",
   "p2-ExportTitle_senegal",
+  "p2-TextBox 10",
+  "p2-TextBox 13",
   "p2-TextBox 138",
+  "p2-TextBox 15",
+  "p2-TextBox 16",
   "p2-TextBox 165",
+  "p2-TextBox 18",
+  "p2-TextBox 20",
   "p2-TextBox 27",
+  "p2-TextBox 34",
   "p2-TextBox 3598",
   "p2-TextBox 3626",
   "p2-TextBox 3630",
@@ -2341,6 +2657,7 @@
   "p2-TextBox 3758",
   "p2-TextBox 3760",
   "p2-TextBox 3761",
+  "p2-TextBox 38",
   "p2-TextBox 49",
   "p2-benchmark_made_rec_paym_value",
   "p2-exp_ru_chart",
@@ -2351,15 +2668,17 @@
   "p2-exp_ru_title_alt_senegal",
   "p2-imp_ru_chart_alt",
   "p2-imp_ru_title_alt",
+  "p2-inbound_arrivals_chart",
   "p2-inbound_arrivals_chart_alt_djibouti",
+  "p2-inbound_arrivals_title",
   "p2-inbound_arrivals_title_alt_djibouti",
   "p2-inbound_arrivals_title_alt_liberia",
   "p2-inbound_arrivals_title_alt_mauritania",
   "p2-inbound_arrivals_title_alt_somalia",
   "p2-inbound_arrivals_title_alt_south_sudan",
   "p2-isImportTitle",
-  "p2-islands_block_1",
-  "p2-islands_block_2",
+  "p2-isl_text",
+  "p2-islands_text_1",
   "p2-islands_title",
   "p2-landlocked_ports_alternative_1",
   "p2-landlocked_ports_alternative_2",
@@ -2391,6 +2710,7 @@
   "p2-rails_alt_gambia_subtitle#2",
   "p2-rails_alt_gambia_text",
   "p2-rails_alt_gambia_text#2",
+  "p2-rails_alt_islands_pop_share",
   "p2-rails_alt_lybia_text",
   "p2-rails_alt_lybia_title",
   "p2-rails_alt_mali_text",
@@ -2404,9 +2724,12 @@
   "p2-rails_alt_somalia_title",
   "p2-rails_alt_south_sudan_text",
   "p2-rails_alt_south_sudan_title",
+  "p2-total_visitors_mln",
   "p2-total_visitors_mln_alt_djibouti",
   "p2-total_visitors_mln_alt_somalia",
+  "p2-tour_dir_empl",
   "p2-tour_dir_empl_alt_djibouti",
+  "p2-tour_dir_gdp",
   "p2-tour_dir_gdp_alt_djibouti",
   "p2-tourism_alt_chart_mauritania",
   "p2-tourism_alt_chart_south_sudan",
@@ -2420,16 +2743,19 @@
   "p2-tourism_alt_title_somalia",
   "p2-tourism_alt_title_south_sudan",
   "p2-tourism_chart_somalia",
+  "p2-tourism_info",
   "p2-tourism_info_alt_djibouti",
   "p2-tourism_info_alt_mauritania",
   "p2-tourism_info_alt_somalia",
   "p2-tourism_info_alt_south_sudan",
+  "p2-tourism_note",
   "p2-tourism_note_alt_djibouti",
   "p2-tourism_note_alt_mauritania",
   "p2-tourism_note_alt_somalia",
   "p2-tourism_note_alt_south_sudan",
   "p2-tourism_note_burundi",
   "p2-tourism_note_gabon",
+  "p2-tourism_title",
   "p2-tr_ru_source#2",
   "p2-tr_ru_source#3",
   "p2-tr_ru_source#4",

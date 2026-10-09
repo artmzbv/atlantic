@@ -986,6 +986,16 @@
     "30"
    ]
   ],
+  "p1-fishing_processed_alt_somalia": [
+   [
+    "Рыболовство ",
+    "обеспечивает",
+    " 3% ВВП и 2% экспорта. Большая часть улова реализуется целиком, без переработки. Из-за нехватки холодильных мощностей потери после вылова достигают 30–40%."
+   ],
+   [
+    "Среди проблем отрасли недостаток электроэнергии, слабая транспортная инфраструктура и ограниченный доступ к финансированию"
+   ]
+  ],
   "p1-gdp_str_year": [
    [
     "Структура ВВП по добавленной стоимости в 2022 г."
@@ -1282,6 +1292,36 @@
   "p2-rails_alt_somalia_title": [
    [
     "Железные дороги"
+   ]
+  ],
+  "p1-fishing_catch_info": [
+   [
+    "Вылов",
+    ", ",
+    "тыс. тонн",
+    ", 2024",
+    " г."
+   ]
+  ],
+  "p1-fishing_catch_chart_source": [
+   [
+    "Источник: ",
+    "FAO ",
+    "FishStat"
+   ]
+  ],
+  "p1-fishing_title": [
+   [
+    "Рыболовство"
+   ]
+  ],
+  "p1-fishing_processed_info": [
+   [
+    "Переработанная продукция",
+    " ",
+    "тыс. тонн",
+    ", 2024",
+    " г."
    ]
   ],
   "p2-water_caption": [
@@ -2366,9 +2406,54 @@
     }
    ],
    "keepLabelOffsets": true
-  }
+  },
+  "p1-fishing_catch_chart": {
+   "categories": [
+    "Прочие",
+    "Акулы, скаты и химеры",
+    "Ставриды, каранксы и сериолы",
+    "Омары, лангусты и речные раки",
+    "Тунцы и пеламиды",
+    "Рыбы без уточнения вида"
+   ],
+   "series": [
+    {
+     "values": [
+      0.5093999999999942,
+      4.96,
+      7.44,
+      9.796,
+      32.898,
+      42.2676
+     ],
+     "name": "#REF!",
+     "color": "#4190CB",
+     "format": "0",
+     "labels": {
+      "points": {
+       "0": {
+        "numFmt": "0.0"
+       },
+       "1": {
+        "numFmt": "0.0"
+       }
+      }
+     }
+    }
+   ],
+   "valUnit": 20,
+   "labelNumFmt": "0",
+   "valNumFmt": "0"
+  },
+  "p1-fishing_processed_chart": null
  },
  "boxes": {
+  "p1-fishing_processed_alt_somalia": [
+   47.809999999999945,
+   1022.36,
+   313.7,
+   100.17
+  ],
   "p2-tourism_chart_somalia": [
    46.69000000000051,
    644.53,
@@ -2412,7 +2497,7 @@
    38.78
   ],
   "p2-rails_alt_somalia_text": [
-   788.2800000000007,
+   788.2799999999997,
    100.74,
    325.04,
    156.72
@@ -2422,35 +2507,86 @@
    83.14,
    140.55,
    24.23
+  ],
+  "p1-fishing_catch_info": [
+   54.799999999999955,
+   1137.77,
+   184.78,
+   22.62
+  ],
+  "p1-fishing_catch_chart_source": [
+   61.33000000000004,
+   1239.6,
+   278.66,
+   19.39
+  ],
+  "p1-fishing_catch_chart": [
+   54.799999999999955,
+   1157.47,
+   303.13,
+   95.5
+  ],
+  "p1-fishing_title": [
+   47.809999999999945,
+   997.09,
+   208.85,
+   25.85
+  ],
+  "p1-fishing_processed_info": [
+   54.799999999999955,
+   1022.36,
+   288.58,
+   22.62
+  ],
+  "p1-fishing_processed_chart": [
+   47.809999999999945,
+   1047.51,
+   313.39,
+   83.85
   ]
  },
  "hidden": [
+  "p1-fishing_processed_alt_comoros",
+  "p1-fishing_processed_alt_guinea_bissau",
+  "p1-fishing_processed_alt_san_tome",
+  "p1-fishing_processed_chart",
+  "p1-fishing_processed_info",
   "p1-sources_metrics_alt_south_sudan",
+  "p1-top_com_10_rank",
   "p1-top_com_10_rank#2",
   "p1-top_com_10_rank#3",
   "p1-top_com_10_rank#4",
+  "p1-top_com_1_rank",
   "p1-top_com_1_rank#2",
   "p1-top_com_1_rank#3",
   "p1-top_com_1_rank#4",
   "p1-top_com_1_rank#5",
   "p1-top_com_1_rank#6",
+  "p1-top_com_2_rank",
   "p1-top_com_2_rank#2",
   "p1-top_com_2_rank#3",
   "p1-top_com_2_rank#4",
+  "p1-top_com_3_rank",
   "p1-top_com_3_rank#2",
   "p1-top_com_3_rank#3",
+  "p1-top_com_4_rank",
   "p1-top_com_4_rank#2",
   "p1-top_com_4_rank#3",
+  "p1-top_com_5_rank",
   "p1-top_com_5_rank#2",
   "p1-top_com_5_rank#3",
   "p1-top_com_5_rank#4",
+  "p1-top_com_6_rank",
   "p1-top_com_6_rank#2",
   "p1-top_com_6_rank#3",
+  "p1-top_com_7_rank",
   "p1-top_com_7_rank#2",
   "p1-top_com_7_rank#3",
   "p1-top_com_7_rank#4",
+  "p1-top_com_8_rank",
   "p1-top_com_8_rank#2",
   "p1-top_com_8_rank#3",
+  "p1-top_com_9_rank",
   "p1-top_com_9_rank#2",
   "p1-top_com_9_rank#3",
   "p1-top_com_alt_chad_prod",
@@ -2467,12 +2603,14 @@
   "p1-top_com_alt_source_djibouti",
   "p1-top_com_alt_south_sudan_prod",
   "p1-top_com_alt_south_sudan_text",
+  "p1-top_com_chart",
   "p1-top_com_chart#2",
   "p1-top_com_chart#3",
   "p1-top_com_chart#4",
   "p1-top_com_chart#5",
   "p1-top_com_chart#6",
   "p1-top_com_chart_alt_djibouti",
+  "p1-top_com_info",
   "p1-top_com_info#2",
   "p1-top_com_info#3",
   "p1-top_com_info#4",
@@ -2482,15 +2620,18 @@
   "p1-top_com_info_alt_eswatini_prod",
   "p1-top_com_info_alt_lesotho_prod",
   "p1-top_com_info_alt_south_sudan_prod",
+  "p1-top_com_source",
   "p1-top_com_source#2",
   "p1-top_com_source#3",
   "p1-top_com_source#4",
   "p1-top_com_source#5",
+  "p1-top_com_subtitle",
   "p1-top_com_subtitle#2",
   "p1-top_com_subtitle#3",
   "p1-top_com_subtitle#4",
   "p1-top_com_subtitle#5",
   "p1-top_com_subtitle#6",
+  "p1-top_com_text",
   "p1-top_com_text#2",
   "p1-top_com_text#3",
   "p1-top_com_text#4",
@@ -2519,6 +2660,14 @@
   "p2-TextBox 3758",
   "p2-TextBox 3760",
   "p2-TextBox 3761",
+  "p2-TextBox 3782",
+  "p2-TextBox 3784",
+  "p2-TextBox 3786",
+  "p2-TextBox 3788",
+  "p2-TextBox 3793",
+  "p2-TextBox 3795",
+  "p2-TextBox 3797",
+  "p2-TextBox 3799",
   "p2-TextBox 38",
   "p2-TextBox 49",
   "p2-average_speed_fixed_internet_ispreview",
@@ -2542,8 +2691,8 @@
   "p2-inbound_arrivals_title_alt_south_sudan",
   "p2-isExportTitle",
   "p2-isImportTitle",
-  "p2-islands_block_1",
-  "p2-islands_block_2",
+  "p2-isl_text",
+  "p2-islands_text_1",
   "p2-islands_title",
   "p2-landlocked_ports_alternative_1",
   "p2-landlocked_ports_alternative_2",
@@ -2576,6 +2725,7 @@
   "p2-rails_alt_gambia_text#2",
   "p2-rails_alt_guinea_bissau_text",
   "p2-rails_alt_guinea_bissau_title",
+  "p2-rails_alt_islands_pop_share",
   "p2-rails_alt_lybia_text",
   "p2-rails_alt_lybia_title",
   "p2-rails_alt_mali_text",
@@ -2591,14 +2741,18 @@
   "p2-total_visitors_mln_alt_djibouti",
   "p2-tour_dir_empl",
   "p2-tour_dir_empl_alt_djibouti",
+  "p2-tour_dir_empl_alt_guinea_bissau",
   "p2-tour_dir_gdp",
   "p2-tour_dir_gdp_alt_djibouti",
+  "p2-tour_dir_gdp_alt_guinea_bissau",
   "p2-tourism_alt_chart_mauritania",
   "p2-tourism_alt_chart_south_sudan",
+  "p2-tourism_alt_info_guinea_bissau",
   "p2-tourism_alt_info_liberia",
   "p2-tourism_alt_info_mauritania",
   "p2-tourism_alt_info_south_sudan",
   "p2-tourism_alt_title_djibouti",
+  "p2-tourism_alt_title_guinea_bissau",
   "p2-tourism_alt_title_liberia",
   "p2-tourism_alt_title_mauritania",
   "p2-tourism_alt_title_south_sudan",

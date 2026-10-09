@@ -3063,6 +3063,14 @@ def walk(nodes, slide, content, ctx, prefix='', chart_workbooks=None,
         table_values = (content.get('tables') or {}).get(ident)
         if tag == 'graphicFrame' and table_values:
             values = table_values.get('values') or []
+            # cells: страна меняет обе колонки (острова и доля населения)
+            table_cells = table_values.get('cells')
+            # dropRows: строки, которых у страны нет, снимаются целиком —
+            # иначе под данными висят пустые линейки
+            for индекс in sorted(table_values.get('dropRows') or [], reverse=True):
+                строки_таблицы = list(node.iter(f'{{{A}}}tr'))
+                if индекс < len(строки_таблицы):
+                    строки_таблицы[индекс].getparent().remove(строки_таблицы[индекс])
             # строка-название есть только у карточек нового образца
             table_name = table_values.get('name')
             row_offset = 0 if table_name is None else 1
@@ -3079,6 +3087,14 @@ def walk(nodes, slide, content, ctx, prefix='', chart_workbooks=None,
                     text.text = value if text_index == 0 else ''
 
             for row_index, row in enumerate(node.iter(f'{{{A}}}tr')):
+                if table_cells is not None:
+                    строка = (table_cells[row_index]
+                              if row_index < len(table_cells) else None)
+                    if строка:
+                        for номер, cell in enumerate(row.iter(f'{{{A}}}tc')):
+                            if номер < len(строка) and строка[номер] is not None:
+                                _set_cell(cell, строка[номер])
+                    continue
                 if row_offset and row_index == 0:
                     for cell in list(row.iter(f'{{{A}}}tc'))[:1]:
                         _set_cell(cell, table_name)

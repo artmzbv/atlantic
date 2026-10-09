@@ -10141,7 +10141,7 @@
      ],
      "group": "metrics_5",
      "box": [
-      760.74,
+      778.26,
       164.5,
       131.41,
       38.78
@@ -10221,7 +10221,7 @@
      ],
      "group": "metrics_5",
      "box": [
-      765.08,
+      782.6,
       199.2,
       77.4,
       35.54
@@ -10270,7 +10270,7 @@
      ],
      "group": "metrics_5",
      "box": [
-      813.23,
+      830.75,
       203.91,
       73.94,
       27.47
@@ -10418,7 +10418,7 @@
      ],
      "group": "metrics_4",
      "box": [
-      704.33,
+      710.59,
       206.78,
       59.57,
       27.47
@@ -10586,7 +10586,7 @@
      ],
      "group": "metrics_3",
      "box": [
-      574.83,
+      585.77,
       204.9,
       79.46,
       27.47
@@ -15242,6 +15242,915 @@
       ],
       "wrap": true
      }
+    },
+    {
+     "id": "p1-fishing_catch_info",
+     "name": "fishing_catch_info",
+     "nameIndex": 1,
+     "groupPath": [
+      "fishing"
+     ],
+     "group": "fishing",
+     "box": [
+      -849.45,
+      793.67,
+      184.78,
+      22.62
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Вылов",
+          "sz": 10.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": ", ",
+          "sz": 10.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "тыс. тонн",
+          "sz": 10.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": ", 2024",
+          "sz": 10.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": " г.",
+          "sz": 10.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       0.0,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     }
+    },
+    {
+     "id": "p1-fishing_catch_chart_source",
+     "name": "fishing_catch_chart_source",
+     "nameIndex": 1,
+     "groupPath": [
+      "fishing"
+     ],
+     "group": "fishing",
+     "box": [
+      -842.92,
+      910.47,
+      278.66,
+      19.39
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Источник: ",
+          "sz": 8.0,
+          "b": false,
+          "i": true,
+          "u": false,
+          "color": "#595959",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "FAO ",
+          "sz": 8.0,
+          "b": false,
+          "i": true,
+          "u": false,
+          "color": "#595959",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "FishStat",
+          "sz": 8.0,
+          "b": false,
+          "i": true,
+          "u": false,
+          "color": "#595959",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     },
+     "structural": true
+    },
+    {
+     "id": "p1-fishing_catch_chart",
+     "name": "fishing_catch_chart",
+     "nameIndex": 1,
+     "groupPath": [
+      "fishing"
+     ],
+     "group": "fishing",
+     "box": [
+      -849.45,
+      813.37,
+      303.13,
+      102.87
+     ],
+     "kind": "chart",
+     "chart": {
+      "kind": "bar",
+      "plot": {
+       "x": 0.4527137576854127,
+       "y": 0.011321348452830761,
+       "w": 0.49519583775501447,
+       "h": 0.8787011114978991
+      },
+      "barDir": "bar",
+      "grouping": "clustered",
+      "holeSize": null,
+      "gapWidth": 50,
+      "overlap": null,
+      "categories": [
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0"
+      ],
+      "categoriesOuter": null,
+      "series": [
+       {
+        "name": "#REF!",
+        "format": "General",
+        "values": [
+         0.0,
+         0.0,
+         0.0,
+         0.0,
+         0.0,
+         0.0
+        ],
+        "color": "#4190CB",
+        "points": {},
+        "labels": {
+         "showVal": true,
+         "showCat": false,
+         "showPercent": false,
+         "showSer": false,
+         "position": "outEnd",
+         "numFmt": null,
+         "font": {
+          "sz": 9.33,
+          "b": true,
+          "color": "#000000"
+         },
+         "points": {}
+        },
+        "kind": "bar"
+       }
+      ],
+      "legend": null,
+      "shapes": null,
+      "labels": {
+       "showVal": false,
+       "showCat": false,
+       "showPercent": false,
+       "showSer": false,
+       "position": null,
+       "numFmt": null,
+       "font": null,
+       "points": {}
+      },
+      "axis": {
+       "valVisible": true,
+       "valGrid": false,
+       "valFormat": "General",
+       "valFont": {
+        "sz": 9.33,
+        "b": false,
+        "color": "#595959"
+       },
+       "valLine": {
+        "color": "#C6D3DA",
+        "w": 1.0,
+        "dash": null
+       },
+       "valTick": "out",
+       "catVisible": true,
+       "catFont": {
+        "sz": 8.0,
+        "b": false,
+        "color": "#000000"
+       },
+       "catLine": {
+        "color": "#D9D9D9",
+        "w": 1.0,
+        "dash": null
+       },
+       "catTick": "none"
+      },
+      "axis2": null,
+      "font": {
+       "sz": null,
+       "b": false,
+       "color": null
+      }
+     }
+    },
+    {
+     "id": "p1-fishing_title",
+     "name": "fishing_title",
+     "nameIndex": 1,
+     "groupPath": [
+      "fishing"
+     ],
+     "group": "fishing",
+     "box": [
+      -856.44,
+      652.99,
+      208.85,
+      25.85
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Рыболовство",
+          "sz": 13.33,
+          "b": true,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 4.0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     },
+     "structural": true
+    },
+    {
+     "id": "p1-fishing_processed_info",
+     "name": "fishing_processed_info",
+     "nameIndex": 1,
+     "groupPath": [
+      "fishing",
+      "fishing_processed"
+     ],
+     "group": "fishing_processed",
+     "box": [
+      -849.45,
+      678.26,
+      288.58,
+      22.62
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Переработанная продукция",
+          "sz": 10.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": " ",
+          "sz": 10.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "тыс. тонн",
+          "sz": 10.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": ", 2024",
+          "sz": 10.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": " г.",
+          "sz": 10.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       0.0,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     }
+    },
+    {
+     "id": "p1-fishing_processed_chart",
+     "name": "fishing_processed_chart",
+     "nameIndex": 1,
+     "groupPath": [
+      "fishing",
+      "fishing_processed"
+     ],
+     "group": "fishing_processed",
+     "box": [
+      -856.44,
+      703.41,
+      313.39,
+      83.85
+     ],
+     "kind": "chart",
+     "chart": {
+      "kind": "bar",
+      "plot": {
+       "x": 0.4652750233161455,
+       "y": 0.011321348452830761,
+       "w": 0.4884889931713174,
+       "h": 0.8787011114978991
+      },
+      "barDir": "bar",
+      "grouping": "clustered",
+      "holeSize": null,
+      "gapWidth": 50,
+      "overlap": null,
+      "categories": [
+       "Прочие",
+       "Тунцы и пеламиды готовые/консерв.",
+       "Креветки замороженные",
+       "Осьминог замороженный"
+      ],
+      "categoriesOuter": null,
+      "series": [
+       {
+        "name": "v",
+        "format": "0.0",
+        "values": [
+         0.00809999999999991,
+         0.063,
+         0.392,
+         1.785
+        ],
+        "color": "#4190CB",
+        "points": {},
+        "labels": {
+         "showVal": true,
+         "showCat": false,
+         "showPercent": false,
+         "showSer": false,
+         "position": "outEnd",
+         "numFmt": "#,##0.0",
+         "font": {
+          "sz": 9.33,
+          "b": true,
+          "color": "#000000"
+         },
+         "points": {}
+        },
+        "kind": "bar"
+       }
+      ],
+      "legend": null,
+      "shapes": null,
+      "labels": {
+       "showVal": false,
+       "showCat": false,
+       "showPercent": false,
+       "showSer": false,
+       "position": null,
+       "numFmt": null,
+       "font": null,
+       "points": {}
+      },
+      "axis": {
+       "valVisible": true,
+       "valGrid": false,
+       "valFormat": "0.0",
+       "valFont": {
+        "sz": 9.33,
+        "b": false,
+        "color": "#595959"
+       },
+       "valMax": 2.0,
+       "valLine": {
+        "color": "#C6D3DA",
+        "w": 1.0,
+        "dash": null
+       },
+       "valTick": "out",
+       "catVisible": true,
+       "catFont": {
+        "sz": 8.0,
+        "b": false,
+        "color": "#000000"
+       },
+       "catLine": {
+        "color": "#D9D9D9",
+        "w": 1.0,
+        "dash": null
+       },
+       "catTick": "none"
+      },
+      "axis2": null,
+      "font": {
+       "sz": null,
+       "b": false,
+       "color": null
+      }
+     }
+    },
+    {
+     "id": "p1-fishing_processed_alt_somalia",
+     "name": "fishing_processed_alt_somalia",
+     "nameIndex": 1,
+     "box": [
+      -1172.5,
+      687.09,
+      313.7,
+      100.17
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Рыболовство ",
+          "sz": 10.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "обеспечивает",
+          "sz": 10.67,
+          "b": false,
+          "i": false,
+          "u": true,
+          "color": "#AD1B66",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": " 3% ВВП и 2% экспорта. Большая часть улова реализуется целиком, без переработки. Из-за нехватки холодильных мощностей потери после вылова достигают 30–40%.",
+          "sz": 10.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       },
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Среди проблем отрасли недостаток электроэнергии, слабая транспортная инфраструктура и ограниченный доступ к финансированию",
+          "sz": 10.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     }
+    },
+    {
+     "id": "p1-fishing_processed_alt_guinea_bissau",
+     "name": "fishing_processed_alt_guinea_bissau",
+     "nameIndex": 1,
+     "box": [
+      -1542.48,
+      687.09,
+      313.7,
+      100.17
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Рыбопереработывающей промышленность  ",
+          "sz": 10.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "отсутствует",
+          "sz": 10.67,
+          "b": false,
+          "i": false,
+          "u": true,
+          "color": "#AD1B66",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": ". Переработка ограничивается традиционной сушкой и копчением. ",
+          "sz": 10.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       },
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "В стране также нет полноценного промышленного порта: рыбы, выловленная иностранными судами, обычно ",
+          "sz": 10.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "выгружается",
+          "sz": 10.67,
+          "b": false,
+          "i": false,
+          "u": true,
+          "color": "#AD1B66",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": " и перерабатывается за рубежом. Стоимость такого вылова сопоставима с 20% ВВП страны.",
+          "sz": 10.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     }
+    },
+    {
+     "id": "p1-fishing_processed_alt_comoros",
+     "name": "fishing_processed_alt_comoros",
+     "nameIndex": 1,
+     "box": [
+      -1923.48,
+      687.09,
+      318.73,
+      100.17
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Доля рыболовства в среднем ",
+          "sz": 10.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "составляла",
+          "sz": 10.67,
+          "b": false,
+          "i": false,
+          "u": true,
+          "color": "#AD1B66",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": " 11,4% ВВП в 2018–2024 гг. Отрасль опбеспечивает внутренний рынок. Переработка неразвита из-за недостатка холодильных мощностей, портовой инфраструктуры и электроэнергии. Иностранные промысловые суда ",
+          "sz": 10.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "не выгружают",
+          "sz": 10.67,
+          "b": false,
+          "i": false,
+          "u": true,
+          "color": "#AD1B66",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": " улов на Коморах из-за отсутствия необходимой инфраструктуры, а страна не участвует в промышленной переработке тунца.",
+          "sz": 10.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     }
+    },
+    {
+     "id": "p1-fishing_processed_alt_san_tome",
+     "name": "fishing_processed_alt_san_tome",
+     "nameIndex": 1,
+     "box": [
+      -2270.35,
+      687.09,
+      318.73,
+      100.17
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Согласно ФАО в ",
+          "sz": 10.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "2024 ",
+          "sz": 10.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "г. выпуск рыбопрерабатываюшей промышлености составила лишь 600 тонн морской замороженной рыбы.",
+          "sz": 10.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       },
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Рыбопереработка ",
+          "sz": 10.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "развита",
+          "sz": 10.67,
+          "b": false,
+          "i": false,
+          "u": true,
+          "color": "#AD1B66",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": " слабо, преобладают небольшие производства. Развитие сдерживают недостаток холодильных мощностей и ограниченный доступ к экспортным рынкам",
+          "sz": 10.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     }
     }
    ],
    "groupParents": {
@@ -15251,7 +16160,8 @@
     "agro_names": "agro",
     "top_com_list": "top_com",
     "top_com_alt_chad": "top_com_alt_chad",
-    "top_com": "top_com_alt_djibouti"
+    "top_com": "top_com_alt_djibouti",
+    "fishing_processed": "fishing"
    }
   },
   {
@@ -23332,7 +24242,7 @@
      ],
      "group": "airports",
      "box": [
-      798.48,
+      778.63,
       529.79,
       260.87,
       19.39
@@ -24098,9 +25008,9 @@
      ],
      "group": "airports",
      "box": [
-      794.11,
+      779.54,
       542.6,
-      288.88,
+      296.99,
       29.08
      ],
      "kind": "text",
@@ -24141,7 +25051,7 @@
           "spc": null
          },
          {
-          "t": "Число пассажирских кресел, предложенных на всех регулярных авиарейсах, прилетающих в аэропорт и вылетающих из него за год",
+          "t": "Число пассажирских кресел, предложенных на всех регулярных авиарейсах, прилитевших в аэропорт и вылетающих из него за 2019 г. ",
           "sz": 8.0,
           "b": false,
           "i": true,
@@ -26364,7 +27274,7 @@
      "box": [
       53.99,
       556.05,
-      658.01,
+      711.69,
       19.39
      ],
      "kind": "text",
@@ -26406,6 +27316,16 @@
          },
          {
           "t": "Colombo, S., Pant, R., Young, M. et al. The African Transport Systems Database - a geospatial database of multi-modal connected networks. Sci Data 13, 166 (2026).",
+          "sz": 8.0,
+          "b": false,
+          "i": true,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": ", оценки ТРИМ",
           "sz": 8.0,
           "b": false,
           "i": true,
@@ -27052,7 +27972,7 @@
      "group": "ports_alt",
      "box": [
       1131.38,
-      311.84,
+      333.5,
       146.88,
       24.23
      ],
@@ -27102,7 +28022,7 @@
      "group": "ports_alt",
      "box": [
       1131.38,
-      328.85,
+      350.51,
       205.1,
       21.0
      ],
@@ -27152,7 +28072,7 @@
      "group": "ports_alt",
      "box": [
       1131.38,
-      346.56,
+      368.22,
       227.96,
       21.0
      ],
@@ -27212,7 +28132,7 @@
      "group": "ports_alt",
      "box": [
       1131.38,
-      384.87,
+      406.53,
       258.74,
       21.0
      ],
@@ -27272,7 +28192,7 @@
      "group": "ports_alt",
      "box": [
       1162.06,
-      364.4,
+      386.06,
       193.96,
       21.0
      ],
@@ -27332,7 +28252,7 @@
      "group": "ports_alt",
      "box": [
       1144.59,
-      367.55,
+      389.2,
       17.18,
       15.12
      ],
@@ -27352,7 +28272,7 @@
      "group": "ports_alt",
      "box": [
       1162.06,
-      405.87,
+      427.53,
       264.12,
       21.0
      ],
@@ -27431,7 +28351,7 @@
      "group": "ports_alt",
      "box": [
       1144.59,
-      409.02,
+      430.67,
       17.18,
       15.12
      ],
@@ -27451,7 +28371,7 @@
      "group": "ports_alt",
      "box": [
       1162.06,
-      432.5,
+      454.16,
       264.12,
       21.0
      ],
@@ -27511,7 +28431,7 @@
      "group": "ports_alt",
      "box": [
       1144.59,
-      435.64,
+      457.3,
       17.18,
       15.12
      ],
@@ -27531,7 +28451,7 @@
      "group": "ports_alt",
      "box": [
       1131.38,
-      464.0,
+      485.66,
       248.85,
       54.93
      ],
@@ -27618,195 +28538,6 @@
         "spaceAfter": 0,
         "bullet": null,
         "marginLeft": 0
-       }
-      ],
-      "anchor": "flex-start",
-      "pad": [
-       9.6,
-       4.8,
-       9.6,
-       4.8
-      ],
-      "wrap": true
-     }
-    },
-    {
-     "id": "p2-islands_title",
-     "name": "islands_title",
-     "nameIndex": 1,
-     "groupPath": [
-      "rails_alt"
-     ],
-     "group": "rails_alt",
-     "box": [
-      1121.39,
-      82.53,
-      221.02,
-      24.23
-     ],
-     "kind": "text",
-     "geom": "rect",
-     "text": {
-      "paragraphs": [
-       {
-        "align": "left",
-        "runs": [
-         {
-          "t": "Межостровная связанность",
-          "sz": 12.0,
-          "b": true,
-          "i": false,
-          "u": false,
-          "color": "#000000",
-          "font": "Arial",
-          "spc": null
-         }
-        ],
-        "lineSpacing": null,
-        "spaceBefore": 0,
-        "spaceAfter": 0,
-        "bullet": null,
-        "marginLeft": 0
-       }
-      ],
-      "anchor": "flex-start",
-      "pad": [
-       9.6,
-       4.8,
-       9.6,
-       4.8
-      ],
-      "wrap": true
-     },
-     "structural": true
-    },
-    {
-     "id": "p2-islands_block_2",
-     "name": "islands_block_2",
-     "nameIndex": 1,
-     "groupPath": [
-      "rails_alt"
-     ],
-     "group": "rails_alt",
-     "box": [
-      1122.5,
-      142.17,
-      205.1,
-      21.0
-     ],
-     "kind": "text",
-     "geom": "rect",
-     "text": {
-      "paragraphs": [
-       {
-        "align": "left",
-        "runs": [
-         {
-          "t": "Главный остров - A (Z% населения)",
-          "sz": 9.33,
-          "b": false,
-          "i": false,
-          "u": false,
-          "color": "#000000",
-          "font": "Arial",
-          "spc": null
-         }
-        ],
-        "lineSpacing": null,
-        "spaceBefore": 0,
-        "spaceAfter": 0,
-        "bullet": null,
-        "marginLeft": 0
-       }
-      ],
-      "anchor": "flex-start",
-      "pad": [
-       9.6,
-       4.8,
-       9.6,
-       4.8
-      ],
-      "wrap": true
-     },
-     "structural": true
-    },
-    {
-     "id": "p2-islands_block_1",
-     "name": "islands_block_1",
-     "nameIndex": 1,
-     "groupPath": [
-      "rails_alt"
-     ],
-     "group": "rails_alt",
-     "box": [
-      1122.5,
-      107.77,
-      205.1,
-      32.31
-     ],
-     "kind": "text",
-     "geom": "rect",
-     "text": {
-      "paragraphs": [
-       {
-        "align": "left",
-        "runs": [
-         {
-          "t": "В стране находится ",
-          "sz": 9.33,
-          "b": false,
-          "i": false,
-          "u": false,
-          "color": "#000000",
-          "font": "Arial",
-          "spc": null
-         },
-         {
-          "t": "X ",
-          "sz": 9.33,
-          "b": false,
-          "i": false,
-          "u": false,
-          "color": "#000000",
-          "font": "Arial",
-          "spc": null
-         },
-         {
-          "t": "островов, среди которых ",
-          "sz": 9.33,
-          "b": false,
-          "i": false,
-          "u": false,
-          "color": "#000000",
-          "font": "Arial",
-          "spc": null
-         },
-         {
-          "t": "Y ",
-          "sz": 9.33,
-          "b": false,
-          "i": false,
-          "u": false,
-          "color": "#000000",
-          "font": "Arial",
-          "spc": null
-         },
-         {
-          "t": "крупных",
-          "sz": 9.33,
-          "b": false,
-          "i": false,
-          "u": false,
-          "color": "#000000",
-          "font": "Arial",
-          "spc": null
-         }
-        ],
-        "lineSpacing": null,
-        "spaceBefore": 0,
-        "spaceAfter": 5.3,
-        "bullet": null,
-        "marginLeft": 0.0
        }
       ],
       "anchor": "flex-start",
@@ -28354,7 +29085,7 @@
      ],
      "group": "rails_alt_south_sudan",
      "box": [
-      1342.42,
+      1606.65,
       111.64,
       301.81,
       156.72
@@ -28459,7 +29190,7 @@
      ],
      "group": "rails_alt_south_sudan",
      "box": [
-      1340.27,
+      1604.51,
       78.32,
       146.3,
       24.23
@@ -28509,7 +29240,7 @@
      ],
      "group": "rails_alt_burundi",
      "box": [
-      1677.53,
+      1927.13,
       110.71,
       301.81,
       201.95
@@ -28661,7 +29392,7 @@
      ],
      "group": "rails_alt_burundi",
      "box": [
-      1675.38,
+      1924.98,
       78.32,
       146.3,
       24.23
@@ -28711,7 +29442,7 @@
      ],
      "group": "rails_alt_rwanda",
      "box": [
-      2008.67,
+      2285.32,
       110.71,
       301.81,
       201.95
@@ -28854,7 +29585,7 @@
      ],
      "group": "rails_alt_rwanda",
      "box": [
-      2006.53,
+      2283.18,
       78.32,
       146.3,
       24.23
@@ -28904,7 +29635,7 @@
      ],
      "group": "rails_alt_niger",
      "box": [
-      2380.75,
+      2630.35,
       110.71,
       301.81,
       201.95
@@ -29191,7 +29922,7 @@
      ],
      "group": "rails_alt_niger",
      "box": [
-      2378.61,
+      2628.21,
       78.32,
       146.3,
       24.23
@@ -33606,7 +34337,7 @@
      ],
      "group": "rails_alt_mali",
      "box": [
-      2731.58,
+      2981.18,
       109.53,
       309.23,
       190.64
@@ -33935,7 +34666,7 @@
      ],
      "group": "rails_alt_mali",
      "box": [
-      2736.86,
+      2986.46,
       78.32,
       146.3,
       24.23
@@ -33986,7 +34717,7 @@
      "group": "ports_alt_djibouti",
      "box": [
       1366.49,
-      308.88,
+      330.54,
       129.23,
       24.23
      ],
@@ -34036,7 +34767,7 @@
      "group": "ports_alt_djibouti",
      "box": [
       1366.49,
-      325.89,
+      347.55,
       281.23,
       21.0
      ],
@@ -34105,7 +34836,7 @@
      "group": "ports_alt_djibouti",
      "box": [
       1373.32,
-      371.58,
+      393.24,
       15.12,
       15.12
      ],
@@ -34125,7 +34856,7 @@
      "group": "ports_alt_djibouti",
      "box": [
       1383.58,
-      367.19,
+      388.85,
       277.24,
       58.16
      ],
@@ -34334,7 +35065,7 @@
      "group": "ports_alt_djibouti",
      "box": [
       1380.0,
-      461.36,
+      483.02,
       272.31,
       43.62
      ],
@@ -34589,7 +35320,7 @@
      ],
      "group": "rails_alt_gambia",
      "box": [
-      3108.13,
+      3357.73,
       108.11,
       325.04,
       77.55
@@ -34698,7 +35429,7 @@
      ],
      "group": "rails_alt_gambia",
      "box": [
-      3125.04,
+      3374.64,
       78.32,
       146.3,
       24.23
@@ -34748,7 +35479,7 @@
      ],
      "group": "rails_alt_gambia",
      "box": [
-      3125.32,
+      3374.92,
       93.97,
       143.62,
       21.0
@@ -34798,7 +35529,7 @@
      ],
      "group": "rails_alt_gambia",
      "box": [
-      3125.32,
+      3374.92,
       177.75,
       143.62,
       21.0
@@ -34848,7 +35579,7 @@
      ],
      "group": "rails_alt_gambia",
      "box": [
-      3108.13,
+      3357.73,
       192.46,
       325.04,
       111.48
@@ -35017,7 +35748,7 @@
      ],
      "group": "rails_alt_car",
      "box": [
-      3453.5,
+      3703.1,
       104.43,
       325.04,
       179.33
@@ -35293,7 +36024,7 @@
      ],
      "group": "rails_alt_car",
      "box": [
-      3458.81,
+      3708.41,
       73.23,
       147.07,
       24.23
@@ -35343,7 +36074,7 @@
      ],
      "group": "rails_alt_chad",
      "box": [
-      3793.36,
+      4042.96,
       90.31,
       322.27,
       218.65
@@ -35782,7 +36513,7 @@
      ],
      "group": "rails_alt_chad",
      "box": [
-      3790.58,
+      4040.18,
       70.42,
       146.39,
       24.23
@@ -36795,7 +37526,7 @@
      ],
      "group": "rails_alt_lybia",
      "box": [
-      4116.4,
+      4366.0,
       88.02,
       325.04,
       210.03
@@ -37164,7 +37895,7 @@
      ],
      "group": "rails_alt_lybia",
      "box": [
-      4115.78,
+      4365.38,
       70.42,
       140.55,
       24.23
@@ -37214,7 +37945,7 @@
      ],
      "group": "rails_alt_somalia",
      "box": [
-      4459.52,
+      4709.12,
       88.02,
       325.04,
       156.72
@@ -37421,7 +38152,7 @@
      ],
      "group": "rails_alt_somalia",
      "box": [
-      4458.9,
+      4708.5,
       70.42,
       140.55,
       24.23
@@ -37471,7 +38202,7 @@
      ],
      "group": "rails_alt_guinea_bissau",
      "box": [
-      4801.36,
+      5050.96,
       88.02,
       325.04,
       195.49
@@ -37740,7 +38471,7 @@
      ],
      "group": "rails_alt_guinea_bissau",
      "box": [
-      4800.74,
+      5050.34,
       70.42,
       140.55,
       24.23
@@ -37790,7 +38521,7 @@
      ],
      "group": "rails_alt_eq_guinea",
      "box": [
-      5142.2,
+      5391.8,
       88.02,
       325.04,
       147.02
@@ -37979,7 +38710,7 @@
      ],
      "group": "rails_alt_eq_guinea",
      "box": [
-      5141.58,
+      5391.18,
       70.42,
       140.55,
       24.23
@@ -38019,6 +38750,1591 @@
       "wrap": true
      },
      "structural": true
+    },
+    {
+     "id": "p2-tourism_alt_title_guinea_bissau",
+     "name": "tourism_alt_title_guinea_bissau",
+     "nameIndex": 1,
+     "groupPath": [
+      "tourism_alt_guinea_bissau"
+     ],
+     "group": "tourism_alt_guinea_bissau",
+     "box": [
+      -3261.45,
+      589.31,
+      71.39,
+      25.85
+     ],
+     "fill": "#FFFFFF",
+     "kind": "shape",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Туризм",
+          "sz": 13.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#404040",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     },
+     "structural": true
+    },
+    {
+     "id": "p2-tourism_alt_info_guinea_bissau",
+     "name": "tourism_alt_info_guinea_bissau",
+     "nameIndex": 1,
+     "groupPath": [
+      "tourism_alt_guinea_bissau"
+     ],
+     "group": "tourism_alt_guinea_bissau",
+     "box": [
+      -3138.23,
+      614.29,
+      323.78,
+      203.57
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Туризм ",
+          "sz": 10.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "находится",
+          "sz": 10.67,
+          "b": false,
+          "i": false,
+          "u": true,
+          "color": "#AD1B66",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": " на начальной стадии. В 2024 г. Минтуризма сообщало о планах создать систему статистики для подсчета числа туристов",
+          "sz": 10.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": "▪",
+        "marginLeft": 18.0
+       },
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Число иностранных туристов ",
+          "sz": 10.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "выросло",
+          "sz": 10.67,
+          "b": false,
+          "i": false,
+          "u": true,
+          "color": "#AD1B66",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": " с 8 тыс. чел. в 2001 г. до 52 тыс. в 2019 г. ",
+          "sz": 10.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": "▪",
+        "marginLeft": 18.0
+       },
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Туризм – ",
+          "sz": 10.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "преимущественно",
+          "sz": 10.67,
+          "b": false,
+          "i": false,
+          "u": true,
+          "color": "#AD1B66",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": " внутренний и региональный. Среди европейцев выделяются Португалия и Франция",
+          "sz": 10.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": "▪",
+        "marginLeft": 18.0
+       },
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "На столицу ",
+          "sz": 10.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "приходится",
+          "sz": 10.67,
+          "b": false,
+          "i": false,
+          "u": true,
+          "color": "#AD1B66",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": " 46% средств размещения страны, что связано в т.ч. с деловым туризмом.",
+          "sz": 10.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": "▪",
+        "marginLeft": 18.0
+       },
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "На архипелаг Бижагош (пляжный отдых и экотуризм) приходится 26% средств размещения. В 2025 г. территории архипелага включены в список ЮНЕСКО. ",
+          "sz": 10.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": "▪",
+        "marginLeft": 18.0
+       },
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "На архипелаге сохраняются риски безопасности: острова ",
+          "sz": 10.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "являются",
+          "sz": 10.67,
+          "b": false,
+          "i": false,
+          "u": true,
+          "color": "#AD1B66",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": " важным перевалочным пунктом международного наркотрафика",
+          "sz": 10.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": "▪",
+        "marginLeft": 18.0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     }
+    },
+    {
+     "id": "p2-tour_dir_gdp_alt_guinea_bissau",
+     "name": "tour_dir_gdp_alt_guinea_bissau",
+     "nameIndex": 1,
+     "groupPath": [
+      "tourism_alt_guinea_bissau"
+     ],
+     "group": "tourism_alt_guinea_bissau",
+     "box": [
+      -3269.73,
+      647.89,
+      81.64,
+      29.08
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "<1,5",
+          "sz": 16.0,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "%",
+          "sz": 16.0,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     }
+    },
+    {
+     "id": "p2-TextBox 3782",
+     "name": "TextBox 3782",
+     "nameIndex": 1,
+     "groupPath": [
+      "tourism_alt_guinea_bissau"
+     ],
+     "group": "tourism_alt_guinea_bissau",
+     "box": [
+      -3269.92,
+      615.32,
+      145.16,
+      35.54
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Прямой вклад туризма в ВВП, % ВВП",
+          "sz": 10.67,
+          "b": true,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     },
+     "structural": true
+    },
+    {
+     "id": "p2-TextBox 3784",
+     "name": "TextBox 3784",
+     "nameIndex": 1,
+     "groupPath": [
+      "tourism_alt_guinea_bissau"
+     ],
+     "group": "tourism_alt_guinea_bissau",
+     "box": [
+      -3216.97,
+      651.12,
+      94.04,
+      25.85
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "4,3%",
+          "sz": 13.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#4D6977",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     }
+    },
+    {
+     "id": "p2-TextBox 3786",
+     "name": "TextBox 3786",
+     "nameIndex": 1,
+     "groupPath": [
+      "tourism_alt_guinea_bissau"
+     ],
+     "group": "tourism_alt_guinea_bissau",
+     "box": [
+      -3219.15,
+      668.4,
+      67.84,
+      25.85
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "среднее по Африке ",
+          "sz": 6.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#4D6977",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     },
+     "structural": true
+    },
+    {
+     "id": "p2-TextBox 3788",
+     "name": "TextBox 3788",
+     "nameIndex": 1,
+     "groupPath": [
+      "tourism_alt_guinea_bissau"
+     ],
+     "group": "tourism_alt_guinea_bissau",
+     "box": [
+      -3269.1,
+      670.21,
+      77.29,
+      17.77
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "20",
+          "sz": 6.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "19",
+          "sz": 6.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": " ",
+          "sz": 6.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "г.",
+          "sz": 6.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     }
+    },
+    {
+     "id": "p2-tour_dir_empl_alt_guinea_bissau",
+     "name": "tour_dir_empl_alt_guinea_bissau",
+     "nameIndex": 1,
+     "groupPath": [
+      "tourism_alt_guinea_bissau"
+     ],
+     "group": "tourism_alt_guinea_bissau",
+     "box": [
+      -3274.18,
+      748.92,
+      81.64,
+      29.08
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "0,5%",
+          "sz": 16.0,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     }
+    },
+    {
+     "id": "p2-TextBox 3793",
+     "name": "TextBox 3793",
+     "nameIndex": 1,
+     "groupPath": [
+      "tourism_alt_guinea_bissau"
+     ],
+     "group": "tourism_alt_guinea_bissau",
+     "box": [
+      -3274.37,
+      704.1,
+      145.16,
+      48.47
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Прямой вклад туризма в занятость, % общей занятости",
+          "sz": 10.67,
+          "b": true,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     }
+    },
+    {
+     "id": "p2-TextBox 3795",
+     "name": "TextBox 3795",
+     "nameIndex": 1,
+     "groupPath": [
+      "tourism_alt_guinea_bissau"
+     ],
+     "group": "tourism_alt_guinea_bissau",
+     "box": [
+      -3273.55,
+      771.34,
+      77.29,
+      17.77
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "2018 ",
+          "sz": 6.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "г.",
+          "sz": 6.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     }
+    },
+    {
+     "id": "p2-TextBox 3797",
+     "name": "TextBox 3797",
+     "nameIndex": 1,
+     "groupPath": [
+      "tourism_alt_guinea_bissau"
+     ],
+     "group": "tourism_alt_guinea_bissau",
+     "box": [
+      -3218.99,
+      750.54,
+      94.04,
+      25.85
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "2,1%",
+          "sz": 13.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#4D6977",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     }
+    },
+    {
+     "id": "p2-TextBox 3799",
+     "name": "TextBox 3799",
+     "nameIndex": 1,
+     "groupPath": [
+      "tourism_alt_guinea_bissau"
+     ],
+     "group": "tourism_alt_guinea_bissau",
+     "box": [
+      -3221.17,
+      767.82,
+      67.84,
+      25.85
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "среднее по Африке ",
+          "sz": 6.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#4D6977",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     },
+     "structural": true
+    },
+    {
+     "id": "p2-rails_alt_islands_pop_share",
+     "name": "rails_alt_islands_pop_share",
+     "nameIndex": 1,
+     "box": [
+      1128.99,
+      113.27,
+      216.9,
+      104.0
+     ],
+     "kind": "table",
+     "table": {
+      "cols": [
+       111.3,
+       105.59
+      ],
+      "rows": [
+       {
+        "h": 19.87,
+        "cells": [
+         {
+          "text": {
+           "paragraphs": [
+            {
+             "align": "center",
+             "runs": [
+              {
+               "t": "Остров",
+               "sz": 9.33,
+               "b": true,
+               "i": false,
+               "u": false,
+               "color": "#000000",
+               "font": "Arial",
+               "spc": null
+              }
+             ],
+             "lineSpacing": null,
+             "spaceBefore": 0,
+             "spaceAfter": 0,
+             "bullet": null,
+             "marginLeft": 0
+            }
+           ],
+           "anchor": "flex-start",
+           "pad": [
+            0,
+            0,
+            0,
+            0
+           ],
+           "wrap": true
+          },
+          "fill": "#EBEBF0",
+          "lines": {
+           "l": null,
+           "r": null,
+           "t": null,
+           "b": {
+            "color": "#000000",
+            "w": 0.67
+           }
+          },
+          "margins": [
+           4.8,
+           9.6,
+           4.8,
+           9.6
+          ]
+         },
+         {
+          "text": {
+           "paragraphs": [
+            {
+             "align": "center",
+             "runs": [
+              {
+               "t": "% населения",
+               "sz": 9.33,
+               "b": true,
+               "i": false,
+               "u": false,
+               "color": "#000000",
+               "font": "Arial",
+               "spc": null
+              }
+             ],
+             "lineSpacing": null,
+             "spaceBefore": 0,
+             "spaceAfter": 0,
+             "bullet": null,
+             "marginLeft": 0
+            }
+           ],
+           "anchor": "flex-start",
+           "pad": [
+            0,
+            0,
+            0,
+            0
+           ],
+           "wrap": true
+          },
+          "fill": null,
+          "lines": {
+           "l": null,
+           "r": null,
+           "t": null,
+           "b": {
+            "color": "#000000",
+            "w": 0.67
+           }
+          },
+          "margins": [
+           4.8,
+           9.6,
+           4.8,
+           9.6
+          ]
+         }
+        ]
+       },
+       {
+        "h": 19.87,
+        "cells": [
+         {
+          "text": {
+           "paragraphs": [
+            {
+             "align": "center",
+             "runs": [
+              {
+               "t": "Сантьягу",
+               "sz": 9.33,
+               "b": false,
+               "i": false,
+               "u": false,
+               "color": "#000000",
+               "font": "Arial",
+               "spc": null
+              }
+             ],
+             "lineSpacing": null,
+             "spaceBefore": 0,
+             "spaceAfter": 0,
+             "bullet": null,
+             "marginLeft": 0
+            }
+           ],
+           "anchor": "flex-start",
+           "pad": [
+            0,
+            0,
+            0,
+            0
+           ],
+           "wrap": true
+          },
+          "fill": "#EBEBF0",
+          "lines": {
+           "l": null,
+           "r": null,
+           "t": {
+            "color": "#000000",
+            "w": 0.67
+           },
+           "b": {
+            "color": "#000000",
+            "w": 0.67
+           }
+          },
+          "margins": [
+           4.8,
+           9.6,
+           4.8,
+           9.6
+          ]
+         },
+         {
+          "text": {
+           "paragraphs": [
+            {
+             "align": "center",
+             "runs": [
+              {
+               "t": "56%",
+               "sz": 9.33,
+               "b": false,
+               "i": false,
+               "u": false,
+               "color": "#000000",
+               "font": "Arial",
+               "spc": null
+              }
+             ],
+             "lineSpacing": null,
+             "spaceBefore": 0,
+             "spaceAfter": 0,
+             "bullet": null,
+             "marginLeft": 0
+            }
+           ],
+           "anchor": "flex-start",
+           "pad": [
+            0,
+            0,
+            0,
+            0
+           ],
+           "wrap": true
+          },
+          "fill": null,
+          "lines": {
+           "l": null,
+           "r": null,
+           "t": {
+            "color": "#000000",
+            "w": 0.67
+           },
+           "b": {
+            "color": "#000000",
+            "w": 0.67
+           }
+          },
+          "margins": [
+           4.8,
+           9.6,
+           4.8,
+           9.6
+          ]
+         }
+        ]
+       },
+       {
+        "h": 19.87,
+        "cells": [
+         {
+          "text": {
+           "paragraphs": [
+            {
+             "align": "center",
+             "runs": [
+              {
+               "t": "Сан-Висенти",
+               "sz": 9.33,
+               "b": false,
+               "i": false,
+               "u": false,
+               "color": "#000000",
+               "font": "Arial",
+               "spc": null
+              }
+             ],
+             "lineSpacing": null,
+             "spaceBefore": 0,
+             "spaceAfter": 0,
+             "bullet": null,
+             "marginLeft": 0
+            }
+           ],
+           "anchor": "flex-start",
+           "pad": [
+            0,
+            0,
+            0,
+            0
+           ],
+           "wrap": true
+          },
+          "fill": "#EBEBF0",
+          "lines": {
+           "l": null,
+           "r": null,
+           "t": {
+            "color": "#000000",
+            "w": 0.67
+           },
+           "b": {
+            "color": "#000000",
+            "w": 0.67
+           }
+          },
+          "margins": [
+           4.8,
+           9.6,
+           4.8,
+           9.6
+          ]
+         },
+         {
+          "text": {
+           "paragraphs": [
+            {
+             "align": "center",
+             "runs": [
+              {
+               "t": "15%",
+               "sz": 9.33,
+               "b": false,
+               "i": false,
+               "u": false,
+               "color": "#000000",
+               "font": "Arial",
+               "spc": null
+              }
+             ],
+             "lineSpacing": null,
+             "spaceBefore": 0,
+             "spaceAfter": 0,
+             "bullet": null,
+             "marginLeft": 0
+            }
+           ],
+           "anchor": "flex-start",
+           "pad": [
+            0,
+            0,
+            0,
+            0
+           ],
+           "wrap": true
+          },
+          "fill": null,
+          "lines": {
+           "l": null,
+           "r": null,
+           "t": {
+            "color": "#000000",
+            "w": 0.67
+           },
+           "b": {
+            "color": "#000000",
+            "w": 0.67
+           }
+          },
+          "margins": [
+           4.8,
+           9.6,
+           4.8,
+           9.6
+          ]
+         }
+        ]
+       },
+       {
+        "h": 19.87,
+        "cells": [
+         {
+          "text": {
+           "paragraphs": [
+            {
+             "align": "center",
+             "runs": [
+              {
+               "t": "Сал",
+               "sz": 9.33,
+               "b": false,
+               "i": false,
+               "u": false,
+               "color": "#000000",
+               "font": "Arial",
+               "spc": null
+              }
+             ],
+             "lineSpacing": null,
+             "spaceBefore": 0,
+             "spaceAfter": 0,
+             "bullet": null,
+             "marginLeft": 0
+            }
+           ],
+           "anchor": "flex-start",
+           "pad": [
+            0,
+            0,
+            0,
+            0
+           ],
+           "wrap": true
+          },
+          "fill": "#EBEBF0",
+          "lines": {
+           "l": null,
+           "r": null,
+           "t": {
+            "color": "#000000",
+            "w": 0.67
+           },
+           "b": {
+            "color": "#000000",
+            "w": 0.67
+           }
+          },
+          "margins": [
+           4.8,
+           9.6,
+           4.8,
+           9.6
+          ]
+         },
+         {
+          "text": {
+           "paragraphs": [
+            {
+             "align": "center",
+             "runs": [
+              {
+               "t": "7%",
+               "sz": 9.33,
+               "b": false,
+               "i": false,
+               "u": false,
+               "color": "#000000",
+               "font": "Arial",
+               "spc": null
+              }
+             ],
+             "lineSpacing": null,
+             "spaceBefore": 0,
+             "spaceAfter": 0,
+             "bullet": null,
+             "marginLeft": 0
+            }
+           ],
+           "anchor": "flex-start",
+           "pad": [
+            0,
+            0,
+            0,
+            0
+           ],
+           "wrap": true
+          },
+          "fill": null,
+          "lines": {
+           "l": null,
+           "r": null,
+           "t": {
+            "color": "#000000",
+            "w": 0.67
+           },
+           "b": {
+            "color": "#000000",
+            "w": 0.67
+           }
+          },
+          "margins": [
+           4.8,
+           9.6,
+           4.8,
+           9.6
+          ]
+         }
+        ]
+       },
+       {
+        "h": 19.87,
+        "cells": [
+         {
+          "text": {
+           "paragraphs": [
+            {
+             "align": "center",
+             "runs": [
+              {
+               "t": "Прочие",
+               "sz": 9.33,
+               "b": false,
+               "i": false,
+               "u": false,
+               "color": "#000000",
+               "font": "Arial",
+               "spc": null
+              }
+             ],
+             "lineSpacing": null,
+             "spaceBefore": 0,
+             "spaceAfter": 0,
+             "bullet": null,
+             "marginLeft": 0
+            }
+           ],
+           "anchor": "flex-start",
+           "pad": [
+            0,
+            0,
+            0,
+            0
+           ],
+           "wrap": true
+          },
+          "fill": "#EBEBF0",
+          "lines": {
+           "l": null,
+           "r": null,
+           "t": {
+            "color": "#000000",
+            "w": 0.67
+           },
+           "b": null
+          },
+          "margins": [
+           4.8,
+           9.6,
+           4.8,
+           9.6
+          ]
+         },
+         {
+          "text": {
+           "paragraphs": [
+            {
+             "align": "center",
+             "runs": [
+              {
+               "t": "22",
+               "sz": 9.33,
+               "b": false,
+               "i": false,
+               "u": false,
+               "color": "#000000",
+               "font": "Arial",
+               "spc": null
+              },
+              {
+               "t": "%",
+               "sz": 9.33,
+               "b": false,
+               "i": false,
+               "u": false,
+               "color": "#000000",
+               "font": "Arial",
+               "spc": null
+              }
+             ],
+             "lineSpacing": null,
+             "spaceBefore": 0,
+             "spaceAfter": 0,
+             "bullet": null,
+             "marginLeft": 0
+            }
+           ],
+           "anchor": "flex-start",
+           "pad": [
+            0,
+            0,
+            0,
+            0
+           ],
+           "wrap": true
+          },
+          "fill": null,
+          "lines": {
+           "l": null,
+           "r": null,
+           "t": {
+            "color": "#000000",
+            "w": 0.67
+           },
+           "b": null
+          },
+          "margins": [
+           4.8,
+           9.6,
+           4.8,
+           9.6
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "id": "p2-isl_text",
+     "name": "isl_text",
+     "nameIndex": 1,
+     "groupPath": [
+      "rails_alt_islands"
+     ],
+     "group": "rails_alt_islands",
+     "box": [
+      1128.07,
+      216.79,
+      293.11,
+      21.0
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Текст",
+          "sz": 9.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     },
+     "structural": true
+    },
+    {
+     "id": "p2-islands_title",
+     "name": "islands_title",
+     "nameIndex": 1,
+     "groupPath": [
+      "rails_alt_islands"
+     ],
+     "group": "rails_alt_islands",
+     "box": [
+      1122.5,
+      76.09,
+      302.36,
+      24.23
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Межостровная связанность",
+          "sz": 12.0,
+          "b": true,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     },
+     "structural": true
+    },
+    {
+     "id": "p2-islands_text_1",
+     "name": "islands_text_1",
+     "nameIndex": 1,
+     "groupPath": [
+      "rails_alt_islands"
+     ],
+     "group": "rails_alt_islands",
+     "box": [
+      1122.5,
+      96.97,
+      248.29,
+      21.0
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Всего островов – 18",
+          "sz": 9.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": ", ",
+          "sz": 9.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "обитаемых – 9",
+          "sz": 9.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 5.3,
+        "bullet": null,
+        "marginLeft": 0.0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     }
     }
    ],
    "groupParents": {
@@ -95219,7 +97535,7 @@
      "box": [
       588.74,
       116.0,
-      48.93,
+      57.92,
       27.47
      ],
      "kind": "text",
@@ -95405,7 +97721,7 @@
       56.68,
       61.07,
       441.48,
-      164.79
+      182.4
      ],
      "kind": "text",
      "geom": "rect",

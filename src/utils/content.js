@@ -228,6 +228,31 @@ const scaleCellText = (cell, scale) => {
 
 const applyTable = (table, replacement) => {
   if (!table || !replacement) return table;
+  // cells: таблица, где страна меняет обе колонки (острова и доля
+  // населения у островных государств). Ячейка без значения остаётся
+  // шаблонной. Правило то же в fill_template.py и exportPptx.js.
+  if (replacement.cells) {
+    // dropRows: строки шаблона, которых у страны нет (у Маврикия два
+    // острова из четырёх) — они снимаются целиком, иначе под данными
+    // висят пустые линейки. Правило то же в обеих выгрузках.
+    const drop = new Set(replacement.dropRows || []);
+    return {
+      ...table,
+      rows: table.rows.filter((row, rowIndex) => !drop.has(rowIndex))
+        .map((row, rowIndex) => {
+        const cells = replacement.cells[rowIndex];
+        if (!cells) return row;
+        return {
+          ...row,
+          cells: row.cells.map((cell, cellIndex) => (
+            cells[cellIndex] === undefined || cells[cellIndex] === null
+              ? cell
+              : replaceCellText(cell, cells[cellIndex], replacement.scale)
+          )),
+        };
+      }),
+    };
+  }
   const values = replacement.values || [];
   const scale = replacement.scale;
   // строка-название есть только у карточек нового образца

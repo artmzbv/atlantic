@@ -436,7 +436,7 @@ def text_of(tx_body, theme_colors, theme_fonts):
         if ppr is not None and ppr.get('marL'):
             margin_left = int(ppr.get('marL')) / EMU_IN * DPI
 
-        paragraphs.append({
+        paragraph = {
             'align': ALIGN.get(align, 'left'),
             'runs': runs,
             'lineSpacing': round(line_spacing, 3) if line_spacing else None,
@@ -444,7 +444,14 @@ def text_of(tx_body, theme_colors, theme_fonts):
             'spaceAfter': round(space_after, 1),
             'bullet': bullet,
             'marginLeft': round(margin_left, 1),
-        })
+        }
+        # Высоту пустого абзаца-отбивки в PowerPoint задаёт кегль конца
+        # абзаца (endParaRPr): в колонке направлений слайда отбивка между
+        # заголовком и буллитом — 5 pt, а не строка соседнего кегля.
+        end = p.find(f'{{{A}}}endParaRPr')
+        if not runs and end is not None and end.get('sz'):
+            paragraph['endSz'] = round(int(end.get('sz')) / 100.0 * PT_PX * font_scale, 2)
+        paragraphs.append(paragraph)
 
     ins = {'l': 91440, 't': 45720, 'r': 91440, 'b': 45720}
     anchor = 't'
@@ -975,7 +982,7 @@ def chartex_of(part, theme_colors):
 
 # ---------------------------------------------------------------- картинки
 
-def save_image(el, slide_part, seen):
+def save_image(el, slide_part, seen, out_img=None):
     blip = el.find(f'.//{{{A}}}blip')
     if blip is None:
         return None
@@ -995,7 +1002,7 @@ def save_image(el, slide_part, seen):
         part = slide_part.related_part(embed)
         name = os.path.basename(part.partname)
         if name not in seen:
-            with open(os.path.join(OUT_IMG, name), 'wb') as f:
+            with open(os.path.join(out_img or OUT_IMG, name), 'wb') as f:
                 f.write(part.blob)
             seen.add(name)
         out['src'] = name
@@ -1007,7 +1014,7 @@ def save_image(el, slide_part, seen):
             part = slide_part.related_part(svg_blip.get(f'{{{R}}}embed'))
             name = os.path.basename(part.partname)
             if name not in seen:
-                with open(os.path.join(OUT_IMG, name), 'wb') as f:
+                with open(os.path.join(out_img or OUT_IMG, name), 'wb') as f:
                     f.write(part.blob)
                 seen.add(name)
             out['svg'] = name
@@ -1227,7 +1234,8 @@ def walk(nodes, slide, ctx, tf=None, prefix='', group=None, path=(), junk=False)
         if tag == 'pic':
             el['kind'] = 'image'
             el['image'] = None if ctx.get('skip_images') \
-                else save_image(node, slide.part, ctx['seen'])
+                else save_image(node, slide.part, ctx['seen'],
+                                ctx.get('out_img'))
         elif tag == 'cxnSp':
             el['kind'] = 'line'
             el['flipH'] = xfrm.get('flipH') == '1'
@@ -1434,11 +1442,17 @@ def report_sheet1_variant(code, number, base, variant):
         print(f'    ВНИМАНИЕ: другая группа у одноимённых фигур: {names(regrouped)}')
 
 
-def main(path):
-    os.makedirs(OUT_DATA, exist_ok=True)
-    if os.path.isdir(OUT_IMG):
-        shutil.rmtree(OUT_IMG)
-    os.makedirs(OUT_IMG, exist_ok=True)
+def main(path, out_data=OUT_DATA, out_img=OUT_IMG, template_name='template.pptx'):
+    """Разбор презентации в макет.
+
+    Формат слайда (slide_1.pptx) живёт своей парой папок: src/data/slide
+    и public/slide — дашборд из них ничего не читает, и наоборот.
+    """
+    OUT = {'data': out_data, 'img': out_img, 'template': template_name}
+    os.makedirs(out_data, exist_ok=True)
+    if os.path.isdir(out_img):
+        shutil.rmtree(out_img)
+    os.makedirs(out_img, exist_ok=True)
 
     prs = Presentation(path)
     colors, fonts = parse_theme(prs)
@@ -1446,6 +1460,7 @@ def main(path):
         'colors': colors,
         'fonts': fonts,
         'seen': set(),
+        'out_img': out_img,
         'sheet_w': prs.slide_width,
         'sheet_h': prs.slide_height,
     }
@@ -1542,20 +1557,36 @@ def main(path):
 
     # шаблон кладём рядом с сайтом: из него браузер собирает выгрузку PPTX,
     # поэтому он обязан быть тем же файлом, из которого снят макет
-    shutil.copyfile(path, os.path.join(OUT_IMG, 'template.pptx'))
+    shutil.copyfile(path, os.path.join(OUT['img'], OUT['template']))
     # копия для браузерной выгрузки хранит ВСЕ слайды: выгрузка сама
     # выбирает вариант листа 3 и вычёркивает остальные из презентации
 
-    out_file = os.path.join(OUT_DATA, 'layout.json')
+    out_file = os.path.join(OUT['data'], 'layout.json')
     with open(out_file, 'w', encoding='utf-8') as f:
         json.dump(sheet, f, ensure_ascii=False, indent=1)
 
     total = sum(len(s['elements']) for s in sheet['sheets'])
     print(f'Лист {sheet["w"]:.0f}x{sheet["h"]:.0f} px, {len(sheet["sheets"])} стр., {total} объектов')
     print(f'  {out_file}')
-    print(f'  картинок: {len(ctx["seen"])} → {OUT_IMG}')
-    print(f'  шаблон для выгрузки: {os.path.join(OUT_IMG, "template.pptx")}')
+    print(f'  картинок: {len(ctx["seen"])} → {OUT['img']}')
+    print(f'  шаблон для выгрузки: {os.path.join(OUT["img"], OUT["template"])}')
+
+
+# Профили вывода: дашборд и отдельный формат слайда. У каждого свои
+# папки, чтобы извлечение одного не стирало картинки другого.
+PROFILES = {
+    'sheet': (OUT_DATA, OUT_IMG, 'template.pptx'),
+    'slide': (os.path.join(ROOT, 'src', 'data', 'slide'),
+              os.path.join(ROOT, 'public', 'slide'), 'slide_1.pptx'),
+}
 
 
 if __name__ == '__main__':
-    main(sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, 'Мадагаскар_лист_v3.pptx'))
+    profile = 'sheet'
+    args = sys.argv[1:]
+    if args and args[0] in PROFILES:
+        profile = args.pop(0)
+    default = ('Мадагаскар_лист_v3.pptx' if profile == 'sheet' else 'slide_1.pptx')
+    data_dir, img_dir, template_name = PROFILES[profile]
+    main(args[0] if args else os.path.join(ROOT, default),
+         data_dir, img_dir, template_name)

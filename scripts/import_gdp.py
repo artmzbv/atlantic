@@ -955,6 +955,11 @@ DEBT_SOURCE_ID = 'p1-debt_source'
 DEBT_SOURCE_COLUMN = 'debt_source'
 
 
+# источник блока «Образование» — из колонки edu_source
+EDU_SOURCE_ID = 'p2-edu_source'
+EDU_SOURCE_COLUMN = 'edu_source'
+
+
 DEBT_MULTILATERAL_COLOR = '#80B5DC'
 
 
@@ -1807,6 +1812,11 @@ BLOCK_ALT_VALUES = {
 
 
 BLOCK_ALTERNATIVES = {
+    # у Экваториальной Гвинеи нет данных ФАО по топ-культурам — свой блок
+    # «Сельское хозяйство» из шаблона (импорт продовольствия, производство)
+    'agro': {
+        'GNQ': 'agro_alt_equatorial_guinea',
+    },
     'tourism': {
         'LBR': 'tourism_alt_liberia',
         'DJI': 'tourism_alt_djibouti',
@@ -1815,6 +1825,7 @@ BLOCK_ALTERNATIVES = {
         'SSD': 'tourism_alt_south_sudan',
         'SOM': 'tourism_alt_somalia',
         'GNB': 'tourism_alt_guinea_bissau',
+        'GNQ': 'tourism_alt_equatorial_guinea',
     },
     'rails': {
         'SSD': 'rails_alt_south_sudan',
@@ -2025,6 +2036,51 @@ def build_single_alt(code, record=None):
     return text, boxes, hidden
 
 
+# Область построения графика альтернативы, у которого в шаблоне её нет:
+# PowerPoint раскладывает такой график сам — слева полоса под самую
+# длинную подпись категории, справа место под подписи значений «за концом
+# полосы», сверху и снизу поля под заголовок и ось. Веб без рамки прижимал
+# поля и резал «Корнеплоды» и «219» (у Экваториальной Гвинеи). Отступы
+# сверены с рендером PowerPoint; выгрузки рамку не берут — там график
+# раскладывает сам PowerPoint.
+AUTO_PLOT_LEFT_PAD = 16.7
+AUTO_PLOT_RIGHT_PAD = 6.8
+AUTO_PLOT_TOP = 14.6
+AUTO_PLOT_BOTTOM = 24.8
+AUTO_PLOT_EMPTY = 6
+
+
+def _auto_plot(ident, chart, box):
+    spec = ((layout_element(ident) or {}).get('chart')) or {}
+    if spec.get('plot') or spec.get('barDir') != 'bar' or not box:
+        return None
+    axis = spec.get('axis') or {}
+    cat_size = (axis.get('catFont') or {}).get('sz') or 9.33
+    categories = chart.get('categories') or spec.get('categories') or []
+    left = AUTO_PLOT_EMPTY
+    if axis.get('catVisible') is not False and categories:
+        left = max(ширина_текста(str(name), cat_size) for name in categories) + AUTO_PLOT_LEFT_PAD
+    right = AUTO_PLOT_EMPTY
+    for series in spec.get('series') or []:
+        labels = series.get('labels') or {}
+        if not labels.get('showVal') or labels.get('position') != 'outEnd':
+            continue
+        font = labels.get('font') or {}
+        values = [v for v in (series.get('values') or []) if isinstance(v, (int, float))]
+        for match in chart.get('series') or []:
+            if match.get('name') == series.get('name'):
+                values = [v for v in (match.get('values') or []) if isinstance(v, (int, float))]
+        widest = max((ширина_текста(str(int(round(v))), font.get('sz') or 9.33, bool(font.get('b')))
+                      for v in values), default=0)
+        right = max(right, widest + AUTO_PLOT_RIGHT_PAD)
+    top = AUTO_PLOT_TOP
+    bottom = AUTO_PLOT_BOTTOM if axis.get('valVisible') is not False else AUTO_PLOT_EMPTY
+    w, h = box[2], box[3]
+    if w <= left + right or h <= top + bottom:
+        return None
+    return {'x': left / w, 'y': top / h, 'w': (w - left - right) / w, 'h': (h - top - bottom) / h}
+
+
 def build_block_alt(block, code):
     """Выбор блока: родной или альтернатива страны.
 
@@ -2080,6 +2136,9 @@ def build_block_alt(block, code):
             text[ident] = paragraphs
         chart = template_chart(ident)
         if chart:
+            рамка = _auto_plot(ident, chart, box)
+            if рамка:
+                chart['plot'] = рамка
             формат = BLOCK_ALT_LABEL_FORMATS.get(ident)
             if формат:
                 # формат читают по-разному: веб берёт его у ряда,
@@ -3894,6 +3953,19 @@ def build_debt_source(record):
     return {DEBT_SOURCE_ID: [[f'Источник: {str(source).strip()}']]}
 
 
+def build_edu_source(record):
+    """Подпись «Источник: …» блока «Образование» — из колонки edu_source.
+
+    Пустая ячейка снимает подпись, как у долга. Пока колонки в таблице нет
+    совсем, остаётся текст шаблона: иначе подпись пропала бы у всех стран."""
+    if EDU_SOURCE_COLUMN not in record:
+        return {}
+    source = record.get(EDU_SOURCE_COLUMN)
+    if is_missing(source):
+        return {EDU_SOURCE_ID: [['']]}
+    return {EDU_SOURCE_ID: [[f'Источник: {str(source).strip()}']]}
+
+
 def build_debt_treemap(record):
     """Структура внешнего долга по кредиторам, в долях ВВП."""
     def num(key):
@@ -4257,6 +4329,36 @@ def _edu_year(raw):
     return year if year and 1990 <= year <= 2035 else None
 
 
+# Значение плитки — одной строкой и не доходя до среднего по Африке справа.
+# Шаблон рассчитан на «3 % ВВП», а доли процента пишутся с десятыми
+# («0,9 % ВВП» у Экваториальной Гвинеи, «0,3 % ВВП» у Нигерии): такая
+# строка переносилась и «ВВП» ложилось на подпись года, а в одну строку —
+# упиралась в «3,1%». Кегль ужимается ровно под место до соседа.
+EDU_VALUE_MIN_SIZE = 10
+EDU_VALUE_GAP = 6          # просвет между значением и средним по Африке
+BOX_TEXT_PADDING = 19.2    # поля текстового блока PowerPoint слева и справа
+
+
+def _edu_value_runs(ident, text, neighbour=None):
+    element = layout_element(ident)
+    paragraphs = ((element or {}).get('text') or {}).get('paragraphs') or [{}]
+    runs = paragraphs[0].get('runs') or []
+    base = runs[0].get('sz') if runs else None
+    if not element or not base:
+        return [text]
+    room = element['box'][2] - BOX_TEXT_PADDING
+    other = layout_element(neighbour) if neighbour else None
+    if other:
+        # левые поля у обоих блоков одинаковые, поэтому разница рамок —
+        # это и разница начал текста
+        room = min(room, other['box'][0] - element['box'][0] - EDU_VALUE_GAP)
+    width = ширина_текста(text, base)
+    if width <= room:
+        return [text]
+    size = max(EDU_VALUE_MIN_SIZE, math.floor(base * room / width * 2) / 2)
+    return style_runs([text], size)
+
+
 def build_education(record):
     """Колонка показателей «Образования»: значение, год, среднее по Африке;
     у высшего образования и гос. расходов — ещё и год среднего в подписи."""
@@ -4264,7 +4366,9 @@ def build_education(record):
     for tile in EDU_TILES:
         ceiling = None if tile['column'].startswith('school_enrollment_') else EDU_PERCENT_CEILING
         value = _edu_percent(record.get(tile['column']), ceiling=ceiling)
-        text[tile['value']] = [[f"{value}{tile.get('suffix', ' %')}"]] if value else [['—']]
+        text[tile['value']] = (
+            [_edu_value_runs(tile['value'], f"{value}{tile.get('suffix', ' %')}", tile['africa'])]
+            if value else [['—']])
         africa = _edu_percent(record.get(tile['africa_column']), fine=True, ceiling=ceiling)
         text[tile['africa']] = [[f'{africa}%']] if africa else [['—']]
         year = _edu_year(record.get(tile['year_column']))
@@ -6331,6 +6435,7 @@ def main():
         text.update(DEBT_NOTE)
         charts[DEBT_TREEMAP_ID] = build_debt_treemap(record or {})
         text.update(build_debt_source(record or {}))
+        text.update(build_edu_source(record or {}))
 
         # прежний график торговли убран из шаблона — ключ не должен пережить
         # перегенерацию, иначе останется висеть в файле страны

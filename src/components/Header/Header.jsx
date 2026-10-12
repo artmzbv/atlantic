@@ -7,7 +7,7 @@ import { PAGES } from '../../utils/constants/constants';
 import { countEdits, toCountryFile, downloadJson } from '../../utils/edits';
 import './Header.css';
 
-const Header = () => {
+const Header = ({ view = 'sheet', setView }) => {
   const {
     country, countries, setCountry, page, setPage,
     isEditing, edits, resetAll,
@@ -30,8 +30,29 @@ const Header = () => {
         </div>
 
         <div className="header__controls">
+          {/* Переключатель формата: дашборд и отдельный слайд. Адрес
+              меняется, чтобы ссылку можно было отправить. */}
           <div className="header__pages">
-            {PAGES.map((item) => (
+            {[['sheet', 'Дашборд'], ['slide', 'Слайд']].map(([mode, title]) => (
+              <button
+                key={mode}
+                type="button"
+                className={`header__page ${view === mode ? 'header__page_active' : ''}`}
+                onClick={() => {
+                  if (setView) setView(mode);
+                  const params = new URLSearchParams(window.location.search);
+                  if (mode === 'slide') params.set('view', 'slide');
+                  else params.delete('view');
+                  window.history.replaceState(null, '', params.toString() ? `?${params}` : '.');
+                }}
+              >
+                {title}
+              </button>
+            ))}
+          </div>
+
+          <div className="header__pages">
+            {view === 'sheet' && PAGES.map((item) => (
               <button
                 key={item}
                 type="button"
@@ -44,6 +65,7 @@ const Header = () => {
           </div>
 
           <CountrySelect value={country.code} countries={countries} onChange={setCountry} />
+          {/* кнопки листов в режиме слайда не нужны */}
 
           <CountryNotes />
 

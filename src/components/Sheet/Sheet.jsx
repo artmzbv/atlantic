@@ -292,6 +292,41 @@ const pushBelow = (elements) => {
   return elements;
 };
 
+// Элементы страницы листа для страны — ровно то, что рисует лист: контент
+// страны, альтернативные блоки, выравнивания. Слайд берёт отсюда целые
+// блоки дашборда, поэтому сборка вынесена из компонента.
+export const sheetElements = (page, content, country) => {
+  const sheet = sheetOf(layout, page, country);
+  if (!sheet) return null;
+  const hasCountryTreemap = Boolean(content?.charts?.[TREEMAP_ID]?.nodes);
+  const sourceElements = hasCountryTreemap
+    ? sheet.elements.filter((element) => !TREEMAP_LEGACY_OVERLAYS.has(element.id))
+    : sheet.elements;
+
+  // Блоки, снятые с листа данными страны (hidden): пустые места диаграмм
+  // под примечанием о железных дорогах. Правило то же в обеих выгрузках.
+  const hidden = new Set(content?.hidden || []);
+  const visibleElements = sourceElements.filter((element) => !hidden.has(element.id));
+
+  // Для страны шаблона содержимое листа — её собственные данные.
+  // Для остальных незаполненный блок остаётся пустым, иначе на листе
+  // окажутся чужие цифры под их названием.
+  if (country.code === TEMPLATE_COUNTRY) {
+    return pushBelow(alignColumnTotals(centerPieLabels(liftTextAbove(alignTops(unwrapNoWrap(hideEmptyAirportCards(alignRowColumns(alignTradeTotals(alignResourceRanks(
+      visibleElements.map((element) => applyContent(element, content))
+    ))))))))));
+  }
+
+  // blankElement отдаёт null для оформления чужих данных — его не рисуем
+  return pushBelow(alignColumnTotals(centerPieLabels(liftTextAbove(alignTops(unwrapNoWrap(hideEmptyAirportCards(alignRowColumns(alignTradeTotals(alignResourceRanks(
+    visibleElements
+      .map((element) => (
+        hasContentFor(element, content) ? applyContent(element, content) : blankElement(element)
+      ))
+      .filter(Boolean)
+  ))))))))));
+};
+
 const Sheet = ({ page, children }) => {
   const { content, country, isEditing, selectedId, setSelectedId, edits } = useSheet();
   const holderRef = useRef(null);
@@ -316,37 +351,10 @@ const Sheet = ({ page, children }) => {
   // Фон листа задан заливкой слайда: у первой страницы он светлее второй.
   const background = sheetFor(page)?.bg || '#FFFFFF';
 
-  const elements = useMemo(() => {
-    const sheet = sheetFor(page);
-    if (!sheet) return null;
-    const hasCountryTreemap = Boolean(content?.charts?.[TREEMAP_ID]?.nodes);
-    const sourceElements = hasCountryTreemap
-      ? sheet.elements.filter((element) => !TREEMAP_LEGACY_OVERLAYS.has(element.id))
-      : sheet.elements;
-
-    // Блоки, снятые с листа данными страны (hidden): пустые места диаграмм
-    // под примечанием о железных дорогах. Правило то же в обеих выгрузках.
-    const hidden = new Set(content?.hidden || []);
-    const visibleElements = sourceElements.filter((element) => !hidden.has(element.id));
-
-    // Для страны шаблона содержимое листа — её собственные данные.
-    // Для остальных незаполненный блок остаётся пустым, иначе на листе
-    // окажутся чужие цифры под их названием.
-    if (country.code === TEMPLATE_COUNTRY) {
-      return pushBelow(alignColumnTotals(centerPieLabels(liftTextAbove(alignTops(unwrapNoWrap(hideEmptyAirportCards(alignRowColumns(alignTradeTotals(alignResourceRanks(
-        visibleElements.map((element) => applyContent(element, content))
-      ))))))))));
-    }
-
-    // blankElement отдаёт null для оформления чужих данных — его не рисуем
-    return pushBelow(alignColumnTotals(centerPieLabels(liftTextAbove(alignTops(unwrapNoWrap(hideEmptyAirportCards(alignRowColumns(alignTradeTotals(alignResourceRanks(
-      visibleElements
-        .map((element) => (
-          hasContentFor(element, content) ? applyContent(element, content) : blankElement(element)
-        ))
-        .filter(Boolean)
-    ))))))))));
-  }, [page, content, country]);
+  const elements = useMemo(
+    () => sheetElements(page, content, country),
+    [page, content, country]
+  );
 
   // Правится текст: блоки листа, у которых он есть в шаблоне.
   const editable = useMemo(() => {

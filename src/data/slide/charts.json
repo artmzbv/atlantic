@@ -1,0 +1,286 @@
+{
+  "_comment": "Графики для рядов слайда. sheet — блоки дашборда: page — лист, groups — группы PowerPoint из шаблона листа, names — отдельные фигуры блока без группы (подпись источника), width — full (на всю ширину ряда) или half (половина ряда). Блоки шаблона слайда (slide:…) описаны в src/utils/slideRows.js. byDirection — графики по умолчанию для направления, по порядку: ряд берёт первые подходящие (один широкий или два половинных), у которых у страны есть данные и которых ещё нет на слайде.",
+  "sections": [
+    {
+      "title": "Экономика",
+      "items": [
+        {
+          "key": "sheet:pol",
+          "title": "Политика",
+          "page": 1,
+          "groups": [
+            "pol"
+          ],
+          "width": "half"
+        },
+        {
+          "key": "sheet:gdp",
+          "title": "Темпы роста ВВП",
+          "page": 1,
+          "groups": [
+            "gdp"
+          ],
+          "width": "half"
+        },
+        {
+          "key": "sheet:debt",
+          "title": "Финансы: внешний долг",
+          "page": 1,
+          "groups": [
+            "debt"
+          ],
+          "width": "half"
+        },
+        {
+          "key": "sheet:str_econ",
+          "title": "Структура экономики",
+          "page": 1,
+          "groups": [
+            "str_econ"
+          ],
+          "width": "half",
+          "names": [
+            "str_econ_title"
+          ]
+        },
+        {
+          "key": "sheet:import",
+          "title": "Импорт",
+          "page": 1,
+          "groups": [
+            "import"
+          ],
+          "width": "full"
+        },
+        {
+          "key": "sheet:export",
+          "title": "Экспорт",
+          "page": 1,
+          "groups": [
+            "export"
+          ],
+          "width": "half"
+        }
+      ]
+    },
+    {
+      "title": "Ресурсы и инвестиции",
+      "items": [
+        {
+          "key": "sheet:top_com",
+          "title": "Ресурсы: добывающий сектор",
+          "page": 1,
+          "groups": [
+            "top_com"
+          ],
+          "width": "full"
+        },
+        {
+          "key": "sheet:agro",
+          "title": "Сельское хозяйство",
+          "page": 1,
+          "groups": [
+            "agro"
+          ],
+          "width": "full"
+        },
+        {
+          "key": "sheet:energy",
+          "title": "Энергетика (блок дашборда)",
+          "page": 1,
+          "groups": [
+            "energy"
+          ],
+          "width": "full"
+        },
+        {
+          "key": "sheet:inv_pr",
+          "title": "Ключевые инвестпроекты",
+          "page": 1,
+          "groups": [
+            "inv_pr"
+          ],
+          "width": "full"
+        },
+        {
+          "key": "sheet:investors",
+          "title": "Ключевые инвесторы",
+          "page": 1,
+          "groups": [
+            "investors"
+          ],
+          "width": "half"
+        }
+      ]
+    },
+    {
+      "title": "Инфраструктура",
+      "items": [
+        {
+          "key": "sheet:rails",
+          "title": "Железные дороги (блок дашборда)",
+          "page": 2,
+          "groups": [
+            "rails"
+          ],
+          "width": "half"
+        },
+        {
+          "key": "sheet:ports",
+          "title": "Порты (блок дашборда)",
+          "page": 2,
+          "groups": [
+            "ports"
+          ],
+          "width": "half"
+        },
+        {
+          "key": "sheet:airports",
+          "title": "Аэропорты",
+          "page": 2,
+          "groups": [
+            "airports"
+          ],
+          "width": "half"
+        },
+        {
+          "key": "sheet:digital",
+          "title": "Цифровая экономика",
+          "page": 2,
+          "groups": [
+            "digital_map",
+            "metrics",
+            "metrics_16",
+            "metrics_17",
+            "metrics_18",
+            "metrics_20",
+            "metrics_21",
+            "metrics_22",
+            "metrics_23"
+          ],
+          "width": "full"
+        }
+      ]
+    },
+    {
+      "title": "Человек",
+      "items": [
+        {
+          "key": "sheet:pop",
+          "title": "Население",
+          "page": 2,
+          "groups": [
+            "pop"
+          ],
+          "width": "half"
+        },
+        {
+          "key": "sheet:edu",
+          "title": "Образование",
+          "page": 2,
+          "groups": [
+            "edu"
+          ],
+          "width": "half",
+          "names": [
+            "edu_source"
+          ]
+        },
+        {
+          "key": "sheet:health",
+          "title": "Здравоохранение",
+          "page": 2,
+          "groups": [
+            "health"
+          ],
+          "width": "full"
+        },
+        {
+          "key": "sheet:food",
+          "title": "Продовольствие: калорийность",
+          "page": 2,
+          "groups": [
+            "food"
+          ],
+          "width": "half"
+        },
+        {
+          "key": "sheet:water",
+          "title": "Доступ к воде",
+          "page": 2,
+          "groups": [
+            "water"
+          ],
+          "width": "half"
+        },
+        {
+          "key": "sheet:tourism",
+          "title": "Туризм",
+          "page": 2,
+          "groups": [
+            "tourism"
+          ],
+          "width": "full"
+        }
+      ]
+    },
+    {
+      "title": "Россия",
+      "items": [
+        {
+          "key": "sheet:tr_ru",
+          "title": "Сотрудничество с Россией",
+          "page": 2,
+          "groups": [
+            "tr_ru"
+          ],
+          "width": "full"
+        }
+      ]
+    }
+  ],
+  "byDirection": {
+    "Продовольственная безопасность и доступ к воде": [
+      "slide:agro",
+      "sheet:agro",
+      "sheet:food",
+      "sheet:water"
+    ],
+    "Доступная энергия и энергетическая безопасность": [
+      "slide:energy",
+      "sheet:energy",
+      "sheet:top_com"
+    ],
+    "Связанность и логистика": [
+      "slide:ports",
+      "slide:rails",
+      "sheet:airports"
+    ],
+    "Финансы для развития и инвестиций": [
+      "sheet:debt",
+      "sheet:gdp",
+      "sheet:investors"
+    ],
+    "Информация и искусственный интеллект": [
+      "sheet:digital"
+    ],
+    "Государственное управление и сервисы": [
+      "sheet:pol",
+      "sheet:digital"
+    ],
+    "Городские сервисы, торговля и туризм": [
+      "sheet:tourism",
+      "sheet:import",
+      "sheet:export"
+    ],
+    "Человек": [
+      "sheet:edu",
+      "sheet:pop",
+      "sheet:health"
+    ],
+    "Технологии": [
+      "sheet:str_econ",
+      "sheet:top_com"
+    ]
+  }
+}

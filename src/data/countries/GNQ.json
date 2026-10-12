@@ -381,72 +381,75 @@
   ],
   "p2-school_enrollment_primary": [
    [
-    "48 %"
+    "108 %"
    ]
   ],
   "p2-primary_sub_saharan_africa": [
    [
-    "95%"
+    "97%"
    ]
   ],
   "p2-school_enrollment_primary_year": [
    [
-    "2015 г."
+    "2023 г."
    ]
   ],
   "p2-school_enrollment_secondary": [
    [
-    "—"
+    "94 %"
    ]
   ],
   "p2-secondary_sub_saharan_africa": [
    [
-    "—"
+    "46%"
    ]
   ],
   "p2-school_enrollment_secondary_year": [
    [
-    ""
+    "2023 г."
    ]
   ],
   "p2-school_enrollment_tertiary": [
    [
-    "—"
+    "8 %"
    ]
   ],
   "p2-tertiary_sub_saharan_africa": [
    [
-    "—"
+    "9,3%"
    ]
   ],
   "p2-school_enrollment_tertiary_year": [
    [
-    ""
+    "2024 г."
    ]
   ],
   "p2-tertiary_sub_saharan_africa_caption": [
    [
-    "среднее по Африке ниже Сахары"
+    "среднее по Африке ниже Сахары в 2021 г."
    ]
   ],
   "p2-gov_exp_on_edu_%_gdp": [
    [
-    "—"
+    {
+     "t": "0,9 % ВВП",
+     "sz": 13.5
+    }
    ]
   ],
   "p2-gov_sub_saharan_africa": [
    [
-    "—"
+    "3,1%"
    ]
   ],
   "p2-gov_exp_on_edu_%_gdp_year": [
    [
-    ""
+    "2022 г."
    ]
   ],
   "p2-gov_sub_saharan_africa_caption": [
    [
-    "среднее по Африке ниже Сахары"
+    "среднее по Африке ниже Сахары в 2022 г."
    ]
   ],
   "p2-h_spend_sh_gdp": [
@@ -1003,6 +1006,11 @@
     " M-Lab"
    ]
   ],
+  "p2-edu_source": [
+   [
+    "Источник: Всемирный банк, нац. источники, расчеты ТРИМ, МВФ"
+   ]
+  ],
   "p1-gdp_str_year": [
    [
     "Структура ВВП по добавленной стоимости в 2022 г."
@@ -1218,6 +1226,61 @@
   "p1-investors_title": [
    [
     "Ключевые инвесторы - Китай и Южная Корея"
+   ]
+  ],
+  "p1-agro_alt_equatorial_guinea_title": [
+   [
+    "Страна ",
+    "импортирует",
+    " 80% продовольствия"
+   ]
+  ],
+  "p1-agro_alt_equatorial_guinea_info": [
+   [
+    "Произовдство сельхозкультур, 2024 г.",
+    ",",
+    " тыс. тонн"
+   ]
+  ],
+  "p1-agro_alt_equatorial_guinea_source": [
+   [
+    "Источник: ",
+    "FAO"
+   ]
+  ],
+  "p2-tourism_alt_title_equatorial_guinea": [
+   [
+    "Туризм"
+   ]
+  ],
+  "p2-tourism_alt_info_equatorial_guinea": [
+   [
+    "В 2023 г. ",
+    "запущена",
+    " электронная виза (безвизовый режим для пяти стран CEMAC). В 2025 г. было зарегистрировано 10,7 тыс заявлений (40% виз -  туристические, остальные - деловые)."
+   ],
+   [
+    "Международные рейсы ",
+    "осуществляются",
+    " из Парижа и африканских городов (Касабланка, Аддис-Абеба и др.)"
+   ],
+   [
+    "По оценкам МВФ, существующая туристическая инфраструктура ",
+    "используется",
+    " недостаточно. Несмотря на то, что страна считается безопасной и может привлекать туристов, власти не разработали конкретную стратегию развития отрасли"
+   ],
+   [],
+   [
+    "В 2025 г. ЮНЕКСКО ",
+    "присвоил",
+    " о. Биоко статус биосферного резервата, а в 2026 г. нац. парки Монте-Ален и Пико-Басиле, вулканический остров Аннобон и остров Кориско ",
+    "включены",
+    " в предварительный список Всемирного наследия ЮНЕСКО"
+   ]
+  ],
+  "p2-tourism_alt_subtitle_equatorial_guinea": [
+   [
+    "У туризма огромный потенциал, но сектор не развивается"
    ]
   ],
   "p2-rails_alt_eq_guinea_text": [
@@ -2029,6 +2092,36 @@
   },
   "p2-rail_usage_chart": null,
   "p2-rail_status_chart": null,
+  "p1-agro_alt_equatorial_guinea_graph": {
+   "categories": [
+    "Прочее",
+    "Платаны",
+    "Фрукты",
+    "Маниок",
+    "Батат",
+    "Корнеплоды"
+   ],
+   "series": [
+    {
+     "values": [
+      129.37114999999994,
+      41.37165,
+      72.8053,
+      77.19003,
+      102.39766,
+      219.36682000000002
+     ],
+     "name": "Equatorial Guinea",
+     "color": "#4190CB"
+    }
+   ],
+   "plot": {
+    "x": 0.2174892628599557,
+    "y": 0.07077415289156043,
+    "w": 0.7137116970219051,
+    "h": 0.8090067380871588
+   }
+  },
   "p2-imp_ru_chart_alt": {
    "categories": [
     "2014",
@@ -2092,6 +2185,48 @@
    828.66,
    134.21,
    19.39
+  ],
+  "p1-agro_alt_equatorial_guinea_graph": [
+   46.650000000000034,
+   1276.73,
+   325.04,
+   206.29
+  ],
+  "p1-agro_alt_equatorial_guinea_title": [
+   45.80000000000001,
+   1256.7,
+   338.02,
+   25.85
+  ],
+  "p1-agro_alt_equatorial_guinea_info": [
+   55.75000000000006,
+   1272.68,
+   256.14,
+   22.62
+  ],
+  "p1-agro_alt_equatorial_guinea_source": [
+   46.650000000000034,
+   1475.24,
+   85.27,
+   19.39
+  ],
+  "p2-tourism_alt_title_equatorial_guinea": [
+   54.590000000000146,
+   575.63,
+   68.93,
+   25.85
+  ],
+  "p2-tourism_alt_info_equatorial_guinea": [
+   49.710000000000036,
+   622.41,
+   397.89,
+   206.8
+  ],
+  "p2-tourism_alt_subtitle_equatorial_guinea": [
+   46.40000000000009,
+   601.64,
+   381.22,
+   24.23
   ],
   "p2-rails_alt_eq_guinea_text": [
    788.2799999999997,
@@ -2191,6 +2326,11 @@
   ]
  },
  "hidden": [
+  "p1-agro_chart",
+  "p1-agro_info",
+  "p1-agro_others",
+  "p1-agro_source",
+  "p1-agro_title",
   "p1-fishing_catch_chart",
   "p1-fishing_catch_chart_source",
   "p1-fishing_catch_info",
@@ -2202,6 +2342,10 @@
   "p1-fishing_processed_info",
   "p1-fishing_title",
   "p1-sources_metrics_alt_south_sudan",
+  "p1-top_1_production_name",
+  "p1-top_2_production_name",
+  "p1-top_3_production_name",
+  "p1-top_4_production_name",
   "p1-top_com_10_rank#2",
   "p1-top_com_10_rank#3",
   "p1-top_com_10_rank#4",
@@ -2273,9 +2417,16 @@
   "p1-top_com_text#5",
   "p2-ExportTitle_liberia",
   "p2-ExportTitle_senegal",
+  "p2-TextBox 10",
+  "p2-TextBox 13",
   "p2-TextBox 138",
+  "p2-TextBox 15",
+  "p2-TextBox 16",
   "p2-TextBox 165",
+  "p2-TextBox 18",
+  "p2-TextBox 20",
   "p2-TextBox 27",
+  "p2-TextBox 34",
   "p2-TextBox 3598",
   "p2-TextBox 3626",
   "p2-TextBox 3630",
@@ -2300,6 +2451,7 @@
   "p2-TextBox 3795",
   "p2-TextBox 3797",
   "p2-TextBox 3799",
+  "p2-TextBox 38",
   "p2-TextBox 49",
   "p2-benchmark_made_rec_paym_value",
   "p2-exp_ru_chart",
@@ -2310,7 +2462,9 @@
   "p2-exp_ru_title_alt_senegal",
   "p2-imp_ru_chart",
   "p2-imp_ru_title",
+  "p2-inbound_arrivals_chart",
   "p2-inbound_arrivals_chart_alt_djibouti",
+  "p2-inbound_arrivals_title",
   "p2-inbound_arrivals_title_alt_djibouti",
   "p2-inbound_arrivals_title_alt_liberia",
   "p2-inbound_arrivals_title_alt_mauritania",
@@ -2363,10 +2517,13 @@
   "p2-rails_alt_somalia_title",
   "p2-rails_alt_south_sudan_text",
   "p2-rails_alt_south_sudan_title",
+  "p2-total_visitors_mln",
   "p2-total_visitors_mln_alt_djibouti",
   "p2-total_visitors_mln_alt_somalia",
+  "p2-tour_dir_empl",
   "p2-tour_dir_empl_alt_djibouti",
   "p2-tour_dir_empl_alt_guinea_bissau",
+  "p2-tour_dir_gdp",
   "p2-tour_dir_gdp_alt_djibouti",
   "p2-tour_dir_gdp_alt_guinea_bissau",
   "p2-tourism_alt_chart_mauritania",
@@ -2383,16 +2540,19 @@
   "p2-tourism_alt_title_somalia",
   "p2-tourism_alt_title_south_sudan",
   "p2-tourism_chart_somalia",
+  "p2-tourism_info",
   "p2-tourism_info_alt_djibouti",
   "p2-tourism_info_alt_mauritania",
   "p2-tourism_info_alt_somalia",
   "p2-tourism_info_alt_south_sudan",
+  "p2-tourism_note",
   "p2-tourism_note_alt_djibouti",
   "p2-tourism_note_alt_mauritania",
   "p2-tourism_note_alt_somalia",
   "p2-tourism_note_alt_south_sudan",
   "p2-tourism_note_burundi",
   "p2-tourism_note_gabon",
+  "p2-tourism_title",
   "p2-tr_ru_source#2",
   "p2-tr_ru_source#3",
   "p2-tr_ru_source#4",

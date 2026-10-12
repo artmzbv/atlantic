@@ -1,0 +1,3641 @@
+{
+ "w": 1280.0,
+ "h": 720.0,
+ "theme": {
+  "colors": {
+   "dk1": "#000000",
+   "lt1": "#FFFFFF",
+   "dk2": "#0E2841",
+   "lt2": "#E8E8E8",
+   "accent1": "#C6D3DA",
+   "accent2": "#4D6977",
+   "accent3": "#173A54",
+   "accent4": "#AD1B66",
+   "accent5": "#A19391",
+   "accent6": "#089FDC",
+   "hlink": "#000000",
+   "folHlink": "#000000",
+   "tx1": "#000000",
+   "bg1": "#FFFFFF",
+   "tx2": "#0E2841",
+   "bg2": "#E8E8E8"
+  },
+  "fonts": {
+   "major": "Aptos Display",
+   "minor": "Aptos"
+  }
+ },
+ "sheets": [
+  {
+   "index": 1,
+   "slide": 1,
+   "bg": "#FFFFFF",
+   "elements": [
+    {
+     "id": "p1-map",
+     "name": "map",
+     "nameIndex": 1,
+     "box": [
+      -24.32,
+      135.21,
+      420.61,
+      508.37
+     ],
+     "kind": "image",
+     "image": {
+      "src": "image1.png"
+     }
+    },
+    {
+     "id": "p1-TextBox 62",
+     "name": "TextBox 62",
+     "nameIndex": 1,
+     "groupPath": [
+      "ports"
+     ],
+     "group": "ports",
+     "box": [
+      395.2,
+      122.42,
+      104.7,
+      22.62
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Порты",
+          "sz": 10.67,
+          "b": true,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     },
+     "structural": true
+    },
+    {
+     "id": "p1-ports_title",
+     "name": "ports_title",
+     "nameIndex": 1,
+     "groupPath": [
+      "ports"
+     ],
+     "group": "ports",
+     "box": [
+      395.2,
+      137.3,
+      227.83,
+      21.0
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "В стране действует ",
+          "sz": 9.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "4 ",
+          "sz": 9.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "порта",
+          "sz": 9.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 5.3,
+        "bullet": null,
+        "marginLeft": 0.0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     }
+    },
+    {
+     "id": "p1-Рисунок 55",
+     "name": "Рисунок 55",
+     "nameIndex": 1,
+     "groupPath": [
+      "ports"
+     ],
+     "group": "ports",
+     "box": [
+      400.73,
+      171.36,
+      12.25,
+      13.23
+     ],
+     "kind": "image",
+     "image": {
+      "svg": "image2.svg"
+     },
+     "structural": true
+    },
+    {
+     "id": "p1-port_1_card",
+     "name": "port_1_card",
+     "nameIndex": 1,
+     "groupPath": [
+      "ports"
+     ],
+     "group": "ports",
+     "box": [
+      409.04,
+      167.52,
+      224.61,
+      53.32
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Дар-эс-Салам ",
+          "sz": 9.33,
+          "b": true,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       },
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Доля морского импорта – ",
+          "sz": 8.0,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "85%",
+          "sz": 8.0,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": ". ",
+          "sz": 8.0,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "Основные товары",
+          "sz": 8.0,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": ":",
+          "sz": 9.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       },
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "● ",
+          "sz": 9.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "Минпродукты",
+          "sz": 8.0,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": " ",
+          "sz": 8.0,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "● ",
+          "sz": 9.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "Раст. продукты ",
+          "sz": 8.0,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "● ",
+          "sz": 9.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "Химпром ",
+          "sz": 8.0,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     }
+    },
+    {
+     "id": "p1-ports_caption",
+     "name": "ports_caption",
+     "nameIndex": 1,
+     "groupPath": [
+      "ports"
+     ],
+     "group": "ports",
+     "box": [
+      395.2,
+      152.47,
+      87.22,
+      21.0
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Топ-3 порта",
+          "sz": 9.33,
+          "b": false,
+          "i": false,
+          "u": true,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     }
+    },
+    {
+     "id": "p1-Рисунок 3618",
+     "name": "Рисунок 3618",
+     "nameIndex": 1,
+     "groupPath": [
+      "ports"
+     ],
+     "group": "ports",
+     "box": [
+      400.73,
+      223.02,
+      12.25,
+      13.23
+     ],
+     "kind": "image",
+     "image": {
+      "svg": "image2.svg"
+     },
+     "structural": true
+    },
+    {
+     "id": "p1-port_2_card",
+     "name": "port_2_card",
+     "nameIndex": 1,
+     "groupPath": [
+      "ports"
+     ],
+     "group": "ports",
+     "box": [
+      407.63,
+      218.48,
+      232.37,
+      53.32
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Занзибар",
+          "sz": 9.33,
+          "b": true,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       },
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Доля морского импорта – ",
+          "sz": 8.0,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "8%",
+          "sz": 8.0,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": ", экспорта – ",
+          "sz": 8.0,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "5%",
+          "sz": 8.0,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       },
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Основные товары",
+          "sz": 8.0,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": ":",
+          "sz": 9.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       },
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "● ",
+          "sz": 9.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "Раст. продукты ",
+          "sz": 8.0,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "● ",
+          "sz": 9.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "Минпродукты ",
+          "sz": 8.0,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "● ",
+          "sz": 9.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "Продукты и напитки ",
+          "sz": 8.0,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     }
+    },
+    {
+     "id": "p1-port_3_card",
+     "name": "port_3_card",
+     "nameIndex": 1,
+     "groupPath": [
+      "ports"
+     ],
+     "group": "ports",
+     "box": [
+      407.63,
+      275.15,
+      224.61,
+      30.7
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Танга",
+          "sz": 9.33,
+          "b": true,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       },
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Доля морского импорта – ",
+          "sz": 8.0,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "6%",
+          "sz": 8.0,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": ", экспорта – ",
+          "sz": 8.0,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "6%",
+          "sz": 8.0,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     }
+    },
+    {
+     "id": "p1-Рисунок 3621",
+     "name": "Рисунок 3621",
+     "nameIndex": 1,
+     "groupPath": [
+      "ports"
+     ],
+     "group": "ports",
+     "box": [
+      401.2,
+      287.13,
+      12.25,
+      13.23
+     ],
+     "kind": "image",
+     "image": {
+      "svg": "image2.svg"
+     },
+     "structural": true
+    },
+    {
+     "id": "p1-map_source",
+     "name": "map_source",
+     "nameIndex": 1,
+     "box": [
+      -3.21,
+      676.25,
+      345.28,
+      22.62
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Источник",
+          "sz": 5.33,
+          "b": false,
+          "i": true,
+          "u": false,
+          "color": "#000000",
+          "font": "Aptos",
+          "spc": null
+         },
+         {
+          "t": ":",
+          "sz": 5.33,
+          "b": false,
+          "i": true,
+          "u": false,
+          "color": "#000000",
+          "font": "Aptos",
+          "spc": null
+         },
+         {
+          "t": " ",
+          "sz": 5.33,
+          "b": false,
+          "i": true,
+          "u": false,
+          "color": "#000000",
+          "font": "Aptos",
+          "spc": null
+         },
+         {
+          "t": "Colombo, S., Pant, R., Young, M. et al. The African Transport Systems Database - a geospatial database of multi-modal connected networks. Sci Data 13, 166 (2026).",
+          "sz": 5.33,
+          "b": false,
+          "i": true,
+          "u": false,
+          "color": "#000000",
+          "font": "Aptos",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     },
+     "structural": true
+    },
+    {
+     "id": "p1-Прямая соединительная линия 3632",
+     "name": "Прямая соединительная линия 3632",
+     "nameIndex": 1,
+     "box": [
+      2.11,
+      654.28,
+      8.13,
+      0.0
+     ],
+     "line": {
+      "color": "#000000",
+      "w": 0.67,
+      "dash": null
+     },
+     "kind": "line",
+     "flipH": false,
+     "flipV": false,
+     "structural": true
+    },
+    {
+     "id": "p1-Прямая соединительная линия 3633",
+     "name": "Прямая соединительная линия 3633",
+     "nameIndex": 1,
+     "box": [
+      2.11,
+      657.6,
+      8.13,
+      0.0
+     ],
+     "line": {
+      "color": "#000000",
+      "w": 0.67,
+      "dash": null
+     },
+     "kind": "line",
+     "flipH": false,
+     "flipV": false,
+     "structural": true
+    },
+    {
+     "id": "p1-TextBox 121",
+     "name": "TextBox 121",
+     "nameIndex": 1,
+     "box": [
+      5.13,
+      642.87,
+      129.56,
+      21.0
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "существующие ж/д",
+          "sz": 9.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Aptos",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     },
+     "structural": true
+    },
+    {
+     "id": "p1-Прямая соединительная линия 3644",
+     "name": "Прямая соединительная линия 3644",
+     "nameIndex": 1,
+     "box": [
+      2.11,
+      669.93,
+      8.13,
+      0.0
+     ],
+     "line": {
+      "color": "#FF0000",
+      "w": 0.67,
+      "dash": "sysDash"
+     },
+     "kind": "line",
+     "flipH": false,
+     "flipV": false,
+     "structural": true
+    },
+    {
+     "id": "p1-Прямая соединительная линия 3646",
+     "name": "Прямая соединительная линия 3646",
+     "nameIndex": 1,
+     "box": [
+      2.11,
+      673.25,
+      8.13,
+      0.0
+     ],
+     "line": {
+      "color": "#FF0000",
+      "w": 0.67,
+      "dash": "sysDash"
+     },
+     "kind": "line",
+     "flipH": false,
+     "flipV": false,
+     "structural": true
+    },
+    {
+     "id": "p1-TextBox 123",
+     "name": "TextBox 123",
+     "nameIndex": 1,
+     "box": [
+      5.13,
+      659.45,
+      100.89,
+      21.0
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "проекты ж/д",
+          "sz": 9.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Aptos",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     },
+     "structural": true
+    },
+    {
+     "id": "p1-Прямая соединительная линия 66",
+     "name": "Прямая соединительная линия 66",
+     "nameIndex": 1,
+     "box": [
+      142.27,
+      654.33,
+      8.45,
+      0.0
+     ],
+     "line": {
+      "color": "#868686",
+      "w": 2.0,
+      "dash": null
+     },
+     "kind": "line",
+     "flipH": false,
+     "flipV": false,
+     "structural": true
+    },
+    {
+     "id": "p1-TextBox 117",
+     "name": "TextBox 117",
+     "nameIndex": 1,
+     "box": [
+      148.22,
+      642.87,
+      106.48,
+      23.22
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "главные автодороги",
+          "sz": 9.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Aptos",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     },
+     "structural": true
+    },
+    {
+     "id": "p1-Овал 72",
+     "name": "Овал 72",
+     "nameIndex": 1,
+     "box": [
+      142.27,
+      668.09,
+      7.31,
+      8.36
+     ],
+     "fill": "#FF0000",
+     "line": {
+      "color": "#000000",
+      "w": 0.67,
+      "dash": null
+     },
+     "kind": "shape",
+     "geom": "ellipse",
+     "structural": true
+    },
+    {
+     "id": "p1-TextBox 119",
+     "name": "TextBox 119",
+     "nameIndex": 1,
+     "box": [
+      148.22,
+      660.32,
+      104.85,
+      21.0
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "крупнейший город",
+          "sz": 9.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Aptos",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     },
+     "structural": true
+    },
+    {
+     "id": "p1-Овал 76",
+     "name": "Овал 76",
+     "nameIndex": 1,
+     "box": [
+      295.26,
+      649.54,
+      10.7,
+      12.22
+     ],
+     "fill": "#FFFFFF",
+     "line": {
+      "color": "#000000",
+      "w": 0.33,
+      "dash": null
+     },
+     "kind": "shape",
+     "geom": "ellipse",
+     "structural": true
+    },
+    {
+     "id": "p1-Рисунок 74",
+     "name": "Рисунок 74",
+     "nameIndex": 1,
+     "box": [
+      296.34,
+      651.3,
+      8.27,
+      9.46
+     ],
+     "kind": "image",
+     "image": {
+      "src": "image3.png"
+     },
+     "structural": true
+    },
+    {
+     "id": "p1-TextBox 109",
+     "name": "TextBox 109",
+     "nameIndex": 1,
+     "box": [
+      300.82,
+      643.39,
+      140.33,
+      23.22
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "крупные аэропорты",
+          "sz": 9.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Aptos",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     },
+     "structural": true
+    },
+    {
+     "id": "p1-Овал 78",
+     "name": "Овал 78",
+     "nameIndex": 1,
+     "box": [
+      294.85,
+      666.7,
+      10.7,
+      12.22
+     ],
+     "fill": "#FFFFFF",
+     "line": {
+      "color": "#000000",
+      "w": 0.33,
+      "dash": null
+     },
+     "kind": "shape",
+     "geom": "ellipse",
+     "structural": true
+    },
+    {
+     "id": "p1-Рисунок 77",
+     "name": "Рисунок 77",
+     "nameIndex": 1,
+     "box": [
+      296.34,
+      668.3,
+      7.79,
+      9.48
+     ],
+     "kind": "image",
+     "image": {
+      "src": "image4.png"
+     },
+     "structural": true
+    },
+    {
+     "id": "p1-TextBox 111",
+     "name": "TextBox 111",
+     "nameIndex": 1,
+     "box": [
+      300.82,
+      661.27,
+      140.33,
+      23.22
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "крупные порты",
+          "sz": 9.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Aptos",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     },
+     "structural": true
+    },
+    {
+     "id": "p1-generation_title",
+     "name": "generation_title",
+     "nameIndex": 1,
+     "groupPath": [
+      "energy"
+     ],
+     "group": "energy",
+     "box": [
+      413.3,
+      381.42,
+      418.36,
+      22.62
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Основные источники энергии - газ и гидроэнергетика",
+          "sz": 10.67,
+          "b": true,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     }
+    },
+    {
+     "id": "p1-el_losses",
+     "name": "el_losses",
+     "nameIndex": 1,
+     "groupPath": [
+      "energy",
+      "metrics_12"
+     ],
+     "group": "metrics_12",
+     "box": [
+      747.31,
+      362.71,
+      43.19,
+      21.72
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "17%",
+          "sz": 10.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     }
+    },
+    {
+     "id": "p1-TextBox 199",
+     "name": "TextBox 199",
+     "nameIndex": 1,
+     "groupPath": [
+      "energy",
+      "metrics_12"
+     ],
+     "group": "metrics_12",
+     "box": [
+      746.17,
+      333.48,
+      119.06,
+      29.08
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Потери в электросетях, % выработки",
+          "sz": 8.0,
+          "b": true,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     },
+     "structural": true
+    },
+    {
+     "id": "p1-el_losses_rank",
+     "name": "el_losses_rank",
+     "nameIndex": 1,
+     "groupPath": [
+      "energy",
+      "metrics_12"
+     ],
+     "group": "metrics_12",
+     "box": [
+      778.68,
+      362.34,
+      56.25,
+      25.85
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "33",
+          "sz": 6.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#4D6977",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "/54 в Африке",
+          "sz": 6.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#4D6977",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     }
+    },
+    {
+     "id": "p1-el_losses_year",
+     "name": "el_losses_year",
+     "nameIndex": 1,
+     "groupPath": [
+      "energy",
+      "metrics_12"
+     ],
+     "group": "metrics_12",
+     "box": [
+      746.47,
+      378.57,
+      41.29,
+      15.51
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "2023 ",
+          "sz": 5.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "г.",
+          "sz": 5.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     }
+    },
+    {
+     "id": "p1-el_firms",
+     "name": "el_firms",
+     "nameIndex": 1,
+     "groupPath": [
+      "energy",
+      "metrics_11"
+     ],
+     "group": "metrics_11",
+     "box": [
+      642.8,
+      362.71,
+      48.7,
+      21.72
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "34%",
+          "sz": 10.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     }
+    },
+    {
+     "id": "p1-TextBox 195",
+     "name": "TextBox 195",
+     "nameIndex": 1,
+     "groupPath": [
+      "energy",
+      "metrics_11"
+     ],
+     "group": "metrics_11",
+     "box": [
+      636.77,
+      332.94,
+      104.67,
+      29.08
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Компании с перебоями в э/э, %",
+          "sz": 8.0,
+          "b": true,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     },
+     "structural": true
+    },
+    {
+     "id": "p1-el_firms_rank",
+     "name": "el_firms_rank",
+     "nameIndex": 1,
+     "groupPath": [
+      "energy",
+      "metrics_11"
+     ],
+     "group": "metrics_11",
+     "box": [
+      674.12,
+      362.34,
+      44.44,
+      25.85
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "4",
+          "sz": 6.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#4D6977",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "/54 в Африке",
+          "sz": 6.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#4D6977",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     }
+    },
+    {
+     "id": "p1-el_firms_year",
+     "name": "el_firms_year",
+     "nameIndex": 1,
+     "groupPath": [
+      "energy",
+      "metrics_11"
+     ],
+     "group": "metrics_11",
+     "box": [
+      643.65,
+      377.23,
+      46.56,
+      15.51
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "202",
+          "sz": 5.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "3",
+          "sz": 5.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": " ",
+          "sz": 5.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "г.",
+          "sz": 5.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     }
+    },
+    {
+     "id": "p1-el_access",
+     "name": "el_access",
+     "nameIndex": 1,
+     "groupPath": [
+      "energy",
+      "metrics_10"
+     ],
+     "group": "metrics_10",
+     "box": [
+      400.84,
+      359.44,
+      49.18,
+      21.72
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "52%",
+          "sz": 10.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     }
+    },
+    {
+     "id": "p1-TextBox 191",
+     "name": "TextBox 191",
+     "nameIndex": 1,
+     "groupPath": [
+      "energy",
+      "metrics_10"
+     ],
+     "group": "metrics_10",
+     "box": [
+      400.73,
+      331.64,
+      72.7,
+      29.08
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Доступ к э/э, ",
+          "sz": 8.0,
+          "b": true,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       },
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "% населения",
+          "sz": 8.0,
+          "b": true,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     },
+     "structural": true
+    },
+    {
+     "id": "p1-el_rank",
+     "name": "el_rank",
+     "nameIndex": 1,
+     "groupPath": [
+      "energy",
+      "metrics_10"
+     ],
+     "group": "metrics_10",
+     "box": [
+      431.35,
+      361.42,
+      64.31,
+      25.85
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "39/54 ",
+          "sz": 6.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#4D6977",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "в Африке",
+          "sz": 6.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#4D6977",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     }
+    },
+    {
+     "id": "p1-TextBox 193",
+     "name": "TextBox 193",
+     "nameIndex": 1,
+     "groupPath": [
+      "energy",
+      "metrics_10"
+     ],
+     "group": "metrics_10",
+     "box": [
+      401.22,
+      375.84,
+      46.56,
+      15.51
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "202",
+          "sz": 5.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "4",
+          "sz": 5.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": " ",
+          "sz": 5.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "г.",
+          "sz": 5.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     }
+    },
+    {
+     "id": "p1-text_box",
+     "name": "text_box",
+     "nameIndex": 1,
+     "groupPath": [
+      "energy",
+      "metrics_10"
+     ],
+     "group": "metrics_10",
+     "box": [
+      504.18,
+      361.93,
+      49.18,
+      22.62
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "≈",
+          "sz": 10.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Aptos",
+          "spc": null
+         },
+         {
+          "t": "90%",
+          "sz": 10.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     }
+    },
+    {
+     "id": "p1-TextBox 76",
+     "name": "TextBox 76",
+     "nameIndex": 1,
+     "groupPath": [
+      "energy",
+      "metrics_10"
+     ],
+     "group": "metrics_10",
+     "box": [
+      481.34,
+      332.56,
+      148.02,
+      29.08
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Доля домохозяйств, готовящих на угле, дровах или навозе",
+          "sz": 8.0,
+          "b": true,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     }
+    },
+    {
+     "id": "p1-Rectangle 206",
+     "name": "Rectangle 206",
+     "nameIndex": 1,
+     "box": [
+      889.65,
+      44.56,
+      374.28,
+      162.64
+     ],
+     "fill": "#F2F2F2BF",
+     "kind": "shape",
+     "geom": "rect",
+     "structural": true
+    },
+    {
+     "id": "p1-Rectangle 207",
+     "name": "Rectangle 207",
+     "nameIndex": 1,
+     "box": [
+      871.8,
+      -0.56,
+      429.74,
+      736.14
+     ],
+     "fill": "#112C3F",
+     "kind": "shape",
+     "geom": "rect",
+     "structural": true
+    },
+    {
+     "id": "p1-title",
+     "name": "title",
+     "nameIndex": 1,
+     "box": [
+      35.65,
+      13.74,
+      837.09,
+      80.78
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "ТАНЗАНИЯ: ЭКОНОМИКА С ВЫСОКИМ ИНВЕСТИЦИОННЫМ ПОТЕНЦИАЛОМ",
+          "sz": 29.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     }
+    },
+    {
+     "id": "p1-dir_4",
+     "name": "dir_4",
+     "nameIndex": 1,
+     "box": [
+      884.16,
+      512.9,
+      369.92,
+      182.57
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Информация и искусственный интеллект",
+          "sz": 21.33,
+          "b": true,
+          "i": false,
+          "u": false,
+          "color": "#FFFFFF",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       },
+       {
+        "align": "left",
+        "runs": [],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0,
+        "endSz": 6.67
+       },
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Цифровая инфраструктура: мобильная и фиксированная связь; интернет (IX, CDN, DNS); космос и спутниковая связь; ЦОД и гособлака; «Безопасный город».",
+          "sz": 18.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#FFFFFF",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": "▪",
+        "marginLeft": 30.0
+       }
+      ],
+      "anchor": "flex-end",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     }
+    },
+    {
+     "id": "p1-dir_3",
+     "name": "dir_3",
+     "nameIndex": 1,
+     "box": [
+      884.16,
+      346.43,
+      369.92,
+      137.33
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Финансы для развития и инвестиций",
+          "sz": 21.33,
+          "b": true,
+          "i": false,
+          "u": false,
+          "color": "#FFFFFF",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       },
+       {
+        "align": "left",
+        "runs": [],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0,
+        "endSz": 6.67
+       },
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Современный финансовый сектор: банковское финансирование и сбережения; рынок капитала.",
+          "sz": 18.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#FFFFFF",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": "▪",
+        "marginLeft": 30.0
+       }
+      ],
+      "anchor": "flex-end",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     },
+     "structural": true
+    },
+    {
+     "id": "p1-dir_2",
+     "name": "dir_2",
+     "nameIndex": 1,
+     "box": [
+      884.16,
+      202.59,
+      369.92,
+      114.71
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Связанность и логистика",
+          "sz": 21.33,
+          "b": true,
+          "i": false,
+          "u": false,
+          "color": "#FFFFFF",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       },
+       {
+        "align": "left",
+        "runs": [],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0,
+        "endSz": 6.67
+       },
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Поставки техники: ж/д подвижной состав; автомобили и спецтехника; авиация",
+          "sz": 18.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#FFFFFF",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": "▪",
+        "marginLeft": 18.0
+       }
+      ],
+      "anchor": "flex-end",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     },
+     "structural": true
+    },
+    {
+     "id": "p1-dir_1",
+     "name": "dir_1",
+     "nameIndex": 1,
+     "box": [
+      884.16,
+      44.21,
+      388.75,
+      129.25
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Продовольственная безопасность и доступ к воде",
+          "sz": 21.33,
+          "b": true,
+          "i": false,
+          "u": false,
+          "color": "#FFFFFF",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       },
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Стратегия развития фермерства и рыболовства: агропромышленный консалтинг; комплексное оснащение",
+          "sz": 18.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#FFFFFF",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": "▪",
+        "marginLeft": 18.0
+       }
+      ],
+      "anchor": "flex-end",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     },
+     "structural": true
+    },
+    {
+     "id": "p1-Прямоугольник 10",
+     "name": "Прямоугольник 10",
+     "nameIndex": 1,
+     "box": [
+      329.39,
+      504.88,
+      52.73,
+      16.92
+     ],
+     "fill": "#0C1D2A",
+     "kind": "shape",
+     "geom": "rect"
+    },
+    {
+     "id": "p1-Равнобедренный треугольник 13",
+     "name": "Равнобедренный треугольник 13",
+     "nameIndex": 1,
+     "box": [
+      362.72,
+      518.25,
+      16.0,
+      13.79
+     ],
+     "fill": "#0C1D2A",
+     "kind": "shape",
+     "geom": "triangle"
+    },
+    {
+     "id": "p1-TextBox 6",
+     "name": "TextBox 6",
+     "nameIndex": 1,
+     "box": [
+      329.39,
+      502.96,
+      50.69,
+      21.0
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Мтвара",
+          "sz": 9.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#FFFFFF",
+          "font": "Aptos",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": false
+     },
+     "structural": true
+    },
+    {
+     "id": "p1-Прямоугольник 10#2",
+     "name": "Прямоугольник 10",
+     "nameIndex": 2,
+     "box": [
+      280.38,
+      428.78,
+      66.51,
+      16.92
+     ],
+     "fill": "#0C1D2A",
+     "kind": "shape",
+     "geom": "rect"
+    },
+    {
+     "id": "p1-Равнобедренный треугольник 13#2",
+     "name": "Равнобедренный треугольник 13",
+     "nameIndex": 2,
+     "box": [
+      329.04,
+      418.19,
+      16.0,
+      13.79
+     ],
+     "rot": 180.0,
+     "fill": "#0C1D2A",
+     "kind": "shape",
+     "geom": "triangle"
+    },
+    {
+     "id": "p1-TextBox 13",
+     "name": "TextBox 13",
+     "nameIndex": 1,
+     "box": [
+      274.59,
+      426.6,
+      81.66,
+      21.0
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Дар-Эс-Салам",
+          "sz": 9.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#FFFFFF",
+          "font": "Aptos",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": false
+     },
+     "structural": true
+    },
+    {
+     "id": "p1-TextBox 25",
+     "name": "TextBox 25",
+     "nameIndex": 1,
+     "box": [
+      624.23,
+      123.21,
+      146.3,
+      22.62
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Железные дороги",
+          "sz": 10.67,
+          "b": true,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     },
+     "structural": true
+    },
+    {
+     "id": "p1-TextBox 27",
+     "name": "TextBox 27",
+     "nameIndex": 1,
+     "box": [
+      630.56,
+      142.21,
+      112.77,
+      42.01
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "3,6 тыс. км",
+          "sz": 16.0,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       },
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "действующих ж/д",
+          "sz": 10.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Aptos",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     }
+    },
+    {
+     "id": "p1-TextBox 45",
+     "name": "TextBox 45",
+     "nameIndex": 1,
+     "box": [
+      727.75,
+      145.99,
+      128.59,
+      27.47
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "5/54 в Африке",
+          "sz": 14.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#4D6977",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     }
+    },
+    {
+     "id": "p1-rail_status_chart",
+     "name": "rail_status_chart",
+     "nameIndex": 1,
+     "box": [
+      623.97,
+      199.36,
+      248.77,
+      119.18
+     ],
+     "kind": "chart",
+     "chart": {
+      "kind": "bar",
+      "plot": {
+       "x": 0.058957511343096,
+       "y": 0.47970426070020056,
+       "w": 0.882084977313808,
+       "h": 0.3972325313229779
+      },
+      "barDir": "bar",
+      "grouping": "stacked",
+      "holeSize": null,
+      "gapWidth": 70,
+      "overlap": 100,
+      "categories": [
+       "Танзания"
+      ],
+      "categoriesOuter": null,
+      "series": [
+       {
+        "name": "активно",
+        "format": "0%",
+        "values": [
+         0.541826
+        ],
+        "color": "#C0DAEE",
+        "points": {},
+        "labels": {
+         "showVal": true,
+         "showCat": false,
+         "showPercent": false,
+         "showSer": false,
+         "position": "ctr",
+         "numFmt": "0%",
+         "font": {
+          "sz": 9.33,
+          "b": false,
+          "color": "#000000"
+         },
+         "points": {}
+        },
+        "kind": "bar"
+       },
+       {
+        "name": "строится",
+        "format": "0%",
+        "values": [
+         0.126862
+        ],
+        "color": "#173A54",
+        "points": {},
+        "labels": {
+         "showVal": true,
+         "showCat": false,
+         "showPercent": false,
+         "showSer": false,
+         "position": "ctr",
+         "numFmt": "0%",
+         "font": {
+          "sz": 9.33,
+          "b": false,
+          "color": "#FFFFFF"
+         },
+         "points": {}
+        },
+        "kind": "bar"
+       },
+       {
+        "name": "не используется",
+        "format": "0%",
+        "values": [
+         0.022198
+        ],
+        "color": "#112C3F",
+        "points": {},
+        "labels": null,
+        "kind": "bar"
+       },
+       {
+        "name": "запланировано",
+        "format": "0%",
+        "values": [
+         0.120753
+        ],
+        "color": "#A19391",
+        "points": {},
+        "labels": {
+         "showVal": true,
+         "showCat": false,
+         "showPercent": false,
+         "showSer": false,
+         "position": "ctr",
+         "numFmt": "0%",
+         "font": {
+          "sz": 9.33,
+          "b": false,
+          "color": "#FFFFFF"
+         },
+         "points": {}
+        },
+        "kind": "bar"
+       },
+       {
+        "name": "предложено",
+        "format": "0%",
+        "values": [
+         0.188361
+        ],
+        "color": "#089FDC",
+        "points": {},
+        "labels": {
+         "showVal": true,
+         "showCat": false,
+         "showPercent": false,
+         "showSer": false,
+         "position": "ctr",
+         "numFmt": "0%",
+         "font": {
+          "sz": 9.33,
+          "b": false,
+          "color": "#FFFFFF"
+         },
+         "points": {}
+        },
+        "kind": "bar"
+       }
+      ],
+      "legend": {
+       "pos": "t",
+       "font": {
+        "sz": 9.33,
+        "b": false,
+        "color": "#000000"
+       },
+       "box": {
+        "x": 0.04999993669558552,
+        "y": 0.20926207001653468,
+        "w": 0.899999882608762,
+        "h": 0.268335052577148
+       }
+      },
+      "shapes": [
+       {
+        "box": [
+         0.0,
+         0.0,
+         1.0,
+         0.2484
+        ],
+        "text": {
+         "paragraphs": [
+          {
+           "align": "left",
+           "runs": [
+            {
+             "t": "Все ж/д по текущему статусу ",
+             "sz": 10.67,
+             "b": false,
+             "i": false,
+             "u": false,
+             "color": "#000000",
+             "font": "Arial",
+             "spc": null
+            }
+           ],
+           "lineSpacing": null,
+           "spaceBefore": 0,
+           "spaceAfter": 0,
+           "bullet": null,
+           "marginLeft": 0
+          }
+         ],
+         "anchor": "flex-start",
+         "pad": [
+          9.6,
+          4.8,
+          9.6,
+          4.8
+         ],
+         "wrap": true
+        }
+       }
+      ],
+      "labels": {
+       "showVal": false,
+       "showCat": false,
+       "showPercent": false,
+       "showSer": false,
+       "position": null,
+       "numFmt": null,
+       "font": null,
+       "points": {}
+      },
+      "axis": {
+       "valVisible": false,
+       "valGrid": false,
+       "valFormat": "0%",
+       "valFont": null,
+       "valMin": 0.0,
+       "valMax": 1.0,
+       "valUnit": 1.0,
+       "valLine": null,
+       "valTick": "out",
+       "catVisible": false,
+       "catFont": null,
+       "catLine": null,
+       "catTick": "none"
+      },
+      "axis2": null,
+      "font": {
+       "sz": null,
+       "b": false,
+       "color": null
+      }
+     }
+    },
+    {
+     "id": "p1-TextBox 3",
+     "name": "TextBox 3",
+     "nameIndex": 1,
+     "box": [
+      401.77,
+      306.71,
+      113.39,
+      24.23
+     ],
+     "fill": "#E8E8E8",
+     "kind": "shape",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "center",
+        "runs": [
+         {
+          "t": "Энергетика",
+          "sz": 12.0,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#404040",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     },
+     "structural": true
+    },
+    {
+     "id": "p1-generation_chart",
+     "name": "generation_chart",
+     "nameIndex": 1,
+     "box": [
+      409.03,
+      405.74,
+      452.72,
+      106.3
+     ],
+     "kind": "chart",
+     "chart": {
+      "kind": "bar",
+      "plot": {
+       "x": 0.046830844353363335,
+       "y": 0.3963168917995721,
+       "w": 0.922988151318106,
+       "h": 0.45319469114335814
+      },
+      "barDir": "bar",
+      "grouping": "stacked",
+      "holeSize": null,
+      "gapWidth": 180,
+      "overlap": 100,
+      "categories": [
+       "Танзания"
+      ],
+      "categoriesOuter": null,
+      "series": [
+       {
+        "name": "Газ",
+        "format": "0%",
+        "values": [
+         0.62783
+        ],
+        "color": "#0C1D2A",
+        "points": {},
+        "labels": {
+         "showVal": true,
+         "showCat": false,
+         "showPercent": false,
+         "showSer": false,
+         "position": "ctr",
+         "numFmt": "0%",
+         "font": {
+          "sz": 8.0,
+          "b": false,
+          "color": "#FFFFFF"
+         },
+         "points": {}
+        },
+        "kind": "bar"
+       },
+       {
+        "name": "Нефтепродукты и прочее ископаемое топливо",
+        "format": "0%",
+        "values": [
+         0.04299
+        ],
+        "color": "#A19391",
+        "points": {},
+        "labels": {
+         "showVal": true,
+         "showCat": false,
+         "showPercent": false,
+         "showSer": false,
+         "position": "ctr",
+         "numFmt": "0%",
+         "font": {
+          "sz": 8.0,
+          "b": false,
+          "color": "#FFFFFF"
+         },
+         "points": {}
+        },
+        "kind": "bar"
+       },
+       {
+        "name": "Биоэнергетика",
+        "format": "0%",
+        "values": [
+         0.00792
+        ],
+        "color": "#4190CB",
+        "points": {},
+        "labels": {
+         "showVal": false,
+         "showCat": false,
+         "showPercent": false,
+         "showSer": false,
+         "position": null,
+         "numFmt": null,
+         "font": null,
+         "points": {}
+        },
+        "kind": "bar"
+       },
+       {
+        "name": "Солнечная энергетика",
+        "format": "0%",
+        "values": [
+         0.00452
+        ],
+        "color": "#AD1B66",
+        "points": {},
+        "labels": {
+         "showVal": false,
+         "showCat": false,
+         "showPercent": false,
+         "showSer": false,
+         "position": null,
+         "numFmt": null,
+         "font": null,
+         "points": {}
+        },
+        "kind": "bar"
+       },
+       {
+        "name": "Гидроэнергетика",
+        "format": "0%",
+        "values": [
+         0.31674
+        ],
+        "color": "#C0DAEE",
+        "points": {},
+        "labels": {
+         "showVal": true,
+         "showCat": false,
+         "showPercent": false,
+         "showSer": false,
+         "position": "ctr",
+         "numFmt": "0%",
+         "font": {
+          "sz": 8.0,
+          "b": false,
+          "color": "#000000"
+         },
+         "points": {}
+        },
+        "kind": "bar"
+       }
+      ],
+      "legend": {
+       "pos": "r",
+       "font": {
+        "sz": 9.33,
+        "b": false,
+        "color": "#595959"
+       },
+       "box": {
+        "x": 0.0,
+        "y": 0.07131132352693453,
+        "w": 1.0,
+        "h": 0.2894182231314468
+       }
+      },
+      "shapes": null,
+      "labels": {
+       "showVal": true,
+       "showCat": false,
+       "showPercent": false,
+       "showSer": false,
+       "position": "ctr",
+       "numFmt": null,
+       "font": null,
+       "points": {}
+      },
+      "axis": {
+       "valVisible": true,
+       "valGrid": false,
+       "valFormat": "0%",
+       "valFont": {
+        "sz": 8.0,
+        "b": false,
+        "color": "#000000"
+       },
+       "valMin": 0.0,
+       "valMax": 1.0,
+       "valUnit": 0.2,
+       "valLine": {
+        "color": "#000000",
+        "w": 0.67,
+        "dash": null
+       },
+       "valTick": "out",
+       "catVisible": false,
+       "catFont": null,
+       "catLine": null,
+       "catTick": "none"
+      },
+      "axis2": null,
+      "font": {
+       "sz": null,
+       "b": false,
+       "color": null
+      }
+     }
+    },
+    {
+     "id": "p1-TextBox 128",
+     "name": "TextBox 128",
+     "nameIndex": 1,
+     "box": [
+      401.77,
+      526.44,
+      211.65,
+      24.23
+     ],
+     "fill": "#E8E8E8",
+     "kind": "shape",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "center",
+        "runs": [
+         {
+          "t": "Продовольственная безопасность",
+          "sz": 12.0,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#404040",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     },
+     "structural": true
+    },
+    {
+     "id": "p1-TextBox 129",
+     "name": "TextBox 129",
+     "nameIndex": 1,
+     "box": [
+      401.77,
+      95.51,
+      159.66,
+      24.23
+     ],
+     "fill": "#E8E8E8",
+     "kind": "shape",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "center",
+        "runs": [
+         {
+          "t": "Связанность и логистика",
+          "sz": 12.0,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#404040",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     },
+     "structural": true
+    },
+    {
+     "id": "p1-agro_chart",
+     "name": "agro_chart",
+     "nameIndex": 1,
+     "box": [
+      399.85,
+      552.48,
+      471.07,
+      149.99
+     ],
+     "kind": "chart",
+     "chart": {
+      "kind": "bar",
+      "plot": {
+       "x": 0.20554730534926177,
+       "y": 0.1466170728941662,
+       "w": 0.7657904816279659,
+       "h": 0.725124136087029
+      },
+      "barDir": "bar",
+      "grouping": "stacked",
+      "holeSize": null,
+      "gapWidth": 60,
+      "overlap": 100,
+      "categories": [
+       "Остальное",
+       "Сахарный тростник",
+       "Бананы",
+       "Кукуруза",
+       "Маниока"
+      ],
+      "categoriesOuter": null,
+      "series": [
+       {
+        "name": "Потребление и др.",
+        "format": "0.0",
+        "values": [
+         11.303796489999991,
+         0.5234336700000004,
+         3.29900166,
+         2.75983095,
+         1.2959595999999995
+        ],
+        "color": "#112C3F",
+        "points": {},
+        "labels": {
+         "showVal": true,
+         "showCat": false,
+         "showPercent": false,
+         "showSer": false,
+         "position": "ctr",
+         "numFmt": "#,##0",
+         "font": {
+          "sz": 9.33,
+          "b": false,
+          "color": "#FFFFFF"
+         },
+         "points": {
+          "1": {
+           "delete": true
+          }
+         }
+        },
+        "kind": "bar"
+       },
+       {
+        "name": "Переработка",
+        "format": "0.0",
+        "values": [
+         7.239665160000004,
+         3.0654375899999997,
+         0.3665877,
+         5.38172581,
+         10.4040404
+        ],
+        "color": "#4190CB",
+        "points": {},
+        "labels": {
+         "showVal": true,
+         "showCat": false,
+         "showPercent": false,
+         "showSer": false,
+         "position": "ctr",
+         "numFmt": "#,##0",
+         "font": {
+          "sz": 9.33,
+          "b": false,
+          "color": "#FFFFFF"
+         },
+         "points": {
+          "2": {
+           "delete": true
+          }
+         }
+        },
+        "kind": "bar"
+       },
+       {
+        "name": "Экспорт",
+        "format": "0.0",
+        "values": [
+         1.1655046100000002,
+         2.87e-06,
+         0.00808214,
+         0.17482573,
+         0.0
+        ],
+        "color": "#C0DAEE",
+        "points": {},
+        "labels": {
+         "showVal": true,
+         "showCat": false,
+         "showPercent": false,
+         "showSer": false,
+         "position": "ctr",
+         "numFmt": "#,##0",
+         "font": {
+          "sz": 9.33,
+          "b": false,
+          "color": null
+         },
+         "points": {
+          "1": {
+           "delete": true
+          },
+          "2": {
+           "delete": true
+          },
+          "3": {
+           "delete": true
+          },
+          "4": {
+           "delete": true
+          }
+         }
+        },
+        "kind": "bar"
+       }
+      ],
+      "legend": {
+       "pos": "t",
+       "font": {
+        "sz": 9.33,
+        "b": false,
+        "color": "#595959"
+       },
+       "box": {
+        "x": 0.21731509320407982,
+        "y": 0.03154227832608358,
+        "w": 0.6200356063070522,
+        "h": 0.08603342686736497
+       }
+      },
+      "shapes": null,
+      "labels": {
+       "showVal": true,
+       "showCat": false,
+       "showPercent": false,
+       "showSer": false,
+       "position": "ctr",
+       "numFmt": null,
+       "font": null,
+       "points": {}
+      },
+      "axis": {
+       "valVisible": true,
+       "valGrid": false,
+       "valFormat": "0",
+       "valFont": {
+        "sz": 9.33,
+        "b": false,
+        "color": "#000000"
+       },
+       "valMin": 0.0,
+       "valMax": 20.0,
+       "valUnit": 5.0,
+       "valLine": {
+        "color": "#000000",
+        "w": 0.67,
+        "dash": null
+       },
+       "valTick": "out",
+       "catVisible": true,
+       "catFont": {
+        "sz": 9.33,
+        "b": false,
+        "color": "#000000"
+       },
+       "catLine": {
+        "color": "#000000",
+        "w": 0.67,
+        "dash": null
+       },
+       "catTick": "none"
+      },
+      "axis2": null,
+      "font": {
+       "sz": null,
+       "b": false,
+       "color": null
+      }
+     }
+    }
+   ],
+   "groupParents": {
+    "metrics_12": "energy",
+    "metrics_11": "energy",
+    "metrics_10": "energy"
+   }
+  }
+ ],
+ "sheet3Variants": {},
+ "sheet1Variants": {}
+}

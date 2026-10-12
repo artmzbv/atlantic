@@ -134,6 +134,10 @@ const applyChart = (chart, replacement) => {
     labelNumFmt: replacement.labelNumFmt ?? chart.labelNumFmt,
     rankChars: replacement.rankChars ?? chart.rankChars,
     categories: replacement.categories || chart.categories,
+    // Рамка области построения из данных — только у графиков альтернатив,
+    // у которых в шаблоне её нет (PowerPoint раскладывает их сам, а вебу
+    // нужна рамка). У остальных графиков в данных её нет — берётся шаблон.
+    plot: replacement.plot ?? chart.plot,
     series: replacement.series.map((next, index) => {
       const base = chart.series[index] || chart.series[0] || {};
       const color = next.color ?? base.color;

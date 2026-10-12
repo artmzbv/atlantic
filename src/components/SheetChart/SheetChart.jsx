@@ -260,6 +260,11 @@ const useLegendFontSize = (ref, box, base, key) => {
     if (!node || !width || !height) return;
     const items = Array.from(node.children);
     if (!items.length) return;
+    // На слайде график вписан масштабом (слайд и место ряда), и экранные
+    // ширины меньше макетных — меряем в px макета. На дашборде делитель 1.
+    const ratio = node.closest('.slide__page')
+      ? (node.getBoundingClientRect().width / node.offsetWidth) || 1
+      : 1;
 
     // Пункт растянут своей колонкой, поэтому меряется само содержимое
     // диапазоном; зазор между пунктами добавляется оценкой — в момент
@@ -267,7 +272,7 @@ const useLegendFontSize = (ref, box, base, key) => {
     const widths = items.map((item) => {
       const range = document.createRange();
       range.selectNodeContents(item);
-      const content = range.getBoundingClientRect().width;
+      const content = range.getBoundingClientRect().width / ratio;
       range.detach();
       return content + base * 0.5;
     });
@@ -289,9 +294,12 @@ const SheetChart = ({ chart, width, height, inset = 0 }) => {
   const barLegendEntries = barLegendBox
     ? legendPayload(chart, chart.grouping === 'stacked' || chart.grouping === 'percentStacked')
     : null;
+  // Раскладку «как в PowerPoint» (строка или сетка, кегль шаблона) считает
+  // и кладёт в legend.ppt только слайд — дашборд идёт подбором кегля.
+  const pptLegend = barLegendBox ? chart.legend.ppt || null : null;
   const barLegend = useLegendFontSize(
     legendRef,
-    barLegendBox && { w: barLegendBox.w * width, h: barLegendBox.h * height },
+    barLegendBox && !pptLegend && { w: barLegendBox.w * width, h: barLegendBox.h * height },
     chart?.legend?.font?.sz || 8,
     barLegendEntries?.map((entry) => entry.value).join('|')
   );
@@ -454,20 +462,28 @@ const SheetChart = ({ chart, width, height, inset = 0 }) => {
     />
   );
 
+  const pptBasis = pptLegend && pptLegend.mode === 'grid'
+    ? `calc(100% / ${pptLegend.columns})`
+    : 'auto';
   const barLegendOverlay = barLegendBox && (
     <div
       ref={legendRef}
-      className="sheet-chart__bar-legend-overlay"
+      className={pptLegend
+        ? `sheet-chart__bar-legend-overlay sheet-chart__bar-legend-overlay_ppt sheet-chart__bar-legend-overlay_${pptLegend.mode}`
+        : 'sheet-chart__bar-legend-overlay'}
       style={{
         left: barLegendBox.x * width,
         top: barLegendBox.y * height,
         width: barLegendBox.w * width,
         height: barLegendBox.h * height,
-        fontSize: barLegend.fontSize,
+        fontSize: pptLegend ? (legendFont?.sz || 8) : barLegend.fontSize,
         color: legendFont?.color || '#595959',
         // в строку пункты идут по своей ширине, колонками — поровну
-        '--legend-basis': barLegend.inline ? 'auto' : `calc(100% / ${barLegend.columns})`,
-        gap: barLegend.inline ? `0 ${barLegend.fontSize * 0.5}px` : 0,
+        '--legend-basis': pptLegend
+          ? pptBasis
+          : (barLegend.inline ? 'auto' : `calc(100% / ${barLegend.columns})`),
+        '--legend-indent': pptLegend?.indent ? `${pptLegend.indent}px` : undefined,
+        gap: pptLegend || !barLegend.inline ? 0 : `0 ${barLegend.fontSize * 0.5}px`,
       }}
     >
       {barLegendEntries.map((entry) => (
@@ -1152,8 +1168,18 @@ const SheetChart = ({ chart, width, height, inset = 0 }) => {
   // уходит 18 px. Если ось удалена в шаблоне (железные дороги), PowerPoint
   // раскладывает область построения сам — по HIDDEN_AXIS_PLOT, а легенда
   // с ручной раскладкой лежит поверх неё и места не занимает.
+  // С ручной рамкой области построения (ж/д на слайде) поля берутся из неё:
+  // константы HIDDEN_AXIS_PLOT откалиброваны под ж/д дашборда без рамки.
+  const manualHiddenPlot = horizontal && chart.axis?.valVisible === false && chart.plot;
   const hiddenAxisPlot = horizontal && chart.axis?.valVisible === false
-    ? HIDDEN_AXIS_PLOT
+    ? (manualHiddenPlot
+      ? {
+        top: chart.plot.y * height,
+        bottom: (1 - chart.plot.y - chart.plot.h) * height,
+        left: chart.plot.x * width,
+        right: (1 - chart.plot.x - chart.plot.w) * width,
+      }
+      : HIDDEN_AXIS_PLOT)
     : null;
   const valueAxisInset = 18;
   // с рамкой области построения легенда-оверлей места не занимает:
@@ -1185,7 +1211,11 @@ const SheetChart = ({ chart, width, height, inset = 0 }) => {
         ? {
           top: hiddenAxisPlot.top,
           bottom: hiddenAxisPlot.bottom,
-          left: hiddenAxisPlot.left - (chart.axis?.catVisible === false ? 4 : 0),
+          // при ручной рамке слева уже стоит скрытая ось категорий шириной
+          // в отступ рамки (categoryWidth)
+          left: manualHiddenPlot
+            ? 0
+            : hiddenAxisPlot.left - (chart.axis?.catVisible === false ? 4 : 0),
           right: hiddenAxisPlot.right,
         }
         : common.margin}
@@ -1208,6 +1238,10 @@ const SheetChart = ({ chart, width, height, inset = 0 }) => {
             axisLine={axisLineProps(chart.axis?.valLine)}
             tickFormatter={format}
             height={insets ? insets.bottom : undefined}
+            // длина делений и отступ меток — как у PowerPoint, если их задал
+            // слайд; у дашборда undefined, и действуют умолчания recharts
+            tickSize={chart.valTickSize}
+            tickMargin={chart.valTickMargin}
           />
           <YAxis
             type="category"

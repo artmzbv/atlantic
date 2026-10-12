@@ -133,6 +133,37 @@
   height: 0.75em;
 }
 
+/* Легенда слайда «как в PowerPoint» (класс ставится только по legend.ppt,
+   его задаёт слайд): кегль шаблона без ужатия, строка 1,12 кегля, маркер
+   0,5 em и 2 px до текста; в строку — равные просветы, сеткой — пункт
+   с отступом до центра своей колонки, неполный ряд прижат влево. */
+.sheet-chart__bar-legend-overlay_ppt {
+  line-height: 1.12;
+}
+
+.sheet-chart__bar-legend-overlay_row {
+  justify-content: space-evenly;
+}
+
+.sheet-chart__bar-legend-overlay_grid {
+  justify-content: flex-start;
+}
+
+.sheet-chart__bar-legend-overlay_ppt .sheet-chart__bar-legend-item {
+  align-items: baseline;
+  gap: 2px;
+}
+
+.sheet-chart__bar-legend-overlay_grid .sheet-chart__bar-legend-item {
+  box-sizing: border-box;
+  padding-left: var(--legend-indent, 0px);
+}
+
+.sheet-chart__bar-legend-overlay_ppt .sheet-chart__bar-legend-item i {
+  width: 0.5em;
+  height: 0.5em;
+}
+
 /* Круговая диаграмма: легенда стоит в боксе шаблона, вертикальным списком. */
 .sheet-chart__pie-wrap {
   position: relative;

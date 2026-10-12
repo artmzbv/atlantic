@@ -1,0 +1,214 @@
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import SheetElement from '../SheetElement/SheetElement';
+import { applyContent } from '../../utils/content';
+import {
+  slideContent, slideSheet, slideSize, directionLayout, slideChart, missingBlocks, DIRECTION_SLOTS,
+} from '../../utils/slideContent';
+import {
+  ROWS, allSlideMembers, placeView, rowHeader, rowPlaces,
+} from '../../utils/slideRows';
+import './Slide.css';
+
+// Формат слайда 1280x720: отдельный макет над тем же контентом страны.
+// Дашборд ничего отсюда не читает. Слайд собирает автор в PowerPoint,
+// мы подставляем данные выбранной страны.
+//
+// Средняя колонка — ряды графиков (slideRows.js): рубрика с названием
+// направления и один широкий или два половинных блока. Блоки шаблона
+// слайда рисуются из его фигур, блоки дашборда — из листа страны,
+// вписанные в место ряда.
+//
+// Поверх блоков направлений и мест в рядах лежат кликабельные зоны.
+// menu — выпадающий список у активной зоны: он лежит в рамке слайда, а не
+// в самом слайде, поэтому не обрезается его краем и не масштабируется
+// вместе с ним. Это только веб-слой, в выгрузку он не попадает.
+const slotKey = (slot) => (slot.kind === 'dir' ? `dir-${slot.slot}` : `chart-${slot.row}-${slot.part}`);
+const sameSlot = (a, b) => Boolean(a && b) && slotKey(a) === slotKey(b);
+
+const NATIVE = allSlideMembers();
+const HEADERS = new Set(ROWS.map((row) => row.header));
+
+// Блок на месте ряда: фигуры в своей системе координат, вписанные масштабом.
+const Placed = ({ view }) => (
+  <div
+    className={`slide__chart ${view.clip ? 'slide__chart_clip' : ''}`}
+    style={{
+      left: view.x,
+      top: view.y,
+      width: view.bbox[2] * view.scale,
+      height: view.bbox[3] * view.scale,
+    }}
+  >
+    <div
+      className="slide__chart-inner"
+      style={{ width: view.bbox[2], height: view.bbox[3], transform: `scale(${view.scale})` }}
+    >
+      <div className="slide__chart-origin" style={{ left: -view.bbox[0], top: -view.bbox[1] }}>
+        {view.elements.map((element) => <SheetElement key={element.id} element={element} />)}
+      </div>
+    </div>
+  </div>
+);
+
+const Slide = ({
+  country, directions, rows, active, onSlotClick, menu,
+}) => {
+  const holderRef = useRef(null);
+  const [scale, setScale] = useState(1);
+  const { w, h } = slideSize();
+
+  useEffect(() => {
+    const holder = holderRef.current;
+    if (!holder) return undefined;
+    const fit = () => setScale(holder.clientWidth / w);
+    fit();
+    const observer = new ResizeObserver(fit);
+    observer.observe(holder);
+    return () => observer.disconnect();
+  }, [w]);
+
+  const elements = useMemo(() => {
+    const content = slideContent(country, directions);
+    const hidden = new Set(content.hidden);
+    return (slideSheet().elements || [])
+      .filter((element) => !hidden.has(element.id))
+      .map((element) => slideChart(applyContent(element, content)))
+      // Рамка направления уже обнимает свой текст. Якорь шаблона «снизу»
+      // при лишней строке (браузер перенёс иначе, чем замер) поднял бы
+      // текст на блок выше; от верха рамки строка уходит в зазор под ней.
+      .map((element) => (DIRECTION_SLOTS.includes(element.id) && element.text
+        ? { ...element, text: { ...element.text, anchor: 'flex-start' } }
+        : element));
+  }, [country, directions]);
+
+  // блоки шаблона и рубрики рядов рисуют ряды, остальное — как есть
+  const base = useMemo(
+    () => elements.filter((element) => !NATIVE.has(element.id) && !HEADERS.has(element.id)),
+    [elements]
+  );
+
+  const missing = useMemo(() => missingBlocks(country), [country]);
+  const rowViews = useMemo(() => {
+    const sheetCache = new Map();
+    return (rows || []).map((row) => ({
+      row,
+      header: rowHeader(row),
+      places: rowPlaces(row).map((place) => ({
+        place,
+        view: place.key
+          ? placeView({
+            place, row, slideElements: elements, country, sheetCache, missing,
+          })
+          : null,
+      })),
+    }));
+  }, [rows, elements, country, missing]);
+
+  // зоны клика направлений — по фактическим рамкам и месту под следующее
+  const directionSlots = useMemo(() => {
+    const column = directionLayout(directions);
+    return [...column.blocks.map((block) => block.box), column.next].filter(Boolean);
+  }, [directions]);
+  const filled = (directions || []).length;
+
+  const anchor = (() => {
+    if (!menu || !active) return null;
+    if (active.kind === 'dir') return directionSlots[active.slot] || null;
+    const view = rowViews.find((item) => item.row.index === active.row);
+    const spot = view && view.places.find((item) => item.place.part === active.part);
+    return spot ? spot.place.box : null;
+  })();
+
+  const slotButton = (slot, box, label, empty, plus) => {
+    const [x, y, width, height] = box;
+    const open = sameSlot(active, slot);
+    const classes = [
+      'slide__slot',
+      slot.kind === 'chart' ? 'slide__slot_chart' : '',
+      empty ? 'slide__slot_empty' : '',
+      open ? 'slide__slot_active' : '',
+    ].filter(Boolean).join(' ');
+    return (
+      <button
+        key={slotKey(slot)}
+        type="button"
+        data-slot={slotKey(slot)}
+        className={classes}
+        style={{ left: x, top: y, width, height }}
+        aria-label={label}
+        aria-haspopup="dialog"
+        aria-expanded={open}
+        // второй клик двойного клика не закрывает только что
+        // открытый список и не уводит фокус из его поиска
+        onMouseDown={(event) => {
+          if (event.detail > 1 && open) event.preventDefault();
+        }}
+        onClick={(event) => {
+          if (event.detail > 1) return;
+          onSlotClick(slot);
+        }}
+      >
+        {empty && <span className="slide__slot-plus">{plus}</span>}
+      </button>
+    );
+  };
+
+  return (
+    <div className="slide-frame">
+      <div className="slide" ref={holderRef} style={{ height: h * scale }}>
+        <div
+          className="slide__page"
+          style={{ width: w, height: h, transform: `scale(${scale})`, background: slideSheet().bg || '#FFFFFF' }}
+        >
+          {base.map((element) => (
+            <SheetElement key={element.id} element={element} />
+          ))}
+
+          {rowViews.map(({ row, header, places }) => (
+            <React.Fragment key={`row-${row.index}`}>
+              {header && <SheetElement element={header} />}
+              {places.map(({ place, view }) => (view
+                ? <Placed key={`place-${row.index}-${place.part}`} view={view} />
+                : null))}
+            </React.Fragment>
+          ))}
+
+          {onSlotClick && rowViews.map(({ row, places }) => places.map(({ place, view }) => slotButton(
+            { kind: 'chart', row: row.index, part: place.part },
+            place.box,
+            view ? 'Сменить график' : 'Добавить график',
+            // место с графиком, которому нечего показать, — тоже пустое
+            !view,
+            '+ Добавить график',
+          )))}
+
+          {onSlotClick && directionSlots.map((box, index) => (
+            // пустых мест показываем одно — следующее за последним выбранным
+            index > filled ? null : slotButton(
+              { kind: 'dir', slot: index },
+              box,
+              index === filled ? 'Добавить направление' : 'Сменить направление',
+              index === filled,
+              '+ Добавить направление',
+            )
+          ))}
+        </div>
+      </div>
+      {anchor && (
+        <div
+          className="slide__menu-anchor"
+          style={{
+            left: anchor[0] * scale,
+            top: anchor[1] * scale,
+            width: anchor[2] * scale,
+            height: anchor[3] * scale,
+          }}
+        >
+          {menu}
+        </div>
+      )}
+    </div>
+  );
+};
+
+export default Slide;

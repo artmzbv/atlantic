@@ -1,0 +1,635 @@
+/* Шрифт Aptos из шаблона слайда в Windows не установлен (он живёт
+   в облачном кэше Office), и браузер подставлял Times с засечками.
+   Подменяем его на Arial: ширины близки («действующих ж/д» 86,5 px
+   против 85,5 у PowerPoint). На дашборде Aptos не встречается. */
+@font-face {
+  font-family: 'Aptos';
+  font-style: normal;
+  font-weight: 400;
+  src: local('Aptos'), local('Arial'), local('ArialMT');
+}
+
+@font-face {
+  font-family: 'Aptos';
+  font-style: normal;
+  font-weight: 700;
+  src: local('Aptos Bold'), local('Arial Bold'), local('Arial-BoldMT');
+}
+
+@font-face {
+  font-family: 'Aptos';
+  font-style: italic;
+  font-weight: 400;
+  src: local('Aptos Italic'), local('Arial Italic'), local('Arial-ItalicMT');
+}
+
+@font-face {
+  font-family: 'Aptos';
+  font-style: italic;
+  font-weight: 700;
+  src: local('Aptos Bold Italic'), local('Arial Bold Italic'), local('Arial-BoldItalicMT');
+}
+
+/* Рамка слайда: внутри сам слайд и слой выпадающего списка — список
+   не обрезается краем слайда. */
+.slide-frame {
+  position: relative;
+}
+
+.slide {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+}
+
+.slide__page {
+  position: relative;
+  transform-origin: 0 0;
+}
+
+/* Панель выбора блоков: слева список, справа слайд. */
+.slide-picker {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+
+.slide-picker__list {
+  flex: 0 0 260px;
+  max-height: 70vh;
+  overflow: auto;
+  padding: 12px;
+  border: 1px solid var(--color-line, #d9dee5);
+  border-radius: 6px;
+  background: var(--color-surface, #fff);
+}
+
+.slide-picker__item {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  padding: 4px 0;
+  font-size: 13px;
+  line-height: 1.3;
+  cursor: pointer;
+}
+
+.slide-picker__sheet {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.slide-picker__hint {
+  margin: 0 0 8px;
+  color: var(--color-ink-muted, #5a6472);
+  font-size: 12px;
+}
+
+.slide-picker__hint_gap {
+  margin-top: 14px;
+}
+
+/* Кликабельные зоны поверх блоков направлений — только в вебе. */
+.slide__slot {
+  position: absolute;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 4px;
+  background: transparent;
+  cursor: pointer;
+  transition: border-color .12s, background-color .12s;
+}
+
+.slide__slot:hover {
+  border-color: rgba(255, 255, 255, .55);
+  background: rgba(255, 255, 255, .06);
+}
+
+.slide__slot_empty {
+  border: 2px dashed rgba(255, 255, 255, .45);
+}
+
+.slide__slot-plus {
+  color: rgba(255, 255, 255, .85);
+  font: 600 18px/1.2 Arial, sans-serif;
+}
+
+/* Блок, под который у страны нет данных: в списке есть, но выключен. */
+.slide-picker__item_missing {
+  color: var(--color-ink-muted, #5a6472);
+  cursor: default;
+}
+
+/* Пометка у блока: например, что данных под него нет. */
+.slide-picker__note {
+  display: block;
+  font-size: 11px;
+  color: #b4522f;
+}
+
+/* Открытый блок подсвечен и у пустого места «+»: правило стоит после
+   .slide__slot_empty, иначе его сокращённое border затирает цвет. */
+.slide__slot_active,
+.slide__slot_active:hover {
+  border-color: #f2c14e;
+  background: rgba(242, 193, 78, .1);
+}
+
+/* Выпадающий список направлений у блока слайда. Якорь повторяет рамку
+   блока в экранных пикселях; место и высоту списка считает
+   DirectionMenu (left/top/height в style). */
+.slide__menu-anchor {
+  position: absolute;
+  z-index: 30;
+  pointer-events: none;
+}
+
+.direction-menu {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  width: 600px;
+  overflow: hidden;
+  border: 1px solid rgba(27, 42, 59, .12);
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 16px 40px rgba(15, 30, 50, .18), 0 2px 6px rgba(15, 30, 50, .08);
+  color: var(--color-ink, #1b2a3b);
+  pointer-events: auto;
+  animation: direction-menu-in-down .18s cubic-bezier(.2, .8, .2, 1) both;
+  transform-origin: top right;
+}
+
+.direction-menu_above {
+  animation-name: direction-menu-in-up;
+  transform-origin: bottom right;
+}
+
+.direction-menu_side {
+  animation-name: direction-menu-in-side;
+  transform-origin: center right;
+}
+
+.direction-menu.direction-menu_leaving {
+  animation: direction-menu-out .14s ease-in both;
+}
+
+.direction-menu__head {
+  display: flex;
+  flex: none;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+  padding: 10px 12px 0;
+}
+
+.direction-menu__slot {
+  flex: none;
+  color: #5a6372;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+}
+
+.direction-menu__current {
+  overflow: hidden;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.direction-menu__search {
+  position: relative;
+  flex: none;
+  margin: 8px 10px;
+}
+
+.direction-menu__search input {
+  box-sizing: border-box;
+  width: 100%;
+  height: 34px;
+  padding: 0 30px 0 32px;
+  border: 1px solid var(--color-line, #d9dee5);
+  border-radius: 8px;
+  outline: none;
+  background: #f5f7fa;
+  color: inherit;
+  font: inherit;
+  font-size: 13px;
+  transition: border-color .15s, background-color .15s, box-shadow .15s;
+}
+
+.direction-menu__search input:focus {
+  border-color: #1f3864;
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(31, 56, 100, .12);
+}
+
+.direction-menu__loupe {
+  position: absolute;
+  top: 50%;
+  left: 10px;
+  width: 14px;
+  height: 14px;
+  color: #5a6372;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.direction-menu__clear {
+  position: absolute;
+  top: 50%;
+  right: 6px;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #5a6372;
+  font-size: 16px;
+  line-height: 22px;
+  transform: translateY(-50%);
+  cursor: pointer;
+}
+
+.direction-menu__clear:hover {
+  background: #eef1f5;
+  color: var(--color-ink, #1b2a3b);
+}
+
+/* Две колонки: направления и подпункты выбранного. */
+.direction-menu__body {
+  display: flex;
+  flex: 1 1 auto;
+  min-height: 0;
+  border-top: 1px solid #edf0f4;
+}
+
+.direction-menu__groups,
+.direction-menu__items,
+.direction-menu__results {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/* тонкая полоса прокрутки без стрелок (в Chrome на Windows scrollbar-width
+   оставляет кнопки, поэтому — через ::-webkit-scrollbar) */
+.direction-menu ::-webkit-scrollbar {
+  width: 8px;
+}
+
+.direction-menu ::-webkit-scrollbar-thumb {
+  border: 2px solid transparent;
+  border-radius: 4px;
+  background: #c9d0da padding-box;
+}
+
+.direction-menu ::-webkit-scrollbar-button {
+  display: none;
+  height: 0;
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  .direction-menu__groups,
+  .direction-menu__items,
+  .direction-menu__results {
+    scrollbar-color: #c9d0da transparent;
+    scrollbar-width: thin;
+  }
+}
+
+.direction-menu__groups {
+  flex: 0 0 262px;
+  box-sizing: border-box;
+  padding: 6px;
+  border-right: 1px solid #edf0f4;
+}
+
+.direction-menu__items {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 6px;
+  background: #fafbfc;
+}
+
+.direction-menu__items-inner {
+  animation: direction-menu-pane .16s cubic-bezier(.2, .8, .2, 1) both;
+}
+
+.direction-menu__results {
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: 6px;
+  border-top: 1px solid #edf0f4;
+}
+
+.direction-menu__row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 7px 6px 7px 8px;
+  border-radius: 6px;
+  font-size: 13px;
+  line-height: 1.3;
+  cursor: pointer;
+  transition: background-color .12s;
+}
+
+.direction-menu__row:hover {
+  background: #f1f4f8;
+}
+
+.direction-menu__row.is-shown {
+  background: #e7edf6;
+}
+
+.direction-menu__row.is-active {
+  box-shadow: inset 0 0 0 1px rgba(31, 56, 100, .35);
+}
+
+.direction-menu__row-title {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.direction-menu__row.is-current .direction-menu__row-title {
+  font-weight: 600;
+}
+
+.direction-menu__row-meta {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  color: #5a6372;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.direction-menu__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #e0a82e;
+}
+
+.direction-menu__chevron {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  color: #a5adb8;
+  transition: color .12s, transform .15s;
+}
+
+.direction-menu__row.is-shown .direction-menu__chevron {
+  color: #1f3864;
+  transform: translateX(2px);
+}
+
+.direction-menu__label {
+  margin: 4px 8px 6px;
+  color: #5a6372;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+}
+
+.direction-menu__item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color .12s;
+}
+
+.direction-menu__item:hover:not(.is-active) {
+  background: #f3f6fa;
+}
+
+.direction-menu__item.is-active {
+  background: #e7edf6;
+}
+
+.direction-menu__item.is-current {
+  background: rgba(31, 56, 100, .08);
+}
+
+.direction-menu__item.is-current.is-active {
+  background: rgba(31, 56, 100, .14);
+}
+
+.direction-menu__item.is-locked {
+  opacity: .5;
+  cursor: default;
+}
+
+.direction-menu__item.is-locked:hover {
+  background: transparent;
+}
+
+.direction-menu__item-group {
+  color: #5a6372;
+  font-size: 11px;
+  letter-spacing: .02em;
+}
+
+.direction-menu__item-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.direction-menu__item-title {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.direction-menu mark {
+  border-radius: 2px;
+  background: #fbefd2;
+  color: inherit;
+}
+
+.direction-menu__check {
+  flex: none;
+  width: 15px;
+  height: 15px;
+  color: #1f3864;
+}
+
+.direction-menu__badge {
+  flex: none;
+  padding: 1px 7px;
+  border-radius: 10px;
+  background: #fbefd2;
+  color: #7a5a12;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.direction-menu__item-details {
+  display: -webkit-box;
+  overflow: hidden;
+  color: #545d6c;
+  font-size: 12px;
+  line-height: 1.35;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.direction-menu__empty {
+  margin: 16px 8px;
+  color: #5a6372;
+  font-size: 13px;
+  text-align: center;
+}
+
+.direction-menu__foot {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 10px;
+  border-top: 1px solid #edf0f4;
+}
+
+.direction-menu__remove {
+  padding: 5px 8px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #b4522f;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background-color .12s;
+}
+
+.direction-menu__remove:hover:not([aria-disabled]) {
+  background: rgba(180, 82, 47, .08);
+}
+
+.direction-menu__remove[aria-disabled] {
+  color: #8c95a3;
+  cursor: default;
+}
+
+.direction-menu__note {
+  color: #5a6372;
+  font-size: 12px;
+}
+
+@keyframes direction-menu-in-down {
+  from { opacity: 0; transform: translateY(-6px) scale(.98); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes direction-menu-in-up {
+  from { opacity: 0; transform: translateY(6px) scale(.98); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes direction-menu-in-side {
+  from { opacity: 0; transform: translateX(6px) scale(.98); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes direction-menu-out {
+  from { opacity: 1; transform: none; }
+  to { opacity: 0; transform: scale(.98); }
+}
+
+@keyframes direction-menu-pane {
+  from { opacity: .8; transform: translateX(3px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .direction-menu,
+  .direction-menu__items-inner {
+    animation-duration: 1ms !important;
+  }
+}
+
+/* Ряды графиков: блок на месте ряда — фигуры в своей системе координат,
+   вписанные масштабом (slideRows.js). Блоки дашборда обрезаются по своей
+   рамке: в неё могут заходить края соседних блоков листа. */
+.slide__chart {
+  position: absolute;
+}
+
+/* Блоки дашборда режутся по бокам (в рамку заходят края соседних
+   блоков листа), а снизу — с запасом: текст альтернатив бывает выше
+   своей рамки на строку. */
+.slide__chart_clip {
+  clip-path: inset(-2px -1px -18px -1px);
+}
+
+.slide__chart-inner {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: 0 0;
+}
+
+.slide__chart-origin {
+  position: absolute;
+}
+
+/* Зоны клика по местам рядов — на белом фоне слайда, поэтому тёмные. */
+.slide__slot_chart:hover {
+  border-color: rgba(31, 56, 100, .35);
+  background: rgba(31, 56, 100, .04);
+}
+
+.slide__slot_chart.slide__slot_empty {
+  border: 2px dashed rgba(31, 56, 100, .28);
+}
+
+.slide__slot_chart .slide__slot-plus {
+  color: #1f3864;
+  font-size: 15px;
+}
+
+.slide__slot_chart.slide__slot_active,
+.slide__slot_chart.slide__slot_active:hover {
+  border-color: #f2c14e;
+  background: rgba(242, 193, 78, .1);
+}
+
+/* Сводка рядов в списке слева. */
+.slide-picker__rows {
+  margin: 0 0 8px;
+  padding-left: 18px;
+}
+
+.slide-picker__row {
+  margin: 0 0 8px;
+  font-size: 13px;
+  line-height: 1.35;
+}
+
+.slide-picker__row-title {
+  display: block;
+  font-weight: 600;
+}
+
+.slide-picker__row-charts {
+  display: block;
+  color: var(--color-ink-muted, #5a6472);
+}

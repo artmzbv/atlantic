@@ -41,7 +41,7 @@ from arial_widths import ширина_текста  # noqa: E402
 1. график «Темпы роста ВВП и прогнозы» тремя рядами:
 
     Темпы роста ВВП (факт)        2021–2025   gdp_2021_imf … gdp_2025_imf
-    Прогнозы МВФ (апр. 2026 г.)   2025–2030   gdp_2025_imf, gdp_2026_imf … gdp_2030_imf
+    Прогнозы МВФ (окт. 2026 г.)   2025–2030   gdp_2025_imf, gdp_2026_imf … gdp_2030_imf
     Прогнозы АБР (май 2026 г.)    2025–2027   gdp_2025_imf, gdp_2026_abr, gdp_2027_abr
 
 2. treemap «Структура ВВП» из 13 отраслей. Пять отраслей лежат в корне,
@@ -333,6 +333,10 @@ INVESTOR_NAMES = {
 # а название страны шаблона заменяется на своё.
 YEARS = list(range(2021, 2032))
 GDP_TEMPLATE_COUNTRY_NAME = 'Мадагаскар'
+# Выпуск прогноза МВФ в подписях рядов страны и Африки: в шаблоне
+# апрельский («апр. 2026 г.», у страны без точки), а в data.xlsx уже
+# октябрьский. Подпись правится при импорте, шаблон остаётся как есть.
+GDP_IMF_EDITION = (re.compile(r'МВФ, апр\.? 2026 г\.'), 'МВФ, окт. 2026 г.')
 
 
 SERIES = [
@@ -1780,9 +1784,15 @@ BLOCK_ALT_NO_DATA = '—нет-данных—'
 # «number» — пустым считается всё, что не число (в таблице пропуск бывает
 # текстом «нет данных»), «text» — пустая ячейка или ошибка Excel: названия
 # ресурсов — слова, и числовая проверка сочла бы их пропуском у всех.
+# «nonzero» — как «number», но пусто и при нуле: потери в электросетях
+# у 15 стран лежат нулём (с местом «1/54» и годом «0»), это пропуск.
 BLOCK_ALT_WHEN_EMPTY = {
     'metrics_18': ('made_rec_paym', 'number'),
     'metrics_20': ('median_speed_fixed_internet_ookla', 'number'),
+    # плитки «Энергетики»: доступ к э/э, перебои у компаний, потери в сетях
+    'metrics_10': ('el_access', 'nonzero'),
+    'metrics_11': ('el_firms', 'nonzero'),
+    'metrics_12': ('el_losses', 'nonzero'),
     # нет ни одного добытого ресурса — вместо «Добывающего сектора»
     # встаёт «Рыболовство»
     'top_com': ('com_1', 'text'),
@@ -1808,7 +1818,15 @@ BLOCK_ALT_VALUES = {
         ('average_speed_fixed_internet_ispreview_rank', 'rank'),
     'p2-average_speed_fixed_internet_ispreview_rank':
         ('average_speed_fixed_internet_ispreview_rank', 'rank'),
+    # запасная плитка «Энергетики»: доля населения, готовящего на
+    # загрязняющем топливе («percent» – как у плиток энергетики), и место
+    'p1-poll_fuels_hh': ('poll_fuels_hh', 'percent'),
+    'p1-poll_fuels_hh_rank': ('poll_fuels_hh_rank', 'rank'),
 }
+# Значения, которые пишутся всем странам, даже если альтернатива не встала
+# (на листе она тогда снята): долю готовящих на загрязняющем топливе
+# показывает плитка «Доля домохозяйств, готовящих на угле…» слайда.
+BLOCK_ALT_VALUES_ALWAYS = frozenset({'p1-poll_fuels_hh'})
 
 
 BLOCK_ALTERNATIVES = {
@@ -1861,6 +1879,18 @@ BLOCK_ALTERNATIVES = {
     # встаёт средняя скорость по ISPreview с местом в рейтинге
     'metrics_20': {
         BLOCK_ALT_NO_DATA: 'metrics_20_alt',
+    },
+    # три плитки «Энергетики»: у плитки без значения (нет числа или ноль)
+    # на её месте встаёт «Готовят на загрязняющем топливе». Запасная
+    # плитка одна на три — её берёт первая пустая (BLOCK_ALT_ROWS)
+    'metrics_10': {
+        BLOCK_ALT_NO_DATA: 'metrics_el_alt',
+    },
+    'metrics_11': {
+        BLOCK_ALT_NO_DATA: 'metrics_el_alt',
+    },
+    'metrics_12': {
+        BLOCK_ALT_NO_DATA: 'metrics_el_alt',
     },
     # у шести приморских стран добывающего сектора нет: Гамбия,
     # Гвинея-Бисау, Коморы, Сан-Томе и Принсипи, Сейшелы, Сомали —
@@ -1926,6 +1956,42 @@ BLOCK_ALT_LABEL_FORMATS = {
     'p2-Chart 61': '0.0',   # количество туристов в Мавританию, тыс. чел.
 }
 
+
+# Плитки, стоящие в ряд слева направо, с одной альтернативой на весь ряд.
+# Её берёт первая пустая плитка и встаёт ровно как в шаблоне. Заголовок
+# запасной плитки энергетики шире родного, поэтому плитки правее неё
+# сдвигаются на разницу ширин заголовков (иначе у Ливии и Эритреи он лёг
+# бы на потери в сетях). Сноска запасной плитки шире заголовка, но стоит
+# под строкой года соседей и в сдвиге не участвует.
+BLOCK_ALT_ROWS = (
+    ('metrics_10', 'metrics_11', 'metrics_12'),
+)
+# Подпись альтернативы → тексты листа, на которые она не ложится. Сноска
+# запасной плитки в средней плитке (Ливия, Эритрея) попадает в строку
+# «Источник: Всемирный банк, ВОЗ», которая тянется из-под первой плитки:
+# тогда сноска отодвигается вправо, до конца строки источника.
+BLOCK_ALT_NOTE_AVOID = {
+    'p1-poll_fuels_hh_comment': ('p1-TextBox 3687',),
+}
+BLOCK_ALT_NOTE_GAP = 6
+# Альтернатива → колонка её значения: без него альтернатива не встаёт —
+# пустая запасная плитка ничем не лучше родной с «—».
+BLOCK_ALT_NEEDS = {
+    'metrics_el_alt': 'poll_fuels_hh',
+}
+# Значение плитки → то, что стоит справа от него (место в рейтинге или
+# среднее по Африке). Рамки значений рассчитаны на двузначные числа, а
+# «100%» встречается: доступ к э/э у Алжира, Египта, Маврикия, Марокко,
+# Туниса, Сейшел, загрязняющее топливо у Бурунди. Число слипалось с местом
+# («100%1/54»), в запасной плитке PowerPoint переносил «%» на строку года.
+# Широкому значению рамка расширяется, место отодвигается вправо.
+TILE_VALUE_RANK = {
+    'p1-el_access': 'p1-el_rank',
+    'p1-el_firms': 'p1-el_firms_rank',
+    'p1-el_losses': 'p1-el_losses_africa',
+    'p1-poll_fuels_hh': 'p1-poll_fuels_hh_rank',
+}
+TILE_VALUE_GAP = 8
 
 # насколько альтернатива обязана не доходить до соседней фигуры
 BLOCK_ALT_GAP = 4
@@ -2094,7 +2160,8 @@ def build_block_alt(block, code):
     alternatives = BLOCK_ALT_ELEMENTS[block]
     hidden = [ident for other, elements in alternatives.items()
               if other != code for ident, _, _ in elements]
-    own, native = alternatives.get(code), BLOCK_ELEMENTS[block]
+    own = sheet_block(block, code) if code in alternatives else None
+    native = sheet_block(block)
     if not own or not native:
         return text, charts, boxes, hidden, clones
     родные = {ident for ident, _, _ in native}
@@ -2180,6 +2247,145 @@ def build_block_alt(block, code):
             box[2] = min(box[2], max(room, 1))
     hidden += [ident for ident, _, _ in native]
     return text, charts, boxes, hidden, clones
+
+
+def sheet_block(block, code=None):
+    """Фигуры блока (code=None) или его альтернативы на листе страны.
+
+    У страны со своим листом 1 плитки энергетики берутся с её слайда: там
+    они стоят иначе (у Гамбии на 275 px выше), а состав может отличаться
+    (у Гамбии в плитке потерь осталось место в рейтинге вместо среднего
+    по Африке). Остальные блоки — как раньше, по общему листу.
+    """
+    elements = BLOCK_ALT_ELEMENTS[block][code] if code else BLOCK_ELEMENTS[block]
+    if not VARIANT_ELEMENTS or not any(block in row for row in BLOCK_ALT_ROWS):
+        return elements
+    group = BLOCK_ALTERNATIVES[block][code] if code else block
+    exclude = () if code else BLOCK_ALT_GROUPS
+    return [
+        (el['id'], el['box'], el.get('kind'))
+        for el in VARIANT_ELEMENTS.values()
+        if group in (el.get('groupPath') or [])
+        and not any(name in exclude for name in el.get('groupPath') or [])
+    ]
+
+
+def alt_on_sheet(block, code):
+    """Встанет ли альтернатива на лист страны.
+
+    У страны со своим листом 1 (Гамбия) на копии слайда может не быть
+    запаркованной группы, хотя родной блок там есть: альтернатива сняла бы
+    родной блок, а сама не встала — плитка опустела бы. Тогда остаётся
+    родной блок. Если родного блока на копии нет (у Гамбии вместо
+    «Добывающего сектора» денежные переводы), выбор не меняется.
+    """
+    if not VARIANT_ELEMENTS:
+        return True
+
+    def on_sheet(elements):
+        return any(not ident.startswith('p1-') or ident in VARIANT_ELEMENTS
+                   for ident, _, _ in elements)
+
+    own = BLOCK_ALT_ELEMENTS[block].get(code) or []
+    return on_sheet(own) or not on_sheet(BLOCK_ELEMENTS[block])
+
+
+def alt_row_boxes(chosen):
+    """Рамки ряда плиток, в который встала альтернатива: плитки правее неё
+    сдвигаются на разницу ширин заголовков (BLOCK_ALT_ROWS).
+
+    chosen — блок → код альтернативы, вставшей на место."""
+    out = {}
+    for row in BLOCK_ALT_ROWS:
+        for index, block in enumerate(row):
+            code = chosen.get(block)
+            if code is None:
+                continue
+            # заголовок — верхняя фигура плитки (_block_anchor)
+            shift = (_block_anchor(sheet_block(block, code))[2]
+                     - _block_anchor(sheet_block(block))[2])
+            if shift > 0:
+                for later in row[index + 1:]:
+                    for ident, box, _ in sheet_block(later):
+                        out[ident] = [box[0] + shift, box[1], box[2], box[3]]
+            break
+    return out
+
+
+def _text_extent(ident, box):
+    """Где текст фигуры стоит на самом деле: (левый край, правый край,
+    верх, низ) первой строки по шаблонному тексту и кеглю."""
+    element = layout_element(ident) or {}
+    text = element.get('text') or {}
+    pad = text.get('pad') or [0, 0, 0, 0]
+    runs = [run for paragraph in text.get('paragraphs') or []
+            for run in paragraph.get('runs') or []]
+    if not runs:
+        return None
+    width = sum(ширина_текста(run.get('t') or '', run.get('sz') or 0,
+                              bool(run.get('b'))) for run in runs)
+    size = max(run.get('sz') or 0 for run in runs)
+    left, top = box[0] + pad[0], box[1] + pad[1]
+    return left, min(left + width, box[0] + box[2] - pad[2]), top, top + size * 1.2
+
+
+def alt_note_boxes(boxes, hidden):
+    """Подпись альтернативы не ложится на тексты листа в своей строке
+    (BLOCK_ALT_NOTE_AVOID): отодвигается вправо до их конца."""
+    out = {}
+    for note, others in BLOCK_ALT_NOTE_AVOID.items():
+        box = boxes.get(note)
+        if not box or note in hidden:
+            continue
+        mine = _text_extent(note, box)
+        if not mine:
+            continue
+        right = None
+        for other in others:
+            element = layout_element(other)
+            if not element or other in hidden:
+                continue
+            theirs = _text_extent(other, boxes.get(other) or element['box'])
+            if not theirs or theirs[2] >= mine[3] or mine[2] >= theirs[3]:
+                continue
+            if theirs[1] + BLOCK_ALT_NOTE_GAP > mine[0] and theirs[0] < mine[1]:
+                right = max(right or 0, theirs[1])
+        if right is not None:
+            shift = right + BLOCK_ALT_NOTE_GAP - mine[0]
+            out[note] = [box[0] + shift, box[1], box[2], box[3]]
+    return out
+
+
+def tile_value_boxes(text, boxes, hidden):
+    """Рамки значения и места плитки под ширину значения страны
+    (TILE_VALUE_RANK). Рамка берётся у страны (плитку могли сдвинуть или
+    поставить запасную), иначе — из макета её листа."""
+    out = {}
+    for value_id, rank_id in TILE_VALUE_RANK.items():
+        if value_id in hidden or rank_id in hidden:
+            continue
+        value_el, rank_el = layout_element(value_id), layout_element(rank_id)
+        if not (value_el and rank_el and text.get(value_id)):
+            continue
+        value_box = boxes.get(value_id) or value_el['box']
+        rank_box = boxes.get(rank_id) or rank_el['box']
+        value_text = value_el.get('text') or {}
+        first = next((run for paragraph in value_text.get('paragraphs') or []
+                      for run in paragraph.get('runs') or []), {})
+        shown = ''.join(
+            run.get('t') or '' if isinstance(run, dict) else str(run)
+            for paragraph in text[value_id] for run in paragraph
+        )
+        width = ширина_текста(shown, first.get('sz') or 0, bool(first.get('b')))
+        pad = value_text.get('pad') or [0, 0, 0, 0]
+        rank_pad = (rank_el.get('text') or {}).get('pad') or [0, 0, 0, 0]
+        room = pad[0] + width + pad[2] + 2
+        if room > value_box[2]:
+            out[value_id] = [value_box[0], value_box[1], room, value_box[3]]
+        left = value_box[0] + pad[0] + width + TILE_VALUE_GAP - rank_pad[0]
+        if left > rank_box[0]:
+            out[rank_id] = [left, rank_box[1], rank_box[2], rank_box[3]]
+    return out
 
 
 # Блоки шаблона, снятые с листа у всех стран. Сейчас список пуст: заголовок
@@ -3828,8 +4034,9 @@ def build_gdp_chart(record, country_name):
                   for year in YEARS]
         if all(value is None for value in values):
             return None  # без данных ряд не строим
+        name = names[index].replace(GDP_TEMPLATE_COUNTRY_NAME, country_name)
         series.append({
-            'name': names[index].replace(GDP_TEMPLATE_COUNTRY_NAME, country_name),
+            'name': GDP_IMF_EDITION[0].sub(GDP_IMF_EDITION[1], name),
             'values': values,
         })
 
@@ -6496,19 +6703,10 @@ def main():
         клоны = {}
         # Блоки целиком: родной или свой блок страны (у Либерии — текст вместо
         # «Туризма», у Южного Судана, Бурунди, Руанды — вместо «Железных
-        # дорог»). Следы прежних прогонов вычищаются.
+        # дорог»). Следы прежних прогонов вычищаются — сразу у всех блоков,
+        # до сборки: запасная плитка энергетики одна на три плитки, и чистка
+        # следующей плитки снимала бы её с места, куда встала предыдущая.
         for block in BLOCK_ALTERNATIVES:
-            # альтернативу может включать не страна, а пустая колонка
-            block_code = country['code']
-            empty_column, вид = BLOCK_ALT_WHEN_EMPTY.get(block, (None, None))
-            # свой блок страны важнее: у Чада и Джибути ресурсов в
-            # таблице нет, но у них есть собственная версия блока
-            if empty_column and block_code not in BLOCK_ALTERNATIVES[block]:
-                сырое = column_value(record or {}, (empty_column,))
-                пусто = (is_missing(сырое) if вид == 'text'
-                         else _number_or_none(сырое) is None)
-                if пусто or block_code in BLOCK_ALT_FORCED.get(block, ()):
-                    block_code = BLOCK_ALT_NO_DATA
             # следы прошлых прогонов — и у альтернатив, и у родного блока:
             # состав блока в шаблоне меняется, и рамка, сдвинутая прежней
             # версией, иначе остаётся в файле страны навсегда
@@ -6520,10 +6718,42 @@ def main():
             # у родного блока вычищаются только рамки: тексты и диаграммы
             # ему заново кладут сборщики, а вот рамка, сдвинутая прежней
             # версией блока, иначе остаётся в файле страны навсегда
-            for ident, _, _ in BLOCK_ELEMENTS[block]:
+            for ident, _, _ in BLOCK_ELEMENTS[block] + sheet_block(block):
                 content.setdefault('boxes', {}).pop(ident, None)
+        вставшие = {}       # блок → код альтернативы, вставшей на место
+        поставленные = set()  # фигуры вставших альтернатив
+        for block in BLOCK_ALTERNATIVES:
+            # альтернативу может включать не страна, а пустая колонка
+            block_code = country['code']
+            empty_column, вид = BLOCK_ALT_WHEN_EMPTY.get(block, (None, None))
+            # свой блок страны важнее: у Чада и Джибути ресурсов в
+            # таблице нет, но у них есть собственная версия блока
+            if empty_column and block_code not in BLOCK_ALTERNATIVES[block]:
+                сырое = column_value(record or {}, (empty_column,))
+                число = _number_or_none(сырое)
+                пусто = (is_missing(сырое) if вид == 'text'
+                         else число is None or (вид == 'nonzero' and число == 0))
+                if пусто or block_code in BLOCK_ALT_FORCED.get(block, ()):
+                    block_code = BLOCK_ALT_NO_DATA
+            # одна альтернатива — одно место: запасную плитку энергетики
+            # берёт первая пустая плитка ряда; на своём листе страны без
+            # запаркованной группы остаётся родной блок
+            группа = BLOCK_ALTERNATIVES[block].get(block_code)
+            нужно = BLOCK_ALT_NEEDS.get(группа)
+            if группа and (
+                    группа in {BLOCK_ALTERNATIVES[b][c] for b, c in вставшие.items()}
+                    or not alt_on_sheet(block, block_code)
+                    or (нужно and _number_or_none(
+                        column_value(record or {}, (нужно,))) is None)):
+                block_code = country['code']
+                группа = BLOCK_ALTERNATIVES[block].get(block_code)
             alt_text, alt_charts, alt_boxes, alt_hidden, alt_clones = \
                 build_block_alt(block, block_code)
+            if группа:
+                вставшие[block] = block_code
+                поставленные |= {
+                    ident for ident, _, _ in BLOCK_ALT_ELEMENTS[block][block_code]
+                } & set(alt_boxes)
             text.update(alt_text)
             charts.update(alt_charts)
             # тёзки родных фигур наполняются в самом конце: содержимое
@@ -6532,6 +6762,14 @@ def main():
             клоны.update(alt_clones)
             content['boxes'].update(alt_boxes)
             content['hidden'] = sorted(set(content['hidden']) | set(alt_hidden))
+        # Вставшую альтернативу соседние блоки не снимают: у трёх плиток
+        # энергетики она общая, и две другие плитки считают её чужой.
+        content['hidden'] = sorted(set(content['hidden']) - поставленные)
+        # плитки правее запасной сдвигаются на разницу ширин заголовков,
+        # её сноска не ложится на строку источника
+        content['boxes'].update(alt_row_boxes(вставшие))
+        content['boxes'].update(alt_note_boxes(
+            content['boxes'], set(content['hidden'])))
 
         # Одиночные подписи со своим вариантом у страны (источник метрик
         # шапки у Южного Судана): дублёр встаёт на место родной фигуры
@@ -6753,17 +6991,29 @@ def main():
         # бенчмарка родной плитки, поэтому значение кладём после копирования
         # тёзок — иначе в плитку попадал бы бенчмарк «36%»
         for ident, (column, вид) in BLOCK_ALT_VALUES.items():
-            if ident not in text:
+            if ident not in text and ident not in BLOCK_ALT_VALUES_ALWAYS:
                 continue
             значение = column_value(record or {}, (column,))
             if is_missing(значение):
                 text[ident] = [['']]
             elif вид == 'rank':
-                text[ident] = [split_rank_runs(значение, runs.get(ident, 1))]
+                # место бывает текстом («нет данных») — тогда пусто, а не
+                # падение всего импорта
+                text[ident] = [['']] if _number_or_none(значение) is None \
+                    else [split_rank_runs(значение, runs.get(ident, 1))]
+            elif вид == 'percent':
+                число = _number_or_none(значение)
+                text[ident] = [['—']] if число is None else [split_runs(
+                    format_header_value(число, PERCENT, '%'),
+                    runs.get(ident, 1),
+                )]
             else:
                 text[ident] = [[format_header_value(
                     float(значение), ((0, 0),)
                 )]]
+        # широкое значение («100%») не слипается с местом в рейтинге
+        content.setdefault('boxes', {}).update(tile_value_boxes(
+            text, content['boxes'], set(content.get('hidden') or [])))
 
         # На Windows файл иногда кратковременно недоступен для записи.
         # Повторяем только открытие, не прерывая импорт остальных стран.

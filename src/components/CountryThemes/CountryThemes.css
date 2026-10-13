@@ -1,0 +1,303 @@
+/* «Темы стран»: кнопка стоит поверх скрытых на слайде «Лист 1–3»
+   (header__sheets), шапка от неё не меняется. */
+.country-themes {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 30;
+}
+
+.country-themes .header__page {
+  white-space: nowrap;
+}
+
+/* Мостик между кнопкой и таблицей: мышь проходит зазор, не закрывая её. */
+.country-themes__pop {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  padding-top: 8px;
+}
+
+.country-themes__card {
+  display: flex;
+  flex-direction: column;
+  width: min(920px, calc(100vw - 48px));
+  max-height: min(72vh, 760px);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  box-shadow: 0 18px 48px rgba(27, 42, 59, .2);
+  animation: country-themes-in 140ms ease-out;
+}
+
+.country-themes__head {
+  display: flex;
+  gap: var(--gap-s);
+  align-items: baseline;
+  padding: 12px 12px 10px 16px;
+  border-bottom: 1px solid var(--color-line);
+}
+
+.country-themes__title {
+  font-size: var(--font-size-m);
+  font-weight: 600;
+}
+
+.country-themes__count {
+  flex: 1 1 auto;
+  color: var(--color-ink-muted);
+  font-size: var(--font-size-xs);
+}
+
+.country-themes__scroll {
+  min-height: 0;
+  overflow: auto;
+}
+
+.country-themes__table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 13px;
+  line-height: 1.3;
+}
+
+.country-themes__table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--color-line);
+  background: var(--color-bg);
+  color: var(--color-ink-muted);
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+  text-align: left;
+}
+
+.country-themes__table thead th:first-child {
+  width: 170px;
+}
+
+.country-themes__table tbody th,
+.country-themes__table td {
+  padding: 3px 4px;
+  border-bottom: 1px solid var(--color-line);
+  vertical-align: top;
+  text-align: left;
+}
+
+.country-themes__row:hover th,
+.country-themes__row:hover td {
+  background: #F9FAFB;
+}
+
+.country-themes__row_current th,
+.country-themes__row_current td,
+.country-themes__row_current:hover th,
+.country-themes__row_current:hover td {
+  background: #EEF3F8;
+}
+
+.country-themes__country {
+  display: flex;
+  align-items: flex-start;
+  width: 100%;
+  height: 100%;
+  padding: 6px 6px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--color-ink);
+  font: inherit;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+
+.country-themes__country:hover,
+.country-themes__country:focus-visible {
+  text-decoration: underline;
+}
+
+/* Тема в ячейке — «чип»: щелчок по нему открывает список выбора,
+   крестик справа убирает тему. Пустая ячейка — «+ Тема». */
+.country-themes__cell {
+  width: 30%;
+  /* высота 1px даёт содержимому растянуться на всю ячейку (height: 100%) —
+     чип и «+ Тема» ловят щелчок по всей ячейке, а не по строчке текста */
+  height: 1px;
+}
+
+.country-themes__table tbody th {
+  height: 1px;
+}
+
+.country-themes__chip {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  height: 100%;
+  min-height: 38px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  transition: background-color 120ms ease, border-color 120ms ease;
+}
+
+.country-themes__chip:hover,
+.country-themes__chip:focus-within,
+.country-themes__chip.is-open {
+  border-color: var(--color-line);
+  background: var(--color-surface);
+}
+
+.country-themes__chip.is-open {
+  border-color: var(--color-ink);
+  box-shadow: 0 0 0 3px rgba(27, 42, 59, .08);
+}
+
+.country-themes__open {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  justify-content: flex-start;
+  min-width: 0;
+  padding: 5px 4px 5px 8px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--color-ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.country-themes__open:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: -2px;
+}
+
+.country-themes__theme {
+  display: block;
+}
+
+.country-themes__group {
+  display: block;
+  margin-top: 1px;
+  color: var(--color-ink-muted);
+  font-size: 11px;
+}
+
+.country-themes__remove {
+  flex: 0 0 auto;
+  align-self: flex-start;
+  width: 24px;
+  height: 24px;
+  margin: 4px 4px 0 0;
+  padding: 4px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--color-ink-muted);
+  cursor: pointer;
+  /* крестик виден всегда — бледно, чтобы не шуметь; у темы под мышью ярче */
+  opacity: .35;
+  transition: opacity 120ms ease, background-color 120ms ease, color 120ms ease;
+}
+
+.country-themes__remove svg {
+  display: block;
+  width: 16px;
+  height: 16px;
+}
+
+.country-themes__chip:hover .country-themes__remove,
+.country-themes__chip:focus-within .country-themes__remove {
+  opacity: 1;
+}
+
+.country-themes__remove:hover,
+.country-themes__remove:focus-visible {
+  background: var(--color-accent-soft);
+  color: var(--color-accent);
+  outline: none;
+}
+
+.country-themes__add {
+  display: flex;
+  align-items: flex-start;
+  width: 100%;
+  height: 100%;
+  min-height: 38px;
+  padding: 6px 10px;
+  border: 1px dashed var(--color-line);
+  color: var(--color-ink-muted);
+  font-size: var(--font-size-xs);
+  transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
+}
+
+.country-themes__add:hover,
+.country-themes__add:focus-visible,
+.country-themes__add.is-open {
+  border-color: var(--color-ink-muted);
+  background: var(--color-surface);
+  color: var(--color-ink);
+}
+
+.country-themes__row_suggested .country-themes__theme,
+.country-themes__row_suggested .country-themes__group {
+  opacity: .55;
+}
+
+/* Убрали тему — в шапке таблицы «Отменить» на несколько секунд. */
+.country-themes__undo {
+  flex: 1 1 auto;
+  display: inline-flex;
+  gap: var(--gap-s);
+  align-items: baseline;
+  color: var(--color-ink);
+  font-size: var(--font-size-xs);
+  animation: country-themes-in 140ms ease-out;
+}
+
+.country-themes__undo-button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-accent);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.country-themes__undo-button:hover,
+.country-themes__undo-button:focus-visible {
+  text-decoration: underline;
+}
+
+/* Список выбора живёт поверх страницы, на месте ячейки. Сама рамка
+   места мышь не ловит: иначе ячейка под ней «теряла» наведение, и
+   таблица закрывалась вместе со списком. */
+.country-themes__anchor {
+  position: fixed;
+  z-index: 60;
+  pointer-events: none;
+}
+
+.country-themes__anchor > .direction-menu {
+  pointer-events: auto;
+}
+
+@keyframes country-themes-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .country-themes__card {
+    animation: none;
+  }
+}

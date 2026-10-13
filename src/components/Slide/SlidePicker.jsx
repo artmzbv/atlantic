@@ -6,17 +6,17 @@ import DirectionMenu from './DirectionMenu';
 import ChartMenu from './ChartMenu';
 import { missingBlocks } from '../../utils/slideContent';
 import {
-  chartItem, missingCharts, resolveRows, withChoice, withoutPart,
+  missingCharts, resolveRows, withChoice, withoutPart,
 } from '../../utils/slideRows';
 import {
-  readCharts, readDirections, writeCharts, writeDirections,
+  CHOICE_EVENT, readCharts, readDirections, writeCharts, writeDirections,
 } from '../../utils/slideChoice';
 import { readRoute, showRoute } from '../../utils/route';
 import { useSheet } from '../../contexts/SheetContext';
 
-// Экран формата слайда: слева сводка рядов, справа сам слайд. Направления
-// выбираются кликом по блоку правой колонки, графики — кликом по месту
-// в ряду: у блока выпадает список. Ряды идут за первыми тремя
+// Экран формата слайда — сам слайд на всю ширину. Направления выбираются
+// кликом по блоку правой колонки, графики — кликом по месту в ряду: у блока
+// выпадает список. Темы всех стран — в таблице «Темы стран» в шапке. Ряды идут за первыми тремя
 // направлениями, их графики по умолчанию — из привязки к направлению.
 // Выбор живёт в браузере (slideChoice.js), в адресе — только экран
 // и страна (route.js).
@@ -46,11 +46,28 @@ const SlidePicker = () => {
   const [active, setActive] = useState(null);
   const menuRef = useRef(null);
 
+  // Выбор страны читается при смене страны. Запись выбора в файл проекта
+  // пересобирает модули на лету, и React перезапускает эффекты — без
+  // проверки открытый в этот момент список закрывался бы.
+  const shownCode = useRef(null);
   useEffect(() => {
+    if (shownCode.current === country.code) return;
+    shownCode.current = country.code;
     const list = readDirections(country.code);
     setDirections(list);
     setCharts(readCharts(country.code));
     setActive(null);
+  }, [country.code]);
+
+  // темы страны поменяли в таблице «Темы стран» в шапке
+  useEffect(() => {
+    const onChoice = (event) => {
+      if (event.detail && event.detail.code !== country.code) return;
+      setDirections(readDirections(country.code));
+      setCharts(readCharts(country.code));
+    };
+    window.addEventListener(CHOICE_EVENT, onChoice);
+    return () => window.removeEventListener(CHOICE_EVENT, onChoice);
   }, [country.code]);
 
   // страна отдаётся слайду вместе с правками листа: контент один и тот же
@@ -157,19 +174,36 @@ const SlidePicker = () => {
 
   // Повторный клик по тому же месту закрывает список плавно, клик по
   // другому — сначала доигрывает исчезновение, потом открывает новый.
-  // Пока список исчезает, клики не принимаются: иначе отложенный выбор
-  // потерялся бы вместе со старым списком.
+  // Клик, пока список исчезает, запоминается и открывается, когда старый
+  // список уйдёт: отложенный выбор в нём не теряется, а клик не пропадает.
+  const queued = useRef(null);
   const clickSlot = (slot) => {
     const menu = menuRef.current;
-    if (menu && menu.isLeaving()) return;
+    if (menu && menu.isLeaving()) {
+      queued.current = slot;
+      return;
+    }
+    queued.current = null;
     if (!active || !menu) {
       setActive(slot);
     } else if (slotKey(slot) === slotKey(active)) {
       menu.close();
     } else {
-      menu.switchTo(() => setActive(slot));
+      menu.switchTo(() => {
+        const next = queued.current || slot;
+        queued.current = null;
+        setActive(next);
+      });
     }
   };
+
+  // запомненный клик: место могло исчезнуть после выбора — тогда без списка
+  useEffect(() => {
+    const slot = queued.current;
+    if (active || !slot) return;
+    queued.current = null;
+    if (document.querySelector(`[data-slot="${slotKey(slot)}"]`)) setActive(slot);
+  }, [active]);
 
   let menu = null;
   if (active && active.kind === 'dir') {
@@ -203,23 +237,6 @@ const SlidePicker = () => {
 
   return (
     <div className="slide-picker">
-      <div className="slide-picker__list">
-        <p className="slide-picker__hint">Слайд страны «{country.name}»</p>
-        <ol className="slide-picker__rows">
-          {rows.map((row) => (
-            <li key={row.title} className="slide-picker__row">
-              <span className="slide-picker__row-title">{row.category}</span>
-              <span className="slide-picker__row-charts">
-                {row.keys.some(Boolean)
-                  ? row.keys.filter(Boolean).map((key) => chartItem(key).title).join(' · ')
-                  : 'пусто'}
-                {row.custom && <span className="slide-picker__note">изменено вручную</span>}
-              </span>
-            </li>
-          ))}
-        </ol>
-      </div>
-
       <div className="slide-picker__sheet">
         <Slide
           country={source}

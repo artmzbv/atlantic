@@ -1054,12 +1054,15 @@ const upsertLabelFormat = (labels, index, formatCode) => {
   });
 };
 
-const setLabelFormat = (labels, formatCode) => {
+const setLabelFormat = (labels, formatCode, fromCountry = false) => {
   if (!formatCode) return;
-  // Явный формат подписей из шаблона не перебивается: у бублика инвесторов
-  // ряд хранит доли с форматом 0.00%, а подписи нарочно округлены до 0%.
+  // Явный формат подписей из шаблона не перебивается форматом ряда или
+  // оси: у бублика инвесторов ряд хранит доли с форматом 0.00%, а подписи
+  // нарочно округлены до 0%. Формат, заданный страной (labelNumFmt), —
+  // главнее шаблона, как и в вебе: иначе у переработки рыбы вместо «137»
+  // стояло «136,5», а у мелких долей добычи — «0,0%».
   const existing = child(labels, NS.c, 'numFmt');
-  if (existing && existing.getAttribute('sourceLinked') === '0') return;
+  if (!fromCountry && existing && existing.getAttribute('sourceLinked') === '0') return;
   let numFmt = child(labels, NS.c, 'numFmt');
   if (!numFmt) {
     numFmt = labels.ownerDocument.createElementNS(NS.c, 'c:numFmt');
@@ -1105,10 +1108,10 @@ const unitCommas = (doc, ser) => {
 };
 
 // Запятые-деление стоят сразу за последним знаком цифры (0, #, ?), дальше
-// может идти подпись: '#,##0," тыс."'.
+// может идти подпись: '#,##0," тыс."', в кавычках — с любыми знаками.
 const withoutUnit = (formatCode, commas) => (!commas || !formatCode ? formatCode
   : formatCode.split(';').map((section) => {
-    const match = section.match(/^(.*[0#?])(,+)([^0#?]*)$/);
+    const match = section.match(/^(.*[0#?])(,+)((?:"[^"]*"|[^0#?"])*)$/);
     if (!match) return section;
     const [, head, tail, rest] = match;
     return `${head}${tail.slice(0, Math.max(0, tail.length - commas))}${rest}`;
@@ -1165,7 +1168,8 @@ const syncDataLabels = (doc, seriesNodes, data) => {
       // формат подписей страна может задать сама: у мелких долей шаблонные
       // десятые давали бы «0,0%» на каждой полосе
       withoutUnit(data.labelNumFmt
-        || (seriesFormat && seriesFormat !== 'General' ? seriesFormat : axisFormat), commas)
+        || (seriesFormat && seriesFormat !== 'General' ? seriesFormat : axisFormat), commas),
+      Boolean(data.labelNumFmt)
     );
 
     // Одинаковые значения гасятся только у линий: там подписи стоят в одной

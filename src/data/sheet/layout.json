@@ -2854,8 +2854,8 @@
      "box": [
       436.69,
       1344.16,
-      142.24,
-      21.0
+      188.64,
+      19.39
      ],
      "kind": "text",
      "geom": "rect",
@@ -2865,7 +2865,7 @@
         "align": "left",
         "runs": [
          {
-          "t": "Источник: Всемирный банк",
+          "t": "Источник: Всемирный банк, ВОЗ",
           "sz": 8.0,
           "b": false,
           "i": true,
@@ -3054,8 +3054,8 @@
      "structural": true
     },
     {
-     "id": "p1-el_losses_rank",
-     "name": "el_losses_rank",
+     "id": "p1-el_losses_africa",
+     "name": "el_losses_africa",
      "nameIndex": 1,
      "groupPath": [
       "energy",
@@ -3065,8 +3065,8 @@
      "box": [
       697.03,
       1311.92,
-      52.61,
-      25.85
+      72.63,
+      42.01
      ],
      "kind": "text",
      "geom": "rect",
@@ -3076,7 +3076,7 @@
         "align": "left",
         "runs": [
          {
-          "t": "9",
+          "t": "16%",
           "sz": 13.33,
           "b": false,
           "i": false,
@@ -3084,10 +3084,20 @@
           "color": "#4D6977",
           "font": "Arial",
           "spc": null
-         },
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       },
+       {
+        "align": "left",
+        "runs": [
          {
-          "t": "/54",
-          "sz": 13.33,
+          "t": "Среднее по Африке в 2023 г. ",
+          "sz": 6.67,
           "b": false,
           "i": false,
           "u": false,
@@ -3111,7 +3121,8 @@
        4.8
       ],
       "wrap": true
-     }
+     },
+     "structural": true
     },
     {
      "id": "p1-el_losses_year",
@@ -16464,6 +16475,291 @@
       "wrap": true
      },
      "structural": true
+    },
+    {
+     "id": "p1-poll_fuels_hh",
+     "name": "poll_fuels_hh",
+     "nameIndex": 1,
+     "groupPath": [
+      "metrics_el_alt"
+     ],
+     "group": "metrics_el_alt",
+     "box": [
+      1145.59,
+      1342.19,
+      57.64,
+      29.08
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "5",
+          "sz": 16.0,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "%",
+          "sz": 16.0,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     }
+    },
+    {
+     "id": "p1-poll_fuels_hh_year",
+     "name": "poll_fuels_hh_year",
+     "nameIndex": 1,
+     "groupPath": [
+      "metrics_el_alt"
+     ],
+     "group": "metrics_el_alt",
+     "box": [
+      1144.08,
+      1309.65,
+      145.28,
+      32.31
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Готовят на загрязняющем топливе*, ",
+          "sz": 9.33,
+          "b": true,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "% домохозяйств",
+          "sz": 9.33,
+          "b": true,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     }
+    },
+    {
+     "id": "p1-poll_fuels_hh_rank",
+     "name": "poll_fuels_hh_rank",
+     "nameIndex": 1,
+     "groupPath": [
+      "metrics_el_alt"
+     ],
+     "group": "metrics_el_alt",
+     "box": [
+      1187.46,
+      1341.63,
+      52.61,
+      25.85
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "9",
+          "sz": 13.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#4D6977",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "/54",
+          "sz": 13.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#4D6977",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     }
+    },
+    {
+     "id": "p1-poll_fuels_hh_year#2",
+     "name": "poll_fuels_hh_year",
+     "nameIndex": 2,
+     "groupPath": [
+      "metrics_el_alt"
+     ],
+     "group": "metrics_el_alt",
+     "box": [
+      1144.47,
+      1365.85,
+      55.11,
+      17.77
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "2023 ",
+          "sz": 6.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "г.",
+          "sz": 6.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     }
+    },
+    {
+     "id": "p1-poll_fuels_hh_comment",
+     "name": "poll_fuels_hh_comment",
+     "nameIndex": 1,
+     "groupPath": [
+      "metrics_el_alt"
+     ],
+     "group": "metrics_el_alt",
+     "box": [
+      1144.08,
+      1375.92,
+      162.17,
+      17.77
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "*дрова, уголь, навоз, раст. отходы, керосин",
+          "sz": 6.67,
+          "b": false,
+          "i": true,
+          "u": false,
+          "color": "#595959",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     }
     }
    ],
    "groupParents": {
@@ -94706,8 +95002,8 @@
      "box": [
       439.91,
       1068.67,
-      142.24,
-      21.0
+      157.42,
+      19.39
      ],
      "kind": "text",
      "geom": "rect",
@@ -94717,7 +95013,7 @@
         "align": "left",
         "runs": [
          {
-          "t": "Источник: Всемирный банк",
+          "t": "Источник: Всемирный банк, ВОЗ",
           "sz": 8.0,
           "b": false,
           "i": true,
@@ -100074,6 +100370,291 @@
       "wrap": true
      },
      "structural": true
+    },
+    {
+     "id": "p1-poll_fuels_hh",
+     "name": "poll_fuels_hh",
+     "nameIndex": 1,
+     "groupPath": [
+      "metrics_el_alt"
+     ],
+     "group": "metrics_el_alt",
+     "box": [
+      1145.59,
+      1035.46,
+      57.64,
+      29.08
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "5",
+          "sz": 16.0,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "%",
+          "sz": 16.0,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     }
+    },
+    {
+     "id": "p1-poll_fuels_hh_year",
+     "name": "poll_fuels_hh_year",
+     "nameIndex": 1,
+     "groupPath": [
+      "metrics_el_alt"
+     ],
+     "group": "metrics_el_alt",
+     "box": [
+      1144.08,
+      1002.91,
+      145.28,
+      32.31
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Готовят на загрязняющем топливе*, ",
+          "sz": 9.33,
+          "b": true,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "% домохозяйств",
+          "sz": 9.33,
+          "b": true,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     }
+    },
+    {
+     "id": "p1-poll_fuels_hh_rank",
+     "name": "poll_fuels_hh_rank",
+     "nameIndex": 1,
+     "groupPath": [
+      "metrics_el_alt"
+     ],
+     "group": "metrics_el_alt",
+     "box": [
+      1187.46,
+      1034.9,
+      52.61,
+      25.85
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "9",
+          "sz": 13.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#4D6977",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "/54",
+          "sz": 13.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#4D6977",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     }
+    },
+    {
+     "id": "p1-poll_fuels_hh_year#2",
+     "name": "poll_fuels_hh_year",
+     "nameIndex": 2,
+     "groupPath": [
+      "metrics_el_alt"
+     ],
+     "group": "metrics_el_alt",
+     "box": [
+      1144.47,
+      1059.11,
+      55.11,
+      17.77
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "2023 ",
+          "sz": 6.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "г.",
+          "sz": 6.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     }
+    },
+    {
+     "id": "p1-poll_fuels_hh_comment",
+     "name": "poll_fuels_hh_comment",
+     "nameIndex": 1,
+     "groupPath": [
+      "metrics_el_alt"
+     ],
+     "group": "metrics_el_alt",
+     "box": [
+      1144.08,
+      1069.19,
+      162.17,
+      17.77
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "*дрова, уголь, навоз, раст. отходы, керосин",
+          "sz": 6.67,
+          "b": false,
+          "i": true,
+          "u": false,
+          "color": "#595959",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     }
     }
    ],
    "groupParents": {

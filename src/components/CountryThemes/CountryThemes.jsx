@@ -1,0 +1,396 @@
+import React, {
+  useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState,
+} from 'react';
+import { createPortal } from 'react-dom';
+import PickerMenu from '../Slide/PickerMenu';
+import { useSheet } from '../../contexts/SheetContext';
+import { DIRECTION_MAX, directionGroups, directionOf } from '../../utils/slideContent';
+import {
+  CHOICE_EVENT, directionsOrigin, readDirections, writeDirections,
+} from '../../utils/slideChoice';
+import './CountryThemes.css';
+
+// «Темы стран»: кнопка в шапке слайда на месте «Лист 1». Наведение
+// показывает таблицу — все страны и выбранные у них темы (суб-направления
+// правой колонки слайда). Таблица открыта, пока над ней мышь или открыт
+// список выбора; уходит — когда мышь ушла, по Esc или клику мимо.
+//
+// Тема в ячейке — «чип»: щелчок открывает тот же список, что у блока
+// направления на слайде (PickerMenu: группы, поиск, «тема N» у занятых),
+// крестик убирает тему сразу, «Отменить» в шапке таблицы её возвращает.
+// Предвыбор (страну ещё не трогали, темы — из разметки её проектов)
+// показан бледнее. Щелчок по стране открывает её слайд.
+
+const OPEN_DELAY = 120;
+const CLOSE_DELAY = 280;
+const UNDO_MS = 6000;
+const SLOTS = Array.from({ length: DIRECTION_MAX }, (_, index) => index);
+
+// Новый список тем страны после выбора на месте slot: тема из соседней
+// ячейки меняется с этой местами, пустая ячейка добавляет тему в конец.
+const withTheme = (list, slot, title) => {
+  const next = [...list];
+  const from = next.indexOf(title);
+  if (slot >= next.length) {
+    if (from < 0) next.push(title);
+    return next;
+  }
+  if (from >= 0 && from !== slot) next[from] = next[slot];
+  next[slot] = title;
+  return next;
+};
+
+const CountryThemes = () => {
+  const { country, countries, setCountry } = useSheet();
+  const [open, setOpen] = useState(false);
+  const [menu, setMenu] = useState(null);       // { code, name, slot, rect }
+  const [undo, setUndo] = useState(null);       // { code, name, list, title }
+  const [version, setVersion] = useState(0);
+  const root = useRef(null);
+  const menuRef = useRef(null);
+  const hoverTimer = useRef(null);
+  const undoTimer = useRef(null);
+  const queued = useRef(null);      // ячейка, по которой щёлкнули, пока список уходил
+  const [shift, setShift] = useState(0);
+
+  const groups = useMemo(() => directionGroups().map((group) => ({
+    title: group.title,
+    items: group.items.map((item) => ({ key: item.title, title: item.title, details: item.details })),
+  })), []);
+  const sorted = useMemo(
+    () => [...countries].sort((a, b) => a.name.localeCompare(b.name, 'ru')),
+    [countries]
+  );
+  const rows = useMemo(() => (open ? sorted.map((item) => ({
+    code: item.code,
+    name: item.name,
+    list: readDirections(item.code),
+    origin: directionsOrigin(item.code),
+  })) : []),
+  // version — выбор поменяли (здесь или на слайде)
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  [open, sorted, version]);
+
+  useEffect(() => {
+    const onChoice = () => setVersion((value) => value + 1);
+    window.addEventListener(CHOICE_EVENT, onChoice);
+    return () => window.removeEventListener(CHOICE_EVENT, onChoice);
+  }, []);
+
+  useEffect(() => () => {
+    clearTimeout(hoverTimer.current);
+    clearTimeout(undoTimer.current);
+  }, []);
+
+  const closeAll = useCallback(() => {
+    clearTimeout(hoverTimer.current);
+    setMenu(null);
+    setOpen(false);
+  }, []);
+
+  // Клик мимо и Esc закрывают таблицу. Список выбора живёт поверх
+  // страницы (иначе его обрезала бы прокрутка таблицы): клик в нём —
+  // клик внутри, а Esc в нём закрывает сначала только его.
+  useEffect(() => {
+    if (!open) return undefined;
+    const onDown = (event) => {
+      const inside = (root.current && root.current.contains(event.target))
+        || (event.target.closest && event.target.closest('.direction-menu'));
+      if (!inside) closeAll();
+    };
+    const onKey = (event) => {
+      if (event.key === 'Escape' && !event.defaultPrevented && !menu) closeAll();
+    };
+    document.addEventListener('mousedown', onDown);
+    document.addEventListener('keydown', onKey);
+    return () => {
+      document.removeEventListener('mousedown', onDown);
+      document.removeEventListener('keydown', onKey);
+    };
+  }, [open, menu, closeAll]);
+
+  const later = (fn, delay) => {
+    clearTimeout(hoverTimer.current);
+    hoverTimer.current = setTimeout(fn, delay);
+  };
+  // Мышь над кнопкой, таблицей или её списком — спрашиваем у самого
+  // браузера: список живёт отдельно от таблицы, и счёт входов-выходов
+  // сбивался бы.
+  const hovered = () => Boolean(root.current && root.current.matches(':hover'))
+    || Boolean(document.querySelector('.country-themes__anchor:hover'));
+  const closeIfAway = () => later(() => {
+    if (!hovered()) setOpen(false);
+  }, CLOSE_DELAY);
+
+  const onEnter = () => later(() => setOpen(true), open ? 0 : OPEN_DELAY);
+  // пока открыт список выбора, таблица не уходит из-под него
+  const onLeave = () => {
+    if (menu) {
+      clearTimeout(hoverTimer.current);
+      return;
+    }
+    closeIfAway();
+  };
+  // Список закрылся (выбрали, убрали тему, Esc). Таблица остаётся: мышь
+  // могла стоять там, где был список, — за краем таблицы. Уйдёт она,
+  // только когда мышь по-настоящему двинется наружу (слушатель ниже).
+  const menuDone = () => {
+    clearTimeout(hoverTimer.current);
+    setMenu(null);
+  };
+  useEffect(() => {
+    if (!open || menu) return undefined;
+    const onMove = () => {
+      if (!hovered()) closeIfAway();
+    };
+    document.addEventListener('mousemove', onMove);
+    return () => document.removeEventListener('mousemove', onMove);
+    // hovered и closeIfAway берут свежие значения через ref и таймер
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open, menu]);
+
+  // щёлкнули по ячейке, пока прошлый список доигрывал исчезновение, —
+  // её список открывается сразу после
+  useEffect(() => {
+    if (menu || !queued.current) return;
+    const next = queued.current;
+    queued.current = null;
+    setMenu(next);
+  }, [menu]);
+
+  // Таблица не выходит за край окна: в узком окне сдвигается влево.
+  useLayoutEffect(() => {
+    if (!open || !root.current) return;
+    const card = root.current.querySelector('.country-themes__card');
+    if (!card) return;
+    const left = root.current.getBoundingClientRect().left;
+    const room = document.documentElement.clientWidth - 16;
+    setShift(Math.min(0, room - left - card.offsetWidth));
+  }, [open]);
+
+  const save = (code, list) => writeDirections(code, list);
+
+  const remove = (row, slot) => {
+    const title = row.list[slot];
+    save(row.code, row.list.filter((_, index) => index !== slot));
+    clearTimeout(undoTimer.current);
+    setUndo({
+      code: row.code, name: row.name, list: row.list, title,
+    });
+    undoTimer.current = setTimeout(() => setUndo(null), UNDO_MS);
+  };
+
+  const restore = () => {
+    if (!undo) return;
+    clearTimeout(undoTimer.current);
+    save(undo.code, undo.list);
+    setUndo(null);
+  };
+
+  // Повторный щелчок по той же ячейке закрывает список, по другой —
+  // список сначала доигрывает исчезновение и открывается на новом месте.
+  const openMenu = (row, slot, event) => {
+    const cell = event.currentTarget.closest('.country-themes__cell');
+    const next = {
+      code: row.code, name: row.name, slot, rect: cell.getBoundingClientRect(),
+    };
+    const current = menuRef.current;
+    if (current && current.isLeaving()) {
+      queued.current = next;
+      return;
+    }
+    if (!menu || !current) setMenu(next);
+    else if (menu.code === row.code && menu.slot === slot) current.close();
+    else current.switchTo(() => setMenu(next));
+  };
+
+  const focusCell = (code, slot) => requestAnimationFrame(() => {
+    const target = root.current
+      && root.current.querySelector(`[data-cell="${code}-${slot}"] .country-themes__open`);
+    if (target) target.focus({ preventScroll: true });
+  });
+
+  const menuRow = menu && rows.find((row) => row.code === menu.code);
+  let picker = null;
+  if (menu && menuRow) {
+    const { list } = menuRow;
+    const at = (key) => list.indexOf(key);
+    const isNew = menu.slot >= list.length;
+    picker = createPortal(
+      <div
+        className="country-themes__anchor"
+        style={{
+          left: menu.rect.left, top: menu.rect.top, width: menu.rect.width, height: menu.rect.height,
+        }}
+      >
+        <PickerMenu
+          key={`${menu.code}-${menu.slot}`}
+          ref={menuRef}
+          ids={`theme-menu-${menu.code}-${menu.slot}`}
+          slotLabel={`${menu.name} · тема ${Math.min(menu.slot, list.length) + 1}`}
+          currentKey={isNew ? null : list[menu.slot]}
+          groups={groups}
+          usedLabel={(key) => (at(key) >= 0 && at(key) !== menu.slot ? `тема ${at(key) + 1}` : null)}
+          isLocked={(key) => isNew && at(key) >= 0}
+          lockedTitle={(key) => `Уже стоит темой ${at(key) + 1}`}
+          placeholder="Поиск: порты, ИИ, вакцины…"
+          searchLabel="Поиск темы"
+          dialogLabel={`Тема страны «${menu.name}»`}
+          groupsLabel="Направления"
+          footer={isNew ? [] : [{
+            label: 'Убрать тему',
+            onClick: () => {
+              remove(menuRow, menu.slot);
+              menuDone();
+            },
+          }]}
+          focusOwn={() => focusCell(menu.code, menu.slot)}
+          keepOpenOn=".country-themes__open"
+          onChoose={(key) => {
+            save(menu.code, withTheme(list, menu.slot, key));
+            focusCell(menu.code, Math.min(menu.slot, list.length));
+            menuDone();
+          }}
+          onClose={(restoreFocus) => {
+            if (restoreFocus) focusCell(menu.code, menu.slot);
+            menuDone();
+          }}
+        />
+      </div>,
+      document.body
+    );
+  }
+
+  const chosen = rows.filter((row) => row.origin === 'chosen').length;
+
+  return (
+    <div
+      ref={root}
+      className="country-themes"
+      onMouseEnter={onEnter}
+      onMouseLeave={onLeave}
+    >
+      <button
+        type="button"
+        className={`header__page ${open ? 'header__page_active' : ''}`}
+        aria-expanded={open}
+        aria-controls="country-themes-table"
+        // щелчок только открывает: наведение могло открыть таблицу раньше
+        // щелчка, и тот бы её тут же закрыл
+        onClick={() => {
+          clearTimeout(hoverTimer.current);
+          setOpen(true);
+        }}
+      >
+        Темы стран
+      </button>
+
+      {open && (
+        <div className="country-themes__pop" style={shift ? { left: shift } : undefined}>
+          <div id="country-themes-table" className="country-themes__card" role="region" aria-label="Темы стран">
+            <div className="country-themes__head">
+              <span className="country-themes__title">Темы стран</span>
+              {undo ? (
+                <span className="country-themes__undo" role="status">
+                  {`«${undo.title}» убрана у страны «${undo.name}»`}
+                  <button type="button" className="country-themes__undo-button" onClick={restore}>Отменить</button>
+                </span>
+              ) : (
+                <span className="country-themes__count">
+                  выбрано у {chosen} из {rows.length} · бледным — предвыбор по проектам страны
+                </span>
+              )}
+            </div>
+            <div
+              className="country-themes__scroll"
+              onScroll={() => menuRef.current && menuRef.current.close()}
+            >
+              <table className="country-themes__table">
+                <thead>
+                  <tr>
+                    <th scope="col">Страна</th>
+                    {SLOTS.map((slot) => <th key={slot} scope="col">Тема {slot + 1}</th>)}
+                  </tr>
+                </thead>
+                <tbody>
+                  {rows.map((row) => (
+                    <tr
+                      key={row.code}
+                      className={[
+                        'country-themes__row',
+                        row.code === country.code ? 'country-themes__row_current' : '',
+                        row.origin === 'suggested' ? 'country-themes__row_suggested' : '',
+                      ].filter(Boolean).join(' ')}
+                    >
+                      <th scope="row">
+                        <button
+                          type="button"
+                          className="country-themes__country"
+                          onClick={() => setCountry(row.code)}
+                        >
+                          {row.name}
+                        </button>
+                      </th>
+                      {SLOTS.map((slot) => {
+                        const title = row.list[slot];
+                        const isOpen = Boolean(menu) && menu.code === row.code && menu.slot === slot;
+                        let cell = null;
+                        if (title) {
+                          cell = (
+                            <div className={`country-themes__chip ${isOpen ? 'is-open' : ''}`}>
+                              <button
+                                type="button"
+                                className="country-themes__open"
+                                aria-haspopup="dialog"
+                                aria-expanded={isOpen}
+                                onClick={(event) => openMenu(row, slot, event)}
+                              >
+                                <span className="country-themes__theme">{title}</span>
+                                <span className="country-themes__group">{directionOf(title)}</span>
+                              </button>
+                              <button
+                                type="button"
+                                className="country-themes__remove"
+                                aria-label={`Убрать тему «${title}» у страны «${row.name}»`}
+                                title="Убрать тему"
+                                onClick={() => remove(row, slot)}
+                              >
+                                <svg viewBox="0 0 16 16" aria-hidden="true">
+                                  <path d="M4.5 4.5l7 7M11.5 4.5l-7 7" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+                                </svg>
+                              </button>
+                            </div>
+                          );
+                        } else if (slot === row.list.length) {
+                          cell = (
+                            <button
+                              type="button"
+                              className={`country-themes__open country-themes__add ${isOpen ? 'is-open' : ''}`}
+                              aria-haspopup="dialog"
+                              aria-expanded={isOpen}
+                              onClick={(event) => openMenu(row, slot, event)}
+                            >
+                              + Тема
+                            </button>
+                          );
+                        }
+                        return (
+                          <td key={slot} className="country-themes__cell" data-cell={`${row.code}-${slot}`}>
+                            {cell}
+                          </td>
+                        );
+                      })}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      )}
+      {picker}
+    </div>
+  );
+};
+
+export default CountryThemes;

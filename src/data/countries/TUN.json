@@ -50,8 +50,7 @@
   ],
   "p1-el_losses_rank": [
    [
-    "37",
-    "/54"
+    "36/54"
    ]
   ],
   "p1-el_losses_year": [
@@ -1109,7 +1108,7 @@
   "p1-gdp_note": [
    [
     {
-     "t": "Среднегодовой темп роста в 2021 -2025 гг. составил 2,0%.",
+     "t": "Среднегодовой темп роста в 2021 -2025 гг. составил 2,1%.",
      "sz": 10.32
     }
    ],
@@ -1321,6 +1320,11 @@
   "p1-top_com_info": [
    [
     "Доля мировой добычи, 2024 г."
+   ]
+  ],
+  "p1-poll_fuels_hh": [
+   [
+    "0,1%"
    ]
   ]
  },
@@ -2021,7 +2025,7 @@
       null,
       null,
       null,
-      2.5,
+      2.7,
       2.0513,
       2.8077,
       null,
@@ -2031,15 +2035,15 @@
      ]
     },
     {
-     "name": "Тунис,\nМВФ, апр 2026 г.",
+     "name": "Тунис,\nМВФ, окт. 2026 г.",
      "values": [
       4.7,
       2.7,
-      0.2,
-      1.6,
-      2.5,
-      2.1,
-      1.6,
+      0.3,
+      1.7,
+      2.7,
+      2.4,
+      2.0,
       1.5,
       1.5,
       1.5,
@@ -2047,19 +2051,19 @@
      ]
     },
     {
-     "name": "Африка,\nМВФ, апр. 2026 г.",
+     "name": "Африка,\nМВФ, окт. 2026 г.",
      "values": [
       4.1,
       4.5,
-      3.5,
       3.4,
+      3.5,
       4.5,
-      4.2,
-      4.4,
-      4.7,
       4.6,
       4.5,
-      4.5
+      4.5,
+      4.7,
+      4.6,
+      4.6
      ]
     }
    ],
@@ -2439,7 +2443,14 @@
    ]
   }
  },
- "boxes": {},
+ "boxes": {
+  "p1-el_rank": [
+   486.432,
+   1312.47,
+   59.32,
+   25.85
+  ]
+ },
  "hidden": [
   "p1-agro_alt_equatorial_guinea_graph",
   "p1-agro_alt_equatorial_guinea_info",
@@ -2455,6 +2466,11 @@
   "p1-fishing_processed_chart",
   "p1-fishing_processed_info",
   "p1-fishing_title",
+  "p1-poll_fuels_hh",
+  "p1-poll_fuels_hh_comment",
+  "p1-poll_fuels_hh_rank",
+  "p1-poll_fuels_hh_year",
+  "p1-poll_fuels_hh_year#2",
   "p1-res_comment",
   "p1-res_star",
   "p1-sources_metrics_alt_south_sudan",

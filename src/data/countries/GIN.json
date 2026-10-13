@@ -50,8 +50,7 @@
   ],
   "p1-el_losses_rank": [
    [
-    "1",
-    "/54"
+    "1/54"
    ]
   ],
   "p1-el_losses_year": [
@@ -1119,7 +1118,7 @@
   "p1-gdp_note": [
    [
     {
-     "t": "Среднегодовой темп роста в 2021 -2025 гг. составил 5,6%.",
+     "t": "Среднегодовой темп роста в 2021 -2025 гг. составил 6,2%.",
      "sz": 12.0
     }
    ],
@@ -1194,6 +1193,34 @@
    [
     "Источник:",
     " World Travel & Tourism Council "
+   ]
+  ],
+  "p1-poll_fuels_hh": [
+   [
+    "99%"
+   ]
+  ],
+  "p1-poll_fuels_hh_year": [
+   [
+    "Готовят на загрязняющем топливе*, ",
+    "% домохозяйств"
+   ]
+  ],
+  "p1-poll_fuels_hh_rank": [
+   [
+    "6",
+    "/54"
+   ]
+  ],
+  "p1-poll_fuels_hh_year#2": [
+   [
+    "2023 ",
+    "г."
+   ]
+  ],
+  "p1-poll_fuels_hh_comment": [
+   [
+    "*дрова, уголь, навоз, раст. отходы, керосин"
    ]
   ],
   "p2-inbound_arrivals_title": [
@@ -2018,7 +2045,7 @@
       null,
       null,
       null,
-      6.7,
+      6.9,
       9.3445,
       9.8203,
       null,
@@ -2028,35 +2055,35 @@
      ]
     },
     {
-     "name": "Гвинея,\nМВФ, апр 2026 г.",
+     "name": "Гвинея,\nМВФ, окт. 2026 г.",
      "values": [
-      5.6,
-      4.0,
-      6.2,
-      6.1,
-      6.7,
-      8.7,
-      9.3,
-      9.8,
+      6.9,
+      4.5,
+      6.6,
+      6.5,
+      6.9,
+      7.2,
+      7.8,
+      10.1,
       10.2,
-      8.5,
-      7.2
+      9.8,
+      8.9
      ]
     },
     {
-     "name": "Африка,\nМВФ, апр. 2026 г.",
+     "name": "Африка,\nМВФ, окт. 2026 г.",
      "values": [
       4.1,
       4.5,
-      3.5,
       3.4,
+      3.5,
       4.5,
-      4.2,
-      4.4,
-      4.7,
       4.6,
       4.5,
-      4.5
+      4.5,
+      4.7,
+      4.6,
+      4.6
      ]
     }
    ],
@@ -2368,12 +2395,47 @@
    ]
   }
  },
- "boxes": {},
+ "boxes": {
+  "p1-poll_fuels_hh": [
+   655.15,
+   1312.47,
+   57.64,
+   29.08
+  ],
+  "p1-poll_fuels_hh_year": [
+   653.64,
+   1279.93,
+   145.28,
+   32.31
+  ],
+  "p1-poll_fuels_hh_rank": [
+   697.0200000000001,
+   1311.91,
+   52.61,
+   25.85
+  ],
+  "p1-poll_fuels_hh_year#2": [
+   654.0300000000001,
+   1336.1299999999999,
+   55.11,
+   17.77
+  ],
+  "p1-poll_fuels_hh_comment": [
+   653.64,
+   1346.2,
+   162.17,
+   17.77
+  ]
+ },
  "hidden": [
+  "p1-TextBox 3603",
   "p1-agro_alt_equatorial_guinea_graph",
   "p1-agro_alt_equatorial_guinea_info",
   "p1-agro_alt_equatorial_guinea_source",
   "p1-agro_alt_equatorial_guinea_title",
+  "p1-el_losses",
+  "p1-el_losses_africa",
+  "p1-el_losses_year",
   "p1-fishing_catch_chart",
   "p1-fishing_catch_chart_source",
   "p1-fishing_catch_info",

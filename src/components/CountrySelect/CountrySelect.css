@@ -1,4 +1,7 @@
+/* колонка статуса с отступом 14px: «ДК: есть» у дашборда; у слайда
+   её нет — после бара только процент */
 .country-select {
+  --cs-status: calc(14px + 7.5ch);
   position: relative;
   display: flex;
   align-items: center;
@@ -56,13 +59,17 @@
   position: relative;
 }
 
-/* Карточка-список под полем: страна + бар + процент заполненности. */
+/* Карточка-список под полем: страна + бар + процент заполненности.
+   Прижата к правому краю поля: поле стоит в правой части шапки, и от
+   левого края карточка уходила за край окна. Ширина — сумма колонок
+   строки (397px = колонки 26 + 206 + 70 + 50, поля 30 и полоса
+   прокрутки 15, плюс статус), без пустоты, которая растягивала бар. */
 .country-select__card {
   position: absolute;
   top: calc(100% + 6px);
-  left: 0;
+  right: 0;
   z-index: 20;
-  width: min(560px, calc(100vw - var(--gap-l) * 2));
+  width: min(calc(397px + var(--cs-status)), calc(100vw - var(--gap-l) * 2));
   max-height: min(560px, calc(100vh - 160px));
   overflow-y: auto;
   padding: var(--gap-s);
@@ -72,12 +79,16 @@
   box-shadow: var(--shadow-card);
 }
 
+/* Колонки по содержимому: галочка; название — под самое длинное
+   («Экваториальная Гвинея», ~190px) и 16px до бара; бар 70px — его дело
+   показать на глаз 30% или 90%; процент по ширине «100%» прижат к бару —
+   это одно и то же число; статус — по самому длинному слову, с отступом
+   14px. Зазоры заложены в колонки, поэтому разные: группы видны сразу. */
 .country-select__row {
   display: grid;
-  /* После компактного бара и процента — статус дорожной карты. */
-  grid-template-columns: 18px minmax(0, 165px) minmax(16px, 1fr) 44px 8ch;
+  grid-template-columns: 26px minmax(0, 1fr) 70px 50px var(--cs-status);
   align-items: center;
-  gap: var(--gap-s);
+  gap: var(--gap-s) 0;
   width: 100%;
   padding: 4px 6px;
   border: 0;
@@ -117,6 +128,7 @@
 .country-select__roadmap {
   grid-column: 5;
   grid-row: 1;
+  padding-left: 14px;
   color: #404040;
   font-size: inherit;
   line-height: 1.35;
@@ -159,13 +171,14 @@
 }
 
 .country-select__name {
+  padding-right: 16px;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
 .country-select__bar {
-  height: 5px;
+  height: 4px;
   border-radius: 4px;
   background: #e4e9ee;
   overflow: hidden;
@@ -182,4 +195,27 @@
   font-variant-numeric: tabular-nums;
   text-align: right;
   color: #404040;
+}
+
+/* Вкладка «Слайд»: бар готовности слайда — тёмный, как активная кнопка
+   «Слайд», чтобы не путать с заполненностью дашборда. Колонки статуса
+   нет: откуда темы — во второй строке. */
+.country-select_slide {
+  --cs-status: 0px;
+}
+
+/* Вторая строка у слайда почти у всех стран — строки поджаты: подпись
+   подтянута к названию. Строка без подписи — 32px, как у дашборда,
+   с подписью — 42px. */
+.country-select_slide .country-select__row {
+  row-gap: 0;
+}
+
+.country-select_slide .country-select__miss {
+  margin-top: -4px;
+  line-height: 14px;
+}
+
+.country-select_slide .country-select__fill {
+  background: var(--color-ink);
 }

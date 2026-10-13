@@ -1,4 +1,6 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, {
+  useLayoutEffect, useMemo, useRef, useState,
+} from 'react';
 import SheetElement from '../SheetElement/SheetElement';
 import { applyContent } from '../../utils/content';
 import {
@@ -53,19 +55,37 @@ const Placed = ({ view }) => (
 const Slide = ({
   country, directions, rows, active, onSlotClick, menu,
 }) => {
-  const holderRef = useRef(null);
+  const frameRef = useRef(null);
   const [scale, setScale] = useState(1);
   const { w, h } = slideSize();
 
-  useEffect(() => {
-    const holder = holderRef.current;
-    if (!holder) return undefined;
-    const fit = () => setScale(holder.clientWidth / w);
+  // Слайд целиком в окне: масштаб — по ширине места и по высоте окна под
+  // шапкой (до нижнего поля страницы), что теснее. Прокрутки нет ни при
+  // каком размере окна; по ширине слайд встаёт по центру. Считается до
+  // первой отрисовки, чтобы слайд не мелькал в полный размер; шапка может
+  // переноситься в две строки — за ней тоже следим.
+  useLayoutEffect(() => {
+    const frame = frameRef.current;
+    const room = frame && frame.parentElement;
+    if (!room) return undefined;
+    const fit = () => {
+      const page = frame.closest('.app__content');
+      const below = page ? parseFloat(window.getComputedStyle(page).paddingBottom) || 0 : 0;
+      const top = frame.getBoundingClientRect().top + window.scrollY;
+      const height = document.documentElement.clientHeight - top - below;
+      setScale(Math.max(0.2, Math.min(room.clientWidth / w, height / h)));
+    };
     fit();
     const observer = new ResizeObserver(fit);
-    observer.observe(holder);
-    return () => observer.disconnect();
-  }, [w]);
+    observer.observe(room);
+    const header = document.querySelector('.header');
+    if (header) observer.observe(header);
+    window.addEventListener('resize', fit);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('resize', fit);
+    };
+  }, [w, h]);
 
   const elements = useMemo(() => {
     const content = slideContent(country, directions);
@@ -154,8 +174,8 @@ const Slide = ({
   };
 
   return (
-    <div className="slide-frame">
-      <div className="slide" ref={holderRef} style={{ height: h * scale }}>
+    <div className="slide-frame" ref={frameRef} style={{ width: w * scale }}>
+      <div className="slide" style={{ height: h * scale }}>
         <div
           className="slide__page"
           style={{ width: w, height: h, transform: `scale(${scale})`, background: slideSheet().bg || '#FFFFFF' }}

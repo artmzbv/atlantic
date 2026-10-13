@@ -72,8 +72,9 @@ export const SLIDE_ITEMS = [
   },
 ];
 
-// Плитки энергетики, которые снимаются без данных: «готовят на угле…»
-// в данных нет вовсе, у остальных — по наличию у страны.
+// Плитки энергетики, которые снимаются без данных у страны. «Доля
+// домохозяйств, готовящих на угле…» — доля из запасной плитки дашборда
+// (poll_fuels_hh), она есть у всех стран.
 const ENERGY_TILES = {
   cooking: ['text_box', 'TextBox 76'],
   el_access: ['el_access', 'el_rank', 'TextBox 191', 'TextBox 193'],
@@ -242,8 +243,8 @@ export const allSlideMembers = () => new Set([...SLIDE_MEMBERS.values()].flat())
 
 // фигуры энергетики, снятые у страны без данных
 const energyGaps = (missing) => {
-  const out = new Set(ENERGY_TILES.cooking);
-  ['el_access', 'el_firms', 'el_losses'].forEach((block) => {
+  const out = new Set();
+  ['cooking', 'el_access', 'el_firms', 'el_losses'].forEach((block) => {
     if (!missing || !missing.has(block)) return;
     const tile = ENERGY_TILES[block];
     if (Array.isArray(tile)) tile.forEach((name) => out.add(name));

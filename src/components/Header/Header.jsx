@@ -2,6 +2,7 @@ import React from 'react';
 import CountrySelect from '../CountrySelect/CountrySelect';
 import CountryNotes from '../CountryNotes/CountryNotes';
 import ExportButton from '../ExportButton/ExportButton';
+import CountryThemes from '../CountryThemes/CountryThemes';
 import { useSheet } from '../../contexts/SheetContext';
 import { showRoute } from '../../utils/route';
 import { PAGES } from '../../utils/constants/constants';
@@ -50,25 +51,34 @@ const Header = ({ view = 'sheet', setView }) => {
 
           {/* Кнопки листов нужны только дашборду. На слайде они прячутся,
               но место держат: шапка не дёргается, «Дашборд» и «Слайд» и всё
-              справа остаются на своих местах. */}
-          <div
-            className={`header__pages ${view === 'sheet' ? '' : 'header__pages_hidden'}`}
-            aria-hidden={view !== 'sheet'}
-          >
-            {PAGES.map((item) => (
-              <button
-                key={item}
-                type="button"
-                className={`header__page ${page === item ? 'header__page_active' : ''}`}
-                tabIndex={view === 'sheet' ? undefined : -1}
-                onClick={() => setPage(item)}
-              >
-                Лист {item}
-              </button>
-            ))}
+              справа остаются на своих местах. На месте «Лист 1» у слайда —
+              «Темы стран». */}
+          <div className="header__sheets">
+            <div
+              className={`header__pages ${view === 'sheet' ? '' : 'header__pages_hidden'}`}
+              aria-hidden={view !== 'sheet'}
+            >
+              {PAGES.map((item) => (
+                <button
+                  key={item}
+                  type="button"
+                  className={`header__page ${page === item ? 'header__page_active' : ''}`}
+                  tabIndex={view === 'sheet' ? undefined : -1}
+                  onClick={() => setPage(item)}
+                >
+                  Лист {item}
+                </button>
+              ))}
+            </div>
+            {view === 'slide' && <CountryThemes />}
           </div>
 
-          <CountrySelect value={country.code} countries={countries} onChange={setCountry} />
+          <CountrySelect
+            value={country.code}
+            countries={countries}
+            onChange={setCountry}
+            mode={view}
+          />
 
           <CountryNotes />
 

@@ -1933,14 +1933,16 @@ def _labels_enabled(labels):
     )
 
 
-def _set_label_format(labels, format_code):
+def _set_label_format(labels, format_code, from_country=False):
     if not format_code:
         return
-    # Явный формат подписей из шаблона не перебивается: у бублика
-    # инвесторов ряд хранит доли с форматом 0.00%, а подписи нарочно
-    # округлены до целых (0%).
+    # Явный формат подписей из шаблона не перебивается форматом ряда или
+    # оси: у бублика инвесторов ряд хранит доли с форматом 0.00%, а
+    # подписи нарочно округлены до целых (0%). Формат, заданный страной
+    # (labelNumFmt), главнее шаблона, как и в вебе.
     existing = labels.find(f'{{{C}}}numFmt')
-    if existing is not None and existing.get('sourceLinked') == '0':
+    if (not from_country and existing is not None
+            and existing.get('sourceLinked') == '0'):
         return
     number_format = labels.find(f'{{{C}}}numFmt')
     if number_format is None:
@@ -2136,10 +2138,11 @@ def _without_unit(format_code, commas):
     if not commas or not format_code:
         return format_code
     # запятые-деление стоят сразу за последним знаком цифры (0, #, ?),
-    # дальше может идти подпись: '#,##0," тыс."'
+    # дальше может идти подпись: '#,##0," тыс."', в кавычках — с любыми
+    # знаками
     sections = []
     for section in format_code.split(';'):
-        match = re.match(r'^(.*[0#?])(,+)([^0#?]*)$', section)
+        match = re.match(r'^(.*[0#?])(,+)((?:"[^"]*"|[^0#?"])*)$', section)
         if match is None:
             sections.append(section)
             continue
@@ -2200,7 +2203,8 @@ def _sync_data_labels(root, series_nodes, data):
                 or (series_format if series_format and series_format != 'General'
                     else axis_format),
                 commas,
-            )
+            ),
+            bool(data.get('labelNumFmt')),
         )
 
         # Одинаковые значения гасятся только у линий: там подписи стоят в

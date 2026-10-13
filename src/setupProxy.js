@@ -10,24 +10,71 @@
 // create-react-app подхватывает этот файл сам при запуске дев-сервера;
 // после правок здесь дев-сервер нужно перезапустить.
 
+/* global Atomics, SharedArrayBuffer */
 const fs = require('fs');
 const path = require('path');
 
 const FILE = path.join(__dirname, 'data', 'slide', 'choice.json');
 const ROUTE = '/__slide-choice';
-const LIMIT = 256 * 1024;
+const LIMIT = 256 * 1024;            // байт
 const CODE = /^[A-Z]{3}$/;
+const BAD_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
 const COMMENT = 'Выбор на слайде по странам — пишет дев-сервер (src/setupProxy.js) при каждом '
   + 'изменении на слайде. directions — код страны → суб-направления правой колонки (не больше '
   + 'трёх). charts — код страны → { суб-направление: [ключи графиков ряда из charts.json или '
   + 'slide:…] }, только правки; ряд без правки берёт графики по умолчанию.';
 
-const readJson = (file) => {
+const readText = (file) => {
   try {
-    return JSON.parse(fs.readFileSync(file, 'utf8'));
+    return fs.readFileSync(file, 'utf8');
   } catch (error) {
     return null;
   }
+};
+
+// Windows не даёт заменить файл, пока его читает кто-то ещё (пересборка
+// проекта, антивирус, индексатор): замена повторяется с паузой, а если
+// так и не вышло — файл переписывается на месте.
+const BUSY = new Set(['EPERM', 'EBUSY', 'EACCES']);
+const pause = (ms) => Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms);
+const replace = (temp, file, text) => {
+  for (let attempt = 0; attempt < 8; attempt += 1) {
+    try {
+      fs.renameSync(temp, file);
+      return;
+    } catch (error) {
+      if (!BUSY.has(error.code)) throw error;
+      pause(25 * (attempt + 1));
+    }
+  }
+  try {
+    fs.writeFileSync(file, text, 'utf8');
+  } finally {
+    fs.rmSync(temp, { force: true });
+  }
+};
+
+// Файл пишется в том же виде, что был: отступ, переводы строк, перевод
+// строки в конце — иначе первая же запись перекраивала бы весь файл.
+// Тот же текст не переписывается: дев-сервер пересобрал бы проект зря.
+const writeJson = (file, old, data) => {
+  const style = old === null ? { indent: 1, eol: '\n', final: true } : {
+    indent: (old.match(/\n([ \t]+)"/) || [null, ' '])[1],
+    eol: old.includes('\r\n') ? '\r\n' : '\n',
+    final: /\n$/.test(old),
+  };
+  const body = JSON.stringify(data, null, style.indent).replace(/\n/g, style.eol);
+  const text = style.final ? `${body}${style.eol}` : body;
+  if (old === text) return false;
+  const temp = `${file}.tmp`;
+  fs.writeFileSync(temp, text, 'utf8');
+  try {
+    replace(temp, file, text);
+  } catch (error) {
+    fs.rmSync(temp, { force: true });
+    throw error;
+  }
+  return true;
 };
 
 const titlesOf = (value) => (Array.isArray(value)
@@ -36,21 +83,30 @@ const titlesOf = (value) => (Array.isArray(value)
 
 const rowsOf = (value) => {
   if (!value || typeof value !== 'object' || Array.isArray(value)) return null;
-  const rows = {};
-  Object.entries(value).forEach(([title, keys]) => {
-    if (Array.isArray(keys)) rows[title] = keys.map((key) => (typeof key === 'string' ? key : null));
-  });
-  return rows;
+  return Object.fromEntries(Object.entries(value)
+    .filter(([title, keys]) => !BAD_KEYS.has(title) && Array.isArray(keys))
+    .map(([title, keys]) => [title, keys.map((key) => (typeof key === 'string' ? key : null))]));
 };
 
 const sorted = (object) => Object.fromEntries(Object.keys(object).sort()
   .map((key) => [key, object[key]]));
 
 // Выбор одной страны вливается в файл: directions и charts — каждое, только
-// если пришло. Пустые правки рядов снимают запись страны. Тот же текст
-// не переписывается: дев-сервер пересобрал бы проект зря.
+// если пришло. Пустые правки рядов снимают запись страны. Файл, который не
+// читается (конфликт слияния в git, опечатка при правке руками), не
+// трогается: иначе в нём осталась бы одна эта страна.
 const save = (file, update) => {
-  const current = readJson(file) || {};
+  const old = readText(file);
+  let current = {};
+  // пустой файл и метка BOM от «Блокнота» — не повод отказать в записи
+  const body = old === null ? '' : old.replace(/^\uFEFF/, '').trim();
+  if (body) {
+    try {
+      current = JSON.parse(body);
+    } catch (error) {
+      throw new Error(`${path.basename(file)} не читается как JSON — исправьте файл, выбор не записан`);
+    }
+  }
   const directions = { ...(current.directions || {}) };
   const charts = { ...(current.charts || {}) };
   const titles = titlesOf(update.directions);
@@ -60,39 +116,59 @@ const save = (file, update) => {
     if (Object.keys(rows).length) charts[update.code] = rows;
     else delete charts[update.code];
   }
-  const text = `${JSON.stringify({
+  return writeJson(file, old, {
     _comment: COMMENT,
     directions: sorted(directions),
     charts: sorted(charts),
-  }, null, 1)}\n`;
-  if (fs.existsSync(file) && fs.readFileSync(file, 'utf8') === text) return false;
-  const temp = `${file}.tmp`;
-  fs.writeFileSync(temp, text, 'utf8');
-  fs.renameSync(temp, file);
-  return true;
+  });
+};
+
+// Писать может только сама страница дашборда: запрос с чужого сайта
+// (другой порт или адрес) отклоняется, и тело — только JSON.
+const ownPage = (request) => {
+  const origin = request.headers.origin;
+  if (origin) {
+    try {
+      if (new URL(origin).host !== request.headers.host) return false;
+    } catch (error) {
+      return false;
+    }
+  }
+  const site = request.headers['sec-fetch-site'];
+  if (site && site !== 'same-origin') return false;
+  return /^application\/json\b/i.test(request.headers['content-type'] || '');
 };
 
 const install = (app, file = FILE) => {
   app.post(ROUTE, (request, response) => {
-    let body = '';
+    if (!ownPage(request)) {
+      response.status(403).end();
+      request.resume();
+      return;
+    }
+    const chunks = [];
+    let size = 0;
     let tooBig = false;
-    request.setEncoding('utf8');
     request.on('data', (chunk) => {
-      body += chunk;
-      if (body.length > LIMIT && !tooBig) {
+      if (tooBig) return;
+      size += chunk.length;
+      if (size > LIMIT) {
         tooBig = true;
+        chunks.length = 0;
         response.status(413).end();
+        return;
       }
+      chunks.push(chunk);
     });
     request.on('end', () => {
       if (tooBig) return;
       let update = null;
       try {
-        update = JSON.parse(body);
+        update = JSON.parse(Buffer.concat(chunks).toString('utf8'));
       } catch (error) {
         update = null;
       }
-      if (!update || !CODE.test(String(update.code))) {
+      if (!update || typeof update.code !== 'string' || !CODE.test(update.code)) {
         response.status(400).end();
         return;
       }

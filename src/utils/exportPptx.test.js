@@ -165,8 +165,12 @@ test('exports all country points, matching axis and an internal workbook', async
   expect(series).toHaveLength(3);
   expect(points(series[0]).map((point) => point.index)).toEqual([4, 5, 6]);
   expect(points(series[1])).toEqual([
-    7.6, 4.9, 5.7, 4.7, 4.9, 4.5, 4.7, 5.1, 5, 5, 5,
+    7.6, 4.9, 5.7, 4.7, 4.6, 4.5, 4.7, 4.9, 5, 5, 5,
   ].map((value, index) => ({ index, value })));
+  // выпуск прогноза МВФ в подписях — октябрьский, а не апрельский шаблона
+  const seriesName = (ser) => ser.getElementsByTagNameNS(C, 'tx')[0].textContent;
+  expect(seriesName(series[1])).toContain('МВФ, окт. 2026 г.');
+  expect(seriesName(series[2])).toContain('Африка,\nМВФ, окт. 2026 г.');
   expect(points(series[2]).map((point) => point.index)).toHaveLength(11);
   const legend = chart.getElementsByTagNameNS(C, 'legend')[0];
   expect(legend.getElementsByTagNameNS(C, 'manualLayout')[0]).toBeTruthy();
@@ -198,7 +202,7 @@ test('exports all country points, matching axis and an internal workbook', async
   }));
   expect(valueByAddress.A2).toBe('2021');
   expect(valueByAddress.C2).toBe('7.6');
-  expect(valueByAddress.D12).toBe('4.5');
+  expect(valueByAddress.D12).toBe('4.6');
 
   const slideXml = await zip.file('ppt/slides/slide1.xml').async('string');
   const slide = xml(slideXml);
@@ -216,7 +220,7 @@ test('exports all country points, matching axis and an internal workbook', async
   expect(shapeText(slide, 'tr_b')).toBe('-6%');
   expect(shapeText(slide, 'tr_b_year')).toBe('2025 г.');
   expect(shapeText(slide, 'gdp_note')).toBe(
-    'Среднегодовой темп роста в 2021 -2025 гг. составил 5,5%.'
+    'Среднегодовой темп роста в 2021 -2025 гг. составил 5,4%.'
     + 'В 2025 г. рост ускорился с 4,7% г./г. до 5,0% г./г. благодаря '
     + 'восстановлению промышленности и услуг. Более слабая динамика '
     + 'сельского хозяйства сдержала результат.'

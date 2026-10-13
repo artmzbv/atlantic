@@ -691,7 +691,10 @@ export const exportSlide = async (country, content) => {
       layout.ids.forEach((id) => {
         placed.add(id);
         if (layout.home) return;
-        const [x, y, w, h] = elementById.get(id).box;
+        // рамка фигуры — с поправкой контента (среднее по Африке шире места,
+        // место отодвинуто от «100%»), как в вебе: иначе вне своего ряда
+        // поправка терялась
+        const [x, y, w, h] = base.boxes[id] || elementById.get(id).box;
         fill.boxes[id] = [
           layout.x + (x - layout.bbox[0]) * layout.scale,
           layout.y + (y - layout.bbox[1]) * layout.scale,

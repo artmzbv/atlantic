@@ -12,6 +12,14 @@
   padding: var(--gap-l) var(--gap-m) var(--gap-xl);
 }
 
+/* Слайд встаёт в окно целиком (Slide.jsx): поля поуже, чтобы он был
+   крупнее. Двойной класс — чтобы правило узкого окна ниже не вернуло
+   прежние поля. */
+.app__content.app__content_slide {
+  padding-top: var(--gap-m);
+  padding-bottom: var(--gap-m);
+}
+
 .app__notice {
   margin: 0 0 var(--gap-m);
   padding: var(--gap-s) var(--gap-m);

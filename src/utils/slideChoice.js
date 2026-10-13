@@ -12,6 +12,13 @@ import saved from '../data/slide/choice.json';
 import suggested from '../data/slide/directions_suggested.json';
 import { DIRECTION_MAX, isDirection } from './slideContent';
 
+// Дев-сервер переписывает choice.json при каждом выборе. Без этого
+// webpack заново выполнял бы этот модуль и все экраны, что его берут:
+// у них перезапускались эффекты (сбрасывались таймеры, «Отменить» в
+// таблице тем висело вечно), а старая очередь записи могла отправить
+// устаревший выбор. Данные файла при этом обновляются и так.
+if (module.hot) module.hot.accept('../data/slide/choice.json');
+
 const DIRECTIONS = 'slide-directions';
 const CHARTS = 'slide-charts';
 
@@ -34,22 +41,67 @@ const toStorage = (key, code, value) => {
   }
 };
 
-// Выбор страны — в файл проекта через дев-сервер. Запросы идут по одному,
-// в порядке правок: иначе быстрая вторая правка могла бы лечь в файл
-// раньше первой. У собранной версии сервера нет — запрос не проходит,
-// и выбор остаётся в браузере.
+// Выбор страны — в файл проекта через дев-сервер. Запросы идут по одному;
+// пока очередь занята, новая правка того же поля страны заменяет старую —
+// уходит последнее состояние, и проект пересобирается реже. Сбой записи
+// (на Windows файл бывает занят пересборкой или антивирусом) повторяется
+// с паузой. У собранной версии сервера нет, у дев-сервера до перезапуска —
+// маршрута (404): тогда выбор остаётся в браузере.
 const SAVE_URL = '/__slide-choice';
-let saving = Promise.resolve();
-const toProject = (code, part) => {
-  if (process.env.NODE_ENV !== 'development' || typeof fetch !== 'function') return;
-  const body = JSON.stringify({ code, ...part });
-  saving = saving
-    .then(() => fetch(SAVE_URL, {
+const SAVE_TRIES = 4;
+const FINAL = new Set([400, 403, 404, 413]);
+const queued = new Map();     // «код|поле» → тело запроса
+let flushing = false;
+const wait = (ms) => new Promise((resolve) => { setTimeout(resolve, ms); });
+
+const send = async (body) => {
+  try {
+    const response = await fetch(SAVE_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body,
-    }))
-    .catch(() => {});
+      body: JSON.stringify(body),
+    });
+    return response.ok || FINAL.has(response.status);
+  } catch (error) {
+    return false;
+  }
+};
+
+const flush = async () => {
+  if (flushing) return;
+  flushing = true;
+  while (queued.size) {
+    const [key, body] = queued.entries().next().value;
+    queued.delete(key);
+    for (let attempt = 0; attempt < SAVE_TRIES; attempt += 1) {
+      // eslint-disable-next-line no-await-in-loop
+      if (attempt) await wait(300 * attempt);
+      if (queued.has(key)) break;          // пока ждали, пришла правка новее
+      // eslint-disable-next-line no-await-in-loop
+      if (await send(body)) break;
+    }
+  }
+  flushing = false;
+};
+
+const toProject = (code, part) => {
+  if (process.env.NODE_ENV !== 'development' || typeof fetch !== 'function') return;
+  const key = `${code}|${Object.keys(part)[0]}`;
+  queued.delete(key);
+  queued.set(key, { code, ...part });
+  flush();
+};
+
+// Об изменении выбора узнают все, кто его показывает: слайд страны
+// (SlidePicker) и таблица «Темы стран» в шапке (CountryThemes) — выбор
+// можно поменять и там, и там.
+export const CHOICE_EVENT = 'slide-choice';
+const announce = (code) => {
+  try {
+    window.dispatchEvent(new CustomEvent(CHOICE_EVENT, { detail: { code } }));
+  } catch (error) {
+    // без окна (тесты) и слушать некому
+  }
 };
 
 // Направления правой колонки; последним идёт предвыбор из разметки
@@ -60,8 +112,9 @@ const toProject = (code, part) => {
 const directionsFrom = (code) => {
   const stored = fromStorage(DIRECTIONS, code);
   if (Array.isArray(stored)) return stored;
+  // пустой список в файле — тоже выбор: все темы убрали нарочно
   const file = (saved.directions || {})[code];
-  if (Array.isArray(file) && file.length) return file;
+  if (Array.isArray(file)) return file;
   return (suggested.countries || {})[code] || [];
 };
 
@@ -69,9 +122,19 @@ export const readDirections = (code) => directionsFrom(code)
   .filter((title, index, list) => isDirection(title) && list.indexOf(title) === index)
   .slice(0, DIRECTION_MAX);
 
+// Откуда направления страны: выбраны (в браузере или в файле выбора),
+// предвыбор по её проектам или ничего.
+export const directionsOrigin = (code) => {
+  if (Array.isArray(fromStorage(DIRECTIONS, code))) return 'chosen';
+  const file = (saved.directions || {})[code];
+  if (Array.isArray(file)) return 'chosen';
+  return ((suggested.countries || {})[code] || []).length ? 'suggested' : 'none';
+};
+
 export const writeDirections = (code, list) => {
   toStorage(DIRECTIONS, code, list);
   toProject(code, { directions: list });
+  announce(code);
 };
 
 // Правки рядов графиков: { «суб-направление»: [ключи графиков] }. Ряд без
@@ -88,6 +151,7 @@ export const readCharts = (code) => chartsOnly(fromStorage(CHARTS, code))
 export const writeCharts = (code, overrides) => {
   toStorage(CHARTS, code, overrides);
   toProject(code, { charts: overrides });
+  announce(code);
 };
 
 // Старая ссылка ?view=slide&country=KEN&dirs=…&charts=…: выбор из неё

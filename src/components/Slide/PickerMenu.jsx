@@ -113,6 +113,8 @@ const PickerMenu = forwardRef(({
   groupsLabel,
   footer,         // [{ label, onClick, disabled, note }] — действия внизу
   focusOwn,       // вернуть фокус на свой блок (для Tab)
+  keepOpenOn = '.slide__slot',   // клик по таким элементам список не закрывает:
+                                 // обёртка сама переоткроет его на новом месте
   onChoose,
   onClose,
 }, ref) => {
@@ -237,12 +239,12 @@ const PickerMenu = forwardRef(({
   useEffect(() => {
     const onDown = (event) => {
       if (rootRef.current && rootRef.current.contains(event.target)) return;
-      if (event.target.closest && event.target.closest('.slide__slot')) return;
+      if (event.target.closest && event.target.closest(keepOpenOn)) return;
       close(false);
     };
     document.addEventListener('mousedown', onDown);
     return () => document.removeEventListener('mousedown', onDown);
-  }, [close]);
+  }, [close, keepOpenOn]);
 
   // В выдаче поиска курсор встаёт на первый доступный пункт (если все
   // заняты — никуда), а сама выдача — в начало: иначе после уточнения

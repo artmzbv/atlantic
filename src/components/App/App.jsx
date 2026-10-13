@@ -37,7 +37,7 @@ const App = () => {
   return (
     <div className="app">
       <Header view={view} setView={setView} />
-      <main className="app__content">
+      <main className={view === 'slide' ? 'app__content app__content_slide' : 'app__content'}>
         {/* Без своего контента показывается каркас листа: рубрики и пустые
             блоки. Чужие тексты и цифры не подставляются. */}
         {!country.hasContent && (

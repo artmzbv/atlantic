@@ -22,16 +22,16 @@ import sheetLayout from '../data/sheet/layout.json';
 import catalog from '../data/slide/charts.json';
 import { sheetOf } from './content';
 import { sheetElements } from '../components/Sheet/Sheet';
-import { directionOf, slideSheet } from './slideContent';
-import { measure } from './slideFit';
+import { ROW_HEADERS, directionOf, slideSheet } from './slideContent';
+import { measure, textHeight } from './slideFit';
 
 // Ряды шаблона слайда: рубрика и место под графики (px слайда).
 export const ROWS = [
   // ж/д шаблона опускается до 318, но место ряда кончается у рубрики
   // следующего (306): иначе пустое место и вписанные блоки на неё заходят
-  { header: 'p1-TextBox 129', top: 120, height: 186 },
-  { header: 'p1-TextBox 3', top: 331, height: 182 },
-  { header: 'p1-TextBox 128', top: 550, height: 153 },
+  { header: ROW_HEADERS[0], top: 120, height: 186 },
+  { header: ROW_HEADERS[1], top: 331, height: 182 },
+  { header: ROW_HEADERS[2], top: 550, height: 153 },
 ];
 const AREA_LEFT = 395;
 const AREA_WIDTH = 478;
@@ -157,14 +157,17 @@ const homeSides = (keys, index) => {
 export const resolveRows = (directions, overrides, missing) => {
   const titles = (directions || []).slice(0, ROWS.length);
   // Сначала правки, по порядку рядов: график, уже занятый рядом выше,
-  // из правки нижнего ряда выпадает. Если из правки не осталось ничего,
-  // ряд берёт графики по умолчанию.
+  // из правки нижнего ряда выпадает, как и график, под который у страны
+  // нет данных (правка из файла выбора или от другой страны). Если из
+  // правки не осталось ничего, ряд берёт графики по умолчанию.
   const used = new Set();
   const customs = titles.map((title) => {
     if (!overrides || !Object.prototype.hasOwnProperty.call(overrides, title)) return null;
-    const wanted = normalize(overrides[title]);
+    const raw = normalize(overrides[title]);
+    const wanted = normalize(raw.map((key) => (
+      key && itemAvailable(chartItem(key), missing) ? key : null)));
     const free = normalize(wanted.map((key) => (key && used.has(key) ? null : key)));
-    if (wanted.some(Boolean) && !free.some(Boolean)) return null;
+    if (raw.some(Boolean) && !free.some(Boolean)) return null;
     free.forEach((key) => key && used.add(key));
     return free;
   });
@@ -274,6 +277,12 @@ const inRegion = (element, [x, y, w, h]) => {
   return cx >= x - 2 && cx <= x + w + 2 && cy >= y - 2 && cy <= y + h + 2;
 };
 
+// фигура целиком в рамке блока
+const within = (element, [x, y, w, h]) => {
+  const [ex, ey, ew, eh] = element.box;
+  return ex >= x - 2 && ey >= y - 2 && ex + ew <= x + w + 2 && ey + eh <= y + h + 2;
+};
+
 // группы, которые принадлежат другим блокам справочника
 const CATALOG_GROUPS = new Set([...ITEMS.values()]
   .filter((item) => item.source === 'sheet')
@@ -282,14 +291,32 @@ const CATALOG_GROUPS = new Set([...ITEMS.values()]
 // Свои фигуры блока: его группы, альтернативы страны и подписи без группы
 // в его рамке. Чужие блоки справочника («Экспорт, 2024 г.» рядом с
 // импортом), разделительные линии листа и пустые заглушки дашборда —
-// мимо. Фигуры, названные в справочнике (names), — всегда.
+// мимо. Фигура без группы и без текста — только целиком в рамке: фоновая
+// плашка на всю ширину листа (у Гамбии под инвесторами) центром тоже
+// попадает в блок и ужимала бы его до миниатюры. Фигуры, названные в
+// справочнике (names), — всегда.
 const ownElements = (item, all, region) => all.filter((element) => {
   if ((item.names || []).includes(nameOf(element.id))) return true;
   if (!inRegion(element, region) || element.blank) return false;
   const group = (element.groupPath || [])[0];
-  if (!group) return element.kind !== 'line';
+  if (!group) return element.kind !== 'line' && (Boolean(element.text) || within(element, region));
   return item.groups.includes(group) || !CATALOG_GROUPS.has(group);
 });
+
+// Рамка фигуры вместе с текстом, который выступает за неё (источник в
+// две строки при рамке на одну, у GNQ под образованием): иначе место ряда
+// обрезало бы его или он заходил бы на рубрику следующего ряда.
+const drawnBox = (element) => {
+  const { text, box } = element;
+  if (!text || !text.wrap || !(text.paragraphs || []).length) return box;
+  const [x, y, w, h] = box;
+  const [left = 0, top = 0, right = 0, bottom = 0] = text.pad || [];
+  const need = textHeight(text.paragraphs, w - left - right) + top + bottom;
+  if (need <= h + 0.5) return box;
+  if (text.anchor === 'flex-end') return [x, y + h - need, w, need];
+  if (text.anchor === 'center') return [x, y - (need - h) / 2, w, need];
+  return [x, y, w, need];
+};
 
 const sheetCacheFor = (cache, page, country) => {
   if (!cache.has(page)) cache.set(page, sheetElements(page, country, country) || []);
@@ -319,27 +346,31 @@ export const missingCharts = (country) => {
   return missing;
 };
 
-// Что и как рисуется на месте ряда: фигуры, их рамка в исходных координатах,
-// масштаб и левый верхний угол на слайде.
-export const placeView = ({
-  place, row, slideElements, country, sheetCache, missing,
+// Раскладка места ряда — общая для веба и выгрузки: чьи фигуры (id), их
+// рамка в исходных координатах, масштаб и левый верхний угол на слайде.
+// У блока шаблона слайда фигуры — его собственные на слайде (home — стоит
+// на родном месте, ничего не двигается); у блока дашборда — фигуры листа
+// страны (page).
+export const placeLayout = ({
+  place, row, country, sheetCache, missing,
 }) => {
   const item = chartItem(place.key);
   if (!item) return null;
   if (item.source === 'slide') {
-    const ids = new Set(SLIDE_MEMBERS.get(item.key));
     const gaps = item.key === 'slide:energy' ? energyGaps(missing) : new Set();
-    const template = slideSheet().elements.filter((element) => ids.has(element.id));
+    const members = new Set(SLIDE_MEMBERS.get(item.key));
+    const template = slideSheet().elements.filter((element) => members.has(element.id));
     if (!template.length) return null;
     const bbox = union(template.map((element) => element.box));
-    const elements = slideElements.filter((element) => ids.has(element.id)
-      && !gaps.has(nameOf(element.id)));
+    const ids = new Set(template.map((element) => element.id)
+      .filter((id) => !gaps.has(nameOf(id))));
     // в родном ряду и на родной половине блок стоит ровно на своём месте
     const home = item.home.row === row.index && (place.full || item.home.part === place.part);
-    if (home) return { elements, bbox, scale: 1, x: bbox[0], y: bbox[1], clip: false };
-    const scale = Math.min(1, place.box[2] / bbox[2], place.box[3] / bbox[3]);
+    const scale = home ? 1 : Math.min(1, place.box[2] / bbox[2], place.box[3] / bbox[3]);
     return {
-      elements, bbox, scale, x: place.box[0], y: place.box[1], clip: false,
+      source: 'slide', item, ids, bbox, scale, home,
+      x: home ? bbox[0] : place.box[0],
+      y: home ? bbox[1] : place.box[1],
     };
   }
   const region = sheetRegion(item, country);
@@ -348,10 +379,28 @@ export const placeView = ({
   if (!elements.length) return null;
   // рамка — по тому, что рисуется: альтернативы стран бывают шире шаблона
   // (текст вместо ж/д у Сомали), и обрезка по шаблонной рамке резала слова
-  const bbox = union([region, ...elements.map((element) => element.box)]);
+  const bbox = union([region, ...elements.map(drawnBox)]);
   const scale = Math.min(1, place.box[2] / bbox[2], place.box[3] / bbox[3]);
   return {
-    elements, bbox, scale, x: place.box[0], y: place.box[1], clip: true,
+    source: 'sheet', item, page: item.page, ids: new Set(elements.map((element) => element.id)),
+    elements, bbox, scale, home: false, x: place.box[0], y: place.box[1],
+  };
+};
+
+// Что рисуется на месте ряда в вебе: раскладка плюс готовые фигуры.
+export const placeView = ({
+  place, row, slideElements, country, sheetCache, missing,
+}) => {
+  const layout = placeLayout({
+    place, row, country, sheetCache, missing,
+  });
+  if (!layout) return null;
+  const elements = layout.source === 'slide'
+    ? slideElements.filter((element) => layout.ids.has(element.id))
+    : layout.elements;
+  return {
+    elements, bbox: layout.bbox, scale: layout.scale, x: layout.x, y: layout.y,
+    clip: layout.source === 'sheet',
   };
 };
 

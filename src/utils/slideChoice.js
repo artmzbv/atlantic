@@ -1,9 +1,12 @@
 // Выбор на слайде: направления правой колонки и правки рядов графиков.
 //
-// Приоритет источников: адрес → файл проекта → черновик в браузере →
-// предвыбор. Адрес первый, чтобы ссылкой можно было передать ровно тот
-// слайд, который видишь; файл — чтобы выбор уехал вместе с проектом и его
-// увидела выгрузка; браузер — чтобы примерять, ничего не сохраняя.
+// Приоритет источников: браузер → файл проекта
+// (src/data/slide/choice.json) → предвыбор. Браузер первый: правки,
+// сделанные здесь, видны сразу и переживают перезагрузку. Дев-сервер
+// записывает каждое изменение и в файл проекта (src/setupProxy.js), так что
+// выбор не пропадает при очистке браузера, одинаков в другом браузере и
+// уезжает вместе с проектом. В адресной строке выбора нет — она короткая
+// (route.js).
 
 import saved from '../data/slide/choice.json';
 import suggested from '../data/slide/directions_suggested.json';
@@ -31,92 +34,74 @@ const toStorage = (key, code, value) => {
   }
 };
 
-const urlFor = (code) => {
-  const params = new URLSearchParams(window.location.search);
-  return (params.get('country') || '').toUpperCase() === code ? params : null;
-};
-
-const toUrl = (code, name, value) => {
-  const params = new URLSearchParams(window.location.search);
-  params.set('view', 'slide');
-  params.set('country', code);
-  if (value) params.set(name, value);
-  else params.delete(name);
-  window.history.replaceState(null, '', `?${params.toString()}`);
+// Выбор страны — в файл проекта через дев-сервер. Запросы идут по одному,
+// в порядке правок: иначе быстрая вторая правка могла бы лечь в файл
+// раньше первой. У собранной версии сервера нет — запрос не проходит,
+// и выбор остаётся в браузере.
+const SAVE_URL = '/__slide-choice';
+let saving = Promise.resolve();
+const toProject = (code, part) => {
+  if (process.env.NODE_ENV !== 'development' || typeof fetch !== 'function') return;
+  const body = JSON.stringify({ code, ...part });
+  saving = saving
+    .then(() => fetch(SAVE_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body,
+    }))
+    .catch(() => {});
 };
 
 // Направления правой колонки; последним идёт предвыбор из разметки
-// проектов страны. Их не больше трёх: раньше сохранённое четвёртое
-// отбрасывается.
-const readAll = (code) => {
-  const params = urlFor(code);
-  if (params && params.get('dirs')) return params.get('dirs').split('|').filter(Boolean);
+// проектов страны. Незнакомые названия (переименованные в справочнике)
+// отбрасываются — иначе ряды графиков сдвигались бы относительно правой
+// колонки; повторы тоже (два ряда на одно направление); направлений не
+// больше трёх.
+const directionsFrom = (code) => {
+  const stored = fromStorage(DIRECTIONS, code);
+  if (Array.isArray(stored)) return stored;
   const file = (saved.directions || {})[code];
   if (Array.isArray(file) && file.length) return file;
-  const stored = fromStorage(DIRECTIONS, code);
-  return (Array.isArray(stored) && stored)
-    || (suggested.countries || {})[code]
-    || [];
+  return (suggested.countries || {})[code] || [];
 };
 
-// незнакомые названия (переименованные в справочнике) отбрасываются:
-// иначе ряды графиков сдвигались бы относительно правой колонки
-export const readDirections = (code) => readAll(code).filter(isDirection).slice(0, DIRECTION_MAX);
-
-// направления — в адрес, без записи в браузер: ссылка передаёт ровно тот
-// слайд, который видишь, даже если направления пришли из файла
-export const showDirections = (code, list) => toUrl(code, 'dirs', list.join('|'));
+export const readDirections = (code) => directionsFrom(code)
+  .filter((title, index, list) => isDirection(title) && list.indexOf(title) === index)
+  .slice(0, DIRECTION_MAX);
 
 export const writeDirections = (code, list) => {
   toStorage(DIRECTIONS, code, list);
-  toUrl(code, 'dirs', list.join('|'));
+  toProject(code, { directions: list });
 };
 
 // Правки рядов графиков: { «суб-направление»: [ключи графиков] }. Ряд без
-// правки берёт графики по умолчанию из привязки к направлению.
+// правки берёт графики по умолчанию из привязки к направлению. Битые
+// значения (не массивы) отбрасываются.
 const chartsOnly = (value) => (value && typeof value === 'object' && !Array.isArray(value)
   ? Object.fromEntries(Object.entries(value).filter(([, keys]) => Array.isArray(keys)))
   : null);
 
-export const readCharts = (code) => {
-  const params = urlFor(code);
-  if (params && params.get('charts')) {
-    try {
-      return chartsOnly(JSON.parse(params.get('charts'))) || {};
-    } catch (error) {
-      // битый адрес — дальше по приоритету
-    }
-  }
-  return chartsOnly((saved.charts || {})[code])
-    || chartsOnly(fromStorage(CHARTS, code))
-    || {};
-};
+export const readCharts = (code) => chartsOnly(fromStorage(CHARTS, code))
+  || chartsOnly((saved.charts || {})[code])
+  || {};
 
 export const writeCharts = (code, overrides) => {
   toStorage(CHARTS, code, overrides);
-  // «{}» тоже пишется: явное «без правок» не должно подменяться правками
-  // из файла после перезагрузки
-  toUrl(code, 'charts', JSON.stringify(overrides));
+  toProject(code, { charts: overrides });
 };
 
-// Весь выбор по странам — для файла src/data/slide/choice.json.
-export const choiceFile = (code, directions, charts) => {
-  let dirs = {};
-  let rows = {};
-  try {
-    dirs = JSON.parse(window.localStorage.getItem(DIRECTIONS) || '{}');
-    rows = JSON.parse(window.localStorage.getItem(CHARTS) || '{}');
-  } catch (error) {
-    dirs = {};
-    rows = {};
+// Старая ссылка ?view=slide&country=KEN&dirs=…&charts=…: выбор из неё
+// переносится в браузер, чтобы открылся ровно тот слайд.
+export const adoptLegacyLink = (params) => {
+  const code = (params.get('country') || '').toUpperCase();
+  if (!code) return;
+  if (params.get('dirs')) writeDirections(code, params.get('dirs').split('|').filter(Boolean));
+  if (params.get('charts')) {
+    try {
+      const overrides = chartsOnly(JSON.parse(params.get('charts')));
+      if (overrides) writeCharts(code, overrides);
+    } catch (error) {
+      // битый хвост старой ссылки — просто не переносим
+    }
   }
-  if (directions) dirs[code] = directions;
-  if (charts) rows[code] = charts;
-  return {
-    _comment: 'Выбор на слайде по странам. directions — код страны → суб-направления правой '
-      + 'колонки (не больше трёх). charts — код страны → { суб-направление: [ключи графиков ряда '
-      + 'из charts.json или slide:…] }, только правки; ряд без правки берёт графики по умолчанию.',
-    directions: { ...(saved.directions || {}), ...dirs },
-    charts: { ...(saved.charts || {}), ...rows },
-  };
 };

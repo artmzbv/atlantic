@@ -205,7 +205,7 @@ const ClippedTick = ({ x, y, payload, font, width }) => (
     fill={font.fill}
     fontFamily={font.fontFamily}
   >
-    {clipLabel(payload.value, width, font.fontSize)}
+    {clipLabel(payload.value, width, font.fontSize, font.fontFamily, x)}
   </text>
 );
 

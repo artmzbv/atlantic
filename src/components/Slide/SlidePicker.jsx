@@ -9,27 +9,36 @@ import {
   chartItem, missingCharts, resolveRows, withChoice, withoutPart,
 } from '../../utils/slideRows';
 import {
-  choiceFile, readCharts, readDirections, showDirections, writeCharts, writeDirections,
+  readCharts, readDirections, writeCharts, writeDirections,
 } from '../../utils/slideChoice';
-import { downloadJson } from '../../utils/edits';
+import { readRoute, showRoute } from '../../utils/route';
 import { useSheet } from '../../contexts/SheetContext';
 
 // Экран формата слайда: слева сводка рядов, справа сам слайд. Направления
 // выбираются кликом по блоку правой колонки, графики — кликом по месту
 // в ряду: у блока выпадает список. Ряды идут за первыми тремя
 // направлениями, их графики по умолчанию — из привязки к направлению.
-// Выбор живёт в адресе и в браузере; кнопка отдаёт файл для проекта,
-// чтобы его увидела выгрузка и коллега.
+// Выбор живёт в браузере (slideChoice.js), в адресе — только экран
+// и страна (route.js).
 const slotKey = (slot) => (slot.kind === 'dir' ? `dir-${slot.slot}` : `chart-${slot.row}-${slot.part}`);
 
 const SlidePicker = () => {
   const { country, content, setCountry } = useSheet();
 
-  // страна берётся из адреса: ссылка на слайд открывает нужную сразу
+  // Страна берётся из адреса (#/slide/KEN) один раз, при открытии; дальше
+  // адрес идёт за выбранной страной. Пока в контексте ещё страна по
+  // умолчанию, адрес не переписывается — иначе ссылка потерялась бы.
+  const linked = useRef(false);
   useEffect(() => {
-    const code = (new URLSearchParams(window.location.search)
-      .get('country') || '').toUpperCase();
-    if (code && code !== country.code) setCountry(code);
+    if (!linked.current) {
+      linked.current = true;
+      const code = readRoute().country;
+      if (code && code !== country.code) {
+        setCountry(code);
+        return;
+      }
+    }
+    showRoute('slide', country.code);
   }, [country.code, setCountry]);
 
   const [directions, setDirections] = useState([]);
@@ -42,10 +51,6 @@ const SlidePicker = () => {
     setDirections(list);
     setCharts(readCharts(country.code));
     setActive(null);
-    // В адрес — только когда открыта страна из адреса: при первом показе
-    // в контексте ещё страна по умолчанию, и запись подменила бы ссылку.
-    const linked = (new URLSearchParams(window.location.search).get('country') || '').toUpperCase();
-    if (list.length && (!linked || linked === country.code)) showDirections(country.code, list);
   }, [country.code]);
 
   // страна отдаётся слайду вместе с правками листа: контент один и тот же
@@ -108,15 +113,22 @@ const SlidePicker = () => {
 
   // Последний выбор побеждает: выбранный график снимается с правок
   // направлений, которых сейчас нет на слайде, — вернёшь направление,
-  // и он не встанет во второй ряд.
+  // и он не встанет во второй ряд. Правка, от которой ничего не
+  // осталось, убирается совсем: ряд вернётся с графиками по умолчанию,
+  // а не пустым «изменено вручную».
   const chooseChart = (key) => {
     focusSlot(active);
     if (key !== activeRow.keys[active.part]) {
       const onSlide = new Set(rows.map((row) => row.title));
-      const cleaned = Object.fromEntries(Object.entries(charts).map(([title, keys]) => [
-        title,
-        onSlide.has(title) || !Array.isArray(keys) ? keys : keys.map((item) => (item === key ? null : item)),
-      ]));
+      const cleaned = {};
+      Object.entries(charts).forEach(([title, keys]) => {
+        if (onSlide.has(title) || !Array.isArray(keys) || !keys.includes(key)) {
+          cleaned[title] = keys;
+          return;
+        }
+        const rest = keys.map((item) => (item === key ? null : item));
+        if (rest.some(Boolean)) cleaned[title] = rest;
+      });
       saveCharts({ ...cleaned, [activeRow.title]: withChoice(activeRow, active.part, key) });
     }
     setActive(null);
@@ -206,17 +218,6 @@ const SlidePicker = () => {
             </li>
           ))}
         </ol>
-        <p className="slide-picker__hint slide-picker__hint_gap">
-          Карта и заголовок на слайде всегда. Направления — кликом по блоку справа,
-          графики — кликом по графику в ряду или по пустому месту.
-        </p>
-        <button
-          type="button"
-          className="header__page"
-          onClick={() => downloadJson(choiceFile(country.code, directions, charts), 'choice.json')}
-        >
-          Скачать выбор
-        </button>
       </div>
 
       <div className="slide-picker__sheet">

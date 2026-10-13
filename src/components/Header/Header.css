@@ -21,12 +21,6 @@
   line-height: var(--line-height-tight);
 }
 
-.header__subtitle {
-  margin: var(--gap-xs) 0 0;
-  font-size: var(--font-size-s);
-  color: var(--color-ink-muted);
-}
-
 .header__controls {
   display: flex;
   align-items: center;
@@ -36,6 +30,10 @@
 .header__pages {
   display: flex;
   gap: var(--gap-xs);
+}
+
+.header__pages_hidden {
+  visibility: hidden;
 }
 
 .header__page {

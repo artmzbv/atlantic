@@ -1,0 +1,824 @@
+// Выгрузка слайда в PPTX прямо из браузера.
+//
+// Берётся шаблон слайда (public/slide/slide_1.pptx) и заполняется той же
+// механикой, что листы дашборда (exportPptx.js, на время — со слайдовым
+// макетом): заголовок, карта, направления, рубрики рядов, блоки шаблона
+// слайда с данными страны. Что где стоит — ровно как в вебе: состав рядов,
+// рамки и масштаб считает тот же код (slideRows.js, slideContent.js).
+//
+// Блоки дашборда в рядах (sheet:…) переносятся из выгрузки листа страны:
+// там их тексты и графики уже заполнены данными страны и альтернативами.
+// Их фигуры копируются в слайд вместе с частями (диаграммы с таблицами
+// данных, картинки, ссылки), собираются в группу и вписываются в место
+// ряда. Масштаб группы PowerPoint применяет только к рамкам фигур, поэтому
+// кегль, поля надписей, отступы, линии, таблицы и легенды диаграмм
+// ужимаются здесь же, а ссылки на тему оформления листа раскрываются в
+// явные цвета и шрифт — у слайда тема своя. Сверено рендером PowerPoint.
+
+import JSZip from 'jszip';
+import {
+  exportSheet, fillSlidePart, withLayout, shapeIdsOf, slidePartsInOrder,
+  NS, MIME, EMU_PER_PX, parse, serialize,
+} from './exportPptx';
+import {
+  DIRECTION_SLOTS, DIRECTION_STYLE, slideContent, slideSheet, missingBlocks,
+} from './slideContent';
+import {
+  ROWS, allSlideMembers, missingCharts, placeLayout, resolveRows, rowHeader, rowPlaces,
+} from './slideRows';
+import { readCharts, readDirections } from './slideChoice';
+
+const PUBLIC = process.env.PUBLIC_URL || '';
+const SLIDE_TEMPLATE = `${PUBLIC}/slide/slide_1.pptx`;
+const SHEET_TEMPLATE = `${PUBLIC}/sheet/template.pptx`;
+const XMLNS = 'http://www.w3.org/2000/xmlns/';
+const PACKAGE_REL_NS = 'http://schemas.openxmlformats.org/package/2006/relationships';
+
+// раскладка слайда — та же, что у веба (одинаковые блоки направлений)
+const SLIDE_ELEMENTS = slideSheet().elements;
+const elementById = new Map(SLIDE_ELEMENTS.map((element) => [element.id, element]));
+
+// Блоки направлений — одним оформлением, как в вебе (slideSheet): текст
+// с отбивкой и отступом маркера берётся у dir_2, остальные dir_* получают
+// его копию до заполнения. Рамку (место и ширину) ставит раскладка.
+const unifyDirections = async (zip, slidePath) => {
+  const doc = parse(await zip.file(slidePath).async('string'));
+  const shapes = new Map(Array.from(doc.getElementsByTagNameNS(NS.p, 'sp'))
+    .map((shape) => [shape.getElementsByTagNameNS(NS.p, 'cNvPr')[0]?.getAttribute('name'), shape]));
+  const nameOf = (id) => id.slice(id.indexOf('-') + 1);
+  const pattern = shapes.get(nameOf(DIRECTION_STYLE));
+  const body = pattern && pattern.getElementsByTagNameNS(NS.p, 'txBody')[0];
+  if (!body) return;
+  DIRECTION_SLOTS.filter((id) => id !== DIRECTION_STYLE).forEach((id) => {
+    const shape = shapes.get(nameOf(id));
+    const own = shape && shape.getElementsByTagNameNS(NS.p, 'txBody')[0];
+    if (own) shape.replaceChild(body.cloneNode(true), own);
+  });
+  zip.file(slidePath, serialize(doc));
+};
+
+const fetchZip = async (url) => {
+  const response = await fetch(url);
+  if (!response.ok) throw new Error(`шаблон не найден (${response.status})`);
+  return JSZip.loadAsync(await response.arrayBuffer());
+};
+
+// Кегль текста и подписей: sz у прогонов и стилей абзацев (в слайде и в
+// частях диаграмм — там те же a:rPr / a:defRPr). Ужатый кегль берётся
+// ещё на 2% меньше: рамки надписей PowerPoint подогнал под текст впритык
+// («Энергетика» шире своего места на 0,0002 pt), а ширину строки мелким
+// кеглем он считает не строго пропорционально — без запаса последняя
+// буква или цифра уходила на вторую строку («Энергетик/а», «33/5/4»).
+// На глаз 2% не видно.
+const SIZED = new Set(['rPr', 'defRPr', 'endParaRPr']);
+const TEXT_SLACK = 0.98;
+const scaleSizes = (root, scale) => {
+  if (scale >= 0.999) return;
+  Array.from(root.getElementsByTagName('*')).forEach((node) => {
+    if (node.namespaceURI !== NS.a || !SIZED.has(node.localName)) return;
+    const size = Number(node.getAttribute('sz'));
+    if (size) node.setAttribute('sz', String(Math.max(100, Math.floor(size * scale * TEXT_SLACK))));
+  });
+};
+
+// Прочие длины, которые PowerPoint при масштабе группы тоже не трогает:
+// поля надписей, отступы и интервалы абзацев, разрядка, толщина линий,
+// маркеры. Без них ужатый текст переносится раньше, чем в вебе, где блок
+// уменьшается целиком: поле 0,1″ съедает узкую рамку («Туриз/м»).
+const INSETS = {
+  lIns: 91440, rIns: 91440, tIns: 45720, bIns: 45720,
+};
+const CELL_MARGINS = {
+  marL: 91440, marR: 91440, marT: 45720, marB: 45720,
+};
+const PARAGRAPH = /^(pPr|defPPr|lvl\dpPr)$/;
+const scaleAttr = (node, name, scale, fallback, min = -Infinity) => {
+  const raw = node.getAttribute(name);
+  const value = raw === null || raw === '' ? fallback : Number(raw);
+  if (value === undefined || Number.isNaN(value)) return;
+  node.setAttribute(name, String(Math.max(min, Math.floor(value * scale))));
+};
+const scaleLengths = (root, scale) => {
+  if (scale >= 0.999) return;
+  Array.from(root.getElementsByTagName('*')).forEach((node) => {
+    const name = node.localName;
+    if (node.namespaceURI === NS.c) {
+      if (name === 'size' && node.parentNode && node.parentNode.localName === 'marker') {
+        scaleAttr(node, 'val', scale, undefined, 2);
+      }
+      return;
+    }
+    if (node.namespaceURI !== NS.a) return;
+    if (name === 'bodyPr' && node.parentNode && node.parentNode.localName === 'txBody') {
+      Object.entries(INSETS).forEach(([attr, def]) => scaleAttr(node, attr, scale, def));
+    } else if (name === 'tcPr') {
+      Object.entries(CELL_MARGINS).forEach(([attr, def]) => scaleAttr(node, attr, scale, def));
+    } else if (PARAGRAPH.test(name)) {
+      scaleAttr(node, 'marL', scale);
+      scaleAttr(node, 'indent', scale);
+    } else if (SIZED.has(name)) {
+      scaleAttr(node, 'spc', scale);
+    } else if (name === 'spcPts' || name === 'buSzPts') {
+      scaleAttr(node, 'val', scale);
+    } else if (name === 'tab') {
+      scaleAttr(node, 'pos', scale);
+    } else if (name === 'tr') {
+      // Таблицу масштаб группы не трогает вовсе: PowerPoint ставит её
+      // в пересчитанный угол, но ширины столбцов и высоты строк берёт
+      // как есть — таблица островов вылезала на текст под ней.
+      scaleAttr(node, 'h', scale);
+    } else if (name === 'gridCol') {
+      scaleAttr(node, 'w', scale);
+    } else if (name === 'ln') {
+      scaleAttr(node, 'w', scale);
+    }
+  });
+};
+
+const scaleAll = (root, scale) => {
+  scaleSizes(root, scale);
+  scaleLengths(root, scale);
+};
+
+// Легенда ужатой диаграммы. Значок и поля у пункта легенды PowerPoint не
+// ужимает, и текст в той же доле ширины переносится чаще: пункты перестают
+// влезать и пропадают. Особенно у линий — их значок, образец линии, около
+// 22 pt при любом кегле: у населения пропадал «Медианный возраст», у темпов
+// роста ВВП — «Африка».
+//  - Боковой легенде отдаётся свободное поле до края диаграммы, легенде
+//    линий над или под графиком — вся ширина.
+//  - Если среди рядов есть линия, кегль легенды уменьшается так, чтобы её
+//    текст занял ту же долю места рядом со значком, что на листе: в ряду
+//    место делят все пункты, в столбик у каждого вся ширина легенды.
+const LINE_KEY = 22;
+const fitLegend = (doc, frameWidth, scale) => {
+  const plot = doc.getElementsByTagNameNS(NS.c, 'plotArea')[0];
+  const legend = doc.getElementsByTagNameNS(NS.c, 'legend')[0];
+  const layout = legend && legend.getElementsByTagNameNS(NS.c, 'manualLayout')[0];
+  if (!plot || !layout) return;
+  const mode = layout.getElementsByTagNameNS(NS.c, 'xMode')[0];
+  const x = layout.getElementsByTagNameNS(NS.c, 'x')[0];
+  const w = layout.getElementsByTagNameNS(NS.c, 'w')[0];
+  if (!mode || mode.getAttribute('val') !== 'edge' || !x || !w) return;
+  const position = legend.getElementsByTagNameNS(NS.c, 'legendPos')[0];
+  const side = position ? position.getAttribute('val') : 'r';
+  const lines = Boolean(plot.getElementsByTagNameNS(NS.c, 'lineChart')[0]);
+  const left = Number(x.getAttribute('val'));
+  const width = Number(w.getAttribute('val'));
+  let wider = width;
+  if (side === 'r') {
+    wider = Math.max(width, 1 - left);
+  } else if (side === 'l') {
+    wider = left + width;
+    x.setAttribute('val', '0');
+  } else if (lines) {
+    wider = 1;
+    x.setAttribute('val', '0');
+  }
+  w.setAttribute('val', String(wider));
+
+  const font = legend.getElementsByTagNameNS(NS.a, 'defRPr')[0];
+  const size = font ? Number(font.getAttribute('sz')) : 0;
+  if (!lines || !size) return;
+  const deleted = Array.from(legend.getElementsByTagNameNS(NS.c, 'legendEntry'))
+    .filter((entry) => {
+      const flag = entry.getElementsByTagNameNS(NS.c, 'delete')[0];
+      return flag && flag.getAttribute('val') === '1';
+    }).length;
+  const count = plot.getElementsByTagNameNS(NS.c, 'ser').length - deleted;
+  const keys = side === 't' || side === 'b' ? count * LINE_KEY : LINE_KEY;
+  const before = width * (frameWidth / scale) - keys;
+  const after = wider * frameWidth - keys;
+  if (count < 2 || before <= 0 || after <= 0) return;
+  const fitted = Math.floor((size / (scale * TEXT_SLACK)) * (after / before));
+  if (fitted < size) font.setAttribute('sz', String(Math.max(100, fitted)));
+};
+
+// ---------------------------------------------------------- тема листа
+
+// Тема оформления у слайда своя: шрифт Aptos вместо Arial, другие «второй
+// тёмный» (tx2) и цвет ссылок, толще линии стилей. Фигуры и диаграммы
+// листа, которые ссылаются на тему, взяли бы всё это у слайда: ссылки
+// стали чёрными, рамка карты цифровой экономики — толстой. Поэтому в
+// копиях ссылки на тему листа раскрываются в явные значения.
+const CLR_MAP = {
+  tx1: 'dk1', bg1: 'lt1', tx2: 'dk2', bg2: 'lt2',
+};
+const THEME_FONTS = { '+mn-lt': 'minor', '+mj-lt': 'major' };
+const HLINK_COLOR_EXT = '{A12FA001-AC4F-418D-AE19-62706E023703}';
+const HLINK_COLOR_NS = 'http://schemas.microsoft.com/office/drawing/2018/hyperlinkcolor';
+const RUN_PROPS = new Set(['rPr', 'defRPr', 'endParaRPr']);
+const FILLS = new Set(['noFill', 'solidFill', 'gradFill', 'blipFill', 'pattFill', 'grpFill']);
+const AFTER_LATIN = new Set(['ea', 'cs', 'sym', 'hlinkClick', 'hlinkMouseOver', 'rtl', 'extLst']);
+const AFTER_LINE = new Set(['effectLst', 'effectDag', 'scene3d', 'sp3d', 'extLst']);
+const AFTER_TEXT = {
+  c: new Set(['externalData', 'printSettings', 'userShapes', 'extLst']),
+  cx: new Set(['clrMapOvr', 'fmtOvrs', 'printSettings', 'extLst']),
+};
+
+const elements = (node) => Array.from(node.childNodes).filter((item) => item.nodeType === 1);
+const firstOf = (node, names) => elements(node).find((item) => names.has(item.localName)) || null;
+const own = (node, ns, name) => elements(node)
+  .find((item) => item.namespaceURI === ns && item.localName === name) || null;
+
+const readTheme = async (zip) => {
+  const path = zip.file('ppt/theme/theme1.xml')
+    ? 'ppt/theme/theme1.xml'
+    : Object.keys(zip.files).find((name) => /^ppt\/theme\/theme\d+\.xml$/.test(name));
+  const doc = parse(await zip.file(path).async('string'));
+  const colors = {};
+  const scheme = doc.getElementsByTagNameNS(NS.a, 'clrScheme')[0];
+  (scheme ? elements(scheme) : []).forEach((node) => {
+    const [value] = elements(node);
+    if (value) {
+      colors[node.localName] = value.localName === 'sysClr'
+        ? value.getAttribute('lastClr')
+        : value.getAttribute('val');
+    }
+  });
+  const lineList = doc.getElementsByTagNameNS(NS.a, 'lnStyleLst')[0];
+  const fontOf = (name) => {
+    const font = doc.getElementsByTagNameNS(NS.a, name)[0];
+    const latin = font && font.getElementsByTagNameNS(NS.a, 'latin')[0];
+    return (latin && latin.getAttribute('typeface')) || 'Arial';
+  };
+  return {
+    colors,
+    lines: lineList ? elements(lineList) : [],
+    minor: fontOf('minorFont'),
+    major: fontOf('majorFont'),
+  };
+};
+
+// шрифт по умолчанию у свойств прогона, если свой не задан
+const ensureLatin = (props, typeface) => {
+  if (own(props, NS.a, 'latin')) return;
+  const latin = props.ownerDocument.createElementNS(NS.a, 'a:latin');
+  latin.setAttribute('typeface', typeface);
+  props.insertBefore(latin, firstOf(props, AFTER_LATIN));
+};
+
+// Шрифт текста без своего шрифта — из списка стилей самой надписи.
+const LEVELS = ['defPPr', ...Array.from({ length: 9 }, (_, index) => `lvl${index + 1}pPr`)];
+const levelOf = (paragraph) => {
+  const props = own(paragraph, NS.a, 'pPr');
+  return Number((props && props.getAttribute('lvl')) || 0);
+};
+const defaultFont = (body, typeface) => {
+  const doc = body.ownerDocument;
+  const bodyPr = own(body, NS.a, 'bodyPr');
+  let list = own(body, NS.a, 'lstStyle');
+  if (!list) {
+    list = doc.createElementNS(NS.a, 'a:lstStyle');
+    body.insertBefore(list, bodyPr ? bodyPr.nextSibling : body.firstChild);
+  }
+  const used = new Set(elements(body).filter((item) => item.localName === 'p').map(levelOf));
+  used.forEach((level) => {
+    const name = LEVELS[level + 1];
+    if (!name) return;
+    let style = own(list, NS.a, name);
+    if (!style) {
+      style = doc.createElementNS(NS.a, `a:${name}`);
+      const later = elements(list).find((item) => item.localName === 'extLst'
+        || LEVELS.indexOf(item.localName) > LEVELS.indexOf(name)) || null;
+      list.insertBefore(style, later);
+    }
+    let props = own(style, NS.a, 'defRPr');
+    if (!props) {
+      props = doc.createElementNS(NS.a, 'a:defRPr');
+      style.insertBefore(props, own(style, NS.a, 'extLst'));
+    }
+    ensureLatin(props, typeface);
+  });
+};
+
+// Ссылка красится своим цветом прогона (hlinkClr = tx), а не цветом ссылок
+// темы слайда; прогону без цвета — цвет ссылок темы листа.
+const keepLinkColor = (link, color) => {
+  const doc = link.ownerDocument;
+  const props = link.parentNode;
+  if (!firstOf(props, FILLS) && color) {
+    const fill = doc.createElementNS(NS.a, 'a:solidFill');
+    const value = doc.createElementNS(NS.a, 'a:srgbClr');
+    value.setAttribute('val', color);
+    fill.appendChild(value);
+    const line = own(props, NS.a, 'ln');
+    props.insertBefore(fill, line ? line.nextSibling : props.firstChild);
+  }
+  let list = own(link, NS.a, 'extLst');
+  if (!list) {
+    list = doc.createElementNS(NS.a, 'a:extLst');
+    link.appendChild(list);
+  }
+  if (elements(list).some((ext) => ext.getAttribute('uri') === HLINK_COLOR_EXT)) return;
+  const ext = doc.createElementNS(NS.a, 'a:ext');
+  ext.setAttribute('uri', HLINK_COLOR_EXT);
+  const mode = doc.createElementNS(HLINK_COLOR_NS, 'ahyp:hlinkClr');
+  mode.setAttribute('val', 'tx');
+  ext.appendChild(mode);
+  list.appendChild(ext);
+};
+
+// Линия из стиля фигуры (lnRef): толщина и вид — из темы листа.
+const keepStyleLine = (shape, theme) => {
+  const style = own(shape, NS.p, 'style');
+  const ref = style && own(style, NS.a, 'lnRef');
+  const index = ref ? Number(ref.getAttribute('idx')) : 0;
+  const props = own(shape, NS.p, 'spPr');
+  const themed = theme.lines[index - 1];
+  if (!index || !props || !themed) return;
+  const line = own(props, NS.a, 'ln');
+  if (line) {
+    if (!line.hasAttribute('w') && themed.hasAttribute('w')) line.setAttribute('w', themed.getAttribute('w'));
+    return;
+  }
+  const doc = shape.ownerDocument;
+  const copy = doc.importNode(themed, true);
+  const [color] = elements(ref);
+  Array.from(copy.getElementsByTagNameNS(NS.a, 'schemeClr'))
+    .filter((node) => node.getAttribute('val') === 'phClr')
+    .forEach((node) => {
+      if (color) node.parentNode.replaceChild(color.cloneNode(true), node);
+      else node.setAttribute('val', 'tx1');
+    });
+  props.insertBefore(copy, firstOf(props, AFTER_LINE));
+};
+
+// диаграмма: шрифт по умолчанию — в свойствах текста всей диаграммы
+const chartFont = (doc, typeface) => {
+  const space = doc.documentElement;
+  if (!space || space.localName !== 'chartSpace') return;
+  const ns = space.namespaceURI;
+  const prefix = ns === NS.cx ? 'cx' : 'c';
+  let text = own(space, ns, 'txPr');
+  if (!text) {
+    text = doc.createElementNS(ns, `${prefix}:txPr`);
+    text.appendChild(doc.createElementNS(NS.a, 'a:bodyPr'));
+    text.appendChild(doc.createElementNS(NS.a, 'a:lstStyle'));
+    const paragraph = doc.createElementNS(NS.a, 'a:p');
+    const props = doc.createElementNS(NS.a, 'a:pPr');
+    props.appendChild(doc.createElementNS(NS.a, 'a:defRPr'));
+    paragraph.appendChild(props);
+    const end = doc.createElementNS(NS.a, 'a:endParaRPr');
+    end.setAttribute('lang', 'ru-RU');
+    paragraph.appendChild(end);
+    text.appendChild(paragraph);
+    space.insertBefore(text, firstOf(space, AFTER_TEXT[prefix]));
+  }
+  Array.from(text.getElementsByTagNameNS(NS.a, 'defRPr'))
+    .forEach((props) => ensureLatin(props, typeface));
+};
+
+const retheme = (root, theme) => {
+  const doc = root.ownerDocument || root;
+  const all = () => Array.from(root.getElementsByTagName('*'));
+  all().filter((node) => node.namespaceURI === NS.p && ['sp', 'cxnSp', 'pic'].includes(node.localName))
+    .forEach((shape) => keepStyleLine(shape, theme));
+  all().filter((node) => node.namespaceURI === NS.a && node.localName === 'hlinkClick'
+    && RUN_PROPS.has(node.parentNode.localName))
+    .forEach((link) => keepLinkColor(link, theme.colors.hlink));
+  all().filter((node) => node.namespaceURI === NS.a && node.localName === 'schemeClr')
+    .forEach((node) => {
+      const name = node.getAttribute('val');
+      const color = theme.colors[CLR_MAP[name] || name];
+      if (!color) return;
+      const value = doc.createElementNS(NS.a, 'a:srgbClr');
+      value.setAttribute('val', color);
+      while (node.firstChild) value.appendChild(node.firstChild);
+      node.parentNode.replaceChild(value, node);
+    });
+  all().filter((node) => node.namespaceURI === NS.a && node.localName === 'latin')
+    .forEach((node) => {
+      const slot = THEME_FONTS[node.getAttribute('typeface')];
+      if (slot) node.setAttribute('typeface', theme[slot]);
+    });
+  all().filter((node) => node.localName === 'txBody')
+    .forEach((body) => defaultFont(body, theme.minor));
+  if (!root.ownerDocument) chartFont(root, theme.minor);
+};
+
+// путь части относительно папки другой части («../charts/chart3.xml»)
+const resolvePart = (fromDir, target) => {
+  const parts = `${fromDir}/${target}`.split('/');
+  const out = [];
+  parts.forEach((part) => {
+    if (!part || part === '.') return;
+    if (part === '..') out.pop();
+    else out.push(part);
+  });
+  return out.join('/');
+};
+
+const relativePart = (fromDir, path) => {
+  const from = fromDir.split('/');
+  const to = path.split('/');
+  while (from.length && to.length && from[0] === to[0]) {
+    from.shift();
+    to.shift();
+  }
+  return [...from.map(() => '..'), ...to].join('/');
+};
+
+const dirOf = (path) => path.slice(0, path.lastIndexOf('/'));
+const fileOf = (path) => path.slice(path.lastIndexOf('/') + 1);
+const relsPathOf = (path) => `${dirOf(path)}/_rels/${fileOf(path)}.rels`;
+
+// Перенос частей пакета листа в пакет слайда: часть копируется под новым
+// именем вместе со своими связями (у диаграммы — таблица данных, стили,
+// подписи-фигуры), типы содержимого — следом.
+const makeCopier = async (src, dst) => {
+  const theme = await readTheme(src);
+  const srcTypes = parse(await src.file('[Content_Types].xml').async('string'));
+  const dstTypes = parse(await dst.file('[Content_Types].xml').async('string'));
+  const copied = new Map();
+  let counter = 0;
+
+  const ensureType = (srcPath, dstPath) => {
+    const override = Array.from(srcTypes.getElementsByTagName('Override'))
+      .find((node) => node.getAttribute('PartName') === `/${srcPath}`);
+    if (override) {
+      const node = dstTypes.createElementNS(dstTypes.documentElement.namespaceURI, 'Override');
+      node.setAttribute('PartName', `/${dstPath}`);
+      node.setAttribute('ContentType', override.getAttribute('ContentType'));
+      dstTypes.documentElement.appendChild(node);
+      return override.getAttribute('ContentType');
+    }
+    const extension = srcPath.slice(srcPath.lastIndexOf('.') + 1).toLowerCase();
+    const has = Array.from(dstTypes.getElementsByTagName('Default'))
+      .some((node) => (node.getAttribute('Extension') || '').toLowerCase() === extension);
+    const def = Array.from(srcTypes.getElementsByTagName('Default'))
+      .find((node) => (node.getAttribute('Extension') || '').toLowerCase() === extension);
+    if (!has && def) {
+      const node = dstTypes.createElementNS(dstTypes.documentElement.namespaceURI, 'Default');
+      node.setAttribute('Extension', def.getAttribute('Extension'));
+      node.setAttribute('ContentType', def.getAttribute('ContentType'));
+      dstTypes.documentElement.appendChild(node);
+    }
+    return def ? def.getAttribute('ContentType') : '';
+  };
+
+  const copyPart = async (srcPath, scale) => {
+    if (copied.has(srcPath)) return copied.get(srcPath);
+    const file = src.file(srcPath);
+    if (!file) return null;
+    const dot = srcPath.lastIndexOf('.');
+    let dstPath;
+    do {
+      counter += 1;
+      dstPath = `${srcPath.slice(0, dot)}_s${counter}${srcPath.slice(dot)}`;
+    } while (dst.file(dstPath));
+    copied.set(srcPath, dstPath);
+
+    const type = ensureType(srcPath, dstPath);
+    if (/chart|drawingml/i.test(type) && /\.xml$/i.test(srcPath)) {
+      const doc = parse(await file.async('string'));
+      retheme(doc, theme);
+      scaleAll(doc, scale);
+      dst.file(dstPath, serialize(doc));
+    } else {
+      dst.file(dstPath, await file.async('uint8array'));
+    }
+
+    const relsFile = src.file(relsPathOf(srcPath));
+    if (relsFile) {
+      const rels = parse(await relsFile.async('string'));
+      for (const rel of Array.from(rels.getElementsByTagName('Relationship'))) {
+        if (rel.getAttribute('TargetMode') === 'External') continue;
+        const target = resolvePart(dirOf(srcPath), rel.getAttribute('Target'));
+        const moved = await copyPart(target, scale);
+        if (moved) rel.setAttribute('Target', relativePart(dirOf(dstPath), moved));
+      }
+      dst.file(relsPathOf(dstPath), serialize(rels));
+    }
+    return dstPath;
+  };
+
+  // правка уже перенесённой части
+  const edit = async (path, change) => {
+    const file = dst.file(path);
+    if (!file) return;
+    const doc = parse(await file.async('string'));
+    change(doc);
+    dst.file(path, serialize(doc));
+  };
+
+  return {
+    theme,
+    copyPart,
+    edit,
+    save: () => dst.file('[Content_Types].xml', serialize(dstTypes)),
+  };
+};
+
+const SHAPES = new Set(['sp', 'pic', 'cxnSp', 'graphicFrame', 'grpSp', 'AlternateContent']);
+
+// Выгрузка листа метит фигуры тем id, под которым их заполняла. Заново
+// считать id по готовому листу нельзя: снятые с листа фигуры (альтернативы
+// других стран) из него уже удалены, и повторы имён нумеруются иначе —
+// вместо графика «Добывающего сектора» бралась подпись из альтернативы
+// Джибути.
+const ID_MARK = 'data-slide-id';
+const markIds = (node, id) => node.setAttribute(ID_MARK, id);
+
+// Блок дашборда: фигуры листа страны с нужными id — копиями, группой.
+const copySheetBlock = async ({
+  layout, dashDoc, dashRels, slideDoc, slideRels, copier, nextId,
+}) => {
+  const spTree = dashDoc.getElementsByTagNameNS(NS.p, 'spTree')[0];
+  const idOf = new Map(Array.from(spTree.getElementsByTagName('*'))
+    .filter((node) => node.hasAttribute(ID_MARK))
+    .map((node) => [node, node.getAttribute(ID_MARK)]));
+  const tops = Array.from(spTree.childNodes)
+    .filter((node) => node.nodeType === 1 && SHAPES.has(node.localName));
+
+  const picked = [];
+  tops.forEach((top) => {
+    const inside = [...idOf.entries()].filter(([node]) => node === top || top.contains(node));
+    if (!inside.some(([, id]) => layout.ids.has(id))) return;
+    // чужие фигуры внутри общей группы помечаются и вырезаются из копии
+    inside.forEach(([node, id]) => {
+      if (!layout.ids.has(id)) node.setAttribute('data-drop', '1');
+    });
+    const copy = top.cloneNode(true);
+    inside.forEach(([node]) => node.removeAttribute('data-drop'));
+    Array.from(copy.getElementsByTagName('*'))
+      .filter((node) => node.getAttribute && node.getAttribute('data-drop'))
+      .forEach((node) => node.parentNode.removeChild(node));
+    picked.push(copy);
+  });
+  if (!picked.length) return;
+
+  // связи: диаграммы, картинки, ссылки — в пакет и связи слайда
+  const relById = new Map(Array.from(dashRels.getElementsByTagName('Relationship'))
+    .map((rel) => [rel.getAttribute('Id'), rel]));
+  const used = new Set(Array.from(slideRels.getElementsByTagName('Relationship'))
+    .map((rel) => rel.getAttribute('Id')));
+  const remapped = new Map();
+  const newRel = (type, target, external) => {
+    let n = used.size + 1;
+    while (used.has(`rId${n}`)) n += 1;
+    const id = `rId${n}`;
+    used.add(id);
+    const rel = slideRels.createElementNS(PACKAGE_REL_NS, 'Relationship');
+    rel.setAttribute('Id', id);
+    rel.setAttribute('Type', type);
+    rel.setAttribute('Target', target);
+    if (external) rel.setAttribute('TargetMode', 'External');
+    slideRels.documentElement.appendChild(rel);
+    return id;
+  };
+  const remap = async (oldId) => {
+    if (remapped.has(oldId)) return remapped.get(oldId);
+    const rel = relById.get(oldId);
+    if (!rel) return null;
+    let id;
+    if (rel.getAttribute('TargetMode') === 'External') {
+      id = newRel(rel.getAttribute('Type'), rel.getAttribute('Target'), true);
+    } else {
+      const moved = await copier.copyPart(resolvePart('ppt/slides', rel.getAttribute('Target')), layout.scale);
+      if (!moved) return null;
+      id = newRel(rel.getAttribute('Type'), relativePart('ppt/slides', moved), false);
+    }
+    remapped.set(oldId, id);
+    return id;
+  };
+
+  const group = slideDoc.createElementNS(NS.p, 'p:grpSp');
+  const nv = slideDoc.createElementNS(NS.p, 'p:nvGrpSpPr');
+  const cNvPr = slideDoc.createElementNS(NS.p, 'p:cNvPr');
+  cNvPr.setAttribute('id', String(nextId()));
+  cNvPr.setAttribute('name', layout.item.key.replace(':', '_'));
+  nv.appendChild(cNvPr);
+  nv.appendChild(slideDoc.createElementNS(NS.p, 'p:cNvGrpSpPr'));
+  nv.appendChild(slideDoc.createElementNS(NS.p, 'p:nvPr'));
+  group.appendChild(nv);
+  const grpPr = slideDoc.createElementNS(NS.p, 'p:grpSpPr');
+  const xfrm = slideDoc.createElementNS(NS.a, 'a:xfrm');
+  const put = (name, attrs) => {
+    const node = slideDoc.createElementNS(NS.a, `a:${name}`);
+    Object.entries(attrs).forEach(([key, value]) => node.setAttribute(key, String(Math.round(value))));
+    xfrm.appendChild(node);
+  };
+  const [bx, by, bw, bh] = layout.bbox;
+  put('off', { x: layout.x * EMU_PER_PX, y: layout.y * EMU_PER_PX });
+  put('ext', { cx: bw * layout.scale * EMU_PER_PX, cy: bh * layout.scale * EMU_PER_PX });
+  put('chOff', { x: bx * EMU_PER_PX, y: by * EMU_PER_PX });
+  put('chExt', { cx: bw * EMU_PER_PX, cy: bh * EMU_PER_PX });
+  grpPr.appendChild(xfrm);
+  group.appendChild(grpPr);
+
+  for (const copy of picked) {
+    const node = slideDoc.importNode(copy, true);
+    for (const element of [node, ...Array.from(node.getElementsByTagName('*'))]) {
+      if (element.removeAttribute) element.removeAttribute(ID_MARK);
+      for (const attribute of Array.from(element.attributes || [])) {
+        if (attribute.namespaceURI === NS.r) {
+          const id = await remap(attribute.value);
+          if (id) element.setAttributeNS(NS.r, attribute.name, id);
+        }
+      }
+      if (element.localName === 'cNvPr' && element.namespaceURI === NS.p) {
+        element.setAttribute('id', String(nextId()));
+      }
+    }
+    retheme(node, copier.theme);
+    scaleAll(node, layout.scale);
+    group.appendChild(node);
+  }
+  slideDoc.getElementsByTagNameNS(NS.p, 'spTree')[0].appendChild(group);
+
+  // легенды — по ширине диаграммы на слайде
+  if (layout.scale >= 0.999) return;
+  const targetOf = new Map(Array.from(slideRels.getElementsByTagName('Relationship'))
+    .map((rel) => [rel.getAttribute('Id'), rel.getAttribute('Target')]));
+  const charts = Array.from(group.getElementsByTagNameNS(NS.c, 'chart'))
+    .filter((chart) => chart.getAttributeNS(NS.r, 'id'));
+  for (const chart of charts) {
+    let frame = chart;
+    while (frame && frame.localName !== 'graphicFrame') frame = frame.parentNode;
+    const xfrm = frame && frame.getElementsByTagNameNS(NS.p, 'xfrm')[0];
+    const ext = xfrm && xfrm.getElementsByTagNameNS(NS.a, 'ext')[0];
+    const target = targetOf.get(chart.getAttributeNS(NS.r, 'id'));
+    if (ext && target) {
+      const frameWidth = (Number(ext.getAttribute('cx')) / 12700) * layout.scale;
+      // eslint-disable-next-line no-await-in-loop
+      await copier.edit(resolvePart('ppt/slides', target),
+        (doc) => fitLegend(doc, frameWidth, layout.scale));
+    }
+  }
+};
+
+export const exportSlide = async (country, content) => {
+  const source = { ...country, ...content };
+  const directions = readDirections(country.code);
+  const missing = new Set([...missingBlocks(source), ...missingCharts(source)]);
+  const rows = resolveRows(directions, readCharts(country.code), missing);
+  const base = slideContent(source, directions);
+
+  // содержимое фигур слайда — как в вебе; плюс раскладка рядов
+  const fill = {
+    text: { ...base.text },
+    charts: { ...base.charts },
+    // картинки самого шаблона слайда (якоря, иконки) уже в пакете — заново
+    // подставляется только карта страны
+    images: Object.fromEntries(Object.entries(base.images)
+      .filter(([, image]) => !String((image && image.url) || '').includes('/slide/'))),
+    boxes: { ...base.boxes },
+    hidden: new Set(base.hidden),
+    tables: base.tables || {},
+    blankEmpty: false,
+  };
+  const placed = new Set();
+  const fontScale = new Map();
+  const sheetBlocks = [];
+  const cache = new Map();
+  rows.forEach((row) => {
+    const header = rowHeader(row);
+    if (header) {
+      fill.text[header.id] = [[row.category]];
+      fill.boxes[header.id] = header.box;
+    }
+    rowPlaces(row).forEach((place) => {
+      if (!place.key) return;
+      const layout = placeLayout({
+        place, row, country: source, sheetCache: cache, missing,
+      });
+      if (!layout) return;
+      if (layout.source === 'sheet') {
+        sheetBlocks.push(layout);
+        return;
+      }
+      layout.ids.forEach((id) => {
+        placed.add(id);
+        if (layout.home) return;
+        const [x, y, w, h] = elementById.get(id).box;
+        fill.boxes[id] = [
+          layout.x + (x - layout.bbox[0]) * layout.scale,
+          layout.y + (y - layout.bbox[1]) * layout.scale,
+          w * layout.scale,
+          h * layout.scale,
+        ];
+        if (layout.scale < 0.999) fontScale.set(id, layout.scale);
+      });
+    });
+  });
+  allSlideMembers().forEach((id) => { if (!placed.has(id)) fill.hidden.add(id); });
+  ROWS.forEach((row, index) => { if (index >= rows.length) fill.hidden.add(row.header); });
+
+  // блоки дашборда — из выгрузки листа страны (до подмены макета)
+  let dash = null;
+  if (sheetBlocks.length) {
+    const sheet = {
+      ...country,
+      text: content.text,
+      charts: content.charts,
+      images: content.images,
+      boxes: content.boxes,
+      hidden: content.hidden,
+      tables: content.tables,
+      onNode: markIds,
+    };
+    dash = await JSZip.loadAsync(await exportSheet(sheet, SHEET_TEMPLATE));
+  }
+
+  const zip = await fetchZip(SLIDE_TEMPLATE);
+  const [slidePath] = await slidePartsInOrder(zip);
+  await unifyDirections(zip, slidePath);
+  await withLayout(SLIDE_ELEMENTS, async () => {
+    await fillSlidePart(zip, slidePath, 'p1-', fill);
+
+    // Ужатые блоки шаблона: кегль — вместе с рамкой. Карточки портов:
+    // в шаблоне у первой «Доля…» и «Основные товары» — один абзац с
+    // переносом строки внутри; данные раскладываются по образцу второй
+    // (абзацами, как в вебе), и старый перенос рвал строку посередине.
+    // У диаграммы кегль и линии лежат в её части — их тоже.
+    const doc = parse(await zip.file(slidePath).async('string'));
+    const spTree = doc.getElementsByTagNameNS(NS.p, 'spTree')[0];
+    const slideRels = parse(await zip.file(relsPathOf(slidePath)).async('string'));
+    const targetOf = new Map(Array.from(slideRels.getElementsByTagName('Relationship'))
+      .map((rel) => [rel.getAttribute('Id'), rel.getAttribute('Target')]));
+    const chartScales = new Map();
+    shapeIdsOf(spTree, 'p1-').forEach((id, node) => {
+      if (fontScale.has(id)) {
+        const scale = fontScale.get(id);
+        scaleAll(node, scale);
+        Array.from(node.getElementsByTagName('*'))
+          .filter((child) => child.localName === 'chart' && child.getAttributeNS(NS.r, 'id'))
+          .forEach((chart) => {
+            const target = targetOf.get(chart.getAttributeNS(NS.r, 'id'));
+            if (target) chartScales.set(resolvePart(dirOf(slidePath), target), scale);
+          });
+      }
+      if (/^p1-port_\d_card$/.test(id)) {
+        Array.from(node.getElementsByTagNameNS(NS.a, 'br'))
+          .forEach((br) => br.parentNode.removeChild(br));
+      }
+      // Блок направления стоит напротив своего ряда по верху рамки
+      // (directionLayout); якорь шаблона «снизу» при строке, перенесённой
+      // PowerPoint иначе, чем замер, уводил бы заголовок с уровня ряда.
+      if (DIRECTION_SLOTS.includes(id)) {
+        Array.from(node.getElementsByTagNameNS(NS.a, 'bodyPr'))
+          .forEach((body) => body.setAttribute('anchor', 't'));
+      }
+    });
+    zip.file(slidePath, serialize(doc));
+    for (const [path, scale] of chartScales) {
+      const chart = parse(await zip.file(path).async('string'));
+      scaleAll(chart, scale);
+      zip.file(path, serialize(chart));
+    }
+  });
+
+  if (dash) {
+    const slideDoc = parse(await zip.file(slidePath).async('string'));
+    const slideRelsPath = relsPathOf(slidePath);
+    const slideRels = parse(await zip.file(slideRelsPath).async('string'));
+    const dashSlides = await slidePartsInOrder(dash);
+    const copier = await makeCopier(dash, zip);
+    let maxId = Math.max(0, ...Array.from(slideDoc.getElementsByTagNameNS(NS.p, 'cNvPr'))
+      .map((node) => Number(node.getAttribute('id')) || 0));
+    const nextId = () => {
+      maxId += 1;
+      return maxId;
+    };
+    const pages = new Map();
+    for (const layout of sheetBlocks) {
+      if (!pages.has(layout.page)) {
+        const path = dashSlides[layout.page - 1];
+        const dashDoc = parse(await dash.file(path).async('string'));
+        const dashRels = parse(await dash.file(relsPathOf(path)).async('string'));
+        // префиксы пространств имён, которые встречаются только в значениях
+        // атрибутов (mc:Ignorable, Requires), — объявить и в слайде
+        Array.from(dashDoc.documentElement.attributes).forEach((attribute) => {
+          if (attribute.name.startsWith('xmlns:')
+            && !slideDoc.documentElement.hasAttribute(attribute.name)) {
+            slideDoc.documentElement.setAttributeNS(XMLNS, attribute.name, attribute.value);
+          }
+        });
+        pages.set(layout.page, { dashDoc, dashRels });
+      }
+      const { dashDoc, dashRels } = pages.get(layout.page);
+      // eslint-disable-next-line no-await-in-loop
+      await copySheetBlock({
+        layout, dashDoc, dashRels, slideDoc, slideRels, copier, nextId,
+      });
+    }
+    copier.save();
+    zip.file(slidePath, serialize(slideDoc));
+    zip.file(slideRelsPath, serialize(slideRels));
+  }
+
+  return zip.generateAsync({ type: 'blob', mimeType: MIME, compression: 'DEFLATE' });
+};
+
+export const downloadSlide = async (country, content) => {
+  const blob = await exportSlide(country, content);
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = `${country.name}_слайд.pptx`;
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+  URL.revokeObjectURL(url);
+};

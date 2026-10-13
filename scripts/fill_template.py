@@ -1998,11 +1998,17 @@ def _upsert_label_delete(labels, index):
 def _upsert_label_format(labels, index, format_code):
     """Свой формат числа у одной подписи: в торговле с Россией крупные
     позиции пишутся целыми, а мелкие — десятыми и сотыми, иначе они
-    читаются как «0». Правило то же, что в sheetChart.js и exportPptx.js."""
+    читаются как «0». Оформление (spPr, txPr) — у общих подписей ряда:
+    без своего PowerPoint рисует такую подпись кеглем 10 pt. Правило то
+    же, что в sheetChart.js и exportPptx.js."""
     label = _upsert_label(labels, index)
     number_format = etree.SubElement(label, f'{{{C}}}numFmt')
     number_format.set('formatCode', format_code)
     number_format.set('sourceLinked', '0')
+    for name in ('spPr', 'txPr'):
+        style = labels.find(f'{{{C}}}{name}')
+        if style is not None:
+            label.append(copy.deepcopy(style))
     position = labels.find(f'{{{C}}}dLblPos')
     if position is not None:
         etree.SubElement(label, f'{{{C}}}dLblPos', val=position.get('val'))
@@ -2089,6 +2095,59 @@ def _rebuild_series_labels(series_nodes, data, shifted):
         )
 
 
+# Единицы отображения оси («тысячи» у населения): PowerPoint делит на них
+# и подписи значений рядов этой оси, а формат подписи из данных делит сам
+# (хвостовая запятая, так его читает веб). Без поправки подпись делилась
+# дважды: 12 014 тыс. человек давали «0». Правило то же в exportPptx.js.
+UNIT_POWERS = {
+    'hundreds': 2, 'thousands': 3, 'tenThousands': 4,
+    'hundredThousands': 5, 'millions': 6, 'tenMillions': 7,
+    'hundredMillions': 8, 'billions': 9, 'trillions': 12,
+}
+
+
+def _unit_commas(root, ser):
+    group = ser.getparent()
+    ids = {node.get('val') for node in group.findall(f'{{{C}}}axId')}
+    axis = next((
+        node for node in root.iter(f'{{{C}}}valAx')
+        if node.find(f'{{{C}}}axId') is not None
+        and node.find(f'{{{C}}}axId').get('val') in ids
+    ), None)
+    units = None if axis is None else axis.find(f'{{{C}}}dispUnits')
+    if units is None:
+        return 0
+    built_in = units.find(f'{{{C}}}builtInUnit')
+    custom = units.find(f'{{{C}}}custUnit')
+    power = 0
+    if built_in is not None:
+        power = UNIT_POWERS.get(built_in.get('val'), 0)
+    elif custom is not None:
+        try:
+            power = math.log10(float(custom.get('val')))
+        except (TypeError, ValueError):
+            power = 0
+    if abs(power - round(power)) > 1e-9 or round(power) % 3:
+        return 0
+    return round(power) // 3
+
+
+def _without_unit(format_code, commas):
+    if not commas or not format_code:
+        return format_code
+    # запятые-деление стоят сразу за последним знаком цифры (0, #, ?),
+    # дальше может идти подпись: '#,##0," тыс."'
+    sections = []
+    for section in format_code.split(';'):
+        match = re.match(r'^(.*[0#?])(,+)([^0#?]*)$', section)
+        if match is None:
+            sections.append(section)
+            continue
+        head, tail, rest = match.groups()
+        sections.append(head + tail[:max(0, len(tail) - commas)] + rest)
+    return ';'.join(sections)
+
+
 def _sync_data_labels(root, series_nodes, data):
     axis_format = root.find(f'.//{{{C}}}valAx/{{{C}}}numFmt')
     axis_format = None if axis_format is None \
@@ -2113,6 +2172,7 @@ def _sync_data_labels(root, series_nodes, data):
         # мельче порога остаётся без подписи. Правки шаблона снимаются
         # целиком — они были расставлены под цифры Мадагаскара. Правило то
         # же, что в content.js и exportPptx.js.
+        commas = _unit_commas(root, ser)
         manual_points = (data_series[series_index].get('labels') or {}) \
             .get('points') if series_index < len(data_series) else None
         if manual_points is not None:
@@ -2123,7 +2183,8 @@ def _sync_data_labels(root, series_nodes, data):
                     _upsert_label_delete(labels, int(index))
                 elif (point or {}).get('numFmt'):
                     _upsert_label_format(
-                        labels, int(index), point['numFmt']
+                        labels, int(index),
+                        _without_unit(point['numFmt'], commas)
                     )
 
         series_format = ser.findtext(
@@ -2134,9 +2195,12 @@ def _sync_data_labels(root, series_nodes, data):
             labels,
             # формат подписей страна может задать сама: у мелких долей
             # шаблонные десятые давали бы «0,0%» на каждой полосе
-            data.get('labelNumFmt')
-            or (series_format if series_format and series_format != 'General'
-                else axis_format)
+            _without_unit(
+                data.get('labelNumFmt')
+                or (series_format if series_format and series_format != 'General'
+                    else axis_format),
+                commas,
+            )
         )
 
         # Одинаковые значения гасятся только у линий: там подписи стоят в
@@ -2834,7 +2898,11 @@ def set_chart(part, data, box=None, ident=None):
         if categories is not None:
             # категории бывают числовыми (годы в блоке населения) — тогда
             # они лежат в numCache, а не в strCache
-            cache = ser.find(f'{{{C}}}cat//{{{C}}}strCache')
+            cat = ser.find(f'{{{C}}}cat')
+            cache = None if cat is None \
+                else _text_category_cache(cat, categories)
+            if cache is None:
+                cache = ser.find(f'{{{C}}}cat//{{{C}}}strCache')
             if cache is None:
                 cache = ser.find(f'{{{C}}}cat//{{{C}}}numCache')
             if cache is not None:
@@ -2877,6 +2945,33 @@ def set_chart(part, data, box=None, ident=None):
     if ident == RESOURCE_CHART_ID:
         _set_resource_plot_area(root, box)
     _sync_chart_layout(root)
+
+
+def _is_numeric_category(value):
+    if _is_missing(value) or isinstance(value, (int, float)):
+        return True
+    try:
+        return str(value).strip() != '' and math.isfinite(float(value))
+    except (TypeError, ValueError):
+        return False
+
+
+def _text_category_cache(cat, categories):
+    """Категории-текст при числовом кэше шаблона: у улова рыбы в шаблоне
+    категории — нули (numRef), а у страны — виды рыбы. Текст в numCache
+    PowerPoint считает повреждением и файл не открывает. Ссылка
+    переписывается в текстовую: strRef со strCache, без формата числа.
+    Правило то же в exportPptx.js."""
+    reference = cat.find(f'{{{C}}}numRef')
+    if reference is None or all(_is_numeric_category(v) for v in categories):
+        return None
+    text = etree.Element(f'{{{C}}}strRef')
+    formula = reference.find(f'{{{C}}}f')
+    if formula is not None:
+        text.append(copy.deepcopy(formula))
+    cache = etree.SubElement(text, f'{{{C}}}strCache')
+    cat.replace(reference, text)
+    return cache
 
 
 def _fill_cache(cache, values):

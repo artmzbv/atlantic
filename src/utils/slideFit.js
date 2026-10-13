@@ -94,6 +94,9 @@ const heightAt = (paragraphs, width, base, scale) => {
   return { lines, height };
 };
 
+// Высота текста по ширине рамки (без полей), px.
+export const textHeight = (paragraphs, width) => heightAt(paragraphs, width, { sz: 12, font: 'Arial' }, 1).height;
+
 // Масштаб кегля, при котором текст влезает в рамку. 1 — ужимать не надо.
 export const fitScale = (paragraphs, box, pad) => {
   if (!paragraphs || !paragraphs.length || !box) return 1;

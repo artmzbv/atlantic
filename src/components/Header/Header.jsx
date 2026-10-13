@@ -3,6 +3,7 @@ import CountrySelect from '../CountrySelect/CountrySelect';
 import CountryNotes from '../CountryNotes/CountryNotes';
 import ExportButton from '../ExportButton/ExportButton';
 import { useSheet } from '../../contexts/SheetContext';
+import { showRoute } from '../../utils/route';
 import { PAGES } from '../../utils/constants/constants';
 import { countEdits, toCountryFile, downloadJson } from '../../utils/edits';
 import './Header.css';
@@ -26,7 +27,6 @@ const Header = ({ view = 'sheet', setView }) => {
       <div className="header__inner">
         <div className="header__brand">
           <h1 className="header__title">Мини-бриф по стране</h1>
-          <p className="header__subtitle">Лист A3 из PowerPoint — точная веб-копия</p>
         </div>
 
         <div className="header__controls">
@@ -40,10 +40,7 @@ const Header = ({ view = 'sheet', setView }) => {
                 className={`header__page ${view === mode ? 'header__page_active' : ''}`}
                 onClick={() => {
                   if (setView) setView(mode);
-                  const params = new URLSearchParams(window.location.search);
-                  if (mode === 'slide') params.set('view', 'slide');
-                  else params.delete('view');
-                  window.history.replaceState(null, '', params.toString() ? `?${params}` : '.');
+                  showRoute(mode, country.code);
                 }}
               >
                 {title}
@@ -51,12 +48,19 @@ const Header = ({ view = 'sheet', setView }) => {
             ))}
           </div>
 
-          <div className="header__pages">
-            {view === 'sheet' && PAGES.map((item) => (
+          {/* Кнопки листов нужны только дашборду. На слайде они прячутся,
+              но место держат: шапка не дёргается, «Дашборд» и «Слайд» и всё
+              справа остаются на своих местах. */}
+          <div
+            className={`header__pages ${view === 'sheet' ? '' : 'header__pages_hidden'}`}
+            aria-hidden={view !== 'sheet'}
+          >
+            {PAGES.map((item) => (
               <button
                 key={item}
                 type="button"
                 className={`header__page ${page === item ? 'header__page_active' : ''}`}
+                tabIndex={view === 'sheet' ? undefined : -1}
                 onClick={() => setPage(item)}
               >
                 Лист {item}
@@ -65,7 +69,6 @@ const Header = ({ view = 'sheet', setView }) => {
           </div>
 
           <CountrySelect value={country.code} countries={countries} onChange={setCountry} />
-          {/* кнопки листов в режиме слайда не нужны */}
 
           <CountryNotes />
 
@@ -90,7 +93,7 @@ const Header = ({ view = 'sheet', setView }) => {
             </>
           )}
 
-          <ExportButton />
+          <ExportButton view={view} />
         </div>
       </div>
     </header>

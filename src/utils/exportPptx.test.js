@@ -1340,3 +1340,79 @@ test('keeps the template scale on the second axis and the series format on label
   expect(labels.getElementsByTagNameNS(C, 'numFmt')[0].getAttribute('formatCode'))
     .toBe('0.0');
 });
+
+// У оси населения единицы отображения — тысячи: PowerPoint делит на них
+// и подписи. Формат подписи из данных («#,##0,», так его читает веб)
+// делил ещё раз, и на столбиках стояли нули. В выгрузке хвостовая запятая
+// снимается, а подпись со своим форматом получает оформление общих
+// подписей ряда — иначе PowerPoint рисует её кеглем 10 pt.
+test('drops the axis display unit from population labels and keeps their style', async () => {
+  const country = JSON.parse(fs.readFileSync(
+    path.join(process.cwd(), 'src', 'data', 'countries', 'UGA.json')
+  ));
+  const { zip, pages } = await exportPages(country);
+  const population = xml(await zip.file(
+    await chartPartOf(zip, pages[1], 'pop_chart')
+  ).async('string'));
+  const axis = population.getElementsByTagNameNS(C, 'valAx')[0];
+  expect(axis.getElementsByTagNameNS(C, 'builtInUnit')[0].getAttribute('val')).toBe('thousands');
+
+  const series = Array.from(population.getElementsByTagNameNS(C, 'ser'))
+    .filter((ser) => ser.parentNode.localName === 'barChart');
+  const labelled = series
+    .map((ser) => Array.from(ser.childNodes).find((node) => node.localName === 'dLbls'))
+    .filter((labels) => labels && labels.getElementsByTagNameNS(C, 'dLbl').length);
+  expect(labelled.length).toBeGreaterThan(0);
+  labelled.forEach((labels) => {
+    const common = Array.from(labels.childNodes).find((node) => node.localName === 'numFmt');
+    expect(common.getAttribute('formatCode')).not.toMatch(/,$/);
+    Array.from(labels.getElementsByTagNameNS(C, 'dLbl')).forEach((label) => {
+      const format = label.getElementsByTagNameNS(C, 'numFmt')[0].getAttribute('formatCode');
+      expect(format).not.toMatch(/,$/);
+      expect(label.getElementsByTagNameNS(C, 'txPr')).toHaveLength(1);
+    });
+  });
+
+  // у торговли с Россией единиц на оси нет: формат подписей не трогается
+  const trade = xml(await zip.file(
+    await chartPartOf(zip, pages[1], 'imp_ru_chart')
+  ).async('string'));
+  const tradeLabels = Array.from(trade.getElementsByTagNameNS(C, 'dLbl'));
+  expect(tradeLabels.length).toBeGreaterThan(0);
+  const expected = country.charts['p2-imp_ru_chart'].series[0].labels.points;
+  tradeLabels.forEach((label) => {
+    const index = label.getElementsByTagNameNS(C, 'idx')[0].getAttribute('val');
+    expect(label.getElementsByTagNameNS(C, 'numFmt')[0].getAttribute('formatCode'))
+      .toBe(expected[index].numFmt);
+  });
+});
+
+// Улов рыбы: в шаблоне категории — числа (numRef), у страны — виды рыбы.
+// Текст в числовом кэше PowerPoint считает повреждением и не открывает
+// файл, поэтому ссылка категорий становится текстовой.
+test('turns numeric category caches into text ones for text categories', async () => {
+  const country = JSON.parse(fs.readFileSync(
+    path.join(process.cwd(), 'src', 'data', 'countries', 'SYC.json')
+  ));
+  const { zip } = await exportPages(country);
+  const names = Object.keys(zip.files).filter((name) => /^ppt\/charts\/chart\d+\.xml$/.test(name));
+  const charts = await Promise.all(names.map(async (name) => xml(await zip.file(name).async('string'))));
+  const cats = charts.flatMap((chart) => Array.from(chart.getElementsByTagNameNS(C, 'cat')));
+  cats.forEach((cat) => {
+    Array.from(cat.getElementsByTagNameNS(C, 'numCache')).forEach((cache) => {
+      Array.from(cache.getElementsByTagNameNS(C, 'v')).forEach((value) => {
+        expect(Number.isFinite(Number(value.textContent))).toBe(true);
+      });
+    });
+  });
+  const checked = cats.filter((cat) => cat.getElementsByTagNameNS(C, 'strCache').length).length;
+  const fishing = Object.entries(country.charts).find(([id]) => id.includes('fishing_catch'));
+  expect(fishing).toBeDefined();
+  const part = await findChartPart(zip, fishing[1].categories[0]);
+  const chart = xml(await zip.file(part).async('string'));
+  const cat = chart.getElementsByTagNameNS(C, 'cat')[0];
+  expect(cat.getElementsByTagNameNS(C, 'numRef')).toHaveLength(0);
+  expect(cat.getElementsByTagNameNS(C, 'strCache')).toHaveLength(1);
+  expect(cat.getElementsByTagNameNS(C, 'formatCode')).toHaveLength(0);
+  expect(checked).toBeGreaterThan(0);
+});

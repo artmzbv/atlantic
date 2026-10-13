@@ -255,15 +255,50 @@ export const pieLabelOffsets = (values, box, plot, hole) => {
   });
 };
 
+// Ширина текста настоящим шрифтом (canvas). Без canvas (тесты) — null,
+// и считается по средней ширине знака.
+let measureContext;
+const measureText = (text, font) => {
+  if (measureContext === undefined) {
+    try {
+      measureContext = typeof document === 'undefined'
+        ? null
+        : document.createElement('canvas').getContext('2d') || null;
+    } catch (error) {
+      measureContext = null;
+    }
+  }
+  if (!measureContext) return null;
+  measureContext.font = font;
+  return measureContext.measureText(text).width;
+};
+
 // Подпись категории по ширине оси: PowerPoint не переносит её на вторую
 // строку, а обрезает и ставит многоточие. Recharts переносит, и у длинных
 // названий товарных групп строки соседних полос налезают друг на друга.
-export const clipLabel = (text, width, fontSize) => {
+// room — место до левого края графика: подпись прижата к оси справа, и
+// длинная кириллица с прописными, которую средняя ширина знака считает
+// уже, чем на деле, вылезала за край — у «Ювелирные алма…» пропадала «Ю».
+// Такая подпись дорезается по настоящей ширине шрифта; остальные — как
+// были.
+export const clipLabel = (text, width, fontSize, fontFamily = 'Arial', room = Infinity) => {
   const value = String(text ?? '');
-  const glyph = GLYPH_WIDTH * (fontSize || 8);
+  const size = fontSize || 8;
+  const glyph = GLYPH_WIDTH * size;
   const fits = Math.floor(width / glyph);
-  if (!Number.isFinite(fits) || fits >= value.length) return value;
-  return fits > 1 ? `${value.slice(0, fits - 1).trimEnd()}…` : '';
+  let label = value;
+  if (Number.isFinite(fits) && fits < value.length) {
+    label = fits > 1 ? `${value.slice(0, fits - 1).trimEnd()}…` : '';
+  }
+  const font = `${size}px ${fontFamily || 'Arial'}`;
+  const measured = measureText(label, font);
+  if (!label || !Number.isFinite(room) || measured === null || measured <= room) return label;
+  const body = label.endsWith('…') ? label.slice(0, -1) : label;
+  for (let end = body.length - 1; end > 0; end -= 1) {
+    const head = `${body.slice(0, end).trimEnd()}…`;
+    if (measureText(head, font) <= room) return head;
+  }
+  return '';
 };
 
 // Влезает ли подпись внутрь сегмента накопительной полосы. Узкие доли в

@@ -141,7 +141,11 @@ const shapeName = (node, position) => {
 // в файле. Нумеруем по порядку, как extract_layout.py, а сам id берём
 // из макета — иначе содержимое уходит в запаркованную копию.
 let nameIds = null;
+// Пока выгружается слайд, макет — слайдовый (withLayout): id и объекты
+// берутся из него, а не из листов дашборда.
+let layoutOverride = null;
 const layoutIds = () => {
+  if (layoutOverride) return layoutOverride.ids;
   if (!nameIds) {
     nameIds = new Map(ALL_ELEMENTS.map((element) => [
       `${element.id.split('-')[0]}-|${element.name}|${element.nameIndex || 1}`,
@@ -707,6 +711,28 @@ const fillCache = (cache, values) => {
   });
 };
 
+// Категории-текст при числовом кэше шаблона: у улова рыбы в шаблоне
+// категории — нули (numRef), а у страны — виды рыбы. Текст в numCache
+// PowerPoint считает повреждением и файл не открывает (COM, CPV, GNB, MUS,
+// SOM, STP, SYC). Ссылка переписывается в текстовую: strRef со strCache,
+// без формата числа. Правило то же в fill_template.py.
+const isNumericCategory = (value) => value === null || value === undefined
+  || typeof value === 'number'
+  || (String(value).trim() !== '' && Number.isFinite(Number(value)));
+
+const textCategoryCache = (cat, categories) => {
+  const reference = child(cat, NS.c, 'numRef');
+  if (!reference || categories.every(isNumericCategory)) return null;
+  const doc = cat.ownerDocument;
+  const text = doc.createElementNS(NS.c, 'c:strRef');
+  const formula = child(reference, NS.c, 'f');
+  if (formula) text.appendChild(formula.cloneNode(true));
+  const cache = doc.createElementNS(NS.c, 'c:strCache');
+  text.appendChild(cache);
+  cat.replaceChild(text, reference);
+  return cache;
+};
+
 const setFormula = (reference, formula) => {
   const node = reference && child(reference, NS.c, 'f');
   if (node) node.textContent = formula;
@@ -994,7 +1020,10 @@ const upsertLabelDelete = (labels, index) => {
 // Свой формат числа у одной подписи: в торговле с Россией крупные позиции
 // пишутся целыми, а мелкие — десятыми и сотыми, иначе они читаются как «0».
 // Порядок узлов внутри dLbl задан схемой OOXML, флаги показа обязательны:
-// без них PowerPoint считает подпись пустой. Правило то же, что в
+// без них PowerPoint считает подпись пустой. Оформление (spPr, txPr)
+// берётся у общих подписей ряда: подпись со своим форматом и без своего
+// оформления PowerPoint рисует кеглем по умолчанию, 10 pt, — цифры торговли
+// с Россией и населения выходили крупнее остальных. Правило то же, что в
 // sheetChart.js и fill_template.py.
 const POINT_LABEL_FLAGS = [
   ['showLegendKey', '0'], ['showVal', '1'], ['showCatName', '0'],
@@ -1008,6 +1037,10 @@ const upsertLabelFormat = (labels, index, formatCode) => {
   numFmt.setAttribute('formatCode', formatCode);
   numFmt.setAttribute('sourceLinked', '0');
   label.appendChild(numFmt);
+  ['spPr', 'txPr'].forEach((name) => {
+    const style = child(labels, NS.c, name);
+    if (style) label.appendChild(style.cloneNode(true));
+  });
   const position = child(labels, NS.c, 'dLblPos');
   if (position) {
     const copy = doc.createElementNS(NS.c, 'c:dLblPos');
@@ -1041,6 +1074,46 @@ const setLabelFormat = (labels, formatCode) => {
   numFmt.setAttribute('sourceLinked', '0');
 };
 
+// Единицы отображения оси («тысячи» у населения): PowerPoint делит на них
+// и подписи значений рядов этой оси. Формат подписи из данных делит сам —
+// хвостовая запятая, так его читает веб, — и в выгрузке подпись делилась
+// дважды: 12 014 тыс. человек давали «0» вместо «12». Запятые, которые
+// повторяют единицы оси, из формата снимаются. Правило то же в
+// fill_template.py.
+const UNIT_POWERS = {
+  hundreds: 2,
+  thousands: 3,
+  tenThousands: 4,
+  hundredThousands: 5,
+  millions: 6,
+  tenMillions: 7,
+  hundredMillions: 8,
+  billions: 9,
+  trillions: 12,
+};
+
+const unitCommas = (doc, ser) => {
+  const ids = new Set(children(ser.parentNode, NS.c, 'axId').map((node) => node.getAttribute('val')));
+  const axis = Array.from(doc.getElementsByTagNameNS(NS.c, 'valAx'))
+    .find((node) => ids.has(child(node, NS.c, 'axId')?.getAttribute('val')));
+  const units = axis && child(axis, NS.c, 'dispUnits');
+  if (!units) return 0;
+  const builtIn = child(units, NS.c, 'builtInUnit')?.getAttribute('val');
+  const custom = Number(child(units, NS.c, 'custUnit')?.getAttribute('val'));
+  const power = builtIn ? UNIT_POWERS[builtIn] : (custom > 0 ? Math.log10(custom) : 0);
+  return Number.isInteger(power) && power % 3 === 0 ? power / 3 : 0;
+};
+
+// Запятые-деление стоят сразу за последним знаком цифры (0, #, ?), дальше
+// может идти подпись: '#,##0," тыс."'.
+const withoutUnit = (formatCode, commas) => (!commas || !formatCode ? formatCode
+  : formatCode.split(';').map((section) => {
+    const match = section.match(/^(.*[0#?])(,+)([^0#?]*)$/);
+    if (!match) return section;
+    const [, head, tail, rest] = match;
+    return `${head}${tail.slice(0, Math.max(0, tail.length - commas))}${rest}`;
+  }).join(';'));
+
 const syncDataLabels = (doc, seriesNodes, data) => {
   const axisFormat = doc.getElementsByTagNameNS(NS.c, 'valAx')[0]
     ?.getElementsByTagNameNS(NS.c, 'numFmt')[0]
@@ -1067,12 +1140,15 @@ const syncDataLabels = (doc, seriesNodes, data) => {
     // мельче порога остаётся без подписи. Правки шаблона снимаются целиком —
     // они были расставлены под цифры Мадагаскара. Правило то же, что в
     // content.js и fill_template.py.
+    const commas = unitCommas(doc, ser);
     const manualPoints = data.series?.[seriesIndex]?.labels?.points;
     if (manualPoints !== undefined) {
       children(labels, NS.c, 'dLbl').forEach((label) => labels.removeChild(label));
       Object.entries(manualPoints || {}).forEach(([index, point]) => {
         if (point?.delete) upsertLabelDelete(labels, Number(index));
-        else if (point?.numFmt) upsertLabelFormat(labels, Number(index), point.numFmt);
+        else if (point?.numFmt) {
+          upsertLabelFormat(labels, Number(index), withoutUnit(point.numFmt, commas));
+        }
       });
     }
 
@@ -1088,8 +1164,8 @@ const syncDataLabels = (doc, seriesNodes, data) => {
       labels,
       // формат подписей страна может задать сама: у мелких долей шаблонные
       // десятые давали бы «0,0%» на каждой полосе
-      data.labelNumFmt
-        || (seriesFormat && seriesFormat !== 'General' ? seriesFormat : axisFormat)
+      withoutUnit(data.labelNumFmt
+        || (seriesFormat && seriesFormat !== 'General' ? seriesFormat : axisFormat), commas)
     );
 
     // Одинаковые значения гасятся только у линий: там подписи стоят в одной
@@ -1384,6 +1460,9 @@ const fitLegend = (doc, data, box) => {
     : (data.series || []).map((series) => series.name)
   ).filter((name) => String(name || '').trim());
   if (!manual || !box || !names.length) return;
+  // На слайде легенду раскладывает сам PowerPoint, как в его шаблоне: кегль
+  // не подгоняется (оценка по числу знаков ужимала её до трёх колонок).
+  if (layoutOverride) return;
 
   const fontNodes = Array.from(legend.getElementsByTagNameNS(NS.a, 'defRPr'));
   const fontPx = Number(fontNodes[0]?.getAttribute('sz') || 700) / PX_PER_FONT_UNIT;
@@ -1733,7 +1812,8 @@ const setChart = (doc, data, box, id) => {
     if (categories !== undefined) {
       const cat = child(ser, NS.c, 'cat');
       const cache = cat && (
-        cat.getElementsByTagNameNS(NS.c, 'strCache')[0]
+        textCategoryCache(cat, categories)
+        || cat.getElementsByTagNameNS(NS.c, 'strCache')[0]
         || cat.getElementsByTagNameNS(NS.c, 'numCache')[0]
       );
       if (cache) fillCache(cache, categories);
@@ -2053,6 +2133,7 @@ const walk = (nodes, prefix, seen, content, onChart, onImage, onHyperlink,
     if (!hasXfrm(node)) return;
 
     const id = makeId(node, seen, prefix, index);
+    if (content.onNode) content.onNode(node, id);
 
     // Блок снят с листа целиком (hidden): пустые места диаграмм под
     // примечанием о железных дорогах. Правило то же в Sheet.jsx
@@ -2421,6 +2502,7 @@ let variantElements = null;
 // листа 1 берутся только с её слайда: фигуры общего листа, которых у неё
 // нет, не годятся в ориентиры (иначе подпись уехала бы к чужому блоку).
 const layoutElement = (id) => {
+  if (layoutOverride) return layoutOverride.elements.get(id) || null;
   if (variantElements && id.startsWith('p1-')) return variantElements.get(id) || null;
   return layout.sheets
     .flatMap((sheet) => sheet.elements)
@@ -2733,6 +2815,78 @@ const relsMap = (doc) => {
   return map;
 };
 
+// Подстановка контента в один слайд пакета: тексты, рамки, скрытие по id,
+// диаграммы и картинки. Так заполняются листы дашборда и слайд.
+const fillSlidePart = async (zip, slidePath, prefix, content) => {
+  const slideFile = slidePath && zip.file(slidePath);
+  if (!slideFile) return;
+
+  const doc = parse(await slideFile.async('string'));
+  const relsPath = `ppt/slides/_rels/${slidePath.split('/').pop()}.rels`;
+  const relsDoc = parse(await zip.file(relsPath).async('string'));
+  const rels = relsMap(relsDoc);
+  const spTree = doc.getElementsByTagNameNS(NS.p, 'spTree')[0];
+  const nodes = Array.from(spTree.childNodes).filter(
+    (n) => n.nodeType === 1 && n.localName !== 'nvGrpSpPr' && n.localName !== 'grpSpPr'
+  );
+
+  // диаграммы лежат отдельными частями — правим их после обхода слайда
+  const chartEdits = [];
+  const imageEdits = [];
+  walk(nodes, prefix, {}, content, (rId, data, box, id) => {
+    const target = rels[rId];
+    if (target) chartEdits.push({ target, data, box, id });
+  }, (rId, data) => {
+    const target = rels[rId];
+    if (target) imageEdits.push({ target, data });
+  }, (rId, href) => {
+    const relationships = Array.from(relsDoc.getElementsByTagName('Relationship'));
+    const relationship = relationships.find((node) => node.getAttribute('Id') === rId);
+    if (relationship) {
+      relationship.setAttribute('Target', href);
+      relationship.setAttribute('TargetMode', 'External');
+      return rId;
+    }
+
+    // Ссылки в шаблоне не было — заводим связь слайда сами, иначе
+    // подчёркнутый глагол в выгрузке никуда не ведёт.
+    const used = new Set(relationships.map((node) => node.getAttribute('Id')));
+    let next = relationships.length + 1;
+    while (used.has(`rId${next}`)) next += 1;
+    const created = relsDoc.createElementNS(PACKAGE_REL_NS, 'Relationship');
+    created.setAttribute('Id', `rId${next}`);
+    created.setAttribute('Type', HYPERLINK_REL);
+    created.setAttribute('Target', href);
+    created.setAttribute('TargetMode', 'External');
+    relsDoc.documentElement.appendChild(created);
+    return `rId${next}`;
+  });
+
+  for (const edit of chartEdits) {
+    const chartFile = zip.file(edit.target);
+    if (!chartFile) continue;
+    const chartDoc = parse(await chartFile.async('string'));
+    if (edit.data) {
+      setChart(chartDoc, edit.data, edit.box, edit.id);
+      await attachChartWorkbook(zip, edit.target, chartDoc, edit.data);
+    } else {
+      blankChart(chartDoc);
+    }
+    zip.file(edit.target, serialize(chartDoc));
+  }
+
+  for (const edit of imageEdits) {
+    const imageResponse = await fetch(edit.data.url);
+    if (!imageResponse.ok) {
+      throw new Error(`карта не найдена (${imageResponse.status})`);
+    }
+    zip.file(edit.target, new Uint8Array(await imageResponse.arrayBuffer()));
+  }
+
+  zip.file(slidePath, serialize(doc));
+  zip.file(relsPath, serialize(relsDoc));
+};
+
 export const exportSheet = async (country, templateUrl) => {
   const response = await fetch(templateUrl);
   if (!response.ok) {
@@ -2752,6 +2906,8 @@ export const exportSheet = async (country, templateUrl) => {
     tables: country.tables || {},
     // содержимое шаблона принадлежит только своей стране
     blankEmpty: country.code !== TEMPLATE_COUNTRY,
+    // выгрузка слайда метит фигуры их id (exportSlide.js); листу не нужно
+    onNode: country.onNode,
   };
 
   // Слайды страниц (номера в порядке показа): лист 1 — свой слайд страны,
@@ -2772,73 +2928,7 @@ export const exportSheet = async (country, templateUrl) => {
   try {
     for (const page of PAGES) {
       const slidePath = slideParts[pageSlides[page] - 1];
-      const slideFile = slidePath && zip.file(slidePath);
-      if (!slideFile) continue;
-
-      const doc = parse(await slideFile.async('string'));
-      const relsPath = `ppt/slides/_rels/${slidePath.split('/').pop()}.rels`;
-      const relsDoc = parse(await zip.file(relsPath).async('string'));
-      const rels = relsMap(relsDoc);
-      const spTree = doc.getElementsByTagNameNS(NS.p, 'spTree')[0];
-      const nodes = Array.from(spTree.childNodes).filter(
-        (n) => n.nodeType === 1 && n.localName !== 'nvGrpSpPr' && n.localName !== 'grpSpPr'
-      );
-
-      // диаграммы лежат отдельными частями — правим их после обхода слайда
-      const chartEdits = [];
-      const imageEdits = [];
-      walk(nodes, `p${page}-`, {}, content, (rId, data, box, id) => {
-        const target = rels[rId];
-        if (target) chartEdits.push({ target, data, box, id });
-      }, (rId, data) => {
-        const target = rels[rId];
-        if (target) imageEdits.push({ target, data });
-      }, (rId, href) => {
-        const relationships = Array.from(relsDoc.getElementsByTagName('Relationship'));
-        const relationship = relationships.find((node) => node.getAttribute('Id') === rId);
-        if (relationship) {
-          relationship.setAttribute('Target', href);
-          relationship.setAttribute('TargetMode', 'External');
-          return rId;
-        }
-
-        // Ссылки в шаблоне не было — заводим связь слайда сами, иначе
-        // подчёркнутый глагол в выгрузке никуда не ведёт.
-        const used = new Set(relationships.map((node) => node.getAttribute('Id')));
-        let next = relationships.length + 1;
-        while (used.has(`rId${next}`)) next += 1;
-        const created = relsDoc.createElementNS(PACKAGE_REL_NS, 'Relationship');
-        created.setAttribute('Id', `rId${next}`);
-        created.setAttribute('Type', HYPERLINK_REL);
-        created.setAttribute('Target', href);
-        created.setAttribute('TargetMode', 'External');
-        relsDoc.documentElement.appendChild(created);
-        return `rId${next}`;
-      });
-
-      for (const edit of chartEdits) {
-        const chartFile = zip.file(edit.target);
-        if (!chartFile) continue;
-        const chartDoc = parse(await chartFile.async('string'));
-        if (edit.data) {
-          setChart(chartDoc, edit.data, edit.box, edit.id);
-          await attachChartWorkbook(zip, edit.target, chartDoc, edit.data);
-        } else {
-          blankChart(chartDoc);
-        }
-        zip.file(edit.target, serialize(chartDoc));
-      }
-
-      for (const edit of imageEdits) {
-        const imageResponse = await fetch(edit.data.url);
-        if (!imageResponse.ok) {
-          throw new Error(`карта не найдена (${imageResponse.status})`);
-        }
-        zip.file(edit.target, new Uint8Array(await imageResponse.arrayBuffer()));
-      }
-
-      zip.file(slidePath, serialize(doc));
-      zip.file(relsPath, serialize(relsDoc));
+      await fillSlidePart(zip, slidePath, `p${page}-`, content);
     }
   } finally {
     variantElements = null;
@@ -2860,3 +2950,54 @@ export const downloadSheet = async (country, templateUrl) => {
   document.body.removeChild(link);
   URL.revokeObjectURL(url);
 };
+
+// --- для выгрузки слайда (exportSlide.js) ---------------------------------
+
+// Выполнить fn, пока макет — слайдовый: элементы и id по именам фигур.
+export const withLayout = async (elements, fn) => {
+  const ids = new Map();
+  const counts = {};
+  elements.forEach((element) => {
+    const prefix = element.id.split('-')[0];
+    const key = `${prefix}-|${element.name}`;
+    counts[key] = (counts[key] || 0) + 1;
+    ids.set(`${key}|${element.nameIndex || counts[key]}`, element.id);
+  });
+  layoutOverride = { elements: new Map(elements.map((element) => [element.id, element])), ids };
+  try {
+    return await fn();
+  } finally {
+    layoutOverride = null;
+  }
+};
+
+// id фигур слайда по тем же правилам, что при подстановке (makeId).
+export const shapeIdsOf = (spTree, prefix) => {
+  const ids = new Map();
+  const seen = {};
+  const visit = (nodes) => nodes.forEach((node, index) => {
+    const tag = node.localName;
+    if (tag === 'AlternateContent') {
+      const choice = child(node, NS.mc, 'Choice');
+      if (choice) visit(Array.from(choice.childNodes).filter((n) => n.nodeType === 1));
+      return;
+    }
+    if (tag === 'grpSp') {
+      visit(Array.from(node.childNodes).filter(
+        (n) => n.nodeType === 1 && n.localName !== 'nvGrpSpPr' && n.localName !== 'grpSpPr'
+      ));
+      return;
+    }
+    if (!['sp', 'pic', 'cxnSp', 'graphicFrame'].includes(tag) || !hasXfrm(node)) return;
+    ids.set(node, makeId(node, seen, prefix, index));
+  });
+  visit(Array.from(spTree.childNodes).filter(
+    (n) => n.nodeType === 1 && n.localName !== 'nvGrpSpPr' && n.localName !== 'grpSpPr'
+  ));
+  return ids;
+};
+
+export {
+  NS, MIME, EMU_PER_PX, parse, serialize, fillSlidePart, slidePartsInOrder, relsMap, child, children,
+};
+

@@ -29164,8 +29164,8 @@
      "name": "tourism_note_gabon",
      "nameIndex": 1,
      "box": [
-      1131.38,
-      881.88,
+      1115.27,
+      792.63,
       451.1,
       38.78
      ],
@@ -29259,8 +29259,8 @@
      "name": "tourism_note_burundi",
      "nameIndex": 1,
      "box": [
-      1582.48,
-      813.79,
+      1451.17,
+      737.23,
       451.1,
       38.78
      ],
@@ -35729,8 +35729,8 @@
      ],
      "group": "metrics_18_alt",
      "box": [
-      1456.39,
-      804.55,
+      1325.09,
+      727.99,
       166.66,
       35.54
      ],
@@ -35779,8 +35779,8 @@
      ],
      "group": "metrics_18_alt",
      "box": [
-      1456.39,
-      832.58,
+      1325.09,
+      756.02,
       67.32,
       26.66
      ],
@@ -35828,8 +35828,8 @@
      ],
      "group": "metrics_18_alt",
      "box": [
-      1456.39,
-      851.18,
+      1325.09,
+      774.61,
       116.62,
       16.16
      ],
@@ -35877,8 +35877,8 @@
      ],
      "group": "metrics_18_alt",
      "box": [
-      1456.39,
-      859.9,
+      1325.09,
+      783.34,
       136.33,
       16.16
      ],
@@ -37457,8 +37457,8 @@
      "name": "average_speed_fixed_internet_ispreview_source",
      "nameIndex": 1,
      "box": [
-      1141.33,
-      828.66,
+      1119.59,
+      776.0,
       134.21,
       19.39
      ],
@@ -41338,6 +41338,579 @@
       "wrap": true
      },
      "structural": true
+    },
+    {
+     "id": "p2-rem_chart_alt_equatorial_guinea",
+     "name": "rem_chart_alt_equatorial_guinea",
+     "nameIndex": 1,
+     "groupPath": [
+      "food_alt_equatorial_guinea"
+     ],
+     "group": "food_alt_equatorial_guinea",
+     "box": [
+      1143.29,
+      906.78,
+      249.45,
+      87.42
+     ],
+     "kind": "chart",
+     "chart": {
+      "kind": "doughnut",
+      "plot": {
+       "x": 0.07247624512531857,
+       "y": 0.04363421472156561,
+       "w": 0.4823330418050097,
+       "h": 0.8041996076837257
+      },
+      "barDir": null,
+      "grouping": null,
+      "holeSize": 60,
+      "gapWidth": null,
+      "overlap": null,
+      "categories": [
+       "Бразилия",
+       "Турция",
+       "Польша",
+       "Испания",
+       "Нидерланды",
+       "Прочие"
+      ],
+      "categoriesOuter": null,
+      "series": [
+       {
+        "name": "доля в импорте продовольствия, %",
+        "format": "0%",
+        "values": [
+         0.196,
+         0.10099999999999999,
+         0.085,
+         0.081,
+         0.07400000000000001,
+         0.46299999999999997
+        ],
+        "color": null,
+        "points": {
+         "0": "#0C1D2A",
+         "1": "#112C3F",
+         "2": "#4190CB",
+         "3": "#80B5DC",
+         "4": "#C0DAEE",
+         "5": "#C0DAEE99",
+         "6": "#F2F2F2"
+        },
+        "labels": {
+         "showVal": true,
+         "showCat": false,
+         "showPercent": false,
+         "showSer": false,
+         "position": null,
+         "numFmt": null,
+         "font": {
+          "sz": 8.0,
+          "b": true,
+          "color": null
+         },
+         "points": {
+          "0": {
+           "dx": 0.07827373398948852,
+           "dy": -0.07792915629686717
+          },
+          "1": {
+           "dx": 0.0838647149887376,
+           "dy": 0.05500881620955327
+          },
+          "2": {
+           "dx": 0.06464291648909741,
+           "dy": 0.062101454982599724
+          },
+          "3": {
+           "dx": 0.054335233241014004,
+           "dy": 0.1032759400044968
+          },
+          "4": {
+           "dx": -0.004024351543650212,
+           "dy": 0.12851351294024796
+          },
+          "5": {
+           "dx": -0.0722912457912458,
+           "dy": 0.1471184640522876
+          },
+          "6": {
+           "dx": -0.06709177199099019,
+           "dy": -0.07792915629686713
+          }
+         }
+        },
+        "kind": "doughnut"
+       }
+      ],
+      "legend": {
+       "pos": "r",
+       "font": {
+        "sz": 8.0,
+        "b": false,
+        "color": "#595959"
+       },
+       "box": {
+        "x": 0.5647512626262626,
+        "y": 0.12923432397930082,
+        "w": 0.3409810606060606,
+        "h": 0.7609967320261438
+       }
+      },
+      "shapes": null,
+      "labels": {
+       "showVal": false,
+       "showCat": false,
+       "showPercent": false,
+       "showSer": false,
+       "position": null,
+       "numFmt": null,
+       "font": null,
+       "points": {}
+      },
+      "axis": {},
+      "axis2": null,
+      "font": {
+       "sz": null,
+       "b": false,
+       "color": null
+      }
+     }
+    },
+    {
+     "id": "p2-rem_chart_alt_equatorial_guinea#2",
+     "name": "rem_chart_alt_equatorial_guinea",
+     "nameIndex": 2,
+     "groupPath": [
+      "food_alt_equatorial_guinea"
+     ],
+     "group": "food_alt_equatorial_guinea",
+     "box": [
+      1143.29,
+      1006.96,
+      249.45,
+      89.95
+     ],
+     "kind": "chart",
+     "chart": {
+      "kind": "doughnut",
+      "plot": {
+       "x": 0.11043615257048091,
+       "y": 0.10234967320261439,
+       "w": 0.4082715588723052,
+       "h": 0.8045351307189543
+      },
+      "barDir": null,
+      "grouping": null,
+      "holeSize": 60,
+      "gapWidth": null,
+      "overlap": null,
+      "categories": [
+       "Мясо и субпродукты",
+       "Напитки",
+       "Мукомольная продукция",
+       "Злаки",
+       "Рыба и морепродукты",
+       "Прочее"
+      ],
+      "categoriesOuter": null,
+      "series": [
+       {
+        "name": "доля %",
+        "format": "0%",
+        "values": [
+         0.368,
+         0.095,
+         0.09300000000000001,
+         0.086,
+         0.085,
+         0.273
+        ],
+        "color": null,
+        "points": {
+         "0": "#0C1D2A",
+         "1": "#112C3F",
+         "2": "#4190CB",
+         "3": "#80B5DC",
+         "4": "#C0DAEE",
+         "5": "#C0DAEE99",
+         "6": "#F2F2F2"
+        },
+        "labels": {
+         "showVal": true,
+         "showCat": false,
+         "showPercent": false,
+         "showSer": false,
+         "position": null,
+         "numFmt": null,
+         "font": {
+          "sz": 8.0,
+          "b": true,
+          "color": null
+         },
+         "points": {
+          "0": {
+           "dx": 0.07292845117845118,
+           "dy": -0.09275212450206527
+          },
+          "1": {
+           "dx": 0.04587147595356546,
+           "dy": 0.1161968954248367
+          },
+          "2": {
+           "dx": -0.02515941449662136,
+           "dy": 0.11001763241910655
+          },
+          "3": {
+           "dx": -0.05212810945273632,
+           "dy": 0.10776960784313716
+          },
+          "4": {
+           "dx": -0.06775497512437813,
+           "dy": 0.055316993464052285
+          },
+          "5": {
+           "dx": -0.0566473063973064,
+           "dy": -0.09192867925479983
+          },
+          "6": {
+           "dx": -0.06709177199099019,
+           "dy": -0.07792915629686713
+          }
+         }
+        },
+        "kind": "doughnut"
+       }
+      ],
+      "legend": {
+       "pos": "r",
+       "font": {
+        "sz": 8.0,
+        "b": false,
+        "color": "#595959"
+       },
+       "box": {
+        "x": 0.6020210437710437,
+        "y": 0.06100717074441959,
+        "w": 0.3782239057239057,
+        "h": 0.9389928292555803
+       }
+      },
+      "shapes": null,
+      "labels": {
+       "showVal": false,
+       "showCat": false,
+       "showPercent": false,
+       "showSer": false,
+       "position": null,
+       "numFmt": null,
+       "font": null,
+       "points": {}
+      },
+      "axis": {},
+      "axis2": null,
+      "font": {
+       "sz": null,
+       "b": false,
+       "color": null
+      }
+     }
+    },
+    {
+     "id": "p2-food_info_alt_equatorial_guinea",
+     "name": "food_info_alt_equatorial_guinea",
+     "nameIndex": 1,
+     "groupPath": [
+      "food_alt_equatorial_guinea"
+     ],
+     "group": "food_alt_equatorial_guinea",
+     "box": [
+      1143.29,
+      988.54,
+      275.43,
+      22.62
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Продовольственный импорт по товарам, 2024 г. ",
+          "sz": 10.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     }
+    },
+    {
+     "id": "p2-food_info_alt_equatorial_guinea#2",
+     "name": "food_info_alt_equatorial_guinea",
+     "nameIndex": 2,
+     "groupPath": [
+      "food_alt_equatorial_guinea"
+     ],
+     "group": "food_alt_equatorial_guinea",
+     "box": [
+      1143.29,
+      891.0,
+      275.43,
+      22.62
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Продовольственный импорт по странам, 2024 г. ",
+          "sz": 10.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     }
+    },
+    {
+     "id": "p2-food_source_alt_equatorial_guinea",
+     "name": "food_source_alt_equatorial_guinea",
+     "nameIndex": 1,
+     "groupPath": [
+      "food_alt_equatorial_guinea"
+     ],
+     "group": "food_alt_equatorial_guinea",
+     "box": [
+      1143.29,
+      1098.53,
+      256.19,
+      19.39
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Источник:",
+          "sz": 8.0,
+          "b": false,
+          "i": true,
+          "u": false,
+          "color": "#595959",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": " ",
+          "sz": 8.0,
+          "b": false,
+          "i": true,
+          "u": false,
+          "color": "#595959",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "Институт ",
+          "sz": 8.0,
+          "b": false,
+          "i": true,
+          "u": false,
+          "color": "#595959",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "статистики Экваториальной ",
+          "sz": 8.0,
+          "b": false,
+          "i": true,
+          "u": false,
+          "color": "#595959",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "Гвинеи",
+          "sz": 8.0,
+          "b": false,
+          "i": true,
+          "u": false,
+          "color": "#595959",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     }
+    },
+    {
+     "id": "p2-food_comment_alt_equatorial_guinea",
+     "name": "food_comment_alt_equatorial_guinea",
+     "nameIndex": 1,
+     "groupPath": [
+      "food_alt_equatorial_guinea"
+     ],
+     "group": "food_alt_equatorial_guinea",
+     "box": [
+      1143.29,
+      1125.18,
+      278.73,
+      82.4
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Около 80% потребности в продовольствии покрывается коммерческим импортом. Пшеница и рис почти полностью зависят от внешних поставок, поэтому цены чувствительны к внешним шокам.",
+          "sz": 12.0,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 8.0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     }
+    },
+    {
+     "id": "p2-food_title_alt_equatorial_guinea",
+     "name": "food_title_alt_equatorial_guinea",
+     "nameIndex": 1,
+     "groupPath": [
+      "food_alt_equatorial_guinea"
+     ],
+     "group": "food_alt_equatorial_guinea",
+     "box": [
+      1143.29,
+      870.8,
+      307.88,
+      25.85
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "80% продовольствия ",
+          "sz": 13.33,
+          "b": true,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "импортируется",
+          "sz": 13.33,
+          "b": true,
+          "i": false,
+          "u": true,
+          "color": "#AD1B66",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     }
     }
    ],
    "groupParents": {

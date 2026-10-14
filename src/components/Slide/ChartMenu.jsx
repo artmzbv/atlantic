@@ -1,7 +1,7 @@
 import React, { forwardRef, useMemo } from 'react';
 import PickerMenu from './PickerMenu';
 import {
-  chartItem, chartSections, directionCharts, itemAvailable,
+  chartItem, chartSections, directionCharts, itemAvailable, sameKey,
 } from '../../utils/slideRows';
 
 const WIDTH = { full: 'на всю ширину ряда', half: 'половина ряда' };
@@ -29,7 +29,9 @@ const ChartMenu = forwardRef(({
     ].filter((group) => group.items.length);
   }, [row.category]);
 
-  const rowOf = (key) => rows.find((other) => other.keys.includes(key));
+  // ряд, где уже стоит этот график — в любом из вариантов ширины
+  const rowOf = (key) => rows.find((other) => other.keys
+    .some((own) => own && sameKey(own) === sameKey(key)));
 
   const footer = [];
   if (current) footer.push({ label: 'Убрать график', onClick: onRemove });

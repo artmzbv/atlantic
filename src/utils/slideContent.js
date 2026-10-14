@@ -10,7 +10,7 @@ import sheetLayout from '../data/sheet/layout.json';
 import reference from '../data/slide/directions.json';
 import { applyContent } from './content';
 import {
-  fitScale, legendPlan, measure, paragraphsHeight, scaleParagraphs,
+  fitScale, legendPlan, paragraphsHeight, scaleParagraphs,
 } from './slideFit';
 import slideLayout from '../data/slide/layout.json';
 
@@ -48,23 +48,6 @@ const MANUAL = {
   'TextBox 62': null,
   // год доступа к электричеству — тот же, что под плиткой дашборда
   'TextBox 193': 'p1-TextBox 3588',
-  // «Доля домохозяйств, готовящих на угле, дровах или навозе» — та же
-  // доля, что в запасной плитке дашборда (metrics_el_alt)
-  text_box: 'p1-poll_fuels_hh',
-  // вместо места по потерям — среднее по Африке, как на листе дашборда
-  // (AVERAGES ниже)
-  el_losses_rank: null,
-};
-
-// Значения, которые слайд показывает, хотя на листе дашборда фигура снята:
-// запасная плитка там стоит только вместо пустой, а на слайде своя
-// плитка «Доля домохозяйств…» есть у каждой страны.
-const SHOWN_ANYWAY = new Set(['p1-poll_fuels_hh']);
-
-// Фигура слайда → статичное среднее по Африке с листа дашборда: на месте
-// места в рейтинге. Число — кеглем места, подпись — кеглем года.
-const AVERAGES = {
-  el_losses_rank: { source: 'p1-el_losses_africa', caption: 'el_losses_year' },
 };
 
 // Хвост, который шаблон слайда пишет после значения дашборда:
@@ -121,15 +104,10 @@ export const slideSize = () => ({ w: slideLayout.w, h: slideLayout.h });
 // без моря нет портов, у 17 стран нет ж/д, у Эритреи и Экваториальной
 // Гвинеи нет данных ФАО. key — фигура, по данным которой это видно. Такой
 // блок не ставится в ряд, а не стоит пустой рамкой под рубрикой. Состав
-// блоков (какие фигуры переносятся) — SLIDE_ITEMS в slideRows.js; плитку
-// «Готовят на угле…» (данных нет вовсе) снимает ENERGY_TILES там же.
+// блоков (какие фигуры переносятся) — SLIDE_ITEMS в slideRows.js.
 const BLOCKS = [
   { id: 'ports', key: 'port_1_card' },
   { id: 'rails', key: 'TextBox 27' },
-  { id: 'el_access', key: 'el_access' },
-  { id: 'el_firms', key: 'el_firms' },
-  { id: 'el_losses', key: 'el_losses_year' },
-  { id: 'cooking', key: 'text_box' },
   { id: 'generation', key: 'generation_chart' },
   { id: 'agro', key: 'agro_chart' },
 ];
@@ -235,7 +213,7 @@ const hasData = (country, name, agro) => {
   if (name === 'agro_chart') return Boolean(agro);
   const source = sourceFor(`p1-${name}`);
   if (!source) return true;
-  if ((country.hidden || []).includes(source) && !SHOWN_ANYWAY.has(source)) return false;
+  if ((country.hidden || []).includes(source)) return false;
   if (((country.charts || {})[source]) === null) return false;
   const text = (country.text || {})[source];
   if (text === undefined) return true;
@@ -500,74 +478,6 @@ export const directionLayout = (directions) => {
   return { scale, blocks: placed, next };
 };
 
-// Среднее по Африке с листа дашборда (статичный текст шаблона) кеглями
-// слайда: число — как место в рейтинге, подпись — как год. Рамка
-// тянется вправо ровно под подпись в одну строку, но не дальше колонки
-// направлений: в рамке места «Среднее по Африке в 2023 г.» разъехалась
-// бы на четыре строки, а «г.» легло бы на заголовок генерации.
-const COLUMN_GAP = 4;
-const averageWidth = (element, line, size) => {
-  const pad = (element.text || {}).pad || [0, 0, 0, 0];
-  const limit = Math.min(...DIRECTION_SLOTS
-    .map((id) => (slotElement(id) || {}).box)
-    .filter(Boolean)
-    .map((box) => box[0])) - COLUMN_GAP - element.box[0];
-  let needed = limit;
-  try {
-    needed = pad[0] + measure(line, `${size}px Arial`) + pad[2] + 2;
-  } catch (error) {
-    // без canvas (тесты) — до колонки направлений
-  }
-  return Math.max(element.box[2], Math.min(needed, limit));
-};
-const averageText = ({ source, caption }) => {
-  const sheetElement = (sheetLayout.sheets[0].elements || []).find((item) => item.id === source);
-  const paragraphs = ((sheetElement || {}).text || {}).paragraphs || [];
-  const lines = paragraphs.map((paragraph) => paragraph.runs.map((run) => run.t).join('').trim())
-    .filter(Boolean);
-  if (!lines.length) return null;
-  const captionElement = slideElement(caption);
-  const captionSize = (((((captionElement || {}).text || {}).paragraphs || [])[0] || {}).runs || [])
-    .map((run) => run.sz).find(Boolean);
-  return {
-    text: [[lines[0]], ...lines.slice(1).map((line) => [captionSize ? { t: line, sz: captionSize } : line])],
-    box: (element) => [element.box[0], element.box[1],
-      averageWidth(element, lines.slice(1).join(' '), captionSize || 6.67), element.box[3]],
-  };
-};
-
-// Значение плитки → место справа от него: «100%» шире рамки значения и
-// слипалось с местом («100%39/54»). Широкому значению место отодвигается.
-const SLIDE_VALUE_RANK = {
-  el_access: 'el_rank',
-  el_firms: 'el_firms_rank',
-  el_losses: 'el_losses_rank',
-};
-const SLIDE_VALUE_GAP = 6;
-const valueRankBoxes = (out) => {
-  const boxes = {};
-  Object.entries(SLIDE_VALUE_RANK).forEach(([valueName, rankName]) => {
-    const value = slideElement(valueName);
-    const rank = slideElement(rankName);
-    if (!value || !rank || !value.text || !rank.text || !out.text[value.id]) return;
-    const shown = plainText(out.text[value.id]);
-    const run = (value.text.paragraphs[0] || { runs: [] }).runs[0] || {};
-    let width = 0;
-    try {
-      width = measure(shown, `${run.b ? 'bold ' : ''}${run.sz || 12}px ${run.font || 'Arial'}`);
-    } catch (error) {
-      return;   // без canvas (тесты) мерить нечем
-    }
-    const rankBox = out.boxes[rank.id] || rank.box;
-    const left = value.box[0] + value.text.pad[0] + width + SLIDE_VALUE_GAP - rank.text.pad[0];
-    if (left > rankBox[0]) {
-      const shift = left - rankBox[0];
-      boxes[rank.id] = [left, rankBox[1], Math.max(rankBox[2] - shift, 1), rankBox[3]];
-    }
-  });
-  return boxes;
-};
-
 // Контент страны, переложенный на ключи слайда.
 // Какие блоки стоят на слайде и где, решают ряды (slideRows.js): здесь
 // только содержимое фигур страны и то, что не показывается никогда.
@@ -606,15 +516,6 @@ export const slideContent = (country, directions) => {
         url: `${process.env.PUBLIC_URL || ''}/slide/${element.image.svg}`,
       };
     }
-    const average = AVERAGES[nameOf(element.id)];
-    if (average) {
-      const value = averageText(average);
-      if (value) {
-        out.text[element.id] = value.text;
-        out.boxes[element.id] = value.box(element);
-      }
-      return;
-    }
     const source = sourceFor(element.id);
     if (!source) return;
     const name = nameOf(element.id);
@@ -633,9 +534,6 @@ export const slideContent = (country, directions) => {
         return;
       }
       if (part === 'charts' && name === 'agro_chart') value = agro;
-      // «≈» шаблона — отдельный прогон шрифтом Aptos: значение страны
-      // точное и встаёт во второй прогон, арийский, как у соседних плиток
-      if (part === 'text' && name === 'text_box') value = [['', plainText(value)]];
       const tail = SUFFIX[nameOf(element.id)];
       if (part === 'text' && tail) {
         const flat = value.map((paragraph) => (Array.isArray(paragraph) ? paragraph : [paragraph]));
@@ -651,11 +549,8 @@ export const slideContent = (country, directions) => {
       // текст страны длиннее образца: ужимаем кегль под рамку слайда
       out[part][element.id] = part === 'text' ? fitText(element, value) : value;
     });
-    if ((country.hidden || []).includes(source) && !SHOWN_ANYWAY.has(source)) {
-      out.hidden.push(element.id);
-    }
+    if ((country.hidden || []).includes(source)) out.hidden.push(element.id);
   });
-  Object.assign(out.boxes, valueRankBoxes(out));
   return out;
 };
 

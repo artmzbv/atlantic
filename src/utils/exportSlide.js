@@ -457,8 +457,12 @@ const makeCopier = async (src, dst) => {
     return def ? def.getAttribute('ContentType') : '';
   };
 
-  const copyPart = async (srcPath, scale) => {
-    if (copied.has(srcPath)) return copied.get(srcPath);
+  // fresh — своя копия части, даже если она уже скопирована: одна и та же
+  // диаграмма дашборда бывает в двух блоках слайда («Туризм» и «Турпоток»),
+  // а две рамки на одну часть диаграммы PowerPoint считает повреждением
+  // файла; к тому же масштаб у блоков разный. Картинки делятся как раньше.
+  const copyPart = async (srcPath, scale, fresh = false) => {
+    if (!fresh && copied.has(srcPath)) return copied.get(srcPath);
     const file = src.file(srcPath);
     if (!file) return null;
     const dot = srcPath.lastIndexOf('.');
@@ -467,7 +471,7 @@ const makeCopier = async (src, dst) => {
       counter += 1;
       dstPath = `${srcPath.slice(0, dot)}_s${counter}${srcPath.slice(dot)}`;
     } while (dst.file(dstPath));
-    copied.set(srcPath, dstPath);
+    if (!copied.has(srcPath)) copied.set(srcPath, dstPath);
 
     const type = ensureType(srcPath, dstPath);
     if (/chart|drawingml/i.test(type) && /\.xml$/i.test(srcPath)) {
@@ -485,7 +489,7 @@ const makeCopier = async (src, dst) => {
       for (const rel of Array.from(rels.getElementsByTagName('Relationship'))) {
         if (rel.getAttribute('TargetMode') === 'External') continue;
         const target = resolvePart(dirOf(srcPath), rel.getAttribute('Target'));
-        const moved = await copyPart(target, scale);
+        const moved = await copyPart(target, scale, fresh);
         if (moved) rel.setAttribute('Target', relativePart(dirOf(dstPath), moved));
       }
       dst.file(relsPathOf(dstPath), serialize(rels));
@@ -575,7 +579,11 @@ const copySheetBlock = async ({
     if (rel.getAttribute('TargetMode') === 'External') {
       id = newRel(rel.getAttribute('Type'), rel.getAttribute('Target'), true);
     } else {
-      const moved = await copier.copyPart(resolvePart('ppt/slides', rel.getAttribute('Target')), layout.scale);
+      // диаграмма — всегда своя копия (copyPart, fresh)
+      const chart = /chart(ex)?$/i.test(rel.getAttribute('Type') || '');
+      const moved = await copier.copyPart(
+        resolvePart('ppt/slides', rel.getAttribute('Target')), layout.scale, chart,
+      );
       if (!moved) return null;
       id = newRel(rel.getAttribute('Type'), relativePart('ppt/slides', moved), false);
     }

@@ -497,7 +497,7 @@ const SheetChart = ({ chart, width, height, inset = 0 }) => {
 
   const pieLegendOverlay = pieLegendBox && (
     <div
-      className="sheet-chart__pie-legend-overlay"
+      className="sheet-chart__pie-legend-overlay sheet-chart__pie-legend-overlay_ppt"
       style={{
         left: pieLegendBox.x * width,
         top: pieLegendBox.y * height,

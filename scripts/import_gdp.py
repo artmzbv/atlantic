@@ -918,6 +918,12 @@ WATER_COLOR_MUTED = '#4190CB99'  # столбцы для сравнения
 WATER_COUNTRY_COLUMN = 'water_country'
 
 
+# Название страны на оси графика — из таблицы: короткое («ЦАР», «ДР Конго»)
+# и с переносом строки, где оно длинное («Экваториальная↵Гвинея»), как
+# «Африка↵южнее Сахары». Пустая ячейка — обычное название страны.
+WATER_NAME_COLUMN = 'water_name_ru'
+
+
 WATER_LEVELS = ('низкий', 'средний', 'высокий')
 
 
@@ -1823,10 +1829,6 @@ BLOCK_ALT_VALUES = {
     'p1-poll_fuels_hh': ('poll_fuels_hh', 'percent'),
     'p1-poll_fuels_hh_rank': ('poll_fuels_hh_rank', 'rank'),
 }
-# Значения, которые пишутся всем странам, даже если альтернатива не встала
-# (на листе она тогда снята): долю готовящих на загрязняющем топливе
-# показывает плитка «Доля домохозяйств, готовящих на угле…» слайда.
-BLOCK_ALT_VALUES_ALWAYS = frozenset({'p1-poll_fuels_hh'})
 
 
 BLOCK_ALTERNATIVES = {
@@ -1834,6 +1836,11 @@ BLOCK_ALTERNATIVES = {
     # «Сельское хозяйство» из шаблона (импорт продовольствия, производство)
     'agro': {
         'GNQ': 'agro_alt_equatorial_guinea',
+    },
+    # и вместо «Продовольственной безопасности» — свой блок: импорт
+    # продовольствия по странам и по товарам (авторские диаграммы шаблона)
+    'food': {
+        'GNQ': 'food_alt_equatorial_guinea',
     },
     'tourism': {
         'LBR': 'tourism_alt_liberia',
@@ -2171,7 +2178,9 @@ def build_block_alt(block, code):
     двусторонний = BLOCK_ALT_SOURCE.get(block)
     # в группе оказались две одноимённые диаграммы — пустая копия и
     # рабочая (у Эсватини так вышло при переделке блока): оставляем ту,
-    # в которой есть ряды, пустую прячем, иначе они лягут друг на друга
+    # в которой есть ряды, пустую прячем, иначе они лягут друг на друга.
+    # Если ряды есть у обеих, это две разные диаграммы под одним именем
+    # (импорт Экваториальной Гвинеи по странам и по товарам) — стоят обе.
     лишние = set()
     одноимённые = {}
     for ident, _, kind in own:
@@ -2181,8 +2190,8 @@ def build_block_alt(block, code):
         if len(идентификаторы) < 2:
             continue
         с_рядами = [i for i in идентификаторы if template_chart(i)]
-        оставить = с_рядами[0] if с_рядами else идентификаторы[0]
-        лишние |= {i for i in идентификаторы if i != оставить}
+        оставить = set(с_рядами) or {идентификаторы[0]}
+        лишние |= {i for i in идентификаторы if i not in оставить}
 
     for ident, box, _ in own:
         if ident in лишние:
@@ -3496,6 +3505,10 @@ def build_water(record, country_name):
     world = share(WATER_WORLD[0])
     if country is None or africa is None or world is None:
         return None
+    axis_name = column_value(record, (WATER_NAME_COLUMN,))
+    if not is_missing(axis_name) and str(axis_name).strip():
+        country_name = '\n'.join(
+            line.strip() for line in str(axis_name).strip().splitlines())
 
     # столбцы идут по возрастанию: страна встаёт слева от Африки южнее
     # Сахары, если доступ ниже, между Африкой и миром — если выше Африки,
@@ -6991,7 +7004,7 @@ def main():
         # бенчмарка родной плитки, поэтому значение кладём после копирования
         # тёзок — иначе в плитку попадал бы бенчмарк «36%»
         for ident, (column, вид) in BLOCK_ALT_VALUES.items():
-            if ident not in text and ident not in BLOCK_ALT_VALUES_ALWAYS:
+            if ident not in text:
                 continue
             значение = column_value(record or {}, (column,))
             if is_missing(значение):

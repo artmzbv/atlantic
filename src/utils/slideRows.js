@@ -42,7 +42,13 @@ const HALVES = [[395, 227], [624, 249]];
 // (missingBlocks): у стран без моря портов нет.
 export const SLIDE_ITEMS = [
   {
-    key: 'slide:ports', title: 'Порты', width: 'half', home: { row: 0, part: 0 }, group: 'ports', block: 'ports',
+    key: 'slide:ports',
+    title: 'Порты',
+    width: 'half',
+    home: { row: 0, part: 0 },
+    group: 'ports',
+    block: 'ports',
+    place: { section: 'Инфраструктура', before: 'sheet:ports' },
   },
   {
     key: 'slide:rails',
@@ -51,10 +57,18 @@ export const SLIDE_ITEMS = [
     home: { row: 0, part: 1 },
     names: ['TextBox 25', 'TextBox 27', 'TextBox 45', 'rail_status_chart'],
     block: 'rails',
+    place: { section: 'Инфраструктура', before: 'sheet:rails' },
   },
+  // Плитки энергетики шаблона слайда выведены из оборота: энергетика на
+  // слайде — блок дашборда без текста (sheet:energy_tiles в charts.json),
+  // она рисуется так же, как на листе (запасная плитка, среднее по
+  // Африке, источники). Фигуры шаблона остаются в справочнике, чтобы
+  // сниматься со слайда, а сохранённый выбор «slide:energy» ведёт на
+  // новый блок (LEGACY_KEYS).
   {
     key: 'slide:energy',
     title: 'Энергетика: плитки и генерация',
+    retired: true,
     width: 'full',
     home: { row: 1, part: 0 },
     names: ['el_access', 'el_rank', 'TextBox 191', 'TextBox 193', 'text_box', 'TextBox 76',
@@ -69,18 +83,23 @@ export const SLIDE_ITEMS = [
     home: { row: 2, part: 0 },
     names: ['agro_chart'],
     block: 'agro',
+    place: { section: 'Ресурсы и инвестиции', before: 'sheet:energy_tiles' },
+  },
+  // тот же баланс культур половиной ряда. Фигура шаблона у них одна,
+  // поэтому на слайде стоит только один из двух вариантов (same)
+  {
+    key: 'slide:agro_half',
+    title: 'Продовольственная безопасность',
+    width: 'half',
+    names: ['agro_chart'],
+    block: 'agro',
+    same: 'slide:agro',
+    place: { section: 'Ресурсы и инвестиции', before: 'sheet:energy_tiles' },
   },
 ];
 
-// Плитки энергетики, которые снимаются без данных у страны. «Доля
-// домохозяйств, готовящих на угле…» — доля из запасной плитки дашборда
-// (poll_fuels_hh), она есть у всех стран.
-const ENERGY_TILES = {
-  cooking: ['text_box', 'TextBox 76'],
-  el_access: ['el_access', 'el_rank', 'TextBox 191', 'TextBox 193'],
-  el_firms: 'metrics_11',
-  el_losses: 'metrics_12',
-};
+// Ключи выведенных блоков → блоки, которые встали на их место.
+const LEGACY_KEYS = { 'slide:energy': 'sheet:energy_tiles' };
 
 const nameOf = (id) => id.slice(id.indexOf('-') + 1);
 
@@ -92,14 +111,23 @@ SLIDE_ITEMS.forEach((item) => ITEMS.set(item.key, { ...item, source: 'slide' }))
 
 export const chartItem = (key) => ITEMS.get(key);
 
-// Справочник для списка: блоки шаблона слайда, потом разделы дашборда.
-export const chartSections = () => [
-  { title: 'Шаблон слайда', items: SLIDE_ITEMS.map((item) => ITEMS.get(item.key)) },
-  ...(catalog.sections || []).map((section) => ({
-    title: section.title,
-    items: section.items.map((item) => ITEMS.get(item.key)),
-  })),
-];
+// Варианты одного графика разной ширины рисуют одни и те же фигуры:
+// на слайде он стоит один раз, какой бы вариант ни выбрали.
+export const sameKey = (key) => ((chartItem(key) || {}).same) || key;
+
+// Справочник для списка — разделы по темам. Блоки шаблона слайда стоят
+// в своих темах рядом с блоками дашборда о том же (place: раздел и
+// пункт, перед которым они встают); откуда блок, видно по его подписи.
+export const chartSections = () => (catalog.sections || []).map((section) => {
+  const items = section.items.map((item) => ITEMS.get(item.key));
+  SLIDE_ITEMS
+    .filter((item) => !item.retired && item.place && item.place.section === section.title)
+    .forEach((item) => {
+      const at = items.findIndex((other) => other.key === item.place.before);
+      items.splice(at < 0 ? items.length : at, 0, ITEMS.get(item.key));
+    });
+  return { title: section.title, items };
+});
 
 export const directionCharts = (category) => (catalog.byDirection || {})[category] || [];
 
@@ -112,7 +140,7 @@ export const itemAvailable = (item, missing) => Boolean(item)
 // Состав ряда приводится к правилу «один широкий или два половинных».
 // Битое значение (не массив, чужие ключи) даёт пустой ряд, а не падение.
 const normalize = (keys) => {
-  const list = Array.isArray(keys) ? keys : [];
+  const list = (Array.isArray(keys) ? keys : []).map((key) => LEGACY_KEYS[key] || key);
   const head = chartItem(list[0]);
   if (head && head.width === 'full') return [head.key];
   const halves = list.slice(0, 2).map((key) => {
@@ -128,7 +156,7 @@ const defaults = (category, used, missing) => {
   const picked = [];
   for (const key of directionCharts(category)) {
     const item = chartItem(key);
-    if (item && !used.has(key) && itemAvailable(item, missing)) {
+    if (item && !used.has(sameKey(key)) && itemAvailable(item, missing)) {
       if (item.width === 'full') {
         if (!picked.length) return [key];
       } else {
@@ -167,9 +195,9 @@ export const resolveRows = (directions, overrides, missing) => {
     const raw = normalize(overrides[title]);
     const wanted = normalize(raw.map((key) => (
       key && itemAvailable(chartItem(key), missing) ? key : null)));
-    const free = normalize(wanted.map((key) => (key && used.has(key) ? null : key)));
+    const free = normalize(wanted.map((key) => (key && used.has(sameKey(key)) ? null : key)));
     if (raw.some(Boolean) && !free.some(Boolean)) return null;
-    free.forEach((key) => key && used.add(key));
+    free.forEach((key) => key && used.add(sameKey(key)));
     return free;
   });
   return titles.map((title, index) => {
@@ -178,7 +206,7 @@ export const resolveRows = (directions, overrides, missing) => {
     let keys = custom;
     if (!keys) {
       keys = homeSides(defaults(category, used, missing), index);
-      keys.forEach((key) => key && used.add(key));
+      keys.forEach((key) => key && used.add(sameKey(key)));
     }
     return {
       index, title, category, keys, custom: Boolean(custom),
@@ -241,19 +269,15 @@ export const slideMembers = (item) => slideSheet().elements
 const SLIDE_MEMBERS = new Map(SLIDE_ITEMS.map((item) => [item.key, slideMembers(item)]));
 export const allSlideMembers = () => new Set([...SLIDE_MEMBERS.values()].flat());
 
-// фигуры энергетики, снятые у страны без данных
-const energyGaps = (missing) => {
-  const out = new Set();
-  ['cooking', 'el_access', 'el_firms', 'el_losses'].forEach((block) => {
-    if (!missing || !missing.has(block)) return;
-    const tile = ENERGY_TILES[block];
-    if (Array.isArray(tile)) tile.forEach((name) => out.add(name));
-    else slideSheet().elements
-      .filter((element) => (element.groupPath || []).includes(tile))
-      .forEach((element) => out.add(nameOf(element.id)));
-  });
-  return out;
-};
+// Фигура, которую блок не берёт, хотя она в его группе: у энергетики
+// без текста — текст о секторе, рубрика и серая подложка (exclude), у
+// турпотока — вложенные плитки вклада в ВВП и занятость (excludeGroups).
+const excluded = (item, element) => (item.exclude || []).includes(nameOf(element.id))
+  || (element.groupPath || []).some((group) => (item.excludeGroups || []).includes(group));
+
+// Часть блока — вложенные группы внутри его группы (плитки «Туризма»).
+const inParts = (item, element) => (element.groupPath || [])
+  .some((group) => (item.parts || []).includes(group));
 
 // Рамка блока дашборда на листе страны: по фигурам его групп, стоящим
 // на листе (запаркованные за краем альтернативы не в счёт).
@@ -261,7 +285,9 @@ const sheetRegion = (item, country) => {
   const sheet = sheetOf(sheetLayout, item.page, country);
   if (!sheet) return null;
   const boxes = sheet.elements
+    .filter((element) => !excluded(item, element))
     .filter((element) => item.groups.includes((element.groupPath || [])[0])
+      || inParts(item, element)
       || (item.names || []).includes(nameOf(element.id)))
     .map((element) => element.box)
     .filter(([x, y, w]) => x + w > 0 && x < sheetLayout.w && y >= 0 && y < sheetLayout.h);
@@ -297,8 +323,10 @@ const CATALOG_GROUPS = new Set([...ITEMS.values()]
 // попадает в блок и ужимала бы его до миниатюры. Фигуры, названные в
 // справочнике (names), — всегда.
 const ownElements = (item, all, region) => all.filter((element) => {
+  if (excluded(item, element)) return false;
   if ((item.names || []).includes(nameOf(element.id))) return true;
   if (!inRegion(element, region) || element.blank) return false;
+  if (inParts(item, element)) return true;
   const group = (element.groupPath || [])[0];
   if (!group) return element.kind !== 'line' && (Boolean(element.text) || within(element, region));
   return item.groups.includes(group) || !CATALOG_GROUPS.has(group);
@@ -358,15 +386,14 @@ export const placeLayout = ({
   const item = chartItem(place.key);
   if (!item) return null;
   if (item.source === 'slide') {
-    const gaps = item.key === 'slide:energy' ? energyGaps(missing) : new Set();
     const members = new Set(SLIDE_MEMBERS.get(item.key));
     const template = slideSheet().elements.filter((element) => members.has(element.id));
     if (!template.length) return null;
     const bbox = union(template.map((element) => element.box));
-    const ids = new Set(template.map((element) => element.id)
-      .filter((id) => !gaps.has(nameOf(id))));
+    const ids = new Set(template.map((element) => element.id));
     // в родном ряду и на родной половине блок стоит ровно на своём месте
-    const home = item.home.row === row.index && (place.full || item.home.part === place.part);
+    const home = Boolean(item.home) && item.home.row === row.index
+      && (place.full || item.home.part === place.part);
     const scale = home ? 1 : Math.min(1, place.box[2] / bbox[2], place.box[3] / bbox[3]);
     return {
       source: 'slide', item, ids, bbox, scale, home,

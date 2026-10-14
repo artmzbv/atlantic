@@ -116,8 +116,10 @@ const save = (file, update) => {
     if (Object.keys(rows).length) charts[update.code] = rows;
     else delete charts[update.code];
   }
+  // метка сброса выбора в браузере (slideChoice.js) переживает запись
   return writeJson(file, old, {
     _comment: COMMENT,
+    ...(typeof current.reset === 'string' ? { reset: current.reset } : {}),
     directions: sorted(directions),
     charts: sorted(charts),
   });

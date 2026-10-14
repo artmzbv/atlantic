@@ -22,6 +22,25 @@ if (module.hot) module.hot.accept('../data/slide/choice.json');
 const DIRECTIONS = 'slide-directions';
 const CHARTS = 'slide-charts';
 
+// Сброс выбора в браузере. Когда выбор пересчитан целиком (новый предвыбор
+// тем по всем странам), в файле выбора меняется метка reset: браузер,
+// видевший прежнюю метку, забывает свои темы и правки рядов — иначе они
+// перекрывали бы новый предвыбор. Выбранное в браузере и так лежит в файле
+// (дев-сервер пишет каждую правку), так что ничего не теряется.
+const RESET = 'slide-choice-reset';
+(() => {
+  const mark = saved.reset;
+  if (!mark) return;
+  try {
+    if (window.localStorage.getItem(RESET) === mark) return;
+    window.localStorage.removeItem(DIRECTIONS);
+    window.localStorage.removeItem(CHARTS);
+    window.localStorage.setItem(RESET, mark);
+  } catch (error) {
+    // хранилище недоступно — сбрасывать нечего
+  }
+})();
+
 const fromStorage = (key, code) => {
   try {
     const all = JSON.parse(window.localStorage.getItem(key) || '{}');

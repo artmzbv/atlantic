@@ -180,6 +180,19 @@
   pointer-events: none;
 }
 
+/* Легенда кольцевой диаграммы — как её раскладывает PowerPoint в рамке
+   шаблона: столбик пунктов стоит по центру рамки (пункты выровнены по
+   левому краю, ширина — по самому длинному), строки поровну делят её
+   высоту. Прижатая к левому краю и сжатая по высоте, легенда в вебе
+   стояла левее выгрузки: у импорта Экваториальной Гвинеи на 20 px,
+   у «Основных инвесторов» на 8. */
+.sheet-chart__pie-legend-overlay_ppt {
+  display: grid;
+  grid-template-columns: max-content;
+  justify-content: center;
+  align-content: space-around;
+}
+
 .sheet-chart__pie-legend-item {
   display: flex;
   align-items: center;

@@ -100,6 +100,29 @@
   background: #EEF3F8;
 }
 
+/* колонка «Выбрано» справа: галочка на строке названия страны
+   (у названия поле 6px сверху и строка 17px) */
+.country-themes__table thead th.country-themes__check-head {
+  width: 72px;
+  text-align: center;
+}
+
+.country-themes__table td.country-themes__check {
+  text-align: center;
+}
+
+.country-themes__confirm {
+  width: 15px;
+  height: 15px;
+  margin: 7px 0 0;
+  accent-color: var(--color-ink);
+  cursor: pointer;
+}
+
+.country-themes__confirm:disabled {
+  cursor: default;
+}
+
 .country-themes__country {
   display: flex;
   align-items: flex-start;

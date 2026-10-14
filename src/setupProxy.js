@@ -111,6 +111,8 @@ const save = (file, update) => {
   const charts = { ...(current.charts || {}) };
   const titles = titlesOf(update.directions);
   if (titles) directions[update.code] = titles;
+  // null — страну вернули к предвыбору: её выбор из файла убирается
+  if (update.directions === null) delete directions[update.code];
   const rows = rowsOf(update.charts);
   if (rows) {
     if (Object.keys(rows).length) charts[update.code] = rows;

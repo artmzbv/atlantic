@@ -5,7 +5,7 @@
 исходный файл заполняется как шаблон, поэтому веб-версия и презентация не расходятся.
 
 ```
-Мадагаскар_лист_v3.pptx ── extract_layout.py ──→ src/data/sheet/layout.json
+template_ru.pptx ───────── extract_layout.py ──→ src/data/sheet/layout.json
    (шаблон: геометрия, стили,                       public/sheet/*.png|svg
     диаграммы, разметка каркаса)                    public/sheet/template.pptx
 
@@ -144,7 +144,7 @@ npm run build      # статическая сборка в build/
 
 | Задача | Команда |
 | --- | --- |
-| Пересобрать макет после правки шаблона | `python scripts/extract_layout.py "Мадагаскар_лист_v3.pptx"` |
+| Пересобрать макет после правки шаблона | `python scripts/extract_layout.py "template_ru.pptx"` |
 | Обновить справочник стран из data.xlsx | `python scripts/import_countries.py` |
 | Пересчитать данные стран из data.xlsx | `python scripts/import_gdp.py` (`--only MDG,KEN`) |
 | Разложить карты стран по ISO-кодам | `python scripts/import_maps.py` |

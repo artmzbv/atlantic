@@ -5,7 +5,9 @@
 Картинки выгружаются в public/sheet.
 
 Запуск:
-    python scripts/extract_layout.py "путь/к/Мадагаскар_лист_v3.pptx"
+    python scripts/extract_layout.py "путь/к/template_ru.pptx"
+    python scripts/extract_layout.py sheet_en      # английский лист: template_eng.pptx
+    python scripts/extract_layout.py slide         # формат слайда: slide_1.pptx
 
 Пересобирать после каждого изменения шаблона в PowerPoint.
 """
@@ -1445,11 +1447,49 @@ def report_sheet1_variant(code, number, base, variant):
         print(f'    ВНИМАНИЕ: другая группа у одноимённых фигур: {names(regrouped)}')
 
 
-def main(path, out_data=OUT_DATA, out_img=OUT_IMG, template_name='template.pptx'):
+def copy_structural(sheet, like_path):
+    """Флаги каркаса из другого макета того же шаблона, по id объектов.
+
+    Английский лист (template_eng.pptx) — копия русского с другим текстом.
+    is_structural угадывает каркас в том числе по тексту (короткая русская
+    подпись без цифр), и на английском угадал бы иначе: на незаполненном
+    листе пропали бы одни рубрики и остались чужие значения. Поэтому каркас
+    английского листа — ровно русский.
+    """
+    with open(like_path, encoding='utf-8') as f:
+        like = json.load(f)
+
+    def lists(layout):
+        yield 'sheets', [el for page in layout['sheets'] for el in page['elements']]
+        for key in ('sheet3Variants', 'sheet1Variants'):
+            for name, variant in (layout.get(key) or {}).items():
+                yield f'{key}/{name}', variant['elements']
+
+    flags = {key: {el['id']: bool(el.get('structural')) for el in elements}
+             for key, elements in lists(like)}
+    changed = missing = 0
+    for key, elements in lists(sheet):
+        for el in elements:
+            want = flags.get(key, {}).get(el['id'])
+            if want is None:
+                missing += 1
+                continue
+            changed += want != bool(el.get('structural'))
+            if want:
+                el['structural'] = True
+            else:
+                el.pop('structural', None)
+    print(f'  каркас из {os.path.relpath(like_path, ROOT)}: поправлено {changed}'
+          + (f', нет в нём: {missing}' if missing else ''))
+
+
+def main(path, out_data=OUT_DATA, out_img=OUT_IMG, template_name='template.pptx', like=None):
     """Разбор презентации в макет.
 
     Формат слайда (slide_1.pptx) живёт своей парой папок: src/data/slide
-    и public/slide — дашборд из них ничего не читает, и наоборот.
+    и public/slide — дашборд из них ничего не читает, и наоборот. Английский
+    дашборд (template_eng.pptx) — своей: src/data/sheet_en и public/sheet_en;
+    like — макет, из которого берутся флаги каркаса (copy_structural).
     """
     OUT = {'data': out_data, 'img': out_img, 'template': template_name}
     os.makedirs(out_data, exist_ok=True)
@@ -1564,6 +1604,9 @@ def main(path, out_data=OUT_DATA, out_img=OUT_IMG, template_name='template.pptx'
     # копия для браузерной выгрузки хранит ВСЕ слайды: выгрузка сама
     # выбирает вариант листа 3 и вычёркивает остальные из презентации
 
+    if like:
+        copy_structural(sheet, like)
+
     out_file = os.path.join(OUT['data'], 'layout.json')
     with open(out_file, 'w', encoding='utf-8') as f:
         json.dump(sheet, f, ensure_ascii=False, indent=1)
@@ -1575,13 +1618,17 @@ def main(path, out_data=OUT_DATA, out_img=OUT_IMG, template_name='template.pptx'
     print(f'  шаблон для выгрузки: {os.path.join(OUT["img"], OUT["template"])}')
 
 
-# Профили вывода: дашборд и отдельный формат слайда. У каждого свои
-# папки, чтобы извлечение одного не стирало картинки другого.
+# Профили вывода: дашборд, его английская копия и отдельный формат слайда.
+# У каждого свои папки, чтобы извлечение одного не стирало картинки другого.
 PROFILES = {
     'sheet': (OUT_DATA, OUT_IMG, 'template.pptx'),
+    'sheet_en': (os.path.join(ROOT, 'src', 'data', 'sheet_en'),
+                 os.path.join(ROOT, 'public', 'sheet_en'), 'template.pptx'),
     'slide': (os.path.join(ROOT, 'src', 'data', 'slide'),
               os.path.join(ROOT, 'public', 'slide'), 'slide_1.pptx'),
 }
+# шаблон профиля по умолчанию
+SOURCES = {'sheet': 'template_ru.pptx', 'sheet_en': 'template_eng.pptx', 'slide': 'slide_1.pptx'}
 
 
 if __name__ == '__main__':
@@ -1589,7 +1636,7 @@ if __name__ == '__main__':
     args = sys.argv[1:]
     if args and args[0] in PROFILES:
         profile = args.pop(0)
-    default = ('Мадагаскар_лист_v3.pptx' if profile == 'sheet' else 'slide_1.pptx')
     data_dir, img_dir, template_name = PROFILES[profile]
-    main(args[0] if args else os.path.join(ROOT, default),
-         data_dir, img_dir, template_name)
+    main(args[0] if args else os.path.join(ROOT, SOURCES[profile]),
+         data_dir, img_dir, template_name,
+         like=os.path.join(OUT_DATA, 'layout.json') if profile == 'sheet_en' else None)

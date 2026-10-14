@@ -6,7 +6,7 @@ import PickerMenu from '../Slide/PickerMenu';
 import { useSheet } from '../../contexts/SheetContext';
 import { DIRECTION_MAX, directionGroups, directionOf } from '../../utils/slideContent';
 import {
-  CHOICE_EVENT, directionsOrigin, readDirections, writeDirections,
+  CHOICE_EVENT, clearDirections, directionsOrigin, readDirections, writeDirections,
 } from '../../utils/slideChoice';
 import './CountryThemes.css';
 
@@ -263,6 +263,13 @@ const CountryThemes = () => {
 
   const chosen = rows.filter((row) => row.origin === 'chosen').length;
 
+  // Галочка у страны: стоит — темы выбраны; поставить — подтвердить
+  // предвыбор как есть, снять — вернуть страну к предвыбору.
+  const confirm = (row) => {
+    if (row.origin === 'chosen') clearDirections(row.code);
+    else writeDirections(row.code, row.list);
+  };
+
   return (
     <div
       ref={root}
@@ -297,7 +304,7 @@ const CountryThemes = () => {
                 </span>
               ) : (
                 <span className="country-themes__count">
-                  выбрано у {chosen} из {rows.length} · бледным — предвыбор по проектам страны
+                  выбрано у {chosen} из {rows.length} · бледным – предвыбор, галочка подтверждает его
                 </span>
               )}
             </div>
@@ -310,6 +317,7 @@ const CountryThemes = () => {
                   <tr>
                     <th scope="col">Страна</th>
                     {SLOTS.map((slot) => <th key={slot} scope="col">Тема {slot + 1}</th>)}
+                    <th scope="col" className="country-themes__check-head">Выбрано</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -380,6 +388,19 @@ const CountryThemes = () => {
                           </td>
                         );
                       })}
+                      <td className="country-themes__check">
+                        <input
+                          type="checkbox"
+                          className="country-themes__confirm"
+                          checked={row.origin === 'chosen'}
+                          disabled={row.origin === 'none'}
+                          aria-label={`Темы страны «${row.name}» выбраны`}
+                          title={row.origin === 'chosen'
+                            ? 'Темы выбраны – снять, чтобы вернуть предвыбор'
+                            : 'Предвыбор – отметить, чтобы перевести в выбор'}
+                          onChange={() => confirm(row)}
+                        />
+                      </td>
                     </tr>
                   ))}
                 </tbody>

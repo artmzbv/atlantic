@@ -128,12 +128,17 @@ const announce = (code) => {
 // отбрасываются — иначе ряды графиков сдвигались бы относительно правой
 // колонки; повторы тоже (два ряда на одно направление); направлений не
 // больше трёх.
+// Метка в браузере «по предвыбору» (BACK): страну вернули к предвыбору,
+// и она сильнее файла выбора, пока дев-сервер не убрал страну оттуда.
+const BACK = { suggested: true };
+const isBack = (value) => Boolean(value && !Array.isArray(value) && value.suggested);
+
 const directionsFrom = (code) => {
   const stored = fromStorage(DIRECTIONS, code);
   if (Array.isArray(stored)) return stored;
   // пустой список в файле — тоже выбор: все темы убрали нарочно
   const file = (saved.directions || {})[code];
-  if (Array.isArray(file)) return file;
+  if (Array.isArray(file) && !isBack(stored)) return file;
   return (suggested.countries || {})[code] || [];
 };
 
@@ -144,15 +149,24 @@ export const readDirections = (code) => directionsFrom(code)
 // Откуда направления страны: выбраны (в браузере или в файле выбора),
 // предвыбор по её проектам или ничего.
 export const directionsOrigin = (code) => {
-  if (Array.isArray(fromStorage(DIRECTIONS, code))) return 'chosen';
+  const stored = fromStorage(DIRECTIONS, code);
+  if (Array.isArray(stored)) return 'chosen';
   const file = (saved.directions || {})[code];
-  if (Array.isArray(file)) return 'chosen';
+  if (Array.isArray(file) && !isBack(stored)) return 'chosen';
   return ((suggested.countries || {})[code] || []).length ? 'suggested' : 'none';
 };
 
 export const writeDirections = (code, list) => {
   toStorage(DIRECTIONS, code, list);
   toProject(code, { directions: list });
+  announce(code);
+};
+
+// Вернуть страну к предвыбору: в браузере — метка BACK, из файла выбора
+// страну убирает дев-сервер (directions: null).
+export const clearDirections = (code) => {
+  toStorage(DIRECTIONS, code, BACK);
+  toProject(code, { directions: null });
   announce(code);
 };
 

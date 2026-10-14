@@ -31,7 +31,7 @@ from pptx.opc.constants import RELATIONSHIP_TYPE as RT
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from extract_layout import A, C, CX, MC, P, R, ROOT, make_id, xfrm_of  # noqa: E402
 
-TEMPLATE = os.path.join(ROOT, 'Мадагаскар_лист_v3.pptx')
+TEMPLATE = os.path.join(ROOT, 'template_ru.pptx')
 
 # Карточки проектов на листе «Сотрудничество с Россией»: первая колонка
 # таблицы — разметка, остаётся у всех стран (LABEL_TABLES в constants.js).

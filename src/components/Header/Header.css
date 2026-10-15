@@ -54,11 +54,15 @@
   color: #fff;
 }
 
+/* Второй ряд шапки — всегда один ряд на всех языках: кнопки выгрузки
+   прижаты вправо и не переносятся (французские подписи самые длинные —
+   под них подобраны кегль и поля кнопок) */
 .header__controls {
+  flex: 1 0 100%;
   display: flex;
   align-items: center;
-  gap: var(--gap-m);
-  flex-wrap: wrap;
+  gap: 12px;
+  flex-wrap: nowrap;
 }
 
 .header__pages {
@@ -75,10 +79,12 @@
 }
 
 .header__page {
-  padding: 8px var(--gap-m);
+  padding: 7px 12px;
   border: 1px solid var(--color-line);
   border-radius: var(--radius);
   background: var(--color-surface);
+  font-size: var(--font-size-s);
+  white-space: nowrap;
   cursor: pointer;
 }
 

@@ -15,8 +15,10 @@ import './ExportButton.css';
 // «Скачать всё» — то же для всех стран сразу, одним zip (exportAll.js).
 const ExportButton = ({ view = 'sheet' }) => {
   const {
-    country, countries, sheetContent, slideSource, lang, sheetLang,
+    country, countryName, countries, sheetContent, slideSource, lang, sheetLang,
   } = useSheet();
+  // имя файла — с названием страны на языке экрана
+  const named = { ...country, name: countryName };
   const [isBusy, setIsBusy] = useState(false);
   const [error, setError] = useState('');
   // ход «Скачать всё»: {done, total}, пока идёт; повторный клик — стоп
@@ -29,7 +31,7 @@ const ExportButton = ({ view = 'sheet' }) => {
     try {
       if (view === 'slide') {
         // слайд на языке листа: шаблоны и текст — из slideLang.js
-        await downloadSlide(country, slideSource);
+        await downloadSlide(named, slideSource);
         return;
       }
       // в файл уходит ровно то, что нарисовано на листе: ручной контент
@@ -43,7 +45,7 @@ const ExportButton = ({ view = 'sheet' }) => {
         hidden: sheetContent.hidden,
         tables: sheetContent.tables,
       };
-      await downloadSheet(sheet, templateUrl(sheetLang), sheetFileName(country, sheetLang));
+      await downloadSheet(sheet, templateUrl(sheetLang), sheetFileName(named, sheetLang));
     } catch (err) {
       setError(`${ui(lang, 'failed')}: ${err.message}`);
     } finally {

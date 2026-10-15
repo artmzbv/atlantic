@@ -20,7 +20,7 @@ const startView = () => {
 
 const App = () => {
   const {
-    page, country, isEditing, setCountry, lang,
+    page, country, countryName, isEditing, setCountry, lang,
   } = useSheet();
   const [view, setView] = useState(startView);
 
@@ -43,7 +43,7 @@ const App = () => {
             блоки. Чужие тексты и цифры не подставляются. */}
         {!country.hasContent && (
           <p className="app__notice">
-            {ui(lang, 'empty', { name: country.name })}
+            {ui(lang, 'empty', { name: countryName })}
           </p>
         )}
 

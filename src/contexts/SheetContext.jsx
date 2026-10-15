@@ -4,7 +4,8 @@ import ruLayout from '../data/sheet/layout.json';
 import { baseContent, translatedCountry } from '../utils/countryContent';
 import { loadEdits, saveEdits, clearEdits } from '../utils/edits';
 import {
-  loadCountryLanguage, loadLanguage, localizeContent, localizeMaps, readLang, saveLang,
+  loadCountryLanguage, loadLanguage, localizeContent, localizeMaps, localizeName, readLang,
+  saveLang,
 } from '../utils/lang';
 import { loadSlideLanguage, setSlideLanguage } from '../utils/slideLang';
 import { DEFAULT_COUNTRY } from '../utils/constants/constants';
@@ -113,13 +114,24 @@ export const SheetProvider = ({ children }) => {
       : content),
     [content, localContent, country, localSheet]
   );
+  // Названия стран на языке листа — для списка стран, имён файлов и
+  // надписей. Сама страна (country) остаётся русской: из неё правки
+  // сохраняются в русский файл страны (edits.js, toCountryFile).
+  const names = localSheet ? localSheet.names : null;
+  const countries = useMemo(
+    () => (names ? COUNTRIES.map((item) => localizeName(item, names)) : COUNTRIES),
+    [names]
+  );
+  const countryName = localizeName(country, names).name;
+
   // модули слайда считают раскладку на уровне модуля — язык им ставится
   // до отрисовки слайда и до выгрузки (slideLang.js)
   setSlideLanguage(localSheet ? lang : 'ru', localSheet, localSheet && localSheet.slide);
 
   const value = useMemo(() => ({
-    countries: COUNTRIES,
+    countries,
     country,
+    countryName,
     edits,
     content,
     sheetContent,
@@ -139,7 +151,8 @@ export const SheetProvider = ({ children }) => {
     updateText,
     resetElement,
     resetAll,
-  }), [country, content, sheetContent, sheetLayout, slideSource, lang, localSheet, setLang,
+  }), [countries, country, countryName, content, sheetContent, sheetLayout, slideSource, lang,
+    localSheet, setLang,
     page, isEditing, selectedId, edits, updateText, resetElement, resetAll]);
 
   return <SheetContext.Provider value={value}>{children}</SheetContext.Provider>;

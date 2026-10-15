@@ -47,23 +47,27 @@ export const sheetFileName = (country, lang) => `${country.name}_${ui(lang, 'fil
 
 // Макет листа и словарь перевода на языке. Пути — явные: сборщик кладёт
 // в отдельный кусок только то, что здесь названо.
+// names — названия стран на языке (import_gdp.py --translate).
 const LOADERS = {
   en: () => Promise.all([
     import('../data/sheet_en/layout.json'),
     import('../data/sheet_en/translation.json'),
+    import('../data/countries_en/names.json'),
   ]),
   fr: () => Promise.all([
     import('../data/sheet_fr/layout.json'),
     import('../data/sheet_fr/translation.json'),
+    import('../data/countries_fr/names.json'),
   ]),
 };
 const loaded = new Map();
 export const loadLanguage = (lang) => {
   if (!LOADERS[lang]) return Promise.reject(new Error(`нет языка ${lang}`));
   if (!loaded.has(lang)) {
-    const bundle = LOADERS[lang]().then(([layout, translation]) => ({
+    const bundle = LOADERS[lang]().then(([layout, translation, names]) => ({
       layout: layout.default || layout,
       translation: translation.default || translation,
+      names: names.default || names,
     }));
     // сбой загрузки не запоминается: следующее переключение попробует снова
     bundle.catch(() => loaded.delete(lang));
@@ -90,6 +94,12 @@ export const loadCountryLanguage = (lang, code) => {
   }
   return loadedCountries.get(key);
 };
+
+// Страна с названием на языке листа (список в шапке, имена файлов);
+// names — из loadLanguage, нет перевода — русское.
+export const localizeName = (country, names) => (names && names[country.code]
+  ? { ...country, name: names[country.code] }
+  : country);
 
 // Карта инфраструктуры с подписями на языке листа: public/africa_infra_<язык>
 // (scripts/import_infra.py, список стран — src/data/infra_maps.json). Нет

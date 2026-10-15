@@ -69,8 +69,8 @@ const CountryThemes = () => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   })), [lang]);
   const sorted = useMemo(
-    () => [...countries].sort((a, b) => a.name.localeCompare(b.name, 'ru')),
-    [countries]
+    () => [...countries].sort((a, b) => a.name.localeCompare(b.name, lang)),
+    [countries, lang]
   );
   const rows = useMemo(() => (open ? sorted.map((item) => ({
     code: item.code,

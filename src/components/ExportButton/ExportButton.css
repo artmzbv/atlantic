@@ -1,15 +1,22 @@
+/* справа во втором ряду шапки; сообщение об ошибке — под кнопками,
+   чтобы ряд не переносился */
 .export {
+  position: relative;
   display: flex;
+  flex: none;
   align-items: center;
   gap: var(--gap-s);
+  margin-left: auto;
 }
 
 .export__button {
-  padding: 8px var(--gap-m);
+  padding: 7px 12px;
   border: 1px solid var(--color-ink);
   border-radius: var(--radius);
   background: var(--color-ink);
   color: #fff;
+  font-size: var(--font-size-s);
+  white-space: nowrap;
   cursor: pointer;
 }
 
@@ -26,7 +33,12 @@
 }
 
 .export__error {
-  max-width: 220px;
+  position: absolute;
+  top: calc(100% + 4px);
+  right: 0;
+  z-index: 5;
+  width: max-content;
+  max-width: 320px;
   font-size: var(--font-size-xs);
   color: var(--color-accent);
 }

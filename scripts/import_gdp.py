@@ -6800,6 +6800,20 @@ def translate_countries(wanted=None):
         if not wanted or code in wanted:
             written += 1
 
+    # Названия стран — список стран в шапке, имена файлов выгрузки:
+    # countries_<язык>/names.json, код → название (нет перевода — русское).
+    with open(LIST, encoding='utf-8') as f:
+        listed = json.load(f)
+    for lang in TRANSLATION_LANGS:
+        names = {country['code']: lookup(country['name'], lang, 'name', f"{country['code']} name")
+                 or country['name'] for country in listed}
+        folder = os.path.join(ROOT, 'src', 'data', f'countries_{lang}')
+        os.makedirs(folder, exist_ok=True)
+        with open(os.path.join(folder, 'names.json'), 'w', encoding='utf-8') as f:
+            json.dump({'_comment': (f'Названия стран на языке {lang}: код → название (scripts/'
+                                    'import_gdp.py --translate, память переводов).'), **names},
+                      f, ensure_ascii=False, indent=1)
+
     stale = [key for key in memory if key not in used]
     for key in stale:
         memory.pop(key)

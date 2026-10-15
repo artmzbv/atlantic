@@ -1,28 +1,5 @@
 {
  "_comment": "Очередь перевода контента стран (scripts/import_gdp.py, раздел «перевод»). translate — строки без перевода: ru → en и fr (need — каких нет), kind: text — абзац, label — подпись диаграммы или таблицы, where — где встречается. check — перевод есть, но его надо поправить (problem). Переводы пишутся в memory.json, затем «python scripts/import_gdp.py --translate». Правила: метки <n>…</n> — те же, в том же порядке (текст между ними можно переставить, метка может остаться пустой); переносы \\n — там же; числа те же (en: 4.1, 1,300; fr: 4,1, 1 300); тире «–», не «—»; во французском неразрывный пробел перед : ; ! ? % и внутри « »; термины и единицы — как в src/data/sheet_<язык>/translation.json; подпись не длиннее русской.",
  "translate": [],
- "check": [
-  {
-   "lang": "en",
-   "where": "STP p2-tr_ru_source",
-   "ru": [
-    "<1>Источник: </1><2>UN Comtrade </2><3>по данным</3><4> Сан Томе</4>"
-   ],
-   "translation": [
-    "<1>Source: </1><2>UN Comtrade, </2><3></3><4>São Tomé and Príncipe data</4>"
-   ],
-   "problem": "текст выше рамки: 19 px при 10 px"
-  },
-  {
-   "lang": "fr",
-   "where": "STP p2-tr_ru_source",
-   "ru": [
-    "<1>Источник: </1><2>UN Comtrade </2><3>по данным</3><4> Сан Томе</4>"
-   ],
-   "translation": [
-    "<1>Source : </1><2>UN Comtrade, </2><3>données</3><4> de Sao Tomé-et-Principe</4>"
-   ],
-   "problem": "текст выше рамки: 19 px при 10 px"
-  }
- ]
+ "check": []
 }

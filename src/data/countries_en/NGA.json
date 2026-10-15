@@ -1,0 +1,2658 @@
+{
+ "_comment": "Контент страны на языке en: перевод src/data/countries/NGA.json (scripts/import_gdp.py --translate). Рамки и скрытые блоки — из русского файла.",
+ "code": "NGA",
+ "text": {
+  "p1-TextBox 3588": [
+   [
+    "202",
+    "4",
+    " ",
+    "г."
+   ]
+  ],
+  "p1-TextBox 3671": [
+   [
+    "* Минпродукты - без топливно-энергетических товаров"
+   ]
+  ],
+  "p2-water_comment": [
+   [
+    {
+     "t": "About 68% of drinking water samples are contaminated with E. coli already at the source, and at home the share of contaminated samples reaches 70%.",
+     "sz": 12.0
+    }
+   ]
+  ],
+  "p2-food_comment": [
+   [
+    {
+     "t": "About 35 million people face acute food insecurity. In the northeast, conflict is destroying markets and farms, while inflation erodes purchasing power.",
+     "sz": 12.0
+    }
+   ]
+  ],
+  "p1-el_losses": [
+   [
+    "14%"
+   ]
+  ],
+  "p1-el_rank": [
+   [
+    "25/54"
+   ]
+  ],
+  "p1-el_firms_rank": [
+   [
+    "34",
+    "/54"
+   ]
+  ],
+  "p1-el_losses_rank": [
+   [
+    "30/54"
+   ]
+  ],
+  "p1-el_losses_year": [
+   [
+    "2023 ",
+    "г."
+   ]
+  ],
+  "p2-ind_internet": [
+   [
+    "41%"
+   ]
+  ],
+  "p2-ind_mob": [
+   [
+    "69%"
+   ]
+  ],
+  "p2-broad_mob_conn": [
+   [
+    "69%"
+   ]
+  ],
+  "p2-social_users": [
+   [
+    "20%"
+   ]
+  ],
+  "p2-ind_internet_rank": [
+   [
+    "26/54"
+   ]
+  ],
+  "p2-ind_mob_rank": [
+   [
+    "39/54"
+   ]
+  ],
+  "p2-broad_mob_conn_rank": [
+   [
+    "49/54"
+   ]
+  ],
+  "p2-social_users_rank": [
+   [
+    "24",
+    "/54"
+   ]
+  ],
+  "p2-ind_internet_year": [
+   [
+    "202",
+    "4",
+    " ",
+    "г."
+   ]
+  ],
+  "p2-ind_mob_year": [
+   [
+    "2025 ",
+    "г."
+   ]
+  ],
+  "p2-broad_mob_conn_year": [
+   [
+    "2025 ",
+    "г."
+   ]
+  ],
+  "p2-social_users_year": [
+   [
+    "2025 ",
+    "г."
+   ]
+  ],
+  "p2-price_mob_internet_rank": [
+   [
+    "2",
+    "/54"
+   ]
+  ],
+  "p2-price_mob_internet": [
+   [
+    "0,4"
+   ]
+  ],
+  "p2-price_mob_internet_year": [
+   [
+    "2025 г."
+   ]
+  ],
+  "p2-made_rec_paym": [
+   [
+    "44%"
+   ]
+  ],
+  "p2-made_rec_paym_year": [
+   [
+    "2024 ",
+    "г."
+   ]
+  ],
+  "p2-benchmark_made_rec_paym_value": [
+   [
+    "36%"
+   ]
+  ],
+  "p1-top_1_production_name": [
+   [
+    "Cassava"
+   ]
+  ],
+  "p1-top_2_production_name": [
+   [
+    "Yams"
+   ]
+  ],
+  "p1-top_3_production_name": [
+   [
+    "Oil palm"
+   ]
+  ],
+  "p1-top_4_production_name": [
+   [
+    "Maize"
+   ]
+  ],
+  "p1-agro_others": [
+   [
+    "Остальные"
+   ]
+  ],
+  "p2-airports_title": [
+   [
+    "The country has ",
+    "7 ",
+    "major commercial airports, including 4 international ones: "
+   ]
+  ],
+  "p2-airports_caption": [
+   [
+    "Топ-3 аэропорта"
+   ]
+  ],
+  "p2-airport_1_card": [
+   [
+    "Lagos"
+   ],
+   [
+    "Status: international*"
+   ],
+   [
+    "Seat capacity** ",
+    "– 2,138 ",
+    "thous. seats"
+   ],
+   [
+    ""
+   ]
+  ],
+  "p2-airport_2_card": [
+   [
+    "Abuja"
+   ],
+   [
+    "Status: international"
+   ],
+   [
+    "Seat capacity ",
+    "– 578 ",
+    "thous. seats"
+   ],
+   [
+    ""
+   ]
+  ],
+  "p2-airport_3_card": [
+   [
+    "Kano"
+   ],
+   [
+    "Status: international"
+   ],
+   [
+    "Seat capacity ",
+    "– 115 ",
+    "thous. seats"
+   ],
+   [
+    ""
+   ]
+  ],
+  "p2-ports_title": [
+   [
+    "The country has ",
+    "14 ",
+    "ports"
+   ]
+  ],
+  "p2-ports_caption": [
+   [
+    "Топ-3 порта"
+   ]
+  ],
+  "p2-port_1_card": [
+   [
+    "Lagos – Apapa – Tin Can Island",
+    " (2,048 vessels/yr)"
+   ],
+   [
+    "Seaborne share: imports ",
+    "80%",
+    ", exports ",
+    "11%"
+   ],
+   [
+    "Основные проходящие отраслевые группы торговли",
+    ":"
+   ],
+   [
+    {
+     "t": "● ",
+     "sz": 10.67
+    },
+    {
+     "t": "Minerals ",
+     "sz": 9.33
+    },
+    {
+     "t": "● ",
+     "sz": 10.67
+    },
+    {
+     "t": "Chemicals ",
+     "sz": 9.33
+    },
+    {
+     "t": "● ",
+     "sz": 10.67
+    },
+    {
+     "t": "Veg. products ",
+     "sz": 9.33
+    }
+   ]
+  ],
+  "p2-port_2_card": [
+   [
+    "Bonny",
+    " (329 vessels/yr)"
+   ],
+   [
+    "Seaborne share: imports ",
+    "0.2%",
+    ", exports ",
+    "73%"
+   ],
+   [
+    "Основные проходящие отраслевые группы торговли",
+    ":"
+   ],
+   [
+    {
+     "t": "● ",
+     "sz": 10.67
+    },
+    {
+     "t": "Minerals ",
+     "sz": 9.33
+    },
+    {
+     "t": "● ",
+     "sz": 10.67
+    },
+    {
+     "t": "Stone, ceramics, glass ",
+     "sz": 9.33
+    },
+    {
+     "t": "● ",
+     "sz": 10.67
+    },
+    {
+     "t": "Chemicals ",
+     "sz": 9.33
+    }
+   ]
+  ],
+  "p2-port_3_card": [
+   [
+    "Onne",
+    " (308 vessels/yr)"
+   ],
+   [
+    "Seaborne share: imports ",
+    "7%",
+    ", exports ",
+    "9%"
+   ],
+   [
+    "Основные проходящие отраслевые группы торговли",
+    ":"
+   ],
+   [
+    {
+     "t": "● ",
+     "sz": 10.67
+    },
+    {
+     "t": "Minerals ",
+     "sz": 9.33
+    },
+    {
+     "t": "● ",
+     "sz": 10.67
+    },
+    {
+     "t": "Veg. products ",
+     "sz": 9.33
+    },
+    {
+     "t": "● ",
+     "sz": 10.67
+    },
+    {
+     "t": "Chemicals ",
+     "sz": 9.33
+    }
+   ]
+  ],
+  "p2-school_enrollment_primary": [
+   [
+    "90 %"
+   ]
+  ],
+  "p2-primary_sub_saharan_africa": [
+   [
+    "97%"
+   ]
+  ],
+  "p2-school_enrollment_primary_year": [
+   [
+    "2023"
+   ]
+  ],
+  "p2-school_enrollment_secondary": [
+   [
+    "47 %"
+   ]
+  ],
+  "p2-secondary_sub_saharan_africa": [
+   [
+    "46%"
+   ]
+  ],
+  "p2-school_enrollment_secondary_year": [
+   [
+    "2023"
+   ]
+  ],
+  "p2-school_enrollment_tertiary": [
+   [
+    "10 %"
+   ]
+  ],
+  "p2-tertiary_sub_saharan_africa": [
+   [
+    "7,9%"
+   ]
+  ],
+  "p2-school_enrollment_tertiary_year": [
+   [
+    "2011"
+   ]
+  ],
+  "p2-tertiary_sub_saharan_africa_caption": [
+   [
+    "Sub-Saharan Africa average, 2011"
+   ]
+  ],
+  "p2-gov_exp_on_edu_%_gdp": [
+   [
+    {
+     "t": "0.3% GDP",
+     "sz": 13.5
+    }
+   ]
+  ],
+  "p2-gov_sub_saharan_africa": [
+   [
+    "3,3%"
+   ]
+  ],
+  "p2-gov_exp_on_edu_%_gdp_year": [
+   [
+    "2023 г."
+   ]
+  ],
+  "p2-gov_sub_saharan_africa_caption": [
+   [
+    "среднее по Африке ниже Сахары в 2023 г."
+   ]
+  ],
+  "p2-h_spend_sh_gdp": [
+   [
+    "4,2%"
+   ]
+  ],
+  "p2-h_spend_sh_gdp_rank": [
+   [
+    "34/54"
+   ]
+  ],
+  "p2-h_spend_year": [
+   [
+    "2023 ",
+    "г."
+   ]
+  ],
+  "p2-fert_rate": [
+   [
+    "4,4"
+   ]
+  ],
+  "p2-fert_rate_rank": [
+   [
+    "13/54"
+   ]
+  ],
+  "p2-fert_rate_year": [
+   [
+    "202",
+    "4",
+    " ",
+    "г."
+   ]
+  ],
+  "p2-inf_mort": [
+   [
+    "70"
+   ]
+  ],
+  "p2-inf_mort_year": [
+   [
+    "202",
+    "4",
+    " ",
+    "г."
+   ]
+  ],
+  "p2-basic_sanit": [
+   [
+    "48%"
+   ]
+  ],
+  "p2-basic_sanit_rank": [
+   [
+    "24",
+    "/54"
+   ]
+  ],
+  "p2-basic_sanit_year": [
+   [
+    "2024",
+    ""
+   ]
+  ],
+  "p2-out_pocket_exp": [
+   [
+    "72%"
+   ]
+  ],
+  "p2-out_pocket_exp_rank": [
+   [
+    "1",
+    "/54"
+   ]
+  ],
+  "p2-out_pocket_exp_year": [
+   [
+    "2023 ",
+    "г."
+   ]
+  ],
+  "p2-beds_per_10000": [
+   [
+    "7,2"
+   ]
+  ],
+  "p2-beds_per_10000_year": [
+   [
+    "2023",
+    ""
+   ]
+  ],
+  "p3-pr_1_title": [
+   [
+    "Project 1."
+   ]
+  ],
+  "p3-pr_2_title": [
+   [
+    "Project 2."
+   ]
+  ],
+  "p3-pr_3_title": [
+   [
+    "Project 3."
+   ]
+  ],
+  "p3-pr_4_title": [
+   [
+    "Project 4."
+   ]
+  ],
+  "p3-pr_5_title": [
+   [
+    "Project 5."
+   ]
+  ],
+  "p3-pr_6_title": [
+   [
+    "Project 6."
+   ]
+  ],
+  "p2-pr_ru_list": [
+   [
+    {
+     "t": "Russian projects in Nigeria:",
+     "sz": 12.0
+    }
+   ],
+   [
+    {
+     "t": "RUSAL",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://rusal.ru/en/about/geography/alscon/",
+     "sz": 10.67
+    },
+    {
+     "t": " owns 85% of the ALSCON aluminum smelter in Ikot Abasi (Akwa Ibom State), with a capacity of 193,000 tonnes a year and its own gas-fired power plant and port; the smelter is idle and its ownership is disputed by BFIG; in October 2025, the Nigerian government promised to connect it to the grid for a restart.",
+     "u": false,
+     "b": false,
+     "color": "#000000",
+     "sz": 10.67
+    }
+   ],
+   [
+    {
+     "t": "Since 2015, LUKOIL ",
+     "u": false,
+     "b": false,
+     "color": "#000000",
+     "sz": 10.67
+    },
+    {
+     "t": "has owned",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://lukoil.com/Business/Upstream/Overseas",
+     "sz": 10.67
+    },
+    {
+     "t": " 18% of the deepwater OML-140 block offshore Nigeria (operator – Chevron; the Nsiko field was discovered there); a 2026 agreement to sell LUKOIL's foreign assets to Carlyle expired at the end of July 2026 without OFAC approval, and talks are under way with other buyers.",
+     "u": false,
+     "b": false,
+     "color": "#000000",
+     "sz": 10.67
+    }
+   ],
+   [
+    {
+     "t": "In September 2024, Nigeria ",
+     "u": false,
+     "b": false,
+     "color": "#000000",
+     "sz": 10.67
+    },
+    {
+     "t": "signed",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://fmino.gov.ng/bilateral-relations-federal-government-of-nigeria-sign-historic-memorandum-of-understanding-mou-with-russian-consortium-for-the-rehabilitation-completion-and-operation-of-ajaokuta-steel-company-li/",
+     "sz": 10.67
+    },
+    {
+     "t": " a memorandum in Moscow with Tyazhpromexport (the plant's builder), Novostal-M and Proforce on rehabilitating and operating Ajaokuta Steel and NIOMCO; no contract has been signed, Ajaokuta is being audited, and in August 2026 NIOMCO signed a sublease agreement with Premium Steel and Mines.",
+     "u": false,
+     "b": false,
+     "color": "#000000",
+     "sz": 10.67
+    }
+   ],
+   [
+    {
+     "t": "In October 2017, Rusatom Overseas and the Nigeria Atomic Energy Commission ",
+     "u": false,
+     "b": false,
+     "color": "#000000",
+     "sz": 10.67
+    },
+    {
+     "t": "signed",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://world-nuclear-news.org/articles/agreements-signed-for-nigerian-nuclear-project",
+     "sz": 10.67
+    },
+    {
+     "t": " agreements on building and operating a nuclear power plant and a nuclear research center with a multipurpose reactor (preferred sites – Geregu and Itu); as of 2026, Nigeria had not decided to build the plant.",
+     "u": false,
+     "b": false,
+     "color": "#000000",
+     "sz": 10.67
+    }
+   ],
+   [
+    {
+     "t": "In September 2025, Kaspersky and Nigeria's IT development agency NITDA ",
+     "u": false,
+     "b": false,
+     "color": "#000000",
+     "sz": 10.67
+    },
+    {
+     "t": "signed",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://von.gov.ng/nitda-kaspersky-partner-to-strengthen-cybersecurity-in-nigeria/",
+     "sz": 10.67
+    },
+    {
+     "t": " a memorandum in Lagos on training cybersecurity specialists, sharing cyberthreat data and protecting critical information infrastructure.",
+     "u": false,
+     "b": false,
+     "color": "#000000",
+     "sz": 10.67
+    }
+   ],
+   [
+    {
+     "t": "Russia has set an annual quota of 220 government scholarships for Nigeria; in July 2025, the Russian side proposed raising it.",
+     "u": false,
+     "b": false,
+     "color": "#000000",
+     "sz": 10.67
+    }
+   ],
+   [
+    {
+     "t": "Nigeria's imports from Russia fell to USD 458.2 mn in 2025 (1% of total imports) from USD 676.2 mn in 2024; the main items were cereals (USD 285 mn, about 20% of grain imports), mineral fuels (USD 99.4 mn) and fertilizers (USD 42.3 mn).",
+     "u": false,
+     "b": false,
+     "color": "#000000",
+     "sz": 10.67
+    }
+   ]
+  ],
+  "p1-inv_pr_list": [
+   [
+    {
+     "t": "The Dangote Refinery, the country's largest private refinery, is designed to process 650,000 barrels of oil per day. In June 2026, it processed 700,000 barrels, but this was a one-off peak: crude supply disruptions and unit repairs hold it back.",
+     "u": false,
+     "color": "#000000",
+     "sz": 7.8
+    }
+   ],
+   [
+    {
+     "t": "The government promises electricity for the whole country by 2030. Extending grids to the last households will cost USD 23.2 bn, of which USD 15.5 bn is to come from private investors. The World Bank has provided USD 750 mn to upgrade the grids.",
+     "u": false,
+     "color": "#000000",
+     "sz": 7.8
+    }
+   ],
+   [
+    {
+     "t": "Chinese contractors are upgrading the private Lekki port, the largest logistics construction project. They also work on the Lagos–Ibadan and Abuja–Kaduna railways. The works are commissioned by the state-owned port authority and railway corporation.",
+     "u": false,
+     "color": "#000000",
+     "sz": 7.8
+    }
+   ],
+   [
+    {
+     "t": "In rural areas, the World Bank runs two projects: a USD 500 mn one rehabilitating dams and irrigation, and another in 19 northern states that is to bring 1 million ha of degraded land back into use by 2028.",
+     "u": false,
+     "color": "#000000",
+     "sz": 7.8
+    }
+   ],
+   [
+    {
+     "t": "Nigeria is preparing a 120,000 km backbone network and is counting on private funding: the World Bank estimates its cost at USD 4 bn. If the authorities simplify permits for laying cable, the cost would fall by 15%.",
+     "u": false,
+     "color": "#000000",
+     "sz": 7.8
+    }
+   ]
+  ],
+  "p1-el_text": [
+   [
+    {
+     "t": "Nigeria's main problem is not only a shortage of electricity but an unbalanced system: generation, transmission and distribution capacity have developed unevenly, so part of the power generated cannot be reliably delivered to consumers. Further problems are high losses and poor metering. Reforms following the 2023 law ",
+     "sz": 10.21
+    },
+    {
+     "t": "provide for",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://africa-energy-portal.org/aep/country/nigeria",
+     "sz": 10.21
+    },
+    {
+     "t": " investment in grids, smart meters, renewables and battery storage to stabilize the power system.",
+     "sz": 10.21
+    }
+   ]
+  ],
+  "p1-pol_text": [
+   [
+    {
+     "t": "Фактический лидер",
+     "sz": 10.67
+    }
+   ],
+   [
+    {
+     "t": "President Bola Tinubu",
+     "sz": 10.67
+    }
+   ],
+   [
+    {
+     "t": "In office since 29.05.2023 (3 years)",
+     "sz": 10.67
+    }
+   ],
+   [
+    {
+     "t": "Came to power through competitive elections",
+     "sz": 10.67
+    }
+   ],
+   [],
+   [
+    {
+     "t": "Next elections",
+     "sz": 10.67
+    }
+   ],
+   [
+    {
+     "t": "Jan 16, 2027 – general elections",
+     "sz": 10.67
+    }
+   ],
+   [
+    {
+     "t": "",
+     "sz": 10.67
+    }
+   ]
+  ],
+  "p1-pol_territory": [
+   [
+    "78%"
+   ],
+   [
+    "территорий под эффективным контролем государства*"
+   ]
+  ],
+  "p1-import_total": [
+   [
+    "15574"
+   ],
+   [
+    "5602"
+   ],
+   [
+    "5276"
+   ],
+   [
+    "4687"
+   ],
+   [
+    "4335"
+   ],
+   [
+    "1552"
+   ],
+   [
+    "955"
+   ],
+   [
+    "435"
+   ],
+   [
+    "209"
+   ],
+   [
+    "2341"
+   ]
+  ],
+  "p1-export_total": [
+   [
+    "46224"
+   ],
+   [
+    "3221"
+   ],
+   [
+    "1028"
+   ],
+   [
+    "723"
+   ],
+   [
+    "711"
+   ],
+   [
+    "165"
+   ],
+   [
+    "32"
+   ],
+   [
+    "25"
+   ],
+   [
+    "20"
+   ],
+   [
+    "22"
+   ]
+  ],
+  "p2-roads_km_1": [
+   [
+    "15 654"
+   ]
+  ],
+  "p2-roads_km_2": [
+   [
+    "22 406"
+   ]
+  ],
+  "p2-roads_km_3": [
+   [
+    "27 350"
+   ]
+  ],
+  "p2-roads_km_4": [
+   [
+    "3 466"
+   ]
+  ],
+  "p1-pol_note": [
+   [
+    "*Территория, где государство ",
+    "сохраняет",
+    " верховную власть и способно подавить конкурирующие центры контроля"
+   ]
+  ],
+  "p1-debt_note": [
+   [
+    "Прим: Кредиты от международных организаций, как правило, низкорисковые и предоставляются по льготным ставкам"
+   ]
+  ],
+  "p1-investors_info": [
+   [
+    "Top investors in 2024, % share"
+   ]
+  ],
+  "p1-agro_info": [
+   [
+    "Топ-4 культуры, 2023 г.",
+    ",",
+    " млн тонн"
+   ]
+  ],
+  "p1-debt_source": [
+   [
+    "Source: IMF"
+   ]
+  ],
+  "p1-res_comment": [
+   [
+    ""
+   ]
+  ],
+  "p1-res_star": [
+   [
+    ""
+   ]
+  ],
+  "p2-tr_ru_source": [
+   [
+    "Source: ",
+    "UN Comtrade, ",
+    "",
+    "Nigeria data"
+   ]
+  ],
+  "p2-TextBox 48": [
+   [
+    "млн чел."
+   ]
+  ],
+  "p2-tour_dir_gdp": [
+   [
+    "0,7%"
+   ]
+  ],
+  "p2-TextBox 15": [
+   [
+    "3%"
+   ]
+  ],
+  "p2-TextBox 10": [
+   [
+    "202",
+    "5",
+    " ",
+    "г."
+   ]
+  ],
+  "p2-TextBox 16": [
+   [
+    "среднее по Африке "
+   ]
+  ],
+  "p2-tour_dir_empl": [
+   [
+    "0,7%"
+   ]
+  ],
+  "p2-TextBox 18": [
+   [
+    "2,1%"
+   ]
+  ],
+  "p2-TextBox 34": [
+   [
+    "202",
+    "5",
+    " ",
+    "г."
+   ]
+  ],
+  "p2-TextBox 38": [
+   [
+    "Прямой вклад туризма в занятость, % общей занятости"
+   ]
+  ],
+  "p2-TextBox 20": [
+   [
+    "среднее по Африке "
+   ]
+  ],
+  "p2-rail_km": [
+   [
+    {
+     "t": "2,100 km",
+     "sz": 16.0
+    }
+   ],
+   [
+    "действующих ж/д"
+   ]
+  ],
+  "p2-rail_km_rank": [
+   [
+    "13/54"
+   ]
+  ],
+  "p2-TextBox 3630": [
+   [
+    ""
+   ]
+  ],
+  "p2-mode_IPS_ru": [
+   [
+    {
+     "t": "Cross-sectoral, mobile money and CBDC",
+     "sz": 6.67
+    }
+   ]
+  ],
+  "p2-status_id": [
+   [
+    {
+     "t": "Launched",
+     "sz": 10.67
+    }
+   ],
+   [
+    ""
+   ]
+  ],
+  "p2-status_dpi": [
+   [
+    {
+     "t": "Launched",
+     "sz": 10.67
+    }
+   ]
+  ],
+  "p2-status_dpi_year": [
+   [
+    "as of 2024"
+   ]
+  ],
+  "p2-datacenters": [
+   [
+    "29"
+   ]
+  ],
+  "p2-mode_IPS_ru_year": [
+   [
+    "2026 г."
+   ]
+  ],
+  "p2-status_id_year": [
+   [
+    "на 2026 г."
+   ]
+  ],
+  "p2-median_speed_fixed_internet_ookla": [
+   [
+    "36"
+   ]
+  ],
+  "p2-edu_source": [
+   [
+    "Source: World Bank"
+   ]
+  ],
+  "p1-gdp_str_year": [
+   [
+    "GDP by sector (value added), 2022"
+   ]
+  ],
+  "p1-gdp_str_source": [
+   [
+    "Источник: Африканский банк развития"
+   ]
+  ],
+  "p1-gdp_ppp": [
+   [
+    "2264"
+   ]
+  ],
+  "p1-gdp_n": [
+   [
+    "291"
+   ]
+  ],
+  "p1-pop": [
+   [
+    "238"
+   ]
+  ],
+  "p1-sur": [
+   [
+    "924"
+   ]
+  ],
+  "p1-gdp_pc_ppp": [
+   [
+    "9",
+    ",",
+    "5"
+   ]
+  ],
+  "p1-fert": [
+   [
+    "4,4"
+   ]
+  ],
+  "p1-res": [
+   [
+    "7,1"
+   ]
+  ],
+  "p1-tr_b": [
+   [
+    "5%"
+   ]
+  ],
+  "p1-gdp_ppp_rank": [
+   [
+    "2",
+    "/54"
+   ]
+  ],
+  "p1-gdp_n_rank": [
+   [
+    "3/54"
+   ]
+  ],
+  "p1-pop_rank": [
+   [
+    "1/54"
+   ]
+  ],
+  "p1-fert_rank": [
+   [
+    "13/54"
+   ]
+  ],
+  "p1-sur_rank": [
+   [
+    "14/54"
+   ]
+  ],
+  "p1-gdp_pc_ppp_rank": [
+   [
+    "16/54"
+   ]
+  ],
+  "p1-sov_r": [
+   [
+    "B"
+   ]
+  ],
+  "p1-sov_sour": [
+   [
+    "Fitch"
+   ]
+  ],
+  "p1-res_year": [
+   [
+    "2025",
+    ""
+   ]
+  ],
+  "p1-tr_b_year": [
+   [
+    "202",
+    "5",
+    " ",
+    "г."
+   ]
+  ],
+  "p1-sources_explanation": [
+   [
+    "X/54 – ",
+    "рейтинг среди стран Африки (без Западной Сахары)"
+   ]
+  ],
+  "p1-el_access": [
+   [
+    "63%"
+   ]
+  ],
+  "p1-el_firms": [
+   [
+    "82%"
+   ]
+  ],
+  "p1-el_firms_year": [
+   [
+    "202",
+    "5",
+    "",
+    ""
+   ]
+  ],
+  "p1-generation_title": [
+   [
+    "Main energy sources – gas and hydropower"
+   ]
+  ],
+  "p1-gdp_note": [
+   [
+    {
+     "t": "Average annual growth in 2021–2025 was 3.1%.",
+     "sz": 12.0
+    }
+   ],
+   [
+    {
+     "t": "In 2025, growth ",
+     "sz": 12.0
+    },
+    {
+     "t": "was",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://www.afdb.org/en/countries-west-africa-nigeria/nigeria-economic-outlook",
+     "sz": 12.0
+    },
+    {
+     "t": " 4.0% y/y after 4.1% y/y in 2024. The economy was supported by services, the oil and gas sector, agriculture, government consumption and investment.",
+     "sz": 12.0
+    }
+   ],
+   [
+    {
+     "t": "The AfDB projects 4.1% y/y in 2026 and 3.7% y/y in 2027, driven by services, oil and gas, government consumption and investment.",
+     "sz": 12.0
+    }
+   ]
+  ],
+  "p1-debt_caption": [
+   [
+    "External debt in 2024 – 20% of GDP"
+   ],
+   [
+    "",
+    ""
+   ]
+  ],
+  "p1-import_info": [
+   [
+    "Импорт, 2024 г."
+   ]
+  ],
+  "p1-export_title": [
+   [
+    "Экспорт, 2024 г."
+   ]
+  ],
+  "p1-import_subtitle": [
+   [
+    {
+     "t": "Main import group – petroleum products and natural gas",
+     "sz": 13.33
+    }
+   ]
+  ],
+  "p1-TextBox 3613": [
+   [
+    {
+     "t": "Main export group – petroleum products and natural gas",
+     "sz": 13.33
+    }
+   ]
+  ],
+  "p1-investors_title": [
+   [
+    "Key investors – Bermuda and the Netherlands"
+   ]
+  ],
+  "p2-tourism_note": [
+   [
+    "Прим: Въездные туристические прибытия включают отдых, посещение родственников, шопинг и деловые поездки, но исключают трудовую миграцию."
+   ],
+   [
+    "Источник:",
+    " World Travel & Tourism Council "
+   ]
+  ],
+  "p2-inbound_arrivals_title": [
+   [
+    "Most arrivals from Niger and the US"
+   ]
+  ],
+  "p2-total_visitors_mln": [
+   [
+    "Всего"
+   ],
+   [
+    "4,1"
+   ],
+   [
+    "million"
+   ]
+  ],
+  "p2-water_caption": [
+   [
+    "Доступ к улучшенным источникам воды (менее 30 мин. на поход туда-обратно), доля населения, 2024 г."
+   ]
+  ],
+  "p2-water_title": [
+   [
+    "Access to water – moderate"
+   ]
+  ],
+  "p2-imp_ru_title": [
+   [
+    "Russia's exports, USD mn, 2024 "
+   ]
+  ],
+  "p2-exp_ru_title": [
+   [
+    "Russia's imports, USD thous., 2024 "
+   ]
+  ],
+  "p2-food_africa_total": [
+   [
+    "2556 ккал "
+   ]
+  ],
+  "p2-food_country_total": [
+   [
+    "2,470 kcal "
+   ]
+  ],
+  "p2-food_title": [
+   [
+    {
+     "t": "Main crop – cassava",
+     "sz": 11.33
+    }
+   ]
+  ],
+  "p2-food_info": [
+   [
+    "Источники пищевой энергии, "
+   ],
+   [
+    "ккал на душу населения в день, 2023 г."
+   ]
+  ],
+  "p1-title": [
+   [
+    {
+     "t": "NIGERIA: ",
+     "sz": 30.0
+    },
+    {
+     "t": "A SERVICES ECONOMY RELIANT ON OIL AND GAS EXPORTS",
+     "sz": 30.0
+    }
+   ]
+  ],
+  "p1-description": [
+   [
+    {
+     "t": "Services and other non-oil sectors dominate Nigeria's economy, but export earnings depend primarily on oil and gas. A large domestic market and growing refining capacity create opportunities for industrial growth. These are held back by power shortages, weak logistics, costly credit and reliance on imported equipment, while inflation limits purchasing power.",
+     "sz": 14.0
+    }
+   ]
+  ],
+  "p1-top_com_1_rank": [
+   [
+    "5th"
+   ]
+  ],
+  "p1-top_com_2_rank": [
+   [
+    "8th"
+   ]
+  ],
+  "p1-top_com_3_rank": [
+   [
+    "5th"
+   ]
+  ],
+  "p1-top_com_4_rank": [
+   [
+    "14th"
+   ]
+  ],
+  "p1-top_com_5_rank": [
+   [
+    "18th"
+   ]
+  ],
+  "p1-top_com_6_rank": [
+   [
+    "7th"
+   ]
+  ],
+  "p1-top_com_7_rank": [
+   [
+    "13th"
+   ]
+  ],
+  "p1-top_com_8_rank": [
+   [
+    "16th"
+   ]
+  ],
+  "p1-top_com_9_rank": [
+   [
+    "21st"
+   ]
+  ],
+  "p1-top_com_10_rank": [
+   [
+    "26th"
+   ]
+  ],
+  "p1-top_com_info": [
+   [
+    "Доля мировой добычи, 2024 г."
+   ]
+  ]
+ },
+ "charts": {
+  "p1-agro_chart": {
+   "categories": [
+    "Supply",
+    "Use",
+    "Supply",
+    "Use",
+    "Supply",
+    "Use",
+    "Supply",
+    "Use",
+    "Supply",
+    "Use"
+   ],
+   "labelNumFmt": "0",
+   "series": [
+    {
+     "values": [
+      null,
+      56.85,
+      null,
+      2.31,
+      null,
+      0.57,
+      null,
+      61.92,
+      null,
+      15.13
+     ],
+     "labels": {
+      "points": {
+       "3": {
+        "delete": true
+       },
+       "5": {
+        "delete": true
+       }
+      }
+     },
+     "name": "Consumption, etc.",
+     "color": "#112C3F"
+    },
+    {
+     "values": [
+      null,
+      25.32,
+      null,
+      7.75,
+      null,
+      11.23,
+      null,
+      null,
+      null,
+      47.56
+     ],
+     "name": "Processing ",
+     "color": "#4190CB"
+    },
+    {
+     "values": [
+      null,
+      0.76,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "labels": {
+      "points": {
+       "1": {
+        "delete": true
+       }
+      }
+     },
+     "name": "Exports",
+     "color": "#C0DAEE"
+    },
+    {
+     "values": [
+      77.97,
+      null,
+      11.05,
+      null,
+      11.6,
+      null,
+      61.92,
+      null,
+      62.69,
+      null
+     ],
+     "name": "Production",
+     "color": "#808080"
+    },
+    {
+     "values": [
+      0.1,
+      null,
+      null,
+      1.1,
+      0.2,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "labels": {
+      "points": {
+       "0": {
+        "delete": true
+       },
+       "3": {
+        "delete": true
+       },
+       "4": {
+        "delete": true
+       }
+      }
+     },
+     "name": "Stock change",
+     "color": "#BFBFBF"
+    },
+    {
+     "values": [
+      4.86,
+      null,
+      0.1,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "labels": {
+      "points": {
+       "0": {
+        "delete": true
+       },
+       "2": {
+        "delete": true
+       }
+      }
+     },
+     "name": "Imports",
+     "color": "#D9D9D9"
+    }
+   ],
+   "valUnit": 20,
+   "valMax": 100
+  },
+  "p1-debt_treemap": {
+   "nodes": [
+    {
+     "path": [
+      "Multilateral creditors",
+      "Multilateral creditors"
+     ],
+     "value": 0.09434725008814579,
+     "color": "#80B5DC"
+    },
+    {
+     "path": [
+      "Bonds",
+      "Bonds"
+     ],
+     "value": 0.07153511259793077,
+     "color": "#C0DAEE"
+    },
+    {
+     "path": [
+      "Bilateral\ncreditors",
+      "China"
+     ],
+     "value": 0.02,
+     "color": "#112C3F"
+    },
+    {
+     "path": [
+      "Bilateral\ncreditors",
+      "France"
+     ],
+     "value": 0.002353964968348793,
+     "color": "#112C3F"
+    },
+    {
+     "path": [
+      "Bilateral\ncreditors",
+      "Other"
+     ],
+     "value": 0.010729640437903358,
+     "color": "#112C3F"
+    }
+   ],
+   "empty": false
+  },
+  "p1-import_chart": {
+   "categories": [
+    "Other",
+    "Minerals*",
+    "Textiles",
+    "Wood",
+    "Metals",
+    "Mechanical equip.",
+    "Vegetable products",
+    "Chemicals",
+    "Machinery & equip.",
+    "Oil products, gas"
+   ],
+   "series": [
+    {
+     "name": "China",
+     "values": [
+      0.4359,
+      0.065507,
+      0.5926,
+      0.6062,
+      0.534347,
+      0.514251,
+      0.0596,
+      0.352365,
+      0.4444,
+      0.0005
+     ],
+     "color": "#173A54"
+    },
+    {
+     "name": "India",
+     "values": [
+      0.0463,
+      0.022902,
+      0.0494,
+      0.0611,
+      0.055794,
+      0.09731,
+      0.0147,
+      0.132687,
+      0.0811,
+      0.1446
+     ],
+     "color": "#4190CB"
+    },
+    {
+     "name": "US",
+     "values": [
+      0.0365,
+      0.0042,
+      0.04,
+      0.02,
+      0.032697,
+      0.084608,
+      0.0391,
+      0.049395,
+      0.1545,
+      0.0581
+     ],
+     "color": "#80B5DC"
+    },
+    {
+     "name": "Spain",
+     "values": [
+      0.044,
+      0.219422,
+      0.0032,
+      0.0142,
+      0.008199,
+      0.005801,
+      0.0075,
+      0.016698,
+      0.0043,
+      0.0413
+     ],
+     "color": "#C0DAEE"
+    },
+    {
+     "name": "Netherlands",
+     "values": [
+      0.019,
+      0.0048,
+      0.0017,
+      0.0007,
+      0.010099,
+      0.014801,
+      0.0577,
+      0.020298,
+      0.0064,
+      0.0656
+     ],
+     "color": "#C0DAEECC"
+    },
+    {
+     "name": "Other",
+     "values": [
+      0.4183,
+      0.683168,
+      0.3131,
+      0.2978,
+      0.358864,
+      0.283228,
+      0.8214,
+      0.428557,
+      0.3093,
+      0.6899
+     ],
+     "color": "#D9D9D9B8"
+    }
+   ]
+  },
+  "p1-export_chart": {
+   "categories": [
+    "Other",
+    "Bldg. materials",
+    "Textiles",
+    "Hides, skins, furs",
+    "Minerals*",
+    "Metals",
+    "Machinery & equip.",
+    "Chemicals",
+    "Vegetable products",
+    "Oil products, gas"
+   ],
+   "series": [
+    {
+     "name": "China",
+     "values": [
+      0.004,
+      0.0122,
+      0.0032,
+      0.1254,
+      0.5735,
+      0.1223,
+      0.0002,
+      0.0075,
+      0.0488,
+      0.0362
+     ],
+     "color": "#173A54"
+    },
+    {
+     "name": "India",
+     "values": [
+      0.0,
+      0.004,
+      0.0638,
+      0.2914,
+      0.0005,
+      0.0268,
+      0.0002,
+      0.0265,
+      0.0513,
+      0.0798
+     ],
+     "color": "#4190CB"
+    },
+    {
+     "name": "US",
+     "values": [
+      0.1584,
+      0.0,
+      0.0,
+      0.0101,
+      0.0,
+      0.0999,
+      0.0012,
+      0.1242,
+      0.0316,
+      0.0756
+     ],
+     "color": "#80B5DC"
+    },
+    {
+     "name": "Spain",
+     "values": [
+      0.0,
+      0.0006,
+      0.001,
+      0.3882,
+      0.0,
+      0.0028,
+      0.484752,
+      0.0095,
+      0.0122,
+      0.11
+     ],
+     "color": "#C0DAEE"
+    },
+    {
+     "name": "Other",
+     "values": [
+      0.8376,
+      0.9832,
+      0.932,
+      0.1849,
+      0.426,
+      0.7482,
+      0.513649,
+      0.8323,
+      0.8561,
+      0.6984
+     ],
+     "color": "#D9D9D9B8"
+    }
+   ]
+  },
+  "p1-investors_chart": {
+   "categories": [
+    "Bermuda",
+    "Netherlands",
+    "France",
+    "British Virgin Is.",
+    "UK",
+    "Other countries"
+   ],
+   "series": [
+    {
+     "values": [
+      0.16924,
+      0.14805,
+      0.14745,
+      0.13663,
+      0.09678,
+      0.30185
+     ]
+    }
+   ]
+  },
+  "p2-water_chart": {
+   "categories": [
+    "Sub-Saharan\nAfrica",
+    "Nigeria",
+    "World"
+   ],
+   "series": [
+    {
+     "values": [
+      0.675358,
+      0.822489,
+      0.914529
+     ],
+     "points": {
+      "0": "#4190CB99",
+      "1": "#4190CB",
+      "2": "#4190CB99"
+     }
+    }
+   ]
+  },
+  "p2-pop_chart": {
+   "categories": [
+    "2000",
+    "2025",
+    "2050"
+   ],
+   "labelNumFmt": "#,##0,",
+   "series": [
+    {
+     "name": "Under 15",
+     "values": [
+      55276.39,
+      96245.6,
+      110960.45
+     ],
+     "labels": {
+      "points": {
+       "0": {
+        "numFmt": "#,##0,"
+       },
+       "1": {
+        "numFmt": "#,##0,"
+       },
+       "2": {
+        "numFmt": "#,##0,"
+       }
+      }
+     }
+    },
+    {
+     "name": "Aged 15–59",
+     "values": [
+      64912.62,
+      129671.96,
+      223012.6
+     ],
+     "labels": {
+      "points": {
+       "0": {
+        "numFmt": "#,##0,"
+       },
+       "1": {
+        "numFmt": "#,##0,"
+       },
+       "2": {
+        "numFmt": "#,##0,"
+       }
+      }
+     }
+    },
+    {
+     "name": "Over 60",
+     "values": [
+      6193.49,
+      11610.22,
+      25212.5
+     ],
+     "labels": {
+      "points": {
+       "0": {
+        "numFmt": "#,##0,"
+       },
+       "1": {
+        "numFmt": "#,##0,"
+       },
+       "2": {
+        "numFmt": "#,##0,"
+       }
+      }
+     }
+    },
+    {
+     "name": "Median age, years (rhs)",
+     "values": [
+      16.82,
+      18.14,
+      23.89
+     ]
+    }
+   ],
+   "valUnit": 100000
+  },
+  "p2-imp_ru_chart": {
+   "categories": [
+    "Other",
+    "Machinery & equip.",
+    "Metals",
+    "Vegetable products",
+    "Chemicals",
+    "Cereals",
+    "Oil products, gas"
+   ],
+   "valNumFmt": "#,##0",
+   "valUnit": 100,
+   "labelNumFmt": "#,##0",
+   "series": [
+    {
+     "values": [
+      4.79,
+      0.16,
+      4.86,
+      29.8,
+      61.54,
+      152.08,
+      422.91
+     ],
+     "name": "2024",
+     "labels": {
+      "points": {
+       "0": {
+        "numFmt": "#,##0"
+       },
+       "1": {
+        "numFmt": "#,##0.0"
+       },
+       "2": {
+        "numFmt": "#,##0"
+       },
+       "3": {
+        "numFmt": "#,##0"
+       },
+       "4": {
+        "numFmt": "#,##0"
+       },
+       "5": {
+        "numFmt": "#,##0"
+       },
+       "6": {
+        "numFmt": "#,##0"
+       }
+      }
+     }
+    }
+   ]
+  },
+  "p1-generation_chart": {
+   "categories": [
+    "Nigeria"
+   ],
+   "series": [
+    {
+     "name": "Gas",
+     "values": [
+      0.75
+     ],
+     "color": "#0C1D2A"
+    },
+    {
+     "name": "Bioenergy",
+     "values": [
+      0.0016
+     ],
+     "color": "#214D6E",
+     "labels": {
+      "points": {
+       "0": {
+        "delete": true
+       }
+      }
+     }
+    },
+    {
+     "name": "Solar power",
+     "values": [
+      0.00346
+     ],
+     "color": "#6BA9D6",
+     "labels": {
+      "points": {
+       "0": {
+        "delete": true
+       }
+      }
+     }
+    },
+    {
+     "name": "Hydropower",
+     "values": [
+      0.24494
+     ],
+     "color": "#C0DAEE"
+    }
+   ]
+  },
+  "p2-roads_chart": {
+   "categories": [
+    "Other roads",
+    "Regional roads",
+    "National roads",
+    "Highways"
+   ],
+   "series": [
+    {
+     "values": [
+      0.027296072943416915,
+      0.4472951973527852,
+      0.9000191910310938,
+      0.9718352146055717
+     ],
+     "labels": {
+      "points": {
+       "0": {
+        "delete": true
+       }
+      }
+     }
+    },
+    {
+     "values": [
+      0.972703927056583,
+      0.5527048026472148,
+      0.09998080896890615,
+      0.02816478539442835
+     ]
+    }
+   ]
+  },
+  "p1-gdp_chart": {
+   "categories": [
+    "2021",
+    "2022",
+    "2023",
+    "2024",
+    "2025",
+    "2026",
+    "2027",
+    "2028",
+    "2029",
+    "2030",
+    "2031"
+   ],
+   "series": [
+    {
+     "name": "Nigeria,\nAfDB, May 2026",
+     "values": [
+      null,
+      null,
+      null,
+      null,
+      4.0,
+      4.0695,
+      3.6616,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "name": "Nigeria,\nIMF, Oct 2026",
+     "values": [
+      1.1,
+      4.3,
+      3.3,
+      4.1,
+      4.0,
+      4.2,
+      4.3,
+      4.1,
+      4.2,
+      4.2,
+      4.2
+     ]
+    },
+    {
+     "name": "Africa,\nIMF, Oct 2026",
+     "values": [
+      4.1,
+      4.5,
+      3.4,
+      3.5,
+      4.5,
+      4.6,
+      4.5,
+      4.5,
+      4.7,
+      4.6,
+      4.6
+     ]
+    }
+   ],
+   "valUnit": 1
+  },
+  "p1-gdp_structure_treemap": {
+   "nodes": [
+    {
+     "path": [
+      "Agriculture"
+     ],
+     "value": 0.240519,
+     "color": "#173A54"
+    },
+    {
+     "path": [
+      "Mining"
+     ],
+     "value": 0.068469,
+     "color": "#112C3F"
+    },
+    {
+     "path": [
+      "Industry"
+     ],
+     "value": 0.138001,
+     "color": "#4190CB"
+    },
+    {
+     "path": [
+      "Utilities"
+     ],
+     "value": 0.012167,
+     "color": "#26587E"
+    },
+    {
+     "path": [
+      "Construction"
+     ],
+     "value": 0.093795,
+     "color": "#326F9F"
+    },
+    {
+     "path": [
+      "Services",
+      "Trade, hotels and restaurants"
+     ],
+     "value": 0.14231,
+     "color": "#80B5DC"
+    },
+    {
+     "path": [
+      "Services",
+      "Transport, storage and telecom"
+     ],
+     "value": 0.127639,
+     "color": "#80B5DC"
+    },
+    {
+     "path": [
+      "Services",
+      "Finance, insurance, business and real estate"
+     ],
+     "value": 0.112011,
+     "color": "#80B5DC"
+    },
+    {
+     "path": [
+      "Services",
+      "Public administration and security"
+     ],
+     "value": 0.016722,
+     "color": "#80B5DC"
+    },
+    {
+     "path": [
+      "Services",
+      "Education"
+     ],
+     "value": 0.015169,
+     "color": "#80B5DC"
+    },
+    {
+     "path": [
+      "Services",
+      "Health"
+     ],
+     "value": 0.005981,
+     "color": "#80B5DC"
+    },
+    {
+     "path": [
+      "Services",
+      "Arts, entertainment and recreation"
+     ],
+     "value": 0.027217,
+     "color": "#80B5DC"
+    },
+    {
+     "path": [
+      "Services",
+      "Financial intermediation"
+     ],
+     "value": 0,
+     "color": "#80B5DC"
+    }
+   ],
+   "empty": false
+  },
+  "p2-food_chart": {
+   "categories": [
+    "Africa",
+    "Nigeria"
+   ],
+   "series": [
+    {
+     "name": "Other",
+     "values": [
+      null,
+      1160.03
+     ],
+     "color": "#D9D9D980"
+    },
+    {
+     "name": "Rice",
+     "values": [
+      null,
+      213.09
+     ],
+     "color": "#B3C5CE"
+    },
+    {
+     "name": "Yams",
+     "values": [
+      null,
+      224.8
+     ],
+     "color": "#C0DAEE"
+    },
+    {
+     "name": "Palm oil",
+     "values": [
+      null,
+      235.99
+     ],
+     "color": "#80B5DC"
+    },
+    {
+     "name": "Maize",
+     "values": [
+      null,
+      284.7
+     ],
+     "color": "#4190CB"
+    },
+    {
+     "name": "Cassava",
+     "values": [
+      null,
+      351.5
+     ],
+     "color": "#112C3F"
+    },
+    {
+     "name": "",
+     "values": [
+      2556.0
+     ],
+     "color": "#C0DAEE"
+    }
+   ]
+  },
+  "p2-inbound_arrivals_chart": {
+   "categories": [
+    "Niger",
+    "US",
+    "India",
+    "China",
+    "UK",
+    "Other"
+   ],
+   "series": [
+    {
+     "values": [
+      0.03,
+      0.03,
+      0.03,
+      0.03,
+      0.03,
+      0.85
+     ]
+    }
+   ]
+  },
+  "p2-exp_ru_chart": {
+   "categories": [
+    "Oilseeds",
+    "Vegetable products",
+    "Live plants"
+   ],
+   "valNumFmt": "#,##0",
+   "valUnit": 200,
+   "labelNumFmt": "#,##0",
+   "series": [
+    {
+     "values": [
+      240.0,
+      260.0,
+      1000.0
+     ],
+     "name": "2024",
+     "labels": {
+      "points": {
+       "0": {
+        "numFmt": "#,##0"
+       },
+       "1": {
+        "numFmt": "#,##0"
+       },
+       "2": {
+        "numFmt": "#,##0"
+       }
+      }
+     }
+    }
+   ]
+  },
+  "p1-top_com_chart": {
+   "categories": [
+    "Zinc",
+    "Talc, steatite, pyrophyllite",
+    "Lead",
+    "Zircon",
+    "Rare earths",
+    "Natural gas",
+    "Oil",
+    "Beryllium (conc.)",
+    "Tin",
+    "Tantalum"
+   ],
+   "series": [
+    {
+     "name": "Share in %",
+     "values": [
+      0.003291,
+      0.006723,
+      0.007019,
+      0.009844,
+      0.01005,
+      0.010685,
+      0.016882,
+      0.01963,
+      0.042924,
+      0.068444
+     ]
+    }
+   ],
+   "valCeiling": 1,
+   "valHeadroom": 0.5,
+   "rankChars": 4,
+   "valNumFmt": "0%",
+   "valUnit": 0.02
+  },
+  "p2-rail_usage_chart": {
+   "categories": [
+    "Nigeria"
+   ],
+   "series": [
+    {
+     "name": "freight",
+     "values": [
+      0.015797
+     ],
+     "color": "#112C3F",
+     "labels": {
+      "points": {
+       "0": {
+        "delete": true
+       }
+      }
+     }
+    },
+    {
+     "name": "mixed",
+     "values": [
+      0.962815
+     ],
+     "color": "#C0DAEE"
+    },
+    {
+     "name": "passenger",
+     "values": [
+      0.021387
+     ],
+     "color": "#80B5DC",
+     "labels": {
+      "points": {
+       "0": {
+        "delete": true
+       }
+      }
+     }
+    }
+   ]
+  },
+  "p2-rail_status_chart": {
+   "categories": [
+    "Nigeria"
+   ],
+   "series": [
+    {
+     "name": "active",
+     "values": [
+      0.499726
+     ],
+     "color": "#C0DAEE"
+    },
+    {
+     "name": "under construction",
+     "values": [
+      0.004519
+     ],
+     "color": "#173A54",
+     "labels": {
+      "points": {
+       "0": {
+        "delete": true
+       }
+      }
+     }
+    },
+    {
+     "name": "under rehabilitation",
+     "values": [
+      0.442233
+     ],
+     "color": "#2E3F47"
+    },
+    {
+     "name": "unknown",
+     "values": [
+      0.053522
+     ],
+     "color": "#0C1D2A",
+     "labels": {
+      "points": {
+       "0": {
+        "delete": true
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ "tables": {
+  "p3-pr_1_table": {
+   "name": "Phased revival of Ajaokuta Steel and NIOMCO",
+   "values": [
+    "Reduce dependence on steel imports, restart idle assets and create an ore–steel–rolled products industrial corridor.",
+    "Independent technical, energy and commercial audit; carving out a technologically self-contained first phase; preparing a life-cycle model.",
+    "Builds on an officially discussed initiative. The 2024 MoU is confirmed; physical reconstruction is not confirmed by open sources",
+    "Tyazhpromexport, Novostal-M, engineering, mining and metallurgical organizations; the financing and export credit framework to be determined separately.",
+    "Federal Ministry of Steel Development, ASCL, NIOMCO, Proforce; the legal status of the assets and the operator's powers are subject to verification.",
+    "Audit – up to 1 year; first phase – 1–3 years; full complex – 3+ years"
+   ],
+   "scale": 0.953,
+   "rowHeights": [
+    28.4,
+    52.0,
+    65.0,
+    52.0,
+    52.0,
+    52.0,
+    39.1
+   ]
+  },
+  "p3-pr_2_table": {
+   "name": "Mini-grids for agro-processing and primary care",
+   "values": [
+    "Reliable power supply for refrigeration units, mills, pumps and laboratories off the main grid.",
+    "A package of hybrid mini-grids with storage, energy-efficient equipment, remote monitoring and servicing",
+    "Expert proposal compatible with national energy projects.",
+    "Manufacturers of distributed generation, storage, automation and pumping/refrigeration equipment; technical universities.",
+    "Government of the selected state, agro-processors, health facilities",
+    "Implementation – up to 1 year; scale-up – 1–3 years."
+   ],
+   "scale": 0.953,
+   "rowHeights": [
+    35.8,
+    59.4,
+    59.4,
+    46.5,
+    59.4,
+    46.5,
+    33.5
+   ]
+  },
+  "p3-pr_3_table": {
+   "name": "Agro-logistics cluster for storage and quality control",
+   "values": [
+    "Reduce post-harvest losses, stabilize raw material quality and link farmers to a processor.",
+    "Building warehouses, storage and refrigeration facilities, setting up laboratories, digitalization, equipment servicing; the crop is chosen to suit the locality.",
+    "Expert proposal; trade in grain and fertilizers can be developed",
+    "Suppliers of equipment for storage facilities, mills/feed lines and laboratories, incl. agrochemical ones; technical and agricultural universities.",
+    "A major processor, a trading company, the state government, a bank/insurer, farm cooperatives.",
+    "1–3 years."
+   ],
+   "scale": 0.953,
+   "rowHeights": [
+    33.9,
+    44.6,
+    70.5,
+    44.6,
+    57.6,
+    57.6,
+    31.7
+   ]
+  },
+  "p3-pr_4_table": {
+   "name": "Sector center “project + skills”",
+   "values": [
+    "Closing the shortage of technicians and engineers – power engineers, metallurgists, agro-processing and equipment maintenance specialists",
+    "A joint center at a Nigerian polytechnic or enterprise: modular programs, laboratories, paid internships and certification.",
+    "Expert proposal; linked to one of the investment projects",
+    "A specialized university/college, an equipment supplier, a developer of simulators and training rigs.",
+    "Federal/State Ministry of Education, universities, technical colleges, employers and industrial companies.",
+    "Launch – up to 1 year; steady intake – 1–3 years"
+   ],
+   "scale": 0.953,
+   "rowHeights": [
+    33.9,
+    57.6,
+    57.6,
+    44.6,
+    57.6,
+    57.6,
+    31.7
+   ]
+  },
+  "p3-pr_5_table": {
+   "name": "Diagnostics and epidemiological surveillance network",
+   "values": [
+    "Ensure quality diagnostics and outbreak preparedness in selected states.",
+    "A reference laboratory and a network of sample collection points; an information system; training; reagent stocks; servicing and external quality assessment.",
+    "Expert proposal.",
+    "Specialized research organizations, manufacturers of laboratory and diagnostic equipment, medical universities.",
+    "Federal/State Ministry of Health, hospitals, incl. teaching hospitals, a licensed laboratory network.",
+    "Preparation – up to 1 year; network setup – 1–3 years."
+   ],
+   "scale": 0.953,
+   "rowHeights": [
+    39.5,
+    50.2,
+    63.1,
+    37.2,
+    63.1,
+    50.2,
+    37.2
+   ]
+  },
+  "p3-pr_6_table": {
+   "name": "Pre-project update of nuclear medicine cooperation",
+   "values": [
+    "Expand diagnostics, cancer treatment and specialist training",
+    "Assessing needs for radioisotopes, radiotherapy and staffing.",
+    "Expert proposal; earlier bilateral nuclear arrangements need to be updated in writing.",
+    "Rosatom and specialized medical/research organizations – after official confirmation of interest and a compliance check",
+    "Nigeria Atomic Energy Commission, relevant federal agencies, university hospitals.",
+    "Analysis/audit – up to 1 year; implementation – 1–3+ years"
+   ],
+   "scale": 0.953,
+   "rowHeights": [
+    37.7,
+    48.3,
+    48.3,
+    61.3,
+    61.3,
+    48.3,
+    35.4
+   ]
+  }
+ }
+}

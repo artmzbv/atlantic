@@ -3,13 +3,16 @@
 // их собирает scripts/translate_template.py.
 //
 // Копия — тот же лист с переведённым текстом шаблона: рубрики, подписи,
-// единицы, источники. Контент стран пока русский (данные не переводились),
-// поэтому на листе другого языка он остаётся как есть; переводятся только
-// те его абзацы и подписи, которые просто повторяют шаблон (localizeContent).
+// единицы, источники. Данные страны на языке переводит scripts/import_gdp.py
+// (src/data/countries_<язык>, loadCountryLanguage); абзацы и подписи,
+// которые просто повторяют шаблон, переводит словарь шаблона (localizeContent).
+// Карта инфраструктуры — своя у языка, если она есть (localizeMaps).
 //
 // Макет и словарь языка грузятся отдельным куском по первому переключению:
 // русскому листу они не нужны.
 
+import infraMaps from '../data/infra_maps.json';
+import { INFRA_MAP_ID } from './constants/constants';
 import { sheetOf } from './content';
 
 export const LANGS = ['ru', 'en', 'fr'];
@@ -38,6 +41,10 @@ export const saveLang = (lang) => {
 // (extract_layout.py sheet_en / sheet_fr кладёт её в public/sheet_<язык>).
 export const templateUrl = (lang) => `${process.env.PUBLIC_URL}/${lang === 'ru' ? 'sheet' : `sheet_${lang}`}/template.pptx`;
 
+// Имя файла листа страны: «Кения_лист.pptx», «Кения_sheet_EN.pptx».
+export const sheetFileName = (country, lang) => `${country.name}_${ui(lang, 'fileSuffix')}${
+  lang === 'ru' ? '' : `_${lang.toUpperCase()}`}.pptx`;
+
 // Макет листа и словарь перевода на языке. Пути — явные: сборщик кладёт
 // в отдельный кусок только то, что здесь названо.
 const LOADERS = {
@@ -65,6 +72,35 @@ export const loadLanguage = (lang) => {
   return loaded.get(lang);
 };
 
+// Контент страны на языке — перевод её данных (scripts/import_gdp.py,
+// раздел «перевод»): src/data/countries_<язык>/<КОД>.json, по куску на
+// страну. Нет файла — null: лист остаётся с русскими данными.
+const COUNTRY_LOADERS = {
+  en: (code) => import(`../data/countries_en/${code}.json`),
+  fr: (code) => import(`../data/countries_fr/${code}.json`),
+};
+const loadedCountries = new Map();
+export const loadCountryLanguage = (lang, code) => {
+  const key = `${lang}/${code}`;
+  if (!COUNTRY_LOADERS[lang]) return Promise.resolve(null);
+  if (!loadedCountries.has(key)) {
+    loadedCountries.set(key, COUNTRY_LOADERS[lang](code)
+      .then((data) => data.default || data)
+      .catch(() => null));
+  }
+  return loadedCountries.get(key);
+};
+
+// Карта инфраструктуры с подписями на языке листа: public/africa_infra_<язык>
+// (scripts/import_infra.py, список стран — src/data/infra_maps.json). Нет
+// карты на языке — остаётся русская.
+export const localizeMaps = (content, lang, code) => {
+  const image = content?.images?.[INFRA_MAP_ID];
+  if (!image || !(infraMaps[lang] || []).includes(code)) return content;
+  const url = `${process.env.PUBLIC_URL || ''}/africa_infra_${lang}/${code}.png`;
+  return { ...content, images: { ...content.images, [INFRA_MAP_ID]: { ...image, url } } };
+};
+
 // Надписи интерфейса вокруг листа.
 const UI = {
   title: { ru: 'Мини-бриф по стране', en: 'Country mini-brief', fr: 'Mini-fiche pays' },
@@ -79,6 +115,21 @@ const UI = {
   busy: { ru: 'Собираю…', en: 'Building…', fr: 'Génération…' },
   failed: { ru: 'Не удалось собрать файл', en: 'Could not build the file', fr: 'Échec de la génération du fichier' },
   fileSuffix: { ru: 'лист', en: 'sheet', fr: 'feuille' },
+  // «Скачать всё»: все страны на языке экрана в формате вкладки, одним zip
+  downloadAll: { ru: 'Скачать всё', en: 'Download all', fr: 'Tout télécharger' },
+  allTitle: {
+    ru: 'Все страны на этом языке – {format}, один zip',
+    en: 'All countries in this language – {format}, one zip',
+    fr: 'Tous les pays dans cette langue – {format}, un zip',
+  },
+  allBusy: { ru: 'Архив: {done} из {total}', en: 'Archive: {done} of {total}', fr: 'Archive : {done} sur {total}' },
+  allStop: { ru: 'Нажмите, чтобы остановить', en: 'Click to stop', fr: 'Cliquez pour arrêter' },
+  allName: { ru: 'Все_страны', en: 'All_countries', fr: 'Tous_les_pays' },
+  allFailed: {
+    ru: 'Не выгрузились {count} – список в errors.txt в архиве',
+    en: '{count} failed – see errors.txt in the archive',
+    fr: '{count} en échec – voir errors.txt dans l’archive',
+  },
   // страна без контента: на месте имени — название страны
   empty: {
     ru: 'У страны «{name}» контент ещё не заполнен – показан каркас листа.',

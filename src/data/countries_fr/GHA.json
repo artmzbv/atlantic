@@ -1,0 +1,2633 @@
+{
+ "_comment": "Контент страны на языке fr: перевод src/data/countries/GHA.json (scripts/import_gdp.py --translate). Рамки и скрытые блоки — из русского файла.",
+ "code": "GHA",
+ "text": {
+  "p1-TextBox 3588": [
+   [
+    "202",
+    "4",
+    " ",
+    "г."
+   ]
+  ],
+  "p1-TextBox 3671": [
+   [
+    "* Минпродукты - без топливно-энергетических товаров"
+   ]
+  ],
+  "p2-water_comment": [
+   [
+    {
+     "t": "Environ 52 % de l'eau produite est perdue ou non facturée en raison des fuites, des branchements illégaux et des erreurs de comptage.",
+     "sz": 12.0
+    }
+   ]
+  ],
+  "p2-food_comment": [
+   [
+    {
+     "t": "Environ 55 % du territoire est constitué de terres agricoles, mais les exploitations sont surtout petites, souvent de moins de 2 ha. Moins de 3 % des terres cultivées sont irriguées, si bien que la production dépend fortement des pluies et des chocs climatiques",
+     "sz": 12.0
+    }
+   ]
+  ],
+  "p1-el_losses": [
+   [
+    "11%"
+   ]
+  ],
+  "p1-el_rank": [
+   [
+    "9/54"
+   ]
+  ],
+  "p1-el_firms_rank": [
+   [
+    "26",
+    "/54"
+   ]
+  ],
+  "p1-el_losses_rank": [
+   [
+    "25/54"
+   ]
+  ],
+  "p1-el_losses_year": [
+   [
+    "2023 ",
+    "г."
+   ]
+  ],
+  "p2-ind_internet": [
+   [
+    "72%"
+   ]
+  ],
+  "p2-ind_mob": [
+   [
+    "119%"
+   ]
+  ],
+  "p2-broad_mob_conn": [
+   [
+    "96%"
+   ]
+  ],
+  "p2-social_users": [
+   [
+    "24%"
+   ]
+  ],
+  "p2-ind_internet_rank": [
+   [
+    "10/54"
+   ]
+  ],
+  "p2-ind_mob_rank": [
+   [
+    "15/54"
+   ]
+  ],
+  "p2-broad_mob_conn_rank": [
+   [
+    "4/54"
+   ]
+  ],
+  "p2-social_users_rank": [
+   [
+    "22",
+    "/54"
+   ]
+  ],
+  "p2-ind_internet_year": [
+   [
+    "202",
+    "4",
+    " ",
+    "г."
+   ]
+  ],
+  "p2-ind_mob_year": [
+   [
+    "2025 ",
+    "г."
+   ]
+  ],
+  "p2-broad_mob_conn_year": [
+   [
+    "2025 ",
+    "г."
+   ]
+  ],
+  "p2-social_users_year": [
+   [
+    "2025 ",
+    "г."
+   ]
+  ],
+  "p2-price_mob_internet_rank": [
+   [
+    "3",
+    "/54"
+   ]
+  ],
+  "p2-price_mob_internet": [
+   [
+    "0,4"
+   ]
+  ],
+  "p2-price_mob_internet_year": [
+   [
+    "2025 г."
+   ]
+  ],
+  "p2-made_rec_paym": [
+   [
+    "62%"
+   ]
+  ],
+  "p2-made_rec_paym_year": [
+   [
+    "2024 ",
+    "г."
+   ]
+  ],
+  "p2-benchmark_made_rec_paym_value": [
+   [
+    "36%"
+   ]
+  ],
+  "p1-top_1_production_name": [
+   [
+    "Manioc"
+   ]
+  ],
+  "p1-top_2_production_name": [
+   [
+    "Igname"
+   ]
+  ],
+  "p1-top_3_production_name": [
+   [
+    "Plantains"
+   ]
+  ],
+  "p1-top_4_production_name": [
+   [
+    "Maïs"
+   ]
+  ],
+  "p1-agro_others": [
+   [
+    "Остальные"
+   ]
+  ],
+  "p2-airports_title": [
+   [
+    "Le pays compte ",
+    "1 ",
+    "grand aéroport commercial, international : "
+   ]
+  ],
+  "p2-airports_caption": [
+   [
+    ""
+   ]
+  ],
+  "p2-airport_1_card": [
+   [
+    "Accra"
+   ],
+   [
+    "Statut : international*"
+   ],
+   [
+    "Capacité en sièges** ",
+    "– 1 550 000",
+    ""
+   ],
+   [
+    ""
+   ]
+  ],
+  "p2-airport_2_card": [
+   [
+    ""
+   ],
+   [
+    ""
+   ],
+   [
+    ""
+   ],
+   [
+    ""
+   ]
+  ],
+  "p2-airport_3_card": [
+   [
+    ""
+   ],
+   [
+    ""
+   ],
+   [
+    ""
+   ],
+   [
+    ""
+   ]
+  ],
+  "p2-ports_title": [
+   [
+    "Le pays compte ",
+    "3 ",
+    "ports en activité"
+   ]
+  ],
+  "p2-ports_caption": [
+   [
+    ""
+   ]
+  ],
+  "p2-port_1_card": [
+   [
+    "Tema",
+    " (1 362 navires/an)"
+   ],
+   [
+    "Part maritime : importations ",
+    "84 %",
+    ", exportations ",
+    "38 %"
+   ],
+   [
+    "Основные проходящие отраслевые группы торговли",
+    ":"
+   ],
+   [
+    {
+     "t": "● ",
+     "sz": 10.67
+    },
+    {
+     "t": "Prod. minéraux ",
+     "sz": 9.33
+    },
+    {
+     "t": "● ",
+     "sz": 10.67
+    },
+    {
+     "t": "Prod. végétaux ",
+     "sz": 9.33
+    },
+    {
+     "t": "● ",
+     "sz": 10.67
+    },
+    {
+     "t": "Aliments et boissons ",
+     "sz": 9.33
+    }
+   ]
+  ],
+  "p2-port_2_card": [
+   [
+    "Takoradi",
+    " (395 navires/an)"
+   ],
+   [
+    "Part maritime : importations ",
+    "16 %",
+    ", exportations ",
+    "62 %"
+   ],
+   [
+    "Основные проходящие отраслевые группы торговли",
+    ":"
+   ],
+   [
+    {
+     "t": "● ",
+     "sz": 10.67
+    },
+    {
+     "t": "Prod. minéraux ",
+     "sz": 9.33
+    },
+    {
+     "t": "● ",
+     "sz": 10.67
+    },
+    {
+     "t": "Prod. chimiques ",
+     "sz": 9.33
+    },
+    {
+     "t": "● ",
+     "sz": 10.67
+    },
+    {
+     "t": "Pierre, céramique, verre ",
+     "sz": 9.33
+    }
+   ]
+  ],
+  "p2-port_3_card": [
+   [
+    "Sekondi",
+    " (8 navires/an)"
+   ],
+   [
+    "Part maritime : importations ",
+    "0,1 %",
+    ", exportations ",
+    "0,3 %"
+   ],
+   [
+    "Основные проходящие отраслевые группы торговли",
+    ":"
+   ],
+   [
+    {
+     "t": "● ",
+     "sz": 10.67
+    },
+    {
+     "t": "Aliments et boissons ",
+     "sz": 9.33
+    },
+    {
+     "t": "● ",
+     "sz": 10.67
+    },
+    {
+     "t": "Prod. minéraux ",
+     "sz": 9.33
+    },
+    {
+     "t": "● ",
+     "sz": 10.67
+    },
+    {
+     "t": "Prod. végétaux ",
+     "sz": 9.33
+    }
+   ]
+  ],
+  "p2-school_enrollment_primary": [
+   [
+    "101 %"
+   ]
+  ],
+  "p2-primary_sub_saharan_africa": [
+   [
+    "97%"
+   ]
+  ],
+  "p2-school_enrollment_primary_year": [
+   [
+    "2024 г."
+   ]
+  ],
+  "p2-school_enrollment_secondary": [
+   [
+    "76 %"
+   ]
+  ],
+  "p2-secondary_sub_saharan_africa": [
+   [
+    "46%"
+   ]
+  ],
+  "p2-school_enrollment_secondary_year": [
+   [
+    "2024"
+   ]
+  ],
+  "p2-school_enrollment_tertiary": [
+   [
+    "21 %"
+   ]
+  ],
+  "p2-tertiary_sub_saharan_africa": [
+   [
+    "9,3%"
+   ]
+  ],
+  "p2-school_enrollment_tertiary_year": [
+   [
+    "2024"
+   ]
+  ],
+  "p2-tertiary_sub_saharan_africa_caption": [
+   [
+    "moyenne de l'Afrique subsaharienne en 2021"
+   ]
+  ],
+  "p2-gov_exp_on_edu_%_gdp": [
+   [
+    "3 % ВВП"
+   ]
+  ],
+  "p2-gov_sub_saharan_africa": [
+   [
+    "3,1%"
+   ]
+  ],
+  "p2-gov_exp_on_edu_%_gdp_year": [
+   [
+    "2022"
+   ]
+  ],
+  "p2-gov_sub_saharan_africa_caption": [
+   [
+    "moyenne de l'Afrique subsaharienne en 2022"
+   ]
+  ],
+  "p2-h_spend_sh_gdp": [
+   [
+    "2,9%"
+   ]
+  ],
+  "p2-h_spend_sh_gdp_rank": [
+   [
+    "48/54"
+   ]
+  ],
+  "p2-h_spend_year": [
+   [
+    "2023 ",
+    "г."
+   ]
+  ],
+  "p2-fert_rate": [
+   [
+    "3,3"
+   ]
+  ],
+  "p2-fert_rate_rank": [
+   [
+    "39/54"
+   ]
+  ],
+  "p2-fert_rate_year": [
+   [
+    "202",
+    "4",
+    " ",
+    "г."
+   ]
+  ],
+  "p2-inf_mort": [
+   [
+    "28"
+   ]
+  ],
+  "p2-inf_mort_year": [
+   [
+    "202",
+    "4",
+    " ",
+    "г."
+   ]
+  ],
+  "p2-basic_sanit": [
+   [
+    "32%"
+   ]
+  ],
+  "p2-basic_sanit_rank": [
+   [
+    "39",
+    "/54"
+   ]
+  ],
+  "p2-basic_sanit_year": [
+   [
+    "2024",
+    ""
+   ]
+  ],
+  "p2-out_pocket_exp": [
+   [
+    "27%"
+   ]
+  ],
+  "p2-out_pocket_exp_rank": [
+   [
+    "38",
+    "/54"
+   ]
+  ],
+  "p2-out_pocket_exp_year": [
+   [
+    "2023 ",
+    "г."
+   ]
+  ],
+  "p2-beds_per_10000": [
+   [
+    "6,9"
+   ]
+  ],
+  "p2-beds_per_10000_year": [
+   [
+    "2015",
+    ""
+   ]
+  ],
+  "p3-pr_1_title": [
+   [
+    "Projet 1."
+   ]
+  ],
+  "p3-pr_2_title": [
+   [
+    "Projet 2."
+   ]
+  ],
+  "p3-pr_3_title": [
+   [
+    "Projet 3."
+   ]
+  ],
+  "p3-pr_4_title": [
+   [
+    "Projet 4."
+   ]
+  ],
+  "p3-pr_5_title": [
+   [
+    "Projet 5."
+   ]
+  ],
+  "p3-pr_6_title": [
+   [
+    "Projet 6."
+   ]
+  ],
+  "p2-pr_ru_list": [
+   [
+    {
+     "t": "Projets russes au Ghana :",
+     "sz": 11.76
+    }
+   ],
+   [
+    {
+     "t": "LUKOIL ",
+     "u": false,
+     "b": false,
+     "color": "#000000",
+     "sz": 10.46
+    },
+    {
+     "t": "détient",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://epravda.com.ua/rus/svit/gana-planiruet-kupit-dolyu-lukoyl-v-neftyanom-bloke-deepwater-tano-cape-821532/",
+     "sz": 10.46
+    },
+    {
+     "t": " 38 % du bloc offshore Deepwater Tano Cape Three Points (opéré par Pecan Energies, qui en détient 50 % ; le champ Pecan n'est pas exploité). En mai 2026, le Ghana avait notifié à la société son intention de racheter cette participation en vertu de son droit de préemption ; l'accord de cession d'actifs de LUKOIL avec Carlyle a expiré en juillet 2026 sans l'aval de l'OFAC.",
+     "u": false,
+     "b": false,
+     "color": "#000000",
+     "sz": 10.46
+    }
+   ],
+   [
+    {
+     "t": "En mai 2026, Golden Forest, filiale du groupe russe EFKO, ",
+     "u": false,
+     "b": false,
+     "color": "#000000",
+     "sz": 10.46
+    },
+    {
+     "t": "a signé",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://tcda.gov.gh/tcda-ceo-leads-strategic-mou-signing-with-russias-golden-forest-to-develop-ghanas-shea-industry/",
+     "sz": 10.46
+    },
+    {
+     "t": " avec la Ghana Tree Crops Development Authority un protocole d'accord sur le développement de la filière karité : restauration des parcs à karité, transformation, recherche. En juin 2026, la société a commencé avec Eco Restore à planter 12 000 plants de karité et d'autres arbres dans le district de North Gonja.",
+     "u": false,
+     "b": false,
+     "color": "#000000",
+     "sz": 10.46
+    }
+   ],
+   [
+    {
+     "t": "Rosatom ",
+     "u": false,
+     "b": false,
+     "color": "#000000",
+     "sz": 10.46
+    },
+    {
+     "t": "a signé",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://world-nuclear.org/information-library/country-profiles/others/emerging-nuclear-energy-countries",
+     "sz": 10.46
+    },
+    {
+     "t": " avec le Ghana des accords de coopération dans le nucléaire civil en 2012 et 2015 et figurait en 2021 parmi les cinq candidats à la construction de la première centrale, mais en mars 2025 le Ghana a retenu CNNC pour une tranche d'environ 1 200 MW et NuScale pour les petits réacteurs modulaires ; aucun contrat de construction n'a été signé.",
+     "u": false,
+     "b": false,
+     "color": "#000000",
+     "sz": 10.46
+    }
+   ],
+   [
+    {
+     "t": "En juillet 2023, en marge du forum Russie–Afrique, RZD International ",
+     "u": false,
+     "b": false,
+     "color": "#000000",
+     "sz": 10.46
+    },
+    {
+     "t": "a signé",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://interfax.com/newsroom/top-stories/93109/",
+     "sz": 10.46
+    },
+    {
+     "t": " avec le ministère ghanéen du Développement ferroviaire un protocole d'accord sur la réalisation conjointe de projets ferroviaires : conception et construction clés en main, fourniture d'équipements et de matériel roulant ; aucun contrat n'a été annoncé à ce titre.",
+     "u": false,
+     "b": false,
+     "color": "#000000",
+     "sz": 10.46
+    }
+   ],
+   [
+    {
+     "t": "En 2025, la Russie est devenue le premier fournisseur d'engrais du Ghana : environ 66 M USD sur 244,5 M USD d'importations (près de 27 %), contre 55 M USD pour la Chine. Le Ghana-Russian Center for Trade and Relations ",
+     "u": false,
+     "b": false,
+     "color": "#000000",
+     "sz": 10.46
+    },
+    {
+     "t": "prévoit",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://iz.ru/en/node/2105876",
+     "sz": 10.46
+    },
+    {
+     "t": " une hausse des achats d'engrais russes après la restriction des exportations chinoises en mars 2026.",
+     "u": false,
+     "b": false,
+     "color": "#000000",
+     "sz": 10.46
+    }
+   ],
+   [
+    {
+     "t": "Les échanges entre la Russie et le Ghana sont passés de 247 M USD en 2022 à plus de 800 M USD en 2024 ; au premier semestre 2026, ils ont progressé de 2,1 %, et les exportations russes de 11,5 %, grâce aux livraisons de produits pétroliers, de denrées alimentaires et d'engrais.",
+     "u": false,
+     "b": false,
+     "color": "#000000",
+     "sz": 10.46
+    }
+   ],
+   [
+    {
+     "t": "En août 2026, à l'issue de la visite à Moscou du ministre ghanéen des Affaires étrangères Samuel Okudzeto Ablakwa, la Russie a doublé son quota de bourses d'État pour les Ghanéens, de 120 à 240 par an ; les domaines prioritaires sont l'IA, l'ingénierie, le pétrole et le gaz et la pharmacie.",
+     "u": false,
+     "b": false,
+     "color": "#000000",
+     "sz": 10.46
+    }
+   ]
+  ],
+  "p1-inv_pr_list": [
+   [
+    {
+     "t": "Le gouvernement ghanéen a lancé le programme Big Push, doté d'environ 10 Md USD : routes, centrales électriques, écoles et hôpitaux sont en construction. Un métro léger à Accra, la capitale, et à Kumasi, deuxième ville du pays, n'en est encore qu'au stade de projet.",
+     "u": false,
+     "color": "#000000",
+     "sz": 7.81
+    }
+   ],
+   [
+    {
+     "t": "En 2026, la demande de pointe atteindra 4 581 MW et les capacités seront insuffisantes. En juin 2026, le ministre ghanéen des Finances a promis une centrale à gaz de 1 200 MW dans la région du Centre, mais les travaux n'ont pas commencé. Le turc Aksa Energy a mis en service en 2026 une centrale thermique de 350 MW à Kumasi.",
+     "u": false,
+     "color": "#000000",
+     "sz": 7.81
+    }
+   ],
+   [
+    {
+     "t": "Le ghanéen Meridian Port Services agrandit Tema, principal port du pays, pour 1,5 Md USD. L'indien Afcons Infrastructure construit la voie ferrée de 1 200 km reliant le port à Ouagadougou (Burkina Faso) grâce à un prêt d'India Exim Bank, mais n'en a livré que moins de 100 km sur 2018–2024.",
+     "u": false,
+     "color": "#000000",
+     "sz": 7.81
+    }
+   ],
+   [
+    {
+     "t": "Les grandes exploitations sont aux mains de sociétés internationales. La mine d'or d'Obuasi appartient à AngloGold Ashanti, à l'actionnariat très dispersé. Le sud-africain Gold Fields détient 90 % de la mine d'or de Tarkwa, et l'américain Newmont la mine d'Ahafo. Le britannique Tullow Oil exploite le champ pétrolier Jubilee depuis 2010.",
+     "u": false,
+     "color": "#000000",
+     "sz": 7.81
+    }
+   ]
+  ],
+  "p1-el_text": [
+   [
+    {
+     "t": "Le Ghana ",
+     "sz": 11.27
+    },
+    {
+     "t": "a raccordé",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://africa-energy-portal.org/aep/country/ghana",
+     "sz": 11.27
+    },
+    {
+     "t": " 89,5 % de sa population à l'électricité, mais le secteur connaît des difficultés financières chroniques. Les tarifs et le recouvrement ne couvrent pas les coûts des compagnies d'électricité, si bien que l'État doit prendre en charge une partie de leurs engagements envers les producteurs privés. Les priorités sont d'améliorer la facturation et le recouvrement, de réduire le déficit de financement et d'attirer l'investissement privé sans nuire à l'accessibilité de l'électricité.",
+     "sz": 11.27
+    }
+   ]
+  ],
+  "p1-pol_text": [
+   [
+    {
+     "t": "Фактический лидер",
+     "sz": 10.67
+    }
+   ],
+   [
+    {
+     "t": "Président John Dramani Mahama",
+     "sz": 10.67
+    }
+   ],
+   [
+    {
+     "t": "En fonction depuis le 07.01.2025 (1 an)",
+     "sz": 10.67
+    }
+   ],
+   [
+    {
+     "t": "Arrivé au pouvoir par des élections concurrentielles",
+     "sz": 10.67
+    }
+   ],
+   [],
+   [
+    {
+     "t": "Prochaines élections",
+     "sz": 10.67
+    }
+   ],
+   [
+    {
+     "t": "Déc. 2028 – élections générales",
+     "sz": 10.67
+    }
+   ],
+   [
+    {
+     "t": "",
+     "sz": 10.67
+    }
+   ]
+  ],
+  "p1-pol_territory": [
+   [
+    "96%"
+   ],
+   [
+    "территорий под эффективным контролем государства*"
+   ]
+  ],
+  "p1-import_total": [
+   [
+    "4550"
+   ],
+   [
+    "2693"
+   ],
+   [
+    "2681"
+   ],
+   [
+    "2672"
+   ],
+   [
+    "2004"
+   ],
+   [
+    "1322"
+   ],
+   [
+    "494"
+   ],
+   [
+    "341"
+   ],
+   [
+    "281"
+   ],
+   [
+    "491"
+   ]
+  ],
+  "p1-export_total": [
+   [
+    "11389"
+   ],
+   [
+    "3761"
+   ],
+   [
+    "3258"
+   ],
+   [
+    "699"
+   ],
+   [
+    "679"
+   ],
+   [
+    "319"
+   ],
+   [
+    "120"
+   ],
+   [
+    "120"
+   ],
+   [
+    "104"
+   ],
+   [
+    "122"
+   ]
+  ],
+  "p2-roads_km_1": [
+   [
+    "4 285"
+   ]
+  ],
+  "p2-roads_km_2": [
+   [
+    "3 855"
+   ]
+  ],
+  "p2-roads_km_3": [
+   [
+    "6 805"
+   ]
+  ],
+  "p2-roads_km_4": [
+   [
+    "322"
+   ]
+  ],
+  "p1-pol_note": [
+   [
+    "*Территория, где государство ",
+    "сохраняет",
+    " верховную власть и способно подавить конкурирующие центры контроля"
+   ]
+  ],
+  "p1-debt_note": [
+   [
+    "Прим: Кредиты от международных организаций, как правило, низкорисковые и предоставляются по льготным ставкам"
+   ]
+  ],
+  "p1-investors_info": [
+   [
+    "Principaux investisseurs en 2024, part en %"
+   ]
+  ],
+  "p1-agro_info": [
+   [
+    "Топ-4 культуры, 2023 г.",
+    ",",
+    " млн тонн"
+   ]
+  ],
+  "p1-debt_source": [
+   [
+    "Source : FMI"
+   ]
+  ],
+  "p1-res_comment": [
+   [
+    ""
+   ]
+  ],
+  "p1-res_star": [
+   [
+    ""
+   ]
+  ],
+  "p2-tr_ru_source": [
+   [
+    "Source : ",
+    "UN Comtrade, ",
+    "données",
+    " du Ghana"
+   ]
+  ],
+  "p2-TextBox 48": [
+   [
+    "млн чел."
+   ]
+  ],
+  "p2-tour_dir_gdp": [
+   [
+    "1,9%"
+   ]
+  ],
+  "p2-TextBox 15": [
+   [
+    "3%"
+   ]
+  ],
+  "p2-TextBox 10": [
+   [
+    "202",
+    "5",
+    " ",
+    "г."
+   ]
+  ],
+  "p2-TextBox 16": [
+   [
+    "среднее по Африке "
+   ]
+  ],
+  "p2-tour_dir_empl": [
+   [
+    "2,3%"
+   ]
+  ],
+  "p2-TextBox 18": [
+   [
+    "2,1%"
+   ]
+  ],
+  "p2-TextBox 34": [
+   [
+    "202",
+    "5",
+    " ",
+    "г."
+   ]
+  ],
+  "p2-TextBox 38": [
+   [
+    "Прямой вклад туризма в занятость, % общей занятости"
+   ]
+  ],
+  "p2-TextBox 20": [
+   [
+    "среднее по Африке "
+   ]
+  ],
+  "p2-rail_km": [
+   [
+    {
+     "t": "147 km",
+     "sz": 16.0
+    }
+   ],
+   [
+    "действующих ж/д"
+   ]
+  ],
+  "p2-rail_km_rank": [
+   [
+    "33/54"
+   ]
+  ],
+  "p2-TextBox 3630": [
+   [
+    ""
+   ]
+  ],
+  "p2-mode_IPS_ru": [
+   [
+    {
+     "t": "Bancaire et argent mobile",
+     "sz": 6.67
+    }
+   ]
+  ],
+  "p2-status_id": [
+   [
+    {
+     "t": "En place",
+     "sz": 10.67
+    }
+   ],
+   [
+    ""
+   ]
+  ],
+  "p2-status_dpi": [
+   [
+    {
+     "t": "Prévu/pilote",
+     "sz": 10.67
+    }
+   ]
+  ],
+  "p2-status_dpi_year": [
+   [
+    "en 2024"
+   ]
+  ],
+  "p2-datacenters": [
+   [
+    "8"
+   ]
+  ],
+  "p2-mode_IPS_ru_year": [
+   [
+    "2026 г."
+   ]
+  ],
+  "p2-status_id_year": [
+   [
+    "en 2025"
+   ]
+  ],
+  "p2-median_speed_fixed_internet_ookla": [
+   [
+    "53"
+   ]
+  ],
+  "p2-edu_source": [
+   [
+    "Source : Banque mondiale"
+   ]
+  ],
+  "p1-gdp_str_year": [
+   [
+    "Structure du PIB (valeur ajoutée), 2022"
+   ]
+  ],
+  "p1-gdp_str_source": [
+   [
+    "Источник: Африканский банк развития"
+   ]
+  ],
+  "p1-gdp_ppp": [
+   [
+    "302"
+   ]
+  ],
+  "p1-gdp_n": [
+   [
+    "114"
+   ]
+  ],
+  "p1-pop": [
+   [
+    "35,1"
+   ]
+  ],
+  "p1-sur": [
+   [
+    "239"
+   ]
+  ],
+  "p1-gdp_pc_ppp": [
+   [
+    "8",
+    ",",
+    "6"
+   ]
+  ],
+  "p1-fert": [
+   [
+    "3,3"
+   ]
+  ],
+  "p1-res": [
+   [
+    "1,6"
+   ]
+  ],
+  "p1-tr_b": [
+   [
+    "1%"
+   ]
+  ],
+  "p1-gdp_ppp_rank": [
+   [
+    "10",
+    "/54"
+   ]
+  ],
+  "p1-gdp_n_rank": [
+   [
+    "9/54"
+   ]
+  ],
+  "p1-pop_rank": [
+   [
+    "14/54"
+   ]
+  ],
+  "p1-fert_rank": [
+   [
+    "39/54"
+   ]
+  ],
+  "p1-sur_rank": [
+   [
+    "33/54"
+   ]
+  ],
+  "p1-gdp_pc_ppp_rank": [
+   [
+    "17/54"
+   ]
+  ],
+  "p1-sov_r": [
+   [
+    "B"
+   ]
+  ],
+  "p1-sov_sour": [
+   [
+    "Fitch"
+   ]
+  ],
+  "p1-res_year": [
+   [
+    "2024 ",
+    "г."
+   ]
+  ],
+  "p1-tr_b_year": [
+   [
+    "202",
+    "4",
+    "",
+    ""
+   ]
+  ],
+  "p1-sources_explanation": [
+   [
+    "X/54 – ",
+    "рейтинг среди стран Африки (без Западной Сахары)"
+   ]
+  ],
+  "p1-el_access": [
+   [
+    "92%"
+   ]
+  ],
+  "p1-el_firms": [
+   [
+    "74%"
+   ]
+  ],
+  "p1-el_firms_year": [
+   [
+    "202",
+    "3",
+    "",
+    ""
+   ]
+  ],
+  "p1-generation_title": [
+   [
+    "Principales sources d'énergie – gaz et hydroélectricité"
+   ]
+  ],
+  "p1-gdp_note": [
+   [
+    {
+     "t": "Croissance annuelle moyenne de 4,6 % sur 2021–2025.",
+     "sz": 12.0
+    }
+   ],
+   [
+    {
+     "t": "En 2025, la croissance ",
+     "sz": 12.0
+    },
+    {
+     "t": "s'est accélérée",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://www.afdb.org/en/countries/west-africa/ghana/ghana-economic-outlook",
+     "sz": 12.0
+    },
+    {
+     "t": " de 5,6 % à 5,8 %, portée par les services et la consommation.",
+     "sz": 12.0
+    }
+   ],
+   [
+    {
+     "t": "La BAD prévoit 5,0 % en 2026 et 5,4 % en 2027, grâce au regain de confiance, à une politique macroéconomique prudente, aux services et à la consommation.",
+     "sz": 12.0
+    }
+   ]
+  ],
+  "p1-debt_caption": [
+   [
+    "Dette extérieure en 2024 – 31 % du PIB"
+   ],
+   [
+    "Risque de surendettement – ",
+    "élevé"
+   ]
+  ],
+  "p1-import_info": [
+   [
+    "Importations, 2023"
+   ]
+  ],
+  "p1-export_title": [
+   [
+    "Exportations, 2023"
+   ]
+  ],
+  "p1-import_subtitle": [
+   [
+    {
+     "t": "Principal groupe d'importation – produits pétroliers et gaz naturel",
+     "sz": 13.33
+    }
+   ]
+  ],
+  "p1-TextBox 3613": [
+   [
+    {
+     "t": "Principal groupe d'exportation – métaux précieux",
+     "sz": 13.33
+    }
+   ]
+  ],
+  "p1-investors_title": [
+   [
+    "Principaux investisseurs – France et Royaume-Uni"
+   ]
+  ],
+  "p2-tourism_note": [
+   [
+    "Прим: Въездные туристические прибытия включают отдых, посещение родственников, шопинг и деловые поездки, но исключают трудовую миграцию."
+   ],
+   [
+    "Источник:",
+    " World Travel & Tourism Council "
+   ]
+  ],
+  "p2-inbound_arrivals_title": [
+   [
+    "Principaux marchés émetteurs : le Nigeria et les États-Unis"
+   ]
+  ],
+  "p2-total_visitors_mln": [
+   [
+    "Всего"
+   ],
+   [
+    "2,2"
+   ],
+   [
+    "millions"
+   ]
+  ],
+  "p2-water_caption": [
+   [
+    "Доступ к улучшенным источникам воды (менее 30 мин. на поход туда-обратно), доля населения, 2024 г."
+   ]
+  ],
+  "p2-water_title": [
+   [
+    "Accès à l'eau – moyen"
+   ]
+  ],
+  "p2-imp_ru_title": [
+   [
+    "Exportations russes, M USD, 2024 "
+   ]
+  ],
+  "p2-exp_ru_title": [
+   [
+    "Importations russes, M USD, 2024 "
+   ]
+  ],
+  "p2-food_africa_total": [
+   [
+    "2556 ккал "
+   ]
+  ],
+  "p2-food_country_total": [
+   [
+    "3 125 kcal "
+   ]
+  ],
+  "p2-food_title": [
+   [
+    {
+     "t": "Culture principale – manioc",
+     "sz": 11.33
+    }
+   ]
+  ],
+  "p2-food_info": [
+   [
+    "Источники пищевой энергии, "
+   ],
+   [
+    "ккал на душу населения в день, 2023 г."
+   ]
+  ],
+  "p1-title": [
+   [
+    {
+     "t": "GHANA : ",
+     "sz": 27.93
+    },
+    {
+     "t": "ÉCONOMIE DE RESSOURCES ET DE SERVICES TRÈS DÉPENDANTE DES EXPORTATIONS DE MATIÈRES PREMIÈRES",
+     "sz": 27.93
+    }
+   ]
+  ],
+  "p1-description": [
+   [
+    {
+     "t": "L'économie ghanéenne repose sur les services, la production d'or et de pétrole et le cacao. Les exportations de matières premières soutiennent la croissance mais rendent les recettes dépendantes des cours mondiaux. Depuis la crise de 2022, l'inflation a reculé, la monnaie s'est raffermie et la restructuration de la dette est en grande partie achevée. La poursuite de la croissance exige de préserver la viabilité budgétaire et de développer la transformation des matières premières.",
+     "sz": 13.72
+    }
+   ]
+  ],
+  "p1-top_com_1_rank": [
+   [
+    "4e"
+   ]
+  ],
+  "p1-top_com_2_rank": [
+   [
+    "6e"
+   ]
+  ],
+  "p1-top_com_3_rank": [
+   [
+    "15e"
+   ]
+  ],
+  "p1-top_com_4_rank": [
+   [
+    "12e"
+   ]
+  ],
+  "p1-top_com_5_rank": [
+   [
+    "9e"
+   ]
+  ],
+  "p1-top_com_6_rank": [
+   [
+    "39e"
+   ]
+  ],
+  "p1-top_com_7_rank": [
+   [
+    "51e"
+   ]
+  ],
+  "p1-top_com_8_rank": [
+   [
+    "51e"
+   ]
+  ],
+  "p1-top_com_9_rank": [
+   [
+    "32e"
+   ]
+  ],
+  "p1-top_com_10_rank": [
+   [
+    "55e"
+   ]
+  ],
+  "p1-top_com_info": [
+   [
+    "Доля мировой добычи, 2024 г."
+   ]
+  ]
+ },
+ "charts": {
+  "p1-agro_chart": {
+   "categories": [
+    "Ressources",
+    "Utilisations",
+    "Ressources",
+    "Utilisations",
+    "Ressources",
+    "Utilisations",
+    "Ressources",
+    "Utilisations",
+    "Ressources",
+    "Utilisations"
+   ],
+   "labelNumFmt": "0",
+   "series": [
+    {
+     "values": [
+      null,
+      6.39,
+      null,
+      2.63,
+      null,
+      4.44,
+      null,
+      11.47,
+      null,
+      17.02
+     ],
+     "name": "Consommation, etc.",
+     "color": "#112C3F"
+    },
+    {
+     "values": [
+      null,
+      6.05,
+      null,
+      1.1,
+      null,
+      null,
+      null,
+      null,
+      null,
+      9.5
+     ],
+     "labels": {
+      "points": {
+       "3": {
+        "delete": true
+       }
+      }
+     },
+     "name": "Transformation ",
+     "color": "#4190CB"
+    },
+    {
+     "values": [
+      null,
+      1.02,
+      null,
+      null,
+      null,
+      null,
+      null,
+      0.04,
+      null,
+      null
+     ],
+     "labels": {
+      "points": {
+       "1": {
+        "delete": true
+       },
+       "7": {
+        "delete": true
+       }
+      }
+     },
+     "name": "Exportations",
+     "color": "#C0DAEE"
+    },
+    {
+     "values": [
+      12.72,
+      null,
+      3.62,
+      null,
+      4.44,
+      null,
+      10.51,
+      null,
+      26.52,
+      null
+     ],
+     "name": "Production",
+     "color": "#808080"
+    },
+    {
+     "values": [
+      0.03,
+      null,
+      0.09,
+      null,
+      null,
+      null,
+      0.99,
+      null,
+      null,
+      null
+     ],
+     "labels": {
+      "points": {
+       "0": {
+        "delete": true
+       },
+       "2": {
+        "delete": true
+       },
+       "6": {
+        "delete": true
+       }
+      }
+     },
+     "name": "Variation des stocks",
+     "color": "#BFBFBF"
+    },
+    {
+     "values": [
+      0.72,
+      null,
+      0.03,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "labels": {
+      "points": {
+       "0": {
+        "delete": true
+       },
+       "2": {
+        "delete": true
+       }
+      }
+     },
+     "name": "Importations",
+     "color": "#D9D9D9"
+    }
+   ],
+   "valUnit": 5,
+   "valMax": 30
+  },
+  "p1-debt_treemap": {
+   "nodes": [
+    {
+     "path": [
+      "Créanciers multilatéraux",
+      "Créanciers multilatéraux"
+     ],
+     "value": 0.10506523081569685,
+     "color": "#80B5DC"
+    },
+    {
+     "path": [
+      "Obligations",
+      "Obligations"
+     ],
+     "value": 0.11089259029935379,
+     "color": "#C0DAEE"
+    },
+    {
+     "path": [
+      "Créanciers\nbilatéraux",
+      "Chine"
+     ],
+     "value": 0.02,
+     "color": "#112C3F"
+    },
+    {
+     "path": [
+      "Créanciers\nbilatéraux",
+      "Allemagne"
+     ],
+     "value": 0.013047638806913056,
+     "color": "#112C3F"
+    },
+    {
+     "path": [
+      "Créanciers\nbilatéraux",
+      "Autres"
+     ],
+     "value": 0.058168215182000084,
+     "color": "#112C3F"
+    }
+   ],
+   "empty": false
+  },
+  "p1-import_chart": {
+   "categories": [
+    "Autres",
+    "Bois",
+    "Textiles",
+    "Produits minéraux*",
+    "Métaux",
+    "Équip. mécaniques",
+    "Produits chimiques",
+    "Machines et équip.",
+    "Produits végétaux",
+    "Produits pétroliers, gaz"
+   ],
+   "series": [
+    {
+     "name": "EAU",
+     "values": [
+      0.0204,
+      0.0124,
+      0.0282,
+      0.0493,
+      0.019602,
+      0.0201,
+      0.027103,
+      0.073693,
+      0.0045,
+      0.2532
+     ],
+     "color": "#173A54"
+    },
+    {
+     "name": "Chine",
+     "values": [
+      0.485,
+      0.2134,
+      0.5365,
+      0.0295,
+      0.584358,
+      0.4223,
+      0.29863,
+      0.335866,
+      0.0548,
+      0.0013
+     ],
+     "color": "#4190CB"
+    },
+    {
+     "name": "Suisse",
+     "values": [
+      0.0018,
+      0.0023,
+      0.0003,
+      0.0002,
+      0.004,
+      0.0115,
+      0.008101,
+      0.0043,
+      0.0017,
+      0.1193
+     ],
+     "color": "#80B5DC"
+    },
+    {
+     "name": "Afrique du Sud",
+     "values": [
+      0.0216,
+      0.0226,
+      0.012,
+      0.0017,
+      0.051505,
+      0.02,
+      0.026203,
+      0.035196,
+      0.0143,
+      0.0078
+     ],
+     "color": "#C0DAEE"
+    },
+    {
+     "name": "Inde",
+     "values": [
+      0.0553,
+      0.1205,
+      0.0558,
+      0.0054,
+      0.056006,
+      0.1294,
+      0.123712,
+      0.069493,
+      0.025,
+      0.0398
+     ],
+     "color": "#C0DAEECC"
+    },
+    {
+     "name": "Autres",
+     "values": [
+      0.4159,
+      0.6288,
+      0.3672,
+      0.9139,
+      0.284528,
+      0.3967,
+      0.516252,
+      0.481452,
+      0.8997,
+      0.5786
+     ],
+     "color": "#D9D9D9B8"
+    }
+   ]
+  },
+  "p1-export_chart": {
+   "categories": [
+    "Autres",
+    "Machines et équip.",
+    "Bois",
+    "Matériaux BTP",
+    "Produits minéraux*",
+    "Métaux",
+    "Produits chimiques",
+    "Produits végétaux",
+    "Produits pétroliers, gaz",
+    "Métaux précieux"
+   ],
+   "series": [
+    {
+     "name": "EAU",
+     "values": [
+      0.0019,
+      0.011701,
+      0.009901,
+      0.001,
+      0.0,
+      0.0006,
+      0.0006,
+      0.008799,
+      0.0,
+      0.357636
+     ],
+     "color": "#173A54"
+    },
+    {
+     "name": "Chine",
+     "values": [
+      0.0067,
+      0.027103,
+      0.014901,
+      0.0018,
+      0.887389,
+      0.012699,
+      0.0066,
+      0.010999,
+      0.3255,
+      0.0
+     ],
+     "color": "#4190CB"
+    },
+    {
+     "name": "Suisse",
+     "values": [
+      0.0001,
+      0.0005,
+      0.0001,
+      0.0,
+      0.0,
+      0.0001,
+      0.0,
+      0.0014,
+      0.0,
+      0.369537
+     ],
+     "color": "#80B5DC"
+    },
+    {
+     "name": "Afrique du Sud",
+     "values": [
+      0.0024,
+      0.012501,
+      0.005701,
+      0.0,
+      0.0,
+      0.001,
+      0.0051,
+      0.0007,
+      0.1215,
+      0.180318
+     ],
+     "color": "#C0DAEE"
+    },
+    {
+     "name": "Autres",
+     "values": [
+      0.9889,
+      0.948195,
+      0.969397,
+      0.9972,
+      0.112611,
+      0.985601,
+      0.9877,
+      0.978102,
+      0.553,
+      0.092509
+     ],
+     "color": "#D9D9D9B8"
+    }
+   ]
+  },
+  "p1-investors_chart": {
+   "categories": [
+    "France",
+    "Royaume-Uni",
+    "Australie",
+    "Nigeria",
+    "Chine",
+    "Autres pays"
+   ],
+   "series": [
+    {
+     "values": [
+      0.31787,
+      0.26105,
+      0.07625,
+      0.0521,
+      0.05199,
+      0.24074
+     ]
+    }
+   ]
+  },
+  "p2-water_chart": {
+   "categories": [
+    "Afrique\nsubsah.",
+    "Ghana",
+    "Monde"
+   ],
+   "series": [
+    {
+     "values": [
+      0.675358,
+      0.89922,
+      0.914529
+     ],
+     "points": {
+      "0": "#4190CB99",
+      "1": "#4190CB",
+      "2": "#4190CB99"
+     }
+    }
+   ]
+  },
+  "p2-pop_chart": {
+   "categories": [
+    "2000",
+    "2025",
+    "2050"
+   ],
+   "labelNumFmt": "#,##0,",
+   "series": [
+    {
+     "name": "Moins de 15 ans",
+     "values": [
+      8300.22,
+      12423.16,
+      14299.38
+     ],
+     "labels": {
+      "points": {
+       "0": {
+        "numFmt": "#,##0,"
+       },
+       "1": {
+        "numFmt": "#,##0,"
+       },
+       "2": {
+        "numFmt": "#,##0,"
+       }
+      }
+     }
+    },
+    {
+     "name": "15–59 ans",
+     "values": [
+      10350.62,
+      20450.39,
+      30644.82
+     ],
+     "labels": {
+      "points": {
+       "0": {
+        "numFmt": "#,##0,"
+       },
+       "1": {
+        "numFmt": "#,##0,"
+       },
+       "2": {
+        "numFmt": "#,##0,"
+       }
+      }
+     }
+    },
+    {
+     "name": "60 ans et plus",
+     "values": [
+      986.25,
+      2190.73,
+      5608.85
+     ],
+     "labels": {
+      "points": {
+       "0": {
+        "numFmt": "#,##0,"
+       },
+       "1": {
+        "numFmt": "#,##0,"
+       },
+       "2": {
+        "numFmt": "#,##0,"
+       }
+      }
+     }
+    },
+    {
+     "name": "Âge médian, ans (axe de droite)",
+     "values": [
+      17.31,
+      21.35,
+      26.97
+     ]
+    }
+   ],
+   "valUnit": 20000
+  },
+  "p2-imp_ru_chart": {
+   "categories": [
+    "Autres",
+    "Textiles",
+    "Métaux",
+    "Produits chimiques",
+    "Machines et équip.",
+    "Bois et ouvrages en bois",
+    "Produits végétaux",
+    "Engrais",
+    "Produits pétroliers, gaz"
+   ],
+   "valNumFmt": "#,##0",
+   "valUnit": 100,
+   "labelNumFmt": "#,##0",
+   "series": [
+    {
+     "values": [
+      0.01,
+      0.01,
+      0.02,
+      0.09,
+      0.13,
+      12.33,
+      36.55,
+      83.44,
+      303.52
+     ],
+     "name": "2024",
+     "labels": {
+      "points": {
+       "0": {
+        "numFmt": "#,##0.00"
+       },
+       "1": {
+        "numFmt": "#,##0.00"
+       },
+       "2": {
+        "numFmt": "#,##0.00"
+       },
+       "3": {
+        "numFmt": "#,##0.0"
+       },
+       "4": {
+        "numFmt": "#,##0.0"
+       },
+       "5": {
+        "numFmt": "#,##0"
+       },
+       "6": {
+        "numFmt": "#,##0"
+       },
+       "7": {
+        "numFmt": "#,##0"
+       },
+       "8": {
+        "numFmt": "#,##0"
+       }
+      }
+     }
+    }
+   ]
+  },
+  "p1-generation_chart": {
+   "categories": [
+    "Ghana"
+   ],
+   "series": [
+    {
+     "name": "Gaz",
+     "values": [
+      0.61434
+     ],
+     "color": "#0C1D2A"
+    },
+    {
+     "name": "Produits pétroliers et autres combustibles fossiles",
+     "values": [
+      0.02349
+     ],
+     "color": "#112C3F"
+    },
+    {
+     "name": "Bioénergie",
+     "values": [
+      0.00082
+     ],
+     "color": "#4190CB",
+     "labels": {
+      "points": {
+       "0": {
+        "delete": true
+       }
+      }
+     }
+    },
+    {
+     "name": "Énergie solaire",
+     "values": [
+      0.007
+     ],
+     "color": "#80B5DC"
+    },
+    {
+     "name": "Hydroélectricité",
+     "values": [
+      0.35435
+     ],
+     "color": "#C0DAEE"
+    }
+   ]
+  },
+  "p2-roads_chart": {
+   "categories": [
+    "Autres routes",
+    "Routes régionales",
+    "Routes nationales",
+    "Grands axes"
+   ],
+   "series": [
+    {
+     "values": [
+      0.03972687771570453,
+      0.26281062175785097,
+      0.9317026354015355,
+      0.9325601474809232
+     ],
+     "labels": {
+      "points": {
+       "0": {
+        "delete": true
+       }
+      }
+     }
+    },
+    {
+     "values": [
+      0.9602731222842955,
+      0.737189378242149,
+      0.06829736459846447,
+      0.0674398525190768
+     ]
+    }
+   ]
+  },
+  "p1-gdp_chart": {
+   "categories": [
+    "2021",
+    "2022",
+    "2023",
+    "2024",
+    "2025",
+    "2026",
+    "2027",
+    "2028",
+    "2029",
+    "2030",
+    "2031"
+   ],
+   "series": [
+    {
+     "name": "Ghana,\nBAD, mai 2026",
+     "values": [
+      null,
+      null,
+      null,
+      null,
+      6.0,
+      5.0181,
+      5.4164,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "name": "Ghana,\nFMI, oct. 2026",
+     "values": [
+      5.1,
+      3.8,
+      3.1,
+      5.8,
+      6.0,
+      5.7,
+      5.2,
+      5.0,
+      5.0,
+      5.0,
+      5.0
+     ]
+    },
+    {
+     "name": "Afrique,\nFMI, oct. 2026",
+     "values": [
+      4.1,
+      4.5,
+      3.4,
+      3.5,
+      4.5,
+      4.6,
+      4.5,
+      4.5,
+      4.7,
+      4.6,
+      4.6
+     ]
+    }
+   ],
+   "valUnit": 1
+  },
+  "p1-gdp_structure_treemap": {
+   "nodes": [
+    {
+     "path": [
+      "Agriculture"
+     ],
+     "value": 0.204395,
+     "color": "#173A54"
+    },
+    {
+     "path": [
+      "Extraction"
+     ],
+     "value": 0.113714,
+     "color": "#112C3F"
+    },
+    {
+     "path": [
+      "Industrie"
+     ],
+     "value": 0.112367,
+     "color": "#4190CB"
+    },
+    {
+     "path": [
+      "Énergie, eau"
+     ],
+     "value": 0.022729,
+     "color": "#26587E"
+    },
+    {
+     "path": [
+      "Construction"
+     ],
+     "value": 0.069269,
+     "color": "#326F9F"
+    },
+    {
+     "path": [
+      "Services",
+      "Commerce, hôtels et restaurants"
+     ],
+     "value": 0.190126,
+     "color": "#80B5DC"
+    },
+    {
+     "path": [
+      "Services",
+      "Transports, stockage et télécoms"
+     ],
+     "value": 0.101474,
+     "color": "#80B5DC"
+    },
+    {
+     "path": [
+      "Services",
+      "Finance, assurance, immobilier et services aux entreprises"
+     ],
+     "value": 0.084091,
+     "color": "#80B5DC"
+    },
+    {
+     "path": [
+      "Services",
+      "Adm. publique et sécurité"
+     ],
+     "value": 0.03677,
+     "color": "#80B5DC"
+    },
+    {
+     "path": [
+      "Services",
+      "Éducation"
+     ],
+     "value": 0.033903,
+     "color": "#80B5DC"
+    },
+    {
+     "path": [
+      "Services",
+      "Santé"
+     ],
+     "value": 0.020861,
+     "color": "#80B5DC"
+    },
+    {
+     "path": [
+      "Services",
+      "Arts, spectacles et loisirs"
+     ],
+     "value": 0.010301,
+     "color": "#80B5DC"
+    },
+    {
+     "path": [
+      "Services",
+      "Intermédiation financière"
+     ],
+     "value": 0,
+     "color": "#80B5DC"
+    }
+   ],
+   "empty": false
+  },
+  "p2-food_chart": {
+   "categories": [
+    "Afrique",
+    "Ghana"
+   ],
+   "series": [
+    {
+     "name": "Autres",
+     "values": [
+      null,
+      1049.27
+     ],
+     "color": "#D9D9D980"
+    },
+    {
+     "name": "Plantains",
+     "values": [
+      null,
+      246.17
+     ],
+     "color": "#B3C5CE"
+    },
+    {
+     "name": "Maïs",
+     "values": [
+      null,
+      280.22
+     ],
+     "color": "#C0DAEE"
+    },
+    {
+     "name": "Riz",
+     "values": [
+      null,
+      342.55
+     ],
+     "color": "#80B5DC"
+    },
+    {
+     "name": "Igname",
+     "values": [
+      null,
+      384.15
+     ],
+     "color": "#4190CB"
+    },
+    {
+     "name": "Manioc",
+     "values": [
+      null,
+      822.62
+     ],
+     "color": "#112C3F"
+    },
+    {
+     "name": "",
+     "values": [
+      2556.0
+     ],
+     "color": "#C0DAEE"
+    }
+   ]
+  },
+  "p2-inbound_arrivals_chart": {
+   "categories": [
+    "Nigeria",
+    "États-Unis",
+    "Côte d'Ivoire",
+    "Togo",
+    "Royaume-Uni",
+    "Autres"
+   ],
+   "series": [
+    {
+     "values": [
+      0.2,
+      0.11,
+      0.1,
+      0.05,
+      0.05,
+      0.49
+     ]
+    }
+   ]
+  },
+  "p2-exp_ru_chart": {
+   "categories": [
+    "Bois et ouvrages en bois",
+    "Produits végétaux",
+    "Cacao",
+    "Graines oléagineuses"
+   ],
+   "valNumFmt": "#,##0",
+   "valUnit": 5,
+   "labelNumFmt": "#,##0",
+   "series": [
+    {
+     "values": [
+      0.06,
+      0.12,
+      5.51,
+      16.76
+     ],
+     "name": "2024",
+     "labels": {
+      "points": {
+       "0": {
+        "numFmt": "#,##0.0"
+       },
+       "1": {
+        "numFmt": "#,##0.0"
+       },
+       "2": {
+        "numFmt": "#,##0"
+       },
+       "3": {
+        "numFmt": "#,##0"
+       }
+      }
+     }
+    }
+   ]
+  },
+  "p1-top_com_chart": {
+   "categories": [
+    "Argent",
+    "Aluminium",
+    "Gaz naturel",
+    "Sel",
+    "Pétrole",
+    "Diamants ind.",
+    "Diamants de joaillerie",
+    "Bauxite",
+    "Or",
+    "Manganèse"
+   ],
+   "series": [
+    {
+     "name": "Share in %",
+     "values": [
+      0.000154,
+      0.000478,
+      0.000823,
+      0.000924,
+      0.001497,
+      0.001601,
+      0.004045,
+      0.004092,
+      0.044965,
+      0.077194
+     ],
+     "labels": {
+      "points": {
+       "0": {
+        "delete": true
+       },
+       "1": {
+        "delete": true
+       }
+      }
+     }
+    }
+   ],
+   "valCeiling": 1,
+   "valHeadroom": 0.5,
+   "rankChars": 4,
+   "valNumFmt": "0%",
+   "valUnit": 0.02
+  },
+  "p2-rail_usage_chart": {
+   "categories": [
+    "Ghana"
+   ],
+   "series": [
+    {
+     "name": "fret",
+     "values": [
+      0.033042
+     ],
+     "color": "#112C3F",
+     "labels": {
+      "points": {
+       "0": {
+        "delete": true
+       }
+      }
+     }
+    },
+    {
+     "name": "mixte",
+     "values": [
+      0.966958
+     ],
+     "color": "#C0DAEE"
+    }
+   ]
+  },
+  "p2-rail_status_chart": {
+   "categories": [
+    "Ghana"
+   ],
+   "series": [
+    {
+     "name": "en service",
+     "values": [
+      0.348547
+     ],
+     "color": "#C0DAEE"
+    },
+    {
+     "name": "désaffectée",
+     "values": [
+      0.651453
+     ],
+     "color": "#112C3F"
+    }
+   ]
+  }
+ },
+ "tables": {
+  "p3-pr_1_table": {
+   "name": "Diagnostic et maintenance du corridor ferroviaire Tema–Mpakadan",
+   "values": [
+    "Assurer l'exploitation fiable de la ligne Tema–Mpakadan et la relier au port, à la logistique lacustre et aux chargeurs",
+    "Audit de la voie, des ponts, des locomotives et des wagons ; registre numérique des défauts ; plan de réparation ; stock de pièces critiques ; formation des équipes.",
+    "Proposition d'experts ; nécessite l'accord du ministère des Transports et de l'exploitant de la ligne.",
+    "RZD International / Transmashholding / société spécialisée de diagnostic et de maintenance ; université des transports.",
+    "Ghana Railway Development Authority, Ghana Railway Company, GPHA, un chargeur privé.",
+    "Audit – 3 mois ; mise en œuvre – 9–12 mois ; contrat de service – 3 ans."
+   ],
+   "scale": 0.971,
+   "rowHeights": [
+    33.7,
+    57.7,
+    57.7,
+    44.5,
+    57.7,
+    44.5,
+    44.5
+   ]
+  },
+  "p3-pr_2_table": {
+   "name": "Projet ESCO de réduction des pertes en distribution",
+   "values": [
+    "Réduire les pertes techniques et commerciales de distribution et fiabiliser l'alimentation d'un pôle industriel.",
+    "Diagnostic du réseau, détection des pertes, automatisation et maintenance.",
+    "Proposition d'experts ; peut être rattachée à l'ESRP/Mission 300 et aux exigences du régulateur.",
+    "Fabricant de compteurs/systèmes de contrôle, société de services énergétiques, fournisseur de transformateurs et de stockage.",
+    "ECG ou NEDCo, PURC, Energy Commission, une zone industrielle et un vérificateur indépendant.",
+    "Préparation – 4 mois ; mise en œuvre – 12–18 mois ; extension – 2–4 ans."
+   ],
+   "scale": 0.971,
+   "rowHeights": [
+    37.4,
+    61.5,
+    48.3,
+    48.3,
+    48.3,
+    48.3,
+    48.3
+   ]
+  },
+  "p3-pr_3_table": {
+   "name": "Suivi de l'eau et traçabilité de l'or",
+   "values": [
+    "Réduire la pollution des bassins hydrographiques due à l'exploitation minière illégale et rendre l'origine de l'or plus transparente.",
+    "Système régional : analyse de l'eau et des sols, surveillance par satellite, points de prélèvement mobiles, registre des permis.",
+    "Proposition d'experts ; exige un modèle interministériel.",
+    "Intégrateur de laboratoires, université des mines, fournisseur de technologies environnementales.",
+    "Minerals Commission, EPA Ghana, Water Resources Commission, GoldBod, universités et opérateurs de l'eau.",
+    "Conception – 6 mois ; mise en œuvre – 18 mois ; extension – 3 ans."
+   ],
+   "scale": 0.971,
+   "rowHeights": [
+    33.7,
+    57.7,
+    57.7,
+    44.5,
+    44.5,
+    57.7,
+    44.5
+   ]
+  },
+  "p3-pr_4_table": {
+   "name": "Agro-transformation et chaîne du froid",
+   "values": [
+    "Réduire les importations et les pertes post-récolte en offrant un débouché aux producteurs locaux de soja, de volaille, de légumes ou de poisson.",
+    "Pôle autour d'une filière d'ancrage : réception des matières premières, laboratoire, séchage/refroidissement, transformation, conditionnement, maintenance des équipements et acheteur sous contrat.",
+    "Proposition d'experts dans la logique de Feed Ghana / AgriConnect ; choisir la filière selon le bilan des matières premières.",
+    "Fournisseur d'équipements de transformation et de froid, partenaire agronomique, laboratoire qualité, organisme de financement des exportations.",
+    "MoFA, Farmer Services Centre, une coopérative, un transformateur, et une chaîne de magasins/un hôtel/une école comme acheteurs.",
+    "Préparation – 4–6 mois ; lancement – 12–18 mois ; pleine capacité – 2 ans."
+   ],
+   "scale": 0.971,
+   "rowHeights": [
+    31.8,
+    55.9,
+    55.9,
+    55.9,
+    55.9,
+    42.7,
+    42.7
+   ]
+  },
+  "p3-pr_5_table": {
+   "name": "Centre Russie–Ghana d'ingénierie appliquée",
+   "values": [
+    "Former des techniciens et des ingénieurs pour l'énergie, le ferroviaire, les services miniers et l'agro-transformation.",
+    "Centre conjoint anglophone : modules courts, simulateurs, bancs d'essai réels, certification par l'employeur, stages et sélection pour des études en Russie.",
+    "Proposition d'experts ; peut s'appuyer sur le quota de bourses existant et une université ghanéenne.",
+    "Universités et écoles spécialisées, fabricants d'équipements, Rossotroudnitchestvo, entreprises du secteur.",
+    "KNUST/université technique/TVET Service, ECG/GRDA/société minière/agro-transformateur.",
+    "Préparation – 6 mois ; première promotion – 9–12 mois ; cycle de trois ans."
+   ],
+   "scale": 0.971,
+   "rowHeights": [
+    31.8,
+    42.7,
+    69.1,
+    55.9,
+    55.9,
+    42.7,
+    42.7
+   ]
+  },
+  "p3-pr_6_table": {
+   "name": "Projet pilote en médecine nucléaire et technologies des rayonnements",
+   "values": [
+    "Élargir l'accès au diagnostic et au traitement des cancers et d'autres maladies en s'appuyant sur les installations existantes de la GAEC.",
+    "Programme préparatoire et pilote : audit de la médecine nucléaire, de la radiopharmacie et de la stérilisation au Ghana ; formation, maintenance des équipements et un module clinique prioritaire.",
+    "Proposition d'experts ; il ne s'agit pas d'un projet de centrale nucléaire, et une approbation réglementaire est requise.",
+    "Rosatom/organismes médicaux et radiologiques spécialisés, une université, un fournisseur de diagnostic et de dosimétrie.",
+    "Ministère de la Santé, hôpitaux, universités.",
+    "Audit – 4–6 mois ; mise en œuvre – 18–24 mois ; extension ultérieure selon les résultats."
+   ],
+   "scale": 0.971,
+   "rowHeights": [
+    43.2,
+    51.8,
+    65.0,
+    51.8,
+    51.8,
+    38.6,
+    38.6
+   ]
+  }
+ }
+}

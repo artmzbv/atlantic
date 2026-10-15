@@ -880,14 +880,17 @@ export const exportSlide = async (country, content) => {
   return zip.generateAsync({ type: 'blob', mimeType: MIME, compression: 'DEFLATE' });
 };
 
+// Имя файла слайда на текущем языке: «Кения_слайд.pptx», «Кения_slide_EN.pptx».
+export const slideFileName = (country) => (slideLanguage().lang === 'ru'
+  ? `${country.name}_слайд.pptx`
+  : `${country.name}_slide${langSuffix()}.pptx`);
+
 export const downloadSlide = async (country, content) => {
   const blob = await exportSlide(country, content);
   const url = URL.createObjectURL(blob);
   const link = document.createElement('a');
   link.href = url;
-  link.download = slideLanguage().lang === 'ru'
-    ? `${country.name}_слайд.pptx`
-    : `${country.name}_slide${langSuffix()}.pptx`;
+  link.download = slideFileName(country);
   document.body.appendChild(link);
   link.click();
   document.body.removeChild(link);

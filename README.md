@@ -11,7 +11,9 @@ template_ru.pptx ───────── extract_layout.py ──→ src/dat
 
 data.xlsx ──┬── import_countries.py ──→ src/data/countries/list.json
             └── import_gdp.py ────────→ src/data/countries/КОД.json
+                     (перевод) ───────→ src/data/countries_en|fr/КОД.json
 africa_map_src/*.png ── import_maps.py ──→ public/africa_map/КОД.png
+africa_infra/africa_infra_ru|eng|fr/*.svg ── import_infra.py ──→ public/africa_infra[_en|_fr]/КОД.png
 
 src/data/countries/КОД.json ──┬──→ React: components/Sheet (веб-лист)
   + расчётные привязки        ├──→ кнопка «Скачать PPTX» (src/utils/exportPptx.js)
@@ -106,16 +108,37 @@ npm run build      # статическая сборка в build/
 `<br/>` – перенос строки; `_lang` – язык для проверки орфографии PowerPoint).
 Один файл перевода на язык служит обоим шаблонам – дашборду и слайду.
 
-Контент стран пока русский. На листе другого языка переведено только то, что
-повторяет шаблон (`src/utils/lang.js`): абзац, совпавший с абзацем шаблона
-(кегль из контента сохраняется), и подписи диаграмм, если переводятся все
-видимые подписи графика. Место абзаца, где у всех стран стоит переводимый
-текст («Фактический лидер», «Следующие выборы»), – подпись: она переводится
-всегда. Остальное – данные страны: они переводятся, только если по-другому
-становится весь блок, иначе в списке один пункт был бы на другом языке.
-Значения («52-е», «4,7») всегда русские, кроме подписи года. Раздел `labels`
-словаря – подписи из контента, которых нет в шаблоне («Введено»), их
-переводит только веб.
+Контент стран переводит `scripts/import_gdp.py` (раздел «перевод» в конце
+файла): после импорта он сверяет каждый абзац, подпись диаграммы и строку
+таблицы с памятью переводов `src/data/translations/memory.json` (русский
+текст → `en`, `fr`) и пишет `src/data/countries_en/<ISO>.json` и
+`countries_fr/<ISO>.json` – их берут лист, слайд и выгрузки на ENG/FR.
+Новое и изменённое (изменился текст – изменился ключ) встаёт в очередь
+`src/data/translations/pending.json`: `translate` – без перевода, `check` –
+перевод есть, но не влезает в рамку или не сошлись метки и числа. Очередь
+переводит Claude по просьбе «переведи новое», затем
+
+    python scripts/import_gdp.py --translate
+
+собирает файлы языков заново без импорта таблицы. Пока строки нет в памяти,
+на ENG/FR остаётся русский текст. Перевод можно поправить прямо в
+`memory.json` – правка живёт, пока не изменится русский текст. Если перевод
+выше рамки, а импорт и так подгоняет кегль блока, кегль ужимается до 85%.
+
+Карта блока «Логистика и инфраструктура» у каждого языка своя: исходники SVG –
+`africa_infra/africa_infra_ru`, `africa_infra_eng`, `africa_infra_fr`,
+`import_infra.py` кладёт их в `public/africa_infra`, `public/africa_infra_en`,
+`public/africa_infra_fr` и пишет список готовых в `src/data/infra_maps.json`.
+Страна без карты на языке показывает русскую.
+
+Абзац, который повторяет шаблон, `import_gdp.py` не переводит – его
+переводит веб по словарю шаблона (`src/utils/lang.js`, кегль из контента
+сохраняется). Там же правило для страны, у которой файла языка ещё нет или
+перевод неполный: подписи диаграммы переводятся, только если переводятся все
+видимые подписи графика, а данные блока – только если по-другому становится
+весь блок, иначе в списке один пункт был бы на другом языке. Подписи из
+разделов `charts` и `labels` словаря шаблона `import_gdp.py` берёт в память
+готовыми – одна подпись на листе и в данных переводится одинаково.
 
 Вкладка «Слайд» на другом языке – `slide_1_eng.pptx` / `slide_1_fra.pptx`
 (копия `slide_1.pptx`, собирается тем же `translate_template.py` по тому же
@@ -198,6 +221,8 @@ python scripts/extract_layout.py slide_en
 | Пересобрать французский макет | `python scripts/extract_layout.py sheet_fr` |
 | Обновить справочник стран из data.xlsx | `python scripts/import_countries.py` |
 | Пересчитать данные стран из data.xlsx | `python scripts/import_gdp.py` (`--only MDG,KEN`) |
+| Собрать контент ENG/FR из памяти переводов | `python scripts/import_gdp.py --translate` |
+| Карты инфраструктуры (ru, en, fr) из SVG | `python scripts/import_infra.py` (`--lang en`, коды стран) |
 | Разложить карты стран по ISO-кодам | `python scripts/import_maps.py` |
 | Забрать контент страны из её PPTX | `python scripts/extract_content.py "лист.pptx" SYC "Сейшелы"` |
 | Выгрузить лист страны в PPTX | `python scripts/fill_template.py SYC` |

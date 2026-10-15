@@ -1,20 +1,27 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { downloadSheet } from '../../utils/exportPptx';
 import { downloadSlide } from '../../utils/exportSlide';
+import {
+  allFileName, exportAll, exportableCountries, saveBlob,
+} from '../../utils/exportAll';
 import { useSheet } from '../../contexts/SheetContext';
-import { templateUrl, ui } from '../../utils/lang';
+import { sheetFileName, templateUrl, ui } from '../../utils/lang';
 import './ExportButton.css';
 
 // Выгрузка в PPTX прямо из браузера: шаблон лежит рядом с сайтом,
 // подстановка идёт по тому же контенту, которым нарисован экран. На вкладке
 // «Слайд» выгружается слайд (с выбранными направлениями и рядами), иначе —
 // листы дашборда на языке листа: английский — из template_eng.pptx.
+// «Скачать всё» — то же для всех стран сразу, одним zip (exportAll.js).
 const ExportButton = ({ view = 'sheet' }) => {
   const {
-    country, sheetContent, slideSource, lang, sheetLang,
+    country, countries, sheetContent, slideSource, lang, sheetLang,
   } = useSheet();
   const [isBusy, setIsBusy] = useState(false);
   const [error, setError] = useState('');
+  // ход «Скачать всё»: {done, total}, пока идёт; повторный клик — стоп
+  const [all, setAll] = useState(null);
+  const stopped = useRef(false);
 
   const handleClick = async () => {
     setIsBusy(true);
@@ -36,11 +43,7 @@ const ExportButton = ({ view = 'sheet' }) => {
         hidden: sheetContent.hidden,
         tables: sheetContent.tables,
       };
-      await downloadSheet(
-        sheet,
-        templateUrl(sheetLang),
-        `${country.name}_${ui(sheetLang, 'fileSuffix')}${sheetLang === 'ru' ? '' : `_${sheetLang.toUpperCase()}`}.pptx`
-      );
+      await downloadSheet(sheet, templateUrl(sheetLang), sheetFileName(country, sheetLang));
     } catch (err) {
       setError(`${ui(lang, 'failed')}: ${err.message}`);
     } finally {
@@ -48,10 +51,47 @@ const ExportButton = ({ view = 'sheet' }) => {
     }
   };
 
+  const handleAll = async () => {
+    if (all) {
+      stopped.current = true;
+      return;
+    }
+    stopped.current = false;
+    setError('');
+    setAll({ done: 0, total: exportableCountries(countries).length });
+    try {
+      // язык — тот, которым экран уже нарисован (на нём стоят шаблоны слайда)
+      const result = await exportAll({
+        view,
+        lang: sheetLang,
+        countries,
+        onProgress: (done, total) => setAll({ done, total }),
+        isStopped: () => stopped.current,
+      });
+      if (result) {
+        saveBlob(result.blob, allFileName(view, sheetLang));
+        if (result.failed.length) setError(ui(lang, 'allFailed', { count: result.failed.length }));
+      }
+    } catch (err) {
+      setError(`${ui(lang, 'failed')}: ${err.message}`);
+    } finally {
+      setAll(null);
+    }
+  };
+
   return (
     <div className="export">
       {error && <span className="export__error">{error}</span>}
-      <button className="export__button" type="button" onClick={handleClick} disabled={isBusy}>
+      <button
+        className="export__button export__button_all"
+        type="button"
+        onClick={handleAll}
+        disabled={isBusy}
+        title={all ? ui(lang, 'allStop') : ui(lang, 'allTitle', { format: ui(lang, view).toLowerCase() })}
+      >
+        {all ? ui(lang, 'allBusy', all) : ui(lang, 'downloadAll')}
+      </button>
+      <button className="export__button" type="button" onClick={handleClick} disabled={isBusy || Boolean(all)}>
         {isBusy ? ui(lang, 'busy') : ui(lang, 'download')}
       </button>
     </div>

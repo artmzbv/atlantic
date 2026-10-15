@@ -373,6 +373,26 @@ export const withoutPart = (row, part) => normalize(row.keys.map((key, index) =>
   index === part ? null : key
 )));
 
+const sameKeys = (a, b) => normalize(a).join('|') === normalize(b).join('|');
+
+// Вернуть первоначальный график на место part. initial — состав ряда
+// по умолчанию, каким он был бы без правки при остальных рядах как есть.
+// Место во весь ряд или широкий график по умолчанию возвращают ряд
+// целиком. Ответ — {keys, next}: графики, которые встанут на место, и
+// новый состав ряда (null — правка снимается, ряд снова по умолчанию);
+// null — на месте и так первоначальный график.
+export const restorePart = (row, part, initial) => {
+  const head = chartItem(initial[0]);
+  const place = rowPlaces(row).find((item) => item.part === part);
+  if ((head && head.width === 'full') || !place || place.full) {
+    return sameKeys(row.keys, initial) ? null : { keys: initial.filter(Boolean), next: null };
+  }
+  const key = initial[part] || null;
+  if (!key || key === row.keys[part]) return null;
+  const next = withChoice(row, part, key);
+  return { keys: [key], next: sameKeys(next, initial) ? null : next };
+};
+
 // ---------------------------------------------------------------- отрисовка
 
 const union = (boxes) => {

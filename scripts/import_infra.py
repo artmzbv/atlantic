@@ -1,7 +1,11 @@
 """Карты инфраструктуры стран Африки → статические ресурсы дашборда.
 
-Исходники лежат в папке ``africa_infra`` — SVG, названные по-английски.
-Каждый файл уже снят по своей стране атласом QGIS на холст под рамку блока
+Исходники лежат в папке ``africa_infra``, по папке на язык подписей карты:
+``africa_infra_ru``, ``africa_infra_eng``, ``africa_infra_fr`` — SVG,
+названные по-английски. Русские карты → ``public/africa_infra``, английские
+и французские → ``public/africa_infra_en`` и ``public/africa_infra_fr``;
+список стран, у которых карта на языке есть, — ``src/data/infra_maps.json``
+(по нему веб берёт карту языка, а без неё — русскую). Каждый файл уже снят по своей стране атласом QGIS на холст под рамку блока
 (1263×1346, ≈107×114 мм) — это и есть готовый кадр, включая архипелаги
 вроде Сейшел, где страна — точки в океане. Карта не перекраивается и не
 дополняется полями: PNG — это холст как есть, а под его пропорции
@@ -12,18 +16,29 @@
 Растеризует headless Chrome: он единственный на машине умеет SVG.
 
 Запуск:
-    python scripts/import_infra.py            # все страны
-    python scripts/import_infra.py KEN MDG    # только эти
+    python scripts/import_infra.py                 # все страны, все языки
+    python scripts/import_infra.py KEN MDG         # только эти
+    python scripts/import_infra.py --lang en KEN   # только английские
 """
 import json
 import os
+import re
 import subprocess
 import sys
 import tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SOURCE = os.path.join(ROOT, 'africa_infra')
-OUTPUT = os.path.join(ROOT, 'public', 'africa_infra')
+# язык → (папка исходников, папка PNG); русская карта — обязательная,
+# английской и французской может не быть: тогда на листе русская
+LANGUAGES = {
+    'ru': (os.path.join(ROOT, 'africa_infra', 'africa_infra_ru'),
+           os.path.join(ROOT, 'public', 'africa_infra')),
+    'en': (os.path.join(ROOT, 'africa_infra', 'africa_infra_eng'),
+           os.path.join(ROOT, 'public', 'africa_infra_en')),
+    'fr': (os.path.join(ROOT, 'africa_infra', 'africa_infra_fr'),
+           os.path.join(ROOT, 'public', 'africa_infra_fr')),
+}
+MANIFEST = os.path.join(ROOT, 'src', 'data', 'infra_maps.json')
 COUNTRIES = os.path.join(ROOT, 'src', 'data', 'countries', 'list.json')
 LAYOUT = os.path.join(ROOT, 'src', 'data', 'sheet', 'layout.json')
 
@@ -53,14 +68,14 @@ def chrome_path():
     raise FileNotFoundError('не найден Chrome — им растеризуются SVG')
 
 
-def source_file(country):
+def source_file(country, source):
     candidates = [
         SPECIAL_FILES.get(country['code']),
         f"{country.get('nameImf', '')}.svg",
         f"{country.get('nameWb', '')}.svg",
     ]
     for name in candidates:
-        if name and os.path.isfile(os.path.join(SOURCE, name)):
+        if name and os.path.isfile(os.path.join(source, name)):
             return name
     return None
 
@@ -107,41 +122,74 @@ def page_source(svg_path, width, height):
     )
 
 
+def write_manifest():
+    """Страны, у которых есть карта на языке, — по готовым PNG, а не по
+    прогону: пересборка одной страны не стирает остальные."""
+    manifest = {}
+    for lang, (_, output) in LANGUAGES.items():
+        if lang == 'ru':
+            continue
+        manifest[lang] = sorted(
+            name[:-4] for name in (os.listdir(output) if os.path.isdir(output) else [])
+            if re.fullmatch(r'[A-Z]{3}\.png', name))
+    with open(MANIFEST, 'w', encoding='utf-8') as stream:
+        json.dump({'_comment': ('Карты инфраструктуры на языке (scripts/import_infra.py): коды '
+                                'стран с public/africa_infra_<язык>/<КОД>.png. Нет кода — '
+                                'на листе русская карта.'), **manifest},
+                  stream, ensure_ascii=False, indent=1)
+    return manifest
+
+
 def main():
-    chrome = chrome_path()
+    args = sys.argv[1:]
+    langs = list(LANGUAGES)
+    if '--lang' in args:
+        index = args.index('--lang')
+        langs = [args[index + 1]]
+        del args[index:index + 2]
 
     with open(COUNTRIES, encoding='utf-8') as stream:
         countries = json.load(stream)
 
     # коды стран в аргументах — пересобрать только их
-    only = {code.upper() for code in sys.argv[1:]}
+    only = {code.upper() for code in args}
     if only:
         countries = [item for item in countries if item['code'] in only]
 
-    os.makedirs(OUTPUT, exist_ok=True)
-    done = []
-    missing = []
+    chrome = None
+    missing_ru = []
+    for lang in langs:
+        source, output = LANGUAGES[lang]
+        os.makedirs(output, exist_ok=True)
+        done, missing = [], []
+        for country in countries:
+            filename = source_file(country, source) if os.path.isdir(source) else None
+            if filename is None:
+                missing.append(f"{country['code']} — {country['name']}")
+                continue
 
-    for country in countries:
-        filename = source_file(country)
-        if filename is None:
-            missing.append(f"{country['code']} — {country['name']}")
-            continue
+            chrome = chrome or chrome_path()
+            svg = os.path.join(source, filename)
+            canvas_w, canvas_h = svg_size(svg)
+            height = round(OUTPUT_WIDTH / (canvas_w / canvas_h))
 
-        svg = os.path.join(SOURCE, filename)
-        canvas_w, canvas_h = svg_size(svg)
-        height = round(OUTPUT_WIDTH / (canvas_w / canvas_h))
+            target = os.path.join(output, f"{country['code']}.png")
+            shoot(chrome, page_source(svg, OUTPUT_WIDTH, height),
+                  target, OUTPUT_WIDTH, height)
+            done.append(country['code'])
+            print(f"{lang} {country['code']}: {filename}", flush=True)
 
-        target = os.path.join(OUTPUT, f"{country['code']}.png")
-        shoot(chrome, page_source(svg, OUTPUT_WIDTH, height),
-              target, OUTPUT_WIDTH, height)
-        done.append(country['code'])
-        print(f"{country['code']}: {filename}", flush=True)
+        print(f'{lang}: готово {len(done)} карт → {output}')
+        if missing and lang == 'ru':
+            missing_ru = missing
+        elif missing:
+            print(f'  без своей карты (на листе русская): {len(missing)}')
 
-    print(f'\nготово: {len(done)} карт → {OUTPUT}')
-    if missing:
-        print('нет исходника:')
-        for item in missing:
+    manifest = write_manifest()
+    print('карты языков: ' + ', '.join(f'{lang} — {len(codes)}' for lang, codes in manifest.items()))
+    if missing_ru:
+        print('нет русского исходника:')
+        for item in missing_ru:
             print(' ', item)
         sys.exit(1)
 

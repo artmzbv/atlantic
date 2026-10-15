@@ -13,6 +13,13 @@
   cursor: pointer;
 }
 
+/* «Скачать всё» — вторая по весу: контур вместо заливки */
+.export__button_all {
+  background: transparent;
+  color: var(--color-ink);
+  font-variant-numeric: tabular-nums;
+}
+
 .export__button:disabled {
   opacity: .6;
   cursor: default;

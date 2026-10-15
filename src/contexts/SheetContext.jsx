@@ -1,11 +1,10 @@
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import { COUNTRIES, getCountry } from '../data/countries';
-import bindings from '../data/bindings';
 import ruLayout from '../data/sheet/layout.json';
-import { buildContent } from '../utils/content';
+import { baseContent, translatedCountry } from '../utils/countryContent';
 import { loadEdits, saveEdits, clearEdits } from '../utils/edits';
 import {
-  loadLanguage, localizeContent, readLang, saveLang,
+  loadCountryLanguage, loadLanguage, localizeContent, localizeMaps, readLang, saveLang,
 } from '../utils/lang';
 import { loadSlideLanguage, setSlideLanguage } from '../utils/slideLang';
 import { DEFAULT_COUNTRY } from '../utils/constants/constants';
@@ -73,37 +72,46 @@ export const SheetProvider = ({ children }) => {
 
   const country = useMemo(() => getCountry(code), [code]);
 
-  // правки — последний слой: их видит и лист, и выгрузка PPTX
-  const content = useMemo(() => {
-    const base = buildContent(country, bindings);
-    return {
-      text: { ...base.text, ...edits },
-      charts: base.charts,
-      images: base.images,
-      boxes: base.boxes,
-      hidden: base.hidden,
-      tables: base.tables,
-    };
-  }, [country, edits]);
+  // Данные страны на языке листа (countries_<язык>, перевод import_gdp.py):
+  // пока грузятся или их нет — русские.
+  const [translated, setTranslated] = useState({});
+  const translatedKey = `${lang}/${code}`;
+  useEffect(() => {
+    if (lang === 'ru' || translatedKey in translated) return undefined;
+    let alive = true;
+    loadCountryLanguage(lang, code).then((data) => {
+      if (alive) setTranslated((current) => ({ ...current, [translatedKey]: data }));
+    });
+    return () => { alive = false; };
+  }, [lang, code, translatedKey, translated]);
 
-  // Лист дашборда на выбранном языке: макет и контент, где шаблонные
-  // абзацы английские. Слайд берёт русский content — он пока не переведён.
+  // правки — последний слой: их видит и лист, и выгрузка PPTX
+  // (countryContent.js — то же собирает «Скачать всё» для всех стран)
+  // русский контент — его правит редактор
+  const content = useMemo(() => baseContent(country, edits), [country, edits]);
+
+  // Лист дашборда на выбранном языке: макет и контент, где данные страны
+  // переведены, а шаблонные абзацы перевёл словарь шаблона.
   // макет и словарь языка листа; у русского — null (свой макет, без перевода)
   const localSheet = lang === 'ru' ? null : bundles[lang] || null;
   const sheetLayout = localSheet ? localSheet.layout : ruLayout;
+  const localData = localSheet ? translated[translatedKey] : null;
+  const localContent = useMemo(() => localizeMaps(localData
+    ? baseContent(translatedCountry(country, localData), edits)
+    : content, lang, code), [localData, edits, country, content, lang, code]);
   const sheetContent = useMemo(
     () => (localSheet
-      ? localizeContent(content, country, ruLayout, localSheet, COUNTRIES)
+      ? localizeContent(localContent, country, ruLayout, localSheet, COUNTRIES)
       : content),
-    [content, country, localSheet]
+    [content, localContent, country, localSheet]
   );
   // Слайду английский текст нужен явно, без null («оставить шаблон»):
   // шаблонный текст его фигур — образец другой страны (lang.js, explicit).
   const slideSource = useMemo(
     () => (localSheet
-      ? localizeContent(content, country, ruLayout, localSheet, COUNTRIES, { explicit: true })
+      ? localizeContent(localContent, country, ruLayout, localSheet, COUNTRIES, { explicit: true })
       : content),
-    [content, country, localSheet]
+    [content, localContent, country, localSheet]
   );
   // модули слайда считают раскладку на уровне модуля — язык им ставится
   // до отрисовки слайда и до выгрузки (slideLang.js)

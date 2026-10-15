@@ -1,0 +1,2499 @@
+{
+ "_comment": "Контент страны на языке fr: перевод src/data/countries/LBY.json (scripts/import_gdp.py --translate). Рамки и скрытые блоки — из русского файла.",
+ "code": "LBY",
+ "text": {
+  "p1-TextBox 3588": [
+   [
+    "202",
+    "4",
+    " ",
+    "г."
+   ]
+  ],
+  "p1-TextBox 3671": [
+   [
+    "* Минпродукты - без топливно-энергетических товаров"
+   ]
+  ],
+  "p2-water_comment": [
+   [
+    {
+     "t": "La Libye tire plus de 95 % de son eau de nappes souterraines, en majorité non renouvelables, ce qui rend le modèle actuel d'approvisionnement vulnérable.",
+     "sz": 12.0
+    }
+   ]
+  ],
+  "p2-food_comment": [
+   [
+    {
+     "t": "La récolte céréalière de 2025 a atteint environ 160 000 tonnes, 20 % sous la moyenne. Pour couvrir la demande, le pays doit importer environ 3,2 Mt de céréales.",
+     "sz": 12.0
+    }
+   ]
+  ],
+  "p1-el_losses": [
+   [
+    "20%"
+   ]
+  ],
+  "p1-el_rank": [
+   [
+    "16/54"
+   ]
+  ],
+  "p1-el_firms_rank": [
+   [
+    "—"
+   ]
+  ],
+  "p1-el_losses_rank": [
+   [
+    "40/54"
+   ]
+  ],
+  "p1-el_losses_year": [
+   [
+    "2023 ",
+    "г."
+   ]
+  ],
+  "p2-ind_internet": [
+   [
+    "82%"
+   ]
+  ],
+  "p2-ind_mob": [
+   [
+    "199%"
+   ]
+  ],
+  "p2-broad_mob_conn": [
+   [
+    "94%"
+   ]
+  ],
+  "p2-social_users": [
+   [
+    "90%"
+   ]
+  ],
+  "p2-ind_internet_rank": [
+   [
+    "3/54"
+   ]
+  ],
+  "p2-ind_mob_rank": [
+   [
+    "1/54"
+   ]
+  ],
+  "p2-broad_mob_conn_rank": [
+   [
+    "9/54"
+   ]
+  ],
+  "p2-social_users_rank": [
+   [
+    "1",
+    "/54"
+   ]
+  ],
+  "p2-ind_internet_year": [
+   [
+    "202",
+    "4",
+    " ",
+    "г."
+   ]
+  ],
+  "p2-ind_mob_year": [
+   [
+    "2025 ",
+    "г."
+   ]
+  ],
+  "p2-broad_mob_conn_year": [
+   [
+    "2025 ",
+    "г."
+   ]
+  ],
+  "p2-social_users_year": [
+   [
+    "2025 ",
+    "г."
+   ]
+  ],
+  "p2-price_mob_internet_rank": [
+   [
+    "16",
+    "/54"
+   ]
+  ],
+  "p2-price_mob_internet": [
+   [
+    "0,8"
+   ]
+  ],
+  "p2-price_mob_internet_year": [
+   [
+    "2025 г."
+   ]
+  ],
+  "p2-made_rec_paym": [
+   [
+    "18%"
+   ]
+  ],
+  "p2-made_rec_paym_year": [
+   [
+    "2017",
+    ""
+   ]
+  ],
+  "p2-benchmark_made_rec_paym_value": [
+   [
+    "36%"
+   ]
+  ],
+  "p1-top_1_production_name": [
+   [
+    "P. de terre"
+   ]
+  ],
+  "p1-top_2_production_name": [
+   [
+    "Pastèques"
+   ]
+  ],
+  "p1-top_3_production_name": [
+   [
+    "Tomates"
+   ]
+  ],
+  "p1-top_4_production_name": [
+   [
+    "Oignons"
+   ]
+  ],
+  "p1-agro_others": [
+   [
+    "Остальные"
+   ]
+  ],
+  "p2-airports_title": [
+   [
+    "Le pays compte ",
+    "8 ",
+    "grands aéroports commerciaux, dont 3 internationaux : "
+   ]
+  ],
+  "p2-airports_caption": [
+   [
+    "Топ-3 аэропорта"
+   ]
+  ],
+  "p2-airport_1_card": [
+   [
+    "Tripoli"
+   ],
+   [
+    "Statut : national"
+   ],
+   [
+    "Capacité en sièges** ",
+    "– 577 000",
+    ""
+   ],
+   [
+    ""
+   ]
+  ],
+  "p2-airport_2_card": [
+   [
+    "Tripoli"
+   ],
+   [
+    "Statut : international*"
+   ],
+   [
+    "Capacité en sièges ",
+    "– 412 000",
+    ""
+   ],
+   [
+    ""
+   ]
+  ],
+  "p2-airport_3_card": [
+   [
+    "Benghazi"
+   ],
+   [
+    "Statut : international"
+   ],
+   [
+    "Capacité en sièges ",
+    "– 162 000",
+    ""
+   ],
+   [
+    ""
+   ]
+  ],
+  "p2-ports_title": [
+   [
+    "Le pays compte ",
+    "12 ",
+    "ports en activité"
+   ]
+  ],
+  "p2-ports_caption": [
+   [
+    "Топ-3 порта"
+   ]
+  ],
+  "p2-port_1_card": [
+   [
+    "Misrata",
+    " (895 navires/an)"
+   ],
+   [
+    "Par voie maritime : importations ",
+    "40 %",
+    ", exportations ",
+    "9 %"
+   ],
+   [
+    "Основные проходящие отраслевые группы торговли",
+    ":"
+   ],
+   [
+    {
+     "t": "● ",
+     "sz": 10.67
+    },
+    {
+     "t": "Prod. minéraux ",
+     "sz": 9.33
+    },
+    {
+     "t": "● ",
+     "sz": 10.67
+    },
+    {
+     "t": "Métaux ",
+     "sz": 9.33
+    },
+    {
+     "t": "● ",
+     "sz": 10.67
+    },
+    {
+     "t": "Prod. végétaux ",
+     "sz": 9.33
+    }
+   ]
+  ],
+  "p2-port_2_card": [
+   [
+    "Benghazi",
+    " (509 navires/an)"
+   ],
+   [
+    "Par voie maritime : importations ",
+    "22 %",
+    ", exportations ",
+    "2 %"
+   ],
+   [
+    "Основные проходящие отраслевые группы торговли",
+    ":"
+   ],
+   [
+    {
+     "t": "● ",
+     "sz": 10.67
+    },
+    {
+     "t": "Prod. minéraux ",
+     "sz": 9.33
+    },
+    {
+     "t": "● ",
+     "sz": 10.67
+    },
+    {
+     "t": "Prod. végétaux ",
+     "sz": 9.33
+    },
+    {
+     "t": "● ",
+     "sz": 10.67
+    },
+    {
+     "t": "Prod. chimiques ",
+     "sz": 9.33
+    }
+   ]
+  ],
+  "p2-port_3_card": [
+   [
+    "Tripoli",
+    " (350 navires/an)"
+   ],
+   [
+    "Par voie maritime : importations ",
+    "15 %",
+    ", exportations ",
+    "1 %"
+   ],
+   [
+    "Основные проходящие отраслевые группы торговли",
+    ":"
+   ],
+   [
+    {
+     "t": "● ",
+     "sz": 10.67
+    },
+    {
+     "t": "Prod. minéraux ",
+     "sz": 9.33
+    },
+    {
+     "t": "● ",
+     "sz": 10.67
+    },
+    {
+     "t": "Prod. végétaux ",
+     "sz": 9.33
+    },
+    {
+     "t": "● ",
+     "sz": 10.67
+    },
+    {
+     "t": "Prod. chimiques ",
+     "sz": 9.33
+    }
+   ]
+  ],
+  "p2-school_enrollment_primary": [
+   [
+    "—"
+   ]
+  ],
+  "p2-primary_sub_saharan_africa": [
+   [
+    "—"
+   ]
+  ],
+  "p2-school_enrollment_primary_year": [
+   [
+    ""
+   ]
+  ],
+  "p2-school_enrollment_secondary": [
+   [
+    "—"
+   ]
+  ],
+  "p2-secondary_sub_saharan_africa": [
+   [
+    "—"
+   ]
+  ],
+  "p2-school_enrollment_secondary_year": [
+   [
+    ""
+   ]
+  ],
+  "p2-school_enrollment_tertiary": [
+   [
+    "—"
+   ]
+  ],
+  "p2-tertiary_sub_saharan_africa": [
+   [
+    "—"
+   ]
+  ],
+  "p2-school_enrollment_tertiary_year": [
+   [
+    ""
+   ]
+  ],
+  "p2-tertiary_sub_saharan_africa_caption": [
+   [
+    "moyenne de l'Afrique subsaharienne"
+   ]
+  ],
+  "p2-gov_exp_on_edu_%_gdp": [
+   [
+    "—"
+   ]
+  ],
+  "p2-gov_sub_saharan_africa": [
+   [
+    "—"
+   ]
+  ],
+  "p2-gov_exp_on_edu_%_gdp_year": [
+   [
+    ""
+   ]
+  ],
+  "p2-gov_sub_saharan_africa_caption": [
+   [
+    "moyenne de l'Afrique subsaharienne"
+   ]
+  ],
+  "p2-h_spend_sh_gdp": [
+   [
+    "7,8%"
+   ]
+  ],
+  "p2-h_spend_sh_gdp_rank": [
+   [
+    "11/54"
+   ]
+  ],
+  "p2-h_spend_year": [
+   [
+    "2023 ",
+    "г."
+   ]
+  ],
+  "p2-fert_rate": [
+   [
+    "2,3"
+   ]
+  ],
+  "p2-fert_rate_rank": [
+   [
+    "48/54"
+   ]
+  ],
+  "p2-fert_rate_year": [
+   [
+    "202",
+    "4",
+    " ",
+    "г."
+   ]
+  ],
+  "p2-inf_mort": [
+   [
+    "8"
+   ]
+  ],
+  "p2-inf_mort_year": [
+   [
+    "202",
+    "4",
+    " ",
+    "г."
+   ]
+  ],
+  "p2-basic_sanit": [
+   [
+    "89%"
+   ]
+  ],
+  "p2-basic_sanit_rank": [
+   [
+    "5",
+    "/54"
+   ]
+  ],
+  "p2-basic_sanit_year": [
+   [
+    "2024",
+    ""
+   ]
+  ],
+  "p2-out_pocket_exp": [
+   [
+    "19%"
+   ]
+  ],
+  "p2-out_pocket_exp_rank": [
+   [
+    "42",
+    "/54"
+   ]
+  ],
+  "p2-out_pocket_exp_year": [
+   [
+    "2023 ",
+    "г."
+   ]
+  ],
+  "p2-beds_per_10000": [
+   [
+    "35"
+   ]
+  ],
+  "p2-beds_per_10000_year": [
+   [
+    "2022",
+    ""
+   ]
+  ],
+  "p3-pr_1_title": [
+   [
+    "Projet 1."
+   ]
+  ],
+  "p3-pr_2_title": [
+   [
+    "Projet 2."
+   ]
+  ],
+  "p3-pr_3_title": [
+   [
+    "Projet 3."
+   ]
+  ],
+  "p3-pr_4_title": [
+   [
+    "Projet 4."
+   ]
+  ],
+  "p3-pr_5_title": [
+   [
+    "Projet 5."
+   ]
+  ],
+  "p3-pr_6_title": [
+   [
+    "Projet 6."
+   ]
+  ],
+  "p2-pr_ru_list": [
+   [
+    {
+     "t": "Projets russes en Libye :",
+     "sz": 12.0
+    }
+   ],
+   [
+    {
+     "t": "Via Gazprom EP International, Gazprom ",
+     "u": false,
+     "b": false,
+     "color": "#000000",
+     "sz": 10.67
+    },
+    {
+     "t": "détient",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://libyaherald.com/2021/05/gazprom-resumes-production-in-libya-to-rise-from-43k-to-62k-barrels-per-day",
+     "sz": 10.67
+    },
+    {
+     "t": " 49 % de Wintershall AG, qui produit du pétrole avec la NOC par l'intermédiaire de la coentreprise Sarir Oil Operations sur les blocs 91 et 107 du bassin de Syrte (principal gisement : As Sarah, 43 000 barils par jour en mai 2021). En 2024, l'actif a été exclu de la vente des activités de Wintershall Dea à Harbour Energy.",
+     "u": false,
+     "b": false,
+     "color": "#000000",
+     "sz": 10.67
+    }
+   ],
+   [
+    {
+     "t": "En mai 2023, Tatneft (opérateur, 10,5 %) et la National Oil Corporation ",
+     "u": false,
+     "b": false,
+     "color": "#000000",
+     "sz": 10.67
+    },
+    {
+     "t": "ont annoncé",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://www.nocl-ly.com/announcement-of-oil-discovery-in-the-exploration-well-f1-82-04-in-libya/index.htm",
+     "sz": 10.67
+    },
+    {
+     "t": " une découverte de pétrole par le puits d'exploration F1-82/04 sur le bloc 82-4 du bassin de Ghadamès, avec un débit de 1 870 barils par jour ; en juin 2026, le projet en était encore au stade de l'exploration.",
+     "u": false,
+     "b": false,
+     "color": "#000000",
+     "sz": 10.67
+    }
+   ],
+   [
+    {
+     "t": "À partir d'août 2008, les Chemins de fer russes (RZD) ",
+     "u": false,
+     "b": false,
+     "color": "#000000",
+     "sz": 10.67
+    },
+    {
+     "t": "construisaient",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://libyaherald.com/2023/07/libyan-railroads-and-russian-railways-discuss-activating-stalled-sirte-benghazi-rail-project",
+     "sz": 10.67
+    },
+    {
+     "t": " la ligne Syrte–Benghazi de 554 km (contrat n° 5-2008), projet interrompu en 2011. Sa reprise a été discutée avec Libyan Railroads en juillet 2023 et en juillet 2024, mais en mai 2025 les RZD ont déclaré attendre une normalisation de la situation en Libye.",
+     "u": false,
+     "b": false,
+     "color": "#000000",
+     "sz": 10.67
+    }
+   ],
+   [
+    {
+     "t": "La commission intergouvernementale russo-libyenne ",
+     "u": false,
+     "b": false,
+     "color": "#000000",
+     "sz": 10.67
+    },
+    {
+     "t": "reprend",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://investfuture.ru/articles/rossiya-i-liviya-usilivayut-ekonomicheskoe-sotrudnichestvo-cherez-mezhpravitelstvennuyu-komissiyu-36266246",
+     "sz": 10.67
+    },
+    {
+     "t": " ses travaux : en avril 2026, ses coprésidents, le ministre russe de l'Énergie Sergueï Tsivilev et le ministre libyen des Transports Mohamed al-Shahoubi, sont convenus de créer des groupes de travail et d'échanger un projet de feuille de route sur l'énergie, l'agriculture, les transports et l'éducation.",
+     "u": false,
+     "b": false,
+     "color": "#000000",
+     "sz": 10.67
+    }
+   ],
+   [
+    {
+     "t": "Depuis 2025, le quota de bourses d'État russes pour les citoyens libyens est passé d'environ 20 à 100 places ; en août 2026, les boursiers ",
+     "u": false,
+     "b": false,
+     "color": "#000000",
+     "sz": 10.67
+    },
+    {
+     "t": "recevaient",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://ria.ru/20260816/livija-2111200401.html",
+     "sz": 10.67
+    },
+    {
+     "t": " leurs invitations et visas pour étudier dans les universités russes en licence, master et doctorat.",
+     "u": false,
+     "b": false,
+     "color": "#000000",
+     "sz": 10.67
+    }
+   ],
+   [
+    {
+     "t": "La Libye figure parmi les cinq premiers acheteurs africains de produits agricoles russes : selon le centre Agroexport, au premier semestre 2026, la Russie a livré à l'Afrique plus de 11 Mt de produits agricoles, dont 10,2 Mt de blé.",
+     "u": false,
+     "b": false,
+     "color": "#000000",
+     "sz": 10.67
+    }
+   ]
+  ],
+  "p1-inv_pr_list": [
+   [
+    {
+     "t": "Mellitah Oil & Gas développe au large de la Libye le projet de valorisation du gaz du gisement Bouri, d'un coût de 1,565 Md USD, sous contrat avec Saipem (Italie). En mai 2026, il était achevé à plus de 69 % ; le système est conçu pour environ 125 millions de pieds cubes de gaz par jour et comprend des conduites sous-marines de 8 et 20 km. La mise en service est prévue en septembre 2026.",
+     "u": false,
+     "color": "#000000",
+     "sz": 7.92
+    }
+   ],
+   [
+    {
+     "t": "En 2026, Mabrouk Oil Operations a remis en service le gisement pétrolier de Mabrouk après plus de dix ans d'arrêt. Après réparations et installation d'une nouvelle unité de production anticipée, il atteint environ 30 000 barils par jour ; l'entreprise prévoit de porter la capacité à 40 000 barils. En juin, la production cumulée depuis la relance atteignait environ 2,5 millions de barils.",
+     "u": false,
+     "color": "#000000",
+     "sz": 7.92
+    }
+   ],
+   [
+    {
+     "t": "En 2026, la National Oil Corporation libyenne a poursuivi la construction d'un ensemble de puits et d'un gazoduc principal sur le gisement Rashad. Le gaz alimentera l'usine de traitement d'Istiqlal pour la production d'électricité et l'industrie ; en mai, la NOC indiquait que le projet devait entrer en service d'ici quelques mois et réduire l'usage des combustibles liquides.",
+     "u": false,
+     "color": "#000000",
+     "sz": 7.92
+    }
+   ],
+   [
+    ""
+   ]
+  ],
+  "p1-el_text": [
+   [
+    {
+     "t": "Le système électrique libyen ",
+     "sz": 10.81
+    },
+    {
+     "t": "a souffert",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://africa-energy-portal.org/aep/country/libya",
+     "sz": 10.81
+    },
+    {
+     "t": " d'années de conflit : l'accès à l'électricité est tombé à 73,2 % et les zones reculées dépendent souvent de groupes électrogènes diesel. Le secteur est entièrement contrôlé par une entreprise publique, et le carburant comme l'électricité sont fortement subventionnés – jusqu'à 86–91 %, ce qui fragilise sa viabilité financière. Le développement des renouvelables est freiné par des risques commerciaux élevés, l'absence d'un cadre réglementaire complet et les faiblesses du réseau lui-même.",
+     "sz": 10.81
+    }
+   ]
+  ],
+  "p1-pol_text": [
+   [
+    {
+     "t": "Фактический лидер",
+     "sz": 10.67
+    }
+   ],
+   [
+    {
+     "t": "Premier ministre Abdelhamid Dbeibah – chef du GUN",
+     "sz": 10.67
+    }
+   ],
+   [
+    {
+     "t": "En fonction depuis le 15.03.2021 (5 ans)",
+     "sz": 10.67
+    }
+   ],
+   [
+    {
+     "t": "Arrivé au pouvoir par nomination dans le cadre du processus de l'ONU",
+     "sz": 10.67
+    }
+   ],
+   [],
+   [
+    {
+     "t": "Prochaines élections",
+     "sz": 10.67
+    }
+   ],
+   [
+    {
+     "t": "non fixées (envisagées pour fin 2026–2027)",
+     "sz": 10.67
+    }
+   ],
+   [
+    {
+     "t": "",
+     "sz": 10.67
+    }
+   ]
+  ],
+  "p1-pol_territory": [
+   [
+    "66%"
+   ],
+   [
+    "территорий под эффективным контролем государства*"
+   ]
+  ],
+  "p1-import_total": [
+   [
+    "4416"
+   ],
+   [
+    "3402"
+   ],
+   [
+    "2059"
+   ],
+   [
+    "1664"
+   ],
+   [
+    "1075"
+   ],
+   [
+    "981"
+   ],
+   [
+    "483"
+   ],
+   [
+    "347"
+   ],
+   [
+    "346"
+   ],
+   [
+    "892"
+   ]
+  ],
+  "p1-export_total": [
+   [
+    "27647"
+   ],
+   [
+    "1497"
+   ],
+   [
+    "47"
+   ],
+   [
+    "30"
+   ],
+   [
+    "26"
+   ],
+   [
+    "14"
+   ],
+   [
+    "5"
+   ],
+   [
+    "4"
+   ],
+   [
+    "3"
+   ],
+   [
+    "13"
+   ]
+  ],
+  "p2-roads_km_1": [
+   [
+    "13 746"
+   ]
+  ],
+  "p2-roads_km_2": [
+   [
+    "5 402"
+   ]
+  ],
+  "p2-roads_km_3": [
+   [
+    "6 048"
+   ]
+  ],
+  "p2-roads_km_4": [
+   [
+    "1 922"
+   ]
+  ],
+  "p1-pol_note": [
+   [
+    "*Территория, где государство ",
+    "сохраняет",
+    " верховную власть и способно подавить конкурирующие центры контроля"
+   ]
+  ],
+  "p1-debt_note": [
+   [
+    "Прим: Кредиты от международных организаций, как правило, низкорисковые и предоставляются по льготным ставкам"
+   ]
+  ],
+  "p1-investors_info": [
+   [
+    "Principaux investisseurs en 2024, part en %"
+   ]
+  ],
+  "p1-agro_info": [
+   [
+    "4 principales cultures, 2023",
+    ",",
+    " kt"
+   ]
+  ],
+  "p1-debt_source": [
+   [
+    "Source : FMI"
+   ]
+  ],
+  "p1-res_comment": [
+   [
+    ""
+   ]
+  ],
+  "p1-res_star": [
+   [
+    ""
+   ]
+  ],
+  "p2-tr_ru_source": [
+   [
+    "Source : ",
+    "UN Comtrade, ",
+    "données",
+    " de la Libye"
+   ]
+  ],
+  "p2-TextBox 48": [
+   [
+    "млн чел."
+   ]
+  ],
+  "p2-tour_dir_gdp": [
+   [
+    "1,2%"
+   ]
+  ],
+  "p2-TextBox 15": [
+   [
+    "3%"
+   ]
+  ],
+  "p2-TextBox 10": [
+   [
+    "202",
+    "5",
+    " ",
+    "г."
+   ]
+  ],
+  "p2-TextBox 16": [
+   [
+    "среднее по Африке "
+   ]
+  ],
+  "p2-tour_dir_empl": [
+   [
+    "0,6%"
+   ]
+  ],
+  "p2-TextBox 18": [
+   [
+    "2,1%"
+   ]
+  ],
+  "p2-TextBox 34": [
+   [
+    "202",
+    "5",
+    " ",
+    "г."
+   ]
+  ],
+  "p2-TextBox 38": [
+   [
+    "Прямой вклад туризма в занятость, % общей занятости"
+   ]
+  ],
+  "p2-TextBox 20": [
+   [
+    "среднее по Африке "
+   ]
+  ],
+  "p2-rail_km": [
+   [
+    ""
+   ],
+   [
+    ""
+   ]
+  ],
+  "p2-rail_km_rank": [
+   [
+    ""
+   ]
+  ],
+  "p2-TextBox 3630": [
+   [
+    ""
+   ]
+  ],
+  "p2-mode_IPS_ru": [
+   [
+    {
+     "t": "Bancaire",
+     "sz": 10.67
+    }
+   ]
+  ],
+  "p2-status_id": [
+   [
+    {
+     "t": "Prévu/pilote",
+     "sz": 10.67
+    }
+   ],
+   [
+    ""
+   ]
+  ],
+  "p2-status_dpi": [
+   [
+    {
+     "t": "Prévu/pilote",
+     "sz": 10.67
+    }
+   ]
+  ],
+  "p2-status_dpi_year": [
+   [
+    "en 2024"
+   ]
+  ],
+  "p2-datacenters": [
+   [
+    "6"
+   ]
+  ],
+  "p2-mode_IPS_ru_year": [
+   [
+    "2026 г."
+   ]
+  ],
+  "p2-status_id_year": [
+   [
+    "en 2024"
+   ]
+  ],
+  "p2-median_speed_fixed_internet_ookla": [
+   [
+    "11"
+   ]
+  ],
+  "p2-edu_source": [
+   [
+    "Source : Banque mondiale"
+   ]
+  ],
+  "p1-gdp_str_year": [
+   [
+    "Structure du PIB (valeur ajoutée), 2022"
+   ]
+  ],
+  "p1-gdp_str_source": [
+   [
+    "Источник: Африканский банк развития"
+   ]
+  ],
+  "p1-gdp_ppp": [
+   [
+    "123"
+   ]
+  ],
+  "p1-gdp_n": [
+   [
+    "48,1"
+   ]
+  ],
+  "p1-pop": [
+   [
+    "7,5"
+   ]
+  ],
+  "p1-sur": [
+   [
+    "1760"
+   ]
+  ],
+  "p1-gdp_pc_ppp": [
+   [
+    "16",
+    ",",
+    "5"
+   ]
+  ],
+  "p1-fert": [
+   [
+    "2,3"
+   ]
+  ],
+  "p1-res": [
+   [
+    "31,6"
+   ]
+  ],
+  "p1-tr_b": [
+   [
+    "6%"
+   ]
+  ],
+  "p1-gdp_ppp_rank": [
+   [
+    "16",
+    "/54"
+   ]
+  ],
+  "p1-gdp_n_rank": [
+   [
+    "18/54"
+   ]
+  ],
+  "p1-pop_rank": [
+   [
+    "35/54"
+   ]
+  ],
+  "p1-fert_rank": [
+   [
+    "48/54"
+   ]
+  ],
+  "p1-sur_rank": [
+   [
+    "4/54"
+   ]
+  ],
+  "p1-gdp_pc_ppp_rank": [
+   [
+    "7/54"
+   ]
+  ],
+  "p1-sov_r": [
+   [
+    "aucune"
+   ]
+  ],
+  "p1-sov_sour": [
+   [
+    ""
+   ]
+  ],
+  "p1-res_year": [
+   [
+    "2023",
+    ""
+   ]
+  ],
+  "p1-tr_b_year": [
+   [
+    "202",
+    "5",
+    " ",
+    "г."
+   ]
+  ],
+  "p1-sources_explanation": [
+   [
+    "X/54 – ",
+    "рейтинг среди стран Африки (без Западной Сахары)"
+   ]
+  ],
+  "p1-el_access": [
+   [
+    "77%"
+   ]
+  ],
+  "p1-el_firms": [
+   [
+    "—"
+   ]
+  ],
+  "p1-el_firms_year": [
+   [
+    ""
+   ]
+  ],
+  "p2-TextBox 3598": [
+   [
+    ""
+   ]
+  ],
+  "p2-TextBox 3626": [
+   [
+    ""
+   ]
+  ],
+  "p1-generation_title": [
+   [
+    "Principales sources d'énergie – gaz et produits pétroliers"
+   ]
+  ],
+  "p1-gdp_note": [
+   [
+    {
+     "t": "Croissance annuelle moyenne de -12,7 % sur 2021–2025.",
+     "sz": 12.0
+    }
+   ],
+   [
+    {
+     "t": "En 2025, l'économie ",
+     "sz": 12.0
+    },
+    {
+     "t": "a progressé",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://www.afdb.org/en/countries/north-africa/libya/libya-economic-outlook",
+     "sz": 12.0
+    },
+    {
+     "t": " de 12,4 % après un recul de 0,4 % en 2024. Le principal moteur a été la reprise de la production pétrolière, à environ 1,3 million de barils par jour.",
+     "sz": 12.0
+    }
+   ],
+   [
+    {
+     "t": "La BAD prévoit 6,5 % en 2026 et 4,3 % en 2027, si la sécurité et les niveaux actuels de production pétrolière se maintiennent.",
+     "sz": 12.0
+    }
+   ]
+  ],
+  "p1-debt_caption": [
+   [
+    "Dette extérieure en 2024 – n.d."
+   ],
+   [
+    "",
+    ""
+   ]
+  ],
+  "p1-import_info": [
+   [
+    "Importations, 2019"
+   ]
+  ],
+  "p1-export_title": [
+   [
+    "Exportations, 2019"
+   ]
+  ],
+  "p1-import_subtitle": [
+   [
+    {
+     "t": "Principal groupe d'importation – machines et équipements",
+     "sz": 13.33
+    }
+   ]
+  ],
+  "p1-TextBox 3613": [
+   [
+    {
+     "t": "Principal groupe d'exportation – produits pétroliers et gaz naturel",
+     "sz": 13.33
+    }
+   ]
+  ],
+  "p1-investors_title": [
+   [
+    "Principaux investisseurs – Pays-Bas et Espagne"
+   ]
+  ],
+  "p2-tourism_note": [
+   [
+    "Прим: Въездные туристические прибытия включают отдых, посещение родственников, шопинг и деловые поездки, но исключают трудовую миграцию."
+   ],
+   [
+    "Источник:",
+    " World Travel & Tourism Council "
+   ]
+  ],
+  "p2-rails_alt_lybia_text": [
+   [
+    "В Ливии нет действующей железной дороги. Проект национальной ж/д сети ",
+    "предусматривает",
+    " 3 170 км линий: 2 178 км по побережью от границы с Тунисом до Египта и 992 км ответвлений на юг. В 2011 г. два крупных ж/д проекта были остановлены из-за войны."
+   ],
+   [
+    "Прибрежная ж/д Сирт и Бенгази (554 км)"
+   ],
+   [
+    "В 2008 г. РЖД ",
+    "получили",
+    " контракт на строительство колеи между Сиртом и Бенгази на 3,5 млрд долл. США. "
+   ],
+   [
+    "В июле 2024 г. власти Ливии и посол России ",
+    "обсуждали",
+    " реактивацию контракта и необходимость в дорожной карте. "
+   ],
+   [
+    "Прибрежные и южная ж/д линии Триполи–Рас-Адждир (170 км), Триполи–Сирт (472 км) и Аль-Хиша–Сабха (800–810 км)"
+   ],
+   [
+    "Дочка китайской ",
+    "CRCC",
+    " в 2008-2009 гг. ",
+    "получила",
+    " контракты на строительство участков стоимостью 4,2 млрд долл. США."
+   ],
+   [
+    "К 2011 г. было выполнено 16% стоимости контрактов. "
+   ],
+   [
+    "В 2025 г. стороны ",
+    "подписали",
+    " меморандум о возобновлении проектов. "
+   ],
+   [
+    "В августе 2026 г. власти ",
+    "подписали",
+    " соглашение с ",
+    "Hitachi ",
+    "о начале работ по сигнализации, связи и энергоснабжению на двух участках."
+   ]
+  ],
+  "p2-rails_alt_lybia_title": [
+   [
+    "Железные дороги"
+   ]
+  ],
+  "p1-poll_fuels_hh": [
+   [
+    "5%"
+   ]
+  ],
+  "p1-poll_fuels_hh_year": [
+   [
+    "Готовят на загрязняющем топливе*, ",
+    "% домохозяйств"
+   ]
+  ],
+  "p1-poll_fuels_hh_rank": [
+   [
+    "48",
+    "/54"
+   ]
+  ],
+  "p1-poll_fuels_hh_year#2": [
+   [
+    "2023 ",
+    "г."
+   ]
+  ],
+  "p1-poll_fuels_hh_comment": [
+   [
+    "*дрова, уголь, навоз, раст. отходы, керосин"
+   ]
+  ],
+  "p2-inbound_arrivals_title": [
+   [
+    "Principaux marchés émetteurs : l'Italie et la France"
+   ]
+  ],
+  "p2-total_visitors_mln": [
+   [
+    "Всего"
+   ],
+   [
+    "71"
+   ],
+   [
+    "тыс. чел."
+   ]
+  ],
+  "p2-water_caption": [
+   [
+    "Доступ к улучшенным источникам воды (менее 30 мин. на поход туда-обратно), доля населения, 2024 г."
+   ]
+  ],
+  "p2-water_title": [
+   [
+    "Accès à l'eau – élevé"
+   ]
+  ],
+  "p2-imp_ru_title": [
+   [
+    "Exportations russes, M USD, 2019 "
+   ]
+  ],
+  "p2-exp_ru_title": [
+   [
+    "Importations russes, milliers USD, 2019 "
+   ]
+  ],
+  "p2-food_africa_total": [
+   [
+    "2556 ккал "
+   ]
+  ],
+  "p2-food_country_total": [
+   [
+    "2 867 kcal "
+   ]
+  ],
+  "p2-food_title": [
+   [
+    {
+     "t": "Principal aliment de base – blé",
+     "sz": 10.83
+    }
+   ]
+  ],
+  "p2-food_info": [
+   [
+    "Источники пищевой энергии, "
+   ],
+   [
+    "ккал на душу населения в день, 2023 г."
+   ]
+  ],
+  "p1-title": [
+   [
+    {
+     "t": "LIBYE : ",
+     "sz": 26.0
+    },
+    {
+     "t": "ÉCONOMIE PÉTRODÉPENDANTE DOMINÉE PAR LE SECTEUR PUBLIC",
+     "sz": 26.0
+    }
+   ]
+  ],
+  "p1-description": [
+   [
+    {
+     "t": "Le pétrole détermine les exportations, les recettes budgétaires et la croissance de la Libye, si bien que toute interruption de la production se répercute aussitôt sur l'ensemble de l'économie. Le secteur public domine l'emploi et les dépenses, tandis que le secteur privé ne fournit qu'une faible part des emplois. La fragmentation politique et institutionnelle, la faiblesse des infrastructures et des années de sous-investissement dans le capital fixe freinent l'essor de filières non pétrolières durables.",
+     "sz": 13.0
+    }
+   ]
+  ],
+  "p1-top_com_1_rank": [
+   [
+    "17e"
+   ]
+  ],
+  "p1-top_com_2_rank": [
+   [
+    "37e"
+   ]
+  ],
+  "p1-top_com_3_rank": [
+   [
+    "39e"
+   ]
+  ],
+  "p1-top_com_4_rank": [
+   [
+    "44e"
+   ]
+  ],
+  "p1-top_com_5_rank": [
+   [
+    "75e"
+   ]
+  ],
+  "p1-top_com_6_rank": [
+   [
+    ""
+   ]
+  ],
+  "p1-top_com_7_rank": [
+   [
+    ""
+   ]
+  ],
+  "p1-top_com_8_rank": [
+   [
+    ""
+   ]
+  ],
+  "p1-top_com_9_rank": [
+   [
+    ""
+   ]
+  ],
+  "p1-top_com_10_rank": [
+   [
+    ""
+   ]
+  ],
+  "p1-top_com_info": [
+   [
+    "Доля мировой добычи, 2024 г."
+   ]
+  ]
+ },
+ "charts": {
+  "p1-agro_chart": {
+   "categories": [
+    "Ressources",
+    "Utilisations",
+    "Ressources",
+    "Utilisations",
+    "Ressources",
+    "Utilisations",
+    "Ressources",
+    "Utilisations",
+    "Ressources",
+    "Utilisations"
+   ],
+   "labelNumFmt": "0",
+   "series": [
+    {
+     "values": [
+      null,
+      1260.35,
+      null,
+      192.64,
+      null,
+      140.94,
+      null,
+      233.27,
+      null,
+      387.64
+     ],
+     "labels": {
+      "points": {
+       "5": {
+        "delete": true
+       }
+      }
+     },
+     "name": "Consommation, etc.",
+     "color": "#112C3F"
+    },
+    {
+     "values": [
+      null,
+      802.26,
+      null,
+      null,
+      null,
+      88.92,
+      null,
+      null,
+      null,
+      null
+     ],
+     "labels": {
+      "points": {
+       "5": {
+        "delete": true
+       }
+      }
+     },
+     "name": "Transformation ",
+     "color": "#4190CB"
+    },
+    {
+     "values": [
+      null,
+      7.14,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      0.21
+     ],
+     "labels": {
+      "points": {
+       "1": {
+        "delete": true
+       },
+       "9": {
+        "delete": true
+       }
+      }
+     },
+     "name": "Exportations",
+     "color": "#C0DAEE"
+    },
+    {
+     "values": [
+      1153.87,
+      null,
+      188.84,
+      null,
+      226.62,
+      null,
+      232.45,
+      null,
+      370.36,
+      null
+     ],
+     "name": "Production",
+     "color": "#808080"
+    },
+    {
+     "values": [
+      null,
+      402.57,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "name": "Variation des stocks",
+     "color": "#BFBFBF"
+    },
+    {
+     "values": [
+      1318.45,
+      null,
+      3.8,
+      null,
+      3.24,
+      null,
+      0.82,
+      null,
+      17.49,
+      null
+     ],
+     "labels": {
+      "points": {
+       "2": {
+        "delete": true
+       },
+       "4": {
+        "delete": true
+       },
+       "6": {
+        "delete": true
+       },
+       "8": {
+        "delete": true
+       }
+      }
+     },
+     "name": "Importations",
+     "color": "#D9D9D9"
+    }
+   ],
+   "valUnit": 500,
+   "valMax": 3000
+  },
+  "p1-debt_treemap": {
+   "nodes": [
+    {
+     "path": [
+      "Créanciers multilatéraux",
+      "Créanciers multilatéraux"
+     ],
+     "value": 0.0,
+     "color": "#80B5DC"
+    },
+    {
+     "path": [
+      "Obligations",
+      "Obligations"
+     ],
+     "value": 0.0,
+     "color": "#C0DAEE"
+    },
+    {
+     "path": [
+      "Créanciers\nbilatéraux",
+      "Autres"
+     ],
+     "value": 0.0,
+     "color": "#112C3F"
+    }
+   ],
+   "empty": true
+  },
+  "p1-import_chart": {
+   "categories": [
+    "Autres",
+    "Produits minéraux*",
+    "Bois",
+    "Matériaux BTP",
+    "Textiles",
+    "Métaux",
+    "Produits chimiques",
+    "Produits pétroliers, gaz",
+    "Produits végétaux",
+    "Machines et équip."
+   ],
+   "series": [
+    {
+     "name": "Italie",
+     "values": [
+      0.046,
+      0.007999,
+      0.0978,
+      0.0334,
+      0.0143,
+      0.0498,
+      0.0535,
+      0.30373,
+      0.050795,
+      0.077608
+     ],
+     "color": "#173A54"
+    },
+    {
+     "name": "Chine",
+     "values": [
+      0.4028,
+      0.0006,
+      0.1585,
+      0.3576,
+      0.4993,
+      0.2351,
+      0.1536,
+      0.0,
+      0.018198,
+      0.182618
+     ],
+     "color": "#4190CB"
+    },
+    {
+     "name": "Espagne",
+     "values": [
+      0.0062,
+      0.0044,
+      0.0166,
+      0.084,
+      0.0031,
+      0.0132,
+      0.0248,
+      0.027403,
+      0.076492,
+      0.009001
+     ],
+     "color": "#80B5DC"
+    },
+    {
+     "name": "EAU",
+     "values": [
+      0.0145,
+      0.0003,
+      0.0408,
+      0.004,
+      0.0209,
+      0.0407,
+      0.0434,
+      0.005101,
+      0.107089,
+      0.184418
+     ],
+     "color": "#C0DAEE"
+    },
+    {
+     "name": "Turquie",
+     "values": [
+      0.3137,
+      0.015598,
+      0.1826,
+      0.1009,
+      0.3771,
+      0.407,
+      0.1542,
+      0.011401,
+      0.09529,
+      0.058906
+     ],
+     "color": "#C0DAEECC"
+    },
+    {
+     "name": "Autres",
+     "values": [
+      0.2168,
+      0.971103,
+      0.5037,
+      0.4201,
+      0.0853,
+      0.2542,
+      0.5705,
+      0.652365,
+      0.652135,
+      0.487449
+     ],
+     "color": "#D9D9D9B8"
+    }
+   ]
+  },
+  "p1-export_chart": {
+   "categories": [
+    "Autres",
+    "Textiles",
+    "Cuirs et pelleteries",
+    "Bois",
+    "Produits minéraux*",
+    "Machines et équip.",
+    "Produits végétaux",
+    "Produits chimiques",
+    "Métaux",
+    "Produits pétroliers, gaz"
+   ],
+   "series": [
+    {
+     "name": "Italie",
+     "values": [
+      0.0006,
+      0.0,
+      0.3056,
+      0.0018,
+      0.0,
+      0.0208,
+      0.0,
+      0.059006,
+      0.015398,
+      0.351
+     ],
+     "color": "#173A54"
+    },
+    {
+     "name": "Chine",
+     "values": [
+      0.0013,
+      0.0,
+      0.0,
+      0.0,
+      0.0036,
+      0.0001,
+      0.0001,
+      0.0,
+      0.0,
+      0.2379
+     ],
+     "color": "#4190CB"
+    },
+    {
+     "name": "Espagne",
+     "values": [
+      0.0004,
+      0.010199,
+      0.0,
+      0.006699,
+      0.0,
+      0.0072,
+      0.0,
+      0.050605,
+      0.0048,
+      0.123
+     ],
+     "color": "#80B5DC"
+    },
+    {
+     "name": "EAU",
+     "values": [
+      0.0006,
+      0.010099,
+      0.0,
+      0.0,
+      0.0,
+      0.0003,
+      0.011,
+      0.0,
+      0.649035,
+      0.0086
+     ],
+     "color": "#C0DAEE"
+    },
+    {
+     "name": "Autres",
+     "values": [
+      0.9971,
+      0.979702,
+      0.6944,
+      0.991501,
+      0.9964,
+      0.9716,
+      0.9889,
+      0.890389,
+      0.330767,
+      0.2795
+     ],
+     "color": "#D9D9D9B8"
+    }
+   ]
+  },
+  "p1-investors_chart": {
+   "categories": [
+    "Pays-Bas",
+    "Espagne",
+    "Italie",
+    "Corée du Sud",
+    "France"
+   ],
+   "series": [
+    {
+     "values": [
+      0.855072,
+      0.046113,
+      0.038512,
+      0.033813,
+      0.02649
+     ]
+    }
+   ]
+  },
+  "p2-water_chart": {
+   "categories": [
+    "Afrique\nsubsah.",
+    "Monde",
+    "Libye"
+   ],
+   "series": [
+    {
+     "values": [
+      0.675358,
+      0.914529,
+      0.963545
+     ],
+     "points": {
+      "0": "#4190CB99",
+      "1": "#4190CB99",
+      "2": "#4190CB"
+     }
+    }
+   ]
+  },
+  "p2-pop_chart": {
+   "categories": [
+    "2000",
+    "2025",
+    "2050"
+   ],
+   "labelNumFmt": "#,##0,",
+   "series": [
+    {
+     "name": "Moins de 15 ans",
+     "values": [
+      1695.0,
+      2002.41,
+      1816.95
+     ],
+     "labels": {
+      "points": {
+       "0": {
+        "numFmt": "#,##0,"
+       },
+       "1": {
+        "numFmt": "#,##0,"
+       },
+       "2": {
+        "numFmt": "#,##0,"
+       }
+      }
+     }
+    },
+    {
+     "name": "15–59 ans",
+     "values": [
+      3306.34,
+      4824.14,
+      5496.77
+     ],
+     "labels": {
+      "points": {
+       "0": {
+        "numFmt": "#,##0,"
+       },
+       "1": {
+        "numFmt": "#,##0,"
+       },
+       "2": {
+        "numFmt": "#,##0,"
+       }
+      }
+     }
+    },
+    {
+     "name": "60 ans et plus",
+     "values": [
+      303.68,
+      632.0,
+      1946.89
+     ],
+     "labels": {
+      "points": {
+       "0": {
+        "numFmt": "#,##0.0,"
+       },
+       "1": {
+        "numFmt": "#,##0.0,"
+       },
+       "2": {
+        "numFmt": "#,##0,"
+       }
+      }
+     }
+    },
+    {
+     "name": "Âge médian, ans (axe de droite)",
+     "values": [
+      21.64,
+      27.72,
+      36.26
+     ]
+    }
+   ],
+   "valUnit": 2000
+  },
+  "p2-imp_ru_chart": {
+   "categories": [
+    "Autres",
+    "Matériaux BTP",
+    "Métaux",
+    "Machines et équip.",
+    "Produits végétaux",
+    "Produits chimiques",
+    "Bois et ouvrages en bois",
+    "Combustibles, énergie",
+    "Métaux ferreux",
+    "Céréales"
+   ],
+   "valNumFmt": "#,##0",
+   "valUnit": 20,
+   "labelNumFmt": "#,##0",
+   "series": [
+    {
+     "values": [
+      0.01,
+      0.14,
+      0.19,
+      1.59,
+      3.71,
+      8.04,
+      13.0,
+      13.4,
+      20.78,
+      96.45
+     ],
+     "name": "2019",
+     "labels": {
+      "points": {
+       "0": {
+        "numFmt": "#,##0.00"
+       },
+       "1": {
+        "numFmt": "#,##0.0"
+       },
+       "2": {
+        "numFmt": "#,##0.0"
+       },
+       "3": {
+        "numFmt": "#,##0.0"
+       },
+       "4": {
+        "numFmt": "#,##0"
+       },
+       "5": {
+        "numFmt": "#,##0"
+       },
+       "6": {
+        "numFmt": "#,##0"
+       },
+       "7": {
+        "numFmt": "#,##0"
+       },
+       "8": {
+        "numFmt": "#,##0"
+       },
+       "9": {
+        "numFmt": "#,##0"
+       }
+      }
+     }
+    }
+   ]
+  },
+  "p1-generation_chart": {
+   "categories": [
+    "Libye"
+   ],
+   "series": [
+    {
+     "name": "Gaz",
+     "values": [
+      0.7453
+     ],
+     "color": "#0C1D2A"
+    },
+    {
+     "name": "Produits pétroliers et autres combustibles fossiles",
+     "values": [
+      0.25441
+     ],
+     "color": "#4190CB"
+    },
+    {
+     "name": "Énergie solaire",
+     "values": [
+      0.00029
+     ],
+     "color": "#C0DAEE",
+     "labels": {
+      "points": {
+       "0": {
+        "delete": true
+       }
+      }
+     }
+    }
+   ]
+  },
+  "p2-roads_chart": {
+   "categories": [
+    "Autres routes",
+    "Routes régionales",
+    "Routes nationales",
+    "Grands axes"
+   ],
+   "series": [
+    {
+     "values": [
+      0.05349151836819648,
+      0.5245795922416787,
+      0.9807660267683593,
+      0.9929217316659756
+     ],
+     "labels": {
+      "points": {
+       "0": {
+        "delete": true
+       }
+      }
+     }
+    },
+    {
+     "values": [
+      0.9465084816318036,
+      0.4754204077583213,
+      0.019233973231640666,
+      0.007078268334024362
+     ]
+    }
+   ]
+  },
+  "p1-gdp_chart": {
+   "categories": [
+    "2021",
+    "2022",
+    "2023",
+    "2024",
+    "2025",
+    "2026",
+    "2027",
+    "2028",
+    "2029",
+    "2030",
+    "2031"
+   ],
+   "series": [
+    {
+     "name": "Libye,\nBAD, mai 2026",
+     "values": [
+      null,
+      null,
+      null,
+      null,
+      15.9,
+      6.4822,
+      4.264,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "name": "Libye,\nFMI, oct. 2026",
+     "values": [
+      27.3,
+      -8.6,
+      10.5,
+      4.2,
+      15.9,
+      3.3,
+      2.9,
+      2.7,
+      2.5,
+      2.3,
+      2.1
+     ]
+    },
+    {
+     "name": "Afrique,\nFMI, oct. 2026",
+     "values": [
+      4.1,
+      4.5,
+      3.4,
+      3.5,
+      4.5,
+      4.6,
+      4.5,
+      4.5,
+      4.7,
+      4.6,
+      4.6
+     ]
+    }
+   ],
+   "valUnit": 5
+  },
+  "p1-gdp_structure_treemap": {
+   "nodes": [
+    {
+     "path": [
+      "Agriculture"
+     ],
+     "value": 0,
+     "color": "#173A54"
+    },
+    {
+     "path": [
+      "Extraction"
+     ],
+     "value": 0.322371,
+     "color": "#112C3F"
+    },
+    {
+     "path": [
+      "Industrie"
+     ],
+     "value": 0.027733,
+     "color": "#4190CB"
+    },
+    {
+     "path": [
+      "Énergie, eau"
+     ],
+     "value": 0.021424,
+     "color": "#26587E"
+    },
+    {
+     "path": [
+      "Construction"
+     ],
+     "value": 0.033198,
+     "color": "#326F9F"
+    },
+    {
+     "path": [
+      "Services",
+      "Commerce, hôtels et restaurants"
+     ],
+     "value": 0.079357,
+     "color": "#80B5DC"
+    },
+    {
+     "path": [
+      "Services",
+      "Transports, stockage et télécoms"
+     ],
+     "value": 0.042171,
+     "color": "#80B5DC"
+    },
+    {
+     "path": [
+      "Services",
+      "Finance, assurance, immobilier et services aux entreprises"
+     ],
+     "value": 0.127743,
+     "color": "#80B5DC"
+    },
+    {
+     "path": [
+      "Services",
+      "Adm. publique et sécurité"
+     ],
+     "value": 0.310846,
+     "color": "#80B5DC"
+    },
+    {
+     "path": [
+      "Services",
+      "Éducation"
+     ],
+     "value": 0.000703,
+     "color": "#80B5DC"
+    },
+    {
+     "path": [
+      "Services",
+      "Santé"
+     ],
+     "value": 0.001822,
+     "color": "#80B5DC"
+    },
+    {
+     "path": [
+      "Services",
+      "Arts, spectacles et loisirs"
+     ],
+     "value": 0.001674,
+     "color": "#80B5DC"
+    },
+    {
+     "path": [
+      "Services",
+      "Intermédiation financière"
+     ],
+     "value": 0,
+     "color": "#80B5DC",
+     "rawValue": -0.005999
+    }
+   ],
+   "empty": false
+  },
+  "p2-food_chart": {
+   "categories": [
+    "Afrique",
+    "Libye"
+   ],
+   "series": [
+    {
+     "name": "Autres",
+     "values": [
+      null,
+      1282.88
+     ],
+     "color": "#D9D9D980"
+    },
+    {
+     "name": "Huile de maïs",
+     "values": [
+      null,
+      185.78
+     ],
+     "color": "#B3C5CE"
+    },
+    {
+     "name": "Lait",
+     "values": [
+      null,
+      190.5
+     ],
+     "color": "#C0DAEE"
+    },
+    {
+     "name": "Huile de tournesol",
+     "values": [
+      null,
+      192.85
+     ],
+     "color": "#80B5DC"
+    },
+    {
+     "name": "Sucre",
+     "values": [
+      null,
+      322.95
+     ],
+     "color": "#4190CB"
+    },
+    {
+     "name": "Blé",
+     "values": [
+      null,
+      692.21
+     ],
+     "color": "#112C3F"
+    },
+    {
+     "name": "",
+     "values": [
+      2556.0
+     ],
+     "color": "#C0DAEE"
+    }
+   ]
+  },
+  "p2-inbound_arrivals_chart": {
+   "categories": [
+    "Italie",
+    "France",
+    "Allemagne",
+    "Royaume-Uni",
+    "Malte",
+    "Autres"
+   ],
+   "series": [
+    {
+     "values": [
+      0.212121,
+      0.131313,
+      0.121212,
+      0.10101,
+      0.060606,
+      0.373737
+     ]
+    }
+   ]
+  },
+  "p2-exp_ru_chart": {
+   "categories": [
+    "Vêtements textiles"
+   ],
+   "valNumFmt": "#,##0",
+   "valUnit": 2,
+   "labelNumFmt": "#,##0",
+   "series": [
+    {
+     "values": [
+      10.0
+     ],
+     "name": "2019",
+     "labels": {
+      "points": {
+       "0": {
+        "numFmt": "#,##0"
+       }
+      }
+     }
+    }
+   ]
+  },
+  "p1-top_com_chart": {
+   "categories": [
+    "Sel",
+    "Gypse et anhydrite",
+    "Soufre",
+    "Gaz naturel",
+    "Pétrole"
+   ],
+   "series": [
+    {
+     "name": "Share in %",
+     "values": [
+      0.000185,
+      0.001378,
+      0.001535,
+      0.003104,
+      0.012318
+     ],
+     "labels": {
+      "points": {
+       "0": {
+        "delete": true
+       }
+      }
+     }
+    }
+   ],
+   "valCeiling": 1,
+   "valHeadroom": 0.5,
+   "rankChars": 4,
+   "valNumFmt": "0%",
+   "valUnit": 0.01
+  },
+  "p2-rail_usage_chart": null,
+  "p2-rail_status_chart": null
+ },
+ "tables": {
+  "p3-pr_1_table": {
+   "name": "",
+   "values": [
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ]
+  },
+  "p3-pr_2_table": {
+   "name": "",
+   "values": [
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ]
+  }
+ }
+}

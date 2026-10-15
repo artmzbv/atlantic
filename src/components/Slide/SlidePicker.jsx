@@ -6,7 +6,7 @@ import DirectionMenu from './DirectionMenu';
 import ChartMenu from './ChartMenu';
 import { missingBlocks } from '../../utils/slideContent';
 import {
-  missingCharts, resolveRows, withChoice, withoutPart,
+  missingCharts, resolveRows, restorePart, withChoice, withoutPart,
 } from '../../utils/slideRows';
 import {
   CHOICE_EVENT, readCharts, readDirections, writeCharts, writeDirections,
@@ -137,21 +137,47 @@ const SlidePicker = () => {
   // и он не встанет во второй ряд. Правка, от которой ничего не
   // осталось, убирается совсем: ряд вернётся с графиками по умолчанию,
   // а не пустым «изменено вручную».
+  const withoutElsewhere = (source, key) => {
+    const onSlide = new Set(rows.map((row) => row.title));
+    const cleaned = {};
+    Object.entries(source).forEach(([title, keys]) => {
+      if (onSlide.has(title) || !Array.isArray(keys) || !keys.includes(key)) {
+        cleaned[title] = keys;
+        return;
+      }
+      const rest = keys.map((item) => (item === key ? null : item));
+      if (rest.some(Boolean)) cleaned[title] = rest;
+    });
+    return cleaned;
+  };
+
   const chooseChart = (key) => {
     focusSlot(active);
     if (key !== activeRow.keys[active.part]) {
-      const onSlide = new Set(rows.map((row) => row.title));
-      const cleaned = {};
-      Object.entries(charts).forEach(([title, keys]) => {
-        if (onSlide.has(title) || !Array.isArray(keys) || !keys.includes(key)) {
-          cleaned[title] = keys;
-          return;
-        }
-        const rest = keys.map((item) => (item === key ? null : item));
-        if (rest.some(Boolean)) cleaned[title] = rest;
+      saveCharts({
+        ...withoutElsewhere(charts, key),
+        [activeRow.title]: withChoice(activeRow, active.part, key),
       });
-      saveCharts({ ...cleaned, [activeRow.title]: withChoice(activeRow, active.part, key) });
     }
+    setActive(null);
+  };
+
+  // Первоначальный график места — какой стоял бы в ряду без правки
+  // (остальные ряды как есть): его и возвращает пункт меню.
+  const restore = useMemo(() => {
+    if (!activeRow) return null;
+    const others = { ...charts };
+    delete others[activeRow.title];
+    const initial = resolveRows(directions, others, missing)[activeRow.index].keys;
+    return restorePart(activeRow, active.part, initial);
+  }, [activeRow, active, charts, directions, missing]);
+
+  const restoreChart = () => {
+    focusSlot(active);
+    const next = { ...restore.keys.reduce(withoutElsewhere, charts) };
+    if (restore.next) next[activeRow.title] = restore.next;
+    else delete next[activeRow.title];
+    saveCharts(next);
     setActive(null);
   };
 
@@ -233,6 +259,8 @@ const SlidePicker = () => {
         missing={missing}
         onChoose={chooseChart}
         onRemove={removeChart}
+        restore={restore}
+        onRestore={restoreChart}
         onReset={resetRow}
         onClose={closeMenu}
       />

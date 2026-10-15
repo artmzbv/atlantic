@@ -19,8 +19,9 @@ const entryOf = (item) => ({
 // к направлению ряда, ниже — весь справочник. График, который уже стоит
 // в другом ряду, второй раз не ставится; блок шаблона, под который у
 // страны нет данных, тоже.
+// restore — первоначальный график места ({keys, next}, restorePart) или null.
 const ChartMenu = forwardRef(({
-  rows, row, part, missing, onChoose, onRemove, onReset, onClose,
+  rows, row, part, missing, restore, onChoose, onRemove, onRestore, onReset, onClose,
 }, ref) => {
   const current = row.keys[part] || null;
   const groups = useMemo(() => {
@@ -37,7 +38,18 @@ const ChartMenu = forwardRef(({
 
   const footer = [];
   if (current) footer.push({ label: t('Убрать график', 'Remove chart'), onClick: onRemove });
-  if (row.custom) footer.push({ label: t('Вернуть по умолчанию', 'Restore default'), onClick: onReset });
+  // свой график места — тот, что стоял до правки; в подсказке — какой
+  if (restore) {
+    footer.push({
+      label: t('Вернуть первоначальный график', 'Restore original chart', 'Rétablir le graphique d\'origine'),
+      title: restore.keys.map((key) => chartLabel(key, (chartItem(key) || {}).title || key)).join(' · '),
+      onClick: onRestore,
+    });
+  }
+  // весь ряд по умолчанию — если первоначальный график места его уже не вернул
+  if (row.custom && !(restore && !restore.next)) {
+    footer.push({ label: t('Вернуть по умолчанию', 'Restore default'), onClick: onReset });
+  }
 
   return (
     <PickerMenu

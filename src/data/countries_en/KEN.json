@@ -1,0 +1,2574 @@
+{
+ "_comment": "Контент страны на языке en: перевод src/data/countries/KEN.json (scripts/import_gdp.py --translate). Рамки и скрытые блоки — из русского файла.",
+ "code": "KEN",
+ "text": {
+  "p1-TextBox 3588": [
+   [
+    "202",
+    "4",
+    " ",
+    "г."
+   ]
+  ],
+  "p1-TextBox 3671": [
+   [
+    "* Минпродукты - без топливно-энергетических товаров"
+   ]
+  ],
+  "p2-water_comment": [
+   [
+    {
+     "t": "About 9.9 million people use contaminated surface water, mostly in rural areas.",
+     "sz": 12.0
+    }
+   ]
+  ],
+  "p2-food_comment": [
+   [
+    {
+     "t": "About 95% of crops in rural areas are rain-fed. Droughts and floods quickly reduce harvests, livestock herds and food availability.",
+     "sz": 12.0
+    }
+   ]
+  ],
+  "p1-el_losses": [
+   [
+    "26%"
+   ]
+  ],
+  "p1-el_rank": [
+   [
+    "17/54"
+   ]
+  ],
+  "p1-el_firms_rank": [
+   [
+    "27",
+    "/54"
+   ]
+  ],
+  "p1-el_losses_rank": [
+   [
+    "47/54"
+   ]
+  ],
+  "p1-el_losses_year": [
+   [
+    "2024",
+    ""
+   ]
+  ],
+  "p2-ind_internet": [
+   [
+    "35%"
+   ]
+  ],
+  "p2-ind_mob": [
+   [
+    "134%"
+   ]
+  ],
+  "p2-broad_mob_conn": [
+   [
+    "80%"
+   ]
+  ],
+  "p2-social_users": [
+   [
+    "32%"
+   ]
+  ],
+  "p2-ind_internet_rank": [
+   [
+    "30/54"
+   ]
+  ],
+  "p2-ind_mob_rank": [
+   [
+    "9/54"
+   ]
+  ],
+  "p2-broad_mob_conn_rank": [
+   [
+    "38/54"
+   ]
+  ],
+  "p2-social_users_rank": [
+   [
+    "14",
+    "/54"
+   ]
+  ],
+  "p2-ind_internet_year": [
+   [
+    "202",
+    "4",
+    " ",
+    "г."
+   ]
+  ],
+  "p2-ind_mob_year": [
+   [
+    "2025 ",
+    "г."
+   ]
+  ],
+  "p2-broad_mob_conn_year": [
+   [
+    "2025 ",
+    "г."
+   ]
+  ],
+  "p2-social_users_year": [
+   [
+    "2025 ",
+    "г."
+   ]
+  ],
+  "p2-price_mob_internet_rank": [
+   [
+    "7",
+    "/54"
+   ]
+  ],
+  "p2-price_mob_internet": [
+   [
+    "0,6"
+   ]
+  ],
+  "p2-price_mob_internet_year": [
+   [
+    "2025 г."
+   ]
+  ],
+  "p2-made_rec_paym": [
+   [
+    "60%"
+   ]
+  ],
+  "p2-made_rec_paym_year": [
+   [
+    "2024 ",
+    "г."
+   ]
+  ],
+  "p2-benchmark_made_rec_paym_value": [
+   [
+    "36%"
+   ]
+  ],
+  "p1-top_1_production_name": [
+   [
+    "Sugarcane"
+   ]
+  ],
+  "p1-top_2_production_name": [
+   [
+    "Maize"
+   ]
+  ],
+  "p1-top_3_production_name": [
+   [
+    "Bananas"
+   ]
+  ],
+  "p1-top_4_production_name": [
+   [
+    "Tea leaves"
+   ]
+  ],
+  "p1-agro_others": [
+   [
+    "Остальные"
+   ]
+  ],
+  "p2-airports_title": [
+   [
+    "The country has ",
+    "6 ",
+    "major commercial airports, of which 3 are international: "
+   ]
+  ],
+  "p2-airports_caption": [
+   [
+    "Топ-3 аэропорта"
+   ]
+  ],
+  "p2-airport_1_card": [
+   [
+    "Nairobi"
+   ],
+   [
+    "Status: international*"
+   ],
+   [
+    "Seat capacity** ",
+    "– 4,633,000",
+    ""
+   ],
+   [
+    ""
+   ]
+  ],
+  "p2-airport_2_card": [
+   [
+    "Mombasa"
+   ],
+   [
+    "Status: international"
+   ],
+   [
+    "Seat capacity ",
+    "– 257,000",
+    ""
+   ],
+   [
+    ""
+   ]
+  ],
+  "p2-airport_3_card": [
+   [
+    "Nairobi"
+   ],
+   [
+    "Status: domestic"
+   ],
+   [
+    "Seat capacity ",
+    "– 34,000",
+    ""
+   ],
+   [
+    ""
+   ]
+  ],
+  "p2-ports_title": [
+   [
+    "The country has ",
+    "4 ",
+    "operating ports"
+   ]
+  ],
+  "p2-ports_caption": [
+   [
+    "Топ-3 порта"
+   ]
+  ],
+  "p2-port_1_card": [
+   [
+    "Mombasa",
+    " (1,407 vessels/yr)"
+   ],
+   [
+    "Seaborne share: imports ",
+    "100%",
+    ", exports ",
+    "99%"
+   ],
+   [
+    "Основные проходящие отраслевые группы торговли",
+    ":"
+   ],
+   [
+    {
+     "t": "● ",
+     "sz": 10.67
+    },
+    {
+     "t": "Minerals ",
+     "sz": 9.33
+    },
+    {
+     "t": "● ",
+     "sz": 10.67
+    },
+    {
+     "t": "Veg. products ",
+     "sz": 9.33
+    },
+    {
+     "t": "● ",
+     "sz": 10.67
+    },
+    {
+     "t": "Food and beverages ",
+     "sz": 9.33
+    }
+   ]
+  ],
+  "p2-port_2_card": [
+   [
+    "Lamu",
+    " (136 vessels/yr)"
+   ],
+   [
+    "Seaborne share: imports ",
+    "0.1%",
+    ", exports ",
+    "1%"
+   ],
+   [
+    "Основные проходящие отраслевые группы торговли",
+    ":"
+   ],
+   [
+    {
+     "t": "● ",
+     "sz": 10.67
+    },
+    {
+     "t": "Minerals ",
+     "sz": 9.33
+    },
+    {
+     "t": "● ",
+     "sz": 10.67
+    },
+    {
+     "t": "Veg. products ",
+     "sz": 9.33
+    },
+    {
+     "t": "● ",
+     "sz": 10.67
+    },
+    {
+     "t": "Chemicals ",
+     "sz": 9.33
+    }
+   ]
+  ],
+  "p2-port_3_card": [
+   [
+    "Kilifi",
+    " (n/a)"
+   ],
+   [
+    "Small operating fishing and tourist port with a jetty for small craft. A new fish landing facility was completed in 2026 and awaits formal handover to the authorities (https://www.kpa.co.ke/Ports/SmallPorts; https://nairobileo.co.ke/news/article/29336/kilifi-fish-landing-site-nears-launch-as-handover-process-begins-photos/)."
+   ],
+   [
+    ""
+   ],
+   [
+    ""
+   ]
+  ],
+  "p2-school_enrollment_primary": [
+   [
+    "98 %"
+   ]
+  ],
+  "p2-primary_sub_saharan_africa": [
+   [
+    "97%"
+   ]
+  ],
+  "p2-school_enrollment_primary_year": [
+   [
+    "2023"
+   ]
+  ],
+  "p2-school_enrollment_secondary": [
+   [
+    "84 %"
+   ]
+  ],
+  "p2-secondary_sub_saharan_africa": [
+   [
+    "46%"
+   ]
+  ],
+  "p2-school_enrollment_secondary_year": [
+   [
+    "2023"
+   ]
+  ],
+  "p2-school_enrollment_tertiary": [
+   [
+    "10 %"
+   ]
+  ],
+  "p2-tertiary_sub_saharan_africa": [
+   [
+    "9,3%"
+   ]
+  ],
+  "p2-school_enrollment_tertiary_year": [
+   [
+    "2024"
+   ]
+  ],
+  "p2-tertiary_sub_saharan_africa_caption": [
+   [
+    "Sub-Saharan Africa average, 2021"
+   ]
+  ],
+  "p2-gov_exp_on_edu_%_gdp": [
+   [
+    "4% GDP"
+   ]
+  ],
+  "p2-gov_sub_saharan_africa": [
+   [
+    "3,3%"
+   ]
+  ],
+  "p2-gov_exp_on_edu_%_gdp_year": [
+   [
+    "2024"
+   ]
+  ],
+  "p2-gov_sub_saharan_africa_caption": [
+   [
+    "среднее по Африке ниже Сахары в 2023 г."
+   ]
+  ],
+  "p2-h_spend_sh_gdp": [
+   [
+    "4,4%"
+   ]
+  ],
+  "p2-h_spend_sh_gdp_rank": [
+   [
+    "29/54"
+   ]
+  ],
+  "p2-h_spend_year": [
+   [
+    "2023 ",
+    "г."
+   ]
+  ],
+  "p2-fert_rate": [
+   [
+    "3,2"
+   ]
+  ],
+  "p2-fert_rate_rank": [
+   [
+    "41/54"
+   ]
+  ],
+  "p2-fert_rate_year": [
+   [
+    "202",
+    "4",
+    " ",
+    "г."
+   ]
+  ],
+  "p2-inf_mort": [
+   [
+    "34"
+   ]
+  ],
+  "p2-inf_mort_year": [
+   [
+    "202",
+    "4",
+    " ",
+    "г."
+   ]
+  ],
+  "p2-basic_sanit": [
+   [
+    "41%"
+   ]
+  ],
+  "p2-basic_sanit_rank": [
+   [
+    "30",
+    "/54"
+   ]
+  ],
+  "p2-basic_sanit_year": [
+   [
+    "2024",
+    ""
+   ]
+  ],
+  "p2-out_pocket_exp": [
+   [
+    "24%"
+   ]
+  ],
+  "p2-out_pocket_exp_rank": [
+   [
+    "41",
+    "/54"
+   ]
+  ],
+  "p2-out_pocket_exp_year": [
+   [
+    "2023 ",
+    "г."
+   ]
+  ],
+  "p2-beds_per_10000": [
+   [
+    "13,3"
+   ]
+  ],
+  "p2-beds_per_10000_year": [
+   [
+    "2019",
+    ""
+   ]
+  ],
+  "p3-pr_1_title": [
+   [
+    "Project 1."
+   ]
+  ],
+  "p3-pr_2_title": [
+   [
+    "Project 2."
+   ]
+  ],
+  "p3-pr_3_title": [
+   [
+    "Project 3."
+   ]
+  ],
+  "p3-pr_4_title": [
+   [
+    "Project 4."
+   ]
+  ],
+  "p3-pr_5_title": [
+   [
+    "Project 5."
+   ]
+  ],
+  "p3-pr_6_title": [
+   [
+    "Project 6."
+   ]
+  ],
+  "p2-pr_ru_list": [
+   [
+    {
+     "t": "Russian projects in Kenya:",
+     "sz": 12.0
+    }
+   ],
+   [
+    {
+     "t": "Since December 2024, FESCO has ",
+     "u": false,
+     "b": false,
+     "color": "#000000",
+     "sz": 10.67
+    },
+    {
+     "t": "operated",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://www.fesco.ru/ru/clients/region/intermodal-kenyan-services/",
+     "sz": 10.67
+    },
+    {
+     "t": " a container service between Russia and Kenya; vessels currently sail Mombasa–Mundra–St. Petersburg with transshipment in India, carrying grain, sunflower oil, metals and fertilizers to Kenya and tea, coffee, nuts and spices back; the service is running (October 2026).",
+     "u": false,
+     "b": false,
+     "color": "#000000",
+     "sz": 10.67
+    }
+   ],
+   [
+    {
+     "t": "Russia is a key wheat supplier to Kenya: from July 1, 2025 to May 20, 2026, Russian exporters ",
+     "u": false,
+     "b": false,
+     "color": "#000000",
+     "sz": 10.67
+    },
+    {
+     "t": "shipped",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://www.tks.ru/news/nearby/2026/06/02/0020/rf-uvelichila-postavki-pshenitsyi-v-keniyu-do-1-4-mln-tonn/",
+     "sz": 10.67
+    },
+    {
+     "t": " 1.4 mn tonnes there (10% more than a year earlier); the record for the same period was 1.7 mn tonnes in the 2023/24 season.",
+     "u": false,
+     "b": false,
+     "color": "#000000",
+     "sz": 10.67
+    }
+   ],
+   [
+    {
+     "t": "Russia and Kenya are preparing an intergovernmental agreement to set up a commission on trade and economic cooperation; in September 2026, the Russian embassy ",
+     "u": false,
+     "b": false,
+     "color": "#000000",
+     "sz": 10.67
+    },
+    {
+     "t": "said",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://iz.ru/2168993/2026-09-18/rossiia-i-keniia-gotoviatsia-podpisat-soglashenie-o-sozdanii-mezhpravkomissii",
+     "sz": 10.67
+    },
+    {
+     "t": " the draft was at an advanced stage and was expected to be signed soon.",
+     "u": false,
+     "b": false,
+     "color": "#000000",
+     "sz": 10.67
+    }
+   ],
+   [
+    {
+     "t": "In February 2026, the University of Nairobi opened an African Center for Russian Studies with Russian Ambassador Vsevolod Tkachenko in attendance; the ambassador ",
+     "u": false,
+     "b": false,
+     "color": "#000000",
+     "sz": 10.67
+    },
+    {
+     "t": "said",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://www.the-star.co.ke/news/2026-02-25-uon-launches-africa-centre-for-the-study-of-russia",
+     "sz": 10.67
+    },
+    {
+     "t": " that MGIMO, the MSU Institute of Asian and African Studies and the HSE Center for African Studies were ready to share expertise and take part in exchanges.",
+     "u": false,
+     "b": false,
+     "color": "#000000",
+     "sz": 10.67
+    }
+   ],
+   [
+    {
+     "t": "In September 2023, at the initiative of Russia's Ministry of Education, Tomsk State Pedagogical University opened an Open Education Center in Russian in Nairobi, hosted by the Kenya Institute of Foreign Languages and Professional Studies; about 300 Kenyans ",
+     "u": false,
+     "b": false,
+     "color": "#000000",
+     "sz": 10.67
+    },
+    {
+     "t": "responded",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://global-tomsk.ru/firmnews/id/7706",
+     "sz": 10.67
+    },
+    {
+     "t": " to the invitation to study.",
+     "u": false,
+     "b": false,
+     "color": "#000000",
+     "sz": 10.67
+    }
+   ],
+   [
+    {
+     "t": "In September 2026, Rossotrudnichestvo signed an agreement to open a partner Russian House in Kenya, one of 11 new sites worldwide, eight of them in Africa; the city and opening date have not been announced.",
+     "u": false,
+     "b": false,
+     "color": "#000000",
+     "sz": 10.67
+    }
+   ],
+   [
+    {
+     "t": "The Russian government offers Kenyan citizens scholarships for tuition-free study at Russian universities: in October 2026, the Russian embassy announced 70 fully funded places and said it was ready to raise the quota at the Kenyan government's request.",
+     "u": false,
+     "b": false,
+     "color": "#000000",
+     "sz": 10.67
+    }
+   ],
+   [
+    {
+     "t": "In May 2023, the Uralchem-Uralkali Group donated 34,000 tonnes of fertilizers (potash, urea, NPKS) to Kenya via the port of Mombasa with the support of the UN WFP, covering the sea freight.",
+     "u": false,
+     "b": false,
+     "color": "#000000",
+     "sz": 10.67
+    }
+   ]
+  ],
+  "p1-inv_pr_list": [
+   [
+    {
+     "t": "Konza Technopolis and the Republic of Korea are developing Digital Media City within the Konza technology park. In June 2024, they signed a USD 284.1 mn financing agreement; the site of about 160 acres will be one of the key projects of Konza's second phase.",
+     "u": false,
+     "color": "#000000",
+     "sz": 7.85
+    }
+   ],
+   [
+    {
+     "t": "KenGen is rehabilitating the Olkaria I geothermal plant: capacity will rise from 45 to 63.3 MW and service life will be extended by more than 25 years. According to the company's latest data, the project is 83% complete and still under construction; the upgrade is scheduled for completion in December 2026.",
+     "u": false,
+     "color": "#000000",
+     "sz": 7.85
+    }
+   ],
+   [
+    {
+     "t": "The state-owned Geothermal Development Company is developing the Menengai geothermal complex. Phase one provides for 105 MW from three independent 35 MW plants; in 2025, construction of the last plant, Orpower, continued to complete this capacity.",
+     "u": false,
+     "color": "#000000",
+     "sz": 7.85
+    }
+   ],
+   [
+    {
+     "t": "CRBC (China) and NSSF (Kenya) are building the first phase of the Nairobi-Nakuru-Mau Summit highway as a PPP. In November 2025, the government launched work on 139 km of the route to Gilgil and Naivasha; the cost is USD 863 mn, construction will take two years, and the consortium will then operate the road for 28 years.",
+     "u": false,
+     "color": "#000000",
+     "sz": 7.85
+    }
+   ]
+  ],
+  "p1-el_text": [
+   [
+    {
+     "t": "Kenya already ",
+     "sz": 11.94
+    },
+    {
+     "t": "generates",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://africa-energy-portal.org/aep/country/kenya",
+     "sz": 11.94
+    },
+    {
+     "t": " about 90% of its electricity from renewables, mainly geothermal and hydropower plants. Even so, outages remain frequent due to generation failures, extreme weather, vandalism and grid weaknesses. A further problem is the high cost of power, caused by losses and inefficient transmission and distribution.",
+     "sz": 11.94
+    }
+   ]
+  ],
+  "p1-pol_text": [
+   [
+    {
+     "t": "Фактический лидер",
+     "sz": 10.67
+    }
+   ],
+   [
+    {
+     "t": "President William Samoei arap Ruto",
+     "sz": 10.67
+    }
+   ],
+   [
+    {
+     "t": "In office since 15.09.2022 (3 years)",
+     "sz": 10.67
+    }
+   ],
+   [
+    {
+     "t": "Came to power through competitive elections",
+     "sz": 10.67
+    }
+   ],
+   [],
+   [
+    {
+     "t": "Next elections",
+     "sz": 10.67
+    }
+   ],
+   [
+    {
+     "t": "Aug 2027 – general elections",
+     "sz": 10.67
+    }
+   ],
+   [
+    {
+     "t": "",
+     "sz": 10.67
+    }
+   ]
+  ],
+  "p1-pol_territory": [
+   [
+    "86%"
+   ],
+   [
+    "территорий под эффективным контролем государства*"
+   ]
+  ],
+  "p1-import_total": [
+   [
+    "4807"
+   ],
+   [
+    "4756"
+   ],
+   [
+    "3539"
+   ],
+   [
+    "3291"
+   ],
+   [
+    "1305"
+   ],
+   [
+    "1089"
+   ],
+   [
+    "642"
+   ],
+   [
+    "207"
+   ],
+   [
+    "100"
+   ],
+   [
+    "442"
+   ]
+  ],
+  "p1-export_total": [
+   [
+    "2609"
+   ],
+   [
+    "1696"
+   ],
+   [
+    "920"
+   ],
+   [
+    "820"
+   ],
+   [
+    "526"
+   ],
+   [
+    "468"
+   ],
+   [
+    "363"
+   ],
+   [
+    "323"
+   ],
+   [
+    "103"
+   ],
+   [
+    "244"
+   ]
+  ],
+  "p2-roads_km_1": [
+   [
+    "9 359"
+   ]
+  ],
+  "p2-roads_km_2": [
+   [
+    "2 552"
+   ]
+  ],
+  "p2-roads_km_3": [
+   [
+    "10 334"
+   ]
+  ],
+  "p2-roads_km_4": [
+   [
+    "1 828"
+   ]
+  ],
+  "p1-pol_note": [
+   [
+    "*Территория, где государство ",
+    "сохраняет",
+    " верховную власть и способно подавить конкурирующие центры контроля"
+   ]
+  ],
+  "p1-debt_note": [
+   [
+    "Прим: Кредиты от международных организаций, как правило, низкорисковые и предоставляются по льготным ставкам"
+   ]
+  ],
+  "p1-investors_info": [
+   [
+    "Top investors in 2024, % share"
+   ]
+  ],
+  "p1-agro_info": [
+   [
+    "Топ-4 культуры, 2023 г.",
+    ",",
+    " млн тонн"
+   ]
+  ],
+  "p1-debt_source": [
+   [
+    "Source: IMF"
+   ]
+  ],
+  "p1-res_comment": [
+   [
+    ""
+   ]
+  ],
+  "p1-res_star": [
+   [
+    ""
+   ]
+  ],
+  "p2-tr_ru_source": [
+   [
+    "Source: ",
+    "UN Comtrade ",
+    "(reported by",
+    " Kenya)"
+   ]
+  ],
+  "p2-TextBox 48": [
+   [
+    "млн чел."
+   ]
+  ],
+  "p2-tour_dir_gdp": [
+   [
+    "3,9%"
+   ]
+  ],
+  "p2-TextBox 15": [
+   [
+    "3%"
+   ]
+  ],
+  "p2-TextBox 10": [
+   [
+    "202",
+    "5",
+    " ",
+    "г."
+   ]
+  ],
+  "p2-TextBox 16": [
+   [
+    "среднее по Африке "
+   ]
+  ],
+  "p2-tour_dir_empl": [
+   [
+    "2,9%"
+   ]
+  ],
+  "p2-TextBox 18": [
+   [
+    "2,1%"
+   ]
+  ],
+  "p2-TextBox 34": [
+   [
+    "202",
+    "5",
+    " ",
+    "г."
+   ]
+  ],
+  "p2-TextBox 38": [
+   [
+    "Прямой вклад туризма в занятость, % общей занятости"
+   ]
+  ],
+  "p2-TextBox 20": [
+   [
+    "среднее по Африке "
+   ]
+  ],
+  "p2-rail_km": [
+   [
+    {
+     "t": "1,400 km",
+     "sz": 16.0
+    }
+   ],
+   [
+    "действующих ж/д"
+   ]
+  ],
+  "p2-rail_km_rank": [
+   [
+    "15/54"
+   ]
+  ],
+  "p2-TextBox 3630": [
+   [
+    "The East African Railways Master Plan framework provides for an integrated rail network in East Africa. Some 5,200 km of lines will link Kenya, Uganda, DR Congo, Rwanda, Burundi, South Sudan and Ethiopia."
+   ]
+  ],
+  "p2-mode_IPS_ru": [
+   [
+    {
+     "t": "Cross-sectoral and mobile money",
+     "sz": 6.67
+    }
+   ]
+  ],
+  "p2-status_id": [
+   [
+    {
+     "t": "Plan/pilot",
+     "sz": 10.67
+    }
+   ],
+   [
+    ""
+   ]
+  ],
+  "p2-status_dpi": [
+   [
+    {
+     "t": "Plan/pilot",
+     "sz": 10.67
+    }
+   ]
+  ],
+  "p2-status_dpi_year": [
+   [
+    "as of 2024"
+   ]
+  ],
+  "p2-datacenters": [
+   [
+    "19"
+   ]
+  ],
+  "p2-mode_IPS_ru_year": [
+   [
+    "2026 г."
+   ]
+  ],
+  "p2-status_id_year": [
+   [
+    "as of 2024"
+   ]
+  ],
+  "p2-median_speed_fixed_internet_ookla": [
+   [
+    "26"
+   ]
+  ],
+  "p2-edu_source": [
+   [
+    "Source: World Bank"
+   ]
+  ],
+  "p1-gdp_str_year": [
+   [
+    "GDP by sector (value added), 2022"
+   ]
+  ],
+  "p1-gdp_str_source": [
+   [
+    "Источник: Африканский банк развития"
+   ]
+  ],
+  "p1-gdp_ppp": [
+   [
+    "404"
+   ]
+  ],
+  "p1-gdp_n": [
+   [
+    "136"
+   ]
+  ],
+  "p1-pop": [
+   [
+    "57,5"
+   ]
+  ],
+  "p1-sur": [
+   [
+    "592"
+   ]
+  ],
+  "p1-gdp_pc_ppp": [
+   [
+    "7",
+    ",",
+    "0"
+   ]
+  ],
+  "p1-fert": [
+   [
+    "3,2"
+   ]
+  ],
+  "p1-res": [
+   [
+    "4,0"
+   ]
+  ],
+  "p1-tr_b": [
+   [
+    "-6%"
+   ]
+  ],
+  "p1-gdp_ppp_rank": [
+   [
+    "7",
+    "/54"
+   ]
+  ],
+  "p1-gdp_n_rank": [
+   [
+    "6/54"
+   ]
+  ],
+  "p1-pop_rank": [
+   [
+    "7/54"
+   ]
+  ],
+  "p1-fert_rank": [
+   [
+    "41/54"
+   ]
+  ],
+  "p1-sur_rank": [
+   [
+    "21/54"
+   ]
+  ],
+  "p1-gdp_pc_ppp_rank": [
+   [
+    "22/54"
+   ]
+  ],
+  "p1-sov_r": [
+   [
+    "B-"
+   ]
+  ],
+  "p1-sov_sour": [
+   [
+    "Fitch"
+   ]
+  ],
+  "p1-res_year": [
+   [
+    "2024 ",
+    "г."
+   ]
+  ],
+  "p1-tr_b_year": [
+   [
+    "202",
+    "5",
+    " ",
+    "г."
+   ]
+  ],
+  "p1-sources_explanation": [
+   [
+    "X/54 – ",
+    "рейтинг среди стран Африки (без Западной Сахары)"
+   ]
+  ],
+  "p1-el_access": [
+   [
+    "77%"
+   ]
+  ],
+  "p1-el_firms": [
+   [
+    "75%"
+   ]
+  ],
+  "p1-el_firms_year": [
+   [
+    "202",
+    "5",
+    "",
+    ""
+   ]
+  ],
+  "p1-generation_title": [
+   [
+    "Main energy sources – other renewables and hydropower"
+   ]
+  ],
+  "p1-gdp_note": [
+   [
+    {
+     "t": "Average annual growth in 2021–2025 was 5.4%.",
+     "sz": 10.6
+    }
+   ],
+   [
+    {
+     "t": "In 2025, growth ",
+     "sz": 10.6
+    },
+    {
+     "t": "accelerated",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://www.afdb.org/en/countries-east-africa-kenya/kenya-economic-outlook",
+     "sz": 10.6
+    },
+    {
+     "t": " from 4.7% y/y to 5.0% y/y on the recovery in industry and services. Weaker agricultural performance held back the result.",
+     "sz": 10.6
+    }
+   ],
+   [
+    {
+     "t": "The AfDB projects 4.6% y/y in 2026 and 4.7% y/y in 2027. Services and industry will remain resilient, while agriculture will recover gradually amid high oil prices and supply disruptions.",
+     "sz": 10.6
+    }
+   ]
+  ],
+  "p1-debt_caption": [
+   [
+    "External debt in 2024 – 30% of GDP"
+   ],
+   [
+    "Risk of debt distress – ",
+    "high"
+   ]
+  ],
+  "p1-import_info": [
+   [
+    "Импорт, 2024 г."
+   ]
+  ],
+  "p1-export_title": [
+   [
+    "Экспорт, 2024 г."
+   ]
+  ],
+  "p1-import_subtitle": [
+   [
+    {
+     "t": "Main import group – machinery and equipment",
+     "sz": 13.33
+    }
+   ]
+  ],
+  "p1-TextBox 3613": [
+   [
+    {
+     "t": "Main export group – vegetable products",
+     "sz": 13.33
+    }
+   ]
+  ],
+  "p1-investors_title": [
+   [
+    "Key investors – South Africa and Mauritius"
+   ]
+  ],
+  "p2-tourism_note": [
+   [
+    "Прим: Въездные туристические прибытия включают отдых, посещение родственников, шопинг и деловые поездки, но исключают трудовую миграцию."
+   ],
+   [
+    "Источник:",
+    " World Travel & Tourism Council "
+   ]
+  ],
+  "p2-inbound_arrivals_title": [
+   [
+    "Top source markets: the US and the UK"
+   ]
+  ],
+  "p2-total_visitors_mln": [
+   [
+    "Всего"
+   ],
+   [
+    "2,8"
+   ],
+   [
+    "million"
+   ]
+  ],
+  "p2-water_caption": [
+   [
+    "Доступ к улучшенным источникам воды (менее 30 мин. на поход туда-обратно), доля населения, 2024 г."
+   ]
+  ],
+  "p2-water_title": [
+   [
+    "Access to water – low"
+   ]
+  ],
+  "p2-imp_ru_title": [
+   [
+    "Russia's exports, USD mn, 2024 "
+   ]
+  ],
+  "p2-exp_ru_title": [
+   [
+    "Russia's imports, USD mn, 2024 "
+   ]
+  ],
+  "p2-food_africa_total": [
+   [
+    "2556 ккал "
+   ]
+  ],
+  "p2-food_country_total": [
+   [
+    "2,146 kcal "
+   ]
+  ],
+  "p2-food_title": [
+   [
+    {
+     "t": "Main crop – maize",
+     "sz": 10.33
+    }
+   ]
+  ],
+  "p2-food_info": [
+   [
+    "Источники пищевой энергии, "
+   ],
+   [
+    "ккал на душу населения в день, 2023 г."
+   ]
+  ],
+  "p1-title": [
+   [
+    {
+     "t": "KENYA: ",
+     "sz": 26.0
+    },
+    {
+     "t": "DIVERSIFIED SERVICES ECONOMY UNDER FISCAL CONSTRAINTS",
+     "sz": 26.0
+    }
+   ]
+  ],
+  "p1-description": [
+   [
+    {
+     "t": "Kenya combines a large services sector, developed financial and digital services, agriculture and manufacturing. Tea, flowers and other farm products remain key exports, while remittances support the external balance. High debt service costs, weak revenue growth and a shortage of formal jobs constrain investment and increase pressure on the young population.",
+     "sz": 12.5
+    }
+   ]
+  ],
+  "p1-top_com_1_rank": [
+   [
+    "11th"
+   ]
+  ],
+  "p1-top_com_2_rank": [
+   [
+    "11th"
+   ]
+  ],
+  "p1-top_com_3_rank": [
+   [
+    "24th"
+   ]
+  ],
+  "p1-top_com_4_rank": [
+   [
+    "24th"
+   ]
+  ],
+  "p1-top_com_5_rank": [
+   [
+    "85th"
+   ]
+  ],
+  "p1-top_com_6_rank": [
+   [
+    "34th"
+   ]
+  ],
+  "p1-top_com_7_rank": [
+   [
+    "12th"
+   ]
+  ],
+  "p1-top_com_8_rank": [
+   [
+    "77th"
+   ]
+  ],
+  "p1-top_com_9_rank": [
+   [
+    "52nd"
+   ]
+  ],
+  "p1-top_com_10_rank": [
+   [
+    "98th"
+   ]
+  ],
+  "p1-top_com_info": [
+   [
+    "Доля мировой добычи, 2024 г."
+   ]
+  ]
+ },
+ "charts": {
+  "p1-agro_chart": {
+   "categories": [
+    "Supply",
+    "Use",
+    "Supply",
+    "Use",
+    "Supply",
+    "Use",
+    "Supply",
+    "Use",
+    "Supply",
+    "Use"
+   ],
+   "labelNumFmt": "0",
+   "series": [
+    {
+     "values": [
+      null,
+      12.01,
+      null,
+      0.15,
+      null,
+      2.91,
+      null,
+      1.93,
+      null,
+      1.79
+     ],
+     "labels": {
+      "points": {
+       "3": {
+        "delete": true
+       }
+      }
+     },
+     "name": "Consumption, etc.",
+     "color": "#112C3F"
+    },
+    {
+     "values": [
+      null,
+      2.68,
+      null,
+      1.9,
+      null,
+      null,
+      null,
+      3.4,
+      null,
+      3.77
+     ],
+     "name": "Processing ",
+     "color": "#4190CB"
+    },
+    {
+     "values": [
+      null,
+      0.6,
+      null,
+      0.56,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "labels": {
+      "points": {
+       "1": {
+        "delete": true
+       },
+       "3": {
+        "delete": true
+       }
+      }
+     },
+     "name": "Exports",
+     "color": "#C0DAEE"
+    },
+    {
+     "values": [
+      12.3,
+      null,
+      2.58,
+      null,
+      2.91,
+      null,
+      4.29,
+      null,
+      5.56,
+      null
+     ],
+     "name": "Production",
+     "color": "#808080"
+    },
+    {
+     "values": [
+      0.59,
+      null,
+      0.03,
+      null,
+      null,
+      null,
+      0.55,
+      null,
+      null,
+      null
+     ],
+     "labels": {
+      "points": {
+       "0": {
+        "delete": true
+       },
+       "2": {
+        "delete": true
+       },
+       "6": {
+        "delete": true
+       }
+      }
+     },
+     "name": "Stock change",
+     "color": "#BFBFBF"
+    },
+    {
+     "values": [
+      2.4,
+      null,
+      0.01,
+      null,
+      null,
+      null,
+      0.5,
+      null,
+      null,
+      null
+     ],
+     "labels": {
+      "points": {
+       "2": {
+        "delete": true
+       },
+       "6": {
+        "delete": true
+       }
+      }
+     },
+     "name": "Imports",
+     "color": "#D9D9D9"
+    }
+   ],
+   "valUnit": 5,
+   "valMax": 20
+  },
+  "p1-debt_treemap": {
+   "nodes": [
+    {
+     "path": [
+      "Multilateral creditors",
+      "Multilateral creditors"
+     ],
+     "value": 0.16607197060906423,
+     "color": "#80B5DC"
+    },
+    {
+     "path": [
+      "Bonds",
+      "Bonds"
+     ],
+     "value": 0.0548183967701424,
+     "color": "#C0DAEE"
+    },
+    {
+     "path": [
+      "Bilateral\ncreditors",
+      "China"
+     ],
+     "value": 0.04,
+     "color": "#112C3F"
+    },
+    {
+     "path": [
+      "Bilateral\ncreditors",
+      "Japan"
+     ],
+     "value": 0.009688459301011245,
+     "color": "#112C3F"
+    },
+    {
+     "path": [
+      "Bilateral\ncreditors",
+      "Other"
+     ],
+     "value": 0.02496329772587042,
+     "color": "#112C3F"
+    }
+   ],
+   "empty": false
+  },
+  "p1-import_chart": {
+   "categories": [
+    "Other",
+    "Minerals*",
+    "Bldg. materials",
+    "Wood",
+    "Textiles",
+    "Metals",
+    "Vegetable products",
+    "Chemicals",
+    "Oil products, gas",
+    "Machinery & equip."
+   ],
+   "series": [
+    {
+     "name": "China",
+     "values": [
+      0.621362,
+      0.0397,
+      0.3856,
+      0.1584,
+      0.5348,
+      0.413741,
+      0.009,
+      0.2189,
+      0.0034,
+      0.3962
+     ],
+     "color": "#173A54"
+    },
+    {
+     "name": "UAE",
+     "values": [
+      0.032403,
+      0.0354,
+      0.0251,
+      0.0065,
+      0.0093,
+      0.061206,
+      0.0096,
+      0.0412,
+      0.4573,
+      0.0098
+     ],
+     "color": "#4190CB"
+    },
+    {
+     "name": "India",
+     "values": [
+      0.042404,
+      0.5078,
+      0.1614,
+      0.0954,
+      0.089,
+      0.085309,
+      0.085,
+      0.1931,
+      0.0531,
+      0.0786
+     ],
+     "color": "#80B5DC"
+    },
+    {
+     "name": "US",
+     "values": [
+      0.022602,
+      0.017,
+      0.0118,
+      0.0572,
+      0.0331,
+      0.009601,
+      0.0134,
+      0.0384,
+      0.0528,
+      0.1316
+     ],
+     "color": "#C0DAEE"
+    },
+    {
+     "name": "Uganda",
+     "values": [
+      0.0016,
+      0.1096,
+      0.0572,
+      0.0723,
+      0.004,
+      0.031503,
+      0.0353,
+      0.006,
+      0.0046,
+      0.0002
+     ],
+     "color": "#C0DAEECC"
+    },
+    {
+     "name": "Other",
+     "values": [
+      0.279628,
+      0.2905,
+      0.3589,
+      0.6102,
+      0.3298,
+      0.39864,
+      0.8477,
+      0.5024,
+      0.4288,
+      0.3836
+     ],
+     "color": "#D9D9D9B8"
+    }
+   ]
+  },
+  "p1-export_chart": {
+   "categories": [
+    "Other",
+    "Wood",
+    "Machinery & equip.",
+    "Minerals*",
+    "Metals",
+    "Textiles",
+    "Chemicals",
+    "Oil products, gas",
+    "Coffee, tea, spices",
+    "Vegetable products"
+   ],
+   "series": [
+    {
+     "name": "China",
+     "values": [
+      0.0269,
+      0.040796,
+      0.0002,
+      0.1743,
+      0.0627,
+      0.0122,
+      0.007501,
+      0.0,
+      0.0165,
+      0.0201
+     ],
+     "color": "#173A54"
+    },
+    {
+     "name": "UAE",
+     "values": [
+      0.0075,
+      0.126487,
+      0.0012,
+      0.0047,
+      0.1057,
+      0.0018,
+      0.0028,
+      0.4545,
+      0.0428,
+      0.0741
+     ],
+     "color": "#4190CB"
+    },
+    {
+     "name": "India",
+     "values": [
+      0.002,
+      0.0046,
+      0.0005,
+      0.0093,
+      0.0199,
+      0.0029,
+      0.021902,
+      0.001,
+      0.0187,
+      0.0292
+     ],
+     "color": "#80B5DC"
+    },
+    {
+     "name": "US",
+     "values": [
+      0.0277,
+      0.009399,
+      0.0038,
+      0.0514,
+      0.0127,
+      0.7404,
+      0.010401,
+      0.1281,
+      0.0347,
+      0.0209
+     ],
+     "color": "#C0DAEE"
+    },
+    {
+     "name": "Other",
+     "values": [
+      0.9359,
+      0.818718,
+      0.9943,
+      0.7603,
+      0.799,
+      0.2427,
+      0.957396,
+      0.4164,
+      0.8873,
+      0.8557
+     ],
+     "color": "#D9D9D9B8"
+    }
+   ]
+  },
+  "p1-investors_chart": {
+   "categories": [
+    "South Africa",
+    "Mauritius",
+    "China",
+    "Netherlands",
+    "France",
+    "Other countries"
+   ],
+   "series": [
+    {
+     "values": [
+      0.2756,
+      0.26129,
+      0.13041,
+      0.11542,
+      0.06726,
+      0.15002
+     ]
+    }
+   ]
+  },
+  "p2-water_chart": {
+   "categories": [
+    "Kenya",
+    "Sub-Saharan\nAfrica",
+    "World"
+   ],
+   "series": [
+    {
+     "values": [
+      0.655966,
+      0.675358,
+      0.914529
+     ],
+     "points": {
+      "0": "#4190CB",
+      "1": "#4190CB99",
+      "2": "#4190CB99"
+     }
+    }
+   ]
+  },
+  "p2-pop_chart": {
+   "categories": [
+    "2000",
+    "2025",
+    "2050"
+   ],
+   "labelNumFmt": "#,##0,",
+   "series": [
+    {
+     "name": "Under 15",
+     "values": [
+      14119.54,
+      20860.01,
+      23552.48
+     ],
+     "labels": {
+      "points": {
+       "0": {
+        "numFmt": "#,##0,"
+       },
+       "1": {
+        "numFmt": "#,##0,"
+       },
+       "2": {
+        "numFmt": "#,##0,"
+       }
+      }
+     }
+    },
+    {
+     "name": "Aged 15–59",
+     "values": [
+      15471.12,
+      33844.27,
+      52589.79
+     ],
+     "labels": {
+      "points": {
+       "0": {
+        "numFmt": "#,##0,"
+       },
+       "1": {
+        "numFmt": "#,##0,"
+       },
+       "2": {
+        "numFmt": "#,##0,"
+       }
+      }
+     }
+    },
+    {
+     "name": "Over 60",
+     "values": [
+      1052.23,
+      2828.21,
+      7450.97
+     ],
+     "labels": {
+      "points": {
+       "0": {
+        "numFmt": "#,##0,"
+       },
+       "1": {
+        "numFmt": "#,##0,"
+       },
+       "2": {
+        "numFmt": "#,##0,"
+       }
+      }
+     }
+    },
+    {
+     "name": "Median age, years (rhs)",
+     "values": [
+      15.56,
+      20.04,
+      26.27
+     ]
+    }
+   ],
+   "valUnit": 20000
+  },
+  "p2-imp_ru_chart": {
+   "categories": [
+    "Other",
+    "Vegetable products",
+    "Machinery & equip.",
+    "Textiles",
+    "Metals",
+    "Chemicals",
+    "Wood products",
+    "Fertilizers",
+    "Cereals"
+   ],
+   "valNumFmt": "#,##0",
+   "valUnit": 200,
+   "labelNumFmt": "#,##0",
+   "series": [
+    {
+     "values": [
+      0.01,
+      0.05,
+      0.11,
+      0.17,
+      0.32,
+      0.73,
+      0.94,
+      81.28,
+      506.19
+     ],
+     "name": "2024",
+     "labels": {
+      "points": {
+       "0": {
+        "numFmt": "#,##0.00"
+       },
+       "1": {
+        "numFmt": "#,##0.0"
+       },
+       "2": {
+        "numFmt": "#,##0.0"
+       },
+       "3": {
+        "numFmt": "#,##0.0"
+       },
+       "4": {
+        "numFmt": "#,##0.0"
+       },
+       "5": {
+        "numFmt": "#,##0.0"
+       },
+       "6": {
+        "numFmt": "#,##0.0"
+       },
+       "7": {
+        "numFmt": "#,##0"
+       },
+       "8": {
+        "numFmt": "#,##0"
+       }
+      }
+     }
+    }
+   ]
+  },
+  "p1-generation_chart": {
+   "categories": [
+    "Kenya"
+   ],
+   "series": [
+    {
+     "name": "Oil products and other fossil fuels",
+     "values": [
+      0.08522
+     ],
+     "color": "#0C1D2A"
+    },
+    {
+     "name": "Wind power",
+     "values": [
+      0.16365
+     ],
+     "color": "#10293B"
+    },
+    {
+     "name": "Bioenergy",
+     "values": [
+      0.01508
+     ],
+     "color": "#2E6893"
+    },
+    {
+     "name": "Solar power",
+     "values": [
+      0.04977
+     ],
+     "color": "#5A9FD2"
+    },
+    {
+     "name": "Hydropower",
+     "values": [
+      0.23379
+     ],
+     "color": "#8DBCE0"
+    },
+    {
+     "name": "Other renewables",
+     "values": [
+      0.45249
+     ],
+     "color": "#C0DAEE"
+    }
+   ]
+  },
+  "p2-roads_chart": {
+   "categories": [
+    "Other roads",
+    "Regional roads",
+    "National roads",
+    "Highways"
+   ],
+   "series": [
+    {
+     "values": [
+      0.019857768052516413,
+      0.22009328610965959,
+      0.7279175483972098,
+      0.764331278248512
+     ],
+     "labels": {
+      "points": {
+       "0": {
+        "delete": true
+       }
+      }
+     }
+    },
+    {
+     "values": [
+      0.9801422319474836,
+      0.7799067138903404,
+      0.2720824516027902,
+      0.235668721751488
+     ]
+    }
+   ]
+  },
+  "p1-gdp_chart": {
+   "categories": [
+    "2021",
+    "2022",
+    "2023",
+    "2024",
+    "2025",
+    "2026",
+    "2027",
+    "2028",
+    "2029",
+    "2030",
+    "2031"
+   ],
+   "series": [
+    {
+     "name": "Kenya,\nAfDB, May 2026",
+     "values": [
+      null,
+      null,
+      null,
+      null,
+      4.6,
+      4.5576,
+      4.743,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "name": "Kenya,\nIMF, Oct 2026",
+     "values": [
+      7.6,
+      4.9,
+      5.7,
+      4.7,
+      4.6,
+      4.5,
+      4.7,
+      4.9,
+      5.0,
+      5.0,
+      5.0
+     ]
+    },
+    {
+     "name": "Africa,\nIMF, Oct 2026",
+     "values": [
+      4.1,
+      4.5,
+      3.4,
+      3.5,
+      4.5,
+      4.6,
+      4.5,
+      4.5,
+      4.7,
+      4.6,
+      4.6
+     ]
+    }
+   ],
+   "valUnit": 1
+  },
+  "p1-gdp_structure_treemap": {
+   "nodes": [
+    {
+     "path": [
+      "Agriculture"
+     ],
+     "value": 0.24676,
+     "color": "#173A54"
+    },
+    {
+     "path": [
+      "Mining"
+     ],
+     "value": 0.00996,
+     "color": "#112C3F"
+    },
+    {
+     "path": [
+      "Industry"
+     ],
+     "value": 0.081582,
+     "color": "#4190CB"
+    },
+    {
+     "path": [
+      "Utilities"
+     ],
+     "value": 0.02015,
+     "color": "#26587E"
+    },
+    {
+     "path": [
+      "Construction"
+     ],
+     "value": 0.078218,
+     "color": "#326F9F"
+    },
+    {
+     "path": [
+      "Services",
+      "Trade, hotels and restaurants"
+     ],
+     "value": 0.097375,
+     "color": "#80B5DC"
+    },
+    {
+     "path": [
+      "Services",
+      "Transport, storage and telecom"
+     ],
+     "value": 0.150827,
+     "color": "#80B5DC"
+    },
+    {
+     "path": [
+      "Services",
+      "Finance, insurance, business and real estate"
+     ],
+     "value": 0.196009,
+     "color": "#80B5DC"
+    },
+    {
+     "path": [
+      "Services",
+      "Public administration and security"
+     ],
+     "value": 0.054503,
+     "color": "#80B5DC"
+    },
+    {
+     "path": [
+      "Services",
+      "Education"
+     ],
+     "value": 0.0447,
+     "color": "#80B5DC"
+    },
+    {
+     "path": [
+      "Services",
+      "Health"
+     ],
+     "value": 0.019535,
+     "color": "#80B5DC"
+    },
+    {
+     "path": [
+      "Services",
+      "Arts, entertainment and recreation"
+     ],
+     "value": 0.021707,
+     "color": "#80B5DC"
+    },
+    {
+     "path": [
+      "Services",
+      "Financial intermediation"
+     ],
+     "value": 0,
+     "color": "#80B5DC",
+     "rawValue": -0.021327
+    }
+   ],
+   "empty": false
+  },
+  "p2-food_chart": {
+   "categories": [
+    "Africa",
+    "Kenya"
+   ],
+   "series": [
+    {
+     "name": "Other",
+     "values": [
+      null,
+      869.74
+     ],
+     "color": "#D9D9D980"
+    },
+    {
+     "name": "Milk",
+     "values": [
+      null,
+      170.14
+     ],
+     "color": "#B3C5CE"
+    },
+    {
+     "name": "Rice",
+     "values": [
+      null,
+      184.04
+     ],
+     "color": "#C0DAEE"
+    },
+    {
+     "name": "Wheat",
+     "values": [
+      null,
+      190.06
+     ],
+     "color": "#80B5DC"
+    },
+    {
+     "name": "Sugar",
+     "values": [
+      null,
+      201.32
+     ],
+     "color": "#4190CB"
+    },
+    {
+     "name": "Maize",
+     "values": [
+      null,
+      530.69
+     ],
+     "color": "#112C3F"
+    },
+    {
+     "name": "",
+     "values": [
+      2556.0
+     ],
+     "color": "#C0DAEE"
+    }
+   ]
+  },
+  "p2-inbound_arrivals_chart": {
+   "categories": [
+    "US",
+    "UK",
+    "Uganda",
+    "Germany",
+    "Tanzania",
+    "Other"
+   ],
+   "series": [
+    {
+     "values": [
+      0.141414,
+      0.111111,
+      0.080808,
+      0.050505,
+      0.050505,
+      0.565657
+     ]
+    }
+   ]
+  },
+  "p2-exp_ru_chart": {
+   "categories": [
+    "Wood products",
+    "Chemicals",
+    "Machinery & equip.",
+    "Vegetable products",
+    "Coffee, tea, spices"
+   ],
+   "valNumFmt": "#,##0",
+   "valUnit": 10,
+   "labelNumFmt": "#,##0",
+   "series": [
+    {
+     "values": [
+      0.25,
+      0.26,
+      0.27,
+      1.35,
+      46.34
+     ],
+     "name": "2024",
+     "labels": {
+      "points": {
+       "0": {
+        "numFmt": "#,##0.0"
+       },
+       "1": {
+        "numFmt": "#,##0.0"
+       },
+       "2": {
+        "numFmt": "#,##0.0"
+       },
+       "3": {
+        "numFmt": "#,##0.0"
+       },
+       "4": {
+        "numFmt": "#,##0"
+       }
+      }
+     }
+    }
+   ]
+  },
+  "p1-top_com_chart": {
+   "categories": [
+    "Salt",
+    "Kaolin",
+    "Gypsum and anhydrite",
+    "Vermiculite",
+    "Talc, steatite, pyrophyllite",
+    "Gold",
+    "Diatomite",
+    "Manganese",
+    "Zircon",
+    "Titanium"
+   ],
+   "series": [
+    {
+     "name": "Share in %",
+     "values": [
+      3e-06,
+      1.1e-05,
+      2.8e-05,
+      9.5e-05,
+      9.8e-05,
+      0.000108,
+      0.000423,
+      0.000468,
+      0.013452,
+      0.014014
+     ],
+     "labels": {
+      "points": {
+       "0": {
+        "delete": true
+       },
+       "1": {
+        "delete": true
+       },
+       "2": {
+        "delete": true
+       },
+       "3": {
+        "delete": true
+       },
+       "4": {
+        "delete": true
+       },
+       "5": {
+        "delete": true
+       },
+       "6": {
+        "delete": true
+       },
+       "7": {
+        "delete": true
+       }
+      }
+     }
+    }
+   ],
+   "valCeiling": 1,
+   "valHeadroom": 0.5,
+   "rankChars": 4,
+   "valNumFmt": "0%",
+   "valUnit": 0.01
+  },
+  "p2-rail_usage_chart": {
+   "categories": [
+    "Kenya"
+   ],
+   "series": [
+    {
+     "name": "freight",
+     "values": [
+      0.013562
+     ],
+     "color": "#112C3F",
+     "labels": {
+      "points": {
+       "0": {
+        "delete": true
+       }
+      }
+     }
+    },
+    {
+     "name": "mixed",
+     "values": [
+      0.986438
+     ],
+     "color": "#C0DAEE"
+    }
+   ]
+  },
+  "p2-rail_status_chart": {
+   "categories": [
+    "Kenya"
+   ],
+   "series": [
+    {
+     "name": "active",
+     "values": [
+      0.512725
+     ],
+     "color": "#C0DAEE"
+    },
+    {
+     "name": "under construction",
+     "values": [
+      0.011648
+     ],
+     "color": "#173A54",
+     "labels": {
+      "points": {
+       "0": {
+        "delete": true
+       }
+      }
+     }
+    },
+    {
+     "name": "disused",
+     "values": [
+      0.336647
+     ],
+     "color": "#112C3F"
+    },
+    {
+     "name": "proposed",
+     "values": [
+      0.004824
+     ],
+     "color": "#089FDC",
+     "labels": {
+      "points": {
+       "0": {
+        "delete": true
+       }
+      }
+     }
+    },
+    {
+     "name": "under rehabilitation",
+     "values": [
+      0.134156
+     ],
+     "color": "#2E3F47"
+    }
+   ]
+  }
+ },
+ "tables": {
+  "p3-pr_1_table": {
+   "name": "",
+   "values": [
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ]
+  },
+  "p3-pr_2_table": {
+   "name": "",
+   "values": [
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ]
+  }
+ }
+}

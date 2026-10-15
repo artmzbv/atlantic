@@ -1,0 +1,2548 @@
+{
+ "_comment": "Контент страны на языке fr: перевод src/data/countries/MOZ.json (scripts/import_gdp.py --translate). Рамки и скрытые блоки — из русского файла.",
+ "code": "MOZ",
+ "text": {
+  "p1-TextBox 3588": [
+   [
+    "202",
+    "4",
+    " ",
+    "г."
+   ]
+  ],
+  "p1-TextBox 3671": [
+   [
+    "* Минпродукты - без топливно-энергетических товаров"
+   ]
+  ],
+  "p2-water_comment": [
+   [
+    {
+     "t": "Environ 3,4 millions d'habitants puisent l'eau directement dans des sources de surface, dont environ 3,1 millions en zone rurale.",
+     "sz": 12.0
+    }
+   ]
+  ],
+  "p2-food_comment": [
+   [
+    {
+     "t": "Environ 2,7 millions de personnes sont en insécurité alimentaire et ont besoin d'une aide d'urgence. Cyclones, sécheresses, inondations et conflit détruisent régulièrement les récoltes et les moyens de subsistance.",
+     "sz": 12.0
+    }
+   ]
+  ],
+  "p1-el_losses": [
+   [
+    "17%"
+   ]
+  ],
+  "p1-el_rank": [
+   [
+    "45/54"
+   ]
+  ],
+  "p1-el_firms_rank": [
+   [
+    "17",
+    "/54"
+   ]
+  ],
+  "p1-el_losses_rank": [
+   [
+    "31/54"
+   ]
+  ],
+  "p1-el_losses_year": [
+   [
+    "2023 ",
+    "г."
+   ]
+  ],
+  "p2-ind_internet": [
+   [
+    "21%"
+   ]
+  ],
+  "p2-ind_mob": [
+   [
+    "53%"
+   ]
+  ],
+  "p2-broad_mob_conn": [
+   [
+    "89%"
+   ]
+  ],
+  "p2-social_users": [
+   [
+    "11%"
+   ]
+  ],
+  "p2-ind_internet_rank": [
+   [
+    "42/54"
+   ]
+  ],
+  "p2-ind_mob_rank": [
+   [
+    "48/54"
+   ]
+  ],
+  "p2-broad_mob_conn_rank": [
+   [
+    "29/54"
+   ]
+  ],
+  "p2-social_users_rank": [
+   [
+    "39",
+    "/54"
+   ]
+  ],
+  "p2-ind_internet_year": [
+   [
+    "202",
+    "4",
+    " ",
+    "г."
+   ]
+  ],
+  "p2-ind_mob_year": [
+   [
+    "2025 ",
+    "г."
+   ]
+  ],
+  "p2-broad_mob_conn_year": [
+   [
+    "2025 ",
+    "г."
+   ]
+  ],
+  "p2-social_users_year": [
+   [
+    "2025 ",
+    "г."
+   ]
+  ],
+  "p2-price_mob_internet_rank": [
+   [
+    "15",
+    "/54"
+   ]
+  ],
+  "p2-price_mob_internet": [
+   [
+    "0,8"
+   ]
+  ],
+  "p2-price_mob_internet_year": [
+   [
+    "2025 г."
+   ]
+  ],
+  "p2-made_rec_paym": [
+   [
+    "28%"
+   ]
+  ],
+  "p2-made_rec_paym_year": [
+   [
+    "2024 ",
+    "г."
+   ]
+  ],
+  "p2-benchmark_made_rec_paym_value": [
+   [
+    "36%"
+   ]
+  ],
+  "p1-top_1_production_name": [
+   [
+    "Manioc"
+   ]
+  ],
+  "p1-top_2_production_name": [
+   [
+    "Maïs"
+   ]
+  ],
+  "p1-top_3_production_name": [
+   [
+    "Canne à sucre"
+   ]
+  ],
+  "p1-top_4_production_name": [
+   [
+    "Tomates"
+   ]
+  ],
+  "p1-agro_others": [
+   [
+    "Остальные"
+   ]
+  ],
+  "p2-airports_title": [
+   [
+    "Le pays compte ",
+    "12 ",
+    "grands aéroports commerciaux, dont 4 internationaux : "
+   ]
+  ],
+  "p2-airports_caption": [
+   [
+    "Топ-3 аэропорта"
+   ]
+  ],
+  "p2-airport_1_card": [
+   [
+    "Maputo"
+   ],
+   [
+    "Statut : international*"
+   ],
+   [
+    "Capacité en sièges** ",
+    "– 470 000",
+    ""
+   ],
+   [
+    ""
+   ]
+  ],
+  "p2-airport_2_card": [
+   [
+    "Pemba"
+   ],
+   [
+    "Statut : international"
+   ],
+   [
+    "Capacité en sièges ",
+    "– 39 000",
+    ""
+   ],
+   [
+    ""
+   ]
+  ],
+  "p2-airport_3_card": [
+   [
+    "Beira"
+   ],
+   [
+    "Statut : international"
+   ],
+   [
+    "Capacité en sièges ",
+    "– 26 000",
+    ""
+   ],
+   [
+    ""
+   ]
+  ],
+  "p2-ports_title": [
+   [
+    "Le pays compte ",
+    "6 ",
+    "ports en activité"
+   ]
+  ],
+  "p2-ports_caption": [
+   [
+    "Топ-3 порта"
+   ]
+  ],
+  "p2-port_1_card": [
+   [
+    "Maputo",
+    " (849 navires/an)"
+   ],
+   [
+    "Par voie maritime : importations ",
+    "36 %",
+    ", exportations ",
+    "56 %"
+   ],
+   [
+    "Основные проходящие отраслевые группы торговли",
+    ":"
+   ],
+   [
+    {
+     "t": "● ",
+     "sz": 10.67
+    },
+    {
+     "t": "Prod. minéraux ",
+     "sz": 9.33
+    },
+    {
+     "t": "● ",
+     "sz": 10.67
+    },
+    {
+     "t": "Prod. végétaux ",
+     "sz": 9.33
+    },
+    {
+     "t": "● ",
+     "sz": 10.67
+    },
+    {
+     "t": "Prod. chimiques ",
+     "sz": 9.33
+    }
+   ]
+  ],
+  "p2-port_2_card": [
+   [
+    "Beira",
+    " (582 navires/an)"
+   ],
+   [
+    "Par voie maritime : importations ",
+    "51 %",
+    ", exportations ",
+    "12 %"
+   ],
+   [
+    "Основные проходящие отраслевые группы торговли",
+    ":"
+   ],
+   [
+    {
+     "t": "● ",
+     "sz": 10.67
+    },
+    {
+     "t": "Prod. minéraux ",
+     "sz": 9.33
+    },
+    {
+     "t": "● ",
+     "sz": 10.67
+    },
+    {
+     "t": "Prod. végétaux ",
+     "sz": 9.33
+    },
+    {
+     "t": "● ",
+     "sz": 10.67
+    },
+    {
+     "t": "Métaux ",
+     "sz": 9.33
+    }
+   ]
+  ],
+  "p2-port_3_card": [
+   [
+    "Nacala",
+    " (373 navires/an)"
+   ],
+   [
+    "Par voie maritime : importations ",
+    "12 %",
+    ", exportations ",
+    "31 %"
+   ],
+   [
+    "Основные проходящие отраслевые группы торговли",
+    ":"
+   ],
+   [
+    {
+     "t": "● ",
+     "sz": 10.67
+    },
+    {
+     "t": "Prod. minéraux ",
+     "sz": 9.33
+    },
+    {
+     "t": "● ",
+     "sz": 10.67
+    },
+    {
+     "t": "Métaux ",
+     "sz": 9.33
+    },
+    {
+     "t": "● ",
+     "sz": 10.67
+    },
+    {
+     "t": "Prod. végétaux ",
+     "sz": 9.33
+    }
+   ]
+  ],
+  "p2-school_enrollment_primary": [
+   [
+    "119 %"
+   ]
+  ],
+  "p2-primary_sub_saharan_africa": [
+   [
+    "96%"
+   ]
+  ],
+  "p2-school_enrollment_primary_year": [
+   [
+    "2022"
+   ]
+  ],
+  "p2-school_enrollment_secondary": [
+   [
+    "37 %"
+   ]
+  ],
+  "p2-secondary_sub_saharan_africa": [
+   [
+    "43%"
+   ]
+  ],
+  "p2-school_enrollment_secondary_year": [
+   [
+    "2017"
+   ]
+  ],
+  "p2-school_enrollment_tertiary": [
+   [
+    "7 %"
+   ]
+  ],
+  "p2-tertiary_sub_saharan_africa": [
+   [
+    "9,1%"
+   ]
+  ],
+  "p2-school_enrollment_tertiary_year": [
+   [
+    "2018"
+   ]
+  ],
+  "p2-tertiary_sub_saharan_africa_caption": [
+   [
+    "moyenne de l'Afrique subsaharienne en 2018"
+   ]
+  ],
+  "p2-gov_exp_on_edu_%_gdp": [
+   [
+    "6 % PIB"
+   ]
+  ],
+  "p2-gov_sub_saharan_africa": [
+   [
+    "3,1%"
+   ]
+  ],
+  "p2-gov_exp_on_edu_%_gdp_year": [
+   [
+    "2022"
+   ]
+  ],
+  "p2-gov_sub_saharan_africa_caption": [
+   [
+    "moyenne de l'Afrique subsaharienne en 2022"
+   ]
+  ],
+  "p2-h_spend_sh_gdp": [
+   [
+    "8,5%"
+   ]
+  ],
+  "p2-h_spend_sh_gdp_rank": [
+   [
+    "9/54"
+   ]
+  ],
+  "p2-h_spend_year": [
+   [
+    "2023 ",
+    "г."
+   ]
+  ],
+  "p2-fert_rate": [
+   [
+    "4,7"
+   ]
+  ],
+  "p2-fert_rate_rank": [
+   [
+    "9/54"
+   ]
+  ],
+  "p2-fert_rate_year": [
+   [
+    "202",
+    "4",
+    " ",
+    "г."
+   ]
+  ],
+  "p2-inf_mort": [
+   [
+    "44"
+   ]
+  ],
+  "p2-inf_mort_year": [
+   [
+    "202",
+    "4",
+    " ",
+    "г."
+   ]
+  ],
+  "p2-basic_sanit": [
+   [
+    "39%"
+   ]
+  ],
+  "p2-basic_sanit_rank": [
+   [
+    "33",
+    "/54"
+   ]
+  ],
+  "p2-basic_sanit_year": [
+   [
+    "2024",
+    ""
+   ]
+  ],
+  "p2-out_pocket_exp": [
+   [
+    "10%"
+   ]
+  ],
+  "p2-out_pocket_exp_rank": [
+   [
+    "49",
+    "/54"
+   ]
+  ],
+  "p2-out_pocket_exp_year": [
+   [
+    "2023 ",
+    "г."
+   ]
+  ],
+  "p2-beds_per_10000": [
+   [
+    "7,4"
+   ]
+  ],
+  "p2-beds_per_10000_year": [
+   [
+    "2021",
+    ""
+   ]
+  ],
+  "p3-pr_1_title": [
+   [
+    "Projet 1."
+   ]
+  ],
+  "p3-pr_2_title": [
+   [
+    "Projet 2."
+   ]
+  ],
+  "p3-pr_3_title": [
+   [
+    "Projet 3."
+   ]
+  ],
+  "p3-pr_4_title": [
+   [
+    "Projet 4."
+   ]
+  ],
+  "p3-pr_5_title": [
+   [
+    "Projet 5."
+   ]
+  ],
+  "p3-pr_6_title": [
+   [
+    "Projet 6."
+   ]
+  ],
+  "p2-pr_ru_list": [
+   [
+    {
+     "t": "Projets russes au Mozambique :",
+     "sz": 11.52
+    }
+   ],
+   [
+    {
+     "t": "Depuis mars 2019, la société à capitaux russes Tazetta Resources ",
+     "u": false,
+     "b": false,
+     "color": "#000000",
+     "sz": 10.24
+    },
+    {
+     "t": "extrait",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://clubofmozambique.com/news/mozambique-tazetta-resources-exports-372000-tons-of-ilmenite-from-2020-to-2022/",
+     "sz": 10.24
+    },
+    {
+     "t": " de l'ilménite et du zircon sur le gisement de sables lourds de Quichanga, dans le district de Pebane (province de Zambézie) ; l'investissement s'élève à 16 M USD, et environ 368 000 tonnes d'ilménite et 32 000 tonnes de zircon ont été exportées en 2020–2022.",
+     "u": false,
+     "b": false,
+     "color": "#000000",
+     "sz": 10.24
+    }
+   ],
+   [
+    {
+     "t": "En 2023, East Agro, filiale de Tazetta Resources, a commencé à construire dans le village de Guruai (district de ",
+     "u": false,
+     "b": false,
+     "color": "#000000",
+     "sz": 10.24
+    },
+    {
+     "t": "Mocubela",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://www.foodbusinessmea.com/private-investor-inject-us4-8m-into-construction-of-new-coconut-processing-plant-in-mozambique/",
+     "sz": 10.24
+    },
+    {
+     "t": ", province de Zambézie) une usine de transformation de noix de coco de 4,8 M USD, d'une capacité de 20 000 noix par jour ; en octobre 2026, aucune mise en service n'avait été annoncée.",
+     "u": false,
+     "b": false,
+     "color": "#000000",
+     "sz": 10.24
+    }
+   ],
+   [
+    {
+     "t": "En 2017, la Russie ",
+     "u": false,
+     "b": false,
+     "color": "#000000",
+     "sz": 10.24
+    },
+    {
+     "t": "a converti",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://internationalfinance.com/economy/russia-debt-development-initiative-support-school-meals-mozambique/",
+     "sz": 10.24
+    },
+    {
+     "t": " 40 M USD de dette mozambicaine en un programme quinquennal d'alimentation scolaire du PAM pour 150 000 élèves ; en octobre 2025, le ministère de l'Éducation du Mozambique a annoncé que le financement russe du programme prenait fin en 2025.",
+     "u": false,
+     "b": false,
+     "color": "#000000",
+     "sz": 10.24
+    }
+   ],
+   [
+    {
+     "t": "La Russie et le Mozambique ",
+     "u": false,
+     "b": false,
+     "color": "#000000",
+     "sz": 10.24
+    },
+    {
+     "t": "coopèrent",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://rosnedra.gov.ru/press/news/v-moskve-proshlo-plenarnoe-zasedanie-rossiysko-mozambikskoy-mezhpravkomissii/",
+     "sz": 10.24
+    },
+    {
+     "t": " en géologie dans le cadre d'un programme commun pour 2024–2027 et d'un mémorandum entre le ministère russe des Ressources naturelles et le ministère des Ressources minérales et de l'Énergie du Mozambique ; une « classe Karpinsky » fonctionne à Maputo. La 4e session de la commission intergouvernementale (Moscou, 29 septembre – 1er octobre 2026) s'est conclue par la signature d'un protocole.",
+     "u": false,
+     "b": false,
+     "color": "#000000",
+     "sz": 10.24
+    }
+   ],
+   [
+    {
+     "t": "Dans le cadre de la Grande expédition africaine, le navire de recherche Atlantida de Rosrybolovstvo ",
+     "u": false,
+     "b": false,
+     "color": "#000000",
+     "sz": 10.24
+    },
+    {
+     "t": "a mené",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://fish.gov.ru/news/2025/05/21/rossijskie-uchenye-zavershili-issledovaniya-v-rajone-mozambika-v-ramkah-bolshoj-afrikanskoj-ekspediczii/",
+     "sz": 10.24
+    },
+    {
+     "t": " une campagne de chalutage de 50 jours dans les eaux mozambicaines, achevée en mai 2025 ; les scientifiques ont recensé 611 espèces de poissons et 257 espèces d'invertébrés.",
+     "u": false,
+     "b": false,
+     "color": "#000000",
+     "sz": 10.24
+    }
+   ],
+   [
+    {
+     "t": "La Russie accorde chaque année au Mozambique un quota de places gratuites dans ses universités : 75 pour l'année universitaire 2025/26 (30 avant 2020). En juillet 2026 à Maputo, Sergueï Lavrov a fait état d'une hausse du nombre de bourses en 2025 et confirmé que la Russie était prête à offrir des places supplémentaires.",
+     "u": false,
+     "b": false,
+     "color": "#000000",
+     "sz": 10.24
+    }
+   ],
+   [
+    {
+     "t": "En mars 2026, l'EMERCOM de Russie a acheminé au Mozambique environ 29 tonnes d'aide humanitaire pour les zones inondées : vivres, produits de première nécessité, tentes et couvertures.",
+     "u": false,
+     "b": false,
+     "color": "#000000",
+     "sz": 10.24
+    }
+   ]
+  ],
+  "p1-inv_pr_list": [
+   [
+    {
+     "t": "L'usine de GNL Coral South fonctionne depuis 2022 et produit 3,4 millions de tonnes par an. Elle est exploitée par Eni avec la compagnie nationale d'hydrocarbures du Mozambique ENH, le portugais Galp Energia et le sud-coréen KOGAS. Eni et ExxonMobil préparent dans la province septentrionale de Cabo Delgado une autre usine, Rovuma LNG, alimentée par le gaz des gisements offshore de l'Area 4.",
+     "u": false,
+     "color": "#000000",
+     "sz": 7.8
+    }
+   ],
+   [
+    {
+     "t": "Le français TotalEnergies construit une usine similaire de 13,1 millions de tonnes par an. Il a repris le chantier le 29 janvier 2026 et, au 23 juillet de la même année, en avait porté l'avancement à près de 45 %. Entre 7 000 et 8 000 personnes travaillent sur le site.",
+     "u": false,
+     "color": "#000000",
+     "sz": 7.8
+    }
+   ],
+   [
+    {
+     "t": "Le Mozambique modernise la centrale de Cahora Bassa et en construit deux nouvelles : Temane (450 MW) d'ici 2026 et Mphanda Nkuwa (1,5 GW) d'ici 2032. Le gouvernement promet l'électricité à tout le pays d'ici 2030, soit 4,9 millions de raccordements, mais les 18,6 Md USD du programme n'ont pas été réunis.",
+     "u": false,
+     "color": "#000000",
+     "sz": 7.8
+    }
+   ],
+   [
+    {
+     "t": "Le corridor de Nacala repose sur une voie ferrée de 912 km reliant Moatize au port de Nacala-a-Velha, qui traverse le Malawi, pays enclavé. La Banque mondiale et ses partenaires apportent 123,3 M USD pour sa réhabilitation : d'ici 2030, le sucre de Blantyre (Malawi) devrait rejoindre le port en 36 heures au lieu de 72.",
+     "u": false,
+     "color": "#000000",
+     "sz": 7.8
+    }
+   ]
+  ],
+  "p1-el_text": [
+   [
+    {
+     "t": "Le Mozambique ",
+     "sz": 10.74
+    },
+    {
+     "t": "dispose",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://africa-energy-portal.org/aep/country/mozambique",
+     "sz": 10.74
+    },
+    {
+     "t": " d'importantes ressources hydroélectriques, gazières et renouvelables, mais son système électrique reste fragmenté et nécessite environ 6,5 Md USD d'investissements dans de nouvelles capacités et réseaux. Même les grands projets prévus ne suffisent pas à l'accès universel, surtout en zone rurale. Les autorités voient dans le gaz naturel un combustible de transition pour financer et développer un réseau unifié, tout en préparant l'essor du solaire, de l'éolien et de l'hydroélectricité.",
+     "sz": 10.74
+    }
+   ]
+  ],
+  "p1-pol_text": [
+   [
+    {
+     "t": "Фактический лидер",
+     "sz": 10.67
+    }
+   ],
+   [
+    {
+     "t": "Président Daniel Chapo",
+     "sz": 10.67
+    }
+   ],
+   [
+    {
+     "t": "En fonction depuis le 15.01.2025 (1 an)",
+     "sz": 10.67
+    }
+   ],
+   [
+    {
+     "t": "Arrivé au pouvoir par succession politique",
+     "sz": 10.67
+    }
+   ],
+   [],
+   [
+    {
+     "t": "Prochaines élections",
+     "sz": 10.67
+    }
+   ],
+   [
+    {
+     "t": "oct. 2029 – élections générales",
+     "sz": 10.67
+    }
+   ],
+   [
+    {
+     "t": "",
+     "sz": 10.67
+    }
+   ]
+  ],
+  "p1-pol_territory": [
+   [
+    "86%"
+   ],
+   [
+    "территорий под эффективным контролем государства*"
+   ]
+  ],
+  "p1-import_total": [
+   [
+    "1964"
+   ],
+   [
+    "1851"
+   ],
+   [
+    "1481"
+   ],
+   [
+    "1464"
+   ],
+   [
+    "982"
+   ],
+   [
+    "597"
+   ],
+   [
+    "236"
+   ],
+   [
+    "203"
+   ],
+   [
+    "154"
+   ],
+   [
+    "280"
+   ]
+  ],
+  "p1-export_total": [
+   [
+    "4836"
+   ],
+   [
+    "1289"
+   ],
+   [
+    "1015"
+   ],
+   [
+    "605"
+   ],
+   [
+    "198"
+   ],
+   [
+    "68"
+   ],
+   [
+    "55"
+   ],
+   [
+    "44"
+   ],
+   [
+    "41"
+   ],
+   [
+    "59"
+   ]
+  ],
+  "p2-roads_km_1": [
+   [
+    "3 905"
+   ]
+  ],
+  "p2-roads_km_2": [
+   [
+    "3 430"
+   ]
+  ],
+  "p2-roads_km_3": [
+   [
+    "11 673"
+   ]
+  ],
+  "p2-roads_km_4": [
+   [
+    "3 179"
+   ]
+  ],
+  "p1-pol_note": [
+   [
+    "*Территория, где государство ",
+    "сохраняет",
+    " верховную власть и способно подавить конкурирующие центры контроля"
+   ]
+  ],
+  "p1-debt_note": [
+   [
+    "Прим: Кредиты от международных организаций, как правило, низкорисковые и предоставляются по льготным ставкам"
+   ]
+  ],
+  "p1-investors_info": [
+   [
+    "Principaux investisseurs en 2024, part en %"
+   ]
+  ],
+  "p1-agro_info": [
+   [
+    "Топ-4 культуры, 2023 г.",
+    ",",
+    " млн тонн"
+   ]
+  ],
+  "p1-debt_source": [
+   [
+    "Source : FMI"
+   ]
+  ],
+  "p1-res_comment": [
+   [
+    ""
+   ]
+  ],
+  "p1-res_star": [
+   [
+    ""
+   ]
+  ],
+  "p2-tr_ru_source": [
+   [
+    "Source : ",
+    "UN Comtrade, ",
+    "données",
+    " du Mozambique"
+   ]
+  ],
+  "p2-TextBox 48": [
+   [
+    "млн чел."
+   ]
+  ],
+  "p2-tour_dir_gdp": [
+   [
+    "1,9%"
+   ]
+  ],
+  "p2-TextBox 15": [
+   [
+    "3%"
+   ]
+  ],
+  "p2-TextBox 10": [
+   [
+    "202",
+    "5",
+    " ",
+    "г."
+   ]
+  ],
+  "p2-TextBox 16": [
+   [
+    "среднее по Африке "
+   ]
+  ],
+  "p2-tour_dir_empl": [
+   [
+    "1,7%"
+   ]
+  ],
+  "p2-TextBox 18": [
+   [
+    "2,1%"
+   ]
+  ],
+  "p2-TextBox 34": [
+   [
+    "202",
+    "5",
+    " ",
+    "г."
+   ]
+  ],
+  "p2-TextBox 38": [
+   [
+    "Прямой вклад туризма в занятость, % общей занятости"
+   ]
+  ],
+  "p2-TextBox 20": [
+   [
+    "среднее по Африке "
+   ]
+  ],
+  "p2-rail_km": [
+   [
+    {
+     "t": "2 900 km",
+     "sz": 16.0
+    }
+   ],
+   [
+    "действующих ж/д"
+   ]
+  ],
+  "p2-rail_km_rank": [
+   [
+    "7/54"
+   ]
+  ],
+  "p2-TextBox 3630": [
+   [
+    ""
+   ]
+  ],
+  "p2-mode_IPS_ru": [
+   [
+    {
+     "t": "Межсекторная",
+     "sz": 9.57
+    }
+   ]
+  ],
+  "p2-status_id": [
+   [
+    {
+     "t": "Non",
+     "sz": 10.67
+    }
+   ],
+   [
+    ""
+   ]
+  ],
+  "p2-status_dpi": [
+   [
+    {
+     "t": "Prévu/pilote",
+     "sz": 10.67
+    }
+   ]
+  ],
+  "p2-status_dpi_year": [
+   [
+    "en 2024"
+   ]
+  ],
+  "p2-datacenters": [
+   [
+    "6"
+   ]
+  ],
+  "p2-mode_IPS_ru_year": [
+   [
+    "2026 г."
+   ]
+  ],
+  "p2-status_id_year": [
+   [
+    "en 2024"
+   ]
+  ],
+  "p2-median_speed_fixed_internet_ookla": [
+   [
+    "49"
+   ]
+  ],
+  "p2-edu_source": [
+   [
+    "Source : Banque mondiale"
+   ]
+  ],
+  "p1-gdp_str_year": [
+   [
+    "Structure du PIB (valeur ajoutée), 2022"
+   ]
+  ],
+  "p1-gdp_str_source": [
+   [
+    "Источник: Африканский банк развития"
+   ]
+  ],
+  "p1-gdp_ppp": [
+   [
+    "60,5"
+   ]
+  ],
+  "p1-gdp_n": [
+   [
+    "22,3"
+   ]
+  ],
+  "p1-pop": [
+   [
+    "35,6"
+   ]
+  ],
+  "p1-sur": [
+   [
+    "799"
+   ]
+  ],
+  "p1-gdp_pc_ppp": [
+   [
+    "1",
+    ",",
+    "7"
+   ]
+  ],
+  "p1-fert": [
+   [
+    "4,7"
+   ]
+  ],
+  "p1-res": [
+   [
+    "3,4"
+   ]
+  ],
+  "p1-tr_b": [
+   [
+    "-14%"
+   ]
+  ],
+  "p1-gdp_ppp_rank": [
+   [
+    "29",
+    "/54"
+   ]
+  ],
+  "p1-gdp_n_rank": [
+   [
+    "25/54"
+   ]
+  ],
+  "p1-pop_rank": [
+   [
+    "13/54"
+   ]
+  ],
+  "p1-fert_rank": [
+   [
+    "9/54"
+   ]
+  ],
+  "p1-sur_rank": [
+   [
+    "16/54"
+   ]
+  ],
+  "p1-gdp_pc_ppp_rank": [
+   [
+    "49/54"
+   ]
+  ],
+  "p1-sov_r": [
+   [
+    "CC"
+   ]
+  ],
+  "p1-sov_sour": [
+   [
+    "Fitch"
+   ]
+  ],
+  "p1-res_year": [
+   [
+    "2024 ",
+    "г."
+   ]
+  ],
+  "p1-tr_b_year": [
+   [
+    "202",
+    "5",
+    " ",
+    "г."
+   ]
+  ],
+  "p1-sources_explanation": [
+   [
+    "X/54 – ",
+    "рейтинг среди стран Африки (без Западной Сахары)"
+   ]
+  ],
+  "p1-el_access": [
+   [
+    "37%"
+   ]
+  ],
+  "p1-el_firms": [
+   [
+    "59%"
+   ]
+  ],
+  "p1-el_firms_year": [
+   [
+    "202",
+    "5",
+    "",
+    ""
+   ]
+  ],
+  "p1-generation_title": [
+   [
+    "Principales sources d'énergie – hydroélectricité et gaz"
+   ]
+  ],
+  "p1-gdp_note": [
+   [
+    {
+     "t": "Croissance annuelle moyenne de 2,1 % sur 2021–2025.",
+     "sz": 12.0
+    }
+   ],
+   [
+    {
+     "t": "En 2025, la croissance ",
+     "sz": 12.0
+    },
+    {
+     "t": "a ralenti",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://www.afdb.org/en/countries/southern-africa/mozambique/mozambique-economic-outlook",
+     "sz": 12.0
+    },
+    {
+     "t": " de 2,1 % à 0,2 %. L'instabilité au Cabo Delgado a perturbé le secteur extractif, et la consommation publique a reculé.",
+     "sz": 12.0
+    }
+   ],
+   [
+    {
+     "t": "La BAD prévoit une croissance de 2,1 % en 2026 et de 3,5 % en 2027, portée par la reprise du secteur extractif et la hausse de la consommation privée et de l'investissement.",
+     "sz": 12.0
+    }
+   ]
+  ],
+  "p1-debt_caption": [
+   [
+    "Dette extérieure en 2024 – 40 % du PIB"
+   ],
+   [
+    "Risque de surendettement – ",
+    "élevé"
+   ]
+  ],
+  "p1-import_info": [
+   [
+    "Импорт, 2024 г."
+   ]
+  ],
+  "p1-export_title": [
+   [
+    "Экспорт, 2024 г."
+   ]
+  ],
+  "p1-import_subtitle": [
+   [
+    {
+     "t": "Principal groupe d'importation – produits pétroliers et gaz naturel",
+     "sz": 13.33
+    }
+   ]
+  ],
+  "p1-TextBox 3613": [
+   [
+    {
+     "t": "Principal groupe d'exportation – produits pétroliers et gaz naturel",
+     "sz": 13.33
+    }
+   ]
+  ],
+  "p1-investors_title": [
+   [
+    "Principaux investisseurs – EAU et Maurice"
+   ]
+  ],
+  "p2-tourism_note": [
+   [
+    "Прим: Въездные туристические прибытия включают отдых, посещение родственников, шопинг и деловые поездки, но исключают трудовую миграцию."
+   ],
+   [
+    "Источник:",
+    " World Travel & Tourism Council "
+   ]
+  ],
+  "p2-inbound_arrivals_title": [
+   [
+    "Principaux marchés émetteurs : l'Afrique du Sud et le Zimbabwe"
+   ]
+  ],
+  "p2-total_visitors_mln": [
+   [
+    "Всего"
+   ],
+   [
+    "2,5"
+   ],
+   [
+    "millions"
+   ]
+  ],
+  "p2-water_caption": [
+   [
+    "Доступ к улучшенным источникам воды (менее 30 мин. на поход туда-обратно), доля населения, 2024 г."
+   ]
+  ],
+  "p2-water_title": [
+   [
+    "Accès à l'eau – faible"
+   ]
+  ],
+  "p2-imp_ru_title": [
+   [
+    "Exportations russes, M USD, 2024 "
+   ]
+  ],
+  "p2-exp_ru_title": [
+   [
+    "Importations russes, milliers USD, 2024 "
+   ]
+  ],
+  "p2-food_africa_total": [
+   [
+    "2556 ккал "
+   ]
+  ],
+  "p2-food_country_total": [
+   [
+    "2 186 kcal "
+   ]
+  ],
+  "p2-food_title": [
+   [
+    {
+     "t": "Culture principale – manioc",
+     "sz": 11.33
+    }
+   ]
+  ],
+  "p2-food_info": [
+   [
+    "Источники пищевой энергии, "
+   ],
+   [
+    "ккал на душу населения в день, 2023 г."
+   ]
+  ],
+  "p1-title": [
+   [
+    {
+     "t": "MOZAMBIQUE : ",
+     "sz": 27.0
+    },
+    {
+     "t": "ÉCONOMIE EXTRACTIVE AVEC DE GRANDS PROJETS GAZIERS ET DES RISQUES D'ENDETTEMENT",
+     "sz": 27.0
+    }
+   ]
+  ],
+  "p1-description": [
+   [
+    {
+     "t": "L'agriculture fournit l'essentiel des emplois au Mozambique, tandis que les exportations se concentrent sur le charbon, le gaz et l'aluminium. Les grands projets extractifs attirent des capitaux étrangers mais sont peu liés aux entreprises locales. Le secteur gazier peut accroître les recettes d'exportation, mais le développement est freiné par un endettement élevé, la pénurie de devises, des infrastructures peu fiables et le conflit armé.",
+     "sz": 14.0
+    }
+   ]
+  ],
+  "p1-top_com_1_rank": [
+   [
+    "2e"
+   ]
+  ],
+  "p1-top_com_2_rank": [
+   [
+    "3e"
+   ]
+  ],
+  "p1-top_com_3_rank": [
+   [
+    "4e"
+   ]
+  ],
+  "p1-top_com_4_rank": [
+   [
+    "6e"
+   ]
+  ],
+  "p1-top_com_5_rank": [
+   [
+    "8e"
+   ]
+  ],
+  "p1-top_com_6_rank": [
+   [
+    "13e"
+   ]
+  ],
+  "p1-top_com_7_rank": [
+   [
+    "9e"
+   ]
+  ],
+  "p1-top_com_8_rank": [
+   [
+    "17e"
+   ]
+  ],
+  "p1-top_com_9_rank": [
+   [
+    "42e"
+   ]
+  ],
+  "p1-top_com_10_rank": [
+   [
+    "32e"
+   ]
+  ],
+  "p1-top_com_info": [
+   [
+    "Доля мировой добычи, 2024 г."
+   ]
+  ]
+ },
+ "charts": {
+  "p1-agro_chart": {
+   "categories": [
+    "Ressources",
+    "Utilisations",
+    "Ressources",
+    "Utilisations",
+    "Ressources",
+    "Utilisations",
+    "Ressources",
+    "Utilisations",
+    "Ressources",
+    "Utilisations"
+   ],
+   "labelNumFmt": "0.0",
+   "series": [
+    {
+     "values": [
+      null,
+      3.5,
+      null,
+      0.94,
+      null,
+      0.24,
+      null,
+      0.37,
+      null,
+      7.28
+     ],
+     "labels": {
+      "points": {
+       "5": {
+        "delete": true
+       },
+       "7": {
+        "delete": true
+       }
+      }
+     },
+     "name": "Consommation, etc.",
+     "color": "#112C3F"
+    },
+    {
+     "values": [
+      null,
+      1.4,
+      null,
+      null,
+      null,
+      1.38,
+      null,
+      1.91,
+      null,
+      0.33
+     ],
+     "labels": {
+      "points": {
+       "9": {
+        "delete": true
+       }
+      }
+     },
+     "name": "Transformation ",
+     "color": "#4190CB"
+    },
+    {
+     "values": [
+      null,
+      0.77,
+      null,
+      null,
+      null,
+      null,
+      null,
+      0.02,
+      null,
+      null
+     ],
+     "labels": {
+      "points": {
+       "7": {
+        "delete": true
+       }
+      }
+     },
+     "name": "Exportations",
+     "color": "#C0DAEE"
+    },
+    {
+     "values": [
+      4.59,
+      null,
+      0.93,
+      null,
+      1.62,
+      null,
+      2.12,
+      null,
+      7.61,
+      null
+     ],
+     "name": "Production",
+     "color": "#808080"
+    },
+    {
+     "values": [
+      0.1,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "labels": {
+      "points": {
+       "0": {
+        "delete": true
+       }
+      }
+     },
+     "name": "Variation des stocks",
+     "color": "#BFBFBF"
+    },
+    {
+     "values": [
+      0.97,
+      null,
+      0.01,
+      null,
+      null,
+      null,
+      0.17,
+      null,
+      null,
+      null
+     ],
+     "labels": {
+      "points": {
+       "2": {
+        "delete": true
+       },
+       "6": {
+        "delete": true
+       }
+      }
+     },
+     "name": "Importations",
+     "color": "#D9D9D9"
+    }
+   ],
+   "valUnit": 2,
+   "valMax": 8
+  },
+  "p1-debt_treemap": {
+   "nodes": [
+    {
+     "path": [
+      "Créanciers multilatéraux",
+      "Créanciers multilatéraux"
+     ],
+     "value": 0.19664735213055842,
+     "color": "#80B5DC"
+    },
+    {
+     "path": [
+      "Obligations",
+      "Obligations"
+     ],
+     "value": 0.03955653738110131,
+     "color": "#C0DAEE"
+    },
+    {
+     "path": [
+      "Créanciers\nbilatéraux",
+      "Chine"
+     ],
+     "value": 0.06,
+     "color": "#112C3F"
+    },
+    {
+     "path": [
+      "Créanciers\nbilatéraux",
+      "Portugal"
+     ],
+     "value": 0.019696018030799924,
+     "color": "#112C3F"
+    },
+    {
+     "path": [
+      "Créanciers\nbilatéraux",
+      "Autres"
+     ],
+     "value": 0.08626470495376033,
+     "color": "#112C3F"
+    }
+   ],
+   "empty": false
+  },
+  "p1-import_chart": {
+   "categories": [
+    "Autres",
+    "Matériaux BTP",
+    "Bois",
+    "Textiles",
+    "Métaux",
+    "Équip. mécaniques",
+    "Produits chimiques",
+    "Machines et équip.",
+    "Produits végétaux",
+    "Produits pétroliers, gaz"
+   ],
+   "series": [
+    {
+     "name": "Afrique du Sud",
+     "values": [
+      0.211921,
+      0.3255,
+      0.49745,
+      0.2176,
+      0.434757,
+      0.319,
+      0.20172,
+      0.256374,
+      0.2716,
+      0.1483
+     ],
+     "color": "#173A54"
+    },
+    {
+     "name": "Chine",
+     "values": [
+      0.263026,
+      0.2011,
+      0.139086,
+      0.3799,
+      0.290071,
+      0.2551,
+      0.177118,
+      0.331767,
+      0.0433,
+      0.0099
+     ],
+     "color": "#4190CB"
+    },
+    {
+     "name": "Inde",
+     "values": [
+      0.020502,
+      0.1195,
+      0.09959,
+      0.0407,
+      0.070993,
+      0.0398,
+      0.10031,
+      0.057794,
+      0.0638,
+      0.0711
+     ],
+     "color": "#80B5DC"
+    },
+    {
+     "name": "Singapour",
+     "values": [
+      0.057006,
+      0.0,
+      0.009599,
+      0.0017,
+      0.0024,
+      0.0063,
+      0.060306,
+      0.0021,
+      0.0055,
+      0.1555
+     ],
+     "color": "#C0DAEE"
+    },
+    {
+     "name": "EAU",
+     "values": [
+      0.09571,
+      0.017,
+      0.032197,
+      0.0298,
+      0.033197,
+      0.0202,
+      0.034703,
+      0.012799,
+      0.0281,
+      0.1664
+     ],
+     "color": "#C0DAEECC"
+    },
+    {
+     "name": "Autres",
+     "values": [
+      0.351835,
+      0.3369,
+      0.222078,
+      0.3303,
+      0.168583,
+      0.3596,
+      0.425843,
+      0.339166,
+      0.5877,
+      0.4488
+     ],
+     "color": "#D9D9D9B8"
+    }
+   ]
+  },
+  "p1-export_chart": {
+   "categories": [
+    "Autres",
+    "Chaussures, coiffures, etc.",
+    "Machines et équip.",
+    "Produits chimiques",
+    "Bois",
+    "Métaux",
+    "Produits minéraux*",
+    "Produits végétaux",
+    "Aluminium",
+    "Produits pétroliers, gaz"
+   ],
+   "series": [
+    {
+     "name": "Afrique du Sud",
+     "values": [
+      0.612439,
+      0.9864,
+      0.2662,
+      0.1561,
+      0.176918,
+      0.1624,
+      0.009001,
+      0.1053,
+      0.0263,
+      0.190681
+     ],
+     "color": "#173A54"
+    },
+    {
+     "name": "Chine",
+     "values": [
+      0.025097,
+      0.0,
+      0.001,
+      0.0169,
+      0.170517,
+      0.0729,
+      0.533253,
+      0.2087,
+      0.0021,
+      0.161984
+     ],
+     "color": "#4190CB"
+    },
+    {
+     "name": "Inde",
+     "values": [
+      0.020898,
+      0.0,
+      0.0025,
+      0.0059,
+      0.013501,
+      0.1061,
+      0.022302,
+      0.1973,
+      0.0025,
+      0.253975
+     ],
+     "color": "#80B5DC"
+    },
+    {
+     "name": "Singapour",
+     "values": [
+      0.0002,
+      0.0,
+      0.0002,
+      0.0016,
+      0.0,
+      0.0,
+      0.0,
+      0.004,
+      0.265,
+      0.076492
+     ],
+     "color": "#C0DAEE"
+    },
+    {
+     "name": "Autres",
+     "values": [
+      0.341366,
+      0.0136,
+      0.7301,
+      0.8195,
+      0.639064,
+      0.6586,
+      0.435444,
+      0.4847,
+      0.7041,
+      0.316868
+     ],
+     "color": "#D9D9D9B8"
+    }
+   ]
+  },
+  "p1-investors_chart": {
+   "categories": [
+    "EAU",
+    "Maurice",
+    "Inde",
+    "Portugal",
+    "Pays-Bas",
+    "Autres pays"
+   ],
+   "series": [
+    {
+     "values": [
+      0.31672,
+      0.23947,
+      0.11138,
+      0.10306,
+      0.07185,
+      0.15752
+     ]
+    }
+   ]
+  },
+  "p2-water_chart": {
+   "categories": [
+    "Mozambique",
+    "Afrique\nsubsah.",
+    "Monde"
+   ],
+   "series": [
+    {
+     "values": [
+      0.666252,
+      0.675358,
+      0.914529
+     ],
+     "points": {
+      "0": "#4190CB",
+      "1": "#4190CB99",
+      "2": "#4190CB99"
+     }
+    }
+   ]
+  },
+  "p2-pop_chart": {
+   "categories": [
+    "2000",
+    "2025",
+    "2050"
+   ],
+   "labelNumFmt": "#,##0,",
+   "series": [
+    {
+     "name": "Moins de 15 ans",
+     "values": [
+      8168.71,
+      15737.98,
+      21840.69
+     ],
+     "labels": {
+      "points": {
+       "0": {
+        "numFmt": "#,##0,"
+       },
+       "1": {
+        "numFmt": "#,##0,"
+       },
+       "2": {
+        "numFmt": "#,##0,"
+       }
+      }
+     }
+    },
+    {
+     "name": "15–59 ans",
+     "values": [
+      9174.69,
+      18434.73,
+      37994.74
+     ],
+     "labels": {
+      "points": {
+       "0": {
+        "numFmt": "#,##0,"
+       },
+       "1": {
+        "numFmt": "#,##0,"
+       },
+       "2": {
+        "numFmt": "#,##0,"
+       }
+      }
+     }
+    },
+    {
+     "name": "60 ans et plus",
+     "values": [
+      786.25,
+      1458.94,
+      3695.52
+     ],
+     "labels": {
+      "points": {
+       "0": {
+        "numFmt": "#,##0.0,"
+       },
+       "1": {
+        "numFmt": "#,##0,"
+       },
+       "2": {
+        "numFmt": "#,##0,"
+       }
+      }
+     }
+    },
+    {
+     "name": "Âge médian, ans (axe de droite)",
+     "values": [
+      16.16,
+      16.5,
+      21.64
+     ]
+    }
+   ],
+   "valUnit": 20000
+  },
+  "p2-imp_ru_chart": {
+   "categories": [
+    "Machines et équip.",
+    "Produits végétaux",
+    "Engrais",
+    "Céréales"
+   ],
+   "valNumFmt": "#,##0",
+   "valUnit": 25.0,
+   "labelNumFmt": "#,##0",
+   "series": [
+    {
+     "values": [
+      0.02,
+      1.28,
+      42.25,
+      121.07
+     ],
+     "name": "2024",
+     "labels": {
+      "points": {
+       "0": {
+        "numFmt": "#,##0.00"
+       },
+       "1": {
+        "numFmt": "#,##0.0"
+       },
+       "2": {
+        "numFmt": "#,##0"
+       },
+       "3": {
+        "numFmt": "#,##0"
+       }
+      }
+     }
+    }
+   ]
+  },
+  "p1-generation_chart": {
+   "categories": [
+    "Mozambique"
+   ],
+   "series": [
+    {
+     "name": "Gaz",
+     "values": [
+      0.15816
+     ],
+     "color": "#0C1D2A"
+    },
+    {
+     "name": "Produits pétroliers et autres combustibles fossiles",
+     "values": [
+      0.00758
+     ],
+     "color": "#112C3F"
+    },
+    {
+     "name": "Bioénergie",
+     "values": [
+      0.00657
+     ],
+     "color": "#4190CB"
+    },
+    {
+     "name": "Énergie solaire",
+     "values": [
+      0.00404
+     ],
+     "color": "#80B5DC",
+     "labels": {
+      "points": {
+       "0": {
+        "delete": true
+       }
+      }
+     }
+    },
+    {
+     "name": "Hydroélectricité",
+     "values": [
+      0.82365
+     ],
+     "color": "#C0DAEE"
+    }
+   ]
+  },
+  "p2-roads_chart": {
+   "categories": [
+    "Autres routes",
+    "Routes régionales",
+    "Routes nationales",
+    "Grands axes"
+   ],
+   "series": [
+    {
+     "values": [
+      0.00553650633867061,
+      0.15048015556869093,
+      0.8574010904107991,
+      0.9990525210622008
+     ],
+     "labels": {
+      "points": {
+       "0": {
+        "delete": true
+       }
+      }
+     }
+    },
+    {
+     "values": [
+      0.9944634936613294,
+      0.849519844431309,
+      0.14259890958920085,
+      0.0009474789377992288
+     ]
+    }
+   ]
+  },
+  "p1-gdp_chart": {
+   "categories": [
+    "2021",
+    "2022",
+    "2023",
+    "2024",
+    "2025",
+    "2026",
+    "2027",
+    "2028",
+    "2029",
+    "2030",
+    "2031"
+   ],
+   "series": [
+    {
+     "name": "Mozambique,\nBAD, mai 2026",
+     "values": [
+      null,
+      null,
+      null,
+      null,
+      -0.2,
+      2.0648,
+      3.5435,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "name": "Mozambique,\nFMI, oct. 2026",
+     "values": [
+      2.4,
+      4.4,
+      5.5,
+      2.2,
+      -0.2,
+      1.0,
+      2.0,
+      2.6,
+      3.1,
+      9.8,
+      13.1
+     ]
+    },
+    {
+     "name": "Afrique,\nFMI, oct. 2026",
+     "values": [
+      4.1,
+      4.5,
+      3.4,
+      3.5,
+      4.5,
+      4.6,
+      4.5,
+      4.5,
+      4.7,
+      4.6,
+      4.6
+     ]
+    }
+   ],
+   "valUnit": 2
+  },
+  "p1-gdp_structure_treemap": {
+   "nodes": [
+    {
+     "path": [
+      "Agriculture"
+     ],
+     "value": 0.280268,
+     "color": "#173A54"
+    },
+    {
+     "path": [
+      "Extraction"
+     ],
+     "value": 0.115023,
+     "color": "#112C3F"
+    },
+    {
+     "path": [
+      "Industrie"
+     ],
+     "value": 0.093101,
+     "color": "#4190CB"
+    },
+    {
+     "path": [
+      "Énergie, eau"
+     ],
+     "value": 0.031647,
+     "color": "#26587E"
+    },
+    {
+     "path": [
+      "Construction"
+     ],
+     "value": 0.015481,
+     "color": "#326F9F"
+    },
+    {
+     "path": [
+      "Services",
+      "Commerce, hôtels et restaurants"
+     ],
+     "value": 0.129253,
+     "color": "#80B5DC"
+    },
+    {
+     "path": [
+      "Services",
+      "Transports, stockage et télécoms"
+     ],
+     "value": 0.09815,
+     "color": "#80B5DC"
+    },
+    {
+     "path": [
+      "Services",
+      "Finance, assurance, immobilier et services aux entreprises"
+     ],
+     "value": 0.092982,
+     "color": "#80B5DC"
+    },
+    {
+     "path": [
+      "Services",
+      "Adm. publique et sécurité"
+     ],
+     "value": 0.073811,
+     "color": "#80B5DC"
+    },
+    {
+     "path": [
+      "Services",
+      "Éducation"
+     ],
+     "value": 0.046433,
+     "color": "#80B5DC"
+    },
+    {
+     "path": [
+      "Services",
+      "Santé"
+     ],
+     "value": 0.016435,
+     "color": "#80B5DC"
+    },
+    {
+     "path": [
+      "Services",
+      "Arts, spectacles et loisirs"
+     ],
+     "value": 0.007414,
+     "color": "#80B5DC"
+    },
+    {
+     "path": [
+      "Services",
+      "Intermédiation financière"
+     ],
+     "value": 0,
+     "color": "#80B5DC"
+    }
+   ],
+   "empty": false
+  },
+  "p2-food_chart": {
+   "categories": [
+    "Afrique",
+    "Mozambique"
+   ],
+   "series": [
+    {
+     "name": "Autres",
+     "values": [
+      null,
+      542.74
+     ],
+     "color": "#D9D9D980"
+    },
+    {
+     "name": "Huile de palme",
+     "values": [
+      null,
+      93.17
+     ],
+     "color": "#B3C5CE"
+    },
+    {
+     "name": "Blé",
+     "values": [
+      null,
+      164.74
+     ],
+     "color": "#C0DAEE"
+    },
+    {
+     "name": "Riz",
+     "values": [
+      null,
+      252.99
+     ],
+     "color": "#80B5DC"
+    },
+    {
+     "name": "Maïs",
+     "values": [
+      null,
+      524.92
+     ],
+     "color": "#4190CB"
+    },
+    {
+     "name": "Manioc",
+     "values": [
+      null,
+      607.56
+     ],
+     "color": "#112C3F"
+    },
+    {
+     "name": "",
+     "values": [
+      2556.0
+     ],
+     "color": "#C0DAEE"
+    }
+   ]
+  },
+  "p2-inbound_arrivals_chart": {
+   "categories": [
+    "Afrique du Sud",
+    "Zimbabwe",
+    "Portugal",
+    "États-Unis",
+    "Royaume-Uni",
+    "Autres"
+   ],
+   "series": [
+    {
+     "values": [
+      0.49,
+      0.14,
+      0.04,
+      0.04,
+      0.04,
+      0.25
+     ]
+    }
+   ]
+  },
+  "p2-exp_ru_chart": {
+   "categories": [
+    "Graines oléagineuses"
+   ],
+   "valNumFmt": "#,##0",
+   "valUnit": 100,
+   "labelNumFmt": "#,##0",
+   "series": [
+    {
+     "values": [
+      270.0
+     ],
+     "name": "2024",
+     "labels": {
+      "points": {
+       "0": {
+        "numFmt": "#,##0"
+       }
+      }
+     }
+    }
+   ]
+  },
+  "p1-top_com_chart": {
+   "categories": [
+    "Bentonite",
+    "Gaz naturel",
+    "Aluminium",
+    "Charbon à coke",
+    "Diatomite",
+    "Tantale",
+    "Graphite",
+    "Zircon",
+    "Béryllium (conc.)",
+    "Titane"
+   ],
+   "series": [
+    {
+     "name": "Share in %",
+     "values": [
+      0.001255,
+      0.002371,
+      0.006973,
+      0.007309,
+      0.015011,
+      0.020173,
+      0.020702,
+      0.1006,
+      0.146813,
+      0.211314
+     ]
+    }
+   ],
+   "valCeiling": 1,
+   "valHeadroom": 0.5,
+   "rankChars": 4,
+   "valNumFmt": "0%",
+   "valUnit": 0.05
+  },
+  "p2-rail_usage_chart": {
+   "categories": [
+    "Mozambique"
+   ],
+   "series": [
+    {
+     "name": "fret",
+     "values": [
+      0.267786
+     ],
+     "color": "#112C3F"
+    },
+    {
+     "name": "mixte",
+     "values": [
+      0.732214
+     ],
+     "color": "#C0DAEE"
+    }
+   ]
+  },
+  "p2-rail_status_chart": {
+   "categories": [
+    "Mozambique"
+   ],
+   "series": [
+    {
+     "name": "en service",
+     "values": [
+      1.0
+     ],
+     "color": "#C0DAEE"
+    }
+   ]
+  }
+ },
+ "tables": {
+  "p3-pr_1_table": {
+   "name": "Projet pilote du corridor de Nacala",
+   "values": [
+    "Renforcer la fiabilité et la résilience climatique du corridor de Nacala en reliant le port aux producteurs et aux marchés voisins.",
+    "Projet pilote de diagnostic technique d'un tronçon ferroviaire et du parc de matériel roulant : détection des défauts, plan de réparation, pièces détachées, formation et suivi numérique.",
+    "Proposition d'experts ; doit compléter TRACER et le programme de concession, sans les dupliquer.",
+    "Fabricant d'équipements de diagnostic et de réparation, université ferroviaire, assurance-crédit à l'export.",
+    "CFM/opérateur concessionnaire, ministère des Transports et de la Logistique, grand chargeur.",
+    "Audit – jusqu'à 6 mois ; mise en œuvre – jusqu'à 1 an ; extension – 1–3 ans."
+   ],
+   "rowHeights": [
+    31.3,
+    56.1,
+    69.7,
+    42.5,
+    56.1,
+    42.5,
+    42.5
+   ]
+  },
+  "p3-pr_2_table": {
+   "name": "Pilote de services énergétiques – pôle industriel",
+   "values": [
+    "Accélérer les raccordements et fournir une électricité fiable aux cliniques, aux écoles et à l'agro-transformation",
+    "Accélérer les raccordements et fournir une électricité fiable aux cliniques, aux écoles et à l'agro-transformation",
+    "Proposition d'experts dans la logique du National Energy Compact / Mission 300.",
+    "Intégrateur d'énergie décentralisée, fabricant de stockage/systèmes de contrôle-commande, université technique.",
+    "Gouvernement, autorités provinciales, opérateur de santé ou agricole, partenaire de développement",
+    "Préparation – 4–6 mois ; mise en œuvre – jusqu'à 1 an ; extension – 1–3 ans."
+   ],
+   "rowHeights": [
+    37.1,
+    48.3,
+    48.3,
+    48.3,
+    48.3,
+    61.9,
+    48.3
+   ]
+  },
+  "p3-pr_3_table": {
+   "name": "Pôle agro-industriel et aquacole",
+   "values": [
+    "Réduire les pertes alimentaires et la dépendance aux importations dans un agropôle de corridor accessible",
+    "Pôle « semences et agronomie – petite irrigation – silo/entrepôt – moulin ou aliments du bétail – chaîne du froid » dans le corridor de Nacala ou de Beira.",
+    "Proposition d'experts",
+    "Fournisseurs de semences, d'engrais, de machines agricoles, d'équipements de stockage et de transformation, et université agricole.",
+    "Transformateur/acheteur, organisations paysannes, administration provinciale, banque de développement.",
+    "Mise en œuvre – 1 an ; extension – 1–3 ans"
+   ],
+   "rowHeights": [
+    37.1,
+    61.9,
+    61.9,
+    34.7,
+    61.9,
+    48.3,
+    34.7
+   ]
+  },
+  "p3-pr_4_table": {
+   "name": "Pêche",
+   "values": [
+    "Transformer une expédition scientifique ponctuelle en gestion durable des ressources halieutiques",
+    "Programme commun d'évaluation des stocks, de journal de pêche électronique, de formation d'ichtyologues et de chaîne de transformation.",
+    "Prolongement d'une coopération scientifique confirmée ; volet commercial – proposition d'experts",
+    "Rosrybolovstvo, VNIRO, université spécialisée et fournisseur d'équipements frigorifiques/de laboratoire.",
+    "Ministère de la Pêche, institut de recherche, port, coopérative de pêcheurs",
+    "Préparation – jusqu'à 1 an ; mise en œuvre – 1–3 ans."
+   ],
+   "rowHeights": [
+    37.1,
+    48.3,
+    61.9,
+    48.3,
+    61.9,
+    48.3,
+    34.7
+   ]
+  },
+  "p3-pr_5_table": {
+   "name": "Pré-étude : médecine nucléaire et stérilisation",
+   "values": [
+    "Renforcer le diagnostic de laboratoire et la surveillance épidémiologique dans les districts",
+    "Projet pilote de laboratoire de référence/unité mobile : PCR et microbiologie de base, biosécurité et formation.",
+    "Proposition d'experts ; à coordonner avec les programmes nationaux et les bailleurs",
+    "Institut de recherche spécialisé, fabricant d'équipements de laboratoire et université de médecine",
+    "Ministère de la Santé, Institut national de santé, hôpital provincial",
+    "Préparation – 6 mois ; mise en œuvre – 1–2 ans."
+   ],
+   "rowHeights": [
+    37.1,
+    48.3,
+    61.9,
+    48.3,
+    61.9,
+    48.3,
+    34.7
+   ]
+  }
+ }
+}

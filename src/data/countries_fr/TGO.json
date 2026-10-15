@@ -1,0 +1,2415 @@
+{
+ "_comment": "Контент страны на языке fr: перевод src/data/countries/TGO.json (scripts/import_gdp.py --translate). Рамки и скрытые блоки — из русского файла.",
+ "code": "TGO",
+ "text": {
+  "p1-TextBox 3588": [
+   [
+    "202",
+    "4",
+    " ",
+    "г."
+   ]
+  ],
+  "p1-TextBox 3671": [
+   [
+    "* Минпродукты - без топливно-энергетических товаров"
+   ]
+  ],
+  "p2-water_comment": [
+   [
+    {
+     "t": "Une école sur 3 n'a pas de point d'eau potable : la pénurie d'eau dégrade donc directement l'hygiène et l'apprentissage.",
+     "sz": 12.0
+    }
+   ]
+  ],
+  "p2-food_comment": [
+   [
+    {
+     "t": "Environ 350 000 personnes souffrent d'insécurité alimentaire aiguë sévère. La région des Savanes concentre près de la moitié des cas de crise, en raison du conflit et de faibles récoltes.",
+     "sz": 12.0
+    }
+   ]
+  ],
+  "p1-el_losses": [
+   [
+    "32%"
+   ]
+  ],
+  "p1-el_rank": [
+   [
+    "27/54"
+   ]
+  ],
+  "p1-el_firms_rank": [
+   [
+    "37",
+    "/54"
+   ]
+  ],
+  "p1-el_losses_rank": [
+   [
+    "51/54"
+   ]
+  ],
+  "p1-el_losses_year": [
+   [
+    "2023 ",
+    "г."
+   ]
+  ],
+  "p2-ind_internet": [
+   [
+    "39%"
+   ]
+  ],
+  "p2-ind_mob": [
+   [
+    "86%"
+   ]
+  ],
+  "p2-broad_mob_conn": [
+   [
+    "62%"
+   ]
+  ],
+  "p2-social_users": [
+   [
+    "7%"
+   ]
+  ],
+  "p2-ind_internet_rank": [
+   [
+    "28/54"
+   ]
+  ],
+  "p2-ind_mob_rank": [
+   [
+    "33/54"
+   ]
+  ],
+  "p2-broad_mob_conn_rank": [
+   [
+    "53/54"
+   ]
+  ],
+  "p2-social_users_rank": [
+   [
+    "50",
+    "/54"
+   ]
+  ],
+  "p2-ind_internet_year": [
+   [
+    "202",
+    "4",
+    " ",
+    "г."
+   ]
+  ],
+  "p2-ind_mob_year": [
+   [
+    "2025 ",
+    "г."
+   ]
+  ],
+  "p2-broad_mob_conn_year": [
+   [
+    "2025 ",
+    "г."
+   ]
+  ],
+  "p2-social_users_year": [
+   [
+    "2025 ",
+    "г."
+   ]
+  ],
+  "p2-price_mob_internet_rank": [
+   [
+    "29",
+    "/54"
+   ]
+  ],
+  "p2-price_mob_internet": [
+   [
+    "1,5"
+   ]
+  ],
+  "p2-price_mob_internet_year": [
+   [
+    "2025 г."
+   ]
+  ],
+  "p2-made_rec_paym": [
+   [
+    "34%"
+   ]
+  ],
+  "p2-made_rec_paym_year": [
+   [
+    "2024 ",
+    "г."
+   ]
+  ],
+  "p2-benchmark_made_rec_paym_value": [
+   [
+    "36%"
+   ]
+  ],
+  "p1-top_1_production_name": [
+   [
+    "Manioc"
+   ]
+  ],
+  "p1-top_2_production_name": [
+   [
+    "Igname"
+   ]
+  ],
+  "p1-top_3_production_name": [
+   [
+    "Maïs"
+   ]
+  ],
+  "p1-top_4_production_name": [
+   [
+    "Sorgho"
+   ]
+  ],
+  "p1-agro_others": [
+   [
+    "Остальные"
+   ]
+  ],
+  "p2-airports_title": [
+   [
+    "Le pays compte ",
+    "1 ",
+    "grand aéroport commercial, international : "
+   ]
+  ],
+  "p2-airports_caption": [
+   [
+    ""
+   ]
+  ],
+  "p2-airport_1_card": [
+   [
+    "Lomé"
+   ],
+   [
+    "Statut : international*"
+   ],
+   [
+    "Capacité en sièges** ",
+    "– 643 ",
+    "milliers de sièges"
+   ],
+   [
+    ""
+   ]
+  ],
+  "p2-airport_2_card": [
+   [
+    ""
+   ],
+   [
+    ""
+   ],
+   [
+    ""
+   ],
+   [
+    ""
+   ]
+  ],
+  "p2-airport_3_card": [
+   [
+    ""
+   ],
+   [
+    ""
+   ],
+   [
+    ""
+   ],
+   [
+    ""
+   ]
+  ],
+  "p2-ports_title": [
+   [
+    "Le pays compte ",
+    "2 ",
+    "ports en activité"
+   ]
+  ],
+  "p2-ports_caption": [
+   [
+    ""
+   ]
+  ],
+  "p2-port_1_card": [
+   [
+    "Lomé",
+    " (1 370 navires/an)"
+   ],
+   [
+    "Par voie maritime : importations ",
+    "100 %",
+    ", exportations ",
+    "100 %"
+   ],
+   [
+    "Основные проходящие отраслевые группы торговли",
+    ":"
+   ],
+   [
+    {
+     "t": "● ",
+     "sz": 10.67
+    },
+    {
+     "t": "Prod. minéraux ",
+     "sz": 9.33
+    },
+    {
+     "t": "● ",
+     "sz": 10.67
+    },
+    {
+     "t": "Prod. végétaux ",
+     "sz": 9.33
+    },
+    {
+     "t": "● ",
+     "sz": 10.67
+    },
+    {
+     "t": "Aliments et boissons ",
+     "sz": 9.33
+    }
+   ]
+  ],
+  "p2-port_2_card": [
+   [
+    "Kpémé",
+    " (n.d.)"
+   ],
+   [
+    "Terminal d'exportation de phosphates en activité, doté d'un wharf de 1 km. La reconstruction des installations de chargement a commencé en 2018. ",
+    {
+     "t": "Aucune",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://www.vinci.com/en/newsroom/news/rehabilitation-wharf-kpeme"
+    },
+    " information sur de nouveaux travaux en 2025–2026."
+   ],
+   [
+    ""
+   ],
+   [
+    ""
+   ]
+  ],
+  "p2-port_3_card": [
+   [
+    ""
+   ],
+   [
+    ""
+   ],
+   [
+    ""
+   ],
+   [
+    ""
+   ]
+  ],
+  "p2-school_enrollment_primary": [
+   [
+    "114 %"
+   ]
+  ],
+  "p2-primary_sub_saharan_africa": [
+   [
+    "97%"
+   ]
+  ],
+  "p2-school_enrollment_primary_year": [
+   [
+    "2024 г."
+   ]
+  ],
+  "p2-school_enrollment_secondary": [
+   [
+    "63 %"
+   ]
+  ],
+  "p2-secondary_sub_saharan_africa": [
+   [
+    "46%"
+   ]
+  ],
+  "p2-school_enrollment_secondary_year": [
+   [
+    "2023"
+   ]
+  ],
+  "p2-school_enrollment_tertiary": [
+   [
+    "15 %"
+   ]
+  ],
+  "p2-tertiary_sub_saharan_africa": [
+   [
+    "9,2%"
+   ]
+  ],
+  "p2-school_enrollment_tertiary_year": [
+   [
+    "2020"
+   ]
+  ],
+  "p2-tertiary_sub_saharan_africa_caption": [
+   [
+    "moyenne de l'Afrique subsaharienne en 2020"
+   ]
+  ],
+  "p2-gov_exp_on_edu_%_gdp": [
+   [
+    "4 % PIB"
+   ]
+  ],
+  "p2-gov_sub_saharan_africa": [
+   [
+    "3,3%"
+   ]
+  ],
+  "p2-gov_exp_on_edu_%_gdp_year": [
+   [
+    "2023 г."
+   ]
+  ],
+  "p2-gov_sub_saharan_africa_caption": [
+   [
+    "среднее по Африке ниже Сахары в 2023 г."
+   ]
+  ],
+  "p2-h_spend_sh_gdp": [
+   [
+    "6,1%"
+   ]
+  ],
+  "p2-h_spend_sh_gdp_rank": [
+   [
+    "17/54"
+   ]
+  ],
+  "p2-h_spend_year": [
+   [
+    "2023 ",
+    "г."
+   ]
+  ],
+  "p2-fert_rate": [
+   [
+    "4,1"
+   ]
+  ],
+  "p2-fert_rate_rank": [
+   [
+    "19/54"
+   ]
+  ],
+  "p2-fert_rate_year": [
+   [
+    "202",
+    "4",
+    " ",
+    "г."
+   ]
+  ],
+  "p2-inf_mort": [
+   [
+    "35"
+   ]
+  ],
+  "p2-inf_mort_year": [
+   [
+    "202",
+    "4",
+    " ",
+    "г."
+   ]
+  ],
+  "p2-basic_sanit": [
+   [
+    "25%"
+   ]
+  ],
+  "p2-basic_sanit_rank": [
+   [
+    "41",
+    "/54"
+   ]
+  ],
+  "p2-basic_sanit_year": [
+   [
+    "2024",
+    ""
+   ]
+  ],
+  "p2-out_pocket_exp": [
+   [
+    "64%"
+   ]
+  ],
+  "p2-out_pocket_exp_rank": [
+   [
+    "4",
+    "/54"
+   ]
+  ],
+  "p2-out_pocket_exp_year": [
+   [
+    "2023 ",
+    "г."
+   ]
+  ],
+  "p2-beds_per_10000": [
+   [
+    "3,3"
+   ]
+  ],
+  "p2-beds_per_10000_year": [
+   [
+    "2022",
+    ""
+   ]
+  ],
+  "p3-pr_1_title": [
+   [
+    "Projet 1."
+   ]
+  ],
+  "p3-pr_2_title": [
+   [
+    "Projet 2."
+   ]
+  ],
+  "p3-pr_3_title": [
+   [
+    "Projet 3."
+   ]
+  ],
+  "p3-pr_4_title": [
+   [
+    "Projet 4."
+   ]
+  ],
+  "p3-pr_5_title": [
+   [
+    "Projet 5."
+   ]
+  ],
+  "p3-pr_6_title": [
+   [
+    "Projet 6."
+   ]
+  ],
+  "p2-pr_ru_list": [
+   [
+    {
+     "t": "Projets russes au Togo :",
+     "sz": 11.76
+    }
+   ],
+   [
+    {
+     "t": "Du 29 septembre au 1er octobre 2026, Lomé a accueilli la première session de la commission intergouvernementale russo-togolaise, qui ",
+     "u": false,
+     "b": false,
+     "color": "#000000",
+     "sz": 10.46
+    },
+    {
+     "t": "a examiné",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://www.togofirst.com/fr/gouvernance-economique/0910-20289-a-lome-togolais-et-russes-ont-defini-de-nouvelles-perspectives-de-cooperation",
+     "sz": 10.46
+    },
+    {
+     "t": " un corridor énergétique Lomé–Sahel fondé sur le GNL, une route maritime et ferroviaire Russie–Afrique de l'Ouest et la production d'engrais à partir des phosphates togolais ; la prochaine session se tiendra en 2028 en Russie.",
+     "u": false,
+     "b": false,
+     "color": "#000000",
+     "sz": 10.46
+    }
+   ],
+   [
+    {
+     "t": "Lors de la première session de la commission intergouvernementale russo-togolaise, à Lomé le 1er octobre 2026, coprésidée par S. Tsivilev, le ministère russe de l'Énergie ",
+     "u": false,
+     "b": false,
+     "color": "#000000",
+     "sz": 10.46
+    },
+    {
+     "t": "a examiné",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://1prime.ru/20261001/rossija-873884970.html",
+     "sz": 10.46
+    },
+    {
+     "t": " avec le Togo l'élaboration d'un schéma directeur intégré des ressources hydroénergétiques du pays, prévoyant la construction de centrales hydroélectriques et la modernisation des infrastructures existantes.",
+     "u": false,
+     "b": false,
+     "color": "#000000",
+     "sz": 10.46
+    }
+   ],
+   [
+    {
+     "t": "Le 3 avril 2026, au Forum international des transports et de la logistique de Saint-Pétersbourg, le ministère russe des Transports ",
+     "u": false,
+     "b": false,
+     "color": "#000000",
+     "sz": 10.46
+    },
+    {
+     "t": "a signé",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://www.mintrans.gov.ru/eye/press-center/news/12569",
+     "sz": 10.46
+    },
+    {
+     "t": " avec le ministère togolais des Transports un mémorandum sur le développement du transport de passagers et de fret, y compris le transit par les corridors de transport internationaux, et sur l'échange de délégations.",
+     "u": false,
+     "b": false,
+     "color": "#000000",
+     "sz": 10.46
+    }
+   ],
+   [
+    {
+     "t": "L'accord sur les fondements des relations entre la Russie et le Togo, signé à Moscou le 19 novembre 2025, ",
+     "u": false,
+     "b": false,
+     "color": "#000000",
+     "sz": 10.46
+    },
+    {
+     "t": "prévoit",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://www.pnp.ru/social/rossiya-i-togo-budut-vmeste-borotsya-s-transnacionalnoy-prestupnostyu.html",
+     "sz": 10.46
+    },
+    {
+     "t": " la création d'une commission intergouvernementale et une coopération dans l'énergie, les mines, l'agriculture, les transports et l'informatique ; le Conseil de la Fédération a approuvé sa ratification le 29 avril 2026.",
+     "u": false,
+     "b": false,
+     "color": "#000000",
+     "sz": 10.46
+    }
+   ],
+   [
+    {
+     "t": "La Russie ",
+     "u": false,
+     "b": false,
+     "color": "#000000",
+     "sz": 10.46
+    },
+    {
+     "t": "octroie",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://www.republiquetogolaise.tg/formation/3010-11245-enseignement-superieur-postulez-pour-des-bourses-d-etudes-en-russie",
+     "sz": 10.46
+    },
+    {
+     "t": " aux ressortissants togolais des bourses d'études dans les universités russes : les candidatures pour l'année universitaire 2026/27 (licence, master, spécialiste, doctorat) étaient ouvertes en ligne sur le portail education-in-russia.com jusqu'au 15 janvier 2026.",
+     "u": false,
+     "b": false,
+     "color": "#000000",
+     "sz": 10.46
+    }
+   ],
+   [
+    {
+     "t": "Le 1er octobre 2026 à Lomé, l'Institut d'études africaines de l'Académie des sciences de Russie, membre de la délégation de la commission intergouvernementale, a signé avec l'Université de Lomé un mémorandum de coopération scientifique et éducative, appelé à servir de base à des recherches, publications et manifestations scientifiques communes.",
+     "u": false,
+     "b": false,
+     "color": "#000000",
+     "sz": 10.46
+    }
+   ],
+   [
+    {
+     "t": "En février 2026, une délégation du ministère nigérien de l'Agriculture a coordonné avec les autorités togolaises et le Port autonome de Lomé le déchargement, le stockage et l'évacuation via le port de Lomé de 20 000 t d'engrais minéraux offerts par la Russie au Niger.",
+     "u": false,
+     "b": false,
+     "color": "#000000",
+     "sz": 10.46
+    }
+   ]
+  ],
+  "p1-inv_pr_list": [
+   [
+    {
+     "t": "Plus de 500 M EUR seront investis dans le port de Lomé, où interviennent le suisse MSC et le chinois China Merchants Port Holdings. La Banque de développement de Chine a apporté 46,64 M USD pour le terminal à conteneurs, et des entreprises chinoises ont approfondi le port pour accueillir les grands navires.",
+     "u": false,
+     "color": "#000000",
+     "sz": 7.82
+    }
+   ],
+   [
+    {
+     "t": "Le chinois Weng Fu Group et la société publique de phosphates SNPT investiront plus de 1 Md USD dans l'extraction de phosphates carbonatés. Le complexe de Kpémé ne tourne qu'au tiers de sa capacité, et l'usine d'engrais prévue avec le marocain OCP Group n'a jamais vu le jour.",
+     "u": false,
+     "color": "#000000",
+     "sz": 7.82
+    }
+   ],
+   [
+    {
+     "t": "Fin juillet 2025, une société publique a mis en service la mine de manganèse de Nayéga, dans le nord du pays. Ses réserves atteignent 8,5 Mt de minerai ; la première cargaison a été expédiée en septembre 2025.",
+     "u": false,
+     "color": "#000000",
+     "sz": 7.82
+    }
+   ],
+   [
+    {
+     "t": "Le chinois Sinohydro construit la centrale hydroélectrique d'Adjarala (147 MW), projet commun avec le Bénin, financé par l'Exim Bank de Chine et la Banque mondiale. La centrale solaire de 50 MW de Blitta a été construite par AMEA Power (EAU).",
+     "u": false,
+     "color": "#000000",
+     "sz": 7.82
+    }
+   ],
+   [
+    {
+     "t": "L'Agence française de développement, la Banque européenne d'investissement et l'UE apportent respectivement 130, 169 et 60 M EUR pour l'eau potable et l'assainissement de Lomé. Le chinois Huawei a raccordé 500 bâtiments publics à la fibre optique pour 22 M USD.",
+     "u": false,
+     "color": "#000000",
+     "sz": 7.82
+    }
+   ]
+  ],
+  "p1-el_text": [
+   [
+    {
+     "t": "Le Togo ",
+     "sz": 11.25
+    },
+    {
+     "t": "élargit",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://africa-energy-portal.org/aep/country/togo",
+     "sz": 11.25
+    },
+    {
+     "t": " rapidement l'accès à l'électricité, mais ses propres centrales ne suffisent pas à couvrir une demande croissante. En 2023, environ 55 % de la consommation était couverte par des importations des pays voisins, et les renouvelables assuraient environ 19 % de la production. Pour réduire cette dépendance, les autorités prévoient de construire 12 centrales hydroélectriques et solaires, de porter la capacité renouvelable à 200 MW et d'atteindre l'accès universel d'ici 2030.",
+     "sz": 11.25
+    }
+   ]
+  ],
+  "p1-pol_text": [
+   [
+    {
+     "t": "Фактический лидер",
+     "sz": 10.67
+    }
+   ],
+   [
+    {
+     "t": "Président du Conseil des ministres Faure Gnassingbé",
+     "sz": 10.67
+    }
+   ],
+   [
+    {
+     "t": "En fonction depuis le 05.02.2005 (21 ans)",
+     "sz": 10.67
+    }
+   ],
+   [
+    {
+     "t": "Arrivé au pouvoir par succession politique",
+     "sz": 10.67
+    }
+   ],
+   [],
+   [
+    {
+     "t": "Prochaines élections",
+     "sz": 10.67
+    }
+   ],
+   [
+    {
+     "t": "2030 – législatives",
+     "sz": 10.67
+    }
+   ],
+   [
+    {
+     "t": "(présidentielle directe supprimée)",
+     "sz": 10.67
+    }
+   ]
+  ],
+  "p1-pol_territory": [
+   [
+    "83%"
+   ],
+   [
+    "территорий под эффективным контролем государства*"
+   ]
+  ],
+  "p1-import_total": [
+   [
+    "539"
+   ],
+   [
+    "536"
+   ],
+   [
+    "450"
+   ],
+   [
+    "405"
+   ],
+   [
+    "318"
+   ],
+   [
+    "212"
+   ],
+   [
+    "181"
+   ],
+   [
+    "54"
+   ],
+   [
+    "51"
+   ],
+   [
+    "222"
+   ]
+  ],
+  "p1-export_total": [
+   [
+    "418"
+   ],
+   [
+    "260"
+   ],
+   [
+    "142"
+   ],
+   [
+    "120"
+   ],
+   [
+    "116"
+   ],
+   [
+    "104"
+   ],
+   [
+    "91"
+   ],
+   [
+    "43"
+   ],
+   [
+    "39"
+   ],
+   [
+    "40"
+   ]
+  ],
+  "p2-roads_km_1": [
+   [
+    "902"
+   ]
+  ],
+  "p2-roads_km_2": [
+   [
+    "1 040"
+   ]
+  ],
+  "p2-roads_km_3": [
+   [
+    "2 936"
+   ]
+  ],
+  "p2-roads_km_4": [
+   [
+    "141"
+   ]
+  ],
+  "p1-pol_note": [
+   [
+    "*Территория, где государство ",
+    "сохраняет",
+    " верховную власть и способно подавить конкурирующие центры контроля"
+   ]
+  ],
+  "p1-debt_note": [
+   [
+    "Прим: Кредиты от международных организаций, как правило, низкорисковые и предоставляются по льготным ставкам"
+   ]
+  ],
+  "p1-investors_info": [
+   [
+    "Principaux investisseurs en 2024, part en %"
+   ]
+  ],
+  "p1-agro_info": [
+   [
+    "4 principales cultures, 2022",
+    ",",
+    " Mt"
+   ]
+  ],
+  "p1-debt_source": [
+   [
+    "Source : FMI"
+   ]
+  ],
+  "p1-res_comment": [
+   [
+    "* Страна входит в Западноафриканский экономический и валютный союз. Резервы стран союза объединены и управляются единым ЦБ. Расчетные доли в общих резервах не публикуются, поэтому показатель приводится по союзу в целом"
+   ]
+  ],
+  "p1-res_star": [
+   [
+    "*"
+   ]
+  ],
+  "p2-tr_ru_source": [
+   [
+    "Source : ",
+    "UN Comtrade, ",
+    "données",
+    " du Togo"
+   ]
+  ],
+  "p2-TextBox 48": [
+   [
+    "млн чел."
+   ]
+  ],
+  "p2-tour_dir_gdp": [
+   [
+    "1,7%"
+   ]
+  ],
+  "p2-TextBox 15": [
+   [
+    "3%"
+   ]
+  ],
+  "p2-TextBox 10": [
+   [
+    "202",
+    "5",
+    " ",
+    "г."
+   ]
+  ],
+  "p2-TextBox 16": [
+   [
+    "среднее по Африке "
+   ]
+  ],
+  "p2-tour_dir_empl": [
+   [
+    "1,1%"
+   ]
+  ],
+  "p2-TextBox 18": [
+   [
+    "2,1%"
+   ]
+  ],
+  "p2-TextBox 34": [
+   [
+    "202",
+    "5",
+    " ",
+    "г."
+   ]
+  ],
+  "p2-TextBox 38": [
+   [
+    "Прямой вклад туризма в занятость, % общей занятости"
+   ]
+  ],
+  "p2-TextBox 20": [
+   [
+    "среднее по Африке "
+   ]
+  ],
+  "p2-rail_km": [
+   [
+    {
+     "t": "101 km",
+     "sz": 16.0
+    }
+   ],
+   [
+    "действующих ж/д"
+   ]
+  ],
+  "p2-rail_km_rank": [
+   [
+    "35/54"
+   ]
+  ],
+  "p2-TextBox 3630": [
+   [
+    ""
+   ]
+  ],
+  "p2-mode_IPS_ru": [
+   [
+    {
+     "t": "Non",
+     "sz": 10.67
+    }
+   ]
+  ],
+  "p2-status_id": [
+   [
+    {
+     "t": "Prévu/pilote",
+     "sz": 10.67
+    }
+   ],
+   [
+    ""
+   ]
+  ],
+  "p2-status_dpi": [
+   [
+    {
+     "t": "Prévu/pilote",
+     "sz": 10.67
+    }
+   ]
+  ],
+  "p2-status_dpi_year": [
+   [
+    "en 2024"
+   ]
+  ],
+  "p2-datacenters": [
+   [
+    "2"
+   ]
+  ],
+  "p2-mode_IPS_ru_year": [
+   [
+    "2026 г."
+   ]
+  ],
+  "p2-status_id_year": [
+   [
+    "en 2024"
+   ]
+  ],
+  "p2-median_speed_fixed_internet_ookla": [
+   [
+    "34"
+   ]
+  ],
+  "p2-edu_source": [
+   [
+    "Source : Banque mondiale"
+   ]
+  ],
+  "p1-gdp_str_year": [
+   [
+    "Structure du PIB (valeur ajoutée), 2022"
+   ]
+  ],
+  "p1-gdp_str_source": [
+   [
+    "Источник: Африканский банк развития"
+   ]
+  ],
+  "p1-gdp_ppp": [
+   [
+    "35,0"
+   ]
+  ],
+  "p1-gdp_n": [
+   [
+    "11,9"
+   ]
+  ],
+  "p1-pop": [
+   [
+    "8,6"
+   ]
+  ],
+  "p1-sur": [
+   [
+    "56,8"
+   ]
+  ],
+  "p1-gdp_pc_ppp": [
+   [
+    "4",
+    ",",
+    "1"
+   ]
+  ],
+  "p1-fert": [
+   [
+    "4,1"
+   ]
+  ],
+  "p1-res": [
+   [
+    "7,0"
+   ]
+  ],
+  "p1-tr_b": [
+   [
+    "-11%"
+   ]
+  ],
+  "p1-gdp_ppp_rank": [
+   [
+    "37",
+    "/54"
+   ]
+  ],
+  "p1-gdp_n_rank": [
+   [
+    "38/54"
+   ]
+  ],
+  "p1-pop_rank": [
+   [
+    "34/54"
+   ]
+  ],
+  "p1-fert_rank": [
+   [
+    "19/54"
+   ]
+  ],
+  "p1-sur_rank": [
+   [
+    "41/54"
+   ]
+  ],
+  "p1-gdp_pc_ppp_rank": [
+   [
+    "33/54"
+   ]
+  ],
+  "p1-sov_r": [
+   [
+    "B+"
+   ]
+  ],
+  "p1-sov_sour": [
+   [
+    "S&P"
+   ]
+  ],
+  "p1-res_year": [
+   [
+    "2025",
+    ""
+   ]
+  ],
+  "p1-tr_b_year": [
+   [
+    "202",
+    "3",
+    "",
+    ""
+   ]
+  ],
+  "p1-sources_explanation": [
+   [
+    "X/54 – ",
+    "рейтинг среди стран Африки (без Западной Сахары)"
+   ]
+  ],
+  "p1-el_access": [
+   [
+    "61%"
+   ]
+  ],
+  "p1-el_firms": [
+   [
+    "86%"
+   ]
+  ],
+  "p1-el_firms_year": [
+   [
+    "202",
+    "3",
+    "",
+    ""
+   ]
+  ],
+  "p1-generation_title": [
+   [
+    "Principales sources d'énergie – gaz et solaire"
+   ]
+  ],
+  "p1-gdp_note": [
+   [
+    {
+     "t": "Croissance annuelle moyenne de 6,0 % sur 2021–2025.",
+     "sz": 12.0
+    }
+   ],
+   [
+    {
+     "t": "En 2025, la croissance ",
+     "sz": 12.0
+    },
+    {
+     "t": "s'est établie",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://www.afdb.org/en/countries-west-africa-togolese-republic/togo-economic-outlook",
+     "sz": 12.0
+    },
+    {
+     "t": " à 6,3 % après 6,5 % en 2024. L'économie a été soutenue par les services, l'investissement privé et la demande extérieure, malgré la dégradation de la sécurité dans la région des Savanes.",
+     "sz": 12.0
+    }
+   ],
+   [
+    {
+     "t": "La BAD prévoit en moyenne 6,1 % en 2026–2027, grâce aux services, à la production de cajou et de soja et à la mise en valeur des gisements de manganèse.",
+     "sz": 12.0
+    }
+   ]
+  ],
+  "p1-debt_caption": [
+   [
+    "Dette extérieure en 2024 – 23 % du PIB"
+   ],
+   [
+    "Risque de surendettement – ",
+    "modéré"
+   ]
+  ],
+  "p1-import_info": [
+   [
+    "Импорт, 2024 г."
+   ]
+  ],
+  "p1-export_title": [
+   [
+    "Экспорт, 2024 г."
+   ]
+  ],
+  "p1-import_subtitle": [
+   [
+    {
+     "t": "Principal groupe d'importation – produits chimiques",
+     "sz": 13.33
+    }
+   ]
+  ],
+  "p1-TextBox 3613": [
+   [
+    {
+     "t": "Principal groupe d'exportation – produits végétaux",
+     "sz": 13.33
+    }
+   ]
+  ],
+  "p1-investors_title": [
+   [
+    "Principaux investisseurs – Italie et Afrique du Sud"
+   ]
+  ],
+  "p2-tourism_note": [
+   [
+    "Прим: Въездные туристические прибытия включают отдых, посещение родственников, шопинг и деловые поездки, но исключают трудовую миграцию."
+   ],
+   [
+    "Источник:",
+    " World Travel & Tourism Council "
+   ]
+  ],
+  "p2-inbound_arrivals_title": [
+   [
+    "Principaux marchés émetteurs : la France et l'Éthiopie"
+   ]
+  ],
+  "p2-total_visitors_mln": [
+   [
+    "Всего"
+   ],
+   [
+    "1,0"
+   ],
+   [
+    "millions"
+   ]
+  ],
+  "p2-water_caption": [
+   [
+    "Доступ к улучшенным источникам воды (менее 30 мин. на поход туда-обратно), доля населения, 2024 г."
+   ]
+  ],
+  "p2-water_title": [
+   [
+    "Accès à l'eau – faible"
+   ]
+  ],
+  "p2-imp_ru_title": [
+   [
+    "Exportations russes, M USD, 2024 "
+   ]
+  ],
+  "p2-exp_ru_title": [
+   [
+    "Importations russes, M USD, 2024 "
+   ]
+  ],
+  "p2-food_africa_total": [
+   [
+    "2 567 kcal "
+   ]
+  ],
+  "p2-food_country_total": [
+   [
+    "2 596 kcal "
+   ]
+  ],
+  "p2-food_title": [
+   [
+    {
+     "t": "Culture principale – maïs",
+     "sz": 10.33
+    }
+   ]
+  ],
+  "p2-food_info": [
+   [
+    "Источники пищевой энергии, "
+   ],
+   [
+    "kcal par habitant et par jour, 2022"
+   ]
+  ],
+  "p1-title": [
+   [
+    {
+     "t": "TOGO : ",
+     "sz": 25.48
+    },
+    {
+     "t": "ÉCONOMIE DE COMMERCE ET DE TRANSIT AU POTENTIEL DE TRANSFORMATION INDUSTRIELLE",
+     "sz": 25.48
+    }
+   ]
+  ],
+  "p1-description": [
+   [
+    {
+     "t": "Le Togo est une plateforme logistique régionale grâce au port de Lomé et au transit vers les pays du Sahel. L'économie repose aussi sur l'agriculture, l'extraction de phosphates et l'industrie légère. La principale contrainte tient à la faible connexion des zones de production de l'intérieur avec le port et les marchés. Les projets d'infrastructure de 2026 visent une liaison ferroviaire entre le port et la zone industrielle ainsi que des routes d'accès aux zones agricoles, afin que le transit génère davantage de valeur ajoutée locale et d'emplois.",
+     "sz": 12.5
+    }
+   ]
+  ],
+  "p1-top_com_1_rank": [
+   [
+    "17e"
+   ]
+  ],
+  "p1-top_com_2_rank": [
+   [
+    "56e"
+   ]
+  ],
+  "p1-top_com_3_rank": [
+   [
+    ""
+   ]
+  ],
+  "p1-top_com_4_rank": [
+   [
+    ""
+   ]
+  ],
+  "p1-top_com_5_rank": [
+   [
+    ""
+   ]
+  ],
+  "p1-top_com_6_rank": [
+   [
+    ""
+   ]
+  ],
+  "p1-top_com_7_rank": [
+   [
+    ""
+   ]
+  ],
+  "p1-top_com_8_rank": [
+   [
+    ""
+   ]
+  ],
+  "p1-top_com_9_rank": [
+   [
+    ""
+   ]
+  ],
+  "p1-top_com_10_rank": [
+   [
+    ""
+   ]
+  ],
+  "p1-top_com_info": [
+   [
+    "Доля мировой добычи, 2024 г."
+   ]
+  ]
+ },
+ "charts": {
+  "p1-agro_chart": {
+   "categories": [
+    "Ressources",
+    "Utilisations",
+    "Ressources",
+    "Utilisations",
+    "Ressources",
+    "Utilisations",
+    "Ressources",
+    "Utilisations",
+    "Ressources",
+    "Utilisations"
+   ],
+   "labelNumFmt": "0.0",
+   "series": [
+    {
+     "values": [
+      null,
+      3.43,
+      null,
+      0.28,
+      null,
+      0.96,
+      null,
+      0.98,
+      null,
+      1.49
+     ],
+     "labels": {
+      "points": {
+       "3": {
+        "delete": true
+       }
+      }
+     },
+     "name": "Consommation, etc.",
+     "color": "#112C3F"
+    },
+    {
+     "values": [
+      null,
+      1.63,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      0.01
+     ],
+     "labels": {
+      "points": {
+       "9": {
+        "delete": true
+       }
+      }
+     },
+     "name": "Transformation ",
+     "color": "#4190CB"
+    },
+    {
+     "values": [
+      null,
+      0.6,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "name": "Exportations",
+     "color": "#C0DAEE"
+    },
+    {
+     "values": [
+      1.19,
+      null,
+      0.28,
+      null,
+      0.96,
+      null,
+      0.98,
+      null,
+      1.22,
+      null
+     ],
+     "labels": {
+      "points": {
+       "2": {
+        "delete": true
+       }
+      }
+     },
+     "name": "Production",
+     "color": "#808080"
+    },
+    {
+     "values": [
+      3.14,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      0.28,
+      null
+     ],
+     "labels": {
+      "points": {
+       "8": {
+        "delete": true
+       }
+      }
+     },
+     "name": "Variation des stocks",
+     "color": "#BFBFBF"
+    },
+    {
+     "values": [
+      1.32,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "name": "Importations",
+     "color": "#D9D9D9"
+    }
+   ],
+   "valUnit": 1.0,
+   "valMax": 6.0
+  },
+  "p1-debt_treemap": {
+   "nodes": [
+    {
+     "path": [
+      "Créanciers multilatéraux",
+      "Créanciers multilatéraux"
+     ],
+     "value": 0.12957220418871604,
+     "color": "#80B5DC"
+    },
+    {
+     "path": [
+      "Obligations",
+      "Obligations"
+     ],
+     "value": 0.0,
+     "color": "#C0DAEE"
+    },
+    {
+     "path": [
+      "Créanciers\nbilatéraux",
+      "Chine"
+     ],
+     "value": 0.03,
+     "color": "#112C3F"
+    },
+    {
+     "path": [
+      "Créanciers\nbilatéraux",
+      "France"
+     ],
+     "value": 0.02068070228506483,
+     "color": "#112C3F"
+    },
+    {
+     "path": [
+      "Créanciers\nbilatéraux",
+      "Autres"
+     ],
+     "value": 0.04724706515328572,
+     "color": "#112C3F"
+    }
+   ],
+   "empty": false
+  },
+  "p1-import_chart": {
+   "categories": [
+    "Autres",
+    "Matériaux BTP",
+    "Bois",
+    "Métaux",
+    "Textiles",
+    "Véhicules",
+    "Machines et équip.",
+    "Produits pétroliers, gaz",
+    "Produits végétaux",
+    "Produits chimiques"
+   ],
+   "series": [
+    {
+     "name": "Chine",
+     "values": [
+      0.437444,
+      0.275572,
+      0.2618,
+      0.4585,
+      0.4873,
+      0.3701,
+      0.350665,
+      0.0026,
+      0.035596,
+      0.145715
+     ],
+     "color": "#173A54"
+    },
+    {
+     "name": "Inde",
+     "values": [
+      0.0029,
+      0.126187,
+      0.0747,
+      0.0622,
+      0.034,
+      0.0339,
+      0.041796,
+      0.0912,
+      0.10319,
+      0.064506
+     ],
+     "color": "#4190CB"
+    },
+    {
+     "name": "France",
+     "values": [
+      0.048705,
+      0.030397,
+      0.0494,
+      0.0789,
+      0.0211,
+      0.0201,
+      0.09519,
+      0.0043,
+      0.054195,
+      0.173217
+     ],
+     "color": "#80B5DC"
+    },
+    {
+     "name": "Burkina Faso",
+     "values": [
+      0.0002,
+      0.0002,
+      0.0001,
+      0.019,
+      0.0006,
+      0.0003,
+      0.006099,
+      0.0003,
+      0.082992,
+      0.0015
+     ],
+     "color": "#C0DAEE"
+    },
+    {
+     "name": "Côte d'Ivoire",
+     "values": [
+      0.0027,
+      0.0002,
+      0.0679,
+      0.0106,
+      0.0189,
+      0.0002,
+      0.015898,
+      0.0043,
+      0.012499,
+      0.017702
+     ],
+     "color": "#C0DAEECC"
+    },
+    {
+     "name": "Autres",
+     "values": [
+      0.508051,
+      0.567443,
+      0.5461,
+      0.3708,
+      0.4381,
+      0.5754,
+      0.490351,
+      0.8973,
+      0.711529,
+      0.59736
+     ],
+     "color": "#D9D9D9B8"
+    }
+   ]
+  },
+  "p1-export_chart": {
+   "categories": [
+    "Autres",
+    "Métaux",
+    "Chaussures, coiffures, etc.",
+    "Produits chimiques",
+    "Textiles",
+    "Machines et équip.",
+    "Combustibles, énergie",
+    "Plastiques",
+    "Sel, soufre",
+    "Produits végétaux"
+   ],
+   "series": [
+    {
+     "name": "Chine",
+     "values": [
+      0.009299,
+      0.166183,
+      0.0,
+      0.0,
+      0.0,
+      0.0006,
+      0.0,
+      0.0,
+      0.0,
+      0.0188
+     ],
+     "color": "#173A54"
+    },
+    {
+     "name": "Inde",
+     "values": [
+      0.09669,
+      0.530647,
+      0.0,
+      0.001,
+      0.2195,
+      0.009401,
+      0.0,
+      0.0017,
+      0.5855,
+      0.0654
+     ],
+     "color": "#4190CB"
+    },
+    {
+     "name": "France",
+     "values": [
+      0.0042,
+      0.0023,
+      0.007,
+      0.0028,
+      0.003,
+      0.030503,
+      0.6194,
+      0.0002,
+      0.0,
+      0.035
+     ],
+     "color": "#80B5DC"
+    },
+    {
+     "name": "Burkina Faso",
+     "values": [
+      0.242776,
+      0.036096,
+      0.2338,
+      0.0405,
+      0.0231,
+      0.055906,
+      0.0363,
+      0.252075,
+      0.2085,
+      0.0657
+     ],
+     "color": "#C0DAEE"
+    },
+    {
+     "name": "Autres",
+     "values": [
+      0.647035,
+      0.264774,
+      0.7592,
+      0.9557,
+      0.7544,
+      0.90359,
+      0.3443,
+      0.746025,
+      0.206,
+      0.8151
+     ],
+     "color": "#D9D9D9B8"
+    }
+   ]
+  },
+  "p1-investors_chart": {
+   "categories": [
+    "Italie",
+    "Afrique du Sud",
+    "France",
+    "Allemagne",
+    "Maurice",
+    "Autres pays"
+   ],
+   "series": [
+    {
+     "values": [
+      0.33599,
+      0.20786,
+      0.18633,
+      0.05675,
+      0.04811,
+      0.16496
+     ]
+    }
+   ]
+  },
+  "p2-water_chart": {
+   "categories": [
+    "Togo",
+    "Afrique\nsubsah.",
+    "Monde"
+   ],
+   "series": [
+    {
+     "values": [
+      0.647862,
+      0.675358,
+      0.914529
+     ],
+     "points": {
+      "0": "#4190CB",
+      "1": "#4190CB99",
+      "2": "#4190CB99"
+     }
+    }
+   ]
+  },
+  "p2-pop_chart": {
+   "categories": [
+    "2000",
+    "2025",
+    "2050"
+   ],
+   "labelNumFmt": "#,##0,",
+   "series": [
+    {
+     "name": "Moins de 15 ans",
+     "values": [
+      2191.11,
+      3806.23,
+      5106.01
+     ],
+     "labels": {
+      "points": {
+       "0": {
+        "numFmt": "#,##0,"
+       },
+       "1": {
+        "numFmt": "#,##0,"
+       },
+       "2": {
+        "numFmt": "#,##0,"
+       }
+      }
+     }
+    },
+    {
+     "name": "15–59 ans",
+     "values": [
+      2718.59,
+      5397.49,
+      9211.56
+     ],
+     "labels": {
+      "points": {
+       "0": {
+        "numFmt": "#,##0,"
+       },
+       "1": {
+        "numFmt": "#,##0,"
+       },
+       "2": {
+        "numFmt": "#,##0,"
+       }
+      }
+     }
+    },
+    {
+     "name": "60 ans et plus",
+     "values": [
+      230.33,
+      517.89,
+      1267.21
+     ],
+     "labels": {
+      "points": {
+       "0": {
+        "numFmt": "#,##0.0,"
+       },
+       "1": {
+        "numFmt": "#,##0.0,"
+       },
+       "2": {
+        "numFmt": "#,##0,"
+       }
+      }
+     }
+    },
+    {
+     "name": "Âge médian, ans (axe de droite)",
+     "values": [
+      17.3,
+      19.06,
+      23.31
+     ]
+    }
+   ],
+   "valUnit": 5000
+  },
+  "p2-imp_ru_chart": {
+   "categories": [
+    "Autres",
+    "Machines et équip.",
+    "Produits chimiques",
+    "Produits végétaux",
+    "Produits pétroliers, gaz",
+    "Engrais"
+   ],
+   "valNumFmt": "#,##0",
+   "valUnit": 20,
+   "labelNumFmt": "#,##0",
+   "series": [
+    {
+     "values": [
+      5.98,
+      0.08,
+      0.2,
+      0.6,
+      14.62,
+      75.63
+     ],
+     "name": "2024",
+     "labels": {
+      "points": {
+       "0": {
+        "numFmt": "#,##0"
+       },
+       "1": {
+        "numFmt": "#,##0.0"
+       },
+       "2": {
+        "numFmt": "#,##0.0"
+       },
+       "3": {
+        "numFmt": "#,##0.0"
+       },
+       "4": {
+        "numFmt": "#,##0"
+       },
+       "5": {
+        "numFmt": "#,##0"
+       }
+      }
+     }
+    }
+   ]
+  },
+  "p1-generation_chart": {
+   "categories": [
+    "Togo"
+   ],
+   "series": [
+    {
+     "name": "Gaz",
+     "values": [
+      0.704223
+     ],
+     "color": "#0C1D2A"
+    },
+    {
+     "name": "Énergie solaire",
+     "values": [
+      0.183098
+     ],
+     "color": "#4190CB"
+    },
+    {
+     "name": "Hydroélectricité",
+     "values": [
+      0.112679
+     ],
+     "color": "#C0DAEE"
+    }
+   ]
+  },
+  "p2-roads_chart": {
+   "categories": [
+    "Autres routes",
+    "Routes régionales",
+    "Routes nationales",
+    "Grands axes"
+   ],
+   "series": [
+    {
+     "values": [
+      0.01981599433828733,
+      0.1109256862611539,
+      0.7250432775533756,
+      0.9998891721157043
+     ],
+     "labels": {
+      "points": {
+       "0": {
+        "delete": true
+       }
+      }
+     }
+    },
+    {
+     "values": [
+      0.9801840056617127,
+      0.8890743137388462,
+      0.2749567224466244,
+      0.00011082788429572776
+     ]
+    }
+   ]
+  },
+  "p1-gdp_chart": {
+   "categories": [
+    "2021",
+    "2022",
+    "2023",
+    "2024",
+    "2025",
+    "2026",
+    "2027",
+    "2028",
+    "2029",
+    "2030",
+    "2031"
+   ],
+   "series": [
+    {
+     "name": "Togo,\nBAD, mai 2026",
+     "values": [
+      null,
+      null,
+      null,
+      null,
+      6.3,
+      5.8532,
+      6.1814,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "name": "Togo,\nFMI, oct. 2026",
+     "values": [
+      5.1,
+      6.3,
+      6.2,
+      6.3,
+      6.3,
+      5.0,
+      5.3,
+      5.5,
+      5.5,
+      5.5,
+      5.5
+     ]
+    },
+    {
+     "name": "Afrique,\nFMI, oct. 2026",
+     "values": [
+      4.1,
+      4.5,
+      3.4,
+      3.5,
+      4.5,
+      4.6,
+      4.5,
+      4.5,
+      4.7,
+      4.6,
+      4.6
+     ]
+    }
+   ],
+   "valUnit": 1
+  },
+  "p1-gdp_structure_treemap": {
+   "nodes": [
+    {
+     "path": [
+      "Agriculture"
+     ],
+     "value": 0.251279,
+     "color": "#173A54"
+    },
+    {
+     "path": [
+      "Extraction"
+     ],
+     "value": 0.018814,
+     "color": "#112C3F"
+    },
+    {
+     "path": [
+      "Industrie"
+     ],
+     "value": 0.128875,
+     "color": "#4190CB"
+    },
+    {
+     "path": [
+      "Énergie, eau"
+     ],
+     "value": 0.035674,
+     "color": "#26587E"
+    },
+    {
+     "path": [
+      "Construction"
+     ],
+     "value": 0.034814,
+     "color": "#326F9F"
+    },
+    {
+     "path": [
+      "Services",
+      "Commerce, hôtels et restaurants"
+     ],
+     "value": 0.088949,
+     "color": "#80B5DC"
+    },
+    {
+     "path": [
+      "Services",
+      "Transports, stockage et télécoms"
+     ],
+     "value": 0.131498,
+     "color": "#80B5DC"
+    },
+    {
+     "path": [
+      "Services",
+      "Finance, assurance, immobilier et services aux entreprises"
+     ],
+     "value": 0.147436,
+     "color": "#80B5DC"
+    },
+    {
+     "path": [
+      "Services",
+      "Adm. publique et sécurité"
+     ],
+     "value": 0.076085,
+     "color": "#80B5DC"
+    },
+    {
+     "path": [
+      "Services",
+      "Éducation"
+     ],
+     "value": 0.054762,
+     "color": "#80B5DC"
+    },
+    {
+     "path": [
+      "Services",
+      "Santé"
+     ],
+     "value": 0.014209,
+     "color": "#80B5DC"
+    },
+    {
+     "path": [
+      "Services",
+      "Arts, spectacles et loisirs"
+     ],
+     "value": 0.028651,
+     "color": "#80B5DC"
+    },
+    {
+     "path": [
+      "Services",
+      "Intermédiation financière"
+     ],
+     "value": 0,
+     "color": "#80B5DC",
+     "rawValue": -0.011045
+    }
+   ],
+   "empty": false
+  },
+  "p2-food_chart": {
+   "categories": [
+    "Afrique",
+    "Togo"
+   ],
+   "series": [
+    {
+     "name": "Autres",
+     "values": [
+      null,
+      915.07
+     ],
+     "color": "#D9D9D980"
+    },
+    {
+     "name": "Igname",
+     "values": [
+      null,
+      181.8
+     ],
+     "color": "#B3C5CE"
+    },
+    {
+     "name": "Sorgho",
+     "values": [
+      null,
+      187.75
+     ],
+     "color": "#C0DAEE"
+    },
+    {
+     "name": "Riz",
+     "values": [
+      null,
+      286.22
+     ],
+     "color": "#80B5DC"
+    },
+    {
+     "name": "Manioc",
+     "values": [
+      null,
+      359.25
+     ],
+     "color": "#4190CB"
+    },
+    {
+     "name": "Maïs",
+     "values": [
+      null,
+      665.91
+     ],
+     "color": "#112C3F"
+    },
+    {
+     "name": "",
+     "values": [
+      2567.0
+     ],
+     "color": "#C0DAEE"
+    }
+   ]
+  },
+  "p2-inbound_arrivals_chart": {
+   "categories": [
+    "France",
+    "Éthiopie",
+    "Bénin",
+    "Côte d'Ivoire",
+    "Inde",
+    "Autres"
+   ],
+   "series": [
+    {
+     "values": [
+      0.14,
+      0.1,
+      0.08,
+      0.06,
+      0.05,
+      0.57
+     ]
+    }
+   ]
+  },
+  "p2-exp_ru_chart": {
+   "categories": [
+    "Cacao"
+   ],
+   "valNumFmt": "#,##0",
+   "valUnit": 2,
+   "labelNumFmt": "#,##0",
+   "series": [
+    {
+     "values": [
+      6.6
+     ],
+     "name": "2024",
+     "labels": {
+      "points": {
+       "0": {
+        "numFmt": "#,##0"
+       }
+      }
+     }
+    }
+   ]
+  },
+  "p1-top_com_chart": {
+   "categories": [
+    "Or",
+    "Roche phosphatée"
+   ],
+   "series": [
+    {
+     "name": "Share in %",
+     "values": [
+      0.001081,
+      0.007134
+     ]
+    }
+   ],
+   "valCeiling": 1,
+   "valHeadroom": 0.5,
+   "rankChars": 4,
+   "valNumFmt": "0.0%",
+   "valUnit": 0.002
+  },
+  "p2-rail_usage_chart": {
+   "categories": [
+    "Togo"
+   ],
+   "series": [
+    {
+     "name": "fret",
+     "values": [
+      0.985581
+     ],
+     "color": "#112C3F"
+    },
+    {
+     "name": "mixte",
+     "values": [
+      0.014419
+     ],
+     "color": "#C0DAEE",
+     "labels": {
+      "points": {
+       "0": {
+        "delete": true
+       }
+      }
+     }
+    }
+   ]
+  },
+  "p2-rail_status_chart": {
+   "categories": [
+    "Togo"
+   ],
+   "series": [
+    {
+     "name": "en service",
+     "values": [
+      0.137016
+     ],
+     "color": "#C0DAEE"
+    },
+    {
+     "name": "désaffectée",
+     "values": [
+      0.019061
+     ],
+     "color": "#112C3F",
+     "labels": {
+      "points": {
+       "0": {
+        "delete": true
+       }
+      }
+     }
+    },
+    {
+     "name": "proposée",
+     "values": [
+      0.843923
+     ],
+     "color": "#089FDC"
+    }
+   ]
+  }
+ },
+ "tables": {
+  "p3-pr_1_table": {
+   "name": "",
+   "values": [
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ]
+  },
+  "p3-pr_2_table": {
+   "name": "",
+   "values": [
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ]
+  }
+ }
+}

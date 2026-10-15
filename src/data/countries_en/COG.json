@@ -1,0 +1,2554 @@
+{
+ "_comment": "Контент страны на языке en: перевод src/data/countries/COG.json (scripts/import_gdp.py --translate). Рамки и скрытые блоки — из русского файла.",
+ "code": "COG",
+ "text": {
+  "p1-TextBox 3588": [
+   [
+    "202",
+    "4",
+    " ",
+    "г."
+   ]
+  ],
+  "p1-TextBox 3671": [
+   [
+    "* Минпродукты - без топливно-энергетических товаров"
+   ]
+  ],
+  "p2-water_comment": [
+   [
+    {
+     "t": "The main problem is hidden behind the average: in rural areas, only 46% of residents have clean water, versus 74% nationwide.",
+     "sz": 12.0
+    }
+   ]
+  ],
+  "p2-food_comment": [
+   [
+    {
+     "t": "About 33% of the population is food insecure. Fuel shortages keep prices high and hamper market supply.",
+     "sz": 12.0
+    }
+   ]
+  ],
+  "p1-el_losses": [
+   [
+    "38%"
+   ]
+  ],
+  "p1-el_rank": [
+   [
+    "38/54"
+   ]
+  ],
+  "p1-el_firms_rank": [
+   [
+    "30",
+    "/54"
+   ]
+  ],
+  "p1-el_losses_rank": [
+   [
+    "52/54"
+   ]
+  ],
+  "p1-el_losses_year": [
+   [
+    "2023 ",
+    "г."
+   ]
+  ],
+  "p2-ind_internet": [
+   [
+    "47%"
+   ]
+  ],
+  "p2-ind_mob": [
+   [
+    "100%"
+   ]
+  ],
+  "p2-broad_mob_conn": [
+   [
+    "70%"
+   ]
+  ],
+  "p2-social_users": [
+   [
+    "18%"
+   ]
+  ],
+  "p2-ind_internet_rank": [
+   [
+    "21/54"
+   ]
+  ],
+  "p2-ind_mob_rank": [
+   [
+    "25/54"
+   ]
+  ],
+  "p2-broad_mob_conn_rank": [
+   [
+    "48/54"
+   ]
+  ],
+  "p2-social_users_rank": [
+   [
+    "29",
+    "/54"
+   ]
+  ],
+  "p2-ind_internet_year": [
+   [
+    "202",
+    "4",
+    " ",
+    "г."
+   ]
+  ],
+  "p2-ind_mob_year": [
+   [
+    "2025 ",
+    "г."
+   ]
+  ],
+  "p2-broad_mob_conn_year": [
+   [
+    "2025 ",
+    "г."
+   ]
+  ],
+  "p2-social_users_year": [
+   [
+    "2025 ",
+    "г."
+   ]
+  ],
+  "p2-price_mob_internet_rank": [
+   [
+    "12",
+    "/54"
+   ]
+  ],
+  "p2-price_mob_internet": [
+   [
+    "0,7"
+   ]
+  ],
+  "p2-price_mob_internet_year": [
+   [
+    "2025 г."
+   ]
+  ],
+  "p2-made_rec_paym": [
+   [
+    "29%"
+   ]
+  ],
+  "p2-made_rec_paym_year": [
+   [
+    "2024 ",
+    "г."
+   ]
+  ],
+  "p2-benchmark_made_rec_paym_value": [
+   [
+    "36%"
+   ]
+  ],
+  "p1-top_1_production_name": [
+   [
+    "Cassava"
+   ]
+  ],
+  "p1-top_2_production_name": [
+   [
+    "Sugarcane"
+   ]
+  ],
+  "p1-top_3_production_name": [
+   [
+    "Oil palm"
+   ]
+  ],
+  "p1-top_4_production_name": [
+   [
+    "Bananas"
+   ]
+  ],
+  "p1-agro_others": [
+   [
+    "Остальные"
+   ]
+  ],
+  "p2-airports_title": [
+   [
+    "The country has ",
+    "4 ",
+    "major commercial airports, including 2 international: "
+   ]
+  ],
+  "p2-airports_caption": [
+   [
+    "Топ-3 аэропорта"
+   ]
+  ],
+  "p2-airport_1_card": [
+   [
+    "Brazzaville"
+   ],
+   [
+    "Status: international*"
+   ],
+   [
+    "Seat capacity** ",
+    "– 210,000",
+    ""
+   ],
+   [
+    ""
+   ]
+  ],
+  "p2-airport_2_card": [
+   [
+    "Pointe-Noire"
+   ],
+   [
+    "Status: international"
+   ],
+   [
+    "Seat capacity ",
+    "– 116,000",
+    ""
+   ],
+   [
+    ""
+   ]
+  ],
+  "p2-airport_3_card": [
+   [
+    "Impfondo"
+   ],
+   [
+    "Status: domestic"
+   ],
+   [
+    "Seat capacity ",
+    "– 2,000",
+    ""
+   ],
+   [
+    ""
+   ]
+  ],
+  "p2-ports_title": [
+   [
+    "The country has ",
+    "2 ",
+    "operating ports"
+   ]
+  ],
+  "p2-ports_caption": [
+   [
+    ""
+   ]
+  ],
+  "p2-port_1_card": [
+   [
+    "Pointe-Noire",
+    " (935 vessels/yr)"
+   ],
+   [
+    "Seaborne share: imports ",
+    "100%",
+    ", exports ",
+    "100%"
+   ],
+   [
+    "Основные проходящие отраслевые группы торговли",
+    ":"
+   ],
+   [
+    {
+     "t": "● ",
+     "sz": 10.67
+    },
+    {
+     "t": "Minerals ",
+     "sz": 9.33
+    },
+    {
+     "t": "● ",
+     "sz": 10.67
+    },
+    {
+     "t": "Veg. products ",
+     "sz": 9.33
+    },
+    {
+     "t": "● ",
+     "sz": 10.67
+    },
+    {
+     "t": "Wood ",
+     "sz": 9.33
+    }
+   ]
+  ],
+  "p2-port_2_card": [
+   [
+    "Djeno terminal",
+    " (n/a)"
+   ],
+   [
+    "Operating oil terminal run by TotalEnergies. The concession has been extended to 2044. Rehabilitation of the access road (15.4 km) began in 2026 (https://www.sec.gov/Archives/edgar/data/879764/000110465926035876/tot-20251231xex15d1.htm; https://gouvernement.cg/infrastructures-reamenagement-de-la-route-pointe-noire-djeno/)"
+   ],
+   [
+    ""
+   ],
+   [
+    ""
+   ]
+  ],
+  "p2-port_3_card": [
+   [
+    ""
+   ],
+   [
+    ""
+   ],
+   [
+    ""
+   ],
+   [
+    ""
+   ]
+  ],
+  "p2-school_enrollment_primary": [
+   [
+    "88 %"
+   ]
+  ],
+  "p2-primary_sub_saharan_africa": [
+   [
+    "97%"
+   ]
+  ],
+  "p2-school_enrollment_primary_year": [
+   [
+    "2023"
+   ]
+  ],
+  "p2-school_enrollment_secondary": [
+   [
+    "51 %"
+   ]
+  ],
+  "p2-secondary_sub_saharan_africa": [
+   [
+    "41%"
+   ]
+  ],
+  "p2-school_enrollment_secondary_year": [
+   [
+    "2012"
+   ]
+  ],
+  "p2-school_enrollment_tertiary": [
+   [
+    "10 %"
+   ]
+  ],
+  "p2-tertiary_sub_saharan_africa": [
+   [
+    "9,3%"
+   ]
+  ],
+  "p2-school_enrollment_tertiary_year": [
+   [
+    "2023 г."
+   ]
+  ],
+  "p2-tertiary_sub_saharan_africa_caption": [
+   [
+    "Sub-Saharan Africa average, 2021"
+   ]
+  ],
+  "p2-gov_exp_on_edu_%_gdp": [
+   [
+    "3 % ВВП"
+   ]
+  ],
+  "p2-gov_sub_saharan_africa": [
+   [
+    "3,3%"
+   ]
+  ],
+  "p2-gov_exp_on_edu_%_gdp_year": [
+   [
+    "2023 г."
+   ]
+  ],
+  "p2-gov_sub_saharan_africa_caption": [
+   [
+    "среднее по Африке ниже Сахары в 2023 г."
+   ]
+  ],
+  "p2-h_spend_sh_gdp": [
+   [
+    "3,3%"
+   ]
+  ],
+  "p2-h_spend_sh_gdp_rank": [
+   [
+    "45/54"
+   ]
+  ],
+  "p2-h_spend_year": [
+   [
+    "2023 ",
+    "г."
+   ]
+  ],
+  "p2-fert_rate": [
+   [
+    "4,1"
+   ]
+  ],
+  "p2-fert_rate_rank": [
+   [
+    "22/54"
+   ]
+  ],
+  "p2-fert_rate_year": [
+   [
+    "202",
+    "4",
+    " ",
+    "г."
+   ]
+  ],
+  "p2-inf_mort": [
+   [
+    "27"
+   ]
+  ],
+  "p2-inf_mort_year": [
+   [
+    "202",
+    "4",
+    " ",
+    "г."
+   ]
+  ],
+  "p2-basic_sanit": [
+   [
+    "21%"
+   ]
+  ],
+  "p2-basic_sanit_rank": [
+   [
+    "46",
+    "/54"
+   ]
+  ],
+  "p2-basic_sanit_year": [
+   [
+    "2021",
+    ""
+   ]
+  ],
+  "p2-out_pocket_exp": [
+   [
+    "28%"
+   ]
+  ],
+  "p2-out_pocket_exp_rank": [
+   [
+    "33",
+    "/54"
+   ]
+  ],
+  "p2-out_pocket_exp_year": [
+   [
+    "2023 ",
+    "г."
+   ]
+  ],
+  "p2-beds_per_10000": [
+   [
+    "13,8"
+   ]
+  ],
+  "p2-beds_per_10000_year": [
+   [
+    "2018",
+    ""
+   ]
+  ],
+  "p3-pr_1_title": [
+   [
+    "Project 1."
+   ]
+  ],
+  "p3-pr_2_title": [
+   [
+    "Project 2."
+   ]
+  ],
+  "p3-pr_3_title": [
+   [
+    "Project 3."
+   ]
+  ],
+  "p3-pr_4_title": [
+   [
+    "Project 4."
+   ]
+  ],
+  "p3-pr_5_title": [
+   [
+    "Project 5."
+   ]
+  ],
+  "p3-pr_6_title": [
+   [
+    "Project 6."
+   ]
+  ],
+  "p2-pr_ru_list": [
+   [
+    {
+     "t": "Russian projects in the Republic of the Congo:",
+     "sz": 12.0
+    }
+   ],
+   [
+    {
+     "t": "Since 2019, LUKOIL ",
+     "u": false,
+     "b": false,
+     "color": "#000000",
+     "sz": 10.67
+    },
+    {
+     "t": "has held",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://www.interfax.com/newsroom/top-stories/112605/",
+     "sz": 10.67
+    },
+    {
+     "t": " 25% of the offshore Marine XII block (USD 800 mn deal; Eni – 65% and operator, SNPC – 10%), whose gas feeds Congo LNG with a capacity of 3 mn t per year. The agreement to sell LUKOIL's foreign assets to Carlyle expired in July 2026 without OFAC approval; talks with other buyers are under way.",
+     "u": false,
+     "b": false,
+     "color": "#000000",
+     "sz": 10.67
+    }
+   ],
+   [
+    {
+     "t": "Zakneftegazstroy-Prometey LLC (90%) and SNPC (10%) are to set up a JV to build the Pointe-Noire – Loutété – Maloukou-Tréchot oil products pipeline (2024 intergovernmental agreement, ratified in 2025; 25-year BOOT concession, commissioning by end-2029). In November 2025, the Russian company was declared bankrupt; construction has not started.",
+     "u": false,
+     "b": false,
+     "color": "#000000",
+     "sz": 10.67
+    }
+   ],
+   [
+    {
+     "t": "Rospotrebnadzor ",
+     "u": false,
+     "b": false,
+     "color": "#000000",
+     "sz": 10.67
+    },
+    {
+     "t": "handed over",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://tass.com/society/2120995",
+     "sz": 10.67
+    },
+    {
+     "t": " a mobile laboratory on a KAMAZ chassis to Congo (February 2025), and in April 2026, at a conference in Brazzaville, two more: one on a GAZ chassis (about 1,800 tests per day for 30 infections) and an inflatable-frame unit (over 1,300 tests).",
+     "u": false,
+     "b": false,
+     "color": "#000000",
+     "sz": 10.67
+    }
+   ],
+   [
+    {
+     "t": "Rosatom and the Congolese government ",
+     "u": false,
+     "b": false,
+     "color": "#000000",
+     "sz": 10.67
+    },
+    {
+     "t": "are exploring",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://www.interfax.com/newsroom/top-stories/117229/",
+     "sz": 10.67
+    },
+    {
+     "t": " a pilot project of two modular containerized small hydropower plants with a total capacity of 2.6 MW for areas with poor infrastructure (April 2026); no contract or timeline has been announced. In 2024, the parties signed memoranda on peaceful nuclear energy and hydropower.",
+     "u": false,
+     "b": false,
+     "color": "#000000",
+     "sz": 10.67
+    }
+   ],
+   [
+    {
+     "t": "Following the 8th session of the Russia–Congo Intergovernmental Commission (Brazzaville, September 28–30, 2026), a 2026–2028 cooperation plan was signed covering energy, agriculture, health, transport, industry and digital; ",
+     "u": false,
+     "b": false,
+     "color": "#000000",
+     "sz": 10.67
+    },
+    {
+     "t": "Pavel",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://www.aci.cg/congo-russie-signature-dun-plan-global-pour-le-suivi-des-projets-communs/",
+     "sz": 10.67
+    },
+    {
+     "t": " Sorokin announced the ratification of the investment protection agreement.",
+     "u": false,
+     "b": false,
+     "color": "#000000",
+     "sz": 10.67
+    }
+   ],
+   [
+    {
+     "t": "In April 2025, Congo signed memoranda with Sberbank's School 21 and HSE University on training IT specialists, cybersecurity and developing the CARIA AI center; Sberbank said it would build the infrastructure to launch School 21. The school's opening had not been confirmed as of October 2026.",
+     "u": false,
+     "b": false,
+     "color": "#000000",
+     "sz": 10.67
+    }
+   ],
+   [
+    {
+     "t": "Russia grants Congo government scholarships every year: as of April 2026, about 850 Congolese students were studying at Russian universities, and over 8,000 specialists have been trained in Russia in total. The quota of 250 places is maintained for the 2026/27 academic year.",
+     "u": false,
+     "b": false,
+     "color": "#000000",
+     "sz": 10.67
+    }
+   ],
+   [
+    {
+     "t": "The Russian House in Brazzaville (Rossotrudnichestvo) runs Russian language courses and cultural programs: in May 2025 it had 890 students in the capital, with further groups in Dolisie, Gamboma, Djambala and Ollombo.",
+     "u": false,
+     "b": false,
+     "color": "#000000",
+     "sz": 10.67
+    }
+   ]
+  ],
+  "p1-inv_pr_list": [
+   [
+    {
+     "t": "The offshore Marine XII gas field is developed by Italy's Eni, which holds 65% of the project; the Congolese state company SNPC owns 10%. Gas from the field is liquefied at the Congo LNG plant, whose two trains will produce 3 mn t of LNG per year. In 2025, the authorities prepared a new gas code to attract investors and keep more gas in the country.",
+     "u": false,
+     "color": "#000000",
+     "sz": 7.81
+    }
+   ],
+   [
+    {
+     "t": "The state is upgrading power grids under the EUR 192.8 mn PASEL program: the World Bank provided USD 100 mn, with additional funds from the Italian Climate Fund. By June 2028, it will install 154,000 electricity meters and connect 25,000 homes, bringing power to 1.75 million people.",
+     "u": false,
+     "color": "#000000",
+     "sz": 7.81
+    }
+   ],
+   [
+    {
+     "t": "Cargo passes through the seaport of Pointe-Noire and is then carried by the Congo-Ocean Railway to Brazzaville. Inbound container traffic has grown by 8.3% a year since 2010, and the state plans to double storage space within 10 years.",
+     "u": false,
+     "color": "#000000",
+     "sz": 7.81
+    }
+   ],
+   [
+    {
+     "t": "Forests cover about 65% of the territory. In 2023, the country exported USD 161.5 mn of roundwood and USD 167.4 mn of sawn timber. The World Bank estimates that 3.8–5 mn m³ a year can be harvested without harming the forest.",
+     "u": false,
+     "color": "#000000",
+     "sz": 7.81
+    }
+   ]
+  ],
+  "p1-el_text": [
+   [
+    {
+     "t": "The Republic of the Congo ",
+     "sz": 11.48
+    },
+    {
+     "t": "has increased",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://africa-energy-portal.org/aep/country/congo-republic",
+     "sz": 11.48
+    },
+    {
+     "t": " power plant capacity to 824 MW and relies on hydro and gas generation, but access to electricity remains uneven. In 2023, 51.3% of the population had electricity, and only 10.8% in rural areas. The authorities are reforming the market, unbundling the state utility, revising tariffs and expanding rural electrification; the target is about 1.5 GW of capacity by 2030.",
+     "sz": 11.48
+    }
+   ]
+  ],
+  "p1-pol_text": [
+   [
+    {
+     "t": "Фактический лидер",
+     "sz": 10.67
+    }
+   ],
+   [
+    {
+     "t": "President Denis Sassou Nguesso",
+     "sz": 10.67
+    }
+   ],
+   [
+    {
+     "t": "In office since 15.10.1997 (28 years)",
+     "sz": 10.67
+    }
+   ],
+   [
+    {
+     "t": "Came to power by winning an armed conflict",
+     "sz": 10.67
+    }
+   ],
+   [],
+   [
+    {
+     "t": "Next elections",
+     "sz": 10.67
+    }
+   ],
+   [
+    {
+     "t": "2031 – presidential election",
+     "sz": 10.67
+    }
+   ],
+   [
+    {
+     "t": "July 2027 – legislative elections",
+     "sz": 10.67
+    }
+   ]
+  ],
+  "p1-pol_territory": [
+   [
+    "78%"
+   ],
+   [
+    "территорий под эффективным контролем государства*"
+   ]
+  ],
+  "p1-import_total": [
+   [
+    "1035"
+   ],
+   [
+    "784"
+   ],
+   [
+    "668"
+   ],
+   [
+    "664"
+   ],
+   [
+    "559"
+   ],
+   [
+    "490"
+   ],
+   [
+    "245"
+   ],
+   [
+    "76"
+   ],
+   [
+    "46"
+   ],
+   [
+    "131"
+   ]
+  ],
+  "p1-export_total": [
+   [
+    "8127"
+   ],
+   [
+    "889"
+   ],
+   [
+    "238"
+   ],
+   [
+    "122"
+   ],
+   [
+    "40"
+   ],
+   [
+    "17"
+   ],
+   [
+    "12"
+   ],
+   [
+    "5"
+   ],
+   [
+    "1"
+   ],
+   [
+    "7"
+   ]
+  ],
+  "p2-roads_km_1": [
+   [
+    "2 191"
+   ]
+  ],
+  "p2-roads_km_2": [
+   [
+    "844"
+   ]
+  ],
+  "p2-roads_km_3": [
+   [
+    "3 072"
+   ]
+  ],
+  "p2-roads_km_4": [
+   [
+    "744"
+   ]
+  ],
+  "p1-pol_note": [
+   [
+    "*Территория, где государство ",
+    "сохраняет",
+    " верховную власть и способно подавить конкурирующие центры контроля"
+   ]
+  ],
+  "p1-debt_note": [
+   [
+    "Прим: Кредиты от международных организаций, как правило, низкорисковые и предоставляются по льготным ставкам"
+   ]
+  ],
+  "p1-investors_info": [
+   [
+    "Top investors in 2024, % share"
+   ]
+  ],
+  "p1-agro_info": [
+   [
+    "Top 4 crops, 2023",
+    ",",
+    " thous. t"
+   ]
+  ],
+  "p1-debt_source": [
+   [
+    "Source: IMF"
+   ]
+  ],
+  "p1-res_comment": [
+   [
+    "* Member of the Economic and Monetary Community of Central Africa (CEMAC): reserves are pooled and managed by a common central bank; the figure is the country's estimated share."
+   ]
+  ],
+  "p1-res_star": [
+   [
+    "*"
+   ]
+  ],
+  "p2-tr_ru_source": [
+   [
+    "Source: ",
+    "UN Comtrade, ",
+    "",
+    "the Republic of the Congo data"
+   ]
+  ],
+  "p2-TextBox 48": [
+   [
+    "млн чел."
+   ]
+  ],
+  "p2-tour_dir_gdp": [
+   [
+    "1%"
+   ]
+  ],
+  "p2-TextBox 15": [
+   [
+    "3%"
+   ]
+  ],
+  "p2-TextBox 10": [
+   [
+    "202",
+    "5",
+    " ",
+    "г."
+   ]
+  ],
+  "p2-TextBox 16": [
+   [
+    "среднее по Африке "
+   ]
+  ],
+  "p2-tour_dir_empl": [
+   [
+    "1,1%"
+   ]
+  ],
+  "p2-TextBox 18": [
+   [
+    "2,1%"
+   ]
+  ],
+  "p2-TextBox 34": [
+   [
+    "202",
+    "5",
+    " ",
+    "г."
+   ]
+  ],
+  "p2-TextBox 38": [
+   [
+    "Прямой вклад туризма в занятость, % общей занятости"
+   ]
+  ],
+  "p2-TextBox 20": [
+   [
+    "среднее по Африке "
+   ]
+  ],
+  "p2-rail_km": [
+   [
+    {
+     "t": "608 km",
+     "sz": 16.0
+    }
+   ],
+   [
+    "действующих ж/д"
+   ]
+  ],
+  "p2-rail_km_rank": [
+   [
+    "24/54"
+   ]
+  ],
+  "p2-TextBox 3630": [
+   [
+    ""
+   ]
+  ],
+  "p2-mode_IPS_ru": [
+   [
+    {
+     "t": "No",
+     "sz": 10.67
+    }
+   ]
+  ],
+  "p2-status_id": [
+   [
+    {
+     "t": "Plan/pilot",
+     "sz": 10.67
+    }
+   ],
+   [
+    ""
+   ]
+  ],
+  "p2-status_dpi": [
+   [
+    {
+     "t": "Plan/pilot",
+     "sz": 10.67
+    }
+   ]
+  ],
+  "p2-status_dpi_year": [
+   [
+    "as of 2024"
+   ]
+  ],
+  "p2-datacenters": [
+   [
+    "0"
+   ]
+  ],
+  "p2-mode_IPS_ru_year": [
+   [
+    "2026 г."
+   ]
+  ],
+  "p2-status_id_year": [
+   [
+    "as of 2024"
+   ]
+  ],
+  "p2-median_speed_fixed_internet_ookla": [
+   [
+    "40"
+   ]
+  ],
+  "p2-edu_source": [
+   [
+    "Source: World Bank"
+   ]
+  ],
+  "p1-gdp_str_year": [
+   [
+    "GDP by sector (value added), 2022"
+   ]
+  ],
+  "p1-gdp_str_source": [
+   [
+    "Источник: Африканский банк развития"
+   ]
+  ],
+  "p1-gdp_ppp": [
+   [
+    "47,0"
+   ]
+  ],
+  "p1-gdp_n": [
+   [
+    "16,3"
+   ]
+  ],
+  "p1-pop": [
+   [
+    "6,5"
+   ]
+  ],
+  "p1-sur": [
+   [
+    "342"
+   ]
+  ],
+  "p1-gdp_pc_ppp": [
+   [
+    "7",
+    ",",
+    "2"
+   ]
+  ],
+  "p1-fert": [
+   [
+    "4,1"
+   ]
+  ],
+  "p1-res": [
+   [
+    "1,4"
+   ]
+  ],
+  "p1-tr_b": [
+   [
+    "4%"
+   ]
+  ],
+  "p1-gdp_ppp_rank": [
+   [
+    "32",
+    "/54"
+   ]
+  ],
+  "p1-gdp_n_rank": [
+   [
+    "32/54"
+   ]
+  ],
+  "p1-pop_rank": [
+   [
+    "36/54"
+   ]
+  ],
+  "p1-fert_rank": [
+   [
+    "22/54"
+   ]
+  ],
+  "p1-sur_rank": [
+   [
+    "27/54"
+   ]
+  ],
+  "p1-gdp_pc_ppp_rank": [
+   [
+    "21/54"
+   ]
+  ],
+  "p1-sov_r": [
+   [
+    "CCC+"
+   ]
+  ],
+  "p1-sov_sour": [
+   [
+    "Fitch"
+   ]
+  ],
+  "p1-res_year": [
+   [
+    "2025",
+    ""
+   ]
+  ],
+  "p1-tr_b_year": [
+   [
+    "202",
+    "5",
+    " ",
+    "г."
+   ]
+  ],
+  "p1-sources_explanation": [
+   [
+    "X/54 – ",
+    "рейтинг среди стран Африки (без Западной Сахары)"
+   ]
+  ],
+  "p1-el_access": [
+   [
+    "53%"
+   ]
+  ],
+  "p1-el_firms": [
+   [
+    "77%"
+   ]
+  ],
+  "p1-el_firms_year": [
+   [
+    "202",
+    "4",
+    " ",
+    "г."
+   ]
+  ],
+  "p1-generation_title": [
+   [
+    "Main energy sources – gas and hydropower"
+   ]
+  ],
+  "p1-gdp_note": [
+   [
+    {
+     "t": "Average annual growth in 2021–2025 was -2.8%.",
+     "sz": 12.0
+    }
+   ],
+   [
+    {
+     "t": "In 2025, growth ",
+     "sz": 12.0
+    },
+    {
+     "t": "accelerated",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://www.afdb.org/en/countries/central-africa/congo/congo-economic-outlook",
+     "sz": 12.0
+    },
+    {
+     "t": " from 2.6% to 3.1% y/y, supported by agriculture, including the protected agricultural zones program, and net exports.",
+     "sz": 12.0
+    }
+   ],
+   [
+    {
+     "t": "The AfDB projects 3.3% y/y in 2026 and 3.4% y/y in 2027, driven by higher oil prices and rising gas exports.",
+     "sz": 12.0
+    }
+   ]
+  ],
+  "p1-debt_caption": [
+   [
+    "External debt in 2024 – 34% of GDP"
+   ],
+   [
+    "Risk of debt distress – ",
+    "critical"
+   ]
+  ],
+  "p1-import_info": [
+   [
+    "Imports, 2023"
+   ]
+  ],
+  "p1-export_title": [
+   [
+    "Exports, 2023"
+   ]
+  ],
+  "p1-import_subtitle": [
+   [
+    {
+     "t": "Main import group – vegetable products",
+     "sz": 13.33
+    }
+   ]
+  ],
+  "p1-TextBox 3613": [
+   [
+    {
+     "t": "Main export group – petroleum products and natural gas",
+     "sz": 13.33
+    }
+   ]
+  ],
+  "p1-investors_title": [
+   [
+    "Key investors – France and China"
+   ]
+  ],
+  "p2-tourism_note": [
+   [
+    "Прим: Въездные туристические прибытия включают отдых, посещение родственников, шопинг и деловые поездки, но исключают трудовую миграцию."
+   ],
+   [
+    "Источник:",
+    " World Travel & Tourism Council "
+   ]
+  ],
+  "p2-inbound_arrivals_title": [
+   [
+    "Most arrivals from France and DR Congo"
+   ]
+  ],
+  "p2-total_visitors_mln": [
+   [
+    "Всего"
+   ],
+   [
+    "164"
+   ],
+   [
+    "тыс. чел."
+   ]
+  ],
+  "p2-water_caption": [
+   [
+    "Access to improved water sources (under 30 min round trip), share of population, 2021"
+   ]
+  ],
+  "p2-water_title": [
+   [
+    "Access to water – moderate"
+   ]
+  ],
+  "p2-imp_ru_title": [
+   [
+    "Russia's exports, USD mn, 2023 "
+   ]
+  ],
+  "p2-isExportTitle": [
+   [
+    "Imports did not exceed USD 3 mn"
+   ]
+  ],
+  "p2-exp_ru_title_alt": [
+   [
+    "Russia's imports, USD thous., 2014–2021 "
+   ]
+  ],
+  "p2-food_africa_total": [
+   [
+    "2556 ккал "
+   ]
+  ],
+  "p2-food_country_total": [
+   [
+    "2,187 kcal "
+   ]
+  ],
+  "p2-food_title": [
+   [
+    {
+     "t": "Main crop – cassava",
+     "sz": 11.33
+    }
+   ]
+  ],
+  "p2-food_info": [
+   [
+    "Источники пищевой энергии, "
+   ],
+   [
+    "ккал на душу населения в день, 2023 г."
+   ]
+  ],
+  "p1-title": [
+   [
+    {
+     "t": "REPUBLIC OF THE CONGO: ",
+     "sz": 26.0
+    },
+    {
+     "t": "OIL-DEPENDENT ECONOMY WITH LIMITED DIVERSIFICATION",
+     "sz": 26.0
+    }
+   ]
+  ],
+  "p1-description": [
+   [
+    {
+     "t": "The Republic of the Congo's economy depends on the oil and gas sector, which provides most exports and a large share of budget revenue. Declining oil output, a heavy debt burden and weak infrastructure constrain growth. Opportunities to expand production lie in gas, wood processing, building materials and food.",
+     "sz": 14.0
+    }
+   ]
+  ],
+  "p1-top_com_1_rank": [
+   [
+    "32nd"
+   ]
+  ],
+  "p1-top_com_2_rank": [
+   [
+    "36th"
+   ]
+  ],
+  "p1-top_com_3_rank": [
+   [
+    "41st"
+   ]
+  ],
+  "p1-top_com_4_rank": [
+   [
+    "65th"
+   ]
+  ],
+  "p1-top_com_5_rank": [
+   [
+    "88th"
+   ]
+  ],
+  "p1-top_com_6_rank": [
+   [
+    "17th"
+   ]
+  ],
+  "p1-top_com_7_rank": [
+   [
+    "49th"
+   ]
+  ],
+  "p1-top_com_8_rank": [
+   [
+    ""
+   ]
+  ],
+  "p1-top_com_9_rank": [
+   [
+    ""
+   ]
+  ],
+  "p1-top_com_10_rank": [
+   [
+    ""
+   ]
+  ],
+  "p1-top_com_info": [
+   [
+    "Доля мировой добычи, 2024 г."
+   ]
+  ]
+ },
+ "charts": {
+  "p1-agro_chart": {
+   "categories": [
+    "Supply",
+    "Use",
+    "Supply",
+    "Use",
+    "Supply",
+    "Use",
+    "Supply",
+    "Use",
+    "Supply",
+    "Use"
+   ],
+   "labelNumFmt": "0",
+   "series": [
+    {
+     "values": [
+      null,
+      475.76,
+      null,
+      89.42,
+      null,
+      0.76,
+      null,
+      173.38,
+      null,
+      764.73
+     ],
+     "labels": {
+      "points": {
+       "3": {
+        "delete": true
+       },
+       "5": {
+        "delete": true
+       }
+      }
+     },
+     "name": "Consumption, etc.",
+     "color": "#112C3F"
+    },
+    {
+     "values": [
+      null,
+      266.7,
+      null,
+      null,
+      null,
+      153.25,
+      null,
+      552.49,
+      null,
+      854.78
+     ],
+     "name": "Processing ",
+     "color": "#4190CB"
+    },
+    {
+     "values": [
+      null,
+      12.47,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "labels": {
+      "points": {
+       "1": {
+        "delete": true
+       }
+      }
+     },
+     "name": "Exports",
+     "color": "#C0DAEE"
+    },
+    {
+     "values": [
+      429.11,
+      null,
+      89.42,
+      null,
+      154.68,
+      null,
+      725.87,
+      null,
+      1619.51,
+      null
+     ],
+     "labels": {
+      "points": {
+       "2": {
+        "delete": true
+       }
+      }
+     },
+     "name": "Production",
+     "color": "#808080"
+    },
+    {
+     "values": [
+      34.05,
+      null,
+      null,
+      null,
+      null,
+      0.67,
+      null,
+      null,
+      null,
+      null
+     ],
+     "labels": {
+      "points": {
+       "0": {
+        "delete": true
+       },
+       "5": {
+        "delete": true
+       }
+      }
+     },
+     "name": "Stock change",
+     "color": "#BFBFBF"
+    },
+    {
+     "values": [
+      291.76,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "name": "Imports",
+     "color": "#D9D9D9"
+    }
+   ],
+   "valUnit": 500,
+   "valMax": 2000
+  },
+  "p1-debt_treemap": {
+   "nodes": [
+    {
+     "path": [
+      "Multilateral creditors",
+      "Multilateral creditors"
+     ],
+     "value": 0.08511613180674305,
+     "color": "#80B5DC"
+    },
+    {
+     "path": [
+      "Bonds",
+      "Bonds"
+     ],
+     "value": 0.010105924981448283,
+     "color": "#C0DAEE"
+    },
+    {
+     "path": [
+      "Bilateral\ncreditors",
+      "China"
+     ],
+     "value": 0.19,
+     "color": "#112C3F"
+    },
+    {
+     "path": [
+      "Bilateral\ncreditors",
+      "France"
+     ],
+     "value": 0.013789124185168694,
+     "color": "#112C3F"
+    },
+    {
+     "path": [
+      "Bilateral\ncreditors",
+      "Other"
+     ],
+     "value": 0.04032348923507523,
+     "color": "#112C3F"
+    }
+   ],
+   "empty": false
+  },
+  "p1-import_chart": {
+   "categories": [
+    "Other",
+    "Bldg. materials",
+    "Textiles",
+    "Fuel and energy",
+    "Metals",
+    "Machinery & equip.",
+    "Chemicals",
+    "Mechanical equip.",
+    "Ships",
+    "Vegetable products"
+   ],
+   "series": [
+    {
+     "name": "China",
+     "values": [
+      0.3874,
+      0.283528,
+      0.291429,
+      0.0368,
+      0.566443,
+      0.372463,
+      0.5759,
+      0.4498,
+      0.0,
+      0.026703
+     ],
+     "color": "#173A54"
+    },
+    {
+     "name": "Netherlands",
+     "values": [
+      0.0011,
+      0.0004,
+      0.0043,
+      0.0015,
+      0.005499,
+      0.007999,
+      0.0066,
+      0.0071,
+      0.0,
+      0.050505
+     ],
+     "color": "#4190CB"
+    },
+    {
+     "name": "India",
+     "values": [
+      0.0388,
+      0.043004,
+      0.028503,
+      0.0002,
+      0.013799,
+      0.0031,
+      0.0111,
+      0.0039,
+      0.0,
+      0.064906
+     ],
+     "color": "#80B5DC"
+    },
+    {
+     "name": "US",
+     "values": [
+      0.0123,
+      0.063106,
+      0.005401,
+      0.0016,
+      0.021198,
+      0.068693,
+      0.0315,
+      0.063,
+      0.01544,
+      0.093209
+     ],
+     "color": "#C0DAEE"
+    },
+    {
+     "name": "France",
+     "values": [
+      0.1288,
+      0.040704,
+      0.045105,
+      0.0952,
+      0.066493,
+      0.143986,
+      0.1593,
+      0.0834,
+      0.009709,
+      0.085109
+     ],
+     "color": "#C0DAEECC"
+    },
+    {
+     "name": "Other",
+     "values": [
+      0.4316,
+      0.569257,
+      0.625263,
+      0.8647,
+      0.326567,
+      0.40376,
+      0.2156,
+      0.3928,
+      0.974851,
+      0.679568
+     ],
+     "color": "#D9D9D9B8"
+    }
+   ]
+  },
+  "p1-export_chart": {
+   "categories": [
+    "Other",
+    "Footwear, headgear, etc.",
+    "Chemicals",
+    "Textiles",
+    "Vegetable products",
+    "Minerals*",
+    "Metals",
+    "Wood",
+    "Machinery & equip.",
+    "Oil products, gas"
+   ],
+   "series": [
+    {
+     "name": "China",
+     "values": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.2065,
+      0.0388,
+      0.0841,
+      0.436656,
+      0.0033,
+      0.6184
+     ],
+     "color": "#173A54"
+    },
+    {
+     "name": "Netherlands",
+     "values": [
+      0.0059,
+      0.0,
+      0.0003,
+      0.0,
+      0.0009,
+      0.0,
+      0.5556,
+      0.026297,
+      0.0015,
+      0.1138
+     ],
+     "color": "#4190CB"
+    },
+    {
+     "name": "India",
+     "values": [
+      0.0005,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0051,
+      0.0007,
+      0.0021,
+      0.0643
+     ],
+     "color": "#80B5DC"
+    },
+    {
+     "name": "US",
+     "values": [
+      0.005,
+      0.0,
+      0.0001,
+      0.0,
+      0.0253,
+      0.0,
+      0.0013,
+      0.055894,
+      0.191,
+      0.0189
+     ],
+     "color": "#C0DAEE"
+    },
+    {
+     "name": "Other",
+     "values": [
+      0.9886,
+      1.0,
+      0.9996,
+      1.0,
+      0.7673,
+      0.9612,
+      0.3539,
+      0.480452,
+      0.8021,
+      0.1846
+     ],
+     "color": "#D9D9D9B8"
+    }
+   ]
+  },
+  "p1-investors_chart": {
+   "categories": [
+    "France",
+    "China",
+    "Italy",
+    "Netherlands",
+    "Mauritius",
+    "Other countries"
+   ],
+   "series": [
+    {
+     "values": [
+      0.47134,
+      0.15383,
+      0.12163,
+      0.07624,
+      0.05604,
+      0.12092
+     ]
+    }
+   ]
+  },
+  "p2-water_chart": {
+   "categories": [
+    "Sub-Saharan\nAfrica",
+    "Rep. of\nCongo",
+    "World"
+   ],
+   "series": [
+    {
+     "values": [
+      0.64842,
+      0.734884,
+      0.904245
+     ],
+     "points": {
+      "0": "#4190CB99",
+      "1": "#4190CB",
+      "2": "#4190CB99"
+     }
+    }
+   ]
+  },
+  "p2-pop_chart": {
+   "categories": [
+    "2000",
+    "2025",
+    "2050"
+   ],
+   "labelNumFmt": "#,##0,",
+   "series": [
+    {
+     "name": "Under 15",
+     "values": [
+      1337.85,
+      2590.08,
+      3641.73
+     ],
+     "labels": {
+      "points": {
+       "0": {
+        "numFmt": "#,##0,"
+       },
+       "1": {
+        "numFmt": "#,##0,"
+       },
+       "2": {
+        "numFmt": "#,##0,"
+       }
+      }
+     }
+    },
+    {
+     "name": "Aged 15–59",
+     "values": [
+      1662.58,
+      3560.4,
+      6468.3
+     ],
+     "labels": {
+      "points": {
+       "0": {
+        "numFmt": "#,##0,"
+       },
+       "1": {
+        "numFmt": "#,##0,"
+       },
+       "2": {
+        "numFmt": "#,##0,"
+       }
+      }
+     }
+    },
+    {
+     "name": "Over 60",
+     "values": [
+      150.92,
+      333.96,
+      896.43
+     ],
+     "labels": {
+      "points": {
+       "0": {
+        "numFmt": "#,##0.0,"
+       },
+       "1": {
+        "numFmt": "#,##0.0,"
+       },
+       "2": {
+        "numFmt": "#,##0.0,"
+       }
+      }
+     }
+    },
+    {
+     "name": "Median age, years (rhs)",
+     "values": [
+      17.44,
+      18.57,
+      23.06
+     ]
+    }
+   ],
+   "valUnit": 2500.0
+  },
+  "p2-imp_ru_chart": {
+   "categories": [
+    "Metals",
+    "Wood products",
+    "Bldg. materials",
+    "Chemicals",
+    "Machinery & equip.",
+    "Vegetable products",
+    "Textile apparel"
+   ],
+   "valNumFmt": "#,##0",
+   "valUnit": 10,
+   "labelNumFmt": "#,##0",
+   "series": [
+    {
+     "values": [
+      0.01,
+      0.01,
+      0.07,
+      0.11,
+      0.4,
+      3.37,
+      29.0
+     ],
+     "name": "2023",
+     "labels": {
+      "points": {
+       "0": {
+        "numFmt": "#,##0.00"
+       },
+       "1": {
+        "numFmt": "#,##0.00"
+       },
+       "2": {
+        "numFmt": "#,##0.0"
+       },
+       "3": {
+        "numFmt": "#,##0.0"
+       },
+       "4": {
+        "numFmt": "#,##0.0"
+       },
+       "5": {
+        "numFmt": "#,##0"
+       },
+       "6": {
+        "numFmt": "#,##0"
+       }
+      }
+     }
+    }
+   ]
+  },
+  "p1-generation_chart": {
+   "categories": [
+    "Rep. of Congo"
+   ],
+   "series": [
+    {
+     "name": "Gas",
+     "values": [
+      0.7381
+     ],
+     "color": "#0C1D2A"
+    },
+    {
+     "name": "Oil products and other fossil fuels",
+     "values": [
+      0.05311
+     ],
+     "color": "#112C3F"
+    },
+    {
+     "name": "Bioenergy",
+     "values": [
+      0.00549
+     ],
+     "color": "#4190CB"
+    },
+    {
+     "name": "Solar power",
+     "values": [
+      0.00183
+     ],
+     "color": "#80B5DC",
+     "labels": {
+      "points": {
+       "0": {
+        "delete": true
+       }
+      }
+     }
+    },
+    {
+     "name": "Hydropower",
+     "values": [
+      0.20147
+     ],
+     "color": "#C0DAEE"
+    }
+   ]
+  },
+  "p2-roads_chart": {
+   "categories": [
+    "Other roads",
+    "Regional roads",
+    "National roads",
+    "Highways"
+   ],
+   "series": [
+    {
+     "values": [
+      0.005110961667787492,
+      0.14965654198001108,
+      0.6192676857447564,
+      0.8826106800547695
+     ],
+     "labels": {
+      "points": {
+       "0": {
+        "delete": true
+       }
+      }
+     }
+    },
+    {
+     "values": [
+      0.9948890383322125,
+      0.8503434580199889,
+      0.38073231425524356,
+      0.1173893199452305
+     ]
+    }
+   ]
+  },
+  "p1-gdp_chart": {
+   "categories": [
+    "2021",
+    "2022",
+    "2023",
+    "2024",
+    "2025",
+    "2026",
+    "2027",
+    "2028",
+    "2029",
+    "2030",
+    "2031"
+   ],
+   "series": [
+    {
+     "name": "Rep. of Congo,\nAfDB, May 2026",
+     "values": [
+      null,
+      null,
+      null,
+      null,
+      2.4,
+      3.3415,
+      3.4057,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "name": "Rep. of Congo,\nIMF, Oct 2026",
+     "values": [
+      -1.4,
+      0.8,
+      1.4,
+      1.9,
+      2.4,
+      3.5,
+      3.6,
+      3.7,
+      3.9,
+      4.0,
+      4.0
+     ]
+    },
+    {
+     "name": "Africa,\nIMF, Oct 2026",
+     "values": [
+      4.1,
+      4.5,
+      3.4,
+      3.5,
+      4.5,
+      4.6,
+      4.5,
+      4.5,
+      4.7,
+      4.6,
+      4.6
+     ]
+    }
+   ],
+   "valUnit": 1
+  },
+  "p1-gdp_structure_treemap": {
+   "nodes": [
+    {
+     "path": [
+      "Agriculture"
+     ],
+     "value": 0.08458,
+     "color": "#173A54"
+    },
+    {
+     "path": [
+      "Mining"
+     ],
+     "value": 0.330864,
+     "color": "#112C3F"
+    },
+    {
+     "path": [
+      "Industry"
+     ],
+     "value": 0.11159,
+     "color": "#4190CB"
+    },
+    {
+     "path": [
+      "Utilities"
+     ],
+     "value": 0.009091,
+     "color": "#26587E"
+    },
+    {
+     "path": [
+      "Construction"
+     ],
+     "value": 0.030839,
+     "color": "#326F9F"
+    },
+    {
+     "path": [
+      "Services",
+      "Trade, hotels and restaurants"
+     ],
+     "value": 0.136057,
+     "color": "#80B5DC"
+    },
+    {
+     "path": [
+      "Services",
+      "Transport, storage and telecom"
+     ],
+     "value": 0.066502,
+     "color": "#80B5DC"
+    },
+    {
+     "path": [
+      "Services",
+      "Finance, insurance, business and real estate"
+     ],
+     "value": 0.142995,
+     "color": "#80B5DC"
+    },
+    {
+     "path": [
+      "Services",
+      "Public administration and security"
+     ],
+     "value": 0.093296,
+     "color": "#80B5DC"
+    },
+    {
+     "path": [
+      "Services",
+      "Education"
+     ],
+     "value": 0.014601,
+     "color": "#80B5DC"
+    },
+    {
+     "path": [
+      "Services",
+      "Health"
+     ],
+     "value": 0.005956,
+     "color": "#80B5DC"
+    },
+    {
+     "path": [
+      "Services",
+      "Arts, entertainment and recreation"
+     ],
+     "value": 0,
+     "color": "#80B5DC"
+    },
+    {
+     "path": [
+      "Services",
+      "Financial intermediation"
+     ],
+     "value": 0,
+     "color": "#80B5DC",
+     "rawValue": -0.026372
+    }
+   ],
+   "empty": false
+  },
+  "p2-food_chart": {
+   "categories": [
+    "Africa",
+    "Rep. of Congo"
+   ],
+   "series": [
+    {
+     "name": "Other",
+     "values": [
+      null,
+      641.09
+     ],
+     "color": "#D9D9D980"
+    },
+    {
+     "name": "Poultry",
+     "values": [
+      null,
+      137.52
+     ],
+     "color": "#B3C5CE"
+    },
+    {
+     "name": "Sugar",
+     "values": [
+      null,
+      144.25
+     ],
+     "color": "#C0DAEE"
+    },
+    {
+     "name": "Palm oil",
+     "values": [
+      null,
+      214.98
+     ],
+     "color": "#80B5DC"
+    },
+    {
+     "name": "Wheat",
+     "values": [
+      null,
+      311.67
+     ],
+     "color": "#4190CB"
+    },
+    {
+     "name": "Cassava",
+     "values": [
+      null,
+      737.61
+     ],
+     "color": "#112C3F"
+    },
+    {
+     "name": "",
+     "values": [
+      2556.0
+     ],
+     "color": "#C0DAEE"
+    }
+   ]
+  },
+  "p2-inbound_arrivals_chart": {
+   "categories": [
+    "France",
+    "DR Congo",
+    "Angola",
+    "Cameroon",
+    "Italy",
+    "Other"
+   ],
+   "series": [
+    {
+     "values": [
+      0.19,
+      0.12,
+      0.06,
+      0.04,
+      0.03,
+      0.56
+     ]
+    }
+   ]
+  },
+  "p1-top_com_chart": {
+   "categories": [
+    "Iron",
+    "Ind. diamonds",
+    "Gold",
+    "Natural gas",
+    "Copper",
+    "Zinc",
+    "Oil"
+   ],
+   "series": [
+    {
+     "name": "Share in %",
+     "values": [
+      1.3e-05,
+      4.1e-05,
+      4.5e-05,
+      0.000239,
+      0.000391,
+      0.00137,
+      0.00291
+     ],
+     "labels": {
+      "points": {
+       "0": {
+        "delete": true
+       },
+       "1": {
+        "delete": true
+       },
+       "2": {
+        "delete": true
+       },
+       "3": {
+        "delete": true
+       },
+       "4": {
+        "delete": true
+       }
+      }
+     }
+    }
+   ],
+   "valCeiling": 1,
+   "valHeadroom": 0.5,
+   "rankChars": 4,
+   "valNumFmt": "0.0%",
+   "valUnit": 0.001
+  },
+  "p2-rail_usage_chart": {
+   "categories": [
+    "Rep. of Congo"
+   ],
+   "series": [
+    {
+     "name": "freight",
+     "values": [
+      0.013809
+     ],
+     "color": "#112C3F",
+     "labels": {
+      "points": {
+       "0": {
+        "delete": true
+       }
+      }
+     }
+    },
+    {
+     "name": "mixed",
+     "values": [
+      0.986191
+     ],
+     "color": "#C0DAEE"
+    }
+   ]
+  },
+  "p2-rail_status_chart": {
+   "categories": [
+    "Rep. of Congo"
+   ],
+   "series": [
+    {
+     "name": "active",
+     "values": [
+      0.681003
+     ],
+     "color": "#C0DAEE"
+    },
+    {
+     "name": "under rehabilitation",
+     "values": [
+      0.318997
+     ],
+     "color": "#2E3F47"
+    }
+   ]
+  },
+  "p2-exp_ru_chart_alt": {
+   "categories": [
+    "2014",
+    "2015",
+    "2016",
+    "2017",
+    "2018",
+    "2019",
+    "2020",
+    "2021"
+   ],
+   "valNumFmt": "#,##0",
+   "series": [
+    {
+     "values": [
+      2399.51,
+      551.95,
+      205.37,
+      179.02,
+      313.01,
+      295.8,
+      136.36,
+      2200.97
+     ]
+    }
+   ],
+   "valUnit": 1000
+  }
+ },
+ "tables": {
+  "p3-pr_1_table": {
+   "name": "Pointe-Noire–Brazzaville corridor pilot",
+   "values": [
+    "Reduce costs and disruptions on the Pointe-Noire – Brazzaville corridor",
+    "Freight corridor management pilot: bottleneck audit, repair of a selected rail section/rolling stock, digital management, warehouse construction.",
+    "Expert proposal",
+    "Engineering company, supplier of rail and warehouse equipment, dispatch system developer, specialized university",
+    "CFCO, Port Autonome de Pointe-Noire, a major shipper, a logistics operator.",
+    "Audit up to 1 yr; rollout and scaling – 1–3 yrs."
+   ],
+   "rowHeights": [
+    35.2,
+    46.4,
+    73.6,
+    32.8,
+    60.0,
+    46.4,
+    46.4
+   ]
+  },
+  "p3-pr_2_table": {
+   "name": "Energy services pilot for an industrial cluster",
+   "values": [
+    "Improve the reliability of power supply and metering for businesses",
+    "Energy services pilot project for an industrial cluster: gas/hybrid generation, protection, storage as determined by calculations, maintenance and training.",
+    "Energy services pilot project for an industrial cluster: gas/hybrid generation, protection, storage as determined by calculations, maintenance and training.",
+    "Supplier of generation and electrical equipment, system integrator, service company, energy university.",
+    "An industrial consumer in Pointe-Noire, Eni/SNPC or another local gas supplier",
+    "Preparation – 6 months; implementation – up to 1 year; scaling – 1–3 years."
+   ],
+   "rowHeights": [
+    29.3,
+    40.5,
+    67.7,
+    67.7,
+    54.1,
+    40.5,
+    40.5
+   ]
+  },
+  "p3-pr_3_table": {
+   "name": "Deep wood processing",
+   "values": [
+    "Increase the value of forest exports under sustainable forest management",
+    "Deep wood processing pilot project: sorting, drying, production of components/furniture, digitalization of the industry and operator training",
+    "Expert proposal",
+    "Manufacturer of sawmill and drying equipment, project developer, specialized forestry university.",
+    "Licensed timber operator with a certified concession and an export contract.",
+    "Preparation – up to 1 yr; production – 1–3 yrs."
+   ],
+   "rowHeights": [
+    35.2,
+    46.4,
+    73.6,
+    32.8,
+    60.0,
+    60.0,
+    32.8
+   ]
+  },
+  "p3-pr_4_table": {
+   "name": "Agro-processing and aquaculture cluster",
+   "values": [
+    "Reduce dependence on food imports and cut post-harvest losses",
+    "Reduce dependence on food imports and cut post-harvest losses",
+    "Expert proposal.",
+    "Suppliers of seeds, milling components, feed mill lines, refrigeration and fish farming equipment; agricultural university.",
+    "A processor with a specific procurement program, farm cooperatives, regional administrations, a retail chain.",
+    "Preparation – up to 1 yr; scale-up – 1–3 yrs."
+   ],
+   "rowHeights": [
+    37.1,
+    48.3,
+    48.3,
+    34.7,
+    61.9,
+    75.5,
+    34.7
+   ]
+  },
+  "p3-pr_5_table": {
+   "name": "French-language applied skills center",
+   "values": [
+    "Close the shortage of engineers in energy, logistics, gas and wood processing",
+    "Establishing a French-language applied skills center in Pointe-Noire: training rigs, practical classes and engagement of potential employers",
+    "Expert proposal; can be linked to another investment project.",
+    "Specialized university/college, equipment supplier, simulator developer.",
+    "Polytechnic, Ministry of Technical Education, Eni/SNPC/CFCO or an individual company",
+    "Launch – up to 1 yr; steady intake – within 1–3 yrs."
+   ],
+   "rowHeights": [
+    33.2,
+    58.0,
+    71.6,
+    44.4,
+    44.4,
+    44.4,
+    44.4
+   ]
+  },
+  "p3-pr_6_table": {
+   "name": "Nuclear medicine and sterilization pre-study",
+   "values": [
+    "Improve cancer diagnostics and care through the existing framework, without a megaproject",
+    "Pilot project in nuclear medicine/sterilization and isotope logistics, equipment supply, training",
+    "Expert proposal; the 2019 intergovernmental framework is confirmed.",
+    "Rosatom and specialized medical and research organizations – after an official request and compliance check.",
+    "Ministry of Health, national regulator, a university hospital in Brazzaville or Pointe-Noire.",
+    "Preparation – up to 1 yr; rollout – 1–3+ yrs."
+   ],
+   "rowHeights": [
+    33.2,
+    58.0,
+    58.0,
+    44.4,
+    58.0,
+    58.0,
+    30.8
+   ]
+  }
+ }
+}

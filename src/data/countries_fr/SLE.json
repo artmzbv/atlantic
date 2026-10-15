@@ -1,0 +1,2468 @@
+{
+ "_comment": "Контент страны на языке fr: перевод src/data/countries/SLE.json (scripts/import_gdp.py --translate). Рамки и скрытые блоки — из русского файла.",
+ "code": "SLE",
+ "text": {
+  "p1-TextBox 3588": [
+   [
+    "202",
+    "4",
+    " ",
+    "г."
+   ]
+  ],
+  "p1-TextBox 3671": [
+   [
+    "* Минпродукты - без топливно-энергетических товаров"
+   ]
+  ],
+  "p2-water_comment": [
+   [
+    {
+     "t": "Environ 70 % des ménages restent sans eau toute une journée au moins une fois toutes les deux semaines, signe d'un approvisionnement peu fiable.",
+     "sz": 12.0
+    }
+   ]
+  ],
+  "p2-food_comment": [
+   [
+    {
+     "t": "Environ 78 % des habitants sont en insécurité alimentaire. Plus de 60 % de la population travaille dans l'agriculture, mais les rendements sont limités par des techniques peu avancées et les chocs climatiques.",
+     "sz": 12.0
+    }
+   ]
+  ],
+  "p1-el_losses": [
+   [
+    "0,0%"
+   ]
+  ],
+  "p1-el_rank": [
+   [
+    "44/54"
+   ]
+  ],
+  "p1-el_firms_rank": [
+   [
+    "23",
+    "/54"
+   ]
+  ],
+  "p1-el_losses_rank": [
+   [
+    "1/54"
+   ]
+  ],
+  "p1-el_losses_year": [
+   [
+    "0",
+    ""
+   ]
+  ],
+  "p2-ind_internet": [
+   [
+    "25%"
+   ]
+  ],
+  "p2-ind_mob": [
+   [
+    "101%"
+   ]
+  ],
+  "p2-broad_mob_conn": [
+   [
+    "83%"
+   ]
+  ],
+  "p2-social_users": [
+   [
+    "15%"
+   ]
+  ],
+  "p2-ind_internet_rank": [
+   [
+    "40/54"
+   ]
+  ],
+  "p2-ind_mob_rank": [
+   [
+    "24/54"
+   ]
+  ],
+  "p2-broad_mob_conn_rank": [
+   [
+    "36/54"
+   ]
+  ],
+  "p2-social_users_rank": [
+   [
+    "35",
+    "/54"
+   ]
+  ],
+  "p2-ind_internet_year": [
+   [
+    "202",
+    "4",
+    " ",
+    "г."
+   ]
+  ],
+  "p2-ind_mob_year": [
+   [
+    "2025 ",
+    "г."
+   ]
+  ],
+  "p2-broad_mob_conn_year": [
+   [
+    "2025 ",
+    "г."
+   ]
+  ],
+  "p2-social_users_year": [
+   [
+    "2025 ",
+    "г."
+   ]
+  ],
+  "p2-price_mob_internet_rank": [
+   [
+    "10",
+    "/54"
+   ]
+  ],
+  "p2-price_mob_internet": [
+   [
+    "0,7"
+   ]
+  ],
+  "p2-price_mob_internet_year": [
+   [
+    "2025 г."
+   ]
+  ],
+  "p2-made_rec_paym": [
+   [
+    "25%"
+   ]
+  ],
+  "p2-made_rec_paym_year": [
+   [
+    "2024 ",
+    "г."
+   ]
+  ],
+  "p2-benchmark_made_rec_paym_value": [
+   [
+    "36%"
+   ]
+  ],
+  "p1-top_1_production_name": [
+   [
+    "Manioc"
+   ]
+  ],
+  "p1-top_2_production_name": [
+   [
+    "Riz"
+   ]
+  ],
+  "p1-top_3_production_name": [
+   [
+    "Palmier à huile"
+   ]
+  ],
+  "p1-top_4_production_name": [
+   [
+    "Autres légumes"
+   ]
+  ],
+  "p1-agro_others": [
+   [
+    "Остальные"
+   ]
+  ],
+  "p2-airports_title": [
+   [
+    "Le pays compte ",
+    "1 ",
+    "grand aéroport commercial, international : "
+   ]
+  ],
+  "p2-airports_caption": [
+   [
+    ""
+   ]
+  ],
+  "p2-airport_1_card": [
+   [
+    "Freetown"
+   ],
+   [
+    "Statut : international*"
+   ],
+   [
+    "Capacité en sièges** ",
+    "– 218 ",
+    "milliers de sièges"
+   ],
+   [
+    ""
+   ]
+  ],
+  "p2-airport_2_card": [
+   [
+    ""
+   ],
+   [
+    ""
+   ],
+   [
+    ""
+   ],
+   [
+    ""
+   ]
+  ],
+  "p2-airport_3_card": [
+   [
+    ""
+   ],
+   [
+    ""
+   ],
+   [
+    ""
+   ],
+   [
+    ""
+   ]
+  ],
+  "p2-ports_title": [
+   [
+    "Le pays compte ",
+    "4 ",
+    "ports en activité"
+   ]
+  ],
+  "p2-ports_caption": [
+   [
+    "Топ-3 порта"
+   ]
+  ],
+  "p2-port_1_card": [
+   [
+    "Freetown",
+    " (561 navires/an)"
+   ],
+   [
+    "Par voie maritime : importations ",
+    "100 %",
+    ", exportations ",
+    "100 %"
+   ],
+   [
+    "Основные проходящие отраслевые группы торговли",
+    ":"
+   ],
+   [
+    {
+     "t": "● ",
+     "sz": 10.67
+    },
+    {
+     "t": "Prod. minéraux ",
+     "sz": 9.33
+    },
+    {
+     "t": "● ",
+     "sz": 10.67
+    },
+    {
+     "t": "Prod. végétaux ",
+     "sz": 9.33
+    },
+    {
+     "t": "● ",
+     "sz": 10.67
+    },
+    {
+     "t": "Aliments et boissons ",
+     "sz": 9.33
+    }
+   ]
+  ],
+  "p2-port_2_card": [
+   [
+    "Nitti",
+    " (n.d.)"
+   ],
+   [
+    "Port d'exportation actif (rutile, ilménite, zircon, bauxite). Faible tirant d'eau (4 m) : chargement par barges vers les navires en rade. Production arrêtée en 2024, de nouveau déclarée active par Sierra Rutile (https://slpha.sl/track-your-shipment/ ; https://www.sierra-rutile.com/our-operations/)"
+   ],
+   [
+    ""
+   ],
+   [
+    ""
+   ]
+  ],
+  "p2-port_3_card": [
+   [
+    "Pepel",
+    " (n.d.)"
+   ],
+   [
+    "Part maritime des importations – ",
+    "n.d.",
+    ", des exportations – ",
+    "n.d."
+   ],
+   [
+    ""
+   ],
+   [
+    ""
+   ]
+  ],
+  "p2-school_enrollment_primary": [
+   [
+    "162 %"
+   ]
+  ],
+  "p2-primary_sub_saharan_africa": [
+   [
+    "97%"
+   ]
+  ],
+  "p2-school_enrollment_primary_year": [
+   [
+    "2024 г."
+   ]
+  ],
+  "p2-school_enrollment_secondary": [
+   [
+    "87 %"
+   ]
+  ],
+  "p2-secondary_sub_saharan_africa": [
+   [
+    "46%"
+   ]
+  ],
+  "p2-school_enrollment_secondary_year": [
+   [
+    "2023"
+   ]
+  ],
+  "p2-school_enrollment_tertiary": [
+   [
+    "12 %"
+   ]
+  ],
+  "p2-tertiary_sub_saharan_africa": [
+   [
+    "9,3%"
+   ]
+  ],
+  "p2-school_enrollment_tertiary_year": [
+   [
+    "2023 г."
+   ]
+  ],
+  "p2-tertiary_sub_saharan_africa_caption": [
+   [
+    "moyenne de l'Afrique subsaharienne en 2021"
+   ]
+  ],
+  "p2-gov_exp_on_edu_%_gdp": [
+   [
+    "3 % ВВП"
+   ]
+  ],
+  "p2-gov_sub_saharan_africa": [
+   [
+    "3,3%"
+   ]
+  ],
+  "p2-gov_exp_on_edu_%_gdp_year": [
+   [
+    "2023 г."
+   ]
+  ],
+  "p2-gov_sub_saharan_africa_caption": [
+   [
+    "среднее по Африке ниже Сахары в 2023 г."
+   ]
+  ],
+  "p2-h_spend_sh_gdp": [
+   [
+    "4,7%"
+   ]
+  ],
+  "p2-h_spend_sh_gdp_rank": [
+   [
+    "26/54"
+   ]
+  ],
+  "p2-h_spend_year": [
+   [
+    "2023 ",
+    "г."
+   ]
+  ],
+  "p2-fert_rate": [
+   [
+    "3,7"
+   ]
+  ],
+  "p2-fert_rate_rank": [
+   [
+    "32/54"
+   ]
+  ],
+  "p2-fert_rate_year": [
+   [
+    "202",
+    "4",
+    " ",
+    "г."
+   ]
+  ],
+  "p2-inf_mort": [
+   [
+    "55"
+   ]
+  ],
+  "p2-inf_mort_year": [
+   [
+    "202",
+    "4",
+    " ",
+    "г."
+   ]
+  ],
+  "p2-basic_sanit": [
+   [
+    "25%"
+   ]
+  ],
+  "p2-basic_sanit_rank": [
+   [
+    "42",
+    "/54"
+   ]
+  ],
+  "p2-basic_sanit_year": [
+   [
+    "2024",
+    ""
+   ]
+  ],
+  "p2-out_pocket_exp": [
+   [
+    "54%"
+   ]
+  ],
+  "p2-out_pocket_exp_rank": [
+   [
+    "10",
+    "/54"
+   ]
+  ],
+  "p2-out_pocket_exp_year": [
+   [
+    "2023 ",
+    "г."
+   ]
+  ],
+  "p2-beds_per_10000": [
+   [
+    "3,7"
+   ]
+  ],
+  "p2-beds_per_10000_year": [
+   [
+    "2023",
+    ""
+   ]
+  ],
+  "p3-pr_1_title": [
+   [
+    "Projet 1."
+   ]
+  ],
+  "p3-pr_2_title": [
+   [
+    "Projet 2."
+   ]
+  ],
+  "p3-pr_3_title": [
+   [
+    "Projet 3."
+   ]
+  ],
+  "p3-pr_4_title": [
+   [
+    "Projet 4."
+   ]
+  ],
+  "p3-pr_5_title": [
+   [
+    "Projet 5."
+   ]
+  ],
+  "p3-pr_6_title": [
+   [
+    "Projet 6."
+   ]
+  ],
+  "p2-pr_ru_list": [
+   [
+    {
+     "t": "Projets russes en Sierra Leone :",
+     "sz": 11.52
+    }
+   ],
+   [
+    {
+     "t": "En 2025, dans le cadre de la Grande expédition africaine, Rosrybolovstvo ",
+     "u": false,
+     "b": false,
+     "color": "#000000",
+     "sz": 10.24
+    },
+    {
+     "t": "a mené",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://fish.gov.ru/big-african-expedition/2025/06/09/rossijskie-uchenye-zavershili-vtoroj-etap-issledovanij-v-rajone-serra-leone-v-ramkah-bolshoj-afrikanskoj-ekspediczii/",
+     "sz": 10.24
+    },
+    {
+     "t": " à bord du navire de recherche Atlantniro deux campagnes dans la ZEE de la Sierra Leone – sur les ressources démersales et les petits pélagiques – avec des scientifiques locaux ; ce sont les premières études approfondies dans les eaux du pays depuis des décennies.",
+     "u": false,
+     "b": false,
+     "color": "#000000",
+     "sz": 10.24
+    }
+   ],
+   [
+    {
+     "t": "Lors de la première session de la Commission russo-sierra-léonaise des pêches à Freetown en 2025, la Sierra Leone ",
+     "u": false,
+     "b": false,
+     "color": "#000000",
+     "sz": 10.24
+    },
+    {
+     "t": "s'est dite",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://fish.gov.ru/big-african-expedition/2025/06/27/rossijskie-rybaki-smogut-vesti-promysel-v-rajone-serra-leone-na-osobyh-usloviyah/",
+     "sz": 10.24
+    },
+    {
+     "t": " prête à attribuer aux pêcheurs russes un quota de 40 000 tonnes par an et à admettre jusqu'à 20 navires dans sa ZEE ; les conditions de pêche seront convenues après le traitement des données de l'expédition.",
+     "u": false,
+     "b": false,
+     "color": "#000000",
+     "sz": 10.24
+    }
+   ],
+   [
+    {
+     "t": "En janvier 2024, le ministère russe des Ressources naturelles ",
+     "u": false,
+     "b": false,
+     "color": "#000000",
+     "sz": 10.24
+    },
+    {
+     "t": "a signé",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://tass.com/economy/2198225",
+     "sz": 10.24
+    },
+    {
+     "t": " avec la Sierra Leone un mémorandum de coopération sur l'utilisation du sous-sol et l'exploration géologique, et Zarubezhgeologiya un protocole d'accord au SPIEF 2024 ; en octobre 2026, les négociations sur la participation d'entreprises russes à la mise en valeur des gisements du pays se poursuivent.",
+     "u": false,
+     "b": false,
+     "color": "#000000",
+     "sz": 10.24
+    }
+   ],
+   [
+    {
+     "t": "RUSAL",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://ria.ru/20250329/rusal-2008081547.html",
+     "sz": 10.24
+    },
+    {
+     "t": " négocie avec les autorités sierra-léonaises une concession d'extraction de bauxite : des représentants de l'entreprise ont visité des sites potentiels, mais en mars 2025 aucun accord n'était signé et des questions juridiques et de licences restent en suspens.",
+     "u": false,
+     "b": false,
+     "color": "#000000",
+     "sz": 10.24
+    }
+   ],
+   [
+    {
+     "t": "Le 9 novembre 2024, lors de la conférence ministérielle du Forum de partenariat Russie–Afrique, les ministères de la Santé de Russie et de Sierra Leone ",
+     "u": false,
+     "b": false,
+     "color": "#000000",
+     "sz": 10.24
+    },
+    {
+     "t": "ont signé",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://profile.ru/?p=1620090",
+     "sz": 10.24
+    },
+    {
+     "t": " un mémorandum de coopération sanitaire : formation du personnel, livraisons de médicaments et de dispositifs médicaux russes, exportation de services médicaux (ophtalmologie, oncologie).",
+     "u": false,
+     "b": false,
+     "color": "#000000",
+     "sz": 10.24
+    }
+   ],
+   [
+    {
+     "t": "En novembre 2023, la Russie et la Sierra Leone ont signé un mémorandum de coopération dans l'enseignement supérieur ; en octobre 2026, des étudiants sierra-léonais étudient à ce titre dans des universités russes, dont l'Université des mines de Saint-Pétersbourg, et le pays prépare des accords avec plusieurs universités.",
+     "u": false,
+     "b": false,
+     "color": "#000000",
+     "sz": 10.24
+    }
+   ],
+   [
+    {
+     "t": "En septembre 2026, Rossotroudnitchestvo a signé un accord sur l'ouverture d'une Maison russe partenaire en Sierra Leone ; le pays figure parmi les 11 nouvelles Maisons russes partenaires, dont huit fonctionneront en Afrique.",
+     "u": false,
+     "b": false,
+     "color": "#000000",
+     "sz": 10.24
+    }
+   ]
+  ],
+  "p1-inv_pr_list": [
+   [
+    {
+     "t": "En septembre 2025, la Sierra Leone a adopté un plan énergétique Mission 300 de 2,2 Md USD, soutenu par la Banque mondiale et la Banque africaine de développement. Il prévoit de nouvelles capacités, l'extension des réseaux, le stockage et la cuisson propre, et doit porter l'accès de la population à l'électricité de 36 % à 78 %.",
+     "u": false,
+     "color": "#000000",
+     "sz": 8.05
+    }
+   ],
+   [
+    {
+     "t": "En avril 2025, Leone Rock Metal Group a lancé à Tonkolili la construction d'une usine de traitement de magnétite de 230 M USD. Conçue pour traiter 12 Mt de minerai par an, elle constitue la deuxième phase d'expansion du complexe minier et doit accroître la production à plus forte valeur ajoutée dans le pays.",
+     "u": false,
+     "color": "#000000",
+     "sz": 8.05
+    }
+   ],
+   [
+    {
+     "t": "Le gouvernement développe le projet de minerai de fer de Kasafoni avec un investisseur international : nouvelle mine, voie ferrée, infrastructures portuaires et convoyeurs. En 2025, les autorités ont fait état d'un financement des infrastructures de plusieurs centaines de millions de dollars et tablaient sur une première expédition de minerai en novembre 2026, ce qui ouvrirait un nouveau corridor d'exportation.",
+     "u": false,
+     "color": "#000000",
+     "sz": 8.05
+    }
+   ],
+   [
+    ""
+   ]
+  ],
+  "p1-el_text": [
+   [
+    {
+     "t": "En Sierra Leone, seuls 35,5 % de la population ont accès à l'électricité, et la capacité de production ",
+     "sz": 11.35
+    },
+    {
+     "t": "s'élève",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://africa-energy-portal.org/aep/country/sierra-leone",
+     "sz": 11.35
+    },
+    {
+     "t": " à 254 MW. Les principales contraintes sont une production insuffisante, la faiblesse des lignes de transport et de distribution et la mauvaise qualité de l'approvisionnement. Pour élargir l'accès, le pays recourt à de petits réseaux locaux solaires et hydroélectriques et, à terme, mise sur de grands barrages hydroélectriques et sur des importations d'électricité par une ligne régionale.",
+     "sz": 11.35
+    }
+   ]
+  ],
+  "p1-pol_text": [
+   [
+    {
+     "t": "Фактический лидер",
+     "sz": 10.67
+    }
+   ],
+   [
+    {
+     "t": "Président Julius Maada Bio",
+     "sz": 10.67
+    }
+   ],
+   [
+    {
+     "t": "En fonction depuis le 04.04.2018 (8 ans)",
+     "sz": 10.67
+    }
+   ],
+   [
+    {
+     "t": "Arrivé au pouvoir par des élections concurrentielles",
+     "sz": 10.67
+    }
+   ],
+   [],
+   [
+    {
+     "t": "Prochaines élections",
+     "sz": 10.67
+    }
+   ],
+   [
+    {
+     "t": "juin 2028 – élections générales",
+     "sz": 10.67
+    }
+   ],
+   [
+    {
+     "t": "",
+     "sz": 10.67
+    }
+   ]
+  ],
+  "p1-pol_territory": [
+   [
+    "96%"
+   ],
+   [
+    "территорий под эффективным контролем государства*"
+   ]
+  ],
+  "p1-import_total": [
+   [
+    "177"
+   ],
+   [
+    "175"
+   ],
+   [
+    "153"
+   ],
+   [
+    "125"
+   ],
+   [
+    "112"
+   ],
+   [
+    "94"
+   ],
+   [
+    "46"
+   ],
+   [
+    "26"
+   ],
+   [
+    "22"
+   ],
+   [
+    "56"
+   ]
+  ],
+  "p1-export_total": [
+   [
+    "42"
+   ],
+   [
+    "38"
+   ],
+   [
+    "32"
+   ],
+   [
+    "29"
+   ],
+   [
+    "22"
+   ],
+   [
+    "20"
+   ],
+   [
+    "8"
+   ],
+   [
+    "7"
+   ],
+   [
+    "5"
+   ],
+   [
+    "1"
+   ]
+  ],
+  "p2-roads_km_1": [
+   [
+    "830"
+   ]
+  ],
+  "p2-roads_km_2": [
+   [
+    "1 160"
+   ]
+  ],
+  "p2-roads_km_3": [
+   [
+    "1 832"
+   ]
+  ],
+  "p2-roads_km_4": [
+   [
+    "229"
+   ]
+  ],
+  "p1-pol_note": [
+   [
+    "*Территория, где государство ",
+    "сохраняет",
+    " верховную власть и способно подавить конкурирующие центры контроля"
+   ]
+  ],
+  "p1-debt_note": [
+   [
+    "Прим: Кредиты от международных организаций, как правило, низкорисковые и предоставляются по льготным ставкам"
+   ]
+  ],
+  "p1-investors_info": [
+   [
+    "Principaux investisseurs en 2024, part en %"
+   ]
+  ],
+  "p1-agro_info": [
+   [
+    "4 principales cultures, 2023",
+    ",",
+    " kt"
+   ]
+  ],
+  "p1-debt_source": [
+   [
+    "Source : FMI"
+   ]
+  ],
+  "p1-res_comment": [
+   [
+    ""
+   ]
+  ],
+  "p1-res_star": [
+   [
+    ""
+   ]
+  ],
+  "p2-tr_ru_source": [
+   [
+    "Source : ",
+    "UN Comtrade, ",
+    "données",
+    " de la Russie"
+   ]
+  ],
+  "p2-TextBox 48": [
+   [
+    "млн чел."
+   ]
+  ],
+  "p2-tour_dir_gdp": [
+   [
+    "0,8%"
+   ]
+  ],
+  "p2-TextBox 15": [
+   [
+    "3%"
+   ]
+  ],
+  "p2-TextBox 10": [
+   [
+    "202",
+    "5",
+    " ",
+    "г."
+   ]
+  ],
+  "p2-TextBox 16": [
+   [
+    "среднее по Африке "
+   ]
+  ],
+  "p2-tour_dir_empl": [
+   [
+    "0,6%"
+   ]
+  ],
+  "p2-TextBox 18": [
+   [
+    "2,1%"
+   ]
+  ],
+  "p2-TextBox 34": [
+   [
+    "202",
+    "5",
+    " ",
+    "г."
+   ]
+  ],
+  "p2-TextBox 38": [
+   [
+    "Прямой вклад туризма в занятость, % общей занятости"
+   ]
+  ],
+  "p2-TextBox 20": [
+   [
+    "среднее по Африке "
+   ]
+  ],
+  "p2-rail_km": [
+   [
+    {
+     "t": "198 km",
+     "sz": 16.0
+    }
+   ],
+   [
+    "действующих ж/д"
+   ]
+  ],
+  "p2-rail_km_rank": [
+   [
+    "32/54"
+   ]
+  ],
+  "p2-TextBox 3630": [
+   [
+    ""
+   ]
+  ],
+  "p2-mode_IPS_ru": [
+   [
+    {
+     "t": "Межсекторная",
+     "sz": 9.57
+    }
+   ]
+  ],
+  "p2-status_id": [
+   [
+    {
+     "t": "En place",
+     "sz": 10.67
+    }
+   ],
+   [
+    ""
+   ]
+  ],
+  "p2-status_dpi": [
+   [
+    {
+     "t": "Prévu/pilote",
+     "sz": 10.67
+    }
+   ]
+  ],
+  "p2-status_dpi_year": [
+   [
+    "en 2024"
+   ]
+  ],
+  "p2-datacenters": [
+   [
+    "1"
+   ]
+  ],
+  "p2-mode_IPS_ru_year": [
+   [
+    "2026 г."
+   ]
+  ],
+  "p2-status_id_year": [
+   [
+    "en 2024"
+   ]
+  ],
+  "p2-median_speed_fixed_internet_ookla": [
+   [
+    "18"
+   ]
+  ],
+  "p2-edu_source": [
+   [
+    "Source : Banque mondiale, sources nationales, calculs TRIM"
+   ]
+  ],
+  "p1-gdp_str_year": [
+   [
+    "Structure du PIB (valeur ajoutée), 2022"
+   ]
+  ],
+  "p1-gdp_str_source": [
+   [
+    "Источник: Африканский банк развития"
+   ]
+  ],
+  "p1-gdp_ppp": [
+   [
+    "32,8"
+   ]
+  ],
+  "p1-gdp_n": [
+   [
+    "7,5"
+   ]
+  ],
+  "p1-pop": [
+   [
+    "8,8"
+   ]
+  ],
+  "p1-sur": [
+   [
+    "72,3"
+   ]
+  ],
+  "p1-gdp_pc_ppp": [
+   [
+    "3",
+    ",",
+    "7"
+   ]
+  ],
+  "p1-fert": [
+   [
+    "3,7"
+   ]
+  ],
+  "p1-res": [
+   [
+    "1,8"
+   ]
+  ],
+  "p1-tr_b": [
+   [
+    "-7%"
+   ]
+  ],
+  "p1-gdp_ppp_rank": [
+   [
+    "38",
+    "/54"
+   ]
+  ],
+  "p1-gdp_n_rank": [
+   [
+    "40/54"
+   ]
+  ],
+  "p1-pop_rank": [
+   [
+    "33/54"
+   ]
+  ],
+  "p1-fert_rank": [
+   [
+    "32/54"
+   ]
+  ],
+  "p1-sur_rank": [
+   [
+    "40/54"
+   ]
+  ],
+  "p1-gdp_pc_ppp_rank": [
+   [
+    "34/54"
+   ]
+  ],
+  "p1-sov_r": [
+   [
+    "aucune"
+   ]
+  ],
+  "p1-sov_sour": [
+   [
+    ""
+   ]
+  ],
+  "p1-res_year": [
+   [
+    "2024 ",
+    "г."
+   ]
+  ],
+  "p1-tr_b_year": [
+   [
+    "202",
+    "5",
+    " ",
+    "г."
+   ]
+  ],
+  "p1-sources_explanation": [
+   [
+    "X/54 – ",
+    "рейтинг среди стран Африки (без Западной Сахары)"
+   ]
+  ],
+  "p1-el_access": [
+   [
+    "39%"
+   ]
+  ],
+  "p1-el_firms": [
+   [
+    "66%"
+   ]
+  ],
+  "p1-el_firms_year": [
+   [
+    "202",
+    "3",
+    "",
+    ""
+   ]
+  ],
+  "p1-generation_title": [
+   [
+    "Principales sources d'énergie – hydroélectricité et solaire"
+   ]
+  ],
+  "p1-gdp_note": [
+   [
+    {
+     "t": "Croissance annuelle moyenne de 5,2 % sur 2021–2025.",
+     "sz": 12.0
+    }
+   ],
+   [
+    {
+     "t": "En 2025, la croissance ",
+     "sz": 12.0
+    },
+    {
+     "t": "s'est accélérée",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://www.afdb.org/en/countries-west-africa-republic-sierra-leone/sierra-leone-economic-outlook",
+     "sz": 12.0
+    },
+    {
+     "t": " de 4,4 % à 4,6 %, soutenue par les industries extractives, les services, les exportations et l'investissement.",
+     "sz": 12.0
+    }
+   ],
+   [
+    {
+     "t": "La BAD prévoit 4,2 % en 2026 et 4,8 % en 2027. Après un ralentissement lié à l'incertitude mondiale, la croissance sera soutenue par les services, l'agriculture et les industries extractives.",
+     "sz": 12.0
+    }
+   ]
+  ],
+  "p1-debt_caption": [
+   [
+    "Dette extérieure en 2024 – 19 % du PIB"
+   ],
+   [
+    "Risque de surendettement – ",
+    "élevé"
+   ]
+  ],
+  "p1-import_info": [
+   [
+    "Importations, 2018"
+   ]
+  ],
+  "p1-export_title": [
+   [
+    "Exportations, 2018"
+   ]
+  ],
+  "p1-import_subtitle": [
+   [
+    {
+     "t": "Principal groupe d'importation – produits végétaux",
+     "sz": 13.33
+    }
+   ]
+  ],
+  "p1-TextBox 3613": [
+   [
+    {
+     "t": "Principal groupe d'exportation – poisson",
+     "sz": 13.33
+    }
+   ]
+  ],
+  "p1-investors_title": [
+   [
+    "Principaux investisseurs – Nigeria et Chine"
+   ]
+  ],
+  "p2-tourism_note": [
+   [
+    "Прим: Въездные туристические прибытия включают отдых, посещение родственников, шопинг и деловые поездки, но исключают трудовую миграцию."
+   ],
+   [
+    "Источник:",
+    " World Travel & Tourism Council "
+   ]
+  ],
+  "p1-poll_fuels_hh": [
+   [
+    "99%"
+   ]
+  ],
+  "p1-poll_fuels_hh_year": [
+   [
+    "Готовят на загрязняющем топливе*, ",
+    "% домохозяйств"
+   ]
+  ],
+  "p1-poll_fuels_hh_rank": [
+   [
+    "5",
+    "/54"
+   ]
+  ],
+  "p1-poll_fuels_hh_year#2": [
+   [
+    "2023 ",
+    "г."
+   ]
+  ],
+  "p1-poll_fuels_hh_comment": [
+   [
+    "*дрова, уголь, навоз, раст. отходы, керосин"
+   ]
+  ],
+  "p2-inbound_arrivals_title": [
+   [
+    "Principaux marchés émetteurs : les États-Unis et le Royaume-Uni"
+   ]
+  ],
+  "p2-total_visitors_mln": [
+   [
+    "Всего"
+   ],
+   [
+    "84"
+   ],
+   [
+    "тыс. чел."
+   ]
+  ],
+  "p2-water_caption": [
+   [
+    "Доступ к улучшенным источникам воды (менее 30 мин. на поход туда-обратно), доля населения, 2024 г."
+   ]
+  ],
+  "p2-water_title": [
+   [
+    "Accès à l'eau – moyen"
+   ]
+  ],
+  "p2-imp_ru_title": [
+   [
+    "Exportations russes, milliers USD, 2021 "
+   ]
+  ],
+  "p2-exp_ru_title": [
+   [
+    "Importations russes, milliers USD, 2021 "
+   ]
+  ],
+  "p2-food_africa_total": [
+   [
+    "2556 ккал "
+   ]
+  ],
+  "p2-food_country_total": [
+   [
+    "2 437 kcal "
+   ]
+  ],
+  "p2-food_title": [
+   [
+    {
+     "t": "Culture principale – riz",
+     "sz": 12.83
+    }
+   ]
+  ],
+  "p2-food_info": [
+   [
+    "Источники пищевой энергии, "
+   ],
+   [
+    "ккал на душу населения в день, 2023 г."
+   ]
+  ],
+  "p1-title": [
+   [
+    {
+     "t": "SIERRA LEONE : ",
+     "sz": 27.0
+    },
+    {
+     "t": "ÉCONOMIE AGRICOLE ET EXTRACTIVE À BASE PRODUCTIVE ÉTROITE",
+     "sz": 27.0
+    }
+   ]
+  ],
+  "p1-description": [
+   [
+    {
+     "t": "L'agriculture assure une part importante de l'emploi en Sierra Leone, tandis que les exportations dépendent largement de l'extraction minière. La croissance est soutenue par l'agriculture, le commerce et la reprise de l'investissement privé, mais la production à forte valeur ajoutée reste limitée. Un approvisionnement électrique peu fiable, le coût du crédit, une logistique déficiente et les capacités limitées des entreprises freinent la création d'emplois formels.",
+     "sz": 12.5
+    }
+   ]
+  ],
+  "p1-top_com_1_rank": [
+   [
+    "10e"
+   ]
+  ],
+  "p1-top_com_2_rank": [
+   [
+    "14e"
+   ]
+  ],
+  "p1-top_com_3_rank": [
+   [
+    "10e"
+   ]
+  ],
+  "p1-top_com_4_rank": [
+   [
+    "10e"
+   ]
+  ],
+  "p1-top_com_5_rank": [
+   [
+    "18e"
+   ]
+  ],
+  "p1-top_com_6_rank": [
+   [
+    "16e"
+   ]
+  ],
+  "p1-top_com_7_rank": [
+   [
+    "7e"
+   ]
+  ],
+  "p1-top_com_8_rank": [
+   [
+    "83e"
+   ]
+  ],
+  "p1-top_com_9_rank": [
+   [
+    ""
+   ]
+  ],
+  "p1-top_com_10_rank": [
+   [
+    ""
+   ]
+  ],
+  "p1-top_com_info": [
+   [
+    "Доля мировой добычи, 2024 г."
+   ]
+  ]
+ },
+ "charts": {
+  "p1-agro_chart": {
+   "categories": [
+    "Ressources",
+    "Utilisations",
+    "Ressources",
+    "Utilisations",
+    "Ressources",
+    "Utilisations",
+    "Ressources",
+    "Utilisations",
+    "Ressources",
+    "Utilisations"
+   ],
+   "labelNumFmt": "0",
+   "series": [
+    {
+     "values": [
+      null,
+      837.6,
+      null,
+      349.38,
+      null,
+      114.75,
+      null,
+      420.63,
+      null,
+      848.43
+     ],
+     "labels": {
+      "points": {
+       "5": {
+        "delete": true
+       }
+      }
+     },
+     "name": "Consommation, etc.",
+     "color": "#112C3F"
+    },
+    {
+     "values": [
+      null,
+      305.06,
+      null,
+      null,
+      null,
+      361.24,
+      null,
+      1065.75,
+      null,
+      1431.0
+     ],
+     "name": "Transformation ",
+     "color": "#4190CB"
+    },
+    {
+     "values": [
+      null,
+      19.83,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "labels": {
+      "points": {
+       "1": {
+        "delete": true
+       }
+      }
+     },
+     "name": "Exportations",
+     "color": "#C0DAEE"
+    },
+    {
+     "values": [
+      1103.63,
+      null,
+      349.37,
+      null,
+      420.63,
+      null,
+      1407.91,
+      null,
+      2279.43,
+      null
+     ],
+     "name": "Production",
+     "color": "#808080"
+    },
+    {
+     "values": [
+      37.83,
+      null,
+      null,
+      null,
+      55.36,
+      null,
+      78.47,
+      null,
+      null,
+      null
+     ],
+     "labels": {
+      "points": {
+       "0": {
+        "delete": true
+       },
+       "4": {
+        "delete": true
+       },
+       "6": {
+        "delete": true
+       }
+      }
+     },
+     "name": "Variation des stocks",
+     "color": "#BFBFBF"
+    },
+    {
+     "values": [
+      21.02,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "labels": {
+      "points": {
+       "0": {
+        "delete": true
+       }
+      }
+     },
+     "name": "Importations",
+     "color": "#D9D9D9"
+    }
+   ],
+   "valUnit": 500,
+   "valMax": 2500
+  },
+  "p1-debt_treemap": {
+   "nodes": [
+    {
+     "path": [
+      "Créanciers multilatéraux",
+      "Créanciers multilatéraux"
+     ],
+     "value": 0.13215767887538613,
+     "color": "#80B5DC"
+    },
+    {
+     "path": [
+      "Obligations",
+      "Obligations"
+     ],
+     "value": 0.0,
+     "color": "#C0DAEE"
+    },
+    {
+     "path": [
+      "Créanciers\nbilatéraux",
+      "Koweït"
+     ],
+     "value": 0.01,
+     "color": "#112C3F"
+    },
+    {
+     "path": [
+      "Créanciers\nbilatéraux",
+      "Chine"
+     ],
+     "value": 0.008301603852120842,
+     "color": "#112C3F"
+    },
+    {
+     "path": [
+      "Créanciers\nbilatéraux",
+      "Autres"
+     ],
+     "value": 0.03804548662703713,
+     "color": "#112C3F"
+    }
+   ],
+   "empty": false
+  },
+  "p1-import_chart": {
+   "categories": [
+    "Autres",
+    "Bois",
+    "Textiles",
+    "Produits minéraux*",
+    "Métaux",
+    "Équip. mécaniques",
+    "Produits chimiques",
+    "Céréales",
+    "Machines et équip.",
+    "Produits végétaux"
+   ],
+   "series": [
+    {
+     "name": "Chine",
+     "values": [
+      0.288758,
+      0.231423,
+      0.3149,
+      0.0068,
+      0.318732,
+      0.2236,
+      0.2003,
+      0.2267,
+      0.2308,
+      0.0721
+     ],
+     "color": "#173A54"
+    },
+    {
+     "name": "EAU",
+     "values": [
+      0.103821,
+      0.084808,
+      0.0406,
+      0.2263,
+      0.046705,
+      0.0511,
+      0.0611,
+      0.0739,
+      0.0558,
+      0.1388
+     ],
+     "color": "#4190CB"
+    },
+    {
+     "name": "Belgique",
+     "values": [
+      0.029106,
+      0.051505,
+      0.0061,
+      0.0004,
+      0.023502,
+      0.1092,
+      0.0621,
+      0.0004,
+      0.2373,
+      0.0432
+     ],
+     "color": "#80B5DC"
+    },
+    {
+     "name": "Inde",
+     "values": [
+      0.066213,
+      0.025303,
+      0.0333,
+      0.0175,
+      0.09811,
+      0.0446,
+      0.094,
+      0.1472,
+      0.0595,
+      0.035
+     ],
+     "color": "#C0DAEE"
+    },
+    {
+     "name": "Pays-Bas",
+     "values": [
+      0.008502,
+      0.0032,
+      0.0066,
+      0.0005,
+      0.006001,
+      0.0172,
+      0.0215,
+      0.0001,
+      0.0154,
+      0.1118
+     ],
+     "color": "#C0DAEECC"
+    },
+    {
+     "name": "Autres",
+     "values": [
+      0.503601,
+      0.60376,
+      0.5985,
+      0.7485,
+      0.506951,
+      0.5543,
+      0.561,
+      0.5517,
+      0.4012,
+      0.5991
+     ],
+     "color": "#D9D9D9B8"
+    }
+   ]
+  },
+  "p1-export_chart": {
+   "categories": [
+    "Autres",
+    "Produits minéraux*",
+    "Métaux",
+    "Produits chimiques",
+    "Bois",
+    "Cacao et ses préparations",
+    "Produits végétaux",
+    "Minerais",
+    "Machines et équip.",
+    "Poisson"
+   ],
+   "series": [
+    {
+     "name": "Chine",
+     "values": [
+      0.0,
+      0.9996,
+      0.342534,
+      0.012,
+      0.9975,
+      0.0147,
+      0.0,
+      0.2411,
+      0.0005,
+      0.0401
+     ],
+     "color": "#173A54"
+    },
+    {
+     "name": "EAU",
+     "values": [
+      0.0005,
+      0.0,
+      0.0,
+      0.008,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.024102,
+      0.0
+     ],
+     "color": "#4190CB"
+    },
+    {
+     "name": "Belgique",
+     "values": [
+      0.056394,
+      0.0,
+      0.0005,
+      0.001,
+      0.0007,
+      0.0643,
+      0.0197,
+      0.0,
+      0.044104,
+      0.0
+     ],
+     "color": "#80B5DC"
+    },
+    {
+     "name": "Inde",
+     "values": [
+      0.010799,
+      0.0,
+      0.466947,
+      0.0,
+      0.0,
+      0.0025,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "color": "#C0DAEE"
+    },
+    {
+     "name": "Autres",
+     "values": [
+      0.932307,
+      0.0004,
+      0.190019,
+      0.979,
+      0.0018,
+      0.9185,
+      0.9803,
+      0.7589,
+      0.931293,
+      0.9599
+     ],
+     "color": "#D9D9D9B8"
+    }
+   ]
+  },
+  "p1-investors_chart": {
+   "categories": [
+    "Nigeria",
+    "Chine",
+    "Maurice",
+    "Luxembourg",
+    "Pays-Bas",
+    "Autres pays"
+   ],
+   "series": [
+    {
+     "values": [
+      0.33838,
+      0.23042,
+      0.14912,
+      0.14576,
+      0.09295,
+      0.04337
+     ]
+    }
+   ]
+  },
+  "p2-water_chart": {
+   "categories": [
+    "Afrique\nsubsah.",
+    "Sierra Leone",
+    "Monde"
+   ],
+   "series": [
+    {
+     "values": [
+      0.675358,
+      0.68079,
+      0.914529
+     ],
+     "points": {
+      "0": "#4190CB99",
+      "1": "#4190CB",
+      "2": "#4190CB99"
+     }
+    }
+   ]
+  },
+  "p2-pop_chart": {
+   "categories": [
+    "2000",
+    "2025",
+    "2050"
+   ],
+   "labelNumFmt": "#,##0,",
+   "series": [
+    {
+     "name": "Moins de 15 ans",
+     "values": [
+      1939.37,
+      3320.72,
+      3652.62
+     ],
+     "labels": {
+      "points": {
+       "0": {
+        "numFmt": "#,##0,"
+       },
+       "1": {
+        "numFmt": "#,##0,"
+       },
+       "2": {
+        "numFmt": "#,##0,"
+       }
+      }
+     }
+    },
+    {
+     "name": "15–59 ans",
+     "values": [
+      2237.92,
+      5031.71,
+      8169.25
+     ],
+     "labels": {
+      "points": {
+       "0": {
+        "numFmt": "#,##0,"
+       },
+       "1": {
+        "numFmt": "#,##0,"
+       },
+       "2": {
+        "numFmt": "#,##0,"
+       }
+      }
+     }
+    },
+    {
+     "name": "60 ans et plus",
+     "values": [
+      246.32,
+      467.37,
+      1126.45
+     ],
+     "labels": {
+      "points": {
+       "0": {
+        "numFmt": "#,##0.0,"
+       },
+       "1": {
+        "numFmt": "#,##0.0,"
+       },
+       "2": {
+        "numFmt": "#,##0,"
+       }
+      }
+     }
+    },
+    {
+     "name": "Âge médian, ans (axe de droite)",
+     "values": [
+      16.88,
+      19.72,
+      26.34
+     ]
+    }
+   ],
+   "valUnit": 5000
+  },
+  "p2-imp_ru_chart": {
+   "categories": [
+    "Autres",
+    "Centrifugeuses, y c. essoreuses centrifuges ; appareils pour la filtration ou l'épuration des liquides ou des gaz",
+    "Gruaux, semoules et agglomérés de céréales",
+    "Postes téléphoniques, y c. téléphones pour réseaux cellulaires et autres réseaux sans fil ; autres appareils pour l'émission ou la réception de la voix, d'images ou d'autres données, y c. en réseaux filaires ou sans fil, autres que ceux des positions 8443, 8525, 8527 et 8528",
+    "Engrais minéraux ou chimiques contenant deux ou trois des éléments – azote, phosphore et potassium ; autres engrais ; produits du chapitre 31 en tablettes ou en emballages d'un poids brut n'excédant pas 10 kg",
+    "Liants préparés pour moules ou noyaux de fonderie ; produits chimiques et préparations des industries chimiques ou connexes, y c. mélanges de produits naturels, non dénommés ni compris ailleurs",
+    "Véhicules automobiles à usages spéciaux, autres que ceux pour le transport de personnes ou de marchandises, p. ex. dépanneuses, balayeuses, arroseuses, ateliers mobiles et unités radiologiques mobiles",
+    "Engrais minéraux ou chimiques azotés",
+    "Huiles de tournesol, de carthame ou de coton et leurs fractions, même raffinées, mais non chimiquement modifiées"
+   ],
+   "valNumFmt": "#,##0",
+   "valUnit": 500,
+   "labelNumFmt": "#,##0",
+   "series": [
+    {
+     "values": [
+      67.51,
+      10.02,
+      15.21,
+      15.54,
+      24.18,
+      27.14,
+      41.42,
+      178.47,
+      1435.28
+     ],
+     "name": "2021",
+     "labels": {
+      "points": {
+       "0": {
+        "numFmt": "#,##0"
+       },
+       "1": {
+        "numFmt": "#,##0"
+       },
+       "2": {
+        "numFmt": "#,##0"
+       },
+       "3": {
+        "numFmt": "#,##0"
+       },
+       "4": {
+        "numFmt": "#,##0"
+       },
+       "5": {
+        "numFmt": "#,##0"
+       },
+       "6": {
+        "numFmt": "#,##0"
+       },
+       "7": {
+        "numFmt": "#,##0"
+       },
+       "8": {
+        "numFmt": "#,##0"
+       }
+      }
+     }
+    }
+   ]
+  },
+  "p1-generation_chart": {
+   "categories": [
+    "Sierra Leone"
+   ],
+   "series": [
+    {
+     "name": "Produits pétroliers et autres combustibles fossiles",
+     "values": [
+      0.04762
+     ],
+     "color": "#0C1D2A"
+    },
+    {
+     "name": "Énergie solaire",
+     "values": [
+      0.09524
+     ],
+     "color": "#4190CB"
+    },
+    {
+     "name": "Hydroélectricité",
+     "values": [
+      0.85714
+     ],
+     "color": "#C0DAEE"
+    }
+   ]
+  },
+  "p2-roads_chart": {
+   "categories": [
+    "Autres routes",
+    "Routes régionales",
+    "Routes nationales",
+    "Grands axes"
+   ],
+   "series": [
+    {
+     "values": [
+      0.0004374453193350831,
+      0.055855855855855854,
+      0.5401189347582521,
+      0.8769879518072289
+     ],
+     "labels": {
+      "points": {
+       "0": {
+        "delete": true
+       },
+       "1": {
+        "delete": true
+       }
+      }
+     }
+    },
+    {
+     "values": [
+      0.9995625546806649,
+      0.9441441441441442,
+      0.4598810652417479,
+      0.12301204819277112
+     ]
+    }
+   ]
+  },
+  "p1-gdp_chart": {
+   "categories": [
+    "2021",
+    "2022",
+    "2023",
+    "2024",
+    "2025",
+    "2026",
+    "2027",
+    "2028",
+    "2029",
+    "2030",
+    "2031"
+   ],
+   "series": [
+    {
+     "name": "Sierra Leone,\nBAD, mai 2026",
+     "values": [
+      null,
+      null,
+      null,
+      null,
+      4.8,
+      4.1755,
+      4.8455,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "name": "Sierra Leone,\nFMI, oct. 2026",
+     "values": [
+      5.9,
+      5.3,
+      5.7,
+      4.6,
+      4.8,
+      4.0,
+      4.4,
+      4.6,
+      4.6,
+      4.6,
+      4.6
+     ]
+    },
+    {
+     "name": "Afrique,\nFMI, oct. 2026",
+     "values": [
+      4.1,
+      4.5,
+      3.4,
+      3.5,
+      4.5,
+      4.6,
+      4.5,
+      4.5,
+      4.7,
+      4.6,
+      4.6
+     ]
+    }
+   ],
+   "valUnit": 1
+  },
+  "p1-gdp_structure_treemap": {
+   "nodes": [
+    {
+     "path": [
+      "Agriculture"
+     ],
+     "value": 0.608731,
+     "color": "#173A54"
+    },
+    {
+     "path": [
+      "Extraction"
+     ],
+     "value": 0.038153,
+     "color": "#112C3F"
+    },
+    {
+     "path": [
+      "Industrie"
+     ],
+     "value": 0.020843,
+     "color": "#4190CB"
+    },
+    {
+     "path": [
+      "Énergie, eau"
+     ],
+     "value": 0.002706,
+     "color": "#26587E"
+    },
+    {
+     "path": [
+      "Construction"
+     ],
+     "value": 0.007497,
+     "color": "#326F9F"
+    },
+    {
+     "path": [
+      "Services",
+      "Commerce, hôtels et restaurants"
+     ],
+     "value": 0.064269,
+     "color": "#80B5DC"
+    },
+    {
+     "path": [
+      "Services",
+      "Transports, stockage et télécoms"
+     ],
+     "value": 0.02896,
+     "color": "#80B5DC"
+    },
+    {
+     "path": [
+      "Services",
+      "Finance, assurance, immobilier et services aux entreprises"
+     ],
+     "value": 0.040535,
+     "color": "#80B5DC"
+    },
+    {
+     "path": [
+      "Services",
+      "Adm. publique et sécurité"
+     ],
+     "value": 0.098392,
+     "color": "#80B5DC"
+    },
+    {
+     "path": [
+      "Services",
+      "Éducation"
+     ],
+     "value": 0.020466,
+     "color": "#80B5DC"
+    },
+    {
+     "path": [
+      "Services",
+      "Santé"
+     ],
+     "value": 0.040702,
+     "color": "#80B5DC"
+    },
+    {
+     "path": [
+      "Services",
+      "Arts, spectacles et loisirs"
+     ],
+     "value": 0.042694,
+     "color": "#80B5DC"
+    },
+    {
+     "path": [
+      "Services",
+      "Intermédiation financière"
+     ],
+     "value": 0,
+     "color": "#80B5DC",
+     "rawValue": -0.013947
+    }
+   ],
+   "empty": false
+  },
+  "p2-food_chart": {
+   "categories": [
+    "Afrique",
+    "Sierra Leone"
+   ],
+   "series": [
+    {
+     "name": "Autres",
+     "values": [
+      null,
+      659.7
+     ],
+     "color": "#D9D9D980"
+    },
+    {
+     "name": "Légumineuses",
+     "values": [
+      null,
+      73.38
+     ],
+     "color": "#B3C5CE"
+    },
+    {
+     "name": "Sucre",
+     "values": [
+      null,
+      74.03
+     ],
+     "color": "#C0DAEE"
+    },
+    {
+     "name": "Huile de palme",
+     "values": [
+      null,
+      74.75
+     ],
+     "color": "#80B5DC"
+    },
+    {
+     "name": "Manioc",
+     "values": [
+      null,
+      417.57
+     ],
+     "color": "#4190CB"
+    },
+    {
+     "name": "Riz",
+     "values": [
+      null,
+      1137.87
+     ],
+     "color": "#112C3F"
+    },
+    {
+     "name": "",
+     "values": [
+      2556.0
+     ],
+     "color": "#C0DAEE"
+    }
+   ]
+  },
+  "p2-inbound_arrivals_chart": {
+   "categories": [
+    "États-Unis",
+    "Royaume-Uni",
+    "Inde",
+    "Canada",
+    "Australie",
+    "Autres"
+   ],
+   "series": [
+    {
+     "values": [
+      0.19,
+      0.14,
+      0.06,
+      0.04,
+      0.03,
+      0.54
+     ]
+    }
+   ]
+  },
+  "p2-exp_ru_chart": {
+   "categories": [
+    "Autres",
+    "Appareillage de commutation",
+    "Matériel de traitement thermique",
+    "Fils et câbles",
+    "Moteurs",
+    "Robinets et vannes",
+    "Pompes à liquides",
+    "Matériel d'allumage et de démarrage",
+    "Appareils électrothermiques ménagers"
+   ],
+   "valNumFmt": "#,##0",
+   "valUnit": 50,
+   "labelNumFmt": "#,##0",
+   "series": [
+    {
+     "values": [
+      81.35,
+      10.66,
+      22.52,
+      44.07,
+      58.52,
+      88.79,
+      101.67,
+      103.98,
+      125.37
+     ],
+     "name": "2021",
+     "labels": {
+      "points": {
+       "0": {
+        "numFmt": "#,##0"
+       },
+       "1": {
+        "numFmt": "#,##0"
+       },
+       "2": {
+        "numFmt": "#,##0"
+       },
+       "3": {
+        "numFmt": "#,##0"
+       },
+       "4": {
+        "numFmt": "#,##0"
+       },
+       "5": {
+        "numFmt": "#,##0"
+       },
+       "6": {
+        "numFmt": "#,##0"
+       },
+       "7": {
+        "numFmt": "#,##0"
+       },
+       "8": {
+        "numFmt": "#,##0"
+       }
+      }
+     }
+    }
+   ]
+  },
+  "p1-top_com_chart": {
+   "categories": [
+    "Or",
+    "Diamants ind.",
+    "Bauxite",
+    "Fer",
+    "Tantale",
+    "Diamants de joaillerie",
+    "Titane",
+    "Zircon"
+   ],
+   "series": [
+    {
+     "name": "Share in %",
+     "values": [
+      0.000119,
+      0.00289,
+      0.003624,
+      0.004192,
+      0.007205,
+      0.007301,
+      0.010123,
+      0.014403
+     ],
+     "labels": {
+      "points": {
+       "0": {
+        "delete": true
+       }
+      }
+     }
+    }
+   ],
+   "valCeiling": 1,
+   "valHeadroom": 0.5,
+   "rankChars": 4,
+   "valNumFmt": "0%",
+   "valUnit": 0.01
+  },
+  "p2-rail_usage_chart": {
+   "categories": [
+    "Sierra Leone"
+   ],
+   "series": [
+    {
+     "name": "fret",
+     "values": [
+      1.0
+     ],
+     "color": "#112C3F"
+    }
+   ]
+  },
+  "p2-rail_status_chart": {
+   "categories": [
+    "Sierra Leone"
+   ],
+   "series": [
+    {
+     "name": "en service",
+     "values": [
+      1.0
+     ],
+     "color": "#C0DAEE"
+    }
+   ]
+  }
+ },
+ "tables": {
+  "p3-pr_1_table": {
+   "name": "",
+   "values": [
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ]
+  },
+  "p3-pr_2_table": {
+   "name": "",
+   "values": [
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ]
+  }
+ }
+}

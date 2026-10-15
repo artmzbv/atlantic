@@ -1,0 +1,2413 @@
+{
+ "_comment": "Контент страны на языке fr: перевод src/data/countries/GAB.json (scripts/import_gdp.py --translate). Рамки и скрытые блоки — из русского файла.",
+ "code": "GAB",
+ "text": {
+  "p1-TextBox 3588": [
+   [
+    "202",
+    "4",
+    " ",
+    "г."
+   ]
+  ],
+  "p1-TextBox 3671": [
+   [
+    "* Минпродукты - без топливно-энергетических товаров"
+   ]
+  ],
+  "p2-water_comment": [
+   [
+    {
+     "t": "27 % des écoles publiques n'ont pas de point d'eau amélioré et 29 % n'ont ni eau ni savon pour le lavage des mains.",
+     "sz": 12.0
+    }
+   ]
+  ],
+  "p2-food_comment": [
+   [
+    {
+     "t": "Environ 70 % des besoins alimentaires sont couverts par les importations, et plus de 80 % pour les produits d'origine animale, ce qui accroît la vulnérabilité aux prix extérieurs.",
+     "sz": 12.0
+    }
+   ]
+  ],
+  "p1-el_losses": [
+   [
+    "19%"
+   ]
+  ],
+  "p1-el_rank": [
+   [
+    "8/54"
+   ]
+  ],
+  "p1-el_firms_rank": [
+   [
+    "40",
+    "/54"
+   ]
+  ],
+  "p1-el_losses_rank": [
+   [
+    "37/54"
+   ]
+  ],
+  "p1-el_losses_year": [
+   [
+    "2023 ",
+    "г."
+   ]
+  ],
+  "p2-ind_internet": [
+   [
+    "69%"
+   ]
+  ],
+  "p2-ind_mob": [
+   [
+    "126%"
+   ]
+  ],
+  "p2-broad_mob_conn": [
+   [
+    "89%"
+   ]
+  ],
+  "p2-social_users": [
+   [
+    "33%"
+   ]
+  ],
+  "p2-ind_internet_rank": [
+   [
+    "11/54"
+   ]
+  ],
+  "p2-ind_mob_rank": [
+   [
+    "10/54"
+   ]
+  ],
+  "p2-broad_mob_conn_rank": [
+   [
+    "28/54"
+   ]
+  ],
+  "p2-social_users_rank": [
+   [
+    "13",
+    "/54"
+   ]
+  ],
+  "p2-ind_internet_year": [
+   [
+    "202",
+    "4",
+    " ",
+    "г."
+   ]
+  ],
+  "p2-ind_mob_year": [
+   [
+    "2025 ",
+    "г."
+   ]
+  ],
+  "p2-broad_mob_conn_year": [
+   [
+    "2025 ",
+    "г."
+   ]
+  ],
+  "p2-social_users_year": [
+   [
+    "2025 ",
+    "г."
+   ]
+  ],
+  "p2-price_mob_internet_rank": [
+   [
+    "46",
+    "/54"
+   ]
+  ],
+  "p2-price_mob_internet": [
+   [
+    "4,1"
+   ]
+  ],
+  "p2-price_mob_internet_year": [
+   [
+    "2025 г."
+   ]
+  ],
+  "p2-made_rec_paym": [
+   [
+    "43%"
+   ]
+  ],
+  "p2-made_rec_paym_year": [
+   [
+    "2024 ",
+    "г."
+   ]
+  ],
+  "p2-benchmark_made_rec_paym_value": [
+   [
+    "36%"
+   ]
+  ],
+  "p1-top_1_production_name": [
+   [
+    "Palmier à huile"
+   ]
+  ],
+  "p1-top_2_production_name": [
+   [
+    "Plantains"
+   ]
+  ],
+  "p1-top_3_production_name": [
+   [
+    "Manioc"
+   ]
+  ],
+  "p1-top_4_production_name": [
+   [
+    "Canne à sucre"
+   ]
+  ],
+  "p1-agro_others": [
+   [
+    "Остальные"
+   ]
+  ],
+  "p2-airports_title": [
+   [
+    "Le pays compte ",
+    "3 ",
+    "grands aéroports commerciaux, dont 1 international : "
+   ]
+  ],
+  "p2-airports_caption": [
+   [
+    ""
+   ]
+  ],
+  "p2-airport_1_card": [
+   [
+    "Libreville"
+   ],
+   [
+    "Statut : international*"
+   ],
+   [
+    "Capacité en sièges** ",
+    "– 454 000",
+    ""
+   ],
+   [
+    ""
+   ]
+  ],
+  "p2-airport_2_card": [
+   [
+    "Port-Gentil"
+   ],
+   [
+    "Statut : national"
+   ],
+   [
+    "Capacité en sièges ",
+    "– 3 000",
+    ""
+   ],
+   [
+    ""
+   ]
+  ],
+  "p2-airport_3_card": [
+   [
+    "Franceville"
+   ],
+   [
+    "Statut : national"
+   ],
+   [
+    "Capacité en sièges ",
+    "– 2 000",
+    ""
+   ],
+   [
+    ""
+   ]
+  ],
+  "p2-ports_title": [
+   [
+    "Le pays compte ",
+    "5 ",
+    "ports en activité"
+   ]
+  ],
+  "p2-ports_caption": [
+   [
+    "Топ-3 порта"
+   ]
+  ],
+  "p2-port_1_card": [
+   [
+    "Port d'Owendo",
+    " (466 navires/an)"
+   ],
+   [
+    "Part maritime : importations ",
+    "84 %",
+    ", exportations ",
+    "54 %"
+   ],
+   [
+    "Основные проходящие отраслевые группы торговли",
+    ":"
+   ],
+   [
+    {
+     "t": "● ",
+     "sz": 10.67
+    },
+    {
+     "t": "Prod. minéraux ",
+     "sz": 9.33
+    },
+    {
+     "t": "● ",
+     "sz": 10.67
+    },
+    {
+     "t": "Bois ",
+     "sz": 9.33
+    },
+    {
+     "t": "● ",
+     "sz": 10.67
+    },
+    {
+     "t": "Prod. chimiques ",
+     "sz": 9.33
+    }
+   ]
+  ],
+  "p2-port_2_card": [
+   [
+    {
+     "t": "Port-Gentil",
+     "sz": 8.58
+    },
+    {
+     "t": " (209 navires/an)",
+     "sz": 8.58
+    }
+   ],
+   [
+    {
+     "t": "Part maritime : importations ",
+     "sz": 8.58
+    },
+    {
+     "t": "16 %",
+     "sz": 8.58
+    },
+    {
+     "t": ", exportations ",
+     "sz": 8.58
+    },
+    {
+     "t": "10 %",
+     "sz": 8.58
+    }
+   ],
+   [
+    {
+     "t": "Основные проходящие отраслевые группы торговли",
+     "sz": 8.58
+    },
+    {
+     "t": ":",
+     "sz": 8.58
+    }
+   ],
+   [
+    {
+     "t": "● ",
+     "sz": 9.82
+    },
+    {
+     "t": "Prod. minéraux ",
+     "sz": 9.82
+    },
+    {
+     "t": "● ",
+     "sz": 9.82
+    },
+    {
+     "t": "Prod. chimiques ",
+     "sz": 9.82
+    },
+    {
+     "t": "● ",
+     "sz": 9.82
+    },
+    {
+     "t": "Aliments et boissons ",
+     "sz": 9.82
+    }
+   ]
+  ],
+  "p2-port_3_card": [
+   [
+    "Gamba",
+    " (25 navires/an)"
+   ],
+   [
+    "Part maritime : importations ",
+    "0 %",
+    ", exportations ",
+    "35 %"
+   ],
+   [
+    ""
+   ],
+   [
+    ""
+   ]
+  ],
+  "p2-school_enrollment_primary": [
+   [
+    "100 %"
+   ]
+  ],
+  "p2-primary_sub_saharan_africa": [
+   [
+    "97%"
+   ]
+  ],
+  "p2-school_enrollment_primary_year": [
+   [
+    "2019"
+   ]
+  ],
+  "p2-school_enrollment_secondary": [
+   [
+    "70 %"
+   ]
+  ],
+  "p2-secondary_sub_saharan_africa": [
+   [
+    "44%"
+   ]
+  ],
+  "p2-school_enrollment_secondary_year": [
+   [
+    "2019"
+   ]
+  ],
+  "p2-school_enrollment_tertiary": [
+   [
+    "15 %"
+   ]
+  ],
+  "p2-tertiary_sub_saharan_africa": [
+   [
+    "9,3%"
+   ]
+  ],
+  "p2-school_enrollment_tertiary_year": [
+   [
+    "2021"
+   ]
+  ],
+  "p2-tertiary_sub_saharan_africa_caption": [
+   [
+    "moyenne de l'Afrique subsaharienne en 2021"
+   ]
+  ],
+  "p2-gov_exp_on_edu_%_gdp": [
+   [
+    "2 % PIB"
+   ]
+  ],
+  "p2-gov_sub_saharan_africa": [
+   [
+    "3,3%"
+   ]
+  ],
+  "p2-gov_exp_on_edu_%_gdp_year": [
+   [
+    "2023 г."
+   ]
+  ],
+  "p2-gov_sub_saharan_africa_caption": [
+   [
+    "среднее по Африке ниже Сахары в 2023 г."
+   ]
+  ],
+  "p2-h_spend_sh_gdp": [
+   [
+    "3,1%"
+   ]
+  ],
+  "p2-h_spend_sh_gdp_rank": [
+   [
+    "46/54"
+   ]
+  ],
+  "p2-h_spend_year": [
+   [
+    "2023 ",
+    "г."
+   ]
+  ],
+  "p2-fert_rate": [
+   [
+    "3,6"
+   ]
+  ],
+  "p2-fert_rate_rank": [
+   [
+    "37/54"
+   ]
+  ],
+  "p2-fert_rate_year": [
+   [
+    "202",
+    "4",
+    " ",
+    "г."
+   ]
+  ],
+  "p2-inf_mort": [
+   [
+    "26"
+   ]
+  ],
+  "p2-inf_mort_year": [
+   [
+    "202",
+    "4",
+    " ",
+    "г."
+   ]
+  ],
+  "p2-basic_sanit": [
+   [
+    "57%"
+   ]
+  ],
+  "p2-basic_sanit_rank": [
+   [
+    "18",
+    "/54"
+   ]
+  ],
+  "p2-basic_sanit_year": [
+   [
+    "2024",
+    ""
+   ]
+  ],
+  "p2-out_pocket_exp": [
+   [
+    "17%"
+   ]
+  ],
+  "p2-out_pocket_exp_rank": [
+   [
+    "43",
+    "/54"
+   ]
+  ],
+  "p2-out_pocket_exp_year": [
+   [
+    "2023 ",
+    "г."
+   ]
+  ],
+  "p2-beds_per_10000": [
+   [
+    "19,5"
+   ]
+  ],
+  "p2-beds_per_10000_year": [
+   [
+    "2011",
+    ""
+   ]
+  ],
+  "p3-pr_1_title": [
+   [
+    "Projet 1."
+   ]
+  ],
+  "p3-pr_2_title": [
+   [
+    "Projet 2."
+   ]
+  ],
+  "p3-pr_3_title": [
+   [
+    "Projet 3."
+   ]
+  ],
+  "p3-pr_4_title": [
+   [
+    "Projet 4."
+   ]
+  ],
+  "p3-pr_5_title": [
+   [
+    "Projet 5."
+   ]
+  ],
+  "p3-pr_6_title": [
+   [
+    "Projet 6."
+   ]
+  ],
+  "p2-pr_ru_list": [
+   [
+    {
+     "t": "Projets russes au Gabon :",
+     "sz": 12.0
+    }
+   ],
+   [
+    {
+     "t": "La Russie a ouvert aux citoyens gabonais 75 places financées par l'État dans ses universités pour l'année 2026/27. Le quota ",
+     "u": false,
+     "b": false,
+     "color": "#000000",
+     "sz": 10.67
+    },
+    {
+     "t": "était",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://gabonmediatime.com/gabon-la-russie-offre-75-bourses-detudes-aux-etudiants-gabonais/",
+     "sz": 10.67
+    },
+    {
+     "t": " initialement de 60 places, puis a été relevé de 15 (septembre 2025).",
+     "u": false,
+     "b": false,
+     "color": "#000000",
+     "sz": 10.67
+    }
+   ],
+   [
+    {
+     "t": "En juin 2024, lors du Forum juridique international de Saint-Pétersbourg, les ministères de la Justice de Russie et du Gabon ",
+     "u": false,
+     "b": false,
+     "color": "#000000",
+     "sz": 10.67
+    },
+    {
+     "t": "ont signé",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://www.gabonreview.com/justice-signature-de-deux-memorandums-entre-le-gabon-et-la-russie/",
+     "sz": 10.67
+    },
+    {
+     "t": " deux protocoles d'accord de coopération sur la formation des juristes et des magistrats, l'entraide juridique et la numérisation des documents judiciaires. Aucune mise en œuvre n'avait été annoncée en octobre 2026.",
+     "u": false,
+     "b": false,
+     "color": "#000000",
+     "sz": 10.67
+    }
+   ],
+   [
+    {
+     "t": "À l'été 2024, une délégation gabonaise ",
+     "u": false,
+     "b": false,
+     "color": "#000000",
+     "sz": 10.67
+    },
+    {
+     "t": "a signé",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://gabonmediatime.com/gabon-russie-bientot-la-livraison-de-camions-medicalises-pour-une-offre-de-sante-de-proximite/",
+     "sz": 10.67
+    },
+    {
+     "t": " à l'ambassade du Gabon à Moscou un protocole de coopération avec un institut de prévention et de thérapie du ministère russe de la Santé et la société Polymed Prof pour la livraison de véhicules médicaux au Gabon. Aucune livraison effective n'avait été annoncée en octobre 2026.",
+     "u": false,
+     "b": false,
+     "color": "#000000",
+     "sz": 10.67
+    }
+   ]
+  ],
+  "p1-inv_pr_list": [
+   [
+    {
+     "t": "Genmin (Australie) développe le projet de minerai de fer de Baniaka. Doté d'un permis de 20 ans, il prévoit une production initiale de 5 Mt de minerai par an, portée ensuite à au moins 10 Mt. Les premiers travaux de la route d'accès ont commencé, et la société prévoit la première production commerciale fin 2026.",
+     "u": false,
+     "color": "#000000",
+     "sz": 8.03
+    }
+   ],
+   [
+    {
+     "t": "Fortescue (Australie) prépare, via Ivindo Iron, l'exploitation du grand gisement de fer de Belinga. En mai 2025, la société avait investi environ 200 Md FCFA dans l'exploration et la logistique ; le projet nécessitera aussi un chemin de fer, un port et un approvisionnement en électricité.",
+     "u": false,
+     "color": "#000000",
+     "sz": 8.03
+    }
+   ],
+   [
+    {
+     "t": "Solar Energy Sustainable Services construit trois centrales à gaz à Owendo, Port-Gentil et Lambaréné, d'une capacité totale de 300 MW, pour environ 130 Md FCFA. Les travaux de la plus grande, celle d'Owendo (220 MW), ont débuté en septembre 2025.",
+     "u": false,
+     "color": "#000000",
+     "sz": 8.03
+    }
+   ],
+   [
+    {
+     "t": "Le Gabon a obtenu d'Afreximbank une ligne de crédit de 3 Md USD pour les infrastructures minières : transformation du manganèse, approvisionnement en électricité et nouvelle voie ferrée. Une enveloppe distincte de 200 M EUR est destinée à trois centrales d'une capacité totale de 300 MW.",
+     "u": false,
+     "color": "#000000",
+     "sz": 8.03
+    }
+   ]
+  ],
+  "p1-el_text": [
+   [
+    {
+     "t": "Le Gabon ",
+     "sz": 11.02
+    },
+    {
+     "t": "figure",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://africa-energy-portal.org/aep/country/gabon",
+     "sz": 11.02
+    },
+    {
+     "t": " parmi les pays les plus électrifiés d'Afrique, mais l'accès est très inégal : 99,2 % en ville contre 43 % en zone rurale. Environ 60 % de l'électricité provient de centrales thermiques coûteuses, malgré un énorme potentiel hydroélectrique. Les principaux problèmes sont le coût de production élevé, le manque d'investissements dans la rénovation et l'extension des réseaux, les pertes dues à un entretien insuffisant et les faiblesses de la gouvernance du secteur.",
+     "sz": 11.02
+    }
+   ]
+  ],
+  "p1-pol_text": [
+   [
+    {
+     "t": "Фактический лидер",
+     "sz": 10.67
+    }
+   ],
+   [
+    {
+     "t": "Président Brice Clotaire Oligui Nguema",
+     "sz": 10.67
+    }
+   ],
+   [
+    {
+     "t": "En fonction depuis le 31.08.2023 (2 ans)",
+     "sz": 10.67
+    }
+   ],
+   [
+    {
+     "t": "Arrivé au pouvoir par un coup d'État militaire",
+     "sz": 10.67
+    }
+   ],
+   [],
+   [
+    {
+     "t": "Prochaines élections",
+     "sz": 10.67
+    }
+   ],
+   [
+    {
+     "t": "2032 – élection présidentielle",
+     "sz": 10.67
+    }
+   ],
+   [
+    {
+     "t": "",
+     "sz": 10.67
+    }
+   ]
+  ],
+  "p1-pol_territory": [
+   [
+    "86%"
+   ],
+   [
+    "территорий под эффективным контролем государства*"
+   ]
+  ],
+  "p1-import_total": [
+   [
+    "982"
+   ],
+   [
+    "644"
+   ],
+   [
+    "626"
+   ],
+   [
+    "567"
+   ],
+   [
+    "434"
+   ],
+   [
+    "329"
+   ],
+   [
+    "286"
+   ],
+   [
+    "52"
+   ],
+   [
+    "42"
+   ],
+   [
+    "136"
+   ]
+  ],
+  "p1-export_total": [
+   [
+    "6854"
+   ],
+   [
+    "2953"
+   ],
+   [
+    "1623"
+   ],
+   [
+    "823"
+   ],
+   [
+    "153"
+   ],
+   [
+    "113"
+   ],
+   [
+    "111"
+   ],
+   [
+    "39"
+   ],
+   [
+    "2"
+   ],
+   [
+    "4"
+   ]
+  ],
+  "p2-roads_km_1": [
+   [
+    "3 157"
+   ]
+  ],
+  "p2-roads_km_2": [
+   [
+    "1 263"
+   ]
+  ],
+  "p2-roads_km_3": [
+   [
+    "1 105"
+   ]
+  ],
+  "p2-roads_km_4": [
+   [
+    "1 578"
+   ]
+  ],
+  "p1-pol_note": [
+   [
+    "*Территория, где государство ",
+    "сохраняет",
+    " верховную власть и способно подавить конкурирующие центры контроля"
+   ]
+  ],
+  "p1-debt_note": [
+   [
+    "Прим: Кредиты от международных организаций, как правило, низкорисковые и предоставляются по льготным ставкам"
+   ]
+  ],
+  "p1-investors_info": [
+   [
+    "Principaux investisseurs en 2024, part en %"
+   ]
+  ],
+  "p1-agro_info": [
+   [
+    "4 principales cultures, 2023",
+    ",",
+    " kt"
+   ]
+  ],
+  "p1-debt_source": [
+   [
+    "Source : FMI"
+   ]
+  ],
+  "p1-res_comment": [
+   [
+    "* Membre de la CEMAC : les réserves de change des États sont mises en commun et gérées par une banque centrale commune (BEAC) ; l'indicateur est la part estimée du pays."
+   ]
+  ],
+  "p1-res_star": [
+   [
+    "*"
+   ]
+  ],
+  "p2-tr_ru_source": [
+   [
+    "Source : ",
+    "UN Comtrade, ",
+    "données",
+    " du Gabon"
+   ]
+  ],
+  "p2-TextBox 48": [
+   [
+    "млн чел."
+   ]
+  ],
+  "p2-tour_dir_gdp": [
+   [
+    "1%"
+   ]
+  ],
+  "p2-TextBox 15": [
+   [
+    "3%"
+   ]
+  ],
+  "p2-TextBox 10": [
+   [
+    "202",
+    "5",
+    " ",
+    "г."
+   ]
+  ],
+  "p2-TextBox 16": [
+   [
+    "среднее по Африке "
+   ]
+  ],
+  "p2-tour_dir_empl": [
+   [
+    "0,9%"
+   ]
+  ],
+  "p2-TextBox 18": [
+   [
+    "2,1%"
+   ]
+  ],
+  "p2-TextBox 34": [
+   [
+    "202",
+    "5",
+    " ",
+    "г."
+   ]
+  ],
+  "p2-TextBox 38": [
+   [
+    "Прямой вклад туризма в занятость, % общей занятости"
+   ]
+  ],
+  "p2-TextBox 20": [
+   [
+    "среднее по Африке "
+   ]
+  ],
+  "p2-rail_km": [
+   [
+    {
+     "t": "654 km",
+     "sz": 16.0
+    }
+   ],
+   [
+    "действующих ж/д"
+   ]
+  ],
+  "p2-rail_km_rank": [
+   [
+    "21/54"
+   ]
+  ],
+  "p2-TextBox 3630": [
+   [
+    ""
+   ]
+  ],
+  "p2-mode_IPS_ru": [
+   [
+    {
+     "t": "Bancaire",
+     "sz": 10.67
+    }
+   ]
+  ],
+  "p2-status_id": [
+   [
+    {
+     "t": "Prévu/pilote",
+     "sz": 10.67
+    }
+   ],
+   [
+    ""
+   ]
+  ],
+  "p2-status_dpi": [
+   [
+    {
+     "t": "Prévu/pilote",
+     "sz": 10.67
+    }
+   ]
+  ],
+  "p2-status_dpi_year": [
+   [
+    "en 2024"
+   ]
+  ],
+  "p2-datacenters": [
+   [
+    "1"
+   ]
+  ],
+  "p2-mode_IPS_ru_year": [
+   [
+    "2026 г."
+   ]
+  ],
+  "p2-status_id_year": [
+   [
+    "en 2024"
+   ]
+  ],
+  "p2-median_speed_fixed_internet_ookla": [
+   [
+    "45"
+   ]
+  ],
+  "p2-edu_source": [
+   [
+    "Source : Banque mondiale, UNESCO"
+   ]
+  ],
+  "p1-gdp_str_year": [
+   [
+    "Structure du PIB (valeur ajoutée), 2022"
+   ]
+  ],
+  "p1-gdp_str_source": [
+   [
+    "Источник: Африканский банк развития"
+   ]
+  ],
+  "p1-gdp_ppp": [
+   [
+    "57,6"
+   ]
+  ],
+  "p1-gdp_n": [
+   [
+    "21,4"
+   ]
+  ],
+  "p1-pop": [
+   [
+    "2,6"
+   ]
+  ],
+  "p1-sur": [
+   [
+    "268"
+   ]
+  ],
+  "p1-gdp_pc_ppp": [
+   [
+    "22",
+    ",",
+    "2"
+   ]
+  ],
+  "p1-fert": [
+   [
+    "3,6"
+   ]
+  ],
+  "p1-res": [
+   [
+    "1,8"
+   ]
+  ],
+  "p1-tr_b": [
+   [
+    "26%"
+   ]
+  ],
+  "p1-gdp_ppp_rank": [
+   [
+    "30",
+    "/54"
+   ]
+  ],
+  "p1-gdp_n_rank": [
+   [
+    "28/54"
+   ]
+  ],
+  "p1-pop_rank": [
+   [
+    "43/54"
+   ]
+  ],
+  "p1-fert_rank": [
+   [
+    "37/54"
+   ]
+  ],
+  "p1-sur_rank": [
+   [
+    "30/54"
+   ]
+  ],
+  "p1-gdp_pc_ppp_rank": [
+   [
+    "3/54"
+   ]
+  ],
+  "p1-sov_r": [
+   [
+    "CCC-"
+   ]
+  ],
+  "p1-sov_sour": [
+   [
+    "Fitch"
+   ]
+  ],
+  "p1-res_year": [
+   [
+    "2025",
+    ""
+   ]
+  ],
+  "p1-tr_b_year": [
+   [
+    "202",
+    "5",
+    " ",
+    "г."
+   ]
+  ],
+  "p1-sources_explanation": [
+   [
+    "X/54 – ",
+    "рейтинг среди стран Африки (без Западной Сахары)"
+   ]
+  ],
+  "p1-el_access": [
+   [
+    "95%"
+   ]
+  ],
+  "p1-el_firms": [
+   [
+    "87%"
+   ]
+  ],
+  "p1-el_firms_year": [
+   [
+    "202",
+    "5",
+    "",
+    ""
+   ]
+  ],
+  "p1-generation_title": [
+   [
+    "Principales sources d'énergie – gaz et hydroélectricité"
+   ]
+  ],
+  "p1-gdp_note": [
+   [
+    {
+     "t": "Croissance annuelle moyenne de 2,6 % sur 2021–2025.",
+     "sz": 12.0
+    }
+   ],
+   [
+    {
+     "t": "En 2025, la croissance ",
+     "sz": 12.0
+    },
+    {
+     "t": "a ralenti",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://www.afdb.org/en/countries/central-africa/gabon/gabon-economic-outlook",
+     "sz": 12.0
+    },
+    {
+     "t": " de 3,4 % à 2,7 % en raison du recul de la production pétrolière, des industries minières et forestières et des transports.",
+     "sz": 12.0
+    }
+   ],
+   [
+    {
+     "t": "La BAD prévoit 3,0 % en 2026 et 3,1 % en 2027, grâce à la construction, à l'agriculture, à l'agro-transformation, à l'industrie, aux services et à l'investissement.",
+     "sz": 12.0
+    }
+   ]
+  ],
+  "p1-debt_caption": [
+   [
+    "Dette extérieure en 2024 – 27 % du PIB"
+   ],
+   [
+    "",
+    ""
+   ]
+  ],
+  "p1-import_info": [
+   [
+    "Importations, 2023"
+   ]
+  ],
+  "p1-export_title": [
+   [
+    "Exportations, 2023"
+   ]
+  ],
+  "p1-import_subtitle": [
+   [
+    {
+     "t": "Principal groupe d'importation – navires et engins flottants",
+     "sz": 13.33
+    }
+   ]
+  ],
+  "p1-TextBox 3613": [
+   [
+    {
+     "t": "Principal groupe d'exportation – produits pétroliers et gaz naturel",
+     "sz": 13.33
+    }
+   ]
+  ],
+  "p1-investors_title": [
+   [
+    "Principaux investisseurs – Pays-Bas et France"
+   ]
+  ],
+  "p2-tourism_note_gabon": [
+   [
+    "Прим: Въездные туристические прибытия включают отдых, посещение родственников, шопинг и деловые поездки, но исключают трудовую миграцию. Разбивка по странам за 2017-2018 г."
+   ],
+   [
+    "Источник:",
+    " World Travel & Tourism Council, ",
+    "институт статистики Габона, расчеты ТРИМ",
+    " "
+   ]
+  ],
+  "p2-inbound_arrivals_title": [
+   [
+    "Principaux marchés émetteurs : la France et le Cameroun"
+   ]
+  ],
+  "p2-total_visitors_mln": [
+   [
+    "Всего"
+   ],
+   [
+    "2,8"
+   ],
+   [
+    "millions"
+   ]
+  ],
+  "p2-water_caption": [
+   [
+    "Доступ к улучшенным источникам воды (менее 30 мин. на поход туда-обратно), доля населения, 2024 г."
+   ]
+  ],
+  "p2-water_title": [
+   [
+    "Accès à l'eau – moyen"
+   ]
+  ],
+  "p2-imp_ru_title": [
+   [
+    "Exportations russes, milliers USD, 2023 "
+   ]
+  ],
+  "p2-isExportTitle": [
+   [
+    "Manganèse : plus de 99 % des importations russes"
+   ]
+  ],
+  "p2-exp_ru_title_alt": [
+   [
+    "Importations russes, M USD, 2014–2021 "
+   ]
+  ],
+  "p2-food_africa_total": [
+   [
+    "2556 ккал "
+   ]
+  ],
+  "p2-food_country_total": [
+   [
+    "2 686 kcal "
+   ]
+  ],
+  "p2-food_title": [
+   [
+    {
+     "t": "Principal aliment de base – blé",
+     "sz": 10.83
+    }
+   ]
+  ],
+  "p2-food_info": [
+   [
+    "Источники пищевой энергии, "
+   ],
+   [
+    "ккал на душу населения в день, 2023 г."
+   ]
+  ],
+  "p1-title": [
+   [
+    {
+     "t": "GABON : ",
+     "sz": 28.5
+    },
+    {
+     "t": "ÉCONOMIE PÉTROLIÈRE ET EXTRACTIVE AUX EXPORTATIONS TRÈS CONCENTRÉES",
+     "sz": 28.5
+    }
+   ]
+  ],
+  "p1-description": [
+   [
+    {
+     "t": "Le pétrole, le manganèse et le bois représentent environ 97 % des exportations du Gabon, ce qui rend le budget et la balance extérieure sensibles aux cours mondiaux et à la production de matières premières. Le vieillissement des gisements pétroliers réduit progressivement le poids du pétrole, et l'État investit davantage dans les infrastructures et la transformation du bois. La diversification est freinée par le coût élevé des affaires, l'étroitesse du secteur privé et la hausse des risques budgétaires et liés à la dette.",
+     "sz": 13.23
+    }
+   ]
+  ],
+  "p1-top_com_1_rank": [
+   [
+    "2e"
+   ]
+  ],
+  "p1-top_com_2_rank": [
+   [
+    "33e"
+   ]
+  ],
+  "p1-top_com_3_rank": [
+   [
+    "71e"
+   ]
+  ],
+  "p1-top_com_4_rank": [
+   [
+    "70e"
+   ]
+  ],
+  "p1-top_com_5_rank": [
+   [
+    "52e"
+   ]
+  ],
+  "p1-top_com_6_rank": [
+   [
+    ""
+   ]
+  ],
+  "p1-top_com_7_rank": [
+   [
+    ""
+   ]
+  ],
+  "p1-top_com_8_rank": [
+   [
+    ""
+   ]
+  ],
+  "p1-top_com_9_rank": [
+   [
+    ""
+   ]
+  ],
+  "p1-top_com_10_rank": [
+   [
+    ""
+   ]
+  ],
+  "p1-top_com_info": [
+   [
+    "Доля мировой добычи, 2024 г."
+   ]
+  ]
+ },
+ "charts": {
+  "p1-agro_chart": {
+   "categories": [
+    "Ressources",
+    "Utilisations",
+    "Ressources",
+    "Utilisations",
+    "Ressources",
+    "Utilisations",
+    "Ressources",
+    "Utilisations",
+    "Ressources",
+    "Utilisations"
+   ],
+   "labelNumFmt": "0",
+   "series": [
+    {
+     "values": [
+      null,
+      461.59,
+      null,
+      54.3,
+      null,
+      150.4,
+      null,
+      353.61,
+      null,
+      98.76
+     ],
+     "name": "Consommation, etc.",
+     "color": "#112C3F"
+    },
+    {
+     "values": [
+      null,
+      182.67,
+      null,
+      216.85,
+      null,
+      161.59,
+      null,
+      null,
+      null,
+      524.29
+     ],
+     "name": "Transformation ",
+     "color": "#4190CB"
+    },
+    {
+     "values": [
+      null,
+      0.04,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "labels": {
+      "points": {
+       "1": {
+        "delete": true
+       }
+      }
+     },
+     "name": "Exportations",
+     "color": "#C0DAEE"
+    },
+    {
+     "values": [
+      501.97,
+      null,
+      271.15,
+      null,
+      312.0,
+      null,
+      353.61,
+      null,
+      617.92,
+      null
+     ],
+     "name": "Production",
+     "color": "#808080"
+    },
+    {
+     "values": [
+      null,
+      0.01,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      5.13,
+      null
+     ],
+     "labels": {
+      "points": {
+       "1": {
+        "delete": true
+       },
+       "8": {
+        "delete": true
+       }
+      }
+     },
+     "name": "Variation des stocks",
+     "color": "#BFBFBF"
+    },
+    {
+     "values": [
+      142.34,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "name": "Importations",
+     "color": "#D9D9D9"
+    }
+   ],
+   "valUnit": 100,
+   "valMax": 700
+  },
+  "p1-debt_treemap": {
+   "nodes": [
+    {
+     "path": [
+      "Créanciers multilatéraux",
+      "Créanciers multilatéraux"
+     ],
+     "value": 0.08473744216888866,
+     "color": "#80B5DC"
+    },
+    {
+     "path": [
+      "Obligations",
+      "Obligations"
+     ],
+     "value": 0.08183507968271515,
+     "color": "#C0DAEE"
+    },
+    {
+     "path": [
+      "Créanciers\nbilatéraux",
+      "Chine"
+     ],
+     "value": 0.04,
+     "color": "#112C3F"
+    },
+    {
+     "path": [
+      "Créanciers\nbilatéraux",
+      "France"
+     ],
+     "value": 0.02486437079618231,
+     "color": "#112C3F"
+    },
+    {
+     "path": [
+      "Créanciers\nbilatéraux",
+      "Autres"
+     ],
+     "value": 0.034236860401373276,
+     "color": "#112C3F"
+    }
+   ],
+   "empty": false
+  },
+  "p1-import_chart": {
+   "categories": [
+    "Autres",
+    "Bois",
+    "Produits minéraux*",
+    "Combustibles, énergie",
+    "Métaux",
+    "Produits chimiques",
+    "Équip. mécaniques",
+    "Machines et équip.",
+    "Produits végétaux",
+    "Navires"
+   ],
+   "series": [
+    {
+     "name": "Chine",
+     "values": [
+      0.3275,
+      0.133913,
+      0.0045,
+      0.0027,
+      0.233223,
+      0.1368,
+      0.188,
+      0.2587,
+      0.0378,
+      0.01
+     ],
+     "color": "#173A54"
+    },
+    {
+     "name": "France",
+     "values": [
+      0.1105,
+      0.277128,
+      0.1346,
+      0.0651,
+      0.146515,
+      0.2271,
+      0.1313,
+      0.0937,
+      0.1856,
+      0.0989
+     ],
+     "color": "#4190CB"
+    },
+    {
+     "name": "Pays-Bas",
+     "values": [
+      0.0046,
+      0.019202,
+      0.0262,
+      0.0088,
+      0.015002,
+      0.0261,
+      0.0079,
+      0.0072,
+      0.06,
+      0.0336
+     ],
+     "color": "#80B5DC"
+    },
+    {
+     "name": "Espagne",
+     "values": [
+      0.037,
+      0.009401,
+      0.0468,
+      0.0258,
+      0.018702,
+      0.0379,
+      0.0113,
+      0.0141,
+      0.0201,
+      0.0006
+     ],
+     "color": "#C0DAEE"
+    },
+    {
+     "name": "Inde",
+     "values": [
+      0.0727,
+      0.082808,
+      0.0091,
+      0.1512,
+      0.015802,
+      0.0967,
+      0.0407,
+      0.0318,
+      0.0248,
+      0.001
+     ],
+     "color": "#C0DAEECC"
+    },
+    {
+     "name": "Autres",
+     "values": [
+      0.4477,
+      0.477548,
+      0.7788,
+      0.7464,
+      0.570757,
+      0.4754,
+      0.6208,
+      0.5945,
+      0.6717,
+      0.8559
+     ],
+     "color": "#D9D9D9B8"
+    }
+   ]
+  },
+  "p1-export_chart": {
+   "categories": [
+    "Autres",
+    "Produits minéraux*",
+    "Produits chimiques",
+    "Produits végétaux",
+    "Métaux",
+    "Machines et équip.",
+    "Bois",
+    "Navires",
+    "Minerais",
+    "Produits pétroliers, gaz"
+   ],
+   "series": [
+    {
+     "name": "Chine",
+     "values": [
+      0.0001,
+      0.011,
+      0.0723,
+      0.0079,
+      0.1319,
+      0.0019,
+      0.40174,
+      0.0,
+      0.3764,
+      0.2998
+     ],
+     "color": "#173A54"
+    },
+    {
+     "name": "France",
+     "values": [
+      0.2405,
+      0.0006,
+      0.0294,
+      0.0049,
+      0.0114,
+      0.1259,
+      0.129913,
+      0.0002,
+      0.3557,
+      0.0233
+     ],
+     "color": "#4190CB"
+    },
+    {
+     "name": "Pays-Bas",
+     "values": [
+      0.01,
+      0.0,
+      0.0078,
+      0.0,
+      0.0002,
+      0.0042,
+      0.028203,
+      0.0352,
+      0.0,
+      0.0938
+     ],
+     "color": "#80B5DC"
+    },
+    {
+     "name": "Espagne",
+     "values": [
+      0.0005,
+      0.0,
+      0.0436,
+      0.4021,
+      0.0032,
+      0.0018,
+      0.007601,
+      0.3769,
+      0.0011,
+      0.0127
+     ],
+     "color": "#C0DAEE"
+    },
+    {
+     "name": "Autres",
+     "values": [
+      0.7489,
+      0.9884,
+      0.8469,
+      0.5851,
+      0.8533,
+      0.8662,
+      0.432543,
+      0.5877,
+      0.2668,
+      0.5704
+     ],
+     "color": "#D9D9D9B8"
+    }
+   ]
+  },
+  "p1-investors_chart": {
+   "categories": [
+    "Pays-Bas",
+    "France",
+    "Inde",
+    "Maurice",
+    "Maroc",
+    "Autres pays"
+   ],
+   "series": [
+    {
+     "values": [
+      0.36111,
+      0.27338,
+      0.1038,
+      0.09943,
+      0.05659,
+      0.10569
+     ]
+    }
+   ]
+  },
+  "p2-water_chart": {
+   "categories": [
+    "Afrique\nsubsah.",
+    "Gabon",
+    "Monde"
+   ],
+   "series": [
+    {
+     "values": [
+      0.675358,
+      0.885995,
+      0.914529
+     ],
+     "points": {
+      "0": "#4190CB99",
+      "1": "#4190CB",
+      "2": "#4190CB99"
+     }
+    }
+   ]
+  },
+  "p2-pop_chart": {
+   "categories": [
+    "2000",
+    "2025",
+    "2050"
+   ],
+   "labelNumFmt": "#,##0,",
+   "series": [
+    {
+     "name": "Moins de 15 ans",
+     "values": [
+      520.74,
+      939.83,
+      1210.92
+     ],
+     "labels": {
+      "points": {
+       "0": {
+        "numFmt": "#,##0.0,"
+       },
+       "1": {
+        "numFmt": "#,##0.0,"
+       },
+       "2": {
+        "numFmt": "#,##0,"
+       }
+      }
+     }
+    },
+    {
+     "name": "15–59 ans",
+     "values": [
+      664.29,
+      1488.26,
+      2432.65
+     ],
+     "labels": {
+      "points": {
+       "0": {
+        "numFmt": "#,##0.0,"
+       },
+       "1": {
+        "numFmt": "#,##0,"
+       },
+       "2": {
+        "numFmt": "#,##0,"
+       }
+      }
+     }
+    },
+    {
+     "name": "60 ans et plus",
+     "values": [
+      90.54,
+      165.04,
+      440.96
+     ],
+     "labels": {
+      "points": {
+       "0": {
+        "numFmt": "#,##0.0,"
+       },
+       "1": {
+        "numFmt": "#,##0.0,"
+       },
+       "2": {
+        "numFmt": "#,##0.0,"
+       }
+      }
+     }
+    },
+    {
+     "name": "Âge médian, ans (axe de droite)",
+     "values": [
+      18.2,
+      21.52,
+      25.59
+     ]
+    }
+   ],
+   "valUnit": 1000
+  },
+  "p2-imp_ru_chart": {
+   "categories": [
+    "Machines et équip.",
+    "Métaux",
+    "Produits chimiques",
+    "Produits végétaux",
+    "Produits de la minoterie",
+    "Équip. électriques",
+    "Équip. mécaniques"
+   ],
+   "valNumFmt": "#,##0",
+   "valUnit": 500,
+   "labelNumFmt": "#,##0",
+   "series": [
+    {
+     "values": [
+      80.0,
+      220.0,
+      260.0,
+      520.0,
+      800.0,
+      1030.0,
+      2260.0
+     ],
+     "name": "2023",
+     "labels": {
+      "points": {
+       "0": {
+        "numFmt": "#,##0"
+       },
+       "1": {
+        "numFmt": "#,##0"
+       },
+       "2": {
+        "numFmt": "#,##0"
+       },
+       "3": {
+        "numFmt": "#,##0"
+       },
+       "4": {
+        "numFmt": "#,##0"
+       },
+       "5": {
+        "numFmt": "#,##0"
+       },
+       "6": {
+        "numFmt": "#,##0"
+       }
+      }
+     }
+    }
+   ]
+  },
+  "p1-generation_chart": {
+   "categories": [
+    "Gabon"
+   ],
+   "series": [
+    {
+     "name": "Gaz",
+     "values": [
+      0.442306
+     ],
+     "color": "#0C1D2A"
+    },
+    {
+     "name": "Produits pétroliers et autres combustibles fossiles",
+     "values": [
+      0.203848
+     ],
+     "color": "#214D6E"
+    },
+    {
+     "name": "Bioénergie",
+     "values": [
+      0.00385
+     ],
+     "color": "#6BA9D6",
+     "labels": {
+      "points": {
+       "0": {
+        "delete": true
+       }
+      }
+     }
+    },
+    {
+     "name": "Hydroélectricité",
+     "values": [
+      0.349997
+     ],
+     "color": "#C0DAEE"
+    }
+   ]
+  },
+  "p2-roads_chart": {
+   "categories": [
+    "Autres routes",
+    "Routes régionales",
+    "Routes nationales",
+    "Grands axes"
+   ],
+   "series": [
+    {
+     "values": [
+      0.02584732340829902,
+      0.2424873280231716,
+      0.5613368179298329,
+      0.5933035572872121
+     ],
+     "labels": {
+      "points": {
+       "0": {
+        "delete": true
+       }
+      }
+     }
+    },
+    {
+     "values": [
+      0.974152676591701,
+      0.7575126719768284,
+      0.4386631820701671,
+      0.40669644271278793
+     ]
+    }
+   ]
+  },
+  "p1-gdp_chart": {
+   "categories": [
+    "2021",
+    "2022",
+    "2023",
+    "2024",
+    "2025",
+    "2026",
+    "2027",
+    "2028",
+    "2029",
+    "2030",
+    "2031"
+   ],
+   "series": [
+    {
+     "name": "Gabon,\nBAD, mai 2026",
+     "values": [
+      null,
+      null,
+      null,
+      null,
+      3.2,
+      2.6841,
+      3.0906,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "name": "Gabon,\nFMI, oct. 2026",
+     "values": [
+      1.5,
+      3.0,
+      2.5,
+      3.4,
+      3.2,
+      3.0,
+      2.9,
+      2.8,
+      2.9,
+      2.9,
+      2.9
+     ]
+    },
+    {
+     "name": "Afrique,\nFMI, oct. 2026",
+     "values": [
+      4.1,
+      4.5,
+      3.4,
+      3.5,
+      4.5,
+      4.6,
+      4.5,
+      4.5,
+      4.7,
+      4.6,
+      4.6
+     ]
+    }
+   ],
+   "valUnit": 1
+  },
+  "p1-gdp_structure_treemap": {
+   "nodes": [
+    {
+     "path": [
+      "Agriculture"
+     ],
+     "value": 0.054853,
+     "color": "#173A54"
+    },
+    {
+     "path": [
+      "Extraction"
+     ],
+     "value": 0.491667,
+     "color": "#112C3F"
+    },
+    {
+     "path": [
+      "Industrie"
+     ],
+     "value": 0.070986,
+     "color": "#4190CB"
+    },
+    {
+     "path": [
+      "Énergie, eau"
+     ],
+     "value": 0.009291,
+     "color": "#26587E"
+    },
+    {
+     "path": [
+      "Construction"
+     ],
+     "value": 0.030893,
+     "color": "#326F9F"
+    },
+    {
+     "path": [
+      "Services",
+      "Commerce, hôtels et restaurants"
+     ],
+     "value": 0.041368,
+     "color": "#80B5DC"
+    },
+    {
+     "path": [
+      "Services",
+      "Transports, stockage et télécoms"
+     ],
+     "value": 0.102248,
+     "color": "#80B5DC"
+    },
+    {
+     "path": [
+      "Services",
+      "Finance, assurance, immobilier et services aux entreprises"
+     ],
+     "value": 0.109816,
+     "color": "#80B5DC"
+    },
+    {
+     "path": [
+      "Services",
+      "Adm. publique et sécurité"
+     ],
+     "value": 0.078467,
+     "color": "#80B5DC"
+    },
+    {
+     "path": [
+      "Services",
+      "Éducation"
+     ],
+     "value": 0.014222,
+     "color": "#80B5DC"
+    },
+    {
+     "path": [
+      "Services",
+      "Santé"
+     ],
+     "value": 0.006227,
+     "color": "#80B5DC"
+    },
+    {
+     "path": [
+      "Services",
+      "Arts, spectacles et loisirs"
+     ],
+     "value": 0,
+     "color": "#80B5DC"
+    },
+    {
+     "path": [
+      "Services",
+      "Intermédiation financière"
+     ],
+     "value": 0,
+     "color": "#80B5DC",
+     "rawValue": -0.010038
+    }
+   ],
+   "empty": false
+  },
+  "p2-food_chart": {
+   "categories": [
+    "Afrique",
+    "Gabon"
+   ],
+   "series": [
+    {
+     "name": "Autres",
+     "values": [
+      null,
+      1287.97
+     ],
+     "color": "#D9D9D980"
+    },
+    {
+     "name": "Igname",
+     "values": [
+      null,
+      157.79
+     ],
+     "color": "#B3C5CE"
+    },
+    {
+     "name": "Manioc",
+     "values": [
+      null,
+      184.03
+     ],
+     "color": "#C0DAEE"
+    },
+    {
+     "name": "Plantains",
+     "values": [
+      null,
+      222.73
+     ],
+     "color": "#80B5DC"
+    },
+    {
+     "name": "Riz",
+     "values": [
+      null,
+      397.48
+     ],
+     "color": "#4190CB"
+    },
+    {
+     "name": "Blé",
+     "values": [
+      null,
+      436.49
+     ],
+     "color": "#112C3F"
+    },
+    {
+     "name": "",
+     "values": [
+      2556.0
+     ],
+     "color": "#C0DAEE"
+    }
+   ]
+  },
+  "p2-inbound_arrivals_chart": {
+   "categories": [
+    "France",
+    "Cameroun",
+    "Chine",
+    "Bénin",
+    "Niger",
+    "Autres"
+   ],
+   "series": [
+    {
+     "values": [
+      0.223637,
+      0.09249,
+      0.063599,
+      0.062104,
+      0.045846,
+      0.512324
+     ]
+    }
+   ]
+  },
+  "p1-top_com_chart": {
+   "categories": [
+    "Fer",
+    "Gaz naturel",
+    "Or",
+    "Pétrole",
+    "Manganèse"
+   ],
+   "series": [
+    {
+     "name": "Share in %",
+     "values": [
+      4e-06,
+      0.000104,
+      0.00045,
+      0.0025,
+      0.220963
+     ],
+     "labels": {
+      "points": {
+       "0": {
+        "delete": true
+       },
+       "1": {
+        "delete": true
+       },
+       "2": {
+        "delete": true
+       }
+      }
+     }
+    }
+   ],
+   "valCeiling": 1,
+   "valHeadroom": 0.5,
+   "rankChars": 4,
+   "valNumFmt": "0%",
+   "valUnit": 0.1
+  },
+  "p2-rail_usage_chart": {
+   "categories": [
+    "Gabon"
+   ],
+   "series": [
+    {
+     "name": "fret",
+     "values": [
+      0.012471
+     ],
+     "color": "#112C3F",
+     "labels": {
+      "points": {
+       "0": {
+        "delete": true
+       }
+      }
+     }
+    },
+    {
+     "name": "mixte",
+     "values": [
+      0.987529
+     ],
+     "color": "#C0DAEE"
+    }
+   ]
+  },
+  "p2-rail_status_chart": {
+   "categories": [
+    "Gabon"
+   ],
+   "series": [
+    {
+     "name": "en service",
+     "values": [
+      1.0
+     ],
+     "color": "#C0DAEE"
+    }
+   ]
+  },
+  "p2-exp_ru_chart_alt": {
+   "categories": [
+    "2014",
+    "2015",
+    "2016",
+    "2017",
+    "2018",
+    "2019",
+    "2020",
+    "2021"
+   ],
+   "valNumFmt": "#,##0",
+   "series": [
+    {
+     "values": [
+      0.06,
+      0.03,
+      28.3,
+      46.72,
+      111.96,
+      72.26,
+      41.54,
+      76.56
+     ]
+    }
+   ],
+   "valUnit": 25.0
+  }
+ },
+ "tables": {
+  "p3-pr_1_table": {
+   "name": "",
+   "values": [
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ]
+  },
+  "p3-pr_2_table": {
+   "name": "",
+   "values": [
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ]
+  }
+ }
+}

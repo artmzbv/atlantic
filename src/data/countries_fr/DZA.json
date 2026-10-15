@@ -1,0 +1,2549 @@
+{
+ "_comment": "Контент страны на языке fr: перевод src/data/countries/DZA.json (scripts/import_gdp.py --translate). Рамки и скрытые блоки — из русского файла.",
+ "code": "DZA",
+ "text": {
+  "p1-TextBox 3588": [
+   [
+    "202",
+    "4",
+    " ",
+    "г."
+   ]
+  ],
+  "p1-TextBox 3671": [
+   [
+    "* Минпродукты - без топливно-энергетических товаров"
+   ]
+  ],
+  "p2-water_comment": [
+   [
+    {
+     "t": "Face au manque d'eau douce, l'Algérie développe le dessalement : la capacité devait atteindre 3,7 millions de m³ par jour fin 2024.",
+     "sz": 12.0
+    }
+   ]
+  ],
+  "p2-food_comment": [
+   [
+    {
+     "t": "En 2026/27, l'Algérie devra importer environ 14,5 Mt de céréales, dont 8,5 Mt de blé et 5 Mt de maïs. Même une bonne récolte ne supprime pas la dépendance aux approvisionnements extérieurs.",
+     "sz": 12.0
+    }
+   ]
+  ],
+  "p1-el_losses": [
+   [
+    "9%"
+   ]
+  ],
+  "p1-el_rank": [
+   [
+    "1/54"
+   ]
+  ],
+  "p1-el_firms_rank": [
+   [
+    "2",
+    "/54"
+   ]
+  ],
+  "p1-el_losses_rank": [
+   [
+    "22/54"
+   ]
+  ],
+  "p1-el_losses_year": [
+   [
+    "2023 ",
+    "г."
+   ]
+  ],
+  "p2-ind_internet": [
+   [
+    "77%"
+   ]
+  ],
+  "p2-ind_mob": [
+   [
+    "117%"
+   ]
+  ],
+  "p2-broad_mob_conn": [
+   [
+    "95%"
+   ]
+  ],
+  "p2-social_users": [
+   [
+    "58%"
+   ]
+  ],
+  "p2-ind_internet_rank": [
+   [
+    "5/54"
+   ]
+  ],
+  "p2-ind_mob_rank": [
+   [
+    "17/54"
+   ]
+  ],
+  "p2-broad_mob_conn_rank": [
+   [
+    "8/54"
+   ]
+  ],
+  "p2-social_users_rank": [
+   [
+    "5",
+    "/54"
+   ]
+  ],
+  "p2-ind_internet_year": [
+   [
+    "202",
+    "4",
+    " ",
+    "г."
+   ]
+  ],
+  "p2-ind_mob_year": [
+   [
+    "2025 ",
+    "г."
+   ]
+  ],
+  "p2-broad_mob_conn_year": [
+   [
+    "2025 ",
+    "г."
+   ]
+  ],
+  "p2-social_users_year": [
+   [
+    "2025 ",
+    "г."
+   ]
+  ],
+  "p2-price_mob_internet_rank": [
+   [
+    "14",
+    "/54"
+   ]
+  ],
+  "p2-price_mob_internet": [
+   [
+    "0,7"
+   ]
+  ],
+  "p2-price_mob_internet_year": [
+   [
+    "2025 г."
+   ]
+  ],
+  "p2-made_rec_paym": [
+   [
+    "30%"
+   ]
+  ],
+  "p2-made_rec_paym_year": [
+   [
+    "2021",
+    ""
+   ]
+  ],
+  "p2-benchmark_made_rec_paym_value": [
+   [
+    "36%"
+   ]
+  ],
+  "p1-top_1_production_name": [
+   [
+    "Blé"
+   ]
+  ],
+  "p1-top_2_production_name": [
+   [
+    "P. de terre"
+   ]
+  ],
+  "p1-top_3_production_name": [
+   [
+    "Pastèques"
+   ]
+  ],
+  "p1-top_4_production_name": [
+   [
+    "Oignons"
+   ]
+  ],
+  "p1-agro_others": [
+   [
+    "Остальные"
+   ]
+  ],
+  "p2-airports_title": [
+   [
+    "Le pays compte ",
+    "18 ",
+    "grands aéroports commerciaux, dont 7 internationaux : "
+   ]
+  ],
+  "p2-airports_caption": [
+   [
+    "Топ-3 аэропорта"
+   ]
+  ],
+  "p2-airport_1_card": [
+   [
+    "Alger"
+   ],
+   [
+    "Statut : international*"
+   ],
+   [
+    "Capacité en sièges** ",
+    "– 3 905 000",
+    ""
+   ],
+   [
+    ""
+   ]
+  ],
+  "p2-airport_2_card": [
+   [
+    "Oran"
+   ],
+   [
+    "Statut : international"
+   ],
+   [
+    "Capacité en sièges ",
+    "– 877 000",
+    ""
+   ],
+   [
+    ""
+   ]
+  ],
+  "p2-airport_3_card": [
+   [
+    ""
+   ],
+   [
+    ""
+   ],
+   [
+    ""
+   ],
+   [
+    ""
+   ]
+  ],
+  "p2-ports_title": [
+   [
+    "Le pays compte ",
+    "10 ",
+    "ports en activité"
+   ]
+  ],
+  "p2-ports_caption": [
+   [
+    "Топ-3 порта"
+   ]
+  ],
+  "p2-port_1_card": [
+   [
+    "Arzew",
+    " (1 103 navires/an)"
+   ],
+   [
+    "Par voie maritime : importations ",
+    "10 %",
+    ", exportations ",
+    "61 %"
+   ],
+   [
+    "Основные проходящие отраслевые группы торговли",
+    ":"
+   ],
+   [
+    {
+     "t": "● ",
+     "sz": 10.67
+    },
+    {
+     "t": "Prod. minéraux ",
+     "sz": 9.33
+    },
+    {
+     "t": "● ",
+     "sz": 10.67
+    },
+    {
+     "t": "Prod. chimiques ",
+     "sz": 9.33
+    },
+    {
+     "t": "● ",
+     "sz": 10.67
+    },
+    {
+     "t": "Métaux ",
+     "sz": 9.33
+    }
+   ]
+  ],
+  "p2-port_2_card": [
+   [
+    "Alger",
+    " (1 024 navires/an)"
+   ],
+   [
+    "Par voie maritime : importations ",
+    "18 %",
+    ", exportations ",
+    "1 %"
+   ],
+   [
+    "Основные проходящие отраслевые группы торговли",
+    ":"
+   ],
+   [
+    {
+     "t": "● ",
+     "sz": 10.67
+    },
+    {
+     "t": "Prod. végétaux ",
+     "sz": 9.33
+    },
+    {
+     "t": "● ",
+     "sz": 10.67
+    },
+    {
+     "t": "Prod. minéraux ",
+     "sz": 9.33
+    },
+    {
+     "t": "● ",
+     "sz": 10.67
+    },
+    {
+     "t": "Bois ",
+     "sz": 9.33
+    }
+   ]
+  ],
+  "p2-port_3_card": [
+   [
+    "Oran",
+    " (677 navires/an)"
+   ],
+   [
+    "Par voie maritime : importations ",
+    "21 %",
+    ", exportations ",
+    "4 %"
+   ],
+   [
+    "Основные проходящие отраслевые группы торговли",
+    ":"
+   ],
+   [
+    {
+     "t": "● ",
+     "sz": 10.67
+    },
+    {
+     "t": "Prod. végétaux ",
+     "sz": 9.33
+    },
+    {
+     "t": "● ",
+     "sz": 10.67
+    },
+    {
+     "t": "Prod. minéraux ",
+     "sz": 9.33
+    },
+    {
+     "t": "● ",
+     "sz": 10.67
+    },
+    {
+     "t": "Aliments et boissons ",
+     "sz": 9.33
+    }
+   ]
+  ],
+  "p2-school_enrollment_primary": [
+   [
+    "106 %"
+   ]
+  ],
+  "p2-primary_sub_saharan_africa": [
+   [
+    "97%"
+   ]
+  ],
+  "p2-school_enrollment_primary_year": [
+   [
+    "2024 г."
+   ]
+  ],
+  "p2-school_enrollment_secondary": [
+   [
+    "105 %"
+   ]
+  ],
+  "p2-secondary_sub_saharan_africa": [
+   [
+    "46%"
+   ]
+  ],
+  "p2-school_enrollment_secondary_year": [
+   [
+    "2024"
+   ]
+  ],
+  "p2-school_enrollment_tertiary": [
+   [
+    "54 %"
+   ]
+  ],
+  "p2-tertiary_sub_saharan_africa": [
+   [
+    "9,3%"
+   ]
+  ],
+  "p2-school_enrollment_tertiary_year": [
+   [
+    "2024"
+   ]
+  ],
+  "p2-tertiary_sub_saharan_africa_caption": [
+   [
+    "moyenne de l'Afrique subsaharienne en 2021"
+   ]
+  ],
+  "p2-gov_exp_on_edu_%_gdp": [
+   [
+    "9 % PIB"
+   ]
+  ],
+  "p2-gov_sub_saharan_africa": [
+   [
+    "3,3%"
+   ]
+  ],
+  "p2-gov_exp_on_edu_%_gdp_year": [
+   [
+    "2024"
+   ]
+  ],
+  "p2-gov_sub_saharan_africa_caption": [
+   [
+    "среднее по Африке ниже Сахары в 2023 г."
+   ]
+  ],
+  "p2-h_spend_sh_gdp": [
+   [
+    "4,4%"
+   ]
+  ],
+  "p2-h_spend_sh_gdp_rank": [
+   [
+    "30/54"
+   ]
+  ],
+  "p2-h_spend_year": [
+   [
+    "2023 ",
+    "г."
+   ]
+  ],
+  "p2-fert_rate": [
+   [
+    "2,7"
+   ]
+  ],
+  "p2-fert_rate_rank": [
+   [
+    "43/54"
+   ]
+  ],
+  "p2-fert_rate_year": [
+   [
+    "202",
+    "4",
+    " ",
+    "г."
+   ]
+  ],
+  "p2-inf_mort": [
+   [
+    "20"
+   ]
+  ],
+  "p2-inf_mort_year": [
+   [
+    "202",
+    "4",
+    " ",
+    "г."
+   ]
+  ],
+  "p2-basic_sanit": [
+   [
+    "86%"
+   ]
+  ],
+  "p2-basic_sanit_rank": [
+   [
+    "7",
+    "/54"
+   ]
+  ],
+  "p2-basic_sanit_year": [
+   [
+    "2024",
+    ""
+   ]
+  ],
+  "p2-out_pocket_exp": [
+   [
+    "45%"
+   ]
+  ],
+  "p2-out_pocket_exp_rank": [
+   [
+    "19",
+    "/54"
+   ]
+  ],
+  "p2-out_pocket_exp_year": [
+   [
+    "2023 ",
+    "г."
+   ]
+  ],
+  "p2-beds_per_10000": [
+   [
+    "16,1"
+   ]
+  ],
+  "p2-beds_per_10000_year": [
+   [
+    "2017",
+    ""
+   ]
+  ],
+  "p3-pr_1_title": [
+   [
+    "Projet 1."
+   ]
+  ],
+  "p3-pr_2_title": [
+   [
+    "Projet 2."
+   ]
+  ],
+  "p3-pr_3_title": [
+   [
+    "Projet 3."
+   ]
+  ],
+  "p3-pr_4_title": [
+   [
+    "Projet 4."
+   ]
+  ],
+  "p3-pr_5_title": [
+   [
+    "Projet 5."
+   ]
+  ],
+  "p3-pr_6_title": [
+   [
+    "Projet 6."
+   ]
+  ],
+  "p2-pr_ru_list": [
+   [
+    {
+     "t": "Projets russes en Algérie :",
+     "sz": 11.52
+    }
+   ],
+   [
+    {
+     "t": "Gazprom (49 %) et Sonatrach (51 %) préparent le développement des gisements de Rhourde Sayah et Rhourde Sayah Nord sur le périmètre d'El Assel : le plan de développement a été approuvé en juillet 2022, l'investissement est d'environ 950 M USD, et une production d'environ 2 millions de m³ de gaz par jour ",
+     "u": false,
+     "b": false,
+     "color": "#000000",
+     "sz": 10.24
+    },
+    {
+     "t": "est attendue",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://news.radioalgerie.dz/ar/node/28006",
+     "sz": 10.24
+    },
+    {
+     "t": " à partir de 2028.",
+     "u": false,
+     "b": false,
+     "color": "#000000",
+     "sz": 10.24
+    }
+   ],
+   [
+    {
+     "t": "Technopromexport (Rostec) ",
+     "u": false,
+     "b": false,
+     "color": "#000000",
+     "sz": 10.24
+    },
+    {
+     "t": "a construit",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://rostec.ru/en/media/pressrelease/4513346/",
+     "sz": 10.24
+    },
+    {
+     "t": " en Algérie les centrales thermiques de Jijel (630 MW) et d'Annaba (55 MW), en a assuré la réparation et la maintenance et a signé en 2014 un contrat de plus de 110 M USD pour la construction de neuf centrales diesel d'une puissance totale de plus de 30 MW.",
+     "u": false,
+     "b": false,
+     "color": "#000000",
+     "sz": 10.24
+    }
+   ],
+   [
+    {
+     "t": "GEROPHARM ",
+     "u": false,
+     "b": false,
+     "color": "#000000",
+     "sz": 10.24
+    },
+    {
+     "t": "a transféré",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://geropharm.com/news/gerofarm-vyhodit-na-rynok-alghira",
+     "sz": 10.24
+    },
+    {
+     "t": " à SAIDAL la technologie de production de formes finies d'insuline humaine recombinante dans son usine de Constantine ; en mars 2023, un premier lot de 40 000 flacons a été produit pour les hôpitaux algériens.",
+     "u": false,
+     "b": false,
+     "color": "#000000",
+     "sz": 10.24
+    }
+   ],
+   [
+    {
+     "t": "Depuis 2022, BIOCAD et SAIDAL mènent un transfert de technologie pour la production de médicaments biologiques : le conditionnement secondaire du rituximab et du trastuzumab a été localisé en 2022, et le transfert de la production de rituximab et de bévacizumab à partir de solution prête à l'emploi était prévu pour 2023.",
+     "u": false,
+     "b": false,
+     "color": "#000000",
+     "sz": 10.24
+    }
+   ],
+   [
+    {
+     "t": "En septembre 2023, Rosatom et le Commissariat à l'énergie atomique algérien (COMENA) ",
+     "u": false,
+     "b": false,
+     "color": "#000000",
+     "sz": 10.24
+    },
+    {
+     "t": "ont signé",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://www.algerie360.com/sante-et-medecine-nucleaire-rosatom-et-le-comena-renforcent-leur-alliance-strategique/",
+     "sz": 10.24
+    },
+    {
+     "t": " un mémorandum de coopération en médecine nucléaire, prévoyant notamment la création de centres de médecine nucléaire ; en mars 2024, Rosatom et le ministère algérien de l'Énergie ont signé une feuille de route sur l'atome civil, et en 2025 l'Algérie a accueilli le deuxième séminaire conjoint sur la médecine nucléaire.",
+     "u": false,
+     "b": false,
+     "color": "#000000",
+     "sz": 10.24
+    }
+   ],
+   [
+    {
+     "t": "La Russie a livré à l'Algérie 1,76 Mt de blé pendant la campagne 2024/25 (juillet–juin), contre 2,38 Mt en 2023/24 ; en 2024/25, l'Algérie figurait parmi les principaux acheteurs de blé russe après l'Égypte, la Turquie et le Bangladesh.",
+     "u": false,
+     "b": false,
+     "color": "#000000",
+     "sz": 10.24
+    }
+   ],
+   [
+    {
+     "t": "Le 30 janvier 2025, le ministère russe de la Science et de l'Enseignement supérieur et le ministère algérien de l'Enseignement supérieur ont signé un accord de reconnaissance mutuelle des diplômes et qualifications ; la Russie accorde à l'Algérie environ 100 bourses d'État par an, et en 2026, 2 194 étudiants algériens étaient inscrits dans des universités russes.",
+     "u": false,
+     "b": false,
+     "color": "#000000",
+     "sz": 10.24
+    }
+   ]
+  ],
+  "p1-inv_pr_list": [
+   [
+    {
+     "t": "Dans le cadre de son programme 2025–2029, le ministère algérien de l'Énergie investira 60 Md USD dans l'énergie, dont 48 Md USD dans l'exploration et la production d'hydrocarbures. En 2026, les autorités ont lancé l'appel d'offres Algeria Bid Round et proposé aux étrangers sept périmètres pétroliers et gaziers dans le sud du pays.",
+     "u": false,
+     "color": "#000000",
+     "sz": 7.81
+    }
+   ],
+   [
+    {
+     "t": "L'Algérie compte lancer la construction du gazoduc transsaharien, qui reliera le pays au Niger et au Nigeria et livrera 20 milliards de m³ de gaz par an à l'Europe. D'ici 2030, les autorités veulent construire 22 000 MW de centrales solaires et éoliennes, soit 37 % de la puissance du système électrique.",
+     "u": false,
+     "color": "#000000",
+     "sz": 7.81
+    }
+   ],
+   [
+    {
+     "t": "Les autorités veulent porter le réseau ferroviaire à 15 000 km d'ici 2030 et prolonger une ligne de la capitale vers le sud jusqu'à Tamanrasset, soit 1 600 km. Les ports méditerranéens sont modernisés par des étrangers : le groupe maritime français CMA CGM investit dans les ports, et l'émirien DP World exploite les terminaux à conteneurs des ports d'Alger et de Jijel.",
+     "u": false,
+     "color": "#000000",
+     "sz": 7.81
+    }
+   ],
+   [
+    {
+     "t": "Le constructeur automobile néerlandais Stellantis assemble des véhicules en Algérie et veut en produire 135 000 par an d'ici 2028, contre 53 000 en 2025. Depuis 2024, le chinois Huawei construit pour l'État un réseau de centres de données, le Centre national des services numériques.",
+     "u": false,
+     "color": "#000000",
+     "sz": 7.81
+    }
+   ]
+  ],
+  "p1-el_text": [
+   [
+    {
+     "t": "L'Algérie est presque entièrement électrifiée : 99,7 % de la population a accès à l'électricité. Les principaux problèmes du secteur ne tiennent pas à l'accès, mais à la forte dépendance au pétrole et au gaz, au vieillissement des gisements, à la faiblesse des investissements étrangers dans l'exploration, à la lenteur du développement des énergies propres et aux surcapacités de production. Le pays ",
+     "sz": 9.91
+    },
+    {
+     "t": "accroît",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://africa-energy-portal.org/aep/country/algeria",
+     "sz": 9.91
+    },
+    {
+     "t": " sa production d'hydrocarbures tout en développant le solaire, l'éolien et l'hydrogène vert – produit à partir d'énergies renouvelables ; l'objectif en matière de renouvelables est de 15 GW d'ici 2035.",
+     "sz": 9.91
+    }
+   ]
+  ],
+  "p1-pol_text": [
+   [
+    {
+     "t": "Фактический лидер",
+     "sz": 10.67
+    }
+   ],
+   [
+    {
+     "t": "Président Abdelmadjid Tebboune",
+     "sz": 10.67
+    }
+   ],
+   [
+    {
+     "t": "En fonction depuis le 19.12.2019 (6 ans)",
+     "sz": 10.67
+    }
+   ],
+   [
+    {
+     "t": "Arrivé au pouvoir par des élections non concurrentielles",
+     "sz": 10.67
+    }
+   ],
+   [],
+   [
+    {
+     "t": "Prochaines élections",
+     "sz": 10.67
+    }
+   ],
+   [
+    {
+     "t": "2029 – élection présidentielle",
+     "sz": 10.67
+    }
+   ],
+   [
+    {
+     "t": "",
+     "sz": 10.67
+    }
+   ]
+  ],
+  "p1-pol_territory": [
+   [
+    "100%"
+   ],
+   [
+    "территорий под эффективным контролем государства*"
+   ]
+  ],
+  "p1-import_total": [
+   [
+    "13484"
+   ],
+   [
+    "8818"
+   ],
+   [
+    "7547"
+   ],
+   [
+    "6636"
+   ],
+   [
+    "4677"
+   ],
+   [
+    "1676"
+   ],
+   [
+    "1425"
+   ],
+   [
+    "1256"
+   ],
+   [
+    "589"
+   ],
+   [
+    "1268"
+   ]
+  ],
+  "p1-export_total": [
+   [
+    "48298"
+   ],
+   [
+    "1660"
+   ],
+   [
+    "774"
+   ],
+   [
+    "535"
+   ],
+   [
+    "281"
+   ],
+   [
+    "124"
+   ],
+   [
+    "80"
+   ],
+   [
+    "77"
+   ],
+   [
+    "17"
+   ],
+   [
+    "12"
+   ]
+  ],
+  "p2-roads_km_1": [
+   [
+    "17 868"
+   ]
+  ],
+  "p2-roads_km_2": [
+   [
+    "35 606"
+   ]
+  ],
+  "p2-roads_km_3": [
+   [
+    "38 793"
+   ]
+  ],
+  "p2-roads_km_4": [
+   [
+    "2 176"
+   ]
+  ],
+  "p1-pol_note": [
+   [
+    "*Территория, где государство ",
+    "сохраняет",
+    " верховную власть и способно подавить конкурирующие центры контроля"
+   ]
+  ],
+  "p1-debt_note": [
+   [
+    "Прим: Кредиты от международных организаций, как правило, низкорисковые и предоставляются по льготным ставкам"
+   ]
+  ],
+  "p1-investors_info": [
+   [
+    "Principaux investisseurs en 2024, part en %"
+   ]
+  ],
+  "p1-agro_info": [
+   [
+    "Топ-4 культуры, 2023 г.",
+    ",",
+    " млн тонн"
+   ]
+  ],
+  "p1-debt_source": [
+   [
+    "Source : FMI"
+   ]
+  ],
+  "p1-res_comment": [
+   [
+    ""
+   ]
+  ],
+  "p1-res_star": [
+   [
+    ""
+   ]
+  ],
+  "p2-tr_ru_source": [
+   [
+    "Source : ",
+    "UN Comtrade, ",
+    "données",
+    " de l'Algérie"
+   ]
+  ],
+  "p2-TextBox 48": [
+   [
+    "млн чел."
+   ]
+  ],
+  "p2-tour_dir_gdp": [
+   [
+    "2,1%"
+   ]
+  ],
+  "p2-TextBox 15": [
+   [
+    "3%"
+   ]
+  ],
+  "p2-TextBox 10": [
+   [
+    "202",
+    "5",
+    " ",
+    "г."
+   ]
+  ],
+  "p2-TextBox 16": [
+   [
+    "среднее по Африке "
+   ]
+  ],
+  "p2-tour_dir_empl": [
+   [
+    "2%"
+   ]
+  ],
+  "p2-TextBox 18": [
+   [
+    "2,1%"
+   ]
+  ],
+  "p2-TextBox 34": [
+   [
+    "202",
+    "5",
+    " ",
+    "г."
+   ]
+  ],
+  "p2-TextBox 38": [
+   [
+    "Прямой вклад туризма в занятость, % общей занятости"
+   ]
+  ],
+  "p2-TextBox 20": [
+   [
+    "среднее по Африке "
+   ]
+  ],
+  "p2-rail_km": [
+   [
+    {
+     "t": "4 600 km",
+     "sz": 16.0
+    }
+   ],
+   [
+    "действующих ж/д"
+   ]
+  ],
+  "p2-rail_km_rank": [
+   [
+    "2/54"
+   ]
+  ],
+  "p2-TextBox 3630": [
+   [
+    ""
+   ]
+  ],
+  "p2-mode_IPS_ru": [
+   [
+    {
+     "t": "Межсекторная",
+     "sz": 9.57
+    }
+   ]
+  ],
+  "p2-status_id": [
+   [
+    {
+     "t": "En place",
+     "sz": 10.67
+    }
+   ],
+   [
+    ""
+   ]
+  ],
+  "p2-status_dpi": [
+   [
+    {
+     "t": "En place",
+     "sz": 10.67
+    }
+   ]
+  ],
+  "p2-status_dpi_year": [
+   [
+    "en 2024"
+   ]
+  ],
+  "p2-datacenters": [
+   [
+    "7"
+   ]
+  ],
+  "p2-mode_IPS_ru_year": [
+   [
+    "2026 г."
+   ]
+  ],
+  "p2-status_id_year": [
+   [
+    "en 2024"
+   ]
+  ],
+  "p2-median_speed_fixed_internet_ookla": [
+   [
+    "90"
+   ]
+  ],
+  "p2-edu_source": [
+   [
+    "Source : Banque mondiale"
+   ]
+  ],
+  "p1-gdp_str_year": [
+   [
+    "Structure du PIB (valeur ajoutée), 2022"
+   ]
+  ],
+  "p1-gdp_str_source": [
+   [
+    "Источник: Африканский банк развития"
+   ]
+  ],
+  "p1-gdp_ppp": [
+   [
+    "882"
+   ]
+  ],
+  "p1-gdp_n": [
+   [
+    "287"
+   ]
+  ],
+  "p1-pop": [
+   [
+    "47,4"
+   ]
+  ],
+  "p1-sur": [
+   [
+    "2382"
+   ]
+  ],
+  "p1-gdp_pc_ppp": [
+   [
+    "18",
+    ",",
+    "6"
+   ]
+  ],
+  "p1-fert": [
+   [
+    "2,7"
+   ]
+  ],
+  "p1-res": [
+   [
+    "16,5"
+   ]
+  ],
+  "p1-tr_b": [
+   [
+    "-5%"
+   ]
+  ],
+  "p1-gdp_ppp_rank": [
+   [
+    "4",
+    "/54"
+   ]
+  ],
+  "p1-gdp_n_rank": [
+   [
+    "4/54"
+   ]
+  ],
+  "p1-pop_rank": [
+   [
+    "10/54"
+   ]
+  ],
+  "p1-fert_rank": [
+   [
+    "43/54"
+   ]
+  ],
+  "p1-sur_rank": [
+   [
+    "1/54"
+   ]
+  ],
+  "p1-gdp_pc_ppp_rank": [
+   [
+    "6/54"
+   ]
+  ],
+  "p1-sov_r": [
+   [
+    "aucune"
+   ]
+  ],
+  "p1-sov_sour": [
+   [
+    ""
+   ]
+  ],
+  "p1-res_year": [
+   [
+    "2024 ",
+    "г."
+   ]
+  ],
+  "p1-tr_b_year": [
+   [
+    "202",
+    "5",
+    " ",
+    "г."
+   ]
+  ],
+  "p1-sources_explanation": [
+   [
+    "X/54 – ",
+    "рейтинг среди стран Африки (без Западной Сахары)"
+   ]
+  ],
+  "p1-el_access": [
+   [
+    "100%"
+   ]
+  ],
+  "p1-el_firms": [
+   [
+    "13%"
+   ]
+  ],
+  "p1-el_firms_year": [
+   [
+    "202",
+    "5",
+    "",
+    ""
+   ]
+  ],
+  "p1-generation_title": [
+   [
+    "Principales sources d'énergie – gaz et solaire"
+   ]
+  ],
+  "p1-gdp_note": [
+   [
+    {
+     "t": "Croissance annuelle moyenne de 3,8 % sur 2021–2025.",
+     "sz": 12.0
+    }
+   ],
+   [
+    {
+     "t": "En 2025, la croissance ",
+     "sz": 12.0
+    },
+    {
+     "t": "a ralenti",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://www.afdb.org/en/countries-north-africa-peoples-democratic-republic-algeria/algeria-economic-outlook",
+     "sz": 12.0
+    },
+    {
+     "t": " de 3,6 % à 3,3 %. L'économie a été soutenue par l'industrie manufacturière, l'agriculture, l'investissement et la consommation des ménages.",
+     "sz": 12.0
+    }
+   ],
+   [
+    {
+     "t": "La BAD prévoit 4,1 % en 2026 et 4,2 % en 2027 grâce à la reprise du secteur des hydrocarbures et au relèvement des quotas pétroliers.",
+     "sz": 12.0
+    }
+   ]
+  ],
+  "p1-debt_caption": [
+   [
+    "Dette extérieure en 2024 – 0 % du PIB"
+   ],
+   [
+    "",
+    ""
+   ]
+  ],
+  "p1-import_info": [
+   [
+    "Импорт, 2024 г."
+   ]
+  ],
+  "p1-export_title": [
+   [
+    "Экспорт, 2024 г."
+   ]
+  ],
+  "p1-import_subtitle": [
+   [
+    {
+     "t": "Principal groupe d'importation – produits végétaux",
+     "sz": 13.33
+    }
+   ]
+  ],
+  "p1-TextBox 3613": [
+   [
+    {
+     "t": "Principal groupe d'exportation – produits pétroliers et gaz naturel",
+     "sz": 13.33
+    }
+   ]
+  ],
+  "p1-investors_title": [
+   [
+    "Principaux investisseurs – États-Unis et Italie"
+   ]
+  ],
+  "p2-tourism_note": [
+   [
+    "Прим: Въездные туристические прибытия включают отдых, посещение родственников, шопинг и деловые поездки, но исключают трудовую миграцию."
+   ],
+   [
+    "Источник:",
+    " World Travel & Tourism Council "
+   ]
+  ],
+  "p2-inbound_arrivals_title": [
+   [
+    "Principaux marchés émetteurs : la Tunisie et la France"
+   ]
+  ],
+  "p2-total_visitors_mln": [
+   [
+    "Всего"
+   ],
+   [
+    "2,6"
+   ],
+   [
+    "millions"
+   ]
+  ],
+  "p2-water_caption": [
+   [
+    "Доступ к улучшенным источникам воды (менее 30 мин. на поход туда-обратно), доля населения, 2024 г."
+   ]
+  ],
+  "p2-water_title": [
+   [
+    "Accès à l'eau – élevé"
+   ]
+  ],
+  "p2-imp_ru_title": [
+   [
+    "Exportations russes, M USD, 2024 "
+   ]
+  ],
+  "p2-exp_ru_title": [
+   [
+    "Importations russes, M USD, 2024 "
+   ]
+  ],
+  "p2-food_africa_total": [
+   [
+    "2556 ккал "
+   ]
+  ],
+  "p2-food_country_total": [
+   [
+    "3 396 kcal "
+   ]
+  ],
+  "p2-food_title": [
+   [
+    {
+     "t": "Principal aliment de base – blé",
+     "sz": 10.83
+    }
+   ]
+  ],
+  "p2-food_info": [
+   [
+    "Источники пищевой энергии, "
+   ],
+   [
+    "ккал на душу населения в день, 2023 г."
+   ]
+  ],
+  "p1-title": [
+   [
+    {
+     "t": "ALGÉRIE : ",
+     "sz": 31.5
+    },
+    {
+     "t": "ÉCONOMIE PÉTROLIÈRE ET GAZIÈRE À FORT POIDS DE L'ÉTAT",
+     "sz": 31.5
+    }
+   ]
+  ],
+  "p1-description": [
+   [
+    {
+     "t": "L'économie algérienne repose sur le secteur des hydrocarbures, qui détermine les recettes d'exportation et une part importante des recettes budgétaires. L'État domine le financement bancaire, et l'industrie dépend des importations d'équipements et de technologies. La réduction de la dépendance aux matières premières passe par le développement de la pétrochimie et de la métallurgie et par la localisation de la production, mais les exportations hors hydrocarbures restent limitées.",
+     "sz": 14.0
+    }
+   ]
+  ],
+  "p1-top_com_1_rank": [
+   [
+    "9e"
+   ]
+  ],
+  "p1-top_com_2_rank": [
+   [
+    "16e"
+   ]
+  ],
+  "p1-top_com_3_rank": [
+   [
+    "17e"
+   ]
+  ],
+  "p1-top_com_4_rank": [
+   [
+    "15e"
+   ]
+  ],
+  "p1-top_com_5_rank": [
+   [
+    "20e"
+   ]
+  ],
+  "p1-top_com_6_rank": [
+   [
+    "14e"
+   ]
+  ],
+  "p1-top_com_7_rank": [
+   [
+    "27e"
+   ]
+  ],
+  "p1-top_com_8_rank": [
+   [
+    "28-е"
+   ]
+  ],
+  "p1-top_com_9_rank": [
+   [
+    "20e"
+   ]
+  ],
+  "p1-top_com_10_rank": [
+   [
+    "28e"
+   ]
+  ],
+  "p1-top_com_info": [
+   [
+    "Доля мировой добычи, 2024 г."
+   ]
+  ]
+ },
+ "charts": {
+  "p1-agro_chart": {
+   "categories": [
+    "Ressources",
+    "Utilisations",
+    "Ressources",
+    "Utilisations",
+    "Ressources",
+    "Utilisations",
+    "Ressources",
+    "Utilisations",
+    "Ressources",
+    "Utilisations"
+   ],
+   "labelNumFmt": "0",
+   "series": [
+    {
+     "values": [
+      null,
+      16.63,
+      null,
+      1.81,
+      null,
+      2.51,
+      null,
+      4.71,
+      null,
+      1.88
+     ],
+     "name": "Consommation, etc.",
+     "color": "#112C3F"
+    },
+    {
+     "values": [
+      null,
+      3.83,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      7.95
+     ],
+     "name": "Transformation ",
+     "color": "#4190CB"
+    },
+    {
+     "values": [
+      null,
+      0.16,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "labels": {
+      "points": {
+       "1": {
+        "delete": true
+       }
+      }
+     },
+     "name": "Exportations",
+     "color": "#C0DAEE"
+    },
+    {
+     "values": [
+      14.11,
+      null,
+      1.81,
+      null,
+      2.51,
+      null,
+      4.63,
+      null,
+      2.5,
+      null
+     ],
+     "name": "Production",
+     "color": "#808080"
+    },
+    {
+     "values": [
+      null,
+      0.09,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      1.49,
+      null
+     ],
+     "labels": {
+      "points": {
+       "1": {
+        "delete": true
+       }
+      }
+     },
+     "name": "Variation des stocks",
+     "color": "#BFBFBF"
+    },
+    {
+     "values": [
+      6.6,
+      null,
+      null,
+      null,
+      null,
+      null,
+      0.08,
+      null,
+      5.84,
+      null
+     ],
+     "labels": {
+      "points": {
+       "6": {
+        "delete": true
+       }
+      }
+     },
+     "name": "Importations",
+     "color": "#D9D9D9"
+    }
+   ],
+   "valUnit": 5,
+   "valMax": 25
+  },
+  "p1-debt_treemap": {
+   "nodes": [
+    {
+     "path": [
+      "Créanciers multilatéraux",
+      "Créanciers multilatéraux"
+     ],
+     "value": 0.0026626744176800055,
+     "color": "#80B5DC"
+    },
+    {
+     "path": [
+      "Obligations",
+      "Obligations"
+     ],
+     "value": 0.0,
+     "color": "#C0DAEE"
+    },
+    {
+     "path": [
+      "Créanciers\nbilatéraux",
+      "Chine"
+     ],
+     "value": 0.0,
+     "color": "#112C3F"
+    },
+    {
+     "path": [
+      "Créanciers\nbilatéraux",
+      "Italie"
+     ],
+     "value": 0.00011730150919827211,
+     "color": "#112C3F"
+    },
+    {
+     "path": [
+      "Créanciers\nbilatéraux",
+      "Autres"
+     ],
+     "value": 0.0003818538546617833,
+     "color": "#112C3F"
+    }
+   ],
+   "empty": false
+  },
+  "p1-import_chart": {
+   "categories": [
+    "Autres",
+    "Combustibles, énergie",
+    "Produits minéraux*",
+    "Textiles",
+    "Bois",
+    "Métaux",
+    "Équip. mécaniques",
+    "Machines et équip.",
+    "Produits chimiques",
+    "Produits végétaux"
+   ],
+   "series": [
+    {
+     "name": "Italie",
+     "values": [
+      0.057,
+      0.5104,
+      0.007901,
+      0.0329,
+      0.065807,
+      0.083,
+      0.129013,
+      0.0657,
+      0.0,
+      0.0153
+     ],
+     "color": "#173A54"
+    },
+    {
+     "name": "Chine",
+     "values": [
+      0.5493,
+      0.0076,
+      0.0042,
+      0.476,
+      0.087309,
+      0.364,
+      0.392239,
+      0.4008,
+      0.0,
+      0.017
+     ],
+     "color": "#4190CB"
+    },
+    {
+     "name": "France",
+     "values": [
+      0.044,
+      0.0122,
+      0.009501,
+      0.0147,
+      0.116212,
+      0.038,
+      0.056106,
+      0.0688,
+      0.158726,
+      0.0516
+     ],
+     "color": "#80B5DC"
+    },
+    {
+     "name": "Espagne",
+     "values": [
+      0.0217,
+      0.0028,
+      0.0,
+      0.001,
+      0.0011,
+      0.0017,
+      0.0021,
+      0.0372,
+      0.001991,
+      0.0192
+     ],
+     "color": "#C0DAEE"
+    },
+    {
+     "name": "Turquie",
+     "values": [
+      0.0616,
+      0.0233,
+      0.044104,
+      0.119,
+      0.039904,
+      0.09,
+      0.076108,
+      0.0423,
+      0.058261,
+      0.041
+     ],
+     "color": "#C0DAEECC"
+    },
+    {
+     "name": "Autres",
+     "values": [
+      0.2664,
+      0.4437,
+      0.934293,
+      0.3564,
+      0.689669,
+      0.4233,
+      0.344434,
+      0.3852,
+      0.781022,
+      0.8559
+     ],
+     "color": "#D9D9D9B8"
+    }
+   ]
+  },
+  "p1-export_chart": {
+   "categories": [
+    "Autres",
+    "Textiles",
+    "Matériaux BTP",
+    "Bois",
+    "Machines et équip.",
+    "Produits végétaux",
+    "Produits minéraux*",
+    "Métaux",
+    "Produits chimiques",
+    "Produits pétroliers, gaz"
+   ],
+   "series": [
+    {
+     "name": "Italie",
+     "values": [
+      0.0578,
+      0.0216,
+      0.0824,
+      0.0213,
+      0.0349,
+      0.023398,
+      0.058,
+      0.088009,
+      0.041504,
+      0.2536
+     ],
+     "color": "#173A54"
+    },
+    {
+     "name": "Chine",
+     "values": [
+      0.005,
+      0.1134,
+      0.0016,
+      0.0324,
+      0.0021,
+      0.004,
+      0.0002,
+      0.011601,
+      0.0008,
+      0.0408
+     ],
+     "color": "#4190CB"
+    },
+    {
+     "name": "France",
+     "values": [
+      0.0531,
+      0.1656,
+      0.0904,
+      0.0215,
+      0.1038,
+      0.167983,
+      0.0763,
+      0.007501,
+      0.20202,
+      0.1472
+     ],
+     "color": "#80B5DC"
+    },
+    {
+     "name": "Espagne",
+     "values": [
+      0.0,
+      0.0063,
+      0.0,
+      0.0,
+      0.0011,
+      0.008899,
+      0.0,
+      0.0036,
+      0.0029,
+      0.1323
+     ],
+     "color": "#C0DAEE"
+    },
+    {
+     "name": "Autres",
+     "values": [
+      0.8841,
+      0.6931,
+      0.8256,
+      0.9248,
+      0.8581,
+      0.79572,
+      0.8655,
+      0.889289,
+      0.752775,
+      0.4261
+     ],
+     "color": "#D9D9D9B8"
+    }
+   ]
+  },
+  "p1-investors_chart": {
+   "categories": [
+    "États-Unis",
+    "Italie",
+    "France",
+    "Espagne",
+    "Royaume-Uni",
+    "Autres pays"
+   ],
+   "series": [
+    {
+     "values": [
+      0.28963,
+      0.12615,
+      0.09466,
+      0.06647,
+      0.05484,
+      0.36825
+     ]
+    }
+   ]
+  },
+  "p2-water_chart": {
+   "categories": [
+    "Afrique\nsubsah.",
+    "Monde",
+    "Algérie"
+   ],
+   "series": [
+    {
+     "values": [
+      0.675358,
+      0.914529,
+      0.9242
+     ],
+     "points": {
+      "0": "#4190CB99",
+      "1": "#4190CB99",
+      "2": "#4190CB"
+     }
+    }
+   ]
+  },
+  "p2-pop_chart": {
+   "categories": [
+    "2000",
+    "2025",
+    "2050"
+   ],
+   "labelNumFmt": "#,##0,",
+   "series": [
+    {
+     "name": "Moins de 15 ans",
+     "values": [
+      10416.3,
+      14195.25,
+      12494.16
+     ],
+     "labels": {
+      "points": {
+       "0": {
+        "numFmt": "#,##0,"
+       },
+       "1": {
+        "numFmt": "#,##0,"
+       },
+       "2": {
+        "numFmt": "#,##0,"
+       }
+      }
+     }
+    },
+    {
+     "name": "15–59 ans",
+     "values": [
+      18475.8,
+      28321.86,
+      33994.29
+     ],
+     "labels": {
+      "points": {
+       "0": {
+        "numFmt": "#,##0,"
+       },
+       "1": {
+        "numFmt": "#,##0,"
+       },
+       "2": {
+        "numFmt": "#,##0,"
+       }
+      }
+     }
+    },
+    {
+     "name": "60 ans et plus",
+     "values": [
+      2011.8,
+      4918.2,
+      13077.11
+     ],
+     "labels": {
+      "points": {
+       "0": {
+        "numFmt": "#,##0,"
+       },
+       "1": {
+        "numFmt": "#,##0,"
+       },
+       "2": {
+        "numFmt": "#,##0,"
+       }
+      }
+     }
+    },
+    {
+     "name": "Âge médian, ans (axe de droite)",
+     "values": [
+      20.77,
+      28.61,
+      34.54
+     ]
+    }
+   ],
+   "valUnit": 20000
+  },
+  "p2-imp_ru_chart": {
+   "categories": [
+    "Autres",
+    "Combustibles, énergie",
+    "Produits minéraux hors combustibles",
+    "Produits chimiques",
+    "Produits végétaux",
+    "Machines et équip.",
+    "Graisses et huiles",
+    "Métaux ferreux",
+    "Équip. électriques",
+    "Céréales"
+   ],
+   "valNumFmt": "#,##0",
+   "valUnit": 200,
+   "labelNumFmt": "#,##0",
+   "series": [
+    {
+     "values": [
+      6.19,
+      58.33,
+      60.96,
+      62.55,
+      134.63,
+      200.84,
+      236.66,
+      264.51,
+      270.23,
+      729.71
+     ],
+     "name": "2024",
+     "labels": {
+      "points": {
+       "0": {
+        "numFmt": "#,##0"
+       },
+       "1": {
+        "numFmt": "#,##0"
+       },
+       "2": {
+        "numFmt": "#,##0"
+       },
+       "3": {
+        "numFmt": "#,##0"
+       },
+       "4": {
+        "numFmt": "#,##0"
+       },
+       "5": {
+        "numFmt": "#,##0"
+       },
+       "6": {
+        "numFmt": "#,##0"
+       },
+       "7": {
+        "numFmt": "#,##0"
+       },
+       "8": {
+        "numFmt": "#,##0"
+       },
+       "9": {
+        "numFmt": "#,##0"
+       }
+      }
+     }
+    }
+   ]
+  },
+  "p1-generation_chart": {
+   "categories": [
+    "Algérie"
+   ],
+   "series": [
+    {
+     "name": "Gaz",
+     "values": [
+      0.98589
+     ],
+     "color": "#0C1D2A"
+    },
+    {
+     "name": "Produits pétroliers et autres combustibles fossiles",
+     "values": [
+      0.00342
+     ],
+     "color": "#112C3F",
+     "labels": {
+      "points": {
+       "0": {
+        "delete": true
+       }
+      }
+     }
+    },
+    {
+     "name": "Éolien",
+     "values": [
+      0.00021
+     ],
+     "color": "#4190CB",
+     "labels": {
+      "points": {
+       "0": {
+        "delete": true
+       }
+      }
+     }
+    },
+    {
+     "name": "Énergie solaire",
+     "values": [
+      0.01027
+     ],
+     "color": "#80B5DC"
+    },
+    {
+     "name": "Hydroélectricité",
+     "values": [
+      0.00021
+     ],
+     "color": "#C0DAEE",
+     "labels": {
+      "points": {
+       "0": {
+        "delete": true
+       }
+      }
+     }
+    }
+   ]
+  },
+  "p2-roads_chart": {
+   "categories": [
+    "Autres routes",
+    "Routes régionales",
+    "Routes nationales",
+    "Grands axes"
+   ],
+   "series": [
+    {
+     "values": [
+      0.04132003493128649,
+      0.3265511294650798,
+      0.9696093960636291,
+      0.9998880699339053
+     ],
+     "labels": {
+      "points": {
+       "0": {
+        "delete": true
+       }
+      }
+     }
+    },
+    {
+     "values": [
+      0.9586799650687136,
+      0.6734488705349202,
+      0.03039060393637094,
+      0.0001119300660946676
+     ]
+    }
+   ]
+  },
+  "p1-gdp_chart": {
+   "categories": [
+    "2021",
+    "2022",
+    "2023",
+    "2024",
+    "2025",
+    "2026",
+    "2027",
+    "2028",
+    "2029",
+    "2030",
+    "2031"
+   ],
+   "series": [
+    {
+     "name": "Algérie,\nBAD, mai 2026",
+     "values": [
+      null,
+      null,
+      null,
+      null,
+      3.9,
+      4.0634,
+      4.1669,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "name": "Algérie,\nFMI, oct. 2026",
+     "values": [
+      3.8,
+      3.6,
+      4.1,
+      3.7,
+      3.9,
+      3.8,
+      3.2,
+      3.1,
+      3.1,
+      3.0,
+      3.0
+     ]
+    },
+    {
+     "name": "Afrique,\nFMI, oct. 2026",
+     "values": [
+      4.1,
+      4.5,
+      3.4,
+      3.5,
+      4.5,
+      4.6,
+      4.5,
+      4.5,
+      4.7,
+      4.6,
+      4.6
+     ]
+    }
+   ],
+   "valUnit": 1
+  },
+  "p1-gdp_structure_treemap": {
+   "nodes": [
+    {
+     "path": [
+      "Agriculture"
+     ],
+     "value": 0.12343,
+     "color": "#173A54"
+    },
+    {
+     "path": [
+      "Extraction"
+     ],
+     "value": 0.344584,
+     "color": "#112C3F"
+    },
+    {
+     "path": [
+      "Industrie"
+     ],
+     "value": 0.036842,
+     "color": "#4190CB"
+    },
+    {
+     "path": [
+      "Énergie, eau"
+     ],
+     "value": 0.010163,
+     "color": "#26587E"
+    },
+    {
+     "path": [
+      "Construction"
+     ],
+     "value": 0.103532,
+     "color": "#326F9F"
+    },
+    {
+     "path": [
+      "Services",
+      "Commerce, hôtels et restaurants"
+     ],
+     "value": 0.130098,
+     "color": "#80B5DC"
+    },
+    {
+     "path": [
+      "Services",
+      "Transports, stockage et télécoms"
+     ],
+     "value": 0.087836,
+     "color": "#80B5DC"
+    },
+    {
+     "path": [
+      "Services",
+      "Finance, assurance, immobilier et services aux entreprises"
+     ],
+     "value": 0.047947,
+     "color": "#80B5DC"
+    },
+    {
+     "path": [
+      "Services",
+      "Adm. publique et sécurité"
+     ],
+     "value": 0.145409,
+     "color": "#80B5DC"
+    },
+    {
+     "path": [
+      "Services",
+      "Éducation"
+     ],
+     "value": 0,
+     "color": "#80B5DC"
+    },
+    {
+     "path": [
+      "Services",
+      "Santé"
+     ],
+     "value": 0,
+     "color": "#80B5DC"
+    },
+    {
+     "path": [
+      "Services",
+      "Arts, spectacles et loisirs"
+     ],
+     "value": 0.012883,
+     "color": "#80B5DC"
+    },
+    {
+     "path": [
+      "Services",
+      "Intermédiation financière"
+     ],
+     "value": 0,
+     "color": "#80B5DC",
+     "rawValue": -0.042725
+    }
+   ],
+   "empty": false
+  },
+  "p2-food_chart": {
+   "categories": [
+    "Afrique",
+    "Algérie"
+   ],
+   "series": [
+    {
+     "name": "Autres",
+     "values": [
+      null,
+      1065.26
+     ],
+     "color": "#D9D9D980"
+    },
+    {
+     "name": "Dattes",
+     "values": [
+      null,
+      128.67
+     ],
+     "color": "#B3C5CE"
+    },
+    {
+     "name": "Lait",
+     "values": [
+      null,
+      247.26
+     ],
+     "color": "#C0DAEE"
+    },
+    {
+     "name": "Sucre",
+     "values": [
+      null,
+      279.88
+     ],
+     "color": "#80B5DC"
+    },
+    {
+     "name": "Huile de soja",
+     "values": [
+      null,
+      407.79
+     ],
+     "color": "#4190CB"
+    },
+    {
+     "name": "Blé",
+     "values": [
+      null,
+      1267.12
+     ],
+     "color": "#112C3F"
+    },
+    {
+     "name": "",
+     "values": [
+      2556.0
+     ],
+     "color": "#C0DAEE"
+    }
+   ]
+  },
+  "p2-inbound_arrivals_chart": {
+   "categories": [
+    "Tunisie",
+    "France",
+    "Chine",
+    "Maroc",
+    "Espagne",
+    "Autres"
+   ],
+   "series": [
+    {
+     "values": [
+      0.36,
+      0.09,
+      0.02,
+      0.02,
+      0.02,
+      0.49
+     ]
+    }
+   ]
+  },
+  "p2-exp_ru_chart": {
+   "categories": [
+    "Matériaux BTP",
+    "Bois et ouvrages en bois",
+    "Produits végétaux",
+    "Textiles",
+    "Machines et équip.",
+    "Graines oléagineuses",
+    "Plastiques",
+    "Fruits, noix"
+   ],
+   "valNumFmt": "#,##0",
+   "valUnit": 1,
+   "labelNumFmt": "#,##0",
+   "series": [
+    {
+     "values": [
+      0.01,
+      0.02,
+      0.03,
+      0.07,
+      0.83,
+      0.89,
+      1.45,
+      4.37
+     ],
+     "name": "2024",
+     "labels": {
+      "points": {
+       "0": {
+        "numFmt": "#,##0.00"
+       },
+       "1": {
+        "numFmt": "#,##0.00"
+       },
+       "2": {
+        "numFmt": "#,##0.00"
+       },
+       "3": {
+        "numFmt": "#,##0.0"
+       },
+       "4": {
+        "numFmt": "#,##0.0"
+       },
+       "5": {
+        "numFmt": "#,##0.0"
+       },
+       "6": {
+        "numFmt": "#,##0.0"
+       },
+       "7": {
+        "numFmt": "#,##0"
+       }
+      }
+     }
+    }
+   ]
+  },
+  "p1-top_com_chart": {
+   "categories": [
+    "Fer",
+    "Diatomite",
+    "Bentonite",
+    "Kaolin",
+    "Barytine",
+    "Feldspath",
+    "Roche phosphatée",
+    "Gypse et anhydrite",
+    "Pétrole",
+    "Gaz naturel"
+   ],
+   "series": [
+    {
+     "name": "Share in %",
+     "values": [
+      0.000529,
+      0.001406,
+      0.002108,
+      0.002454,
+      0.005439,
+      0.005502,
+      0.008469,
+      0.011482,
+      0.013807,
+      0.024833
+     ]
+    }
+   ],
+   "valCeiling": 1,
+   "valHeadroom": 0.5,
+   "rankChars": 4,
+   "valNumFmt": "0%",
+   "valUnit": 0.01
+  },
+  "p2-rail_usage_chart": {
+   "categories": [
+    "Algérie"
+   ],
+   "series": [
+    {
+     "name": "fret",
+     "values": [
+      0.057292
+     ],
+     "color": "#112C3F",
+     "labels": {
+      "points": {
+       "0": {
+        "delete": true
+       }
+      }
+     }
+    },
+    {
+     "name": "mixte",
+     "values": [
+      0.942034
+     ],
+     "color": "#C0DAEE"
+    },
+    {
+     "name": "voyageurs",
+     "values": [
+      0.000674
+     ],
+     "color": "#80B5DC",
+     "labels": {
+      "points": {
+       "0": {
+        "delete": true
+       }
+      }
+     }
+    }
+   ]
+  },
+  "p2-rail_status_chart": {
+   "categories": [
+    "Algérie"
+   ],
+   "series": [
+    {
+     "name": "en service",
+     "values": [
+      0.99979
+     ],
+     "color": "#C0DAEE"
+    },
+    {
+     "name": "désaffectée",
+     "values": [
+      0.00021
+     ],
+     "color": "#112C3F",
+     "labels": {
+      "points": {
+       "0": {
+        "delete": true
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ "tables": {
+  "p3-pr_1_table": {
+   "name": "",
+   "values": [
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ]
+  },
+  "p3-pr_2_table": {
+   "name": "",
+   "values": [
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ]
+  }
+ }
+}

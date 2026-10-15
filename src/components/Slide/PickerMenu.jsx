@@ -112,7 +112,7 @@ const PickerMenu = forwardRef(({
   searchLabel,
   dialogLabel,
   groupsLabel,
-  footer,         // [{ label, onClick, disabled, note }] — действия внизу
+  footer,         // [{ label, onClick, disabled, note, title }] — действия внизу
   focusOwn,       // вернуть фокус на свой блок (для Tab)
   keepOpenOn = '.slide__slot',   // клик по таким элементам список не закрывает:
                                  // обёртка сама переоткроет его на новом месте
@@ -539,6 +539,7 @@ const PickerMenu = forwardRef(({
                 className="direction-menu__remove"
                 tabIndex={-1}
                 aria-disabled={action.disabled || undefined}
+                title={action.title}
                 onClick={() => { if (!action.disabled) finish(action.onClick); }}
               >
                 {action.label}

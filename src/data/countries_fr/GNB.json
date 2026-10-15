@@ -1,0 +1,2492 @@
+{
+ "_comment": "Контент страны на языке fr: перевод src/data/countries/GNB.json (scripts/import_gdp.py --translate). Рамки и скрытые блоки — из русского файла.",
+ "code": "GNB",
+ "text": {
+  "p1-TextBox 3588": [
+   [
+    "202",
+    "4",
+    " ",
+    "г."
+   ]
+  ],
+  "p1-TextBox 3671": [
+   [
+    "* Минпродукты - без топливно-энергетических товаров"
+   ]
+  ],
+  "p2-water_comment": [
+   [
+    {
+     "t": "Environ la moitié des pompes manuelles ne fonctionnent pas et 65 % des puits protégés sont contaminés : l'accès est donc souvent peu fiable.",
+     "sz": 12.0
+    }
+   ]
+  ],
+  "p2-food_comment": [
+   [
+    {
+     "t": "Environ 68 % des habitants ne peuvent pas se permettre une alimentation saine. Les revenus de nombreux ménages dépendent de la noix de cajou, si bien qu'une baisse de son prix réduit fortement le pouvoir d'achat.",
+     "sz": 12.0
+    }
+   ]
+  ],
+  "p1-el_losses": [
+   [
+    "0,0%"
+   ]
+  ],
+  "p1-el_rank": [
+   [
+    "42/54"
+   ]
+  ],
+  "p1-el_firms_rank": [
+   [
+    "25",
+    "/54"
+   ]
+  ],
+  "p1-el_losses_rank": [
+   [
+    "1/54"
+   ]
+  ],
+  "p1-el_losses_year": [
+   [
+    "0",
+    ""
+   ]
+  ],
+  "p2-ind_internet": [
+   [
+    "30%"
+   ]
+  ],
+  "p2-ind_mob": [
+   [
+    "115%"
+   ]
+  ],
+  "p2-broad_mob_conn": [
+   [
+    "86%"
+   ]
+  ],
+  "p2-social_users": [
+   [
+    "26%"
+   ]
+  ],
+  "p2-ind_internet_rank": [
+   [
+    "37/54"
+   ]
+  ],
+  "p2-ind_mob_rank": [
+   [
+    "18/54"
+   ]
+  ],
+  "p2-broad_mob_conn_rank": [
+   [
+    "34/54"
+   ]
+  ],
+  "p2-social_users_rank": [
+   [
+    "19",
+    "/54"
+   ]
+  ],
+  "p2-ind_internet_year": [
+   [
+    "202",
+    "4",
+    " ",
+    "г."
+   ]
+  ],
+  "p2-ind_mob_year": [
+   [
+    "2025 ",
+    "г."
+   ]
+  ],
+  "p2-broad_mob_conn_year": [
+   [
+    "2025 ",
+    "г."
+   ]
+  ],
+  "p2-social_users_year": [
+   [
+    "2025 ",
+    "г."
+   ]
+  ],
+  "p2-price_mob_internet_rank": [
+   [
+    "42",
+    "/54"
+   ]
+  ],
+  "p2-price_mob_internet": [
+   [
+    "2,7"
+   ]
+  ],
+  "p2-price_mob_internet_year": [
+   [
+    "2025 г."
+   ]
+  ],
+  "p2-made_rec_paym": [
+   [
+    "—"
+   ]
+  ],
+  "p2-made_rec_paym_year": [
+   [
+    ""
+   ]
+  ],
+  "p2-benchmark_made_rec_paym_value": [
+   [
+    "36%"
+   ]
+  ],
+  "p1-top_1_production_name": [
+   [
+    "Riz"
+   ]
+  ],
+  "p1-top_2_production_name": [
+   [
+    "Arachide"
+   ]
+  ],
+  "p1-top_3_production_name": [
+   [
+    "Noix de cajou"
+   ]
+  ],
+  "p1-top_4_production_name": [
+   [
+    "Racines amylacées"
+   ]
+  ],
+  "p1-agro_others": [
+   [
+    "Остальные"
+   ]
+  ],
+  "p2-airports_title": [
+   [
+    "Le pays compte ",
+    "1 ",
+    "grand aéroport commercial, international : "
+   ]
+  ],
+  "p2-airports_caption": [
+   [
+    ""
+   ]
+  ],
+  "p2-airport_1_card": [
+   [
+    "Bissau"
+   ],
+   [
+    "Statut : international*"
+   ],
+   [
+    "Capacité en sièges** ",
+    "– 117 000",
+    ""
+   ],
+   [
+    ""
+   ]
+  ],
+  "p2-airport_2_card": [
+   [
+    ""
+   ],
+   [
+    ""
+   ],
+   [
+    ""
+   ],
+   [
+    ""
+   ]
+  ],
+  "p2-airport_3_card": [
+   [
+    ""
+   ],
+   [
+    ""
+   ],
+   [
+    ""
+   ],
+   [
+    ""
+   ]
+  ],
+  "p2-ports_title": [
+   [
+    "Le pays compte ",
+    "2 ",
+    "ports en activité"
+   ]
+  ],
+  "p2-ports_caption": [
+   [
+    ""
+   ]
+  ],
+  "p2-port_1_card": [
+   [
+    "Bissau",
+    " (175 navires/an)"
+   ],
+   [
+    "Par voie maritime : importations ",
+    "100 %",
+    ", exportations ",
+    "100 %"
+   ],
+   [
+    "Основные проходящие отраслевые группы торговли",
+    ":"
+   ],
+   [
+    {
+     "t": "● ",
+     "sz": 10.67
+    },
+    {
+     "t": "Prod. végétaux ",
+     "sz": 9.33
+    },
+    {
+     "t": "● ",
+     "sz": 10.67
+    },
+    {
+     "t": "Aliments et boissons ",
+     "sz": 9.33
+    },
+    {
+     "t": "● ",
+     "sz": 10.67
+    },
+    {
+     "t": "Prod. minéraux ",
+     "sz": 9.33
+    }
+   ]
+  ],
+  "p2-port_2_card": [
+   [
+    "Buba",
+    " (n.d.)"
+   ],
+   [
+    "Projet de port en eau profonde pour exporter la bauxite et d'autres marchandises. La BAD finance les études préparatoires. Début des travaux non ",
+    {
+     "t": "confirmé",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://www.afdb.org/en/projects-and-operations/p-z1-dd0-020"
+    }
+   ],
+   [
+    ""
+   ],
+   [
+    ""
+   ]
+  ],
+  "p2-port_3_card": [
+   [
+    ""
+   ],
+   [
+    ""
+   ],
+   [
+    ""
+   ],
+   [
+    ""
+   ]
+  ],
+  "p2-school_enrollment_primary": [
+   [
+    "156 %"
+   ]
+  ],
+  "p2-primary_sub_saharan_africa": [
+   [
+    "96%"
+   ]
+  ],
+  "p2-school_enrollment_primary_year": [
+   [
+    "2018"
+   ]
+  ],
+  "p2-school_enrollment_secondary": [
+   [
+    "66 %"
+   ]
+  ],
+  "p2-secondary_sub_saharan_africa": [
+   [
+    "43%"
+   ]
+  ],
+  "p2-school_enrollment_secondary_year": [
+   [
+    "2018"
+   ]
+  ],
+  "p2-school_enrollment_tertiary": [
+   [
+    "4 %"
+   ]
+  ],
+  "p2-tertiary_sub_saharan_africa": [
+   [
+    "9,1%"
+   ]
+  ],
+  "p2-school_enrollment_tertiary_year": [
+   [
+    "2018"
+   ]
+  ],
+  "p2-tertiary_sub_saharan_africa_caption": [
+   [
+    "moyenne de l'Afrique subsaharienne en 2018"
+   ]
+  ],
+  "p2-gov_exp_on_edu_%_gdp": [
+   [
+    "2 % PIB"
+   ]
+  ],
+  "p2-gov_sub_saharan_africa": [
+   [
+    "3,6%"
+   ]
+  ],
+  "p2-gov_exp_on_edu_%_gdp_year": [
+   [
+    "2013"
+   ]
+  ],
+  "p2-gov_sub_saharan_africa_caption": [
+   [
+    "moyenne de l'Afrique subsaharienne en 2013"
+   ]
+  ],
+  "p2-h_spend_sh_gdp": [
+   [
+    "8,8%"
+   ]
+  ],
+  "p2-h_spend_sh_gdp_rank": [
+   [
+    "8/54"
+   ]
+  ],
+  "p2-h_spend_year": [
+   [
+    "2023 ",
+    "г."
+   ]
+  ],
+  "p2-fert_rate": [
+   [
+    "3,8"
+   ]
+  ],
+  "p2-fert_rate_rank": [
+   [
+    "31/54"
+   ]
+  ],
+  "p2-fert_rate_year": [
+   [
+    "202",
+    "4",
+    " ",
+    "г."
+   ]
+  ],
+  "p2-inf_mort": [
+   [
+    "42"
+   ]
+  ],
+  "p2-inf_mort_year": [
+   [
+    "202",
+    "4",
+    " ",
+    "г."
+   ]
+  ],
+  "p2-basic_sanit": [
+   [
+    "29%"
+   ]
+  ],
+  "p2-basic_sanit_rank": [
+   [
+    "40",
+    "/54"
+   ]
+  ],
+  "p2-basic_sanit_year": [
+   [
+    "2024",
+    ""
+   ]
+  ],
+  "p2-out_pocket_exp": [
+   [
+    "62%"
+   ]
+  ],
+  "p2-out_pocket_exp_rank": [
+   [
+    "6",
+    "/54"
+   ]
+  ],
+  "p2-out_pocket_exp_year": [
+   [
+    "2023 ",
+    "г."
+   ]
+  ],
+  "p2-beds_per_10000": [
+   [
+    "5"
+   ]
+  ],
+  "p2-beds_per_10000_year": [
+   [
+    "2023",
+    ""
+   ]
+  ],
+  "p3-pr_1_title": [
+   [
+    "Projet 1."
+   ]
+  ],
+  "p3-pr_2_title": [
+   [
+    "Projet 2."
+   ]
+  ],
+  "p3-pr_3_title": [
+   [
+    "Projet 3."
+   ]
+  ],
+  "p3-pr_4_title": [
+   [
+    "Projet 4."
+   ]
+  ],
+  "p3-pr_5_title": [
+   [
+    "Projet 5."
+   ]
+  ],
+  "p3-pr_6_title": [
+   [
+    "Projet 6."
+   ]
+  ],
+  "p2-pr_ru_list": [
+   [
+    {
+     "t": "Projets russes en Guinée-Bissau :",
+     "sz": 11.76
+    }
+   ],
+   [
+    {
+     "t": "RUSAL",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://ria.ru/20251122/egorov-2056768183.html",
+     "sz": 10.46
+    },
+    {
+     "t": " a lancé fin 2024 l'exploration de bauxite et la construction de routes dans la région de Boé, au sud-est de la Guinée-Bissau (réserves estimées à 55–90 Mt) ; en novembre 2025, les conditions d'exploitation étaient en négociation et, en juillet 2026, les autorités ont confirmé leur volonté d'offrir des conditions favorables aux entreprises russes, dont RUSAL.",
+     "u": false,
+     "b": false,
+     "color": "#000000",
+     "sz": 10.46
+    }
+   ],
+   [
+    {
+     "t": "RUSAL",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://ria.ru/20251122/rusal-2056767063.html",
+     "sz": 10.46
+    },
+    {
+     "t": " a réalisé des levés bathymétriques sur le site envisagé pour un port en eau profonde à Buba ; en novembre 2025, le projet de port et de voie ferrée vers les pays voisins en était encore au stade de la recherche d'investisseurs.",
+     "u": false,
+     "b": false,
+     "color": "#000000",
+     "sz": 10.46
+    }
+   ],
+   [
+    {
+     "t": "En février 2025, le ministère russe des Ressources naturelles et le ministère des Ressources naturelles de Guinée-Bissau ",
+     "u": false,
+     "b": false,
+     "color": "#000000",
+     "sz": 10.46
+    },
+    {
+     "t": "ont signé",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://www.mnr.gov.ru/press/news/gvineya_bisau_i_rossiya_mogut_zapustit_sovmestnye_geologicheskie_proekty/",
+     "sz": 10.46
+    },
+    {
+     "t": " un mémorandum de coopération en géologie et exploitation du sous-sol (exploration régionale, expertise des réserves, analyses de laboratoire) ; en novembre 2025, les parties négociaient la création d'un groupe de travail sur le sous-sol.",
+     "u": false,
+     "b": false,
+     "color": "#000000",
+     "sz": 10.46
+    }
+   ],
+   [
+    {
+     "t": "Dans le cadre de la Grande expédition africaine, Rosrybolovstvo ",
+     "u": false,
+     "b": false,
+     "color": "#000000",
+     "sz": 10.46
+    },
+    {
+     "t": "a mené",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://fish.gov.ru/news/2025/08/25/samym-perspektivnym-vidom-dlya-razvitiya-rossijskogo-promysla-v-rajone-gvinei-bisau-yavlyaetsya-stavrida-rezultaty-raboty-nauchno-issledovatelskogo-sudna-atlantniro-v-ramkah-bolshoj-afrik/",
+     "sz": 10.46
+    },
+    {
+     "t": " en 2025, à bord du navire de recherche Atlantniro, des relevés des ressources halieutiques dans la zone économique exclusive de la Guinée-Bissau avec l'institut INIPO ; le chinchard a été désigné comme l'espèce la plus prometteuse pour la pêche russe.",
+     "u": false,
+     "b": false,
+     "color": "#000000",
+     "sz": 10.46
+    }
+   ],
+   [
+    {
+     "t": "En vertu d'un accord intergouvernemental publié en mars 2024, la Russie ",
+     "u": false,
+     "b": false,
+     "color": "#000000",
+     "sz": 10.46
+    },
+    {
+     "t": "a réglé",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://ria.ru/20240319/gvineya-bisau-1934346151.html",
+     "sz": 10.46
+    },
+    {
+     "t": " la dette de la Guinée-Bissau de 26,6 M USD : les prêts de 25,1 M USD et 38 % de la dette locative ont été annulés, les 62 % restants (environ 1 M USD avec intérêts) étant remboursables selon un échéancier 2011–2016.",
+     "u": false,
+     "b": false,
+     "color": "#000000",
+     "sz": 10.46
+    }
+   ],
+   [
+    {
+     "t": "Depuis décembre 2024, dans le cadre du programme « RUSAL-2024 », RUSAL finance la formation de 70 étudiants de Guinée-Bissau aux mines, à la géologie et à l'ingénierie pétrolière et gazière dans des universités d'Iekaterinbourg et de Krasnoïarsk ; les fonds relèvent de l'accord minier de l'entreprise avec le ministère des Ressources naturelles du pays.",
+     "u": false,
+     "b": false,
+     "color": "#000000",
+     "sz": 10.46
+    }
+   ],
+   [
+    {
+     "t": "Le gouvernement russe accorde aux citoyens de Guinée-Bissau des bourses d'État pour étudier dans les universités russes ; en juillet 2023, à la demande du président Embaló, le quota a été porté à 75 places, soit plus du double en cinq ans.",
+     "u": false,
+     "b": false,
+     "color": "#000000",
+     "sz": 10.46
+    }
+   ]
+  ],
+  "p1-inv_pr_list": [
+   [
+    {
+     "t": "La Banque mondiale a alloué 35 M USD au développement du solaire et des réseaux électriques d'ici 2030 ; le Fonds vert pour le climat apporte 10,5 M USD et le programme ESMAP 2,65 M USD. Le projet comprend de grands parcs solaires et la modernisation du réseau dans tout le pays.",
+     "u": false,
+     "color": "#000000",
+     "sz": 8.27
+    }
+   ],
+   [
+    {
+     "t": "La Banque africaine de développement conduit le projet routier transfrontalier Boke-Quebo entre la Guinée et la Guinée-Bissau, d'un coût total de 50 millions d'unités de compte de la Banque. En 2026, le projet était toujours en cours, y compris le tronçon bissau-guinéen et les ponts du corridor.",
+     "u": false,
+     "color": "#000000",
+     "sz": 8.27
+    }
+   ],
+   [
+    {
+     "t": "Le projet régional OMVG a construit 1 677 km de lignes de 225 kV entre la Guinée, le Sénégal, la Gambie et la Guinée-Bissau pour environ 880 M EUR. Cette interconnexion a permis à la Guinée-Bissau de remplacer une production coûteuse au fioul par de l'hydroélectricité importée de Guinée.",
+     "u": false,
+     "color": "#000000",
+     "sz": 8.27
+    }
+   ],
+   [
+    {
+     "t": "En 2025, la Banque mondiale a achevé un projet de routes rurales de 15 M USD : la route Ingore-Ponte Caur et huit routes locales ont été réhabilitées. Le temps de trajet sur le tronçon principal est passé de 3,5 heures à 1 h 15.",
+     "u": false,
+     "color": "#000000",
+     "sz": 8.27
+    }
+   ]
+  ],
+  "p1-el_text": [
+   [
+    {
+     "t": "En Guinée-Bissau, l'approvisionnement électrique s'est rapidement ",
+     "sz": 11.37
+    },
+    {
+     "t": "amélioré",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://africa-energy-portal.org/aep/country/guinea-bissau",
+     "sz": 11.37
+    },
+    {
+     "t": " dans la capitale, où l'accès atteint 81 %, mais à l'échelle nationale seuls 40,5 % de la population ont l'électricité. La puissance installée est très faible – environ 24 MW – et l'essentiel de la production dépend de combustibles importés. Les autorités développent le solaire et l'hydroélectricité, surtout pour les zones rurales et isolées, et misent sur le projet hydroélectrique régional OMVG.",
+     "sz": 11.37
+    }
+   ]
+  ],
+  "p1-pol_text": [
+   [
+    {
+     "t": "Фактический лидер",
+     "sz": 10.67
+    }
+   ],
+   [
+    {
+     "t": "Président de la transition, gén. Horta N'Tam",
+     "sz": 10.67
+    }
+   ],
+   [
+    {
+     "t": "En fonction depuis le 27.11.2025 (1 an)",
+     "sz": 10.67
+    }
+   ],
+   [
+    {
+     "t": "Arrivé au pouvoir par un coup d'État militaire",
+     "sz": 10.67
+    }
+   ],
+   [],
+   [
+    {
+     "t": "Prochaines élections",
+     "sz": 10.67
+    }
+   ],
+   [
+    {
+     "t": "6 déc. 2026 – élections présidentielle et législatives",
+     "sz": 10.67
+    }
+   ],
+   [
+    {
+     "t": "",
+     "sz": 10.67
+    }
+   ]
+  ],
+  "p1-pol_territory": [
+   [
+    "83%"
+   ],
+   [
+    "территорий под эффективным контролем государства*"
+   ]
+  ],
+  "p1-import_total": [
+   [
+    "38"
+   ],
+   [
+    "31"
+   ],
+   [
+    "29"
+   ],
+   [
+    "29"
+   ],
+   [
+    "10"
+   ],
+   [
+    "9"
+   ],
+   [
+    "8"
+   ],
+   [
+    "3"
+   ],
+   [
+    "3"
+   ],
+   [
+    "5"
+   ]
+  ],
+  "p1-export_total": [
+   [
+    "168"
+   ],
+   [
+    "77"
+   ],
+   [
+    ""
+   ],
+   [
+    ""
+   ],
+   [
+    ""
+   ],
+   [
+    ""
+   ],
+   [
+    ""
+   ],
+   [
+    ""
+   ],
+   [
+    ""
+   ],
+   [
+    ""
+   ]
+  ],
+  "p2-roads_km_1": [
+   [
+    "8"
+   ]
+  ],
+  "p2-roads_km_2": [
+   [
+    "493"
+   ]
+  ],
+  "p2-roads_km_3": [
+   [
+    "386"
+   ]
+  ],
+  "p2-roads_km_4": [
+   [
+    "12"
+   ]
+  ],
+  "p1-pol_note": [
+   [
+    "*Территория, где государство ",
+    "сохраняет",
+    " верховную власть и способно подавить конкурирующие центры контроля"
+   ]
+  ],
+  "p1-debt_note": [
+   [
+    "Прим: Кредиты от международных организаций, как правило, низкорисковые и предоставляются по льготным ставкам"
+   ]
+  ],
+  "p1-investors_info": [
+   [
+    "Principaux investisseurs en 2024, part en %"
+   ]
+  ],
+  "p1-agro_info": [
+   [
+    "4 principales cultures, 2023",
+    ",",
+    " kt"
+   ]
+  ],
+  "p1-debt_source": [
+   [
+    "Source : FMI"
+   ]
+  ],
+  "p1-res_comment": [
+   [
+    "* Страна входит в Западноафриканский экономический и валютный союз. Резервы стран союза объединены и управляются единым ЦБ. Расчетные доли в общих резервах не публикуются, поэтому показатель приводится по союзу в целом"
+   ]
+  ],
+  "p1-res_star": [
+   [
+    "*"
+   ]
+  ],
+  "p2-tr_ru_source": [
+   [
+    "Source : ",
+    "UN Comtrade ",
+    "(",
+    "Guinée-Bissau)"
+   ]
+  ],
+  "p2-TextBox 48": [
+   [
+    "млн чел."
+   ]
+  ],
+  "p2-tour_dir_gdp": [
+   [
+    "0%"
+   ]
+  ],
+  "p2-TextBox 15": [
+   [
+    "3%"
+   ]
+  ],
+  "p2-TextBox 10": [
+   [
+    "202",
+    "5",
+    " ",
+    "г."
+   ]
+  ],
+  "p2-TextBox 16": [
+   [
+    "среднее по Африке "
+   ]
+  ],
+  "p2-tour_dir_empl": [
+   [
+    "0%"
+   ]
+  ],
+  "p2-TextBox 18": [
+   [
+    "2,1%"
+   ]
+  ],
+  "p2-TextBox 34": [
+   [
+    "202",
+    "5",
+    " ",
+    "г."
+   ]
+  ],
+  "p2-TextBox 38": [
+   [
+    "Прямой вклад туризма в занятость, % общей занятости"
+   ]
+  ],
+  "p2-TextBox 20": [
+   [
+    "среднее по Африке "
+   ]
+  ],
+  "p2-rail_km": [
+   [
+    ""
+   ],
+   [
+    ""
+   ]
+  ],
+  "p2-rail_km_rank": [
+   [
+    ""
+   ]
+  ],
+  "p2-TextBox 3630": [
+   [
+    ""
+   ]
+  ],
+  "p2-mode_IPS_ru": [
+   [
+    {
+     "t": "Non",
+     "sz": 10.67
+    }
+   ]
+  ],
+  "p2-status_id": [
+   [
+    {
+     "t": "Non",
+     "sz": 10.67
+    }
+   ],
+   [
+    ""
+   ]
+  ],
+  "p2-status_dpi": [
+   [
+    {
+     "t": "Prévu/pilote",
+     "sz": 10.67
+    }
+   ]
+  ],
+  "p2-status_dpi_year": [
+   [
+    "en 2024"
+   ]
+  ],
+  "p2-datacenters": [
+   [
+    "0"
+   ]
+  ],
+  "p2-mode_IPS_ru_year": [
+   [
+    "2026 г."
+   ]
+  ],
+  "p2-status_id_year": [
+   [
+    "en 2024"
+   ]
+  ],
+  "p2-median_speed_fixed_internet_ookla": [
+   [
+    "—"
+   ]
+  ],
+  "p2-average_speed_fixed_internet_ispreview_source": [
+   [
+    "*Источник",
+    ":",
+    " M-Lab"
+   ]
+  ],
+  "p1-fishing_processed_alt_guinea_bissau": [
+   [
+    "Рыбопереработывающей промышленность  ",
+    "отсутствует",
+    ". Переработка ограничивается традиционной сушкой и копчением. "
+   ],
+   [
+    "В стране также нет полноценного промышленного порта: рыбы, выловленная иностранными судами, обычно ",
+    "выгружается",
+    " и перерабатывается за рубежом. Стоимость такого вылова сопоставима с 20% ВВП страны."
+   ]
+  ],
+  "p2-edu_source": [
+   [
+    "Source : Banque mondiale"
+   ]
+  ],
+  "p1-gdp_str_year": [
+   [
+    "Structure du PIB (valeur ajoutée), 2022"
+   ]
+  ],
+  "p1-gdp_str_source": [
+   [
+    "Источник: Африканский банк развития"
+   ]
+  ],
+  "p1-gdp_ppp": [
+   [
+    "7,4"
+   ]
+  ],
+  "p1-gdp_n": [
+   [
+    "2,5"
+   ]
+  ],
+  "p1-pop": [
+   [
+    "2,2"
+   ]
+  ],
+  "p1-sur": [
+   [
+    "36,1"
+   ]
+  ],
+  "p1-gdp_pc_ppp": [
+   [
+    "3",
+    ",",
+    "3"
+   ]
+  ],
+  "p1-fert": [
+   [
+    "3,8"
+   ]
+  ],
+  "p1-res": [
+   [
+    "7,0"
+   ]
+  ],
+  "p1-tr_b": [
+   [
+    "-13%"
+   ]
+  ],
+  "p1-gdp_ppp_rank": [
+   [
+    "48",
+    "/54"
+   ]
+  ],
+  "p1-gdp_n_rank": [
+   [
+    "50/54"
+   ]
+  ],
+  "p1-pop_rank": [
+   [
+    "46/54"
+   ]
+  ],
+  "p1-fert_rank": [
+   [
+    "31/54"
+   ]
+  ],
+  "p1-sur_rank": [
+   [
+    "42/54"
+   ]
+  ],
+  "p1-gdp_pc_ppp_rank": [
+   [
+    "39/54"
+   ]
+  ],
+  "p1-sov_r": [
+   [
+    "aucune"
+   ]
+  ],
+  "p1-sov_sour": [
+   [
+    ""
+   ]
+  ],
+  "p1-res_year": [
+   [
+    "2025",
+    ""
+   ]
+  ],
+  "p1-tr_b_year": [
+   [
+    "202",
+    "5",
+    " ",
+    "г."
+   ]
+  ],
+  "p1-sources_explanation": [
+   [
+    "X/54 – ",
+    "рейтинг среди стран Африки (без Западной Сахары)"
+   ]
+  ],
+  "p1-el_access": [
+   [
+    "44%"
+   ]
+  ],
+  "p1-el_firms": [
+   [
+    "72%"
+   ]
+  ],
+  "p1-el_firms_year": [
+   [
+    "202",
+    "5",
+    "",
+    ""
+   ]
+  ],
+  "p2-TextBox 3598": [
+   [
+    ""
+   ]
+  ],
+  "p2-TextBox 3626": [
+   [
+    ""
+   ]
+  ],
+  "p1-generation_title": [
+   [
+    "Principale source d'énergie – produits pétroliers"
+   ]
+  ],
+  "p1-gdp_note": [
+   [
+    {
+     "t": "Croissance annuelle moyenne de 5,3 % sur 2021–2025.",
+     "sz": 12.0
+    }
+   ],
+   [
+    {
+     "t": "En 2025, la croissance ",
+     "sz": 12.0
+    },
+    {
+     "t": "s'est accélérée",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://www.afdb.org/en/countries/west-africa/guinea-bissau/guinea-bissau-economic-outlook",
+     "sz": 12.0
+    },
+    {
+     "t": ", passant de 4,1 % à 5,0 %, grâce au secteur primaire, à l'industrie manufacturière et au commerce.",
+     "sz": 12.0
+    }
+   ],
+   [
+    {
+     "t": "La BAD prévoit 4,9 % en 2026 et 5,1 % en 2027, grâce à l'agriculture, à l'industrie, à l'investissement public, aux exportations et à la consommation finale.",
+     "sz": 12.0
+    }
+   ]
+  ],
+  "p1-debt_caption": [
+   [
+    "Dette extérieure en 2024 – 60 % du PIB"
+   ],
+   [
+    "Risque de surendettement – ",
+    "élevé"
+   ]
+  ],
+  "p1-import_info": [
+   [
+    "Importations, 2018"
+   ]
+  ],
+  "p1-export_title": [
+   [
+    "Exportations, 2018"
+   ]
+  ],
+  "p1-import_subtitle": [
+   [
+    {
+     "t": "Principal groupe d'importation – produits végétaux",
+     "sz": 13.33
+    }
+   ]
+  ],
+  "p1-TextBox 3613": [
+   [
+    {
+     "t": "Principal groupe d'exportation – fruits, noix",
+     "sz": 13.33
+    }
+   ]
+  ],
+  "p1-investors_title": [
+   [
+    "Principaux investisseurs – Sénégal et Turquie"
+   ]
+  ],
+  "p2-tourism_alt_title_guinea_bissau": [
+   [
+    "Туризм"
+   ]
+  ],
+  "p2-tourism_alt_info_guinea_bissau": [
+   [
+    "Туризм ",
+    "находится",
+    " на начальной стадии. В 2024 г. Минтуризма сообщало о планах создать систему статистики для подсчета числа туристов"
+   ],
+   [
+    "Число иностранных туристов ",
+    "выросло",
+    " с 8 тыс. чел. в 2001 г. до 52 тыс. в 2019 г. "
+   ],
+   [
+    "Туризм – ",
+    "преимущественно",
+    " внутренний и региональный. Среди европейцев выделяются Португалия и Франция"
+   ],
+   [
+    "На столицу ",
+    "приходится",
+    " 46% средств размещения страны, что связано в т.ч. с деловым туризмом."
+   ],
+   [
+    "На архипелаг Бижагош (пляжный отдых и экотуризм) приходится 26% средств размещения. В 2025 г. территории архипелага включены в список ЮНЕСКО. "
+   ],
+   [
+    "На архипелаге сохраняются риски безопасности: острова ",
+    "являются",
+    " важным перевалочным пунктом международного наркотрафика"
+   ]
+  ],
+  "p2-tour_dir_gdp_alt_guinea_bissau": [
+   [
+    "<1,5",
+    "%"
+   ]
+  ],
+  "p2-TextBox 3782": [
+   [
+    "Прямой вклад туризма в ВВП, % ВВП"
+   ]
+  ],
+  "p2-TextBox 3784": [
+   [
+    "4,3%"
+   ]
+  ],
+  "p2-TextBox 3786": [
+   [
+    "среднее по Африке "
+   ]
+  ],
+  "p2-TextBox 3788": [
+   [
+    "20",
+    "19",
+    " ",
+    "г."
+   ]
+  ],
+  "p2-tour_dir_empl_alt_guinea_bissau": [
+   [
+    "0,5%"
+   ]
+  ],
+  "p2-TextBox 3793": [
+   [
+    "Прямой вклад туризма в занятость, % общей занятости"
+   ]
+  ],
+  "p2-TextBox 3795": [
+   [
+    "2018 ",
+    "г."
+   ]
+  ],
+  "p2-TextBox 3797": [
+   [
+    "2,1%"
+   ]
+  ],
+  "p2-TextBox 3799": [
+   [
+    "среднее по Африке "
+   ]
+  ],
+  "p2-rails_alt_guinea_bissau_text": [
+   [
+    "В Гвинее-Бисау нет",
+    " ",
+    "действующих железных дорог. Самый проработанный проект ",
+    "связан",
+    " с освоением бокситов Боэ и их вывозом через глубоководный порт Буба по железной дороге."
+   ],
+   [
+    "Ранее ангольская Bauxite-Angola ",
+    "владела",
+    " лицензией на месторождение Боэ и оценивала проектные инвестиции в 500 млн долл. США. (рудник мощностью 3 млн тонн в год, глубоководный порт Буба, ж/д и авто связь между рудником и портом). Тем, не менее, в 2022 г. из-за отсутсвия прогресса в проекте лицензия была ",
+    "аннулирована",
+    ". К 2024–2025 гг. права на геологоразведку в разных районах Боэ ",
+    "получили",
+    " РУСАЛ и China Aluminium Corporation (CAC)"
+   ],
+   [
+    "В 2026 г. власти ",
+    "одобрили",
+    " контракт с РУСАЛ на освоение бокситов Боэ и строительство горнодобывающей инфраструктуры.",
+    " ",
+    "Компания до этого ",
+    "выражала",
+    " интерес к строительству ж/д, но контракт на финансирование пока не подтвержден. ",
+    "CAC ",
+    "остается на стадии геологоразведки. "
+   ]
+  ],
+  "p2-rails_alt_guinea_bissau_title": [
+   [
+    "Железные дороги"
+   ]
+  ],
+  "p2-metrics_18_alt_name": [
+   [
+    "Место в индексе цифровых финуслуг"
+   ]
+  ],
+  "p2-gsma_dig_cons_rank": [
+   [
+    "30/54"
+   ]
+  ],
+  "p2-metrics_18_alt_year": [
+   [
+    "2025 г."
+   ]
+  ],
+  "p2-metrics_18_alt_comment": [
+   [
+    "Входит в рейтинг Digital Africa Index от ",
+    "GSMA"
+   ]
+  ],
+  "p2-average_speed_fixed_internet_ispreview": [
+   [
+    "6"
+   ]
+  ],
+  "p2-TextBox 3484": [
+   [
+    "Средняя скорость загрузки по ШПД, Мбит/с*"
+   ]
+  ],
+  "p2-TextBox 3485": [
+   [
+    "2024",
+    " г."
+   ]
+  ],
+  "p2-average_speed_fixed_internet_ispreview_rankaverage_speed_fixed_internet_ispreview_rank": [
+   [
+    "8/54"
+   ]
+  ],
+  "p1-poll_fuels_hh": [
+   [
+    "99%"
+   ]
+  ],
+  "p1-poll_fuels_hh_year": [
+   [
+    "Готовят на загрязняющем топливе*, ",
+    "% домохозяйств"
+   ]
+  ],
+  "p1-poll_fuels_hh_rank": [
+   [
+    "3",
+    "/54"
+   ]
+  ],
+  "p1-poll_fuels_hh_year#2": [
+   [
+    "2023 ",
+    "г."
+   ]
+  ],
+  "p1-poll_fuels_hh_comment": [
+   [
+    "*дрова, уголь, навоз, раст. отходы, керосин"
+   ]
+  ],
+  "p1-fishing_catch_info": [
+   [
+    "Вылов",
+    ", ",
+    "тыс. тонн",
+    ", 2024",
+    " г."
+   ]
+  ],
+  "p1-fishing_catch_chart_source": [
+   [
+    "Источник: ",
+    "FAO ",
+    "FishStat"
+   ]
+  ],
+  "p1-fishing_title": [
+   [
+    "Рыболовство"
+   ]
+  ],
+  "p1-fishing_processed_info": [
+   [
+    "Переработанная продукция",
+    " ",
+    "тыс. тонн",
+    ", 2024",
+    " г."
+   ]
+  ],
+  "p2-water_caption": [
+   [
+    "Доступ к улучшенным источникам воды (менее 30 мин. на поход туда-обратно), доля населения, 2024 г."
+   ]
+  ],
+  "p2-water_title": [
+   [
+    "Accès à l'eau – faible"
+   ]
+  ],
+  "p2-imp_ru_title": [
+   [
+    "Exportations russes, milliers USD, 2021 "
+   ]
+  ],
+  "p2-isExportTitle": [
+   [
+    "Les importations n'ont pas dépassé 200 000 USD"
+   ]
+  ],
+  "p2-exp_ru_title_alt": [
+   [
+    "Importations russes, milliers USD, 2014–2021 "
+   ]
+  ],
+  "p2-food_africa_total": [
+   [
+    "2556 ккал "
+   ]
+  ],
+  "p2-food_country_total": [
+   [
+    "2 560 kcal "
+   ]
+  ],
+  "p2-food_title": [
+   [
+    {
+     "t": "Culture principale – riz",
+     "sz": 12.83
+    }
+   ]
+  ],
+  "p2-food_info": [
+   [
+    "Источники пищевой энергии, "
+   ],
+   [
+    "ккал на душу населения в день, 2023 г."
+   ]
+  ],
+  "p1-title": [
+   [
+    {
+     "t": "GUINÉE-BISSAU : ",
+     "sz": 28.5
+    },
+    {
+     "t": "ÉCONOMIE AGRICOLE MONO-EXPORTATRICE TRIBUTAIRE DU CAJOU",
+     "sz": 28.5
+    }
+   ]
+  ],
+  "p1-description": [
+   [
+    {
+     "t": "Le cajou représente plus de 80 % des exportations de la Guinée-Bissau et constitue la principale source de revenus monétaires des ménages ruraux. Cette concentration rend l'économie dépendante de la récolte, des cours mondiaux et de la demande de quelques marchés extérieurs. La transformation locale des noix reste limitée, tandis que la dette publique élevée, l'instabilité politique et la faiblesse des infrastructures freinent l'émergence de nouvelles filières d'exportation.",
+     "sz": 14.0
+    }
+   ]
+  ],
+  "p1-top_com_1_rank": [
+   [
+    ""
+   ]
+  ],
+  "p1-top_com_2_rank": [
+   [
+    ""
+   ]
+  ],
+  "p1-top_com_3_rank": [
+   [
+    ""
+   ]
+  ],
+  "p1-top_com_4_rank": [
+   [
+    ""
+   ]
+  ],
+  "p1-top_com_5_rank": [
+   [
+    ""
+   ]
+  ],
+  "p1-top_com_6_rank": [
+   [
+    ""
+   ]
+  ],
+  "p1-top_com_7_rank": [
+   [
+    ""
+   ]
+  ],
+  "p1-top_com_8_rank": [
+   [
+    ""
+   ]
+  ],
+  "p1-top_com_9_rank": [
+   [
+    ""
+   ]
+  ],
+  "p1-top_com_10_rank": [
+   [
+    ""
+   ]
+  ]
+ },
+ "charts": {
+  "p1-agro_chart": {
+   "categories": [
+    "Ressources",
+    "Utilisations",
+    "Ressources",
+    "Utilisations",
+    "Ressources",
+    "Utilisations",
+    "Ressources",
+    "Utilisations",
+    "Ressources",
+    "Utilisations"
+   ],
+   "labelNumFmt": "0",
+   "series": [
+    {
+     "values": [
+      null,
+      287.57,
+      null,
+      87.23,
+      null,
+      51.55,
+      null,
+      7.4,
+      null,
+      14.08
+     ],
+     "labels": {
+      "points": {
+       "7": {
+        "delete": true
+       },
+       "9": {
+        "delete": true
+       }
+      }
+     },
+     "name": "Consommation, etc.",
+     "color": "#112C3F"
+    },
+    {
+     "values": [
+      null,
+      185.36,
+      null,
+      null,
+      null,
+      null,
+      null,
+      136.5,
+      null,
+      212.5
+     ],
+     "name": "Transformation ",
+     "color": "#4190CB"
+    },
+    {
+     "values": [
+      null,
+      0.35,
+      null,
+      null,
+      null,
+      63.02,
+      null,
+      null,
+      null,
+      null
+     ],
+     "labels": {
+      "points": {
+       "1": {
+        "delete": true
+       }
+      }
+     },
+     "name": "Exportations",
+     "color": "#C0DAEE"
+    },
+    {
+     "values": [
+      467.01,
+      null,
+      87.23,
+      null,
+      114.56,
+      null,
+      143.82,
+      null,
+      226.4,
+      null
+     ],
+     "name": "Production",
+     "color": "#808080"
+    },
+    {
+     "values": [
+      null,
+      0.01,
+      null,
+      null,
+      null,
+      null,
+      0.08,
+      null,
+      null,
+      null
+     ],
+     "labels": {
+      "points": {
+       "1": {
+        "delete": true
+       },
+       "6": {
+        "delete": true
+       }
+      }
+     },
+     "name": "Variation des stocks",
+     "color": "#BFBFBF"
+    },
+    {
+     "values": [
+      6.28,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      0.18,
+      null
+     ],
+     "labels": {
+      "points": {
+       "0": {
+        "delete": true
+       },
+       "8": {
+        "delete": true
+       }
+      }
+     },
+     "name": "Importations",
+     "color": "#D9D9D9"
+    }
+   ],
+   "valUnit": 100,
+   "valMax": 500
+  },
+  "p1-debt_treemap": {
+   "nodes": [
+    {
+     "path": [
+      "Créanciers multilatéraux",
+      "Créanciers multilatéraux"
+     ],
+     "value": 0.31452707479762515,
+     "color": "#80B5DC"
+    },
+    {
+     "path": [
+      "Obligations",
+      "Obligations"
+     ],
+     "value": 0.22533357692476422,
+     "color": "#C0DAEE"
+    },
+    {
+     "path": [
+      "Créanciers\nbilatéraux",
+      "Angola"
+     ],
+     "value": 0.02,
+     "color": "#112C3F"
+    },
+    {
+     "path": [
+      "Créanciers\nbilatéraux",
+      "Koweït"
+     ],
+     "value": 0.01254865705915913,
+     "color": "#112C3F"
+    },
+    {
+     "path": [
+      "Créanciers\nbilatéraux",
+      "Autres"
+     ],
+     "value": 0.02372563313755011,
+     "color": "#112C3F"
+    }
+   ],
+   "empty": false
+  },
+  "p1-import_chart": {
+   "categories": [
+    "Autres",
+    "Textiles",
+    "Matériaux BTP",
+    "Métaux",
+    "Produits minéraux*",
+    "Produits chimiques",
+    "Produits pétroliers, gaz",
+    "Machines et équip.",
+    "Céréales",
+    "Produits végétaux"
+   ],
+   "series": [
+    {
+     "name": "Inde",
+     "values": [
+      0.0017,
+      0.0041,
+      0.0371,
+      0.0434,
+      0.0006,
+      0.073593,
+      0.0007,
+      0.008502,
+      0.1704,
+      0.012001
+     ],
+     "color": "#173A54"
+    },
+    {
+     "name": "Chine",
+     "values": [
+      0.1248,
+      0.1497,
+      0.2197,
+      0.0701,
+      0.0044,
+      0.064194,
+      0.0045,
+      0.090218,
+      0.1072,
+      0.005801
+     ],
+     "color": "#4190CB"
+    },
+    {
+     "name": "Portugal",
+     "values": [
+      0.4276,
+      0.4802,
+      0.5387,
+      0.2675,
+      0.7564,
+      0.230477,
+      0.8283,
+      0.204841,
+      0.0072,
+      0.432843
+     ],
+     "color": "#80B5DC"
+    },
+    {
+     "name": "Singapour",
+     "values": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0002,
+      0.0001,
+      0.002701,
+      0.0,
+      0.0049
+     ],
+     "color": "#C0DAEE"
+    },
+    {
+     "name": "Sénégal",
+     "values": [
+      0.1396,
+      0.1736,
+      0.0382,
+      0.2434,
+      0.2338,
+      0.153985,
+      0.1554,
+      0.379776,
+      0.0586,
+      0.10491
+     ],
+     "color": "#C0DAEECC"
+    },
+    {
+     "name": "Autres",
+     "values": [
+      0.3063,
+      0.1924,
+      0.1663,
+      0.3756,
+      0.0048,
+      0.477552,
+      0.011,
+      0.313963,
+      0.6566,
+      0.439544
+     ],
+     "color": "#D9D9D9B8"
+    }
+   ]
+  },
+  "p1-export_chart": {
+   "categories": [
+    "Bois",
+    "Fruits, noix"
+   ],
+   "series": [
+    {
+     "name": "Inde",
+     "values": [
+      0.10419,
+      0.5966
+     ],
+     "color": "#173A54"
+    },
+    {
+     "name": "Chine",
+     "values": [
+      0.893811,
+      0.0149
+     ],
+     "color": "#4190CB"
+    },
+    {
+     "name": "Portugal",
+     "values": [
+      0.0,
+      0.0
+     ],
+     "color": "#80B5DC"
+    },
+    {
+     "name": "Singapour",
+     "values": [
+      0.0,
+      0.2604
+     ],
+     "color": "#C0DAEE"
+    },
+    {
+     "name": "Autres",
+     "values": [
+      0.002,
+      0.1281
+     ],
+     "color": "#D9D9D9B8"
+    }
+   ]
+  },
+  "p1-investors_chart": {
+   "categories": [
+    "Sénégal",
+    "Turquie",
+    "Luxembourg",
+    "Togo",
+    "Mali",
+    "Autres pays"
+   ],
+   "series": [
+    {
+     "values": [
+      0.22685,
+      0.12939,
+      0.09524,
+      0.08016,
+      0.06362,
+      0.40474
+     ]
+    }
+   ]
+  },
+  "p2-water_chart": {
+   "categories": [
+    "Guinée-Bissau",
+    "Afrique\nsubsah.",
+    "Monde"
+   ],
+   "series": [
+    {
+     "values": [
+      0.618077,
+      0.675358,
+      0.914529
+     ],
+     "points": {
+      "0": "#4190CB",
+      "1": "#4190CB99",
+      "2": "#4190CB99"
+     }
+    }
+   ]
+  },
+  "p2-pop_chart": {
+   "categories": [
+    "2000",
+    "2025",
+    "2050"
+   ],
+   "labelNumFmt": "#,##0,",
+   "series": [
+    {
+     "name": "Moins de 15 ans",
+     "values": [
+      551.32,
+      862.13,
+      1000.75
+     ],
+     "labels": {
+      "points": {
+       "0": {
+        "numFmt": "#,##0.0,"
+       },
+       "1": {
+        "numFmt": "#,##0.0,"
+       },
+       "2": {
+        "numFmt": "#,##0,"
+       }
+      }
+     }
+    },
+    {
+     "name": "15–59 ans",
+     "values": [
+      619.19,
+      1275.18,
+      2134.6
+     ],
+     "labels": {
+      "points": {
+       "0": {
+        "numFmt": "#,##0.0,"
+       },
+       "1": {
+        "numFmt": "#,##0,"
+       },
+       "2": {
+        "numFmt": "#,##0,"
+       }
+      }
+     }
+    },
+    {
+     "name": "60 ans et plus",
+     "values": [
+      64.24,
+      112.2,
+      303.26
+     ],
+     "labels": {
+      "points": {
+       "0": {
+        "numFmt": "#,##0.0,"
+       },
+       "1": {
+        "numFmt": "#,##0.0,"
+       },
+       "2": {
+        "numFmt": "#,##0.0,"
+       }
+      }
+     }
+    },
+    {
+     "name": "Âge médian, ans (axe de droite)",
+     "values": [
+      16.31,
+      19.38,
+      25.74
+     ]
+    }
+   ],
+   "valUnit": 1000
+  },
+  "p1-generation_chart": {
+   "categories": [
+    "Guinée-Bissau"
+   ],
+   "series": [
+    {
+     "name": "Produits pétroliers et autres combustibles fossiles",
+     "values": [
+      1.0
+     ],
+     "color": "#0C1D2A"
+    }
+   ]
+  },
+  "p2-roads_chart": {
+   "categories": [
+    "Autres routes",
+    "Routes régionales",
+    "Routes nationales",
+    "Grands axes"
+   ],
+   "series": [
+    {
+     "values": [
+      0.05737704918032787,
+      0.3203104786545925,
+      0.938374214473951,
+      1.0
+     ],
+     "labels": {
+      "points": {
+       "0": {
+        "delete": true
+       }
+      }
+     }
+    },
+    {
+     "values": [
+      0.9426229508196722,
+      0.6796895213454075,
+      0.061625785526049026,
+      0.0
+     ]
+    }
+   ]
+  },
+  "p1-gdp_chart": {
+   "categories": [
+    "2021",
+    "2022",
+    "2023",
+    "2024",
+    "2025",
+    "2026",
+    "2027",
+    "2028",
+    "2029",
+    "2030",
+    "2031"
+   ],
+   "series": [
+    {
+     "name": "Guinée-Bissau,\nBAD, mai 2026",
+     "values": [
+      null,
+      null,
+      null,
+      null,
+      5.8,
+      4.85,
+      5.1311,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "name": "Guinée-Bissau,\nFMI, oct. 2026",
+     "values": [
+      6.2,
+      4.6,
+      5.2,
+      4.8,
+      5.8,
+      4.7,
+      4.9,
+      4.5,
+      4.5,
+      4.2,
+      4.2
+     ]
+    },
+    {
+     "name": "Afrique,\nFMI, oct. 2026",
+     "values": [
+      4.1,
+      4.5,
+      3.4,
+      3.5,
+      4.5,
+      4.6,
+      4.5,
+      4.5,
+      4.7,
+      4.6,
+      4.6
+     ]
+    }
+   ],
+   "valUnit": 1
+  },
+  "p1-gdp_structure_treemap": {
+   "nodes": [
+    {
+     "path": [
+      "Agriculture"
+     ],
+     "value": 0.409012,
+     "color": "#173A54"
+    },
+    {
+     "path": [
+      "Extraction"
+     ],
+     "value": 0.003891,
+     "color": "#112C3F"
+    },
+    {
+     "path": [
+      "Industrie"
+     ],
+     "value": 0.094971,
+     "color": "#4190CB"
+    },
+    {
+     "path": [
+      "Énergie, eau"
+     ],
+     "value": 0.017738,
+     "color": "#26587E"
+    },
+    {
+     "path": [
+      "Construction"
+     ],
+     "value": 0.028023,
+     "color": "#326F9F"
+    },
+    {
+     "path": [
+      "Services",
+      "Commerce, hôtels et restaurants"
+     ],
+     "value": 0.135561,
+     "color": "#80B5DC"
+    },
+    {
+     "path": [
+      "Services",
+      "Transports, stockage et télécoms"
+     ],
+     "value": 0.094527,
+     "color": "#80B5DC"
+    },
+    {
+     "path": [
+      "Services",
+      "Finance, assurance, immobilier et services aux entreprises"
+     ],
+     "value": 0.085062,
+     "color": "#80B5DC"
+    },
+    {
+     "path": [
+      "Services",
+      "Adm. publique et sécurité"
+     ],
+     "value": 0.08431,
+     "color": "#80B5DC"
+    },
+    {
+     "path": [
+      "Services",
+      "Éducation"
+     ],
+     "value": 0.0267,
+     "color": "#80B5DC"
+    },
+    {
+     "path": [
+      "Services",
+      "Santé"
+     ],
+     "value": 0.014385,
+     "color": "#80B5DC"
+    },
+    {
+     "path": [
+      "Services",
+      "Arts, spectacles et loisirs"
+     ],
+     "value": 0.005821,
+     "color": "#80B5DC"
+    },
+    {
+     "path": [
+      "Services",
+      "Intermédiation financière"
+     ],
+     "value": 0,
+     "color": "#80B5DC"
+    }
+   ],
+   "empty": false
+  },
+  "p2-food_chart": {
+   "categories": [
+    "Afrique",
+    "Guinée-Bissau"
+   ],
+   "series": [
+    {
+     "name": "Autres",
+     "values": [
+      null,
+      791.52
+     ],
+     "color": "#D9D9D980"
+    },
+    {
+     "name": "Blé",
+     "values": [
+      null,
+      79.42
+     ],
+     "color": "#B3C5CE"
+    },
+    {
+     "name": "Noix",
+     "values": [
+      null,
+      80.99
+     ],
+     "color": "#C0DAEE"
+    },
+    {
+     "name": "Manioc",
+     "values": [
+      null,
+      82.19
+     ],
+     "color": "#80B5DC"
+    },
+    {
+     "name": "Huile d'arachide",
+     "values": [
+      null,
+      391.12
+     ],
+     "color": "#4190CB"
+    },
+    {
+     "name": "Riz",
+     "values": [
+      null,
+      1134.4
+     ],
+     "color": "#112C3F"
+    },
+    {
+     "name": "",
+     "values": [
+      2556.0
+     ],
+     "color": "#C0DAEE"
+    }
+   ]
+  },
+  "p2-imp_ru_chart": {
+   "categories": [
+    "Instr. de navigation, boussoles",
+    "Fils et câbles",
+    "Sang, sérums et vaccins"
+   ],
+   "valNumFmt": "#,##0",
+   "valUnit": 20,
+   "labelNumFmt": "#,##0",
+   "series": [
+    {
+     "values": [
+      6.05,
+      50.62,
+      84.39
+     ],
+     "name": "2021",
+     "labels": {
+      "points": {
+       "0": {
+        "numFmt": "#,##0"
+       },
+       "1": {
+        "numFmt": "#,##0"
+       },
+       "2": {
+        "numFmt": "#,##0"
+       }
+      }
+     }
+    }
+   ]
+  },
+  "p2-rail_usage_chart": null,
+  "p2-rail_status_chart": null,
+  "p1-fishing_catch_chart": {
+   "categories": [
+    "Autres",
+    "Poissons non spécifiés",
+    "Grondeurs et gaterins",
+    "Chinchards, carangues, sérioles",
+    "Hareng, sardine, anchois"
+   ],
+   "series": [
+    {
+     "values": [
+      4.375,
+      2.83,
+      3.89,
+      4.015,
+      39.0
+     ],
+     "name": "#REF!",
+     "color": "#4190CB",
+     "format": "0",
+     "labels": {
+      "points": {
+       "0": {
+        "numFmt": "0.0"
+       },
+       "1": {
+        "numFmt": "0.0"
+       },
+       "2": {
+        "numFmt": "0.0"
+       },
+       "3": {
+        "numFmt": "0.0"
+       }
+      }
+     }
+    }
+   ],
+   "valUnit": 20,
+   "labelNumFmt": "0",
+   "valNumFmt": "0"
+  },
+  "p1-fishing_processed_chart": null,
+  "p2-exp_ru_chart_alt": {
+   "categories": [
+    "2014",
+    "2015",
+    "2016",
+    "2017",
+    "2018",
+    "2019",
+    "2020",
+    "2021"
+   ],
+   "valNumFmt": "#,##0",
+   "series": [
+    {
+     "values": [
+      104.36,
+      0.0,
+      0.21,
+      0.45,
+      0.02,
+      85.39,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "valUnit": 25.0
+  }
+ },
+ "tables": {
+  "p3-pr_1_table": {
+   "name": "",
+   "values": [
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ]
+  },
+  "p3-pr_2_table": {
+   "name": "",
+   "values": [
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ]
+  }
+ }
+}

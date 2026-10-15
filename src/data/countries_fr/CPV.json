@@ -1,0 +1,2496 @@
+{
+ "_comment": "Контент страны на языке fr: перевод src/data/countries/CPV.json (scripts/import_gdp.py --translate). Рамки и скрытые блоки — из русского файла.",
+ "code": "CPV",
+ "text": {
+  "p1-TextBox 3588": [
+   [
+    "202",
+    "4",
+    " ",
+    "г."
+   ]
+  ],
+  "p1-TextBox 3671": [
+   [
+    "* Минпродукты - без топливно-энергетических товаров"
+   ]
+  ],
+  "p2-water_comment": [
+   [
+    {
+     "t": "Environ 38 % de l'eau produite est perdue avant facturation, ce qui est particulièrement critique pour un pays tributaire d'un dessalement coûteux.",
+     "sz": 12.0
+    }
+   ]
+  ],
+  "p2-food_comment": [
+   [
+    {
+     "t": "La récolte de maïs de 2025 est estimée à seulement 1 100 t, près de 40 % sous la moyenne. Environ 37 800 personnes étaient en insécurité alimentaire aiguë.",
+     "sz": 12.0
+    }
+   ]
+  ],
+  "p1-el_losses": [
+   [
+    "23%"
+   ]
+  ],
+  "p1-el_rank": [
+   [
+    "7/54"
+   ]
+  ],
+  "p1-el_firms_rank": [
+   [
+    "8",
+    "/54"
+   ]
+  ],
+  "p1-el_losses_rank": [
+   [
+    "45/54"
+   ]
+  ],
+  "p1-el_losses_year": [
+   [
+    "2024",
+    ""
+   ]
+  ],
+  "p2-ind_internet": [
+   [
+    "75%"
+   ]
+  ],
+  "p2-ind_mob": [
+   [
+    "114%"
+   ]
+  ],
+  "p2-broad_mob_conn": [
+   [
+    "94%"
+   ]
+  ],
+  "p2-social_users": [
+   [
+    "50%"
+   ]
+  ],
+  "p2-ind_internet_rank": [
+   [
+    "7/54"
+   ]
+  ],
+  "p2-ind_mob_rank": [
+   [
+    "19/54"
+   ]
+  ],
+  "p2-broad_mob_conn_rank": [
+   [
+    "13/54"
+   ]
+  ],
+  "p2-social_users_rank": [
+   [
+    "8",
+    "/54"
+   ]
+  ],
+  "p2-ind_internet_year": [
+   [
+    "202",
+    "4",
+    " ",
+    "г."
+   ]
+  ],
+  "p2-ind_mob_year": [
+   [
+    "2025 ",
+    "г."
+   ]
+  ],
+  "p2-broad_mob_conn_year": [
+   [
+    "2025 ",
+    "г."
+   ]
+  ],
+  "p2-social_users_year": [
+   [
+    "2025 ",
+    "г."
+   ]
+  ],
+  "p2-price_mob_internet_rank": [
+   [
+    "43",
+    "/54"
+   ]
+  ],
+  "p2-price_mob_internet": [
+   [
+    "3,2"
+   ]
+  ],
+  "p2-price_mob_internet_year": [
+   [
+    "2025 г."
+   ]
+  ],
+  "p2-made_rec_paym": [
+   [
+    "—"
+   ]
+  ],
+  "p2-made_rec_paym_year": [
+   [
+    ""
+   ]
+  ],
+  "p2-benchmark_made_rec_paym_value": [
+   [
+    "36%"
+   ]
+  ],
+  "p1-top_1_production_name": [
+   [
+    "Canne à sucre"
+   ]
+  ],
+  "p1-top_2_production_name": [
+   [
+    "Tomates"
+   ]
+  ],
+  "p1-top_3_production_name": [
+   [
+    "Noix de coco"
+   ]
+  ],
+  "p1-top_4_production_name": [
+   [
+    "Autres légumineuses"
+   ]
+  ],
+  "p1-agro_others": [
+   [
+    "Остальные"
+   ]
+  ],
+  "p2-airports_title": [
+   [
+    "Le pays compte ",
+    "4 ",
+    "grands aéroports commerciaux, dont 4 internationaux : "
+   ]
+  ],
+  "p2-airports_caption": [
+   [
+    "Топ-3 аэропорта"
+   ]
+  ],
+  "p2-airport_1_card": [
+   [
+    "Espargos"
+   ],
+   [
+    "Statut : international*"
+   ],
+   [
+    "Capacité en sièges** ",
+    "– 657 000",
+    ""
+   ],
+   [
+    ""
+   ]
+  ],
+  "p2-airport_2_card": [
+   [
+    "Praia"
+   ],
+   [
+    "Statut : international"
+   ],
+   [
+    "Capacité en sièges ",
+    "– 252 000",
+    ""
+   ],
+   [
+    ""
+   ]
+  ],
+  "p2-airport_3_card": [
+   [
+    "Sal Rei"
+   ],
+   [
+    "Statut : international"
+   ],
+   [
+    "Capacité en sièges ",
+    "– 216 000",
+    ""
+   ],
+   [
+    ""
+   ]
+  ],
+  "p2-ports_title": [
+   [
+    "Le pays compte ",
+    "5 ",
+    "ports en activité"
+   ]
+  ],
+  "p2-ports_caption": [
+   [
+    "Топ-3 порта"
+   ]
+  ],
+  "p2-port_1_card": [
+   [
+    "Porto Grande",
+    " (588 navires/an)"
+   ],
+   [
+    "Par voie maritime : importations ",
+    "56 %",
+    ", exportations ",
+    "93 %"
+   ],
+   [
+    "Основные проходящие отраслевые группы торговли",
+    ":"
+   ],
+   [
+    {
+     "t": "● ",
+     "sz": 10.67
+    },
+    {
+     "t": "Prod. minéraux ",
+     "sz": 9.33
+    },
+    {
+     "t": "● ",
+     "sz": 10.67
+    },
+    {
+     "t": "Prod. végétaux ",
+     "sz": 9.33
+    },
+    {
+     "t": "● ",
+     "sz": 10.67
+    },
+    {
+     "t": "Aliments et boissons ",
+     "sz": 9.33
+    }
+   ]
+  ],
+  "p2-port_2_card": [
+   [
+    "Porto da Praia",
+    " (409 navires/an)"
+   ],
+   [
+    "Par voie maritime : importations ",
+    "27 %",
+    ", exportations ",
+    "5 %"
+   ],
+   [
+    "Основные проходящие отраслевые группы торговли",
+    ":"
+   ],
+   [
+    {
+     "t": "● ",
+     "sz": 10.67
+    },
+    {
+     "t": "Prod. minéraux ",
+     "sz": 9.33
+    },
+    {
+     "t": "● ",
+     "sz": 10.67
+    },
+    {
+     "t": "Prod. végétaux ",
+     "sz": 9.33
+    },
+    {
+     "t": "● ",
+     "sz": 10.67
+    },
+    {
+     "t": "Aliments et boissons ",
+     "sz": 9.33
+    }
+   ]
+  ],
+  "p2-port_3_card": [
+   [
+    "Palmeira",
+    " (227 navires/an)"
+   ],
+   [
+    "Par voie maritime : importations ",
+    "11 %",
+    ", exportations ",
+    "1 %"
+   ],
+   [
+    "Основные проходящие отраслевые группы торговли",
+    ":"
+   ],
+   [
+    {
+     "t": "● ",
+     "sz": 10.67
+    },
+    {
+     "t": "Prod. minéraux ",
+     "sz": 9.33
+    },
+    {
+     "t": "● ",
+     "sz": 10.67
+    },
+    {
+     "t": "Prod. végétaux ",
+     "sz": 9.33
+    },
+    {
+     "t": "● ",
+     "sz": 10.67
+    },
+    {
+     "t": "Aliments et boissons ",
+     "sz": 9.33
+    }
+   ]
+  ],
+  "p2-school_enrollment_primary": [
+   [
+    "103 %"
+   ]
+  ],
+  "p2-primary_sub_saharan_africa": [
+   [
+    "96%"
+   ]
+  ],
+  "p2-school_enrollment_primary_year": [
+   [
+    "2022"
+   ]
+  ],
+  "p2-school_enrollment_secondary": [
+   [
+    "96 %"
+   ]
+  ],
+  "p2-secondary_sub_saharan_africa": [
+   [
+    "45%"
+   ]
+  ],
+  "p2-school_enrollment_secondary_year": [
+   [
+    "2022"
+   ]
+  ],
+  "p2-school_enrollment_tertiary": [
+   [
+    "24 %"
+   ]
+  ],
+  "p2-tertiary_sub_saharan_africa": [
+   [
+    "9,1%"
+   ]
+  ],
+  "p2-school_enrollment_tertiary_year": [
+   [
+    "2018"
+   ]
+  ],
+  "p2-tertiary_sub_saharan_africa_caption": [
+   [
+    "moyenne de l'Afrique subsaharienne en 2018"
+   ]
+  ],
+  "p2-gov_exp_on_edu_%_gdp": [
+   [
+    "4 % PIB"
+   ]
+  ],
+  "p2-gov_sub_saharan_africa": [
+   [
+    "3,3%"
+   ]
+  ],
+  "p2-gov_exp_on_edu_%_gdp_year": [
+   [
+    "2023 г."
+   ]
+  ],
+  "p2-gov_sub_saharan_africa_caption": [
+   [
+    "среднее по Африке ниже Сахары в 2023 г."
+   ]
+  ],
+  "p2-h_spend_sh_gdp": [
+   [
+    "5,8%"
+   ]
+  ],
+  "p2-h_spend_sh_gdp_rank": [
+   [
+    "20/54"
+   ]
+  ],
+  "p2-h_spend_year": [
+   [
+    "2023 ",
+    "г."
+   ]
+  ],
+  "p2-fert_rate": [
+   [
+    "1,5"
+   ]
+  ],
+  "p2-fert_rate_rank": [
+   [
+    "53/54"
+   ]
+  ],
+  "p2-fert_rate_year": [
+   [
+    "202",
+    "4",
+    " ",
+    "г."
+   ]
+  ],
+  "p2-inf_mort": [
+   [
+    "11"
+   ]
+  ],
+  "p2-inf_mort_year": [
+   [
+    "202",
+    "4",
+    " ",
+    "г."
+   ]
+  ],
+  "p2-basic_sanit": [
+   [
+    "83%"
+   ]
+  ],
+  "p2-basic_sanit_rank": [
+   [
+    "8",
+    "/54"
+   ]
+  ],
+  "p2-basic_sanit_year": [
+   [
+    "2024",
+    ""
+   ]
+  ],
+  "p2-out_pocket_exp": [
+   [
+    "26%"
+   ]
+  ],
+  "p2-out_pocket_exp_rank": [
+   [
+    "39",
+    "/54"
+   ]
+  ],
+  "p2-out_pocket_exp_year": [
+   [
+    "2023 ",
+    "г."
+   ]
+  ],
+  "p2-beds_per_10000": [
+   [
+    "22,1"
+   ]
+  ],
+  "p2-beds_per_10000_year": [
+   [
+    "2022",
+    ""
+   ]
+  ],
+  "p3-pr_1_title": [
+   [
+    "Projet 1."
+   ]
+  ],
+  "p3-pr_2_title": [
+   [
+    "Projet 2."
+   ]
+  ],
+  "p3-pr_3_title": [
+   [
+    "Projet 3."
+   ]
+  ],
+  "p3-pr_4_title": [
+   [
+    "Projet 4."
+   ]
+  ],
+  "p3-pr_5_title": [
+   [
+    "Projet 5."
+   ]
+  ],
+  "p3-pr_6_title": [
+   [
+    "Projet 6."
+   ]
+  ],
+  "p2-pr_ru_list": [
+   [
+    {
+     "t": "Projets russes au Cap-Vert :",
+     "sz": 11.04
+    }
+   ],
+   [
+    {
+     "t": "En vertu d'un accord de 2024 avec l'Université de Santiago (Universidade de Santiago), l'Institut Pouchkine dispense des cours de russe : en juin 2026, plus de 600 personnes les avaient suivis à l'université et dans les écoles Abrolhos et Pedro Gomes ; avec le soutien du ministère russe de la Science et de l'Enseignement supérieur, quatre enseignants ",
+     "u": false,
+     "b": false,
+     "color": "#000000",
+     "sz": 9.82
+    },
+    {
+     "t": "doivent y être envoyés",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://www.pushkin.institute/news/vstrecha-rektora-s-poslom-kabo-verde/",
+     "sz": 9.82
+    },
+    {
+     "t": " en 2026.",
+     "u": false,
+     "b": false,
+     "color": "#000000",
+     "sz": 9.82
+    }
+   ],
+   [
+    {
+     "t": "La Russie ",
+     "u": false,
+     "b": false,
+     "color": "#000000",
+     "sz": 9.82
+    },
+    {
+     "t": "accorde",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://minedu.gov.cv/concursos102",
+     "sz": 9.82
+    },
+    {
+     "t": " aux Cap-Verdiens des bourses d'État pour étudier dans les universités russes (scolarité gratuite, allocation, résidence universitaire) ; le ministère de l'Éducation du Cap-Vert et l'ambassade de Russie ont organisé le recrutement 2026/27 via education-in-russia.com du 15 novembre 2025 au 15 janvier 2026.",
+     "u": false,
+     "b": false,
+     "color": "#000000",
+     "sz": 9.82
+    }
+   ]
+  ],
+  "p1-inv_pr_list": [
+   [
+    {
+     "t": "VINCI Airports (France) a achevé en 2025 un premier programme de modernisation des aéroports du Cap-Vert de 80 M EUR et lancé une nouvelle phase triennale de 142 M EUR, qui agrandira les terminaux et la piste de l'aéroport de Boa Vista. Un prêt de 120 M EUR de la SFI, de DEG et de l'EAAIF a été mobilisé pour cette phase.",
+     "u": false,
+     "color": "#000000",
+     "sz": 8.34
+    }
+   ],
+   [
+    {
+     "t": "Le gouvernement prépare une grande STEP (station de transfert d'énergie par pompage) sur l'île de Santiago, d'un coût d'environ 60 M EUR. Les travaux devaient commencer en 2025, la mise en service est prévue pour 2028.",
+     "u": false,
+     "color": "#000000",
+     "sz": 8.34
+    }
+   ],
+   [
+    {
+     "t": "Le gouvernement agrandit le port de Palmeira sur l'île de Sal : la deuxième phase coûte environ 10 M EUR, et les deux phases ensemble environ 30 M EUR. Le projet ajoute un terminal passagers et une aire à conteneurs et modernise l'infrastructure portuaire.",
+     "u": false,
+     "color": "#000000",
+     "sz": 8.34
+    }
+   ],
+   [
+    {
+     "t": "En juin 2025, le Cap-Vert a ouvert le terminal de croisière de Mindelo sur l'île de São Vicente. Le projet était estimé à environ 38 M EUR, dont 12 M EUR financés par les Pays-Bas. Les premières escales commerciales de croisière ont eu lieu à l'automne 2025.",
+     "u": false,
+     "color": "#000000",
+     "sz": 8.34
+    }
+   ]
+  ],
+  "p1-el_text": [
+   [
+    {
+     "t": "Le Cap-Vert ",
+     "sz": 11.18
+    },
+    {
+     "t": "a presque achevé",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://africa-energy-portal.org/aep/country/cape-verde",
+     "sz": 11.18
+    },
+    {
+     "t": " l'électrification du pays : en 2023, 98,6 % de la population avait accès à l'électricité. L'enjeu est désormais de rendre l'approvisionnement plus propre et de réduire la dépendance des ménages aux combustibles traditionnels : en zone rurale, 43,4 % des ménages cuisinent encore au bois. La part des renouvelables dans la production est passée à environ 24 % ; l'objectif est de 50 % d'ici 2030 et de 100 % d'ici 2040.",
+     "sz": 11.18
+    }
+   ]
+  ],
+  "p1-pol_text": [
+   [
+    {
+     "t": "Фактический лидер",
+     "sz": 10.67
+    }
+   ],
+   [
+    {
+     "t": "Premier ministre Francisco Avelino Vieira de Carvalho",
+     "sz": 10.67
+    }
+   ],
+   [
+    {
+     "t": "En fonction depuis le 19.06.2026 (0 an)",
+     "sz": 10.67
+    }
+   ],
+   [
+    {
+     "t": "Arrivé au pouvoir par des élections concurrentielles",
+     "sz": 10.67
+    }
+   ],
+   [],
+   [
+    {
+     "t": "Prochaines élections",
+     "sz": 10.67
+    }
+   ],
+   [
+    {
+     "t": "15.11.2026 – élection présidentielle",
+     "sz": 10.67
+    }
+   ],
+   [
+    {
+     "t": "(nomme le Premier ministre)",
+     "sz": 10.67
+    }
+   ]
+  ],
+  "p1-pol_territory": [
+   [
+    "99%"
+   ],
+   [
+    "территорий под эффективным контролем государства*"
+   ]
+  ],
+  "p1-import_total": [
+   [
+    "294"
+   ],
+   [
+    "207"
+   ],
+   [
+    "133"
+   ],
+   [
+    "93"
+   ],
+   [
+    "55"
+   ],
+   [
+    "31"
+   ],
+   [
+    "27"
+   ],
+   [
+    "24"
+   ],
+   [
+    "11"
+   ],
+   [
+    "24"
+   ]
+  ],
+  "p1-export_total": [
+   [
+    "58"
+   ],
+   [
+    "5"
+   ],
+   [
+    "3"
+   ],
+   [
+    "1"
+   ],
+   [
+    "1"
+   ],
+   [
+    ""
+   ],
+   [
+    ""
+   ],
+   [
+    ""
+   ],
+   [
+    ""
+   ],
+   [
+    ""
+   ]
+  ],
+  "p2-roads_km_1": [
+   [
+    "75"
+   ]
+  ],
+  "p2-roads_km_2": [
+   [
+    "388"
+   ]
+  ],
+  "p2-roads_km_3": [
+   [
+    "280"
+   ]
+  ],
+  "p2-roads_km_4": [
+   [
+    "6"
+   ]
+  ],
+  "p1-pol_note": [
+   [
+    "*Территория, где государство ",
+    "сохраняет",
+    " верховную власть и способно подавить конкурирующие центры контроля"
+   ]
+  ],
+  "p1-debt_note": [
+   [
+    "Прим: Кредиты от международных организаций, как правило, низкорисковые и предоставляются по льготным ставкам"
+   ]
+  ],
+  "p1-investors_info": [
+   [
+    "Principaux investisseurs en 2024, part en %"
+   ]
+  ],
+  "p1-agro_info": [
+   [
+    "4 principales cultures, 2023",
+    ",",
+    " kt"
+   ]
+  ],
+  "p1-debt_source": [
+   [
+    "Source : FMI"
+   ]
+  ],
+  "p1-res_comment": [
+   [
+    ""
+   ]
+  ],
+  "p1-res_star": [
+   [
+    ""
+   ]
+  ],
+  "p2-tr_ru_source": [
+   [
+    "Source : ",
+    "UN Comtrade, ",
+    "données",
+    " du Cap-Vert"
+   ]
+  ],
+  "p2-TextBox 48": [
+   [
+    "milliers"
+   ]
+  ],
+  "p2-tour_dir_gdp": [
+   [
+    "11,7%"
+   ]
+  ],
+  "p2-TextBox 15": [
+   [
+    "3%"
+   ]
+  ],
+  "p2-TextBox 10": [
+   [
+    "202",
+    "5",
+    " ",
+    "г."
+   ]
+  ],
+  "p2-TextBox 16": [
+   [
+    "среднее по Африке "
+   ]
+  ],
+  "p2-tour_dir_empl": [
+   [
+    "16,8%"
+   ]
+  ],
+  "p2-TextBox 18": [
+   [
+    "2,1%"
+   ]
+  ],
+  "p2-TextBox 34": [
+   [
+    "202",
+    "5",
+    " ",
+    "г."
+   ]
+  ],
+  "p2-TextBox 38": [
+   [
+    "Прямой вклад туризма в занятость, % общей занятости"
+   ]
+  ],
+  "p2-TextBox 20": [
+   [
+    "среднее по Африке "
+   ]
+  ],
+  "p2-rail_km": [
+   [
+    ""
+   ],
+   [
+    ""
+   ]
+  ],
+  "p2-rail_km_rank": [
+   [
+    ""
+   ]
+  ],
+  "p2-TextBox 3630": [
+   [
+    ""
+   ]
+  ],
+  "p2-mode_IPS_ru": [
+   [
+    {
+     "t": "Non",
+     "sz": 10.67
+    }
+   ]
+  ],
+  "p2-status_id": [
+   [
+    {
+     "t": "En place",
+     "sz": 10.67
+    }
+   ],
+   [
+    ""
+   ]
+  ],
+  "p2-status_dpi": [
+   [
+    {
+     "t": "Prévu/pilote",
+     "sz": 10.67
+    }
+   ]
+  ],
+  "p2-status_dpi_year": [
+   [
+    "en 2024"
+   ]
+  ],
+  "p2-datacenters": [
+   [
+    "0"
+   ]
+  ],
+  "p2-mode_IPS_ru_year": [
+   [
+    "2026 г."
+   ]
+  ],
+  "p2-status_id_year": [
+   [
+    "en 2024"
+   ]
+  ],
+  "p2-median_speed_fixed_internet_ookla": [
+   [
+    "39"
+   ]
+  ],
+  "p2-edu_source": [
+   [
+    "Source : Banque mondiale"
+   ]
+  ],
+  "p1-gdp_str_year": [
+   [
+    "Structure du PIB (valeur ajoutée), 2022"
+   ]
+  ],
+  "p1-gdp_str_source": [
+   [
+    "Источник: Африканский банк развития"
+   ]
+  ],
+  "p1-gdp_ppp": [
+   [
+    "6,4"
+   ]
+  ],
+  "p1-gdp_n": [
+   [
+    "3,1"
+   ]
+  ],
+  "p1-pop": [
+   [
+    "0,53"
+   ]
+  ],
+  "p1-sur": [
+   [
+    "4,0"
+   ]
+  ],
+  "p1-gdp_pc_ppp": [
+   [
+    "12",
+    ",",
+    "2"
+   ]
+  ],
+  "p1-fert": [
+   [
+    "1,5"
+   ]
+  ],
+  "p1-res": [
+   [
+    "8,7"
+   ]
+  ],
+  "p1-tr_b": [
+   [
+    "-11%"
+   ]
+  ],
+  "p1-gdp_ppp_rank": [
+   [
+    "50",
+    "/54"
+   ]
+  ],
+  "p1-gdp_n_rank": [
+   [
+    "47/54"
+   ]
+  ],
+  "p1-pop_rank": [
+   [
+    "52/54"
+   ]
+  ],
+  "p1-fert_rank": [
+   [
+    "53/54"
+   ]
+  ],
+  "p1-sur_rank": [
+   [
+    "50/54"
+   ]
+  ],
+  "p1-gdp_pc_ppp_rank": [
+   [
+    "12/54"
+   ]
+  ],
+  "p1-sov_r": [
+   [
+    "B"
+   ]
+  ],
+  "p1-sov_sour": [
+   [
+    "Fitch"
+   ]
+  ],
+  "p1-res_year": [
+   [
+    "2025",
+    ""
+   ]
+  ],
+  "p1-tr_b_year": [
+   [
+    "202",
+    "5",
+    " ",
+    "г."
+   ]
+  ],
+  "p1-sources_explanation": [
+   [
+    "X/54 – ",
+    "рейтинг среди стран Африки (без Западной Сахары)"
+   ]
+  ],
+  "p1-el_access": [
+   [
+    "98%"
+   ]
+  ],
+  "p1-el_firms": [
+   [
+    "40%"
+   ]
+  ],
+  "p1-el_firms_year": [
+   [
+    "202",
+    "4",
+    " ",
+    "г."
+   ]
+  ],
+  "p2-TextBox 3598": [
+   [
+    ""
+   ]
+  ],
+  "p2-TextBox 3626": [
+   [
+    ""
+   ]
+  ],
+  "p2-islands_text_1": [
+   [
+    "Всего островов – 18",
+    ", ",
+    "обитаемых – 9"
+   ]
+  ],
+  "p2-isl_text": [
+   [
+    {
+     "t": "Les 9 grandes îles habitées ",
+     "sz": 7.46
+    },
+    {
+     "t": "sont toutes intégrées",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://www.cvinterilhas.cv/routesschedules",
+     "sz": 7.46
+    },
+    {
+     "t": " au réseau de lignes (1–13 heures de trajet). Certaines îles sont reliées par avion (20–30 minutes). Le principal problème est le manque de fiabilité des liaisons avec les îles les plus éloignées. Les traversées ",
+     "sz": 7.46
+    },
+    {
+     "t": "sont annulées",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://expressodasilhas.cv/economia/2026/10/04/cv-interilhas-suspende-viagens-de-hoje-devido-a-inoperacionalidade-do-navio-liberdadi/104932",
+     "sz": 7.46
+    },
+    {
+     "t": " en raison du mauvais temps et de pannes des navires. Le principal opérateur, CV Interilhas, ne dispose que de 4 ",
+     "sz": 7.46
+    },
+    {
+     "t": "navires",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://www.cvinterilhas.cv/fleet",
+     "sz": 7.46
+    },
+    {
+     "t": " pour 9 îles habitées (2 catamarans et 2 navires mixtes).",
+     "sz": 7.46
+    }
+   ]
+  ],
+  "p1-generation_title": [
+   [
+    "Principales sources d'énergie – produits pétroliers et éolien"
+   ]
+  ],
+  "p1-gdp_note": [
+   [
+    {
+     "t": "Croissance annuelle moyenne de 7,5 % sur 2021–2025.",
+     "sz": 12.0
+    }
+   ],
+   [
+    {
+     "t": "En 2025, la croissance ",
+     "sz": 12.0
+    },
+    {
+     "t": "a ralenti",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://www.afdb.org/en/countries/west-africa/cabo-verde/cabo-verde-economic-outlook",
+     "sz": 12.0
+    },
+    {
+     "t": " de 7,3 % à 5,2 % en raison des coupures d'électricité et de la baisse de l'aide publique au développement.",
+     "sz": 12.0
+    }
+   ],
+   [
+    {
+     "t": "La BAD prévoit 4,7 % en 2026 et 5,0 % en 2027 ; la croissance sera soutenue par la demande touristique et les investissements d'infrastructure.",
+     "sz": 12.0
+    }
+   ]
+  ],
+  "p1-debt_caption": [
+   [
+    "Dette extérieure en 2024 – 68 % du PIB"
+   ],
+   [
+    "Risque de surendettement – ",
+    "modéré"
+   ]
+  ],
+  "p1-import_info": [
+   [
+    "Импорт, 2024 г."
+   ]
+  ],
+  "p1-export_title": [
+   [
+    "Экспорт, 2024 г."
+   ]
+  ],
+  "p1-import_subtitle": [
+   [
+    {
+     "t": "Principal groupe d'importation – produits végétaux",
+     "sz": 13.33
+    }
+   ]
+  ],
+  "p1-TextBox 3613": [
+   [
+    {
+     "t": "Principal groupe d'exportation – préparations de viande",
+     "sz": 13.33
+    }
+   ]
+  ],
+  "p1-investors_title": [
+   [
+    "Principaux investisseurs – Portugal et Espagne"
+   ]
+  ],
+  "p2-tourism_note": [
+   [
+    "Прим: Въездные туристические прибытия включают отдых, посещение родственников, шопинг и деловые поездки, но исключают трудовую миграцию."
+   ],
+   [
+    "Источник:",
+    " World Travel & Tourism Council "
+   ]
+  ],
+  "p2-metrics_18_alt_name": [
+   [
+    "Место в индексе цифровых финуслуг"
+   ]
+  ],
+  "p2-gsma_dig_cons_rank": [
+   [
+    "13/54"
+   ]
+  ],
+  "p2-metrics_18_alt_year": [
+   [
+    "2025 г."
+   ]
+  ],
+  "p2-metrics_18_alt_comment": [
+   [
+    "Входит в рейтинг Digital Africa Index от ",
+    "GSMA"
+   ]
+  ],
+  "p1-fishing_catch_info": [
+   [
+    "Вылов",
+    ", ",
+    "тыс. тонн",
+    ", 2024",
+    " г."
+   ]
+  ],
+  "p1-fishing_catch_chart_source": [
+   [
+    "Источник: ",
+    "FAO ",
+    "FishStat"
+   ]
+  ],
+  "p1-fishing_title": [
+   [
+    "Рыболовство"
+   ]
+  ],
+  "p1-fishing_processed_info": [
+   [
+    "Переработанная продукция",
+    " ",
+    "тыс. тонн",
+    ", 2024",
+    " г."
+   ]
+  ],
+  "p2-inbound_arrivals_title": [
+   [
+    "Principaux marchés émetteurs : le Royaume-Uni et le Portugal"
+   ]
+  ],
+  "p2-total_visitors_mln": [
+   [
+    "Всего"
+   ],
+   [
+    "1,0"
+   ],
+   [
+    "millions"
+   ]
+  ],
+  "p2-water_caption": [
+   [
+    "Доступ к улучшенным источникам воды (менее 30 мин. на поход туда-обратно), доля населения, 2024 г."
+   ]
+  ],
+  "p2-water_title": [
+   [
+    "Accès à l'eau – élevé"
+   ]
+  ],
+  "p2-imp_ru_title": [
+   [
+    "Exportations russes, milliers USD, 2024 "
+   ]
+  ],
+  "p2-isExportTitle": [
+   [
+    "Les importations n'ont pas dépassé 50 000 USD"
+   ]
+  ],
+  "p2-exp_ru_title_alt": [
+   [
+    "Importations russes, milliers USD, 2014–2021 "
+   ]
+  ],
+  "p2-food_africa_total": [
+   [
+    "2556 ккал "
+   ]
+  ],
+  "p2-food_country_total": [
+   [
+    "2 794 kcal "
+   ]
+  ],
+  "p2-food_title": [
+   [
+    {
+     "t": "Culture principale – riz",
+     "sz": 12.83
+    }
+   ]
+  ],
+  "p2-food_info": [
+   [
+    "Источники пищевой энергии, "
+   ],
+   [
+    "ккал на душу населения в день, 2023 г."
+   ]
+  ],
+  "p1-title": [
+   [
+    {
+     "t": "CAP-VERT : ",
+     "sz": 26.0
+    },
+    {
+     "t": "ÉCONOMIE INSULAIRE TOURISTIQUE TRÈS DÉPENDANTE DES IMPORTATIONS ET DE LA DETTE",
+     "sz": 26.0
+    }
+   ]
+  ],
+  "p1-description": [
+   [
+    {
+     "t": "Le tourisme est la principale source de croissance, de devises et d'emplois du Cap-Vert, et l'essentiel de l'activité touristique se concentre sur quelques îles. Le pays importe la majeure partie de son carburant, de ses denrées alimentaires et de ses équipements, ce qui le rend sensible aux prix extérieurs et à la demande européenne. La forte dette publique et le coût de la logistique inter-îles limitent l'investissement et le développement des chaînes d'approvisionnement locales.",
+     "sz": 13.5
+    }
+   ]
+  ],
+  "p1-top_com_1_rank": [
+   [
+    "94e"
+   ]
+  ],
+  "p1-top_com_2_rank": [
+   [
+    ""
+   ]
+  ],
+  "p1-top_com_3_rank": [
+   [
+    ""
+   ]
+  ],
+  "p1-top_com_4_rank": [
+   [
+    ""
+   ]
+  ],
+  "p1-top_com_5_rank": [
+   [
+    ""
+   ]
+  ],
+  "p1-top_com_6_rank": [
+   [
+    ""
+   ]
+  ],
+  "p1-top_com_7_rank": [
+   [
+    ""
+   ]
+  ],
+  "p1-top_com_8_rank": [
+   [
+    ""
+   ]
+  ],
+  "p1-top_com_9_rank": [
+   [
+    ""
+   ]
+  ],
+  "p1-top_com_10_rank": [
+   [
+    ""
+   ]
+  ],
+  "p1-top_com_info": [
+   [
+    "Доля мировой добычи, 2024 г."
+   ]
+  ]
+ },
+ "charts": {
+  "p1-agro_chart": {
+   "categories": [
+    "Ressources",
+    "Utilisations",
+    "Ressources",
+    "Utilisations",
+    "Ressources",
+    "Utilisations",
+    "Ressources",
+    "Utilisations",
+    "Ressources",
+    "Utilisations"
+   ],
+   "labelNumFmt": "0",
+   "series": [
+    {
+     "values": [
+      null,
+      86.62,
+      null,
+      5.82,
+      null,
+      6.53,
+      null,
+      10.4,
+      null,
+      18.76
+     ],
+     "labels": {
+      "points": {
+       "3": {
+        "delete": true
+       },
+       "5": {
+        "delete": true
+       }
+      }
+     },
+     "name": "Consommation, etc.",
+     "color": "#112C3F"
+    },
+    {
+     "values": [
+      null,
+      46.41,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      4.18
+     ],
+     "labels": {
+      "points": {
+       "9": {
+        "delete": true
+       }
+      }
+     },
+     "name": "Transformation ",
+     "color": "#4190CB"
+    },
+    {
+     "values": [
+      null,
+      0.01,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "labels": {
+      "points": {
+       "1": {
+        "delete": true
+       }
+      }
+     },
+     "name": "Exportations",
+     "color": "#C0DAEE"
+    },
+    {
+     "values": [
+      30.11,
+      null,
+      6.05,
+      null,
+      6.5,
+      null,
+      9.99,
+      null,
+      22.94,
+      null
+     ],
+     "labels": {
+      "points": {
+       "2": {
+        "delete": true
+       },
+       "4": {
+        "delete": true
+       }
+      }
+     },
+     "name": "Production",
+     "color": "#808080"
+    },
+    {
+     "values": [
+      13.93,
+      null,
+      null,
+      0.23,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "labels": {
+      "points": {
+       "3": {
+        "delete": true
+       }
+      }
+     },
+     "name": "Variation des stocks",
+     "color": "#BFBFBF"
+    },
+    {
+     "values": [
+      89.01,
+      null,
+      null,
+      null,
+      0.03,
+      null,
+      0.41,
+      null,
+      null,
+      null
+     ],
+     "labels": {
+      "points": {
+       "4": {
+        "delete": true
+       },
+       "6": {
+        "delete": true
+       }
+      }
+     },
+     "name": "Importations",
+     "color": "#D9D9D9"
+    }
+   ],
+   "valUnit": 20,
+   "valMax": 140
+  },
+  "p1-debt_treemap": {
+   "nodes": [
+    {
+     "path": [
+      "Créanciers multilatéraux",
+      "Créanciers multilatéraux"
+     ],
+     "value": 0.4095557562661613,
+     "color": "#80B5DC"
+    },
+    {
+     "path": [
+      "Obligations",
+      "Obligations"
+     ],
+     "value": 0.0,
+     "color": "#C0DAEE"
+    },
+    {
+     "path": [
+      "Créanciers\nbilatéraux",
+      "Portugal"
+     ],
+     "value": 0.2,
+     "color": "#112C3F"
+    },
+    {
+     "path": [
+      "Créanciers\nbilatéraux",
+      "Japon"
+     ],
+     "value": 0.02297787797601966,
+     "color": "#112C3F"
+    },
+    {
+     "path": [
+      "Créanciers\nbilatéraux",
+      "Autres"
+     ],
+     "value": 0.04740443825195381,
+     "color": "#112C3F"
+    }
+   ],
+   "empty": false
+  },
+  "p1-import_chart": {
+   "categories": [
+    "Autres",
+    "Textiles",
+    "Matériaux BTP",
+    "Produits minéraux*",
+    "Bois",
+    "Métaux",
+    "Produits chimiques",
+    "Produits pétroliers, gaz",
+    "Machines et équip.",
+    "Produits végétaux"
+   ],
+   "series": [
+    {
+     "name": "Portugal",
+     "values": [
+      0.5449,
+      0.482652,
+      0.6312,
+      0.978598,
+      0.7523,
+      0.7705,
+      0.743,
+      0.1098,
+      0.50343,
+      0.423642
+     ],
+     "color": "#173A54"
+    },
+    {
+     "name": "Espagne",
+     "values": [
+      0.1044,
+      0.209479,
+      0.1201,
+      0.0033,
+      0.097,
+      0.053,
+      0.0793,
+      0.0848,
+      0.024437,
+      0.159116
+     ],
+     "color": "#4190CB"
+    },
+    {
+     "name": "Pays-Bas",
+     "values": [
+      0.0532,
+      0.010899,
+      0.0031,
+      0.0,
+      0.0036,
+      0.0043,
+      0.0088,
+      0.1399,
+      0.031404,
+      0.074507
+     ],
+     "color": "#80B5DC"
+    },
+    {
+     "name": "Chine",
+     "values": [
+      0.1194,
+      0.10379,
+      0.159,
+      0.0004,
+      0.0272,
+      0.097,
+      0.0546,
+      0.0,
+      0.138478,
+      0.006301
+     ],
+     "color": "#C0DAEE"
+    },
+    {
+     "name": "Brésil",
+     "values": [
+      0.0456,
+      0.0038,
+      0.0074,
+      0.0,
+      0.0074,
+      0.0026,
+      0.0139,
+      0.0,
+      0.002358,
+      0.134013
+     ],
+     "color": "#C0DAEECC"
+    },
+    {
+     "name": "Autres",
+     "values": [
+      0.1325,
+      0.189381,
+      0.0792,
+      0.017702,
+      0.1125,
+      0.0726,
+      0.1004,
+      0.6655,
+      0.299893,
+      0.20242
+     ],
+     "color": "#D9D9D9B8"
+    }
+   ]
+  },
+  "p1-export_chart": {
+   "categories": [
+    "Autres",
+    "Produits végétaux",
+    "Chaussures, coiffures, etc.",
+    "Textiles",
+    "Préparations de viande"
+   ],
+   "series": [
+    {
+     "name": "Portugal",
+     "values": [
+      0.0828,
+      0.0,
+      1.0,
+      0.9953,
+      0.0
+     ],
+     "color": "#173A54"
+    },
+    {
+     "name": "Espagne",
+     "values": [
+      0.9172,
+      0.8904,
+      0.0,
+      0.0,
+      0.7845
+     ],
+     "color": "#4190CB"
+    },
+    {
+     "name": "Pays-Bas",
+     "values": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "color": "#80B5DC"
+    },
+    {
+     "name": "Chine",
+     "values": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "color": "#C0DAEE"
+    },
+    {
+     "name": "Autres",
+     "values": [
+      0.0,
+      0.1096,
+      0.0,
+      0.0047,
+      0.2155
+     ],
+     "color": "#D9D9D9B8"
+    }
+   ]
+  },
+  "p1-investors_chart": {
+   "categories": [
+    "Portugal",
+    "Espagne",
+    "Maurice",
+    "Pays-Bas",
+    "Italie",
+    "Autres pays"
+   ],
+   "series": [
+    {
+     "values": [
+      0.44521,
+      0.39414,
+      0.09022,
+      0.03965,
+      0.02578,
+      0.005
+     ]
+    }
+   ]
+  },
+  "p2-water_chart": {
+   "categories": [
+    "Afrique\nsubsah.",
+    "Monde",
+    "Cap-Vert"
+   ],
+   "series": [
+    {
+     "values": [
+      0.675358,
+      0.914529,
+      0.922801
+     ],
+     "points": {
+      "0": "#4190CB99",
+      "1": "#4190CB99",
+      "2": "#4190CB"
+     }
+    }
+   ]
+  },
+  "p2-pop_chart": {
+   "categories": [
+    "2000",
+    "2025",
+    "2050"
+   ],
+   "labelNumFmt": "#,##0,",
+   "series": [
+    {
+     "name": "Moins de 15 ans",
+     "values": [
+      189405.0,
+      130224.0,
+      88469.0
+     ],
+     "labels": {
+      "points": {
+       "0": {
+        "numFmt": "#,##0,"
+       },
+       "1": {
+        "numFmt": "#,##0,"
+       },
+       "2": {
+        "numFmt": "#,##0,"
+       }
+      }
+     }
+    },
+    {
+     "name": "15–59 ans",
+     "values": [
+      233448.5,
+      339308.0,
+      343788.0
+     ],
+     "labels": {
+      "points": {
+       "0": {
+        "numFmt": "#,##0,"
+       },
+       "1": {
+        "numFmt": "#,##0,"
+       },
+       "2": {
+        "numFmt": "#,##0,"
+       }
+      }
+     }
+    },
+    {
+     "name": "60 ans et plus",
+     "values": [
+      30464.0,
+      57794.0,
+      133877.0
+     ],
+     "labels": {
+      "points": {
+       "0": {
+        "numFmt": "#,##0,"
+       },
+       "1": {
+        "numFmt": "#,##0,"
+       },
+       "2": {
+        "numFmt": "#,##0,"
+       }
+      }
+     }
+    },
+    {
+     "name": "Âge médian, ans (axe de droite)",
+     "values": [
+      17.45,
+      28.97,
+      40.8
+     ]
+    }
+   ],
+   "valUnit": 200000
+  },
+  "p2-imp_ru_chart": {
+   "categories": [
+    "Graisses et huiles",
+    "Produits de la minoterie"
+   ],
+   "valNumFmt": "#,##0",
+   "valUnit": 10,
+   "labelNumFmt": "#,##0",
+   "series": [
+    {
+     "values": [
+      20.0,
+      50.0
+     ],
+     "name": "2024",
+     "labels": {
+      "points": {
+       "0": {
+        "numFmt": "#,##0"
+       },
+       "1": {
+        "numFmt": "#,##0"
+       }
+      }
+     }
+    }
+   ]
+  },
+  "p1-generation_chart": {
+   "categories": [
+    "Cap-Vert"
+   ],
+   "series": [
+    {
+     "name": "Produits pétroliers et autres combustibles fossiles",
+     "values": [
+      0.692303
+     ],
+     "color": "#0C1D2A"
+    },
+    {
+     "name": "Éolien",
+     "values": [
+      0.153848
+     ],
+     "color": "#4190CB"
+    },
+    {
+     "name": "Énergie solaire",
+     "values": [
+      0.153848
+     ],
+     "color": "#C0DAEE"
+    }
+   ]
+  },
+  "p2-roads_chart": {
+   "categories": [
+    "Autres routes",
+    "Routes régionales",
+    "Routes nationales",
+    "Grands axes"
+   ],
+   "series": [
+    {
+     "values": [
+      0.16363636363636364,
+      0.5073240443015363,
+      1.0,
+      1.0
+     ],
+     "labels": {
+      "points": {}
+     }
+    },
+    {
+     "values": [
+      0.8363636363636364,
+      0.4926759556984637,
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  "p1-gdp_chart": {
+   "categories": [
+    "2021",
+    "2022",
+    "2023",
+    "2024",
+    "2025",
+    "2026",
+    "2027",
+    "2028",
+    "2029",
+    "2030",
+    "2031"
+   ],
+   "series": [
+    {
+     "name": "Cap-Vert,\nBAD, mai 2026",
+     "values": [
+      null,
+      null,
+      null,
+      null,
+      6.3,
+      4.7172,
+      4.9993,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "name": "Cap-Vert,\nFMI, oct. 2026",
+     "values": [
+      7.0,
+      15.8,
+      4.8,
+      7.0,
+      6.3,
+      5.0,
+      5.0,
+      5.1,
+      5.1,
+      5.1,
+      5.1
+     ]
+    },
+    {
+     "name": "Afrique,\nFMI, oct. 2026",
+     "values": [
+      4.1,
+      4.5,
+      3.4,
+      3.5,
+      4.5,
+      4.6,
+      4.5,
+      4.5,
+      4.7,
+      4.6,
+      4.6
+     ]
+    }
+   ],
+   "valUnit": 2
+  },
+  "p1-gdp_structure_treemap": {
+   "nodes": [
+    {
+     "path": [
+      "Agriculture"
+     ],
+     "value": 0.069387,
+     "color": "#173A54"
+    },
+    {
+     "path": [
+      "Extraction"
+     ],
+     "value": 0.003813,
+     "color": "#112C3F"
+    },
+    {
+     "path": [
+      "Industrie"
+     ],
+     "value": 0.076058,
+     "color": "#4190CB"
+    },
+    {
+     "path": [
+      "Énergie, eau"
+     ],
+     "value": 0.031503,
+     "color": "#26587E"
+    },
+    {
+     "path": [
+      "Construction"
+     ],
+     "value": 0.113855,
+     "color": "#326F9F"
+    },
+    {
+     "path": [
+      "Services",
+      "Commerce, hôtels et restaurants"
+     ],
+     "value": 0.185954,
+     "color": "#80B5DC"
+    },
+    {
+     "path": [
+      "Services",
+      "Transports, stockage et télécoms"
+     ],
+     "value": 0.144041,
+     "color": "#80B5DC"
+    },
+    {
+     "path": [
+      "Services",
+      "Finance, assurance, immobilier et services aux entreprises"
+     ],
+     "value": 0.184153,
+     "color": "#80B5DC"
+    },
+    {
+     "path": [
+      "Services",
+      "Adm. publique et sécurité"
+     ],
+     "value": 0.096278,
+     "color": "#80B5DC"
+    },
+    {
+     "path": [
+      "Services",
+      "Éducation"
+     ],
+     "value": 0.055566,
+     "color": "#80B5DC"
+    },
+    {
+     "path": [
+      "Services",
+      "Santé"
+     ],
+     "value": 0.023642,
+     "color": "#80B5DC"
+    },
+    {
+     "path": [
+      "Services",
+      "Arts, spectacles et loisirs"
+     ],
+     "value": 0.015749,
+     "color": "#80B5DC"
+    },
+    {
+     "path": [
+      "Services",
+      "Intermédiation financière"
+     ],
+     "value": 0,
+     "color": "#80B5DC"
+    }
+   ],
+   "empty": false
+  },
+  "p2-food_chart": {
+   "categories": [
+    "Afrique",
+    "Cap-Vert"
+   ],
+   "series": [
+    {
+     "name": "Autres",
+     "values": [
+      null,
+      1162.92
+     ],
+     "color": "#D9D9D980"
+    },
+    {
+     "name": "Sucre",
+     "values": [
+      null,
+      175.83
+     ],
+     "color": "#B3C5CE"
+    },
+    {
+     "name": "Lait",
+     "values": [
+      null,
+      179.76
+     ],
+     "color": "#C0DAEE"
+    },
+    {
+     "name": "Blé",
+     "values": [
+      null,
+      315.64
+     ],
+     "color": "#80B5DC"
+    },
+    {
+     "name": "Maïs",
+     "values": [
+      null,
+      401.28
+     ],
+     "color": "#4190CB"
+    },
+    {
+     "name": "Riz",
+     "values": [
+      null,
+      558.18
+     ],
+     "color": "#112C3F"
+    },
+    {
+     "name": "",
+     "values": [
+      2556.0
+     ],
+     "color": "#C0DAEE"
+    }
+   ]
+  },
+  "p2-inbound_arrivals_chart": {
+   "categories": [
+    "Royaume-Uni",
+    "Portugal",
+    "Allemagne",
+    "Belgique",
+    "France",
+    "Autres"
+   ],
+   "series": [
+    {
+     "values": [
+      0.3,
+      0.12,
+      0.12,
+      0.08,
+      0.08,
+      0.3
+     ]
+    }
+   ]
+  },
+  "p1-top_com_chart": {
+   "categories": [
+    "Sel"
+   ],
+   "series": [
+    {
+     "name": "Share in %",
+     "values": [
+      1e-05
+     ]
+    }
+   ],
+   "valCeiling": 1,
+   "valHeadroom": 0.5,
+   "rankChars": 4,
+   "valNumFmt": "0.000%",
+   "labelNumFmt": "0.000%",
+   "valUnit": 1e-05
+  },
+  "p2-rail_usage_chart": null,
+  "p2-rail_status_chart": null,
+  "p1-fishing_catch_chart": {
+   "categories": [
+    "Autres",
+    "Mollusques non spécifiés",
+    "Maquereaux",
+    "Poissons non spécifiés",
+    "Thons et bonites"
+   ],
+   "series": [
+    {
+     "values": [
+      0.10805000000000055,
+      0.03631,
+      0.17325,
+      1.72388,
+      3.5054399999999997
+     ],
+     "name": "#REF!",
+     "color": "#4190CB",
+     "format": "0",
+     "labels": {
+      "points": {
+       "0": {
+        "numFmt": "0.0"
+       },
+       "1": {
+        "numFmt": "0.00"
+       },
+       "2": {
+        "numFmt": "0.0"
+       },
+       "3": {
+        "numFmt": "0.0"
+       },
+       "4": {
+        "numFmt": "0.0"
+       }
+      }
+     }
+    }
+   ],
+   "valUnit": 1.0,
+   "labelNumFmt": "0",
+   "valNumFmt": "0"
+  },
+  "p1-fishing_processed_chart": {
+   "categories": [
+    "Autres",
+    "Farine de thon",
+    "Thons et listaos préparés/en conserve",
+    "Thon congelé"
+   ],
+   "series": [
+    {
+     "values": [
+      0.975,
+      1.099,
+      2.293,
+      5.415
+     ],
+     "name": "v",
+     "color": "#4190CB",
+     "format": "0",
+     "labels": {
+      "points": {
+       "0": {
+        "numFmt": "0.0"
+       },
+       "1": {
+        "numFmt": "0.0"
+       },
+       "2": {
+        "numFmt": "0.0"
+       }
+      }
+     }
+    }
+   ],
+   "valUnit": 2,
+   "labelNumFmt": "0",
+   "valNumFmt": "0"
+  },
+  "p2-exp_ru_chart_alt": {
+   "categories": [
+    "2014",
+    "2015",
+    "2016",
+    "2017",
+    "2018",
+    "2019",
+    "2020",
+    "2021"
+   ],
+   "valNumFmt": "#,##0",
+   "series": [
+    {
+     "values": [
+      4.42,
+      18.87,
+      0.81,
+      0.27,
+      39.29,
+      6.35,
+      0.04,
+      24.28
+     ]
+    }
+   ],
+   "valUnit": 10
+  }
+ },
+ "tables": {
+  "p3-pr_1_table": {
+   "name": "",
+   "values": [
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ]
+  },
+  "p3-pr_2_table": {
+   "name": "",
+   "values": [
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ]
+  },
+  "p2-rails_alt_islands_pop_share": {
+   "cells": [
+    null,
+    [
+     "Santiago",
+     "56%"
+    ],
+    [
+     "São Vicente",
+     "15%"
+    ],
+    [
+     "Sal",
+     "7%"
+    ],
+    [
+     "Autres",
+     "22%"
+    ]
+   ]
+  }
+ }
+}

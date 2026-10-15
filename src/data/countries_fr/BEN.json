@@ -1,0 +1,2399 @@
+{
+ "_comment": "Контент страны на языке fr: перевод src/data/countries/BEN.json (scripts/import_gdp.py --translate). Рамки и скрытые блоки — из русского файла.",
+ "code": "BEN",
+ "text": {
+  "p1-TextBox 3588": [
+   [
+    "202",
+    "4",
+    " ",
+    "г."
+   ]
+  ],
+  "p1-TextBox 3671": [
+   [
+    "* Минпродукты - без топливно-энергетических товаров"
+   ]
+  ],
+  "p2-water_comment": [
+   [
+    {
+     "t": "Fin 2023, près de 3 millions de ruraux n'avaient pas accès à l'eau potable, malgré l'extension de la desserte en eau.",
+     "sz": 12.0
+    }
+   ]
+  ],
+  "p2-food_comment": [
+   [
+    {
+     "t": "Environ 547 000 habitants sont en situation alimentaire grave. Près de 83 % des ménages n'ont pas les moyens d'une alimentation saine et complète.",
+     "sz": 12.0
+    }
+   ]
+  ],
+  "p1-el_losses": [
+   [
+    "59%"
+   ]
+  ],
+  "p1-el_rank": [
+   [
+    "30/54"
+   ]
+  ],
+  "p1-el_firms_rank": [
+   [
+    "38",
+    "/54"
+   ]
+  ],
+  "p1-el_losses_rank": [
+   [
+    "54/54"
+   ]
+  ],
+  "p1-el_losses_year": [
+   [
+    "2023 ",
+    "г."
+   ]
+  ],
+  "p2-ind_internet": [
+   [
+    "34%"
+   ]
+  ],
+  "p2-ind_mob": [
+   [
+    "110%"
+   ]
+  ],
+  "p2-broad_mob_conn": [
+   [
+    "79%"
+   ]
+  ],
+  "p2-social_users": [
+   [
+    "17%"
+   ]
+  ],
+  "p2-ind_internet_rank": [
+   [
+    "31/54"
+   ]
+  ],
+  "p2-ind_mob_rank": [
+   [
+    "21/54"
+   ]
+  ],
+  "p2-broad_mob_conn_rank": [
+   [
+    "42/54"
+   ]
+  ],
+  "p2-social_users_rank": [
+   [
+    "32",
+    "/54"
+   ]
+  ],
+  "p2-ind_internet_year": [
+   [
+    "202",
+    "4",
+    " ",
+    "г."
+   ]
+  ],
+  "p2-ind_mob_year": [
+   [
+    "2025 ",
+    "г."
+   ]
+  ],
+  "p2-broad_mob_conn_year": [
+   [
+    "2025 ",
+    "г."
+   ]
+  ],
+  "p2-social_users_year": [
+   [
+    "2025 ",
+    "г."
+   ]
+  ],
+  "p2-price_mob_internet_rank": [
+   [
+    "39",
+    "/54"
+   ]
+  ],
+  "p2-price_mob_internet": [
+   [
+    "2,4"
+   ]
+  ],
+  "p2-price_mob_internet_year": [
+   [
+    "2025 г."
+   ]
+  ],
+  "p2-made_rec_paym": [
+   [
+    "29%"
+   ]
+  ],
+  "p2-made_rec_paym_year": [
+   [
+    "2024 ",
+    "г."
+   ]
+  ],
+  "p2-benchmark_made_rec_paym_value": [
+   [
+    "36%"
+   ]
+  ],
+  "p1-top_1_production_name": [
+   [
+    "Manioc"
+   ]
+  ],
+  "p1-top_2_production_name": [
+   [
+    "Igname"
+   ]
+  ],
+  "p1-top_3_production_name": [
+   [
+    "Maïs"
+   ]
+  ],
+  "p1-top_4_production_name": [
+   [
+    "Palmier à huile"
+   ]
+  ],
+  "p1-agro_others": [
+   [
+    "Остальные"
+   ]
+  ],
+  "p2-airports_title": [
+   [
+    "Le pays compte ",
+    "1 ",
+    "grand aéroport commercial, international : "
+   ]
+  ],
+  "p2-airports_caption": [
+   [
+    ""
+   ]
+  ],
+  "p2-airport_1_card": [
+   [
+    "Cotonou"
+   ],
+   [
+    "Statut : international*"
+   ],
+   [
+    "Capacité en sièges** ",
+    "– 477 000",
+    ""
+   ],
+   [
+    ""
+   ]
+  ],
+  "p2-airport_2_card": [
+   [
+    ""
+   ],
+   [
+    ""
+   ],
+   [
+    ""
+   ],
+   [
+    ""
+   ]
+  ],
+  "p2-airport_3_card": [
+   [
+    ""
+   ],
+   [
+    ""
+   ],
+   [
+    ""
+   ],
+   [
+    ""
+   ]
+  ],
+  "p2-ports_title": [
+   [
+    "Le pays compte ",
+    "1 ",
+    "port en activité"
+   ]
+  ],
+  "p2-ports_caption": [
+   [
+    ""
+   ]
+  ],
+  "p2-port_1_card": [
+   [
+    "Cotonou",
+    " (902 navires/an)"
+   ],
+   [
+    "Par voie maritime : importations ",
+    "100 %",
+    ", exportations ",
+    "100 %"
+   ],
+   [
+    "Основные проходящие отраслевые группы торговли",
+    ":"
+   ],
+   [
+    {
+     "t": "● ",
+     "sz": 10.67
+    },
+    {
+     "t": "Prod. minéraux ",
+     "sz": 9.33
+    },
+    {
+     "t": "● ",
+     "sz": 10.67
+    },
+    {
+     "t": "Prod. végétaux ",
+     "sz": 9.33
+    },
+    {
+     "t": "● ",
+     "sz": 10.67
+    },
+    {
+     "t": "Métaux ",
+     "sz": 9.33
+    }
+   ]
+  ],
+  "p2-port_2_card": [
+   [
+    ""
+   ],
+   [
+    ""
+   ],
+   [
+    ""
+   ],
+   [
+    ""
+   ]
+  ],
+  "p2-port_3_card": [
+   [
+    ""
+   ],
+   [
+    ""
+   ],
+   [
+    ""
+   ],
+   [
+    ""
+   ]
+  ],
+  "p2-school_enrollment_primary": [
+   [
+    "108 %"
+   ]
+  ],
+  "p2-primary_sub_saharan_africa": [
+   [
+    "96%"
+   ]
+  ],
+  "p2-school_enrollment_primary_year": [
+   [
+    "2022"
+   ]
+  ],
+  "p2-school_enrollment_secondary": [
+   [
+    "44 %"
+   ]
+  ],
+  "p2-secondary_sub_saharan_africa": [
+   [
+    "45%"
+   ]
+  ],
+  "p2-school_enrollment_secondary_year": [
+   [
+    "2022"
+   ]
+  ],
+  "p2-school_enrollment_tertiary": [
+   [
+    "10 %"
+   ]
+  ],
+  "p2-tertiary_sub_saharan_africa": [
+   [
+    "9,3%"
+   ]
+  ],
+  "p2-school_enrollment_tertiary_year": [
+   [
+    "2022"
+   ]
+  ],
+  "p2-tertiary_sub_saharan_africa_caption": [
+   [
+    "moyenne de l'Afrique subsaharienne en 2021"
+   ]
+  ],
+  "p2-gov_exp_on_edu_%_gdp": [
+   [
+    "3 % ВВП"
+   ]
+  ],
+  "p2-gov_sub_saharan_africa": [
+   [
+    "3,3%"
+   ]
+  ],
+  "p2-gov_exp_on_edu_%_gdp_year": [
+   [
+    "2023 г."
+   ]
+  ],
+  "p2-gov_sub_saharan_africa_caption": [
+   [
+    "среднее по Африке ниже Сахары в 2023 г."
+   ]
+  ],
+  "p2-h_spend_sh_gdp": [
+   [
+    "3,3%"
+   ]
+  ],
+  "p2-h_spend_sh_gdp_rank": [
+   [
+    "44/54"
+   ]
+  ],
+  "p2-h_spend_year": [
+   [
+    "2023 ",
+    "г."
+   ]
+  ],
+  "p2-fert_rate": [
+   [
+    "4,5"
+   ]
+  ],
+  "p2-fert_rate_rank": [
+   [
+    "12/54"
+   ]
+  ],
+  "p2-fert_rate_year": [
+   [
+    "202",
+    "4",
+    " ",
+    "г."
+   ]
+  ],
+  "p2-inf_mort": [
+   [
+    "45"
+   ]
+  ],
+  "p2-inf_mort_year": [
+   [
+    "202",
+    "4",
+    " ",
+    "г."
+   ]
+  ],
+  "p2-basic_sanit": [
+   [
+    "22%"
+   ]
+  ],
+  "p2-basic_sanit_rank": [
+   [
+    "45",
+    "/54"
+   ]
+  ],
+  "p2-basic_sanit_year": [
+   [
+    "2024",
+    ""
+   ]
+  ],
+  "p2-out_pocket_exp": [
+   [
+    "42%"
+   ]
+  ],
+  "p2-out_pocket_exp_rank": [
+   [
+    "23",
+    "/54"
+   ]
+  ],
+  "p2-out_pocket_exp_year": [
+   [
+    "2023 ",
+    "г."
+   ]
+  ],
+  "p2-beds_per_10000": [
+   [
+    "4,3"
+   ]
+  ],
+  "p2-beds_per_10000_year": [
+   [
+    "2021",
+    ""
+   ]
+  ],
+  "p3-pr_1_title": [
+   [
+    "Projet 1."
+   ]
+  ],
+  "p3-pr_2_title": [
+   [
+    "Projet 2."
+   ]
+  ],
+  "p3-pr_3_title": [
+   [
+    "Projet 3."
+   ]
+  ],
+  "p3-pr_4_title": [
+   [
+    "Projet 4."
+   ]
+  ],
+  "p3-pr_5_title": [
+   [
+    "Projet 5."
+   ]
+  ],
+  "p3-pr_6_title": [
+   [
+    "Projet 6."
+   ]
+  ],
+  "p2-pr_ru_list": [
+   [
+    {
+     "t": "Projets russes au Bénin :",
+     "sz": 11.76
+    }
+   ],
+   [
+    {
+     "t": "Par l'intermédiaire de sa filiale Zarubezhgeologiya, Rosgeologia mène au Bénin des travaux de prévision et de prospection minière dans le cadre d'un contrat avec l'office géologique OBRGM. En novembre 2024, le ministre russe des Ressources naturelles, Alexandre Kozlov, ",
+     "u": false,
+     "b": false,
+     "color": "#000000",
+     "sz": 10.46
+    },
+    {
+     "t": "a confirmé",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://1prime.ru/20241109/afrika-852706435.html",
+     "sz": 10.46
+    },
+    {
+     "t": " la poursuite des travaux au Bénin.",
+     "u": false,
+     "b": false,
+     "color": "#000000",
+     "sz": 10.46
+    }
+   ],
+   [
+    {
+     "t": "En janvier 2026, le gouvernement russe ",
+     "u": false,
+     "b": false,
+     "color": "#000000",
+     "sz": 10.46
+    },
+    {
+     "t": "avait approuvé",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://www.bairdmaritime.com/security/naval/russia-approves-draft-agreement-on-naval-ship-calls-to-benin",
+     "sz": 10.46
+    },
+    {
+     "t": " un projet d'accord avec le Bénin sur une procédure simplifiée d'escale des navires de la marine russe dans les ports du pays, y compris l'avitaillement et le séjour temporaire des équipages. Le ministère russe de la Défense a été chargé de le signer ; en octobre 2026, aucune signature n'avait été annoncée.",
+     "u": false,
+     "b": false,
+     "color": "#000000",
+     "sz": 10.46
+    }
+   ],
+   [
+    {
+     "t": "En 2023, l'Université d'État de l'éducation ",
+     "u": false,
+     "b": false,
+     "color": "#000000",
+     "sz": 10.46
+    },
+    {
+     "t": "a créé",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://riamo.ru/news/obschestvo/gosuniversitet-prosveschenija-podtverdil-status-luchshego-vuza-partnera-afriki",
+     "sz": 10.46
+    },
+    {
+     "t": " à l'Université d'Abomey-Calavi un Centre d'enseignement ouvert en russe et d'apprentissage du russe. En juin 2024, les deux universités ont signé à Kazan un accord d'élargissement de leur coopération, notamment pour la formation dans les TIC, l'IA et les industries créatives.",
+     "u": false,
+     "b": false,
+     "color": "#000000",
+     "sz": 10.46
+    }
+   ],
+   [
+    {
+     "t": "Chaque année, le gouvernement russe ",
+     "u": false,
+     "b": false,
+     "color": "#000000",
+     "sz": 10.46
+    },
+    {
+     "t": "attribue",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://bourses.enseignementsuperieur.gouv.bj/bourse-russe-2026-2027/",
+     "sz": 10.46
+    },
+    {
+     "t": " au Bénin 150 bourses d'État pour étudier dans des universités russes. Pour l'année universitaire 2026/27, les quotas étaient de 45 places en licence, 90 en master et 15 en doctorat et en internat médical ; le ministère béninois de l'Enseignement supérieur a reçu les candidatures jusqu'en janvier 2026.",
+     "u": false,
+     "b": false,
+     "color": "#000000",
+     "sz": 10.46
+    }
+   ],
+   [
+    {
+     "t": "De janvier à août 2026, la Russie ",
+     "u": false,
+     "b": false,
+     "color": "#000000",
+     "sz": 10.46
+    },
+    {
+     "t": "a exporté",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://www.vedomosti.ru/business/news/2026/09/17/1229519-eksport-indeiki",
+     "sz": 10.46
+    },
+    {
+     "t": " vers le Bénin environ 6 500 tonnes de dinde pour plus de 20 M USD : les volumes ont été multipliés par 1,5 et les recettes par 1,9, dépassant déjà le total de toute l'année 2025. C'est un record historique.",
+     "u": false,
+     "b": false,
+     "color": "#000000",
+     "sz": 10.46
+    }
+   ]
+  ],
+  "p1-inv_pr_list": [
+   [
+    {
+     "t": "La zone économique spéciale de Glo-Djigbé s'étend sur 1 640 ha près du port de Cotonou. Plus de 1,4 Md USD d'investissements dans le textile et la transformation agricole ont déjà été annoncés pour la première phase, et la zone doit créer plus de 300 000 emplois d'ici 2030.",
+     "u": false,
+     "color": "#000000",
+     "sz": 8.3
+    }
+   ],
+   [
+    {
+     "t": "La Banque mondiale a accordé au Bénin 150 M USD pour le barrage polyvalent de Dogo-Bis. Le projet doit à la fois accroître la production d'électricité, fournir de l'eau et soutenir un pôle agro-industriel dans la vallée de l'Ouémé. Le financement a été signé en juillet 2026.",
+     "u": false,
+     "color": "#000000",
+     "sz": 8.3
+    }
+   ],
+   [
+    {
+     "t": "Le chinois WAPCO a construit l'oléoduc d'exportation Niger–Bénin, long d'environ 2 000 km, dont 675 km au Bénin. Le projet a coûté 608 Md de francs CFA ; en mai 2024, le premier pétrolier chargé de 1 million de barils est parti du terminal de Sèmè.",
+     "u": false,
+     "color": "#000000",
+     "sz": 8.3
+    }
+   ],
+   [
+    {
+     "t": "Le Bénin construit la centrale solaire FORSUN de 25 MW avec le soutien de l'Agence française de développement et de l'Union européenne. Le projet coûte environ 16 Md de francs CFA ; les travaux ont démarré en novembre 2024.",
+     "u": false,
+     "color": "#000000",
+     "sz": 8.3
+    }
+   ]
+  ],
+  "p1-el_text": [
+   [
+    {
+     "t": "L'accès à l'électricité progresse rapidement au Bénin, mais en 2023 seulement 57 % de la population en disposait, et la couverture ",
+     "sz": 11.5
+    },
+    {
+     "t": "reste",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://africa-energy-portal.org/aep/country/benin",
+     "sz": 11.5
+    },
+    {
+     "t": " particulièrement faible en zone rurale. La demande augmente d'environ 7 % par an, tandis qu'environ 23 % de l'électricité est perdue sur le réseau ou impayée. Les priorités sont d'étendre les lignes de transport et de distribution, de réduire les pertes, d'attirer des investissements et d'accroître la part des énergies renouvelables.",
+     "sz": 11.5
+    }
+   ]
+  ],
+  "p1-pol_text": [
+   [
+    {
+     "t": "Фактический лидер",
+     "sz": 10.67
+    }
+   ],
+   [
+    {
+     "t": "Président Romuald Wadagni",
+     "sz": 10.67
+    }
+   ],
+   [
+    {
+     "t": "En fonction depuis le 24.05.2026 (0 an)",
+     "sz": 10.67
+    }
+   ],
+   [
+    {
+     "t": "Arrivé au pouvoir par succession politique",
+     "sz": 10.67
+    }
+   ],
+   [],
+   [
+    {
+     "t": "Prochaines élections",
+     "sz": 10.67
+    }
+   ],
+   [
+    {
+     "t": "2031 – élection présidentielle",
+     "sz": 10.67
+    }
+   ],
+   [
+    {
+     "t": "(législatives tenues en janv. 2026)",
+     "sz": 10.67
+    }
+   ]
+  ],
+  "p1-pol_territory": [
+   [
+    "90%"
+   ],
+   [
+    "территорий под эффективным контролем государства*"
+   ]
+  ],
+  "p1-import_total": [
+   [
+    "757"
+   ],
+   [
+    "677"
+   ],
+   [
+    "537"
+   ],
+   [
+    "461"
+   ],
+   [
+    "376"
+   ],
+   [
+    "253"
+   ],
+   [
+    "95"
+   ],
+   [
+    "54"
+   ],
+   [
+    "51"
+   ],
+   [
+    "105"
+   ]
+  ],
+  "p1-export_total": [
+   [
+    "526"
+   ],
+   [
+    "240"
+   ],
+   [
+    "173"
+   ],
+   [
+    "58"
+   ],
+   [
+    "42"
+   ],
+   [
+    "39"
+   ],
+   [
+    "16"
+   ],
+   [
+    "6"
+   ],
+   [
+    "6"
+   ],
+   [
+    "7"
+   ]
+  ],
+  "p2-roads_km_1": [
+   [
+    "973"
+   ]
+  ],
+  "p2-roads_km_2": [
+   [
+    "3 267"
+   ]
+  ],
+  "p2-roads_km_3": [
+   [
+    "2 561"
+   ]
+  ],
+  "p2-roads_km_4": [
+   [
+    "146"
+   ]
+  ],
+  "p1-pol_note": [
+   [
+    "*Территория, где государство ",
+    "сохраняет",
+    " верховную власть и способно подавить конкурирующие центры контроля"
+   ]
+  ],
+  "p1-debt_note": [
+   [
+    "Прим: Кредиты от международных организаций, как правило, низкорисковые и предоставляются по льготным ставкам"
+   ]
+  ],
+  "p1-investors_info": [
+   [
+    "Principaux investisseurs en 2024, part en %"
+   ]
+  ],
+  "p1-agro_info": [
+   [
+    "4 principales cultures, 2022",
+    ",",
+    " Mt"
+   ]
+  ],
+  "p1-debt_source": [
+   [
+    "Source : FMI"
+   ]
+  ],
+  "p1-res_comment": [
+   [
+    "* Страна входит в Западноафриканский экономический и валютный союз. Резервы стран союза объединены и управляются единым ЦБ. Расчетные доли в общих резервах не публикуются, поэтому показатель приводится по союзу в целом"
+   ]
+  ],
+  "p1-res_star": [
+   [
+    "*"
+   ]
+  ],
+  "p2-tr_ru_source": [
+   [
+    "Source : ",
+    "UN Comtrade, ",
+    "données",
+    " du Bénin"
+   ]
+  ],
+  "p2-TextBox 48": [
+   [
+    "млн чел."
+   ]
+  ],
+  "p2-tour_dir_gdp": [
+   [
+    "1,6%"
+   ]
+  ],
+  "p2-TextBox 15": [
+   [
+    "3%"
+   ]
+  ],
+  "p2-TextBox 10": [
+   [
+    "202",
+    "5",
+    " ",
+    "г."
+   ]
+  ],
+  "p2-TextBox 16": [
+   [
+    "среднее по Африке "
+   ]
+  ],
+  "p2-tour_dir_empl": [
+   [
+    "1,8%"
+   ]
+  ],
+  "p2-TextBox 18": [
+   [
+    "2,1%"
+   ]
+  ],
+  "p2-TextBox 34": [
+   [
+    "202",
+    "5",
+    " ",
+    "г."
+   ]
+  ],
+  "p2-TextBox 38": [
+   [
+    "Прямой вклад туризма в занятость, % общей занятости"
+   ]
+  ],
+  "p2-TextBox 20": [
+   [
+    "среднее по Африке "
+   ]
+  ],
+  "p2-rail_km": [
+   [
+    {
+     "t": "442 km",
+     "sz": 16.0
+    }
+   ],
+   [
+    "действующих ж/д"
+   ]
+  ],
+  "p2-rail_km_rank": [
+   [
+    "27/54"
+   ]
+  ],
+  "p2-TextBox 3630": [
+   [
+    ""
+   ]
+  ],
+  "p2-mode_IPS_ru": [
+   [
+    {
+     "t": "Non",
+     "sz": 10.67
+    }
+   ]
+  ],
+  "p2-status_id": [
+   [
+    {
+     "t": "En place",
+     "sz": 10.67
+    }
+   ],
+   [
+    ""
+   ]
+  ],
+  "p2-status_dpi": [
+   [
+    {
+     "t": "En place",
+     "sz": 10.67
+    }
+   ]
+  ],
+  "p2-status_dpi_year": [
+   [
+    "en 2025"
+   ]
+  ],
+  "p2-datacenters": [
+   [
+    "1"
+   ]
+  ],
+  "p2-mode_IPS_ru_year": [
+   [
+    "2026 г."
+   ]
+  ],
+  "p2-status_id_year": [
+   [
+    "en 2025"
+   ]
+  ],
+  "p2-median_speed_fixed_internet_ookla": [
+   [
+    "43"
+   ]
+  ],
+  "p2-edu_source": [
+   [
+    "Source : Banque mondiale"
+   ]
+  ],
+  "p1-gdp_str_year": [
+   [
+    "Structure du PIB (valeur ajoutée), 2022"
+   ]
+  ],
+  "p1-gdp_str_source": [
+   [
+    "Источник: Африканский банк развития"
+   ]
+  ],
+  "p1-gdp_ppp": [
+   [
+    "71,4"
+   ]
+  ],
+  "p1-gdp_n": [
+   [
+    "24,6"
+   ]
+  ],
+  "p1-pop": [
+   [
+    "14,8"
+   ]
+  ],
+  "p1-sur": [
+   [
+    "115"
+   ]
+  ],
+  "p1-gdp_pc_ppp": [
+   [
+    "4",
+    ",",
+    "8"
+   ]
+  ],
+  "p1-fert": [
+   [
+    "4,5"
+   ]
+  ],
+  "p1-res": [
+   [
+    "7,0"
+   ]
+  ],
+  "p1-tr_b": [
+   [
+    "-3%"
+   ]
+  ],
+  "p1-gdp_ppp_rank": [
+   [
+    "24",
+    "/54"
+   ]
+  ],
+  "p1-gdp_n_rank": [
+   [
+    "24/54"
+   ]
+  ],
+  "p1-pop_rank": [
+   [
+    "28/54"
+   ]
+  ],
+  "p1-fert_rank": [
+   [
+    "12/54"
+   ]
+  ],
+  "p1-sur_rank": [
+   [
+    "38/54"
+   ]
+  ],
+  "p1-gdp_pc_ppp_rank": [
+   [
+    "28/54"
+   ]
+  ],
+  "p1-sov_r": [
+   [
+    "B+"
+   ]
+  ],
+  "p1-sov_sour": [
+   [
+    "Fitch"
+   ]
+  ],
+  "p1-res_year": [
+   [
+    "2025",
+    ""
+   ]
+  ],
+  "p1-tr_b_year": [
+   [
+    "202",
+    "5",
+    " ",
+    "г."
+   ]
+  ],
+  "p1-sources_explanation": [
+   [
+    "X/54 – ",
+    "рейтинг среди стран Африки (без Западной Сахары)"
+   ]
+  ],
+  "p1-el_access": [
+   [
+    "59%"
+   ]
+  ],
+  "p1-el_firms": [
+   [
+    "86%"
+   ]
+  ],
+  "p1-el_firms_year": [
+   [
+    "202",
+    "4",
+    " ",
+    "г."
+   ]
+  ],
+  "p1-generation_title": [
+   [
+    "Principales sources d'énergie – gaz et produits pétroliers"
+   ]
+  ],
+  "p1-gdp_note": [
+   [
+    {
+     "t": "Croissance annuelle moyenne de 7,1 % sur 2021–2025.",
+     "sz": 12.0
+    }
+   ],
+   [
+    {
+     "t": "En 2025, la croissance ",
+     "sz": 12.0
+    },
+    {
+     "t": "s'est accélérée",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://www.afdb.org/en/countries-west-africa-republic-benin/benin-economic-outlook",
+     "sz": 12.0
+    },
+    {
+     "t": ", passant de 7,5 % à 8,1 %, portée par les travaux publics, l'industrie textile et la transformation agricole.",
+     "sz": 12.0
+    }
+   ],
+   [
+    {
+     "t": "La BAD prévoit 7,0 % en 2026 et 7,1 % en 2027, grâce à l'extension de la zone industrielle GDIZ, à la modernisation du port de Cotonou et au lancement de projets extractifs.",
+     "sz": 12.0
+    }
+   ]
+  ],
+  "p1-debt_caption": [
+   [
+    "Dette extérieure en 2024 – 42 % du PIB"
+   ],
+   [
+    "Risque de surendettement – ",
+    "modéré"
+   ]
+  ],
+  "p1-import_info": [
+   [
+    "Импорт, 2024 г."
+   ]
+  ],
+  "p1-export_title": [
+   [
+    "Экспорт, 2024 г."
+   ]
+  ],
+  "p1-import_subtitle": [
+   [
+    {
+     "t": "Principal groupe d'importation – céréales",
+     "sz": 13.33
+    }
+   ]
+  ],
+  "p1-TextBox 3613": [
+   [
+    {
+     "t": "Principal groupe d'exportation – coton",
+     "sz": 13.33
+    }
+   ]
+  ],
+  "p1-investors_title": [
+   [
+    "Principaux investisseurs – France et Chine"
+   ]
+  ],
+  "p2-tourism_note": [
+   [
+    "Прим: Въездные туристические прибытия включают отдых, посещение родственников, шопинг и деловые поездки, но исключают трудовую миграцию."
+   ],
+   [
+    "Источник:",
+    " World Travel & Tourism Council "
+   ]
+  ],
+  "p2-inbound_arrivals_title": [
+   [
+    "Principaux marchés émetteurs : le Nigeria et le Niger"
+   ]
+  ],
+  "p2-total_visitors_mln": [
+   [
+    "Всего"
+   ],
+   [
+    "321"
+   ],
+   [
+    "тыс. чел."
+   ]
+  ],
+  "p2-water_caption": [
+   [
+    "Доступ к улучшенным источникам воды (менее 30 мин. на поход туда-обратно), доля населения, 2024 г."
+   ]
+  ],
+  "p2-water_title": [
+   [
+    "Accès à l'eau – moyen"
+   ]
+  ],
+  "p2-imp_ru_title": [
+   [
+    "Exportations russes, M USD, 2024 "
+   ]
+  ],
+  "p2-exp_ru_title": [
+   [
+    "Importations russes, M USD, 2024 "
+   ]
+  ],
+  "p2-food_africa_total": [
+   [
+    "2556 ккал "
+   ]
+  ],
+  "p2-food_country_total": [
+   [
+    "2 786 kcal "
+   ]
+  ],
+  "p2-food_title": [
+   [
+    {
+     "t": "Culture principale – riz",
+     "sz": 12.83
+    }
+   ]
+  ],
+  "p2-food_info": [
+   [
+    "Источники пищевой энергии, "
+   ],
+   [
+    "ккал на душу населения в день, 2023 г."
+   ]
+  ],
+  "p1-title": [
+   [
+    {
+     "t": "BÉNIN : ",
+     "sz": 32.0
+    },
+    {
+     "t": "ÉCONOMIE COMMERCIALE ET AGRICOLE EN INDUSTRIALISATION ACCÉLÉRÉE",
+     "sz": 32.0
+    }
+   ]
+  ],
+  "p1-description": [
+   [
+    {
+     "t": "La croissance du Bénin repose sur le commerce et les transports, la construction, la transformation agricole et les exportations de coton, de noix de cajou et d'autres cultures. Le port de Cotonou relie le pays aux marchés du Niger et du Nigeria, ce qui rend l'économie sensible aux variations du transit régional. Les nouvelles capacités industrielles développent la transformation locale, mais la forte informalité et l'étroitesse de l'assiette fiscale freinent l'investissement public.",
+     "sz": 12.5
+    }
+   ]
+  ],
+  "p1-top_com_1_rank": [
+   [
+    "100e"
+   ]
+  ],
+  "p1-top_com_2_rank": [
+   [
+    "99e"
+   ]
+  ],
+  "p1-top_com_3_rank": [
+   [
+    ""
+   ]
+  ],
+  "p1-top_com_4_rank": [
+   [
+    ""
+   ]
+  ],
+  "p1-top_com_5_rank": [
+   [
+    ""
+   ]
+  ],
+  "p1-top_com_6_rank": [
+   [
+    ""
+   ]
+  ],
+  "p1-top_com_7_rank": [
+   [
+    ""
+   ]
+  ],
+  "p1-top_com_8_rank": [
+   [
+    ""
+   ]
+  ],
+  "p1-top_com_9_rank": [
+   [
+    ""
+   ]
+  ],
+  "p1-top_com_10_rank": [
+   [
+    ""
+   ]
+  ],
+  "p1-top_com_info": [
+   [
+    "Доля мировой добычи, 2024 г."
+   ]
+  ]
+ },
+ "charts": {
+  "p1-agro_chart": {
+   "categories": [
+    "Ressources",
+    "Utilisations",
+    "Ressources",
+    "Utilisations",
+    "Ressources",
+    "Utilisations",
+    "Ressources",
+    "Utilisations",
+    "Ressources",
+    "Utilisations"
+   ],
+   "labelNumFmt": "0.0",
+   "series": [
+    {
+     "values": [
+      null,
+      7.6,
+      null,
+      0.1,
+      null,
+      1.76,
+      null,
+      3.64,
+      null,
+      2.85
+     ],
+     "labels": {
+      "points": {
+       "3": {
+        "delete": true
+       }
+      }
+     },
+     "name": "Consommation, etc.",
+     "color": "#112C3F"
+    },
+    {
+     "values": [
+      null,
+      3.03,
+      null,
+      0.8,
+      null,
+      0.61,
+      null,
+      null,
+      null,
+      1.5
+     ],
+     "labels": {
+      "points": {
+       "5": {
+        "delete": true
+       }
+      }
+     },
+     "name": "Transformation ",
+     "color": "#4190CB"
+    },
+    {
+     "values": [
+      null,
+      0.49,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "labels": {
+      "points": {
+       "1": {
+        "delete": true
+       }
+      }
+     },
+     "name": "Exportations",
+     "color": "#C0DAEE"
+    },
+    {
+     "values": [
+      3.39,
+      null,
+      0.73,
+      null,
+      1.62,
+      null,
+      3.21,
+      null,
+      4.35,
+      null
+     ],
+     "labels": {
+      "points": {
+       "2": {
+        "delete": true
+       }
+      }
+     },
+     "name": "Production",
+     "color": "#808080"
+    },
+    {
+     "values": [
+      5.44,
+      null,
+      0.17,
+      null,
+      0.75,
+      null,
+      0.42,
+      null,
+      null,
+      null
+     ],
+     "labels": {
+      "points": {
+       "2": {
+        "delete": true
+       },
+       "4": {
+        "delete": true
+       },
+       "6": {
+        "delete": true
+       }
+      }
+     },
+     "name": "Variation des stocks",
+     "color": "#BFBFBF"
+    },
+    {
+     "values": [
+      2.29,
+      null,
+      null,
+      null,
+      0.01,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "labels": {
+      "points": {
+       "4": {
+        "delete": true
+       }
+      }
+     },
+     "name": "Importations",
+     "color": "#D9D9D9"
+    }
+   ],
+   "valUnit": 2,
+   "valMax": 12
+  },
+  "p1-debt_treemap": {
+   "nodes": [
+    {
+     "path": [
+      "Créanciers multilatéraux",
+      "Créanciers multilatéraux"
+     ],
+     "value": 0.18864647695981498,
+     "color": "#80B5DC"
+    },
+    {
+     "path": [
+      "Obligations",
+      "Obligations"
+     ],
+     "value": 0.10345512922766163,
+     "color": "#C0DAEE"
+    },
+    {
+     "path": [
+      "Créanciers\nbilatéraux",
+      "France"
+     ],
+     "value": 0.04,
+     "color": "#112C3F"
+    },
+    {
+     "path": [
+      "Créanciers\nbilatéraux",
+      "Allemagne"
+     ],
+     "value": 0.032205080061588766,
+     "color": "#112C3F"
+    },
+    {
+     "path": [
+      "Créanciers\nbilatéraux",
+      "Autres"
+     ],
+     "value": 0.05093632955499528,
+     "color": "#112C3F"
+    }
+   ],
+   "empty": false
+  },
+  "p1-import_chart": {
+   "categories": [
+    "Autres",
+    "Bois",
+    "Produits minéraux*",
+    "Textiles",
+    "Métaux",
+    "Produits végétaux",
+    "Produits pétroliers, gaz",
+    "Produits chimiques",
+    "Machines et équip.",
+    "Céréales"
+   ],
+   "series": [
+    {
+     "name": "Inde",
+     "values": [
+      0.062894,
+      0.047705,
+      0.0186,
+      0.043896,
+      0.033097,
+      0.0094,
+      0.020802,
+      0.0687,
+      0.002347,
+      0.6453
+     ],
+     "color": "#173A54"
+    },
+    {
+     "name": "Bangladesh",
+     "values": [
+      0.0,
+      0.0,
+      0.0,
+      0.0004,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.007668,
+      0.0
+     ],
+     "color": "#4190CB"
+    },
+    {
+     "name": "Chine",
+     "values": [
+      0.352565,
+      0.185919,
+      0.0191,
+      0.319168,
+      0.337466,
+      0.0507,
+      0.008501,
+      0.0699,
+      0.000242,
+      0.0
+     ],
+     "color": "#80B5DC"
+    },
+    {
+     "name": "France",
+     "values": [
+      0.145585,
+      0.138914,
+      0.0044,
+      0.074193,
+      0.094891,
+      0.1361,
+      0.019002,
+      0.233,
+      0.22236,
+      0.0002
+     ],
+     "color": "#C0DAEE"
+    },
+    {
+     "name": "États-Unis",
+     "values": [
+      0.0024,
+      0.035204,
+      0.0006,
+      0.010399,
+      0.005299,
+      0.0313,
+      0.045305,
+      0.1915,
+      0.083717,
+      0.0015
+     ],
+     "color": "#C0DAEECC"
+    },
+    {
+     "name": "Autres",
+     "values": [
+      0.436556,
+      0.592259,
+      0.9573,
+      0.551945,
+      0.529247,
+      0.7725,
+      0.906391,
+      0.4369,
+      0.683666,
+      0.353
+     ],
+     "color": "#D9D9D9B8"
+    }
+   ]
+  },
+  "p1-export_chart": {
+   "categories": [
+    "Autres",
+    "Produits chimiques",
+    "Textiles",
+    "Bois",
+    "Combustibles, énergie",
+    "Machines et équip.",
+    "Métaux",
+    "Graines oléagineuses",
+    "Produits végétaux",
+    "Coton"
+   ],
+   "series": [
+    {
+     "name": "Inde",
+     "values": [
+      0.0,
+      0.0,
+      0.007499,
+      0.903,
+      0.2651,
+      0.0188,
+      0.0034,
+      0.151585,
+      0.1408,
+      0.0019
+     ],
+     "color": "#173A54"
+    },
+    {
+     "name": "Bangladesh",
+     "values": [
+      0.0,
+      0.0,
+      0.024498,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0002,
+      0.914391
+     ],
+     "color": "#4190CB"
+    },
+    {
+     "name": "Chine",
+     "values": [
+      0.031797,
+      0.0034,
+      0.0001,
+      0.0393,
+      0.0714,
+      0.1134,
+      0.0365,
+      0.158584,
+      0.0189,
+      0.007401
+     ],
+     "color": "#80B5DC"
+    },
+    {
+     "name": "France",
+     "values": [
+      0.162984,
+      0.016698,
+      0.133387,
+      0.0027,
+      0.0,
+      0.0115,
+      0.0016,
+      0.0034,
+      0.035,
+      0.0
+     ],
+     "color": "#C0DAEE"
+    },
+    {
+     "name": "Autres",
+     "values": [
+      0.805219,
+      0.979902,
+      0.834517,
+      0.055,
+      0.6635,
+      0.8563,
+      0.9585,
+      0.686431,
+      0.8051,
+      0.076308
+     ],
+     "color": "#D9D9D9B8"
+    }
+   ]
+  },
+  "p1-investors_chart": {
+   "categories": [
+    "France",
+    "Chine",
+    "Maurice",
+    "Maroc",
+    "Afrique du Sud",
+    "Autres pays"
+   ],
+   "series": [
+    {
+     "values": [
+      0.3845,
+      0.20451,
+      0.07685,
+      0.06911,
+      0.06828,
+      0.19675
+     ]
+    }
+   ]
+  },
+  "p2-water_chart": {
+   "categories": [
+    "Afrique\nsubsah.",
+    "Bénin",
+    "Monde"
+   ],
+   "series": [
+    {
+     "values": [
+      0.675358,
+      0.695868,
+      0.914529
+     ],
+     "points": {
+      "0": "#4190CB99",
+      "1": "#4190CB",
+      "2": "#4190CB99"
+     }
+    }
+   ]
+  },
+  "p2-pop_chart": {
+   "categories": [
+    "2000",
+    "2025",
+    "2050"
+   ],
+   "labelNumFmt": "#,##0,",
+   "series": [
+    {
+     "name": "Moins de 15 ans",
+     "values": [
+      3281.39,
+      6112.38,
+      8089.42
+     ],
+     "labels": {
+      "points": {
+       "0": {
+        "numFmt": "#,##0,"
+       },
+       "1": {
+        "numFmt": "#,##0,"
+       },
+       "2": {
+        "numFmt": "#,##0,"
+       }
+      }
+     }
+    },
+    {
+     "name": "15–59 ans",
+     "values": [
+      3591.83,
+      7955.16,
+      14521.32
+     ],
+     "labels": {
+      "points": {
+       "0": {
+        "numFmt": "#,##0,"
+       },
+       "1": {
+        "numFmt": "#,##0,"
+       },
+       "2": {
+        "numFmt": "#,##0,"
+       }
+      }
+     }
+    },
+    {
+     "name": "60 ans et plus",
+     "values": [
+      348.41,
+      746.93,
+      1823.07
+     ],
+     "labels": {
+      "points": {
+       "0": {
+        "numFmt": "#,##0.0,"
+       },
+       "1": {
+        "numFmt": "#,##0.0,"
+       },
+       "2": {
+        "numFmt": "#,##0,"
+       }
+      }
+     }
+    },
+    {
+     "name": "Âge médian, ans (axe de droite)",
+     "values": [
+      16.02,
+      18.05,
+      22.96
+     ]
+    }
+   ],
+   "valUnit": 10000
+  },
+  "p2-imp_ru_chart": {
+   "categories": [
+    "Machines et équip.",
+    "Produits chimiques",
+    "Produits végétaux",
+    "Produits pétroliers, gaz"
+   ],
+   "valNumFmt": "#,##0",
+   "valUnit": 50,
+   "labelNumFmt": "#,##0",
+   "series": [
+    {
+     "values": [
+      0.07,
+      0.57,
+      2.15,
+      155.53
+     ],
+     "name": "2024",
+     "labels": {
+      "points": {
+       "0": {
+        "numFmt": "#,##0.0"
+       },
+       "1": {
+        "numFmt": "#,##0.0"
+       },
+       "2": {
+        "numFmt": "#,##0.0"
+       },
+       "3": {
+        "numFmt": "#,##0"
+       }
+      }
+     }
+    }
+   ]
+  },
+  "p1-generation_chart": {
+   "categories": [
+    "Bénin"
+   ],
+   "series": [
+    {
+     "name": "Gaz",
+     "values": [
+      0.722777
+     ],
+     "color": "#0C1D2A"
+    },
+    {
+     "name": "Produits pétroliers et autres combustibles fossiles",
+     "values": [
+      0.237622
+     ],
+     "color": "#4190CB"
+    },
+    {
+     "name": "Énergie solaire",
+     "values": [
+      0.0396
+     ],
+     "color": "#C0DAEE"
+    }
+   ]
+  },
+  "p2-roads_chart": {
+   "categories": [
+    "Autres routes",
+    "Routes régionales",
+    "Routes nationales",
+    "Grands axes"
+   ],
+   "series": [
+    {
+     "values": [
+      0.07069320521619767,
+      0.12780663048147137,
+      0.7935784028649261,
+      1.0
+     ],
+     "labels": {
+      "points": {}
+     }
+    },
+    {
+     "values": [
+      0.9293067947838023,
+      0.8721933695185287,
+      0.2064215971350739,
+      0.0
+     ]
+    }
+   ]
+  },
+  "p1-gdp_chart": {
+   "categories": [
+    "2021",
+    "2022",
+    "2023",
+    "2024",
+    "2025",
+    "2026",
+    "2027",
+    "2028",
+    "2029",
+    "2030",
+    "2031"
+   ],
+   "series": [
+    {
+     "name": "Bénin,\nBAD, mai 2026",
+     "values": [
+      null,
+      null,
+      null,
+      null,
+      8.1,
+      6.6473,
+      7.148,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "name": "Bénin,\nFMI, oct. 2026",
+     "values": [
+      7.2,
+      6.3,
+      6.4,
+      7.5,
+      8.1,
+      7.0,
+      6.8,
+      6.8,
+      6.7,
+      6.7,
+      6.7
+     ]
+    },
+    {
+     "name": "Afrique,\nFMI, oct. 2026",
+     "values": [
+      4.1,
+      4.5,
+      3.4,
+      3.5,
+      4.5,
+      4.6,
+      4.5,
+      4.5,
+      4.7,
+      4.6,
+      4.6
+     ]
+    }
+   ],
+   "valUnit": 2
+  },
+  "p1-gdp_structure_treemap": {
+   "nodes": [
+    {
+     "path": [
+      "Agriculture"
+     ],
+     "value": 0.297896,
+     "color": "#173A54"
+    },
+    {
+     "path": [
+      "Extraction"
+     ],
+     "value": 0.00448,
+     "color": "#112C3F"
+    },
+    {
+     "path": [
+      "Industrie"
+     ],
+     "value": 0.108527,
+     "color": "#4190CB"
+    },
+    {
+     "path": [
+      "Énergie, eau"
+     ],
+     "value": 0.009967,
+     "color": "#26587E"
+    },
+    {
+     "path": [
+      "Construction"
+     ],
+     "value": 0.065338,
+     "color": "#326F9F"
+    },
+    {
+     "path": [
+      "Services",
+      "Commerce, hôtels et restaurants"
+     ],
+     "value": 0.160239,
+     "color": "#80B5DC"
+    },
+    {
+     "path": [
+      "Services",
+      "Transports, stockage et télécoms"
+     ],
+     "value": 0.11747,
+     "color": "#80B5DC"
+    },
+    {
+     "path": [
+      "Services",
+      "Finance, assurance, immobilier et services aux entreprises"
+     ],
+     "value": 0.098361,
+     "color": "#80B5DC"
+    },
+    {
+     "path": [
+      "Services",
+      "Adm. publique et sécurité"
+     ],
+     "value": 0.075865,
+     "color": "#80B5DC"
+    },
+    {
+     "path": [
+      "Services",
+      "Éducation"
+     ],
+     "value": 0.049757,
+     "color": "#80B5DC"
+    },
+    {
+     "path": [
+      "Services",
+      "Santé"
+     ],
+     "value": 0.0121,
+     "color": "#80B5DC"
+    },
+    {
+     "path": [
+      "Services",
+      "Arts, spectacles et loisirs"
+     ],
+     "value": 0,
+     "color": "#80B5DC"
+    },
+    {
+     "path": [
+      "Services",
+      "Intermédiation financière"
+     ],
+     "value": 0,
+     "color": "#80B5DC"
+    }
+   ],
+   "empty": false
+  },
+  "p2-food_chart": {
+   "categories": [
+    "Afrique",
+    "Bénin"
+   ],
+   "series": [
+    {
+     "name": "Autres",
+     "values": [
+      null,
+      1135.69
+     ],
+     "color": "#D9D9D980"
+    },
+    {
+     "name": "Blé",
+     "values": [
+      null,
+      102.23
+     ],
+     "color": "#B3C5CE"
+    },
+    {
+     "name": "Maïs",
+     "values": [
+      null,
+      287.43
+     ],
+     "color": "#C0DAEE"
+    },
+    {
+     "name": "Manioc",
+     "values": [
+      null,
+      360.32
+     ],
+     "color": "#80B5DC"
+    },
+    {
+     "name": "Igname",
+     "values": [
+      null,
+      363.26
+     ],
+     "color": "#4190CB"
+    },
+    {
+     "name": "Riz",
+     "values": [
+      null,
+      537.07
+     ],
+     "color": "#112C3F"
+    },
+    {
+     "name": "",
+     "values": [
+      2556.0
+     ],
+     "color": "#C0DAEE"
+    }
+   ]
+  },
+  "p2-inbound_arrivals_chart": {
+   "categories": [
+    "Nigeria",
+    "Niger",
+    "Burkina Faso",
+    "France",
+    "Togo",
+    "Autres"
+   ],
+   "series": [
+    {
+     "values": [
+      0.080808,
+      0.060606,
+      0.050505,
+      0.050505,
+      0.050505,
+      0.707071
+     ]
+    }
+   ]
+  },
+  "p2-exp_ru_chart": {
+   "categories": [
+    "Produits pétroliers, gaz",
+    "Graines oléagineuses"
+   ],
+   "valNumFmt": "#,##0",
+   "valUnit": 1,
+   "labelNumFmt": "#,##0",
+   "series": [
+    {
+     "values": [
+      1.54,
+      3.09
+     ],
+     "name": "2024",
+     "labels": {
+      "points": {
+       "0": {
+        "numFmt": "#,##0.0"
+       },
+       "1": {
+        "numFmt": "#,##0"
+       }
+      }
+     }
+    }
+   ]
+  },
+  "p1-top_com_chart": {
+   "categories": [
+    "Or",
+    "Sel"
+   ],
+   "series": [
+    {
+     "name": "Share in %",
+     "values": [
+      2e-06,
+      2e-06
+     ]
+    }
+   ],
+   "valCeiling": 1,
+   "valHeadroom": 0.5,
+   "rankChars": 5,
+   "valNumFmt": "0.0000%",
+   "labelNumFmt": "0.0000%",
+   "valUnit": 1e-06
+  },
+  "p2-rail_usage_chart": {
+   "categories": [
+    "Bénin"
+   ],
+   "series": [
+    {
+     "name": "fret",
+     "values": [
+      1.0
+     ],
+     "color": "#112C3F"
+    }
+   ]
+  },
+  "p2-rail_status_chart": {
+   "categories": [
+    "Bénin"
+   ],
+   "series": [
+    {
+     "name": "en service",
+     "values": [
+      0.920034
+     ],
+     "color": "#C0DAEE"
+    },
+    {
+     "name": "abandonnée",
+     "values": [
+      0.063399
+     ],
+     "color": "#80B5DC",
+     "labels": {
+      "points": {
+       "0": {
+        "delete": true
+       }
+      }
+     }
+    },
+    {
+     "name": "désaffectée",
+     "values": [
+      0.006712
+     ],
+     "color": "#112C3F",
+     "labels": {
+      "points": {
+       "0": {
+        "delete": true
+       }
+      }
+     }
+    },
+    {
+     "name": "inconnu",
+     "values": [
+      0.009855
+     ],
+     "color": "#0C1D2A",
+     "labels": {
+      "points": {
+       "0": {
+        "delete": true
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ "tables": {
+  "p3-pr_1_table": {
+   "name": "",
+   "values": [
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ]
+  },
+  "p3-pr_2_table": {
+   "name": "",
+   "values": [
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ]
+  }
+ }
+}

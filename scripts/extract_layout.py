@@ -8,6 +8,9 @@
     python scripts/extract_layout.py "путь/к/template_ru.pptx"
     python scripts/extract_layout.py sheet_en      # английский лист: template_eng.pptx
     python scripts/extract_layout.py slide         # формат слайда: slide_1.pptx
+    python scripts/extract_layout.py slide_en      # английский слайд: slide_1_eng.pptx
+    python scripts/extract_layout.py sheet_fr      # французский лист: template_fra.pptx
+    python scripts/extract_layout.py slide_fr      # французский слайд: slide_1_fra.pptx
 
 Пересобирать после каждого изменения шаблона в PowerPoint.
 """
@@ -233,18 +236,27 @@ def _apply_lum(hex_color, lum_mod, lum_off):
     return '#%02X%02X%02X' % (round(r * 255), round(g * 255), round(b * 255))
 
 
+# Предустановленные цвета (a:prstClr): так в шаблоне слайда набран белый
+# текст правой колонки. Остальные имена встречаются редко — чёрный.
+PRESET_COLORS = {'white': '#FFFFFF', 'black': '#000000', 'gray': '#808080',
+                 'red': '#FF0000', 'blue': '#0000FF', 'green': '#008000'}
+
+
 def color_from(el, theme_colors):
-    """Цвет из srgbClr/schemeClr с учётом lumMod/lumOff/alpha."""
+    """Цвет из srgbClr/schemeClr/prstClr с учётом lumMod/lumOff/alpha."""
     if el is None:
         return None
     srgb = el.find(f'{{{A}}}srgbClr')
     scheme = el.find(f'{{{A}}}schemeClr')
-    src = srgb if srgb is not None else scheme
+    preset = el.find(f'{{{A}}}prstClr')
+    src = srgb if srgb is not None else scheme if scheme is not None else preset
     if src is None:
         return None
 
     if src is srgb:
         base = '#' + src.get('val').upper()
+    elif src is preset:
+        base = PRESET_COLORS.get(src.get('val'), '#000000')
     else:
         base = theme_colors.get(src.get('val'), '#000000')
 
@@ -1054,6 +1066,65 @@ def name_of(node):
     return nv.get('name') if nv is not None else ''
 
 
+def inherit_placeholder(node, slide):
+    """Копия заполнителя (p:ph) с тем, что он наследует от макета слайда:
+    рамкой (a:xfrm) и стилем текста первого уровня. Стиль заголовка
+    дополняется стилем мастера (titleStyle): кегль, начертание, цвет,
+    шрифт — то, что PowerPoint берёт, когда у прогона своего нет.
+    Узел самого слайда не меняется. Не заполнитель — узел как есть."""
+    ph = node.find(f'{{{P}}}nvSpPr/{{{P}}}nvPr/{{{P}}}ph')
+    if ph is None:
+        return node
+    kind, idx = ph.get('type', 'body'), ph.get('idx')
+    layout = slide.slide_layout._element
+
+    def match(sp):
+        other = sp.find(f'{{{P}}}nvSpPr/{{{P}}}nvPr/{{{P}}}ph')
+        if other is None:
+            return False
+        if idx is not None and other.get('idx') == idx:
+            return True
+        return other.get('type', 'body') == kind and kind in ('title', 'ctrTitle')
+
+    source = next((sp for sp in layout.iter(f'{{{P}}}sp') if match(sp)), None)
+    xfrm = source.find(f'{{{P}}}spPr/{{{A}}}xfrm') if source is not None else None
+    if xfrm is None:
+        return node
+    copy = etree.fromstring(etree.tostring(node))
+    sp_pr = copy.find(f'{{{P}}}spPr')
+    sp_pr.insert(0, etree.fromstring(etree.tostring(xfrm)))
+
+    # уровень 1 стиля: заполнитель макета, поверх — мастер (для заголовка)
+    level = etree.Element(f'{{{A}}}lvl1pPr')
+    defaults = etree.SubElement(level, f'{{{A}}}defRPr')
+    sources = [source.find(f'{{{P}}}txBody/{{{A}}}lstStyle/{{{A}}}lvl1pPr')]
+    if kind in ('title', 'ctrTitle'):
+        master = slide.slide_layout.slide_master._element
+        sources.append(master.find(f'{{{P}}}txStyles/{{{P}}}titleStyle/{{{A}}}lvl1pPr'))
+    for found in filter(lambda item: item is not None, sources):
+        for name, value in found.attrib.items():
+            if level.get(name) is None:
+                level.set(name, value)
+        own = found.find(f'{{{A}}}defRPr')
+        if own is None:
+            continue
+        for name, value in own.attrib.items():
+            if defaults.get(name) is None:
+                defaults.set(name, value)
+        for child in own:
+            if defaults.find(child.tag) is None:
+                defaults.append(etree.fromstring(etree.tostring(child)))
+    body = copy.find(f'{{{P}}}txBody')
+    if body is not None:
+        styles = body.find(f'{{{A}}}lstStyle')
+        if styles is None:
+            styles = etree.Element(f'{{{A}}}lstStyle')
+            body.insert(1, styles)
+        if styles.find(f'{{{A}}}lvl1pPr') is None:
+            styles.insert(0, level)
+    return copy
+
+
 def xfrm_of(node):
     """Геометрия узла: p:spPr/a:xfrm, для graphicFrame — p:xfrm."""
     xfrm = node.find(f'{{{P}}}spPr/{{{A}}}xfrm')
@@ -1187,6 +1258,11 @@ def walk(nodes, slide, ctx, tf=None, prefix='', group=None, path=(), junk=False)
             continue
 
         geom = xfrm_of(node)
+        if geom is None and tag == 'sp':
+            # заполнитель макета (заголовок слайда) без своих координат:
+            # место и оформление — от макета слайда и мастера
+            node = inherit_placeholder(node, slide)
+            geom = xfrm_of(node)
         if geom is None:
             continue
         xfrm, (x, y, w, h) = geom
@@ -1487,9 +1563,11 @@ def main(path, out_data=OUT_DATA, out_img=OUT_IMG, template_name='template.pptx'
     """Разбор презентации в макет.
 
     Формат слайда (slide_1.pptx) живёт своей парой папок: src/data/slide
-    и public/slide — дашборд из них ничего не читает, и наоборот. Английский
-    дашборд (template_eng.pptx) — своей: src/data/sheet_en и public/sheet_en;
-    like — макет, из которого берутся флаги каркаса (copy_structural).
+    и public/slide — дашборд из них ничего не читает, и наоборот. Копии на
+    других языках — своими: template_eng.pptx в src/data/sheet_en и
+    public/sheet_en, slide_1_eng.pptx в src/data/slide_en и public/slide_en,
+    французские так же с _fr; like — макет, из которого берутся флаги
+    каркаса (copy_structural).
     """
     OUT = {'data': out_data, 'img': out_img, 'template': template_name}
     os.makedirs(out_data, exist_ok=True)
@@ -1626,9 +1704,20 @@ PROFILES = {
                  os.path.join(ROOT, 'public', 'sheet_en'), 'template.pptx'),
     'slide': (os.path.join(ROOT, 'src', 'data', 'slide'),
               os.path.join(ROOT, 'public', 'slide'), 'slide_1.pptx'),
+    'slide_en': (os.path.join(ROOT, 'src', 'data', 'slide_en'),
+                 os.path.join(ROOT, 'public', 'slide_en'), 'slide_1.pptx'),
+    'sheet_fr': (os.path.join(ROOT, 'src', 'data', 'sheet_fr'),
+                 os.path.join(ROOT, 'public', 'sheet_fr'), 'template.pptx'),
+    'slide_fr': (os.path.join(ROOT, 'src', 'data', 'slide_fr'),
+                 os.path.join(ROOT, 'public', 'slide_fr'), 'slide_1.pptx'),
 }
 # шаблон профиля по умолчанию
-SOURCES = {'sheet': 'template_ru.pptx', 'sheet_en': 'template_eng.pptx', 'slide': 'slide_1.pptx'}
+SOURCES = {'sheet': 'template_ru.pptx', 'sheet_en': 'template_eng.pptx', 'sheet_fr': 'template_fra.pptx',
+           'slide': 'slide_1.pptx', 'slide_en': 'slide_1_eng.pptx', 'slide_fr': 'slide_1_fra.pptx'}
+# профиль другого языка берёт флаги каркаса из своего русского (copy_structural)
+SLIDE_RU = os.path.join(ROOT, 'src', 'data', 'slide', 'layout.json')
+LIKE = {'sheet_en': os.path.join(OUT_DATA, 'layout.json'), 'sheet_fr': os.path.join(OUT_DATA, 'layout.json'),
+        'slide_en': SLIDE_RU, 'slide_fr': SLIDE_RU}
 
 
 if __name__ == '__main__':
@@ -1639,4 +1728,4 @@ if __name__ == '__main__':
     data_dir, img_dir, template_name = PROFILES[profile]
     main(args[0] if args else os.path.join(ROOT, SOURCES[profile]),
          data_dir, img_dir, template_name,
-         like=os.path.join(OUT_DATA, 'layout.json') if profile == 'sheet_en' else None)
+         like=LIKE.get(profile))

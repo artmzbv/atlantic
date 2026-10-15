@@ -6,6 +6,9 @@ import PickerMenu from '../Slide/PickerMenu';
 import { useSheet } from '../../contexts/SheetContext';
 import { DIRECTION_MAX, directionGroups, directionOf } from '../../utils/slideContent';
 import {
+  directionLabel, itemLabel, slideText as t,
+} from '../../utils/slideLang';
+import {
   CHOICE_EVENT, clearDirections, directionsOrigin, readDirections, writeDirections,
 } from '../../utils/slideChoice';
 import './CountryThemes.css';
@@ -41,7 +44,9 @@ const withTheme = (list, slot, title) => {
 };
 
 const CountryThemes = () => {
-  const { country, countries, setCountry } = useSheet();
+  const {
+    country, countries, setCountry, sheetLang: lang,
+  } = useSheet();
   const [open, setOpen] = useState(false);
   const [menu, setMenu] = useState(null);       // { code, name, slot, rect }
   const [undo, setUndo] = useState(null);       // { code, name, list, title }
@@ -53,10 +58,16 @@ const CountryThemes = () => {
   const queued = useRef(null);      // ячейка, по которой щёлкнули, пока список уходил
   const [shift, setShift] = useState(0);
 
+  // ключ — русское название (так хранится выбор), подписи — на языке слайда
   const groups = useMemo(() => directionGroups().map((group) => ({
-    title: group.title,
-    items: group.items.map((item) => ({ key: item.title, title: item.title, details: item.details })),
-  })), []);
+    title: directionLabel(group.title),
+    items: group.items.map((item) => {
+      const label = itemLabel(item);
+      return { key: item.title, title: label.title, details: label.details };
+    }),
+    // подписи из slideLang.js — модульный язык: пересчёт при его смене
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  })), [lang]);
   const sorted = useMemo(
     () => [...countries].sort((a, b) => a.name.localeCompare(b.name, 'ru')),
     [countries]
@@ -227,18 +238,18 @@ const CountryThemes = () => {
           key={`${menu.code}-${menu.slot}`}
           ref={menuRef}
           ids={`theme-menu-${menu.code}-${menu.slot}`}
-          slotLabel={`${menu.name} · тема ${Math.min(menu.slot, list.length) + 1}`}
+          slotLabel={`${menu.name} · ${t('тема', 'theme')} ${Math.min(menu.slot, list.length) + 1}`}
           currentKey={isNew ? null : list[menu.slot]}
           groups={groups}
-          usedLabel={(key) => (at(key) >= 0 && at(key) !== menu.slot ? `тема ${at(key) + 1}` : null)}
+          usedLabel={(key) => (at(key) >= 0 && at(key) !== menu.slot ? `${t('тема', 'theme')} ${at(key) + 1}` : null)}
           isLocked={(key) => isNew && at(key) >= 0}
-          lockedTitle={(key) => `Уже стоит темой ${at(key) + 1}`}
-          placeholder="Поиск: порты, ИИ, вакцины…"
-          searchLabel="Поиск темы"
-          dialogLabel={`Тема страны «${menu.name}»`}
-          groupsLabel="Направления"
+          lockedTitle={(key) => `${t('Уже стоит темой', 'Already theme')} ${at(key) + 1}`}
+          placeholder={t('Поиск: порты, ИИ, вакцины…', 'Search: ports, AI, vaccines…')}
+          searchLabel={t('Поиск темы', 'Search themes')}
+          dialogLabel={`${t('Тема страны', 'Theme of')} «${menu.name}»`}
+          groupsLabel={t('Направления', 'Directions')}
           footer={isNew ? [] : [{
-            label: 'Убрать тему',
+            label: t('Убрать тему', 'Remove theme'),
             onClick: () => {
               remove(menuRow, menu.slot);
               menuDone();
@@ -289,14 +300,14 @@ const CountryThemes = () => {
           setOpen(true);
         }}
       >
-        Темы стран
+        {t('Темы стран', 'Country themes')}
       </button>
 
       {open && (
         <div className="country-themes__pop" style={shift ? { left: shift } : undefined}>
-          <div id="country-themes-table" className="country-themes__card" role="region" aria-label="Темы стран">
+          <div id="country-themes-table" className="country-themes__card" role="region" aria-label={t('Темы стран', 'Country themes')}>
             <div className="country-themes__head">
-              <span className="country-themes__title">Темы стран</span>
+              <span className="country-themes__title">{t('Темы стран', 'Country themes')}</span>
               {undo ? (
                 <span className="country-themes__undo" role="status">
                   {`«${undo.title}» убрана у страны «${undo.name}»`}
@@ -304,7 +315,9 @@ const CountryThemes = () => {
                 </span>
               ) : (
                 <span className="country-themes__count">
-                  выбрано у {chosen} из {rows.length} · бледным – предвыбор, галочка подтверждает его
+                  {t(`выбрано у ${chosen} из ${rows.length} · бледным – предвыбор, галочка подтверждает его`,
+                    `chosen for ${chosen} of ${rows.length} · pale – suggested, the tick confirms it`,
+                    `choisi pour ${chosen} sur ${rows.length} · en pâle : présélection, la coche la confirme`)}
                 </span>
               )}
             </div>
@@ -315,9 +328,9 @@ const CountryThemes = () => {
               <table className="country-themes__table">
                 <thead>
                   <tr>
-                    <th scope="col">Страна</th>
-                    {SLOTS.map((slot) => <th key={slot} scope="col">Тема {slot + 1}</th>)}
-                    <th scope="col" className="country-themes__check-head">Выбрано</th>
+                    <th scope="col">{t('Страна', 'Country')}</th>
+                    {SLOTS.map((slot) => <th key={slot} scope="col">{t('Тема', 'Theme')} {slot + 1}</th>)}
+                    <th scope="col" className="country-themes__check-head">{t('Выбрано', 'Chosen')}</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -353,14 +366,14 @@ const CountryThemes = () => {
                                 aria-expanded={isOpen}
                                 onClick={(event) => openMenu(row, slot, event)}
                               >
-                                <span className="country-themes__theme">{title}</span>
-                                <span className="country-themes__group">{directionOf(title)}</span>
+                                <span className="country-themes__theme">{itemLabel({ title }).title}</span>
+                                <span className="country-themes__group">{directionLabel(directionOf(title))}</span>
                               </button>
                               <button
                                 type="button"
                                 className="country-themes__remove"
                                 aria-label={`Убрать тему «${title}» у страны «${row.name}»`}
-                                title="Убрать тему"
+                                title={t('Убрать тему', 'Remove theme')}
                                 onClick={() => remove(row, slot)}
                               >
                                 <svg viewBox="0 0 16 16" aria-hidden="true">
@@ -378,7 +391,7 @@ const CountryThemes = () => {
                               aria-expanded={isOpen}
                               onClick={(event) => openMenu(row, slot, event)}
                             >
-                              + Тема
+                              {t('+ Тема', '+ Theme')}
                             </button>
                           );
                         }

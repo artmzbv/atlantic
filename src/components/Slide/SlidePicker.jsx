@@ -23,7 +23,11 @@ import { useSheet } from '../../contexts/SheetContext';
 const slotKey = (slot) => (slot.kind === 'dir' ? `dir-${slot.slot}` : `chart-${slot.row}-${slot.part}`);
 
 const SlidePicker = () => {
-  const { country, content, setCountry } = useSheet();
+  // slideSource — контент на языке слайда (на английском — с явным
+  // английским текстом шаблонных абзацев, SheetContext)
+  const {
+    country, slideSource, setCountry, sheetLang,
+  } = useSheet();
 
   // Страна берётся из адреса (#/slide/KEN) один раз, при открытии; дальше
   // адрес идёт за выбранной страной. Пока в контексте ещё страна по
@@ -71,7 +75,7 @@ const SlidePicker = () => {
   }, [country.code]);
 
   // страна отдаётся слайду вместе с правками листа: контент один и тот же
-  const source = useMemo(() => ({ ...country, ...content }), [country, content]);
+  const source = useMemo(() => ({ ...country, ...slideSource }), [country, slideSource]);
   // блоки, под которые у страны нет данных, в ряды не встают
   const missing = useMemo(
     () => new Set([...missingBlocks(source), ...missingCharts(source)]),
@@ -239,6 +243,9 @@ const SlidePicker = () => {
     <div className="slide-picker">
       <div className="slide-picker__sheet">
         <Slide
+          // другой язык — другой текст шаблона и высоты блоков: слайд
+          // пересчитывается заново
+          key={sheetLang}
           country={source}
           directions={directions}
           rows={rows}

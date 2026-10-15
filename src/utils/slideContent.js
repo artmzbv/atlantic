@@ -12,7 +12,9 @@ import { applyContent } from './content';
 import {
   fitScale, legendPlan, paragraphsHeight, scaleParagraphs,
 } from './slideFit';
-import slideLayout from '../data/slide/layout.json';
+import {
+  directionLabel, itemLabel, slideLanguage, slideText,
+} from './slideLang';
 
 const nameOf = (id) => id.slice(id.indexOf('-') + 1);
 
@@ -32,73 +34,37 @@ const dashboardIds = () => {
   return found;
 };
 
-// Фигуры, которые автор назвал по-своему: заголовок страны и карта
-// инфраструктуры. Остальное сходится по имени само. null — у фигуры
-// источника нет: безымянные «TextBox N» слайда совпадали по имени с
-// чужими фигурами дашборда («Железные дороги» ← «Баланс товаров и услуг»).
+// Фигуры, которые автор назвал по-своему. Остальное сходится по имени
+// само: блоки шаблона слайда скопированы из дашборда вместе с именами
+// (roads_chart, el_access, ind_internet…). Безымянные «TextBox N» контент
+// по имени не берут: при копировании блоков их номера совпадали с чужими
+// фигурами дашборда (подпись легенды карты ← подпись treemap ВВП).
 const MANUAL = {
   // карта на слайде одна, а в дашборде их три: берём инфраструктурную
   map: 'p2-infra_map',
-  // длина сети и место в Африке стояли цифрами Танзании у всех стран
-  'TextBox 27': 'p2-rail_km',
-  'TextBox 45': 'p2-rail_km_rank',
-  // рубрики и заголовки блоков — статика шаблона
-  'TextBox 25': null,
-  'TextBox 3': null,
-  'TextBox 62': null,
   // год доступа к электричеству — тот же, что под плиткой дашборда
-  'TextBox 193': 'p1-TextBox 3588',
+  'TextBox 3588': 'p1-TextBox 3588',
 };
 
-// Хвост, который шаблон слайда пишет после значения дашборда:
-// в дашборде место — «16/54», на слайде — «16/54 в Африке».
-const SUFFIX = {
-  'TextBox 45': ' в Африке',
-  el_rank: ' в Африке',
-  el_firms_rank: ' в Африке',
-};
+const GENERIC = /^(TextBox|Rectangle|Прямоугольник|Скругленный прямоугольник|Группа|Group|Диаграмма|Chart|Таблица|Рисунок|Picture|Овал|Freeform|Полилиния|Прямая соединительная линия|Заголовок)\s*\d/;
 
-// Подписи городов на карте нарисованы под страну-образец (Танзания):
-// у остальных стран они указывают в пустое место, поэтому снимаются.
-const SKIP = new Set([
-  'TextBox 6', 'TextBox 13',
-  'Прямоугольник 10', 'Прямоугольник 10#2',
-  'Равнобедренный треугольник 13', 'Равнобедренный треугольник 13#2',
-]);
+// Подписи на карте, нарисованные под страну-образец: у остальных стран они
+// указывали бы в пустое место, поэтому снимаются. В шаблоне Гвинеи таких нет.
+const SKIP = new Set([]);
 
 const IDS = dashboardIds();
 
 const sourceFor = (id) => {
   const name = nameOf(id);
-  return name in MANUAL ? MANUAL[name] : IDS.get(name);
+  if (name in MANUAL) return MANUAL[name];
+  return GENERIC.test(name) ? null : IDS.get(name);
 };
 
-// Блоки направлений оформлены одинаково — по dir_2 шаблона: ширина рамки,
-// поля, отбивка под заголовком и отступ маркера. В шаблоне у dir_1 рамка
-// шире и отбивки нет, у dir_3 и dir_4 маркер отодвинут дальше (30 px против
-// 18), и блоки напротив рядов выглядели разнобоем. Место (x, y) у каждого
-// своё. Выгрузка оформляет так же (exportSlide.js).
-export const DIRECTION_STYLE = 'p1-dir_2';
-let sheet = null;
-export const slideSheet = () => {
-  if (sheet) return sheet;
-  const source = slideLayout.sheets[0];
-  const pattern = source.elements.find((element) => element.id === DIRECTION_STYLE);
-  sheet = !pattern ? source : {
-    ...source,
-    elements: source.elements.map((element) => (
-      DIRECTION_SLOTS.includes(element.id) && element.id !== DIRECTION_STYLE
-        ? {
-          ...element,
-          box: [element.box[0], element.box[1], pattern.box[2], element.box[3]],
-          text: pattern.text,
-        }
-        : element)),
-  };
-  return sheet;
-};
+// Лист слайда на текущем языке (slideLang.js): у английского другой текст
+// шаблона, геометрия та же.
+export const slideSheet = () => slideLanguage().slideLayout.sheets[0];
 
-export const slideSize = () => ({ w: slideLayout.w, h: slideLayout.h });
+export const slideSize = () => ({ w: slideLanguage().slideLayout.w, h: slideLanguage().slideLayout.h });
 
 // Блоки шаблона слайда, под которые у страны может не быть данных: у стран
 // без моря нет портов, у 17 стран нет ж/д, у Эритреи и Экваториальной
@@ -106,11 +72,17 @@ export const slideSize = () => ({ w: slideLayout.w, h: slideLayout.h });
 // блок не ставится в ряд, а не стоит пустой рамкой под рубрикой. Состав
 // блоков (какие фигуры переносятся) — SLIDE_ITEMS в slideRows.js.
 const BLOCKS = [
-  { id: 'ports', key: 'port_1_card' },
-  { id: 'rails', key: 'TextBox 27' },
-  { id: 'generation', key: 'generation_chart' },
+  { id: 'roads', key: 'roads_chart' },
+  { id: 'rails', key: 'rail_km' },
+  { id: 'food', key: 'food_chart' },
+  { id: 'water', key: 'water_chart' },
+  { id: 'edu', key: 'gov_exp_on_edu_%_gdp' },
+  { id: 'pop', key: 'pop_chart' },
+  { id: 'digit', key: 'ind_internet' },
+  { id: 'energy', key: 'el_access' },
   { id: 'agro', key: 'agro_chart' },
-];
+  { id: 'top_com', key: 'top_com_chart' },
+]
 
 
 const plainText = (value) => (Array.isArray(value) ? value : [value]).flat(Infinity)
@@ -241,6 +213,32 @@ export const missingBlocks = (country, agro) => {
 const scaleRuns = (paragraphs, scale) => paragraphs.map((paragraph) => paragraph.runs
   .map((run) => ({ ...run, sz: Number(((run.sz || 12) * Math.min(1, scale)).toFixed(2)) })));
 
+const unsized = (run) => {
+  if (!run || typeof run !== 'object') return run;
+  const { sz, ...rest } = run;
+  return rest;
+};
+const withoutSizes = (value) => (Array.isArray(value) ? value : [value]).map((paragraph) => {
+  if (Array.isArray(paragraph)) return paragraph.map(unsized);
+  if (paragraph && typeof paragraph === 'object' && Array.isArray(paragraph.runs)) {
+    return { ...paragraph, runs: paragraph.runs.map(unsized) };
+  }
+  return paragraph;
+});
+
+// Заголовок слайда: название страны первым фрагментом (в шаблоне он синий),
+// двоеточие и формулировка — вторым, чёрным. В контенте дашборда двоеточие
+// стоит в первом фрагменте («КЕНИЯ: »).
+const titleRuns = (value) => (Array.isArray(value) ? value : [value]).map((paragraph, index) => {
+  if (index > 0 || !Array.isArray(paragraph) || paragraph.length < 2) return paragraph;
+  const text = (run) => (run && typeof run === 'object' ? run.t || '' : String(run ?? ''));
+  const match = text(paragraph[0]).match(/^(.*?)(\s*:\s*)$/);
+  if (!match) return paragraph;
+  const withText = (run, t) => (run && typeof run === 'object' ? { ...run, t } : t);
+  return [withText(paragraph[0], match[1]), withText(paragraph[1], `${match[2]}${text(paragraph[1])}`),
+    ...paragraph.slice(2)];
+});
+
 const fitText = (element, value) => {
   if (!element.text) return value;
   const merged = applyContent(element, { text: { [element.id]: value } }).text.paragraphs;
@@ -285,18 +283,22 @@ const portCard = (element, value) => {
   return { box, text: scaleRuns(merged, fitScale(merged, box, element.text.pad)) };
 };
 
-// Правая колонка: фигуры dir_1…dir_4 сверху вниз. Направление идёт
-// первым абзацем (в шаблоне жирный 16), суб-направление с расшифровкой —
-// вторым (обычный 14 с маркером). Стили берутся из шаблона по номеру
-// абзаца, сюда приходят только слова.
-export const DIRECTION_SLOTS = ['p1-dir_1', 'p1-dir_2', 'p1-dir_3', 'p1-dir_4'];
+// Правая колонка — три направления напротив трёх рядов графиков. У каждого
+// в шаблоне пара фигур: заголовок направления (жирный) и под ним текст
+// подтемы «Подтема: пояснение». Стили берутся из шаблона, сюда приходят
+// только слова.
+export const DIRECTION_SLOTS = [
+  { title: 'p1-TextBox 105', text: 'p1-TextBox 107' },
+  { title: 'p1-TextBox 108', text: 'p1-TextBox 109' },
+  { title: 'p1-TextBox 110', text: 'p1-TextBox 111' },
+];
+export const DIRECTION_IDS = DIRECTION_SLOTS.flatMap((slot) => [slot.title, slot.text]);
 export const DIRECTION_MIN = 2;
 // направлений не больше трёх — по одному на ряд графиков слева
 export const DIRECTION_MAX = 3;
-// Рубрики рядов графиков (серые плашки с названием направления), сверху
-// вниз. Ряды раскладывает slideRows.js, а направление i встаёт напротив
-// рубрики ряда i.
-export const ROW_HEADERS = ['p1-TextBox 129', 'p1-TextBox 3', 'p1-TextBox 128'];
+// Линии между рядами (px слайда, по шаблону): слот направления не
+// заходит за линию своего ряда.
+export const ROW_LINES = [310, 487];
 
 const DIRECTIONS = (() => {
   const byItem = new Map();
@@ -318,76 +320,44 @@ export const isDirection = (title) => DIRECTIONS.has(title);
 
 const slotElement = (id) => slideSheet().elements.find((element) => element.id === id);
 
-// Абзацы направления под рамку слота. Раскладка — по структуре шаблона,
-// а не по номерам: у dir_1 два абзаца, у dir_2…dir_4 между заголовком и
-// суб-направлением стоит пустая отбивка. Заголовок идёт в первый абзац,
-// суб-направление — в абзац с маркером, отбивки остаются пустыми.
-// Если расшифровка длинная, кегль всех абзацев ужимается вместе — иначе
-// заголовок окажется мельче подписи или наоборот.
-const directionDraft = (item, element) => {
-  const template = (element.text || {}).paragraphs || [];
-  // кегль, жирность и шрифт — из шаблона: по ним же меряется высота
-  // блока, а жирный заголовок переносится раньше обычного
-  const style = (index) => {
-    const run = ((template[index] || {}).runs || [])[0] || {};
-    return { sz: run.sz || 12, b: run.b, font: run.font };
-  };
-  const bulleted = template.findIndex((paragraph, index) => index > 0 && paragraph.bullet);
-  const detailAt = bulleted > 0 ? bulleted : Math.max(template.length - 1, 1);
-  const draft = template.map((paragraph, index) => {
-    if (index === 0) return [{ t: item.direction, ...style(0) }];
-    if (index === detailAt) return [{ t: `${item.title}: ${item.details}`, ...style(index) }];
-    // отбивка: невидимый знак держит строку кегля конца абзаца (5 pt);
-    // пустой прогон браузер схлопнул бы в ноль
-    return [{
-      t: '\u200B', sz: paragraph.endSz || style(detailAt).sz, font: style(detailAt).font,
-    }];
-  });
-  if (!template.length) {
-    draft.push([{ t: item.direction, sz: 12 }], [{ t: `${item.title}: ${item.details}`, sz: 12 }]);
-  }
-  return draft;
+// Кегль, жирность и шрифт — из шаблона: по ним же меряется высота,
+// а жирный заголовок переносится раньше обычного.
+const runStyle = (element) => {
+  const run = ((((element.text || {}).paragraphs || [])[0] || {}).runs || [])[0] || {};
+  return { sz: run.sz || 12, b: run.b, font: run.font };
 };
 
-// Колонка направлений раскладывается так, как её собрал бы PowerPoint.
-// У dir_1…dir_4 в шаблоне «подгонять размер фигуры под текст»: рамка
-// обнимает текст, кегль остаётся 16/14 pt. Рамки в шаблоне — размеры под
-// текст образца; у другого текста они другие, и вписывать новый текст
-// в старую рамку значило бы мельчить кегль. Поэтому высота блока
-// считается по его тексту.
-// Блок направления стоит напротив своего ряда графиков: середина первой
-// строки заголовка — на уровне середины рубрики ряда, так связь видна
-// сразу. Если блок не влезает до блока следующего ряда (до низа dir_4 —
-// последний), кегль всей колонки ужимается одинаково; если не влезает и
-// мельче всего — блок сдвигается вниз, но не наезжает на соседа.
-// Последнему блоку колонка отдаёт место почти до низа слайда: в шаблоне
-// dir_4 кончается на 24 px выше края, и одно длинное третье направление
-// иначе мельчило бы всю колонку, хотя места под ним хватает.
+// Слова направления — на языке слайда; ключ выбора остаётся русским.
+const directionDraft = (choice, titleElement, textElement) => {
+  const item = { ...itemLabel(choice), direction: directionLabel(choice.direction) };
+  return {
+    title: [[{ t: item.direction, ...runStyle(titleElement) }]],
+    // по-французски перед двоеточием неразрывный пробел
+    text: [[{
+      t: item.details ? `${item.title}${slideText(': ', ': ', ' : ')}${item.details}` : item.title,
+      ...runStyle(textElement),
+    }]],
+  };
+};
+
+// Колонка раскладывается так, как её собрал бы PowerPoint: рамки шаблона —
+// размеры под текст образца, поэтому высота считается по тексту. Заголовок
+// стоит на месте шаблона (у верха своего ряда), текст — под ним с отбивкой
+// шаблона. Если текст не влезает до линии следующего ряда (у последнего —
+// до низа слайда), кегль всей колонки ужимается одинаково: соседние блоки
+// разного размера читались бы как вставки из разных документов.
 const COLUMN_MIN_SCALE = 0.62;
 const COLUMN_STEP = 0.01;
-const BLOCK_GAP = 12;          // наименьший просвет между блоками, px
+const LINE_GAP = 8;            // от текста до линии следующего ряда, px
 const COLUMN_BOTTOM_GAP = 14;  // от последнего блока до края слайда, px
-const TITLE_LINE = 1.2;        // строка заголовка, доля кегля (как в замерах)
 const NEXT_MIN_HEIGHT = 24;    // место под «+ Добавить направление»
 // Запас по ширине строки: браузер и PowerPoint переносят чуть раньше
-// замера (строка в 321 px при месте 320,7 уходила на следующую). Больше
-// не нужно: 3 px заставляли резервировать лишнюю строку и мельчить колонку.
+// замера (строка в 321 px при месте 320,7 уходила на следующую).
 const WIDTH_SLACK = 1;
 
-const columnFrame = () => {
-  const boxes = DIRECTION_SLOTS.map((id) => (slotElement(id) || {}).box).filter(Boolean);
-  if (!boxes.length) return null;
-  const gaps = boxes.slice(1).map((box, index) => box[1] - (boxes[index][1] + boxes[index][3]));
-  return {
-    top: boxes[0][1],
-    bottom: Math.max(...boxes.map(([, y, , h]) => y + h)),
-    gap: gaps.length ? Math.max(0, Math.min(...gaps)) : 0,
-  };
-};
-
-// Высота блока меряется тем кеглем, которым он будет нарисован: ужатый
-// кегль округляется до сотых (scaleParagraphs), а заголовок, впритык
-// влезавший в строку при неокруглённом, при округлённом переносился.
+// Высота текста меряется тем кеглем, которым он будет нарисован: ужатый
+// кегль округляется до сотых (scaleParagraphs), а строка, впритык
+// влезавшая при неокруглённом, при округлённом переносилась.
 const blockHeight = (element, draft, scale) => {
   const text = element.text || {};
   const [left = 0, top = 0, right = 0, bottom = 0] = text.pad || [];
@@ -396,84 +366,66 @@ const blockHeight = (element, draft, scale) => {
   return top + bottom + paragraphsHeight(scaleParagraphs(draft, scale), width, indents, 1);
 };
 
-// Уровень ряда i — середина его рубрики; без рубрики в шаблоне — null.
-const rowLevel = (index) => {
-  const header = slotElement(ROW_HEADERS[index]);
-  return header ? header.box[1] + header.box[3] / 2 : null;
-};
-
-// Верх блока, при котором середина первой строки заголовка — на уровне.
-const titleTop = (element, level, scale) => {
-  const text = element.text || {};
-  const [, padTop = 0] = text.pad || [];
-  const run = (((text.paragraphs || [])[0] || {}).runs || [])[0] || {};
-  return level - padTop - ((run.sz || 12) * scale * TITLE_LINE) / 2;
-};
+// Нижняя граница слота i: линия следующего ряда, у последнего — низ слайда.
+const slotLimit = (index) => (index < ROW_LINES.length
+  ? ROW_LINES[index] - LINE_GAP
+  : slideLanguage().slideLayout.h - COLUMN_BOTTOM_GAP);
 
 // Рамки и тексты выбранных направлений плюс место под следующее.
+// blocks: [{ index, title: {id, box, text}, text: {id, box, text}, box }].
 export const directionLayout = (directions) => {
-  const frame = columnFrame();
-  if (!frame) return { scale: 1, blocks: [], next: null };
   const picked = (directions || []).map((title) => DIRECTIONS.get(title)).filter(Boolean)
     .slice(0, DIRECTION_MAX);
-  const blocks = [];
-  DIRECTION_SLOTS.forEach((id, index) => {
-    const element = slotElement(id);
-    if (element && index < picked.length) {
-      blocks.push({ id, element, draft: directionDraft(picked[index], element) });
-    }
-  });
+  const slots = DIRECTION_SLOTS.map((slot) => ({
+    ...slot, titleElement: slotElement(slot.title), textElement: slotElement(slot.text),
+  }));
+  const blocks = picked.map((choice, index) => {
+    const slot = slots[index];
+    if (!slot || !slot.titleElement || !slot.textElement) return null;
+    // отбивка между заголовком и текстом — как в шаблоне
+    const gap = Math.max(0, slot.textElement.box[1]
+      - (slot.titleElement.box[1] + slot.titleElement.box[3]));
+    return {
+      index, slot, gap, draft: directionDraft(choice, slot.titleElement, slot.textElement),
+    };
+  }).filter(Boolean);
 
-  // Раскладка при данном кегле: блок — на уровне своего ряда, а если
-  // предыдущий до него не кончился — сразу под ним.
-  const arrange = (scale) => {
-    let bottom = -Infinity;
-    return blocks.map((block, index) => {
-      const level = rowLevel(index);
-      const want = level === null ? frame.top : titleTop(block.element, level, scale);
-      const y = Math.max(want, bottom + BLOCK_GAP);
-      const h = blockHeight(block.element, block.draft, scale);
-      bottom = y + h;
-      return {
-        block, y, h, want,
-      };
-    });
-  };
-  const bottomLimit = Math.max(frame.bottom, slideLayout.h - COLUMN_BOTTOM_GAP);
-  const fits = (items) => items.every((item) => item.y <= item.want + 0.5)
-    && (!items.length || items[items.length - 1].y + items[items.length - 1].h
-      <= bottomLimit + 0.5);
+  const arrange = (scale) => blocks.map((block) => {
+    const { slot } = block;
+    const [tx, ty, tw] = slot.titleElement.box;
+    const [xx, , xw] = slot.textElement.box;
+    const th = blockHeight(slot.titleElement, block.draft.title, scale);
+    const y = ty + th + block.gap * scale;
+    const h = blockHeight(slot.textElement, block.draft.text, scale);
+    return {
+      block, title: [tx, ty, tw, th], text: [xx, y, xw, h], bottom: y + h,
+    };
+  });
+  const fits = (items) => items.every((item) => item.bottom <= slotLimit(item.block.index) + 0.5);
   let scale = 1;
   while (scale - COLUMN_STEP >= COLUMN_MIN_SCALE - 1e-9 && !fits(arrange(scale))) {
     scale = Number((scale - COLUMN_STEP).toFixed(2));
   }
 
-  const items = arrange(scale);
-  const placed = items.map(({ block, y, h }) => {
-    const [x, , w] = block.element.box;
-    return { id: block.id, box: [x, y, w, h], text: scaleParagraphs(block.draft, scale) };
+  const placed = arrange(scale).map(({ block, title, text }) => {
+    const left = Math.min(title[0], text[0]);
+    const right = Math.max(title[0] + title[2], text[0] + text[2]);
+    return {
+      index: block.index,
+      title: { id: block.slot.title, box: title, text: scaleParagraphs(block.draft.title, scale) },
+      text: { id: block.slot.text, box: text, text: scaleParagraphs(block.draft.text, scale) },
+      box: [left, title[1], right - left, text[1] + text[3] - title[1]],
+    };
   });
 
-  const nextSlot = blocks.length < DIRECTION_MAX ? slotElement(DIRECTION_SLOTS[blocks.length]) : null;
+  // Место под следующее направление — напротив следующего ряда, от верха
+  // его слота до линии ряда за ним.
   let next = null;
-  if (nextSlot) {
-    // Место под следующее направление — напротив следующего ряда, до
-    // уровня ряда за ним (у последнего — до низа колонки), и на блок
-    // выше не наезжает.
-    // Если блоки выше заняли всё до низа, места нет — и кнопки тоже.
-    const [x, , w] = nextSlot.box;
-    const index = blocks.length;
-    const level = rowLevel(index);
-    const last = items[items.length - 1];
-    const after = last ? last.y + last.h + BLOCK_GAP : frame.top;
-    const top = Math.max(level === null ? after : titleTop(nextSlot, level, scale), after);
-    const below = rowLevel(index + 1);
-    const limit = index + 1 < DIRECTION_MAX && below !== null
-      ? Math.max(titleTop(nextSlot, below, scale) - BLOCK_GAP, top + NEXT_MIN_HEIGHT)
-      : bottomLimit;
-    if (top + NEXT_MIN_HEIGHT <= Math.min(limit, slideLayout.h)) {
-      next = [x, top, w, Math.min(limit, slideLayout.h) - top];
-    }
+  const free = slots[blocks.length];
+  if (blocks.length < DIRECTION_MAX && free && free.titleElement) {
+    const [x, top, w] = free.titleElement.box;
+    const limit = slotLimit(blocks.length);
+    if (top + NEXT_MIN_HEIGHT <= limit) next = [x, top, w, limit - top];
   }
   return { scale, blocks: placed, next };
 };
@@ -481,6 +433,29 @@ export const directionLayout = (directions) => {
 // Контент страны, переложенный на ключи слайда.
 // Какие блоки стоят на слайде и где, решают ряды (slideRows.js): здесь
 // только содержимое фигур страны и то, что не показывается никогда.
+// Места в мире у «Добывающего сектора» стоят напротив полос графика. В
+// шаблоне их десять, по полосам образца; у страны полос столько, сколько
+// ресурсов, и полосы шире. Место i встаёт на середину полосы i, лишние
+// снимаются. Область полос — по местам шаблона (первое и последнее).
+const RANK_IDS = Array.from({ length: 10 }, (_, index) => `p1-top_com_${index + 1}_rank`);
+const alignRanks = (country, out) => {
+  const rows = ((((country && country.charts) || {})['p1-top_com_chart'] || {}).categories || []).length;
+  const ranks = RANK_IDS.map((id) => slideSheet().elements.find((element) => element.id === id));
+  if (!rows || ranks.some((element) => !element)) return;
+  const center = (element) => element.box[1] + element.box[3] / 2;
+  const band = (center(ranks[ranks.length - 1]) - center(ranks[0])) / (ranks.length - 1);
+  const top = center(ranks[0]) - band / 2;
+  const own = (band * ranks.length) / rows;
+  ranks.forEach((element, index) => {
+    if (index >= rows) {
+      out.hidden.push(element.id);
+      return;
+    }
+    const [x, , w, h] = element.box;
+    out.boxes[element.id] = [x, top + own * (index + 0.5) - h / 2, w, h];
+  });
+};
+
 export const slideContent = (country, directions) => {
   const out = {
     text: {}, charts: {}, images: {}, tables: {}, boxes: {}, hidden: [],
@@ -492,11 +467,11 @@ export const slideContent = (country, directions) => {
   // соседние блоки разного размера читались бы как вставки из разных
   // документов (то же правило у карточек проектов листа 3).
   const column = directionLayout(directions);
-  column.blocks.forEach(({ id, box, text }) => {
+  column.blocks.forEach((block) => [block.title, block.text].forEach(({ id, box, text }) => {
     out.text[id] = text;
     out.boxes[id] = box;
-  });
-  DIRECTION_SLOTS.forEach((id) => {
+  }));
+  DIRECTION_IDS.forEach((id) => {
     if (!out.text[id]) out.hidden.push(id);
   });
   const agro = agroSlideChart(country, slideElement('agro_chart'));
@@ -534,11 +509,6 @@ export const slideContent = (country, directions) => {
         return;
       }
       if (part === 'charts' && name === 'agro_chart') value = agro;
-      const tail = SUFFIX[nameOf(element.id)];
-      if (part === 'text' && tail) {
-        const flat = value.map((paragraph) => (Array.isArray(paragraph) ? paragraph : [paragraph]));
-        value = [[...(flat[0] || []), tail], ...flat.slice(1)];
-      }
       // Карта на слайде растянута по рамке, как картинка в шаблоне
       // (stretch без сохранения пропорций): рамка выше, чем у дашборда,
       // и легенда стоит вплотную к её низу. Пропорции дашборда (aspect)
@@ -546,11 +516,15 @@ export const slideContent = (country, directions) => {
       if (part === 'images' && nameOf(element.id) === 'map') {
         value = { ...value, aspect: null };
       }
-      // текст страны длиннее образца: ужимаем кегль под рамку слайда
-      out[part][element.id] = part === 'text' ? fitText(element, value) : value;
+      // Кегль — слайда: явный кегль в контенте подогнан под рамку дашборда
+      // (у комментариев 12 px) и перебивал бы оформление шаблона слайда.
+      // Текст страны длиннее образца — ужимаем кегль под рамку слайда.
+      if (part === 'text' && name === 'title') value = titleRuns(value);
+      out[part][element.id] = part === 'text' ? fitText(element, withoutSizes(value)) : value;
     });
     if ((country.hidden || []).includes(source)) out.hidden.push(element.id);
   });
+  alignRanks(country, out);
   return out;
 };
 

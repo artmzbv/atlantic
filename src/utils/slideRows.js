@@ -22,86 +22,203 @@ import sheetLayout from '../data/sheet/layout.json';
 import catalog from '../data/slide/charts.json';
 import { sheetOf } from './content';
 import { sheetElements } from '../components/Sheet/Sheet';
-import { ROW_HEADERS, directionOf, slideSheet } from './slideContent';
+import { directionOf, slideSheet } from './slideContent';
 import { measure, textHeight } from './slideFit';
+import {
+  chartLabel, directionLabel, sectionLabel, slideLanguage,
+} from './slideLang';
 
-// Ряды шаблона слайда: рубрика и место под графики (px слайда).
+// Ряды шаблона слайда: место под графики (px слайда). Ряды разделены
+// линиями (ROW_LINES в slideContent.js); место ряда кончается до линии.
 export const ROWS = [
-  // ж/д шаблона опускается до 318, но место ряда кончается у рубрики
-  // следующего (306): иначе пустое место и вписанные блоки на неё заходят
-  { header: ROW_HEADERS[0], top: 120, height: 186 },
-  { header: ROW_HEADERS[1], top: 331, height: 182 },
-  { header: ROW_HEADERS[2], top: 550, height: 153 },
+  { header: null, top: 143, height: 159 },
+  { header: null, top: 316, height: 163 },
+  { header: null, top: 495, height: 165 },
 ];
-const AREA_LEFT = 395;
-const AREA_WIDTH = 478;
-// половины ряда — по портам и ж/д шаблона
-const HALVES = [[395, 227], [624, 249]];
+const AREA_LEFT = 483;
+// до тёмной колонки направлений (907) с небольшим полем
+const AREA_WIDTH = 417;
+// половины ряда — по блокам шаблона: дорогам и ж/д, культуре и воде,
+// образованию и населению
+const HALVES = [[483, 192], [668, 207]];
 
-// Блоки шаблона слайда. block — блок в смысле наличия данных у страны
-// (missingBlocks): у стран без моря портов нет.
+// Блоки шаблона слайда — в слайдовом оформлении (кегли, поля, легенды
+// под слайд). Шесть стоят в рядах образца (home — родное место), три лежат
+// за правым краем и встают в ряд целиком. replaces — блок дашборда, место
+// которого блок шаблона занимает в списке графиков и в сохранённом выборе.
+// block — блок в смысле наличия данных у страны (missingBlocks).
 export const SLIDE_ITEMS = [
   {
-    key: 'slide:ports',
-    title: 'Порты',
+    key: 'slide:roads',
+    title: 'Автодороги',
     width: 'half',
     home: { row: 0, part: 0 },
-    group: 'ports',
-    block: 'ports',
-    place: { section: 'Инфраструктура', before: 'sheet:ports' },
+    group: 'roads',
+    block: 'roads',
+    replaces: 'sheet:roads',
   },
   {
     key: 'slide:rails',
     title: 'Железные дороги',
     width: 'half',
     home: { row: 0, part: 1 },
-    names: ['TextBox 25', 'TextBox 27', 'TextBox 45', 'rail_status_chart'],
+    group: 'rails',
     block: 'rails',
-    place: { section: 'Инфраструктура', before: 'sheet:rails' },
+    replaces: 'sheet:rails',
   },
-  // Плитки энергетики шаблона слайда выведены из оборота: энергетика на
-  // слайде — блок дашборда без текста (sheet:energy_tiles в charts.json),
-  // она рисуется так же, как на листе (запасная плитка, среднее по
-  // Африке, источники). Фигуры шаблона остаются в справочнике, чтобы
-  // сниматься со слайда, а сохранённый выбор «slide:energy» ведёт на
-  // новый блок (LEGACY_KEYS).
   {
-    key: 'slide:energy',
-    title: 'Энергетика: плитки и генерация',
-    retired: true,
-    width: 'full',
+    key: 'slide:food',
+    title: 'Продовольствие',
+    width: 'half',
     home: { row: 1, part: 0 },
-    names: ['el_access', 'el_rank', 'TextBox 191', 'TextBox 193', 'text_box', 'TextBox 76',
-      'generation_title', 'generation_chart'],
-    groups: ['metrics_11', 'metrics_12'],
-    block: 'generation',
+    group: 'food',
+    // рубрика «Продовольствие и вода» стоит над блоком вне его группы
+    names: ['title_food_water'],
+    block: 'food',
+    replaces: 'sheet:food',
+  },
+  {
+    key: 'slide:water',
+    title: 'Доступ к воде',
+    width: 'half',
+    home: { row: 1, part: 1 },
+    group: 'water',
+    block: 'water',
+    replaces: 'sheet:water',
+  },
+  {
+    key: 'slide:edu',
+    title: 'Образование',
+    width: 'half',
+    home: { row: 2, part: 0 },
+    group: 'edu',
+    // подпись среднего по Африке у госрасходов лежит вне группы
+    names: ['gov_sub_saharan_africa_caption'],
+    block: 'edu',
+    replaces: 'sheet:edu',
+  },
+  {
+    key: 'slide:pop',
+    title: 'Население',
+    width: 'half',
+    home: { row: 2, part: 1 },
+    group: 'pop',
+    block: 'pop',
+    replaces: 'sheet:pop',
+  },
+  {
+    key: 'slide:digit',
+    title: 'Цифровая экономика',
+    width: 'full',
+    group: 'digit',
+    block: 'digit',
+    replaces: 'sheet:digital',
   },
   {
     key: 'slide:agro',
-    title: 'Продовольственная безопасность',
+    title: 'Сельское хозяйство',
     width: 'full',
-    home: { row: 2, part: 0 },
-    names: ['agro_chart'],
+    group: 'agro',
     block: 'agro',
-    place: { section: 'Ресурсы и инвестиции', before: 'sheet:energy_tiles' },
+    replaces: 'sheet:agro',
   },
-  // тот же баланс культур половиной ряда. Фигура шаблона у них одна,
-  // поэтому на слайде стоит только один из двух вариантов (same)
   {
-    key: 'slide:agro_half',
-    title: 'Продовольственная безопасность',
-    width: 'half',
-    names: ['agro_chart'],
-    block: 'agro',
-    same: 'slide:agro',
-    place: { section: 'Ресурсы и инвестиции', before: 'sheet:energy_tiles' },
+    key: 'slide:top_com',
+    title: 'Добывающий сектор',
+    width: 'full',
+    group: 'top_com',
+    block: 'top_com',
+    replaces: 'sheet:top_com',
+    // половинный вариант дашборда — тот же блок: на слайде один из них
+    same: 'sheet:top_com',
+  },
+  {
+    key: 'slide:energy',
+    title: 'Энергетика',
+    width: 'full',
+    group: 'energy',
+    // фигуры с именами — на случай, если группа в шаблоне без имени
+    names: ['el_access', 'el_rank', 'el_firms', 'el_firms_rank', 'el_firms_year', 'el_losses',
+      'el_losses_title', 'el_losses_africa', 'el_losses_year', 'poll_fuels_hh_comment',
+      'generation_title', 'generation_chart'],
+    block: 'energy',
+    replaces: 'sheet:energy_tiles',
   },
 ];
 
-// Ключи выведенных блоков → блоки, которые встали на их место.
-const LEGACY_KEYS = { 'slide:energy': 'sheet:energy_tiles' };
+// Сохранённый выбор со старыми ключами: блоки дашборда, которые заменил
+// блок шаблона, и выведенные блоки прежнего шаблона слайда.
+const LEGACY_KEYS = {
+  ...Object.fromEntries(SLIDE_ITEMS.filter((item) => item.replaces)
+    .map((item) => [item.replaces, item.key])),
+  'slide:ports': 'sheet:ports',
+  'slide:agro_half': 'slide:agro',
+};
 
 const nameOf = (id) => id.slice(id.indexOf('-') + 1);
+
+// Блоки дашборда на слайде — не крупнее блоков шаблона: те сделаны из тех
+// же блоков дашборда примерно в 0,62 (подпись 9,33 → 5,92, значение 16 →
+// 9,45, заголовок 13,33 → 8,27). Иначе небольшой блок вставал крупнее
+// соседей шаблона.
+export const SHEET_SCALE = 0.62;
+
+// Рубрики дашборда — белая плашка с серым текстом 13,33 px («Туризм»,
+// «Финансы»). На слайде они оформлены как заголовки блоков шаблона:
+// жирный чёрный, как «Образование» (titleStyle).
+const TITLE_STYLE_ID = 'p1-edu_title';
+const isRubric = (element) => {
+  const run = ((((element.text || {}).paragraphs || [])[0] || {}).runs || [])[0] || {};
+  return element.kind === 'shape' && run.sz === 13.33 && run.color === '#404040';
+};
+export const RUBRIC_IDS = new Set([
+  ...sheetLayout.sheets.flatMap((sheet) => sheet.elements),
+  ...Object.values(sheetLayout.sheet1Variants || {}).flatMap((sheet) => sheet.elements),
+].filter(isRubric).map((element) => element.id));
+
+// Перекладка блока дашборда под половину ряда. Здравоохранение — две
+// колонки по три плитки, как «Образование» в шаблоне: третья колонка
+// (младенческая смертность, койки) уходит под первые две, источник —
+// на ряд ниже. step — две группы, стоящие одна под другой: по ним шаг ряда.
+const STACKS = {
+  'sheet:health_half': {
+    step: ['metrics_28', 'metrics_31'],
+    groups: [
+      { group: 'metrics_30', under: 'metrics_28', rows: 2 },
+      { group: 'metrics_33', under: 'metrics_29', rows: 2 },
+    ],
+    below: ['health_source'],
+  },
+};
+
+// Сдвиги групп и фигур (px листа): { имя группы или фигуры: [dx, dy] }.
+const stackMoves = (elements, stack) => {
+  const boxOf = (group) => {
+    const boxes = elements.filter((element) => (element.groupPath || []).includes(group))
+      .map((element) => element.box);
+    return boxes.length ? union(boxes) : null;
+  };
+  const [first, second] = stack.step.map(boxOf);
+  if (!first || !second) return null;
+  const step = second[1] - first[1];
+  const moves = new Map();
+  stack.groups.forEach(({ group, under, rows }) => {
+    const from = boxOf(group);
+    const to = boxOf(under);
+    if (from && to) moves.set(group, [to[0] - from[0], to[1] + step * rows - from[1]]);
+  });
+  (stack.below || []).forEach((name) => moves.set(name, [0, step]));
+  return moves;
+};
+
+const moved = (element, moves) => {
+  const key = (element.groupPath || []).find((group) => moves.has(group))
+    || (moves.has(nameOf(element.id)) ? nameOf(element.id) : null);
+  if (!key) return element;
+  const [dx, dy] = moves.get(key);
+  const [x, y, w, h] = element.box;
+  return { ...element, box: [x + dx, y + dy, w, h] };
+};
 
 const ITEMS = new Map();
 SLIDE_ITEMS.forEach((item) => ITEMS.set(item.key, { ...item, source: 'slide' }));
@@ -118,18 +235,25 @@ export const sameKey = (key) => ((chartItem(key) || {}).same) || key;
 // Справочник для списка — разделы по темам. Блоки шаблона слайда стоят
 // в своих темах рядом с блоками дашборда о том же (place: раздел и
 // пункт, перед которым они встают); откуда блок, видно по его подписи.
+// Названия — на языке слайда (slideLang.js), ключи те же.
 export const chartSections = () => (catalog.sections || []).map((section) => {
-  const items = section.items.map((item) => ITEMS.get(item.key));
+  // блок дашборда, который заменил блок шаблона, — на его месте в списке
+  const items = section.items.map((item) => ITEMS.get(LEGACY_KEYS[item.key] || item.key));
   SLIDE_ITEMS
     .filter((item) => !item.retired && item.place && item.place.section === section.title)
     .forEach((item) => {
       const at = items.findIndex((other) => other.key === item.place.before);
       items.splice(at < 0 ? items.length : at, 0, ITEMS.get(item.key));
     });
-  return { title: section.title, items };
+  return {
+    title: sectionLabel(section.title),
+    items: items.map((item) => ({ ...item, title: chartLabel(item.key, item.title) })),
+  };
 });
 
-export const directionCharts = (category) => (catalog.byDirection || {})[category] || [];
+export const directionCharts = (category) => ((catalog.byDirection || {})[category] || [])
+  .map((key) => LEGACY_KEYS[key] || key)
+  .filter((key, index, list) => list.indexOf(key) === index);
 
 // Есть ли у страны данные под блок: у блоков шаблона — по фигуре-признаку
 // (missingBlocks), у блоков дашборда — по его фигурам на листе страны
@@ -348,7 +472,11 @@ const drawnBox = (element) => {
 };
 
 const sheetCacheFor = (cache, page, country) => {
-  if (!cache.has(page)) cache.set(page, sheetElements(page, country, country) || []);
+  // блоки дашборда — на языке слайда: у английского макета тот же лист
+  // с английским текстом шаблона
+  if (!cache.has(page)) {
+    cache.set(page, sheetElements(page, country, country, slideLanguage().sheetLayout) || []);
+  }
   return cache.get(page);
 };
 
@@ -403,15 +531,48 @@ export const placeLayout = ({
   }
   const region = sheetRegion(item, country);
   if (!region) return null;
-  const elements = ownElements(item, sheetCacheFor(sheetCache, item.page, country), region);
+  let elements = ownElements(item, sheetCacheFor(sheetCache, item.page, country), region);
   if (!elements.length) return null;
+  const stack = STACKS[item.key];
+  const moves = stack ? stackMoves(elements, stack) : null;
+  if (moves) elements = elements.map((element) => moved(element, moves));
   // рамка — по тому, что рисуется: альтернативы стран бывают шире шаблона
-  // (текст вместо ж/д у Сомали), и обрезка по шаблонной рамке резала слова
-  const bbox = union([region, ...elements.map(drawnBox)]);
-  const scale = Math.min(1, place.box[2] / bbox[2], place.box[3] / bbox[3]);
+  // (текст вместо ж/д у Сомали), и обрезка по шаблонной рамке резала слова.
+  // У переложенного блока рамка — по новым местам фигур.
+  const bbox = union([...(moves ? [] : [region]), ...elements.map(drawnBox)]);
+  const scale = Math.min(SHEET_SCALE, place.box[2] / bbox[2], place.box[3] / bbox[3]);
   return {
     source: 'sheet', item, page: item.page, ids: new Set(elements.map((element) => element.id)),
-    elements, bbox, scale, home: false, x: place.box[0], y: place.box[1],
+    elements, bbox, scale, home: false, x: place.box[0], y: place.box[1], moves,
+  };
+};
+
+// Оформление заголовка блока шаблона («Образование»): кегль, жирность, цвет.
+export const titleStyle = () => {
+  const element = slideSheet().elements.find((item) => item.id === TITLE_STYLE_ID);
+  const run = ((((element && element.text) || {}).paragraphs || [])[0] || {}).runs || [];
+  const first = run[0] || {};
+  return { sz: first.sz || 8.27, b: first.b !== undefined ? first.b : true, color: first.color || '#000000' };
+};
+
+// Рубрика дашборда как заголовок блока шаблона. Кегль — до масштаба блока:
+// на слайде он ужимается вместе с блоком и выходит ровно кеглем шаблона.
+const asTitle = (element, scale) => {
+  if (!RUBRIC_IDS.has(element.id) || !element.text) return element;
+  const style = titleStyle();
+  return {
+    ...element,
+    // в одну строку: рамка плашки рассчитана на нежирный текст
+    text: {
+      ...element.text,
+      wrap: false,
+      paragraphs: element.text.paragraphs.map((paragraph) => ({
+        ...paragraph,
+        runs: (paragraph.runs || []).map((run) => ({
+          ...run, sz: style.sz / scale, b: style.b, color: style.color,
+        })),
+      })),
+    },
   };
 };
 
@@ -425,26 +586,29 @@ export const placeView = ({
   if (!layout) return null;
   const elements = layout.source === 'slide'
     ? slideElements.filter((element) => layout.ids.has(element.id))
-    : layout.elements;
+    : layout.elements.map((element) => asTitle(element, layout.scale));
   return {
     elements, bbox: layout.bbox, scale: layout.scale, x: layout.x, y: layout.y,
     clip: layout.source === 'sheet',
   };
 };
 
-// Рубрика ряда — название направления; рамка шаблона растягивается
-// под текст (в шаблоне она по размеру своей подписи).
+// Рубрика ряда — название направления (на языке слайда); рамка шаблона
+// растягивается под текст (в шаблоне она по размеру своей подписи).
 export const rowHeader = (row) => {
+  // в нынешнем шаблоне рубрик у рядов нет — ряды разделены линиями
+  if (!ROWS[row.index].header) return null;
   const element = slideSheet().elements.find((item) => item.id === ROWS[row.index].header);
   if (!element || !element.text) return null;
   const paragraph = element.text.paragraphs[0] || {};
   const run = (paragraph.runs || [])[0] || {};
   const [left, , right] = element.text.pad || [];
-  const need = measure(row.category, `${run.sz || 13.33}px ${run.font || 'Arial'}`)
+  const title = directionLabel(row.category);
+  const need = measure(title, `${run.sz || 13.33}px ${run.font || 'Arial'}`)
     + (left || 0) + (right || 0);
   // своё название в своей рамке — ровно как в шаблоне; иначе по тексту,
   // одинаково в любом ряду
-  const own = (paragraph.runs || []).map((item) => item.t).join('').trim() === row.category;
+  const own = (paragraph.runs || []).map((item) => item.t).join('').trim() === title;
   const width = own && need <= element.box[2]
     ? element.box[2]
     : Math.min(need + 6, AREA_WIDTH);
@@ -453,7 +617,7 @@ export const rowHeader = (row) => {
     box: [element.box[0], element.box[1], width, element.box[3]],
     text: {
       ...element.text,
-      paragraphs: [{ ...paragraph, runs: [{ ...run, t: row.category }] }],
+      paragraphs: [{ ...paragraph, runs: [{ ...run, t: title }] }],
     },
   };
 };

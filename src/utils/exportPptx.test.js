@@ -8,8 +8,13 @@ import JSZip from 'jszip';
 import bindings from '../data/bindings';
 import layout from '../data/sheet/layout.json';
 import kenya from '../data/countries/KEN.json';
+import englishLayout from '../data/sheet_en/layout.json';
+import englishTranslation from '../data/sheet_en/translation.json';
+import frenchLayout from '../data/sheet_fr/layout.json';
+import frenchTranslation from '../data/sheet_fr/translation.json';
 import { applyContent, buildContent } from './content';
 import { exportSheet } from './exportPptx';
+import { localizeContent } from './lang';
 import {
   labelColorOn,
   layoutTreemap,
@@ -1419,4 +1424,46 @@ test('turns numeric category caches into text ones for text categories', async (
   expect(cat.getElementsByTagNameNS(C, 'strCache')).toHaveLength(1);
   expect(cat.getElementsByTagNameNS(C, 'formatCode')).toHaveLength(0);
   expect(checked).toBeGreaterThan(0);
+});
+
+// Лист на другом языке: шаблон template_eng.pptx / template_fra.pptx,
+// контент страны русский, но абзацы, повторяющие русский шаблон, уступают
+// место переведённым — ни одна подпись русского шаблона в выгрузку не
+// попадает (фразы в блоке с данными страны и значения вроде «52-е» остаются
+// русскими, см. lang.js).
+test.each([
+  ['English', 'en', englishLayout, englishTranslation],
+  ['French', 'fr', frenchLayout, frenchTranslation],
+])('exports the %s sheet without Russian template labels', async (name, lang, localLayout, translation) => {
+  const source = fs.readFileSync(path.join(process.cwd(), 'public', `sheet_${lang}`, 'template.pptx'));
+  global.fetch = jest.fn(async () => ({ ok: true, arrayBuffer: async () => Uint8Array.from(source) }));
+  // все страны — по ним видно, какие подписи общие (lang.js)
+  const countries = fs.readdirSync(path.join(process.cwd(), 'src', 'data', 'countries'))
+    .filter((name) => /^[A-Z]{3}\.json$/.test(name))
+    .map((name) => JSON.parse(fs.readFileSync(path.join(process.cwd(), 'src', 'data', 'countries', name))));
+  const content = localizeContent(buildContent(kenya, bindings), kenya, layout, {
+    layout: localLayout,
+    translation,
+  }, countries);
+  // хотя бы часть абзацев Кении — копия шаблона, иначе проверять нечего
+  expect(Object.values(content.text).flat().some((paragraph) => paragraph === null)).toBe(true);
+
+  const blob = await exportSheet({ ...kenya, ...content, hidden: content.hidden }, `/sheet_${lang}/template.pptx`);
+  const zip = await JSZip.loadAsync(await blobToArrayBuffer(blob));
+  const exported = new Set();
+  for (let page = 1; page <= 3; page += 1) {
+    // eslint-disable-next-line no-await-in-loop
+    const slide = xml(await zip.file((await pagePart(zip, page)).slide).async('string'));
+    Array.from(slide.getElementsByTagNameNS(A, 'p')).forEach((paragraph) => {
+      exported.add(Array.from(paragraph.getElementsByTagNameNS(A, 't')).map((t) => t.textContent).join(''));
+    });
+  }
+  const russianTemplate = Object.keys(translation.paragraphs)
+    .map((key) => key.replace(/<\/?\d+>/g, '').replace(/<br\/>/g, ''))
+    .filter((text) => /[А-Яа-яЁё]/.test(text) && text.trim().length > 3 && text.length <= 40)
+    // значения («52-е») — данные страны, кроме подписи года
+    .filter((text) => !/^[+\-−]?\d/.test(text.trim())
+      || /^(19|20)\d{2}(\s*[-–]\s*(19|20)\d{2})?\s*(гг?\.)?$/.test(text.trim()));
+  expect(russianTemplate.filter((text) => exported.has(text))).toEqual([]);
+  expect(exported.has(translation.paragraphs['Политика'])).toBe(true);
 });

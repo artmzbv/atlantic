@@ -7,12 +7,13 @@ import { useSheet } from '../../contexts/SheetContext';
 import { showRoute } from '../../utils/route';
 import { PAGES } from '../../utils/constants/constants';
 import { countEdits, toCountryFile, downloadJson } from '../../utils/edits';
+import { LANGS, LANG_LABELS, ui } from '../../utils/lang';
 import './Header.css';
 
 const Header = ({ view = 'sheet', setView }) => {
   const {
     country, countries, setCountry, page, setPage,
-    isEditing, edits, resetAll,
+    isEditing, edits, resetAll, lang, setLang,
   } = useSheet();
 
   const changed = countEdits(edits);
@@ -27,14 +28,29 @@ const Header = ({ view = 'sheet', setView }) => {
     <header className="header">
       <div className="header__inner">
         <div className="header__brand">
-          <h1 className="header__title">Мини-бриф по стране</h1>
+          <h1 className="header__title">{ui(lang, 'title')}</h1>
+          {/* Язык листа: английский — тот же дашборд из template_eng.pptx,
+              контент стран пока русский (utils/lang.js). */}
+          <div className="header__langs" role="group" aria-label="Language">
+            {LANGS.map((item) => (
+              <button
+                key={item}
+                type="button"
+                className={`header__lang ${lang === item ? 'header__lang_active' : ''}`}
+                aria-pressed={lang === item}
+                onClick={() => setLang(item)}
+              >
+                {LANG_LABELS[item]}
+              </button>
+            ))}
+          </div>
         </div>
 
         <div className="header__controls">
           {/* Переключатель формата: дашборд и отдельный слайд. Адрес
               меняется, чтобы ссылку можно было отправить. */}
           <div className="header__pages">
-            {[['sheet', 'Дашборд'], ['slide', 'Слайд']].map(([mode, title]) => (
+            {['sheet', 'slide'].map((mode) => (
               <button
                 key={mode}
                 type="button"
@@ -44,7 +60,7 @@ const Header = ({ view = 'sheet', setView }) => {
                   showRoute(mode, country.code);
                 }}
               >
-                {title}
+                {ui(lang, mode)}
               </button>
             ))}
           </div>
@@ -66,7 +82,7 @@ const Header = ({ view = 'sheet', setView }) => {
                   tabIndex={view === 'sheet' ? undefined : -1}
                   onClick={() => setPage(item)}
                 >
-                  Лист {item}
+                  {ui(lang, 'page')} {item}
                 </button>
               ))}
             </div>
@@ -78,6 +94,7 @@ const Header = ({ view = 'sheet', setView }) => {
             countries={countries}
             onChange={setCountry}
             mode={view}
+            lang={lang}
           />
 
           <CountryNotes />

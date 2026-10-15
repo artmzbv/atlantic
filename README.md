@@ -16,6 +16,10 @@ africa_map_src/*.png ── import_maps.py ──→ public/africa_map/КОД.pn
 src/data/countries/КОД.json ──┬──→ React: components/Sheet (веб-лист)
   + расчётные привязки        ├──→ кнопка «Скачать PPTX» (src/utils/exportPptx.js)
     (src/data/bindings.js)    └──→ scripts/fill_template.py (то же из консоли)
+
+template_ru.pptx + src/data/sheet_en/translation.json
+   ── translate_template.py ──→ template_eng.pptx
+   ── extract_layout.py sheet_en ──→ src/data/sheet_en/layout.json, public/sheet_en/*
 ```
 
 ## Запуск
@@ -90,6 +94,49 @@ npm run build      # статическая сборка в build/
 расчётная привязка (`src/data/bindings.js`) → пусто** (содержимое шаблона видит
 только Мадагаскар — страна, с листа которой снят макет).
 
+## Английская и французская версии
+
+Кнопки RU / ENG / FR справа от названия переключают язык. Лист рисуется по
+макету копии шаблона на этом языке – `template_eng.pptx` или
+`template_fra.pptx`, «Скачать PPTX» заполняет её же. Копия – это
+`template_ru.pptx`, где переведён только текст шаблона (рубрики, подписи,
+единицы, источники) – геометрия, имена фигур и картинки те же. Перевод лежит
+в `src/data/sheet_en/translation.json` и `src/data/sheet_fr/translation.json`
+(русский абзац шаблона → перевод; `<1>…</1>` – участки одного оформления,
+`<br/>` – перенос строки; `_lang` – язык для проверки орфографии PowerPoint).
+Один файл перевода на язык служит обоим шаблонам – дашборду и слайду.
+
+Контент стран пока русский. На листе другого языка переведено только то, что
+повторяет шаблон (`src/utils/lang.js`): абзац, совпавший с абзацем шаблона
+(кегль из контента сохраняется), и подписи диаграмм, если переводятся все
+видимые подписи графика. Место абзаца, где у всех стран стоит переводимый
+текст («Фактический лидер», «Следующие выборы»), – подпись: она переводится
+всегда. Остальное – данные страны: они переводятся, только если по-другому
+становится весь блок, иначе в списке один пункт был бы на другом языке.
+Значения («52-е», «4,7») всегда русские, кроме подписи года. Раздел `labels`
+словаря – подписи из контента, которых нет в шаблоне («Введено»), их
+переводит только веб.
+
+Вкладка «Слайд» на другом языке – `slide_1_eng.pptx` / `slide_1_fra.pptx`
+(копия `slide_1.pptx`, собирается тем же `translate_template.py` по тому же
+словарю) и блоки дашборда на том же языке (`src/utils/slideLang.js`). Правая
+колонка и меню графиков – из `src/data/slide_<язык>/catalog.json`, надписи
+интерфейса слайда по-французски – `src/data/slide_fr/ui.json`; выбор тем
+по-прежнему хранится русскими названиями.
+
+После правки русского шаблона или перевода (для французского вместо `_eng`,
+`_en` – `_fra`, `_fr` и третьим аргументом `src/data/sheet_fr/translation.json`):
+
+```
+python scripts/translate_template.py                     # template_eng.pptx
+python scripts/extract_layout.py sheet_en
+python scripts/translate_template.py slide_1.pptx slide_1_eng.pptx
+python scripts/extract_layout.py slide_en
+```
+
+Новые русские строки сборщик выводит списком «нет перевода» – их нужно
+добавить в `translation.json` языка.
+
 ## Свой лист 1 страны
 
 Если стране нужна другая раскладка листа 1 (сейчас — Гамбии: «Денежные
@@ -145,6 +192,10 @@ npm run build      # статическая сборка в build/
 | Задача | Команда |
 | --- | --- |
 | Пересобрать макет после правки шаблона | `python scripts/extract_layout.py "template_ru.pptx"` |
+| Собрать английский шаблон из русского | `python scripts/translate_template.py` |
+| Пересобрать английский макет | `python scripts/extract_layout.py sheet_en` |
+| Собрать французский шаблон из русского | `python scripts/translate_template.py template_ru.pptx template_fra.pptx src/data/sheet_fr/translation.json` |
+| Пересобрать французский макет | `python scripts/extract_layout.py sheet_fr` |
 | Обновить справочник стран из data.xlsx | `python scripts/import_countries.py` |
 | Пересчитать данные стран из data.xlsx | `python scripts/import_gdp.py` (`--only MDG,KEN`) |
 | Разложить карты стран по ISO-кодам | `python scripts/import_maps.py` |

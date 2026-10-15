@@ -1,6 +1,7 @@
 import React, { forwardRef, useMemo } from 'react';
 import PickerMenu from './PickerMenu';
 import { directionGroups, DIRECTION_MIN } from '../../utils/slideContent';
+import { directionLabel, itemLabel, slideText as t } from '../../utils/slideLang';
 
 // Список направлений у блока dir_N правой колонки: справочник —
 // направления и суб-направления, «занято» — стоит в другом блоке.
@@ -9,9 +10,13 @@ import { directionGroups, DIRECTION_MIN } from '../../utils/slideContent';
 const DirectionMenu = forwardRef(({
   slot, directions, onChoose, onRemove, onClose,
 }, ref) => {
+  // ключ — русское название (так хранится выбор), подписи — на языке слайда
   const groups = useMemo(() => directionGroups().map((group) => ({
-    title: group.title,
-    items: group.items.map((item) => ({ key: item.title, title: item.title, details: item.details })),
+    title: directionLabel(group.title),
+    items: group.items.map((item) => {
+      const label = itemLabel(item);
+      return { key: item.title, title: label.title, details: label.details };
+    }),
   })), []);
   const isNew = slot >= directions.length;
   const canRemove = !isNew && directions.length > DIRECTION_MIN;
@@ -21,21 +26,21 @@ const DirectionMenu = forwardRef(({
     <PickerMenu
       ref={ref}
       ids={`direction-menu-${slot}`}
-      slotLabel={isNew ? 'Новый блок' : `Блок ${slot + 1}`}
+      slotLabel={isNew ? t('Новый блок', 'New block') : `${t('Блок', 'Block')} ${slot + 1}`}
       currentKey={isNew ? null : directions[slot]}
       groups={groups}
-      usedLabel={(key) => (at(key) >= 0 && at(key) !== slot ? `в блоке ${at(key) + 1}` : null)}
+      usedLabel={(key) => (at(key) >= 0 && at(key) !== slot ? `${t('в блоке', 'in block')} ${at(key) + 1}` : null)}
       isLocked={(key) => isNew && at(key) >= 0}
-      lockedTitle={(key) => `Уже стоит в блоке ${at(key) + 1}`}
-      placeholder="Поиск: порты, ИИ, вакцины…"
-      searchLabel="Поиск по направлениям"
-      dialogLabel="Выбор направления"
-      groupsLabel="Направления"
+      lockedTitle={(key) => `${t('Уже стоит в блоке', 'Already in block')} ${at(key) + 1}`}
+      placeholder={t('Поиск: порты, ИИ, вакцины…', 'Search: ports, AI, vaccines…')}
+      searchLabel={t('Поиск по направлениям', 'Search directions')}
+      dialogLabel={t('Выбор направления', 'Choose a direction')}
+      groupsLabel={t('Направления', 'Directions')}
       footer={isNew ? null : [{
-        label: 'Убрать со слайда',
+        label: t('Убрать со слайда', 'Remove from slide'),
         onClick: onRemove,
         disabled: !canRemove,
-        note: canRemove ? null : `на слайде минимум ${DIRECTION_MIN}`,
+        note: canRemove ? null : `${t('на слайде минимум', 'at least')} ${DIRECTION_MIN}${t('', ' on the slide')}`,
       }]}
       focusOwn={() => {
         const own = document.querySelector(`[data-slot="dir-${slot}"]`);

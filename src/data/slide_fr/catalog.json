@@ -1,0 +1,214 @@
+{
+ "_comment": "Французские надписи вкладки «Слайд»: направления и суб-направления правой колонки (ключ – русское название из src/data/slide/directions.json, по нему же хранится выбор), разделы и графики меню (ключ – русский раздел и ключ графика). Нет перевода – русское.",
+ "directions": {
+  "Продовольственная безопасность и доступ к воде": "Sécurité alimentaire et accès à l'eau",
+  "Доступная энергия и энергетическая безопасность": "Énergie abordable et sécurité énergétique",
+  "Связанность и логистика": "Connectivité et logistique",
+  "Финансы для развития и инвестиций": "Financement du développement et de l'investissement",
+  "Информация и искусственный интеллект": "Information et intelligence artificielle",
+  "Государственное управление и сервисы": "Administration publique et services",
+  "Городские сервисы, торговля и туризм": "Services urbains, commerce et tourisme",
+  "Человек": "Capital humain",
+  "Технологии": "Technologies"
+ },
+ "items": {
+  "Стратегия развития фермерства и рыболовства": {
+   "title": "Stratégie de développement de l'agriculture et de la pêche",
+   "details": "conseil agro-industriel ; équipement complet (semences, machines, outils numériques, formation, financement) ; intégration aux chaînes d'approvisionnement."
+  },
+  "Крупные инвестиции в производство": {
+   "title": "Grands investissements productifs",
+   "details": "pôles agro-industriels ; localisation de la production ; personnel qualifié et emplois."
+  },
+  "Разведка, бурение, очистка и опреснение воды": {
+   "title": "Prospection, forage, traitement et dessalement de l'eau",
+   "details": "ressources en eau (cartographie, schéma directeur) ; captage et irrigation ; traitement et distribution."
+  },
+  "Цепочка обеспечения продовольственной безопасности": {
+   "title": "Chaîne de valeur de la sécurité alimentaire",
+   "details": "génétique et semences ; moyens et technologies de production (drones agricoles, robotisation, agriculture de précision, IA) ; transformation et stockage."
+  },
+  "Торговля сельхозпродукцией": {
+   "title": "Commerce de produits agricoles",
+   "details": "fourniture de denrées alimentaires russes ; achats de produits agricoles africains (café, cacao, fruits, noix, thé)."
+  },
+  "Национальная энергетическая стратегия": {
+   "title": "Stratégie énergétique nationale",
+   "details": "stratégie et schémas directeurs ; modernisation de la production d'électricité ; réseaux et gestion numérique (Smart Grid)."
+  },
+  "Атомная отрасль": {
+   "title": "Industrie nucléaire",
+   "details": "centrales flottantes, SMR, grandes centrales nucléaires ; combustible nucléaire ; formation ; localisation de la production et coopération industrielle."
+  },
+  "Углеводородный хаб": {
+   "title": "Hub d'hydrocarbures",
+   "details": "exploration et production ; transport et stockage ; GNL et transformation ; développement du marché intérieur du gaz."
+  },
+  "Гидроэнергетика и ВИЭ": {
+   "title": "Hydroélectricité et énergies renouvelables",
+   "details": "centrales hydroélectriques et STEP ; solaire, éolien et stockage d'énergie ; gestion des ressources hydroénergétiques."
+  },
+  "Строительство и инфраструктура": {
+   "title": "Construction et infrastructures",
+   "details": "ports ; chemins de fer (y compris LGV) ; routes et ponts ; aéroports ; plateformes multimodales et ports secs."
+  },
+  "Поставки техники": {
+   "title": "Fourniture d'équipements",
+   "details": "matériel roulant ferroviaire ; véhicules et engins spéciaux ; aéronefs (fourniture et crédit-bail) ; équipements portuaires."
+  },
+  "Управление, логистика и цифровизация": {
+   "title": "Gestion, logistique et numérisation",
+   "details": "échange électronique de documents et guichet unique ; gestion des transports ; gestion des terminaux et des entrepôts."
+  },
+  "Кадры": {
+   "title": "Ressources humaines",
+   "details": "enseignement ; centres de compétences."
+  },
+  "Современный финансовый сектор": {
+   "title": "Secteur financier moderne",
+   "details": "financement bancaire et épargne ; marché des capitaux."
+  },
+  "Цифровизация банковского сектора": {
+   "title": "Numérisation du secteur bancaire",
+   "details": "banque numérique ; infrastructure nationale de paiement."
+  },
+  "Международные транзакции": {
+   "title": "Transactions internationales",
+   "details": "paiements transfrontaliers ; financement du commerce ; infrastructure de compensation et de règlement."
+  },
+  "Финансовая грамотность": {
+   "title": "Éducation financière",
+   "details": "sensibilisation ; cadre réglementaire."
+  },
+  "Цифровая инфраструктура": {
+   "title": "Infrastructures numériques",
+   "details": "télécoms mobiles et fixes ; internet (IX, CDN, DNS) ; spatial et communications par satellite ; centres de données et cloud gouvernemental ; « Ville sûre »."
+  },
+  "Суверенные модели и ИИ-помощники": {
+   "title": "Modèles souverains et assistants IA",
+   "details": "plateforme d'IA souveraine ; assistants et agents pour l'État, les entreprises et les citoyens ; solutions d'IA sectorielles."
+  },
+  "Медиа и цифровые платформы": {
+   "title": "Médias et plateformes numériques",
+   "details": "plateformes audiovisuelles ; messagerie et réseaux sociaux ; moteurs de recherche."
+  },
+  "Кибербезопасность и идентификация": {
+   "title": "Cybersécurité et identification",
+   "details": "système national de cybersécurité (SOC/CERT) ; protection des infrastructures et des données ; lutte contre la fraude ; identification numérique."
+  },
+  "Госуслуги": {
+   "title": "Services publics en ligne",
+   "details": "portail unique ; services numériques par événement de vie ; profil numérique et signature électronique."
+  },
+  "Госфинансы": {
+   "title": "Finances publiques",
+   "details": "budget et Trésor électroniques ; marchés publics électroniques ; administration fiscale numérique."
+  },
+  "Цифровизация госорганов": {
+   "title": "Numérisation de l'administration",
+   "details": "plateforme des systèmes d'information de l'État ; échanges électroniques interministériels ; systèmes de gestion et d'analyse."
+  },
+  "Прослеживаемость товаров": {
+   "title": "Traçabilité des produits",
+   "details": "marquage numérique ; traçabilité de bout en bout ; contrôle d'authenticité."
+  },
+  "Туризм": {
+   "title": "Tourisme",
+   "details": "tourisme émetteur ; système de gestion du secteur touristique."
+  },
+  "Онлайн-торговля": {
+   "title": "Commerce en ligne",
+   "details": "places de marché ; outils pour les vendeurs ; gestion de l'exécution des commandes."
+  },
+  "Городские сервисы": {
+   "title": "Services urbains",
+   "details": "ville intelligente ; taxis, mobilité et livraison."
+  },
+  "Сквозные технологии": {
+   "title": "Technologies transversales",
+   "details": "plateformes géospatiales et jumeaux numériques ; socle de données unifié ; IoT et télématique."
+  },
+  "Национальная платформа биобезопасности": {
+   "title": "Plateforme nationale de biosécurité",
+   "details": "surveillance épidémiologique ; diagnostic mobile ; vaccins ; formation."
+  },
+  "Традиционное здравоохранение": {
+   "title": "Santé",
+   "details": "médicaments ; dispositifs médicaux ; personnel de santé."
+  },
+  "Традиционное образование": {
+   "title": "Éducation",
+   "details": "bourses ; programmes en ligne ; programmes conjoints."
+  },
+  "Цифровизация здравоохранения и образования": {
+   "title": "Santé et éducation numériques",
+   "details": "EMIAS ; MosMedAI ; MES ; laboratoires numériques et bibliothèques de contenus."
+  },
+  "Внедрение БАС в отраслях": {
+   "title": "Déploiement sectoriel des drones",
+   "details": "réglementation ; base technologique et infrastructures ; formation du personnel et des télépilotes."
+  },
+  "Промышленные роботы": {
+   "title": "Robotique industrielle",
+   "details": "équipements technologiques ; infrastructures et personnel qualifié."
+  },
+  "Регуляторика для автономных систем": {
+   "title": "Réglementation des systèmes autonomes",
+   "details": "services de conseil ; appui institutionnel."
+  }
+ },
+ "sections": {
+  "Экономика": "Économie",
+  "Ресурсы и инвестиции": "Ressources et investissements",
+  "Инфраструктура": "Infrastructures",
+  "Цифровая экономика": "Économie numérique",
+  "Человек": "Capital humain",
+  "Туризм": "Tourisme",
+  "Россия": "Russie"
+ },
+ "charts": {
+  "sheet:pol": "Politique",
+  "sheet:gdp": "Croissance du PIB",
+  "sheet:debt": "Finances : dette extérieure",
+  "sheet:str_econ": "Structure de l'économie",
+  "sheet:import": "Importations",
+  "sheet:import_half": "Importations",
+  "sheet:export": "Exportations",
+  "sheet:export_full": "Exportations",
+  "sheet:top_com": "Ressources : secteur extractif",
+  "sheet:top_com_half": "Ressources : secteur extractif",
+  "sheet:agro": "Agriculture",
+  "sheet:energy_tiles": "Énergie : vignettes et production",
+  "sheet:energy": "Énergie (bloc du tableau de bord)",
+  "sheet:inv_pr": "Grands projets d'investissement",
+  "sheet:investors": "Principaux investisseurs",
+  "sheet:rails": "Chemins de fer (bloc du tableau de bord)",
+  "sheet:roads": "Routes",
+  "sheet:ports": "Ports (bloc du tableau de bord)",
+  "sheet:airports": "Aéroports",
+  "sheet:digital": "Économie numérique",
+  "sheet:digital_metrics": "Économie numérique : indicateurs",
+  "sheet:digital_map": "Économie numérique : carte des câbles",
+  "sheet:pop": "Population",
+  "sheet:edu": "Éducation",
+  "sheet:health": "Santé",
+  "sheet:health_half": "Santé",
+  "sheet:food": "Alimentation : apport calorique",
+  "sheet:water": "Accès à l'eau",
+  "sheet:tourism": "Tourisme",
+  "sheet:tourism_half": "Tourisme",
+  "sheet:tourism_flow": "Tourisme : arrivées par pays",
+  "sheet:tourism_kpi": "Tourisme : contribution au PIB et à l'emploi",
+  "sheet:tr_ru": "Coopération avec la Russie",
+  "slide:roads": "Routes",
+  "slide:rails": "Chemins de fer",
+  "slide:food": "Alimentation",
+  "slide:water": "Accès à l'eau",
+  "slide:edu": "Éducation",
+  "slide:pop": "Population",
+  "slide:digit": "Économie numérique",
+  "slide:agro": "Agriculture",
+  "slide:top_com": "Secteur extractif",
+  "slide:energy": "Énergie"
+ }
+}

@@ -4,11 +4,12 @@ import React, {
 import SheetElement from '../SheetElement/SheetElement';
 import { applyContent } from '../../utils/content';
 import {
-  slideContent, slideSheet, slideSize, directionLayout, slideChart, missingBlocks, DIRECTION_SLOTS,
+  slideContent, slideSheet, slideSize, directionLayout, slideChart, missingBlocks, DIRECTION_IDS,
 } from '../../utils/slideContent';
 import {
   ROWS, allSlideMembers, placeView, rowHeader, rowPlaces,
 } from '../../utils/slideRows';
+import { slideText as t } from '../../utils/slideLang';
 import './Slide.css';
 
 // Формат слайда 1280x720: отдельный макет над тем же контентом страны.
@@ -96,7 +97,7 @@ const Slide = ({
       // Рамка направления уже обнимает свой текст. Якорь шаблона «снизу»
       // при лишней строке (браузер перенёс иначе, чем замер) поднял бы
       // текст на блок выше; от верха рамки строка уходит в зазор под ней.
-      .map((element) => (DIRECTION_SLOTS.includes(element.id) && element.text
+      .map((element) => (DIRECTION_IDS.includes(element.id) && element.text
         ? { ...element, text: { ...element.text, anchor: 'flex-start' } }
         : element));
   }, [country, directions]);
@@ -196,10 +197,10 @@ const Slide = ({
           {onSlotClick && rowViews.map(({ row, places }) => places.map(({ place, view }) => slotButton(
             { kind: 'chart', row: row.index, part: place.part },
             place.box,
-            view ? 'Сменить график' : 'Добавить график',
+            view ? t('Сменить график', 'Change chart') : t('Добавить график', 'Add chart'),
             // место с графиком, которому нечего показать, — тоже пустое
             !view,
-            '+ Добавить график',
+            t('+ Добавить график', '+ Add chart'),
           )))}
 
           {onSlotClick && directionSlots.map((box, index) => (
@@ -207,9 +208,9 @@ const Slide = ({
             index > filled ? null : slotButton(
               { kind: 'dir', slot: index },
               box,
-              index === filled ? 'Добавить направление' : 'Сменить направление',
+              index === filled ? t('Добавить направление', 'Add direction') : t('Сменить направление', 'Change direction'),
               index === filled,
-              '+ Добавить направление',
+              t('+ Добавить направление', '+ Add direction'),
             )
           ))}
         </div>

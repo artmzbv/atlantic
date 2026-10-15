@@ -21,41 +21,23 @@ import {
   NS, MIME, EMU_PER_PX, parse, serialize,
 } from './exportPptx';
 import {
-  DIRECTION_SLOTS, DIRECTION_STYLE, slideContent, slideSheet, missingBlocks,
+  DIRECTION_IDS, slideContent, slideSheet, missingBlocks,
 } from './slideContent';
 import {
-  ROWS, allSlideMembers, missingCharts, placeLayout, resolveRows, rowHeader, rowPlaces,
+  ROWS, RUBRIC_IDS, allSlideMembers, missingCharts, placeLayout, resolveRows, rowHeader, rowPlaces,
+  titleStyle,
 } from './slideRows';
 import { readCharts, readDirections } from './slideChoice';
+import {
+  directionLabel, langSuffix, slideLanguage, slideTemplates,
+} from './slideLang';
 
-const PUBLIC = process.env.PUBLIC_URL || '';
-const SLIDE_TEMPLATE = `${PUBLIC}/slide/slide_1.pptx`;
-const SHEET_TEMPLATE = `${PUBLIC}/sheet/template.pptx`;
 const XMLNS = 'http://www.w3.org/2000/xmlns/';
 const PACKAGE_REL_NS = 'http://schemas.openxmlformats.org/package/2006/relationships';
 
 // раскладка слайда — та же, что у веба (одинаковые блоки направлений)
 const SLIDE_ELEMENTS = slideSheet().elements;
 const elementById = new Map(SLIDE_ELEMENTS.map((element) => [element.id, element]));
-
-// Блоки направлений — одним оформлением, как в вебе (slideSheet): текст
-// с отбивкой и отступом маркера берётся у dir_2, остальные dir_* получают
-// его копию до заполнения. Рамку (место и ширину) ставит раскладка.
-const unifyDirections = async (zip, slidePath) => {
-  const doc = parse(await zip.file(slidePath).async('string'));
-  const shapes = new Map(Array.from(doc.getElementsByTagNameNS(NS.p, 'sp'))
-    .map((shape) => [shape.getElementsByTagNameNS(NS.p, 'cNvPr')[0]?.getAttribute('name'), shape]));
-  const nameOf = (id) => id.slice(id.indexOf('-') + 1);
-  const pattern = shapes.get(nameOf(DIRECTION_STYLE));
-  const body = pattern && pattern.getElementsByTagNameNS(NS.p, 'txBody')[0];
-  if (!body) return;
-  DIRECTION_SLOTS.filter((id) => id !== DIRECTION_STYLE).forEach((id) => {
-    const shape = shapes.get(nameOf(id));
-    const own = shape && shape.getElementsByTagNameNS(NS.p, 'txBody')[0];
-    if (own) shape.replaceChild(body.cloneNode(true), own);
-  });
-  zip.file(slidePath, serialize(doc));
-};
 
 const fetchZip = async (url) => {
   const response = await fetch(url);
@@ -524,6 +506,79 @@ const SHAPES = new Set(['sp', 'pic', 'cxnSp', 'graphicFrame', 'grpSp', 'Alternat
 const ID_MARK = 'data-slide-id';
 const markIds = (node, id) => node.setAttribute(ID_MARK, id);
 
+const ownChild = (node, ns, name) => Array.from(node.childNodes)
+  .find((item) => item.nodeType === 1 && item.namespaceURI === ns && item.localName === name);
+
+// Рамка фигуры или группы: a:off и a:ext её собственного a:xfrm.
+const ownXfrm = (node) => {
+  const props = ownChild(node, NS.p, 'spPr') || ownChild(node, NS.p, 'grpSpPr');
+  const xfrm = props ? ownChild(props, NS.a, 'xfrm') : ownChild(node, NS.p, 'xfrm');
+  return xfrm || null;
+};
+
+// Перекладка блока (slideRows.js, STACKS): группа или фигура сдвигается на
+// [dx, dy] px листа. Внутри групп координаты свои — сдвиг пересчитывается
+// масштабом групп-предков.
+const applyMoves = (root, moves) => {
+  if (!moves || !moves.size) return;
+  const targets = [];
+  [root, ...Array.from(root.getElementsByTagName('*'))].forEach((node) => {
+    let name = null;
+    if (node.localName === 'grpSp') {
+      const nv = ownChild(node, NS.p, 'nvGrpSpPr');
+      const cNvPr = nv && ownChild(nv, NS.p, 'cNvPr');
+      name = cNvPr && cNvPr.getAttribute('name');
+    } else if (node.getAttribute && node.getAttribute(ID_MARK)) {
+      const id = node.getAttribute(ID_MARK);
+      name = id.slice(id.indexOf('-') + 1);
+    }
+    if (name && moves.has(name)) targets.push([node, moves.get(name)]);
+  });
+  targets.forEach(([node, [dx, dy]]) => {
+    let sx = 1;
+    let sy = 1;
+    for (let parent = node.parentNode; parent && parent.localName === 'grpSp'; parent = parent.parentNode) {
+      const xfrm = ownXfrm(parent);
+      const ext = xfrm && ownChild(xfrm, NS.a, 'ext');
+      const chExt = xfrm && ownChild(xfrm, NS.a, 'chExt');
+      if (ext && chExt && Number(chExt.getAttribute('cx')) && Number(chExt.getAttribute('cy'))) {
+        sx *= Number(ext.getAttribute('cx')) / Number(chExt.getAttribute('cx'));
+        sy *= Number(ext.getAttribute('cy')) / Number(chExt.getAttribute('cy'));
+      }
+    }
+    const xfrm = ownXfrm(node);
+    const off = xfrm && ownChild(xfrm, NS.a, 'off');
+    if (!off) return;
+    off.setAttribute('x', String(Math.round(Number(off.getAttribute('x')) + (dx * EMU_PER_PX) / sx)));
+    off.setAttribute('y', String(Math.round(Number(off.getAttribute('y')) + (dy * EMU_PER_PX) / sy)));
+  });
+};
+
+// Рубрика дашборда — заголовком блока шаблона (как в вебе, slideRows.js):
+// жирный чёрный, кегль до масштаба блока (scaleAll ужмёт его до шаблонного).
+const restyleRubrics = (root, scale) => {
+  const style = titleStyle();
+  [root, ...Array.from(root.getElementsByTagName('*'))]
+    .filter((node) => node.localName === 'sp' && RUBRIC_IDS.has(node.getAttribute(ID_MARK)))
+    .forEach((shape) => {
+      // в одну строку: рамка плашки рассчитана на нежирный текст
+      Array.from(shape.getElementsByTagNameNS(NS.a, 'bodyPr'))
+        .forEach((body) => body.setAttribute('wrap', 'none'));
+      Array.from(shape.getElementsByTagNameNS(NS.a, 'rPr')).forEach((props) => {
+        props.setAttribute('sz', String(Math.round((style.sz / scale) * 75)));
+        props.setAttribute('b', style.b ? '1' : '0');
+        Array.from(props.childNodes)
+          .filter((item) => item.nodeType === 1 && item.localName === 'solidFill')
+          .forEach((item) => props.removeChild(item));
+        const fill = props.ownerDocument.createElementNS(NS.a, 'a:solidFill');
+        const color = props.ownerDocument.createElementNS(NS.a, 'a:srgbClr');
+        color.setAttribute('val', String(style.color).replace('#', '').toUpperCase());
+        fill.appendChild(color);
+        props.insertBefore(fill, props.firstChild);
+      });
+    });
+};
+
 // Блок дашборда: фигуры листа страны с нужными id — копиями, группой.
 const copySheetBlock = async ({
   layout, dashDoc, dashRels, slideDoc, slideRels, copier, nextId,
@@ -548,6 +603,8 @@ const copySheetBlock = async ({
     Array.from(copy.getElementsByTagName('*'))
       .filter((node) => node.getAttribute && node.getAttribute('data-drop'))
       .forEach((node) => node.parentNode.removeChild(node));
+    applyMoves(copy, layout.moves);
+    restyleRubrics(copy, layout.scale);
     picked.push(copy);
   });
   if (!picked.length) return;
@@ -683,7 +740,7 @@ export const exportSlide = async (country, content) => {
   rows.forEach((row) => {
     const header = rowHeader(row);
     if (header) {
-      fill.text[header.id] = [[row.category]];
+      fill.text[header.id] = [[directionLabel(row.category)]];
       fill.boxes[header.id] = header.box;
     }
     rowPlaces(row).forEach((place) => {
@@ -714,7 +771,7 @@ export const exportSlide = async (country, content) => {
     });
   });
   allSlideMembers().forEach((id) => { if (!placed.has(id)) fill.hidden.add(id); });
-  ROWS.forEach((row, index) => { if (index >= rows.length) fill.hidden.add(row.header); });
+  ROWS.forEach((row, index) => { if (row.header && index >= rows.length) fill.hidden.add(row.header); });
 
   // блоки дашборда — из выгрузки листа страны (до подмены макета)
   let dash = null;
@@ -729,12 +786,11 @@ export const exportSlide = async (country, content) => {
       tables: content.tables,
       onNode: markIds,
     };
-    dash = await JSZip.loadAsync(await exportSheet(sheet, SHEET_TEMPLATE));
+    dash = await JSZip.loadAsync(await exportSheet(sheet, slideTemplates().sheet));
   }
 
-  const zip = await fetchZip(SLIDE_TEMPLATE);
+  const zip = await fetchZip(slideTemplates().slide);
   const [slidePath] = await slidePartsInOrder(zip);
-  await unifyDirections(zip, slidePath);
   await withLayout(SLIDE_ELEMENTS, async () => {
     await fillSlidePart(zip, slidePath, 'p1-', fill);
 
@@ -760,14 +816,16 @@ export const exportSlide = async (country, content) => {
             if (target) chartScales.set(resolvePart(dirOf(slidePath), target), scale);
           });
       }
-      if (/^p1-port_\d_card$/.test(id)) {
+      // перенос строки шаблона (у заголовка — после второго фрагмента)
+      // остался бы пустой строкой: текст страны идёт своими прогонами
+      if (/^p1-port_\d_card$/.test(id) || id === 'p1-title') {
         Array.from(node.getElementsByTagNameNS(NS.a, 'br'))
           .forEach((br) => br.parentNode.removeChild(br));
       }
       // Блок направления стоит напротив своего ряда по верху рамки
       // (directionLayout); якорь шаблона «снизу» при строке, перенесённой
       // PowerPoint иначе, чем замер, уводил бы заголовок с уровня ряда.
-      if (DIRECTION_SLOTS.includes(id)) {
+      if (DIRECTION_IDS.includes(id)) {
         Array.from(node.getElementsByTagNameNS(NS.a, 'bodyPr'))
           .forEach((body) => body.setAttribute('anchor', 't'));
       }
@@ -827,7 +885,9 @@ export const downloadSlide = async (country, content) => {
   const url = URL.createObjectURL(blob);
   const link = document.createElement('a');
   link.href = url;
-  link.download = `${country.name}_слайд.pptx`;
+  link.download = slideLanguage().lang === 'ru'
+    ? `${country.name}_слайд.pptx`
+    : `${country.name}_slide${langSuffix()}.pptx`;
   document.body.appendChild(link);
   link.click();
   document.body.removeChild(link);

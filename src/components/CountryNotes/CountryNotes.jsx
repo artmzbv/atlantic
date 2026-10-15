@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import notes from '../../data/notes.json';
 import { useSheet } from '../../contexts/SheetContext';
+import { ui } from '../../utils/lang';
 import './CountryNotes.css';
 
 // Порядок агентств в заметке: сначала Coface, затем Allianz — и в сильных
@@ -37,7 +38,7 @@ const NotesColumn = ({ note, column }) => (
 );
 
 const CountryNotes = () => {
-  const { country } = useSheet();
+  const { country, lang } = useSheet();
   const [isOpen, setIsOpen] = useState(false);
   const [top, setTop] = useState(0);
   const timer = useRef(null);
@@ -79,7 +80,7 @@ const CountryNotes = () => {
         onFocus={open}
         onBlur={close}
       >
-        Заметка
+        {ui(lang, 'note')}
       </button>
 
       {isOpen && (

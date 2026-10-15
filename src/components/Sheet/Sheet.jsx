@@ -294,9 +294,10 @@ const pushBelow = (elements) => {
 
 // Элементы страницы листа для страны — ровно то, что рисует лист: контент
 // страны, альтернативные блоки, выравнивания. Слайд берёт отсюда целые
-// блоки дашборда, поэтому сборка вынесена из компонента.
-export const sheetElements = (page, content, country) => {
-  const sheet = sheetOf(layout, page, country);
+// блоки дашборда, поэтому сборка вынесена из компонента. sheetLayout —
+// макет на языке листа: у английского та же геометрия, другой текст.
+export const sheetElements = (page, content, country, sheetLayout = layout) => {
+  const sheet = sheetOf(sheetLayout, page, country);
   if (!sheet) return null;
   const hasCountryTreemap = Boolean(content?.charts?.[TREEMAP_ID]?.nodes);
   const sourceElements = hasCountryTreemap
@@ -328,7 +329,9 @@ export const sheetElements = (page, content, country) => {
 };
 
 const Sheet = ({ page, children }) => {
-  const { content, country, isEditing, selectedId, setSelectedId, edits } = useSheet();
+  const {
+    sheetContent: content, sheetLayout, country, isEditing, selectedId, setSelectedId, edits,
+  } = useSheet();
   const holderRef = useRef(null);
   const [scale, setScale] = useState(1);
 
@@ -346,14 +349,14 @@ const Sheet = ({ page, children }) => {
 
   // Лист 3 у каждой страны — свой вариант раскладки (по числу карточек
   // проектов, выбирает импорт), лист 1 — свой слайд страны, если он есть.
-  const sheetFor = (target) => sheetOf(layout, target, country);
+  const sheetFor = (target) => sheetOf(sheetLayout, target, country);
 
   // Фон листа задан заливкой слайда: у первой страницы он светлее второй.
   const background = sheetFor(page)?.bg || '#FFFFFF';
 
   const elements = useMemo(
-    () => sheetElements(page, content, country),
-    [page, content, country]
+    () => sheetElements(page, content, country, sheetLayout),
+    [page, content, country, sheetLayout]
   );
 
   // Правится текст: блоки листа, у которых он есть в шаблоне.
@@ -361,7 +364,7 @@ const Sheet = ({ page, children }) => {
     if (!isEditing) return [];
     const sheet = sheetFor(page);
     return (sheet?.elements || []).filter((element) => element.text?.paragraphs?.length);
-  }, [page, isEditing, country]);
+  }, [page, isEditing, country, sheetLayout]);
 
   if (!elements) return null;
 

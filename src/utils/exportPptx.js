@@ -122,6 +122,15 @@ const dropSvgLayer = (blip) => {
 
 // Геометрия объекта. Её отсутствие означает, что объект пропускается —
 // так же, как при снятии макета, иначе разъедется нумерация.
+// Заполнитель макета (p:ph) без своей рамки — заголовок слайда: место
+// ему даёт макет слайда, и разбор шаблона (extract_layout.py) его тоже
+// берёт. Текст подставляется как у обычной фигуры.
+const isPlaceholder = (node) => {
+  const nv = child(node, NS.p, 'nvSpPr');
+  const pr = nv && child(nv, NS.p, 'nvPr');
+  return Boolean(pr && child(pr, NS.p, 'ph'));
+};
+
 const hasXfrm = (node) => {
   const spPr = child(node, NS.p, 'spPr');
   if (spPr && child(spPr, NS.a, 'xfrm')) return true;
@@ -569,6 +578,9 @@ const setParagraphs = (txBody, paragraphs, onHyperlink) => {
   children(txBody, NS.a, 'p').forEach((paragraph, index) => {
     if (index >= paragraphs.length) return;
     let texts = paragraphs[index];
+    // null — замены нет, абзац остаётся как в шаблоне (так же в content.js:
+    // английский лист снимает так абзацы, повторяющие русский шаблон)
+    if (texts === null || texts === undefined) return;
     if (texts && !Array.isArray(texts) && texts.runs) {
       setBullet(paragraph, texts.bullet, texts.marginLeft);
       texts = texts.runs;
@@ -2134,7 +2146,7 @@ const walk = (nodes, prefix, seen, content, onChart, onImage, onHyperlink,
     }
 
     if (!['sp', 'pic', 'cxnSp', 'graphicFrame'].includes(tag)) return;
-    if (!hasXfrm(node)) return;
+    if (!hasXfrm(node) && !(tag === 'sp' && isPlaceholder(node))) return;
 
     const id = makeId(node, seen, prefix, index);
     if (content.onNode) content.onNode(node, id);
@@ -2208,7 +2220,11 @@ const walk = (nodes, prefix, seen, content, onChart, onImage, onHyperlink,
     const card = AIRPORT_CARDS.find((item) => item.icon === id);
     if (card) {
       const paragraphs = content.text?.[card.text];
-      const filled = Array.isArray(paragraphs) && paragraphs.some((paragraph) => {
+      const template = layoutElement(card.text)?.text?.paragraphs || [];
+      const filled = Array.isArray(paragraphs) && paragraphs.some((paragraph, index) => {
+        // null — абзац остаётся шаблонным (английский лист, см. lang.js):
+        // заполнен, если заполнен шаблон
+        if (paragraph === null) return (template[index]?.runs || []).some((run) => (run.t || '').trim());
         const runs = Array.isArray(paragraph) ? paragraph : paragraph?.runs || [];
         return runs.some((run) => (typeof run === 'string' ? run : run?.t || '').trim());
       });
@@ -2390,8 +2406,10 @@ const walk = (nodes, prefix, seen, content, onChart, onImage, onHyperlink,
       if (noWrapPr) noWrapPr.setAttribute('wrap', 'none');
     }
 
-    // шапка колонки мест едет влево вместе с числами
-    if (id === RESOURCE_RANK_TITLE_ID && content.charts?.[RESOURCE_CHART_ID]) {
+    // шапка колонки мест едет влево вместе с числами. Рамка из контента
+    // важнее: на слайде место блока задаёт раскладка ряда (exportSlide.js)
+    if (id === RESOURCE_RANK_TITLE_ID && content.charts?.[RESOURCE_CHART_ID]
+      && !content.boxes?.[id]) {
       pinToAxis(node, content.charts[RESOURCE_CHART_ID],
         content.boxes?.[RESOURCE_CHART_ID]);
     }
@@ -2416,7 +2434,7 @@ const walk = (nodes, prefix, seen, content, onChart, onImage, onHyperlink,
           if (bodyPr) bodyPr.setAttribute('wrap', 'none');
         }
         const rankIndex = RESOURCE_RANK_IDS.indexOf(id);
-        if (rankIndex !== -1) {
+        if (rankIndex !== -1 && !content.boxes?.[id]) {
           const resources = content.charts?.[RESOURCE_CHART_ID];
           alignResourceRank(node, rankIndex, resources?.categories?.length || 0, resources,
             content.boxes?.[RESOURCE_CHART_ID]);
@@ -2943,12 +2961,12 @@ export const exportSheet = async (country, templateUrl) => {
   return zip.generateAsync({ type: 'blob', mimeType: MIME, compression: 'DEFLATE' });
 };
 
-export const downloadSheet = async (country, templateUrl) => {
+export const downloadSheet = async (country, templateUrl, fileName) => {
   const blob = await exportSheet(country, templateUrl);
   const url = URL.createObjectURL(blob);
   const link = document.createElement('a');
   link.href = url;
-  link.download = `${country.name}_лист.pptx`;
+  link.download = fileName || `${country.name}_лист.pptx`;
   document.body.appendChild(link);
   link.click();
   document.body.removeChild(link);

@@ -6,6 +6,7 @@ import SlidePicker from '../Slide/SlidePicker';
 import { useSheet } from '../../contexts/SheetContext';
 import { readRoute } from '../../utils/route';
 import { adoptLegacyLink } from '../../utils/slideChoice';
+import { ui } from '../../utils/lang';
 import './App.css';
 
 // Режим задаётся адресом: «#/slide/KEN» открывает слайд страны, без хэша —
@@ -19,7 +20,7 @@ const startView = () => {
 
 const App = () => {
   const {
-    page, country, isEditing, setCountry,
+    page, country, isEditing, setCountry, lang,
   } = useSheet();
   const [view, setView] = useState(startView);
 
@@ -42,7 +43,7 @@ const App = () => {
             блоки. Чужие тексты и цифры не подставляются. */}
         {!country.hasContent && (
           <p className="app__notice">
-            У страны «{country.name}» контент ещё не заполнен — показан каркас листа.
+            {ui(lang, 'empty', { name: country.name })}
           </p>
         )}
 

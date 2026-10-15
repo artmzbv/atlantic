@@ -1429,6 +1429,10 @@ def set_paragraphs(tx_body, paragraphs, slide):
                 if el.tag in (f'{{{A}}}r', f'{{{A}}}fld')
                 and el.find(f'{{{A}}}t') is not None]
         texts = paragraphs[index]
+        # None — замены нет, абзац остаётся как в шаблоне (так же в content.js
+        # и exportPptx.js)
+        if texts is None:
+            continue
         if isinstance(texts, dict):
             _set_bullet(paragraph, texts.get('bullet'), texts.get('marginLeft'))
             texts = texts.get('runs') or []

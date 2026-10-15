@@ -1,0 +1,214 @@
+{
+ "_comment": "Английские надписи вкладки «Слайд»: направления и суб-направления правой колонки (ключ – русское название из src/data/slide/directions.json, по нему же хранится выбор), разделы и графики меню (ключ – русский раздел и ключ графика из src/data/slide/charts.json). Нет перевода – показывается русское.",
+ "directions": {
+  "Продовольственная безопасность и доступ к воде": "Food security and access to water",
+  "Доступная энергия и энергетическая безопасность": "Affordable energy and energy security",
+  "Связанность и логистика": "Connectivity and logistics",
+  "Финансы для развития и инвестиций": "Development and investment finance",
+  "Информация и искусственный интеллект": "Information and AI",
+  "Государственное управление и сервисы": "Public administration and services",
+  "Городские сервисы, торговля и туризм": "Urban services, trade and tourism",
+  "Человек": "Human capital",
+  "Технологии": "Technology"
+ },
+ "items": {
+  "Стратегия развития фермерства и рыболовства": {
+   "title": "Farming and fisheries development strategy",
+   "details": "agribusiness consulting; integrated packages (seeds, machinery, digital tools, training, finance); supply chain linkages."
+  },
+  "Крупные инвестиции в производство": {
+   "title": "Large-scale investment in production",
+   "details": "agro-industrial clusters; localization; skills and jobs."
+  },
+  "Разведка, бурение, очистка и опреснение воды": {
+   "title": "Water exploration, drilling, treatment and desalination",
+   "details": "water resources (mapping, master plan); water intake and irrigation; treatment and supply."
+  },
+  "Цепочка обеспечения продовольственной безопасности": {
+   "title": "Food security value chain",
+   "details": "genetics and seeds; production tools and technology (agri-drones, robotics, precision farming, AI); processing and storage."
+  },
+  "Торговля сельхозпродукцией": {
+   "title": "Agricultural trade",
+   "details": "Russian food exports; sourcing of African farm produce (coffee, cocoa, fruit, nuts, tea)."
+  },
+  "Национальная энергетическая стратегия": {
+   "title": "National energy strategy",
+   "details": "strategy and master planning; generation upgrades; grids and digital management (Smart Grid)."
+  },
+  "Атомная отрасль": {
+   "title": "Nuclear industry",
+   "details": "floating power units, SMRs, large nuclear plants; nuclear fuel; workforce training; localization and industrial cooperation."
+  },
+  "Углеводородный хаб": {
+   "title": "Hydrocarbon hub",
+   "details": "exploration and production; transport and storage; LNG and processing; domestic gas market development."
+  },
+  "Гидроэнергетика и ВИЭ": {
+   "title": "Hydropower and renewables",
+   "details": "hydro and pumped storage; solar, wind and batteries; water-energy resource management."
+  },
+  "Строительство и инфраструктура": {
+   "title": "Construction and infrastructure",
+   "details": "ports; railways (incl. high-speed rail); roads and bridges; airports; multimodal hubs and dry ports."
+  },
+  "Поставки техники": {
+   "title": "Equipment supply",
+   "details": "rolling stock; vehicles and specialized machinery; aircraft (sales and leasing); port equipment."
+  },
+  "Управление, логистика и цифровизация": {
+   "title": "Management, logistics and digitalization",
+   "details": "e-document exchange and single window; transport management; terminal and warehouse management."
+  },
+  "Кадры": {
+   "title": "Workforce",
+   "details": "education; centers of excellence."
+  },
+  "Современный финансовый сектор": {
+   "title": "Modern financial sector",
+   "details": "bank lending and savings; capital markets."
+  },
+  "Цифровизация банковского сектора": {
+   "title": "Banking digitalization",
+   "details": "digital banking; national payment infrastructure."
+  },
+  "Международные транзакции": {
+   "title": "International transactions",
+   "details": "cross-border payments; trade finance; clearing and settlement infrastructure."
+  },
+  "Финансовая грамотность": {
+   "title": "Financial literacy",
+   "details": "education; regulatory framework."
+  },
+  "Цифровая инфраструктура": {
+   "title": "Digital infrastructure",
+   "details": "mobile and fixed telecom; internet (IX, CDN, DNS); space and satellite links; data centers and government clouds; Safe City."
+  },
+  "Суверенные модели и ИИ-помощники": {
+   "title": "Sovereign AI models and assistants",
+   "details": "sovereign AI platform; assistants and agents for government, business and citizens; industry AI solutions."
+  },
+  "Медиа и цифровые платформы": {
+   "title": "Media and digital platforms",
+   "details": "audiovisual platforms; messaging and social media; search engines."
+  },
+  "Кибербезопасность и идентификация": {
+   "title": "Cybersecurity and digital ID",
+   "details": "national cybersecurity system (SOC/CERT); infrastructure and data protection; fraud prevention; digital ID."
+  },
+  "Госуслуги": {
+   "title": "E-government",
+   "details": "single portal; life-event services; digital profile and e-signature."
+  },
+  "Госфинансы": {
+   "title": "Public finance",
+   "details": "e-budget and treasury; e-procurement; digital tax administration."
+  },
+  "Цифровизация госорганов": {
+   "title": "Government digitalization",
+   "details": "government IT platform; interagency e-documents; management and analytics systems."
+  },
+  "Прослеживаемость товаров": {
+   "title": "Product traceability",
+   "details": "digital labeling; end-to-end traceability; authenticity checks."
+  },
+  "Туризм": {
+   "title": "Tourism",
+   "details": "outbound tourism; tourism sector management system."
+  },
+  "Онлайн-торговля": {
+   "title": "E-commerce",
+   "details": "marketplaces; seller tools; order fulfillment management."
+  },
+  "Городские сервисы": {
+   "title": "Urban services",
+   "details": "smart city; taxis, mobility and delivery."
+  },
+  "Сквозные технологии": {
+   "title": "Cross-cutting technologies",
+   "details": "GIS platforms and digital twins; unified data layer; IoT and telematics."
+  },
+  "Национальная платформа биобезопасности": {
+   "title": "National biosecurity platform",
+   "details": "disease surveillance; mobile diagnostics; vaccines; workforce training."
+  },
+  "Традиционное здравоохранение": {
+   "title": "Health",
+   "details": "medicines; medical devices; workforce."
+  },
+  "Традиционное образование": {
+   "title": "Education",
+   "details": "scholarships; online programs; joint programs."
+  },
+  "Цифровизация здравоохранения и образования": {
+   "title": "Digital health and education",
+   "details": "EMIAS; MosMedAI; MES; digital labs and content libraries."
+  },
+  "Внедрение БАС в отраслях": {
+   "title": "Drone adoption across sectors",
+   "details": "regulatory framework; technology base and infrastructure; workforce and operator training."
+  },
+  "Промышленные роботы": {
+   "title": "Industrial robotics",
+   "details": "technical equipment; infrastructure and workforce."
+  },
+  "Регуляторика для автономных систем": {
+   "title": "Regulation of autonomous systems",
+   "details": "consulting services; institutional support."
+  }
+ },
+ "sections": {
+  "Экономика": "Economy",
+  "Ресурсы и инвестиции": "Resources and investment",
+  "Инфраструктура": "Infrastructure",
+  "Цифровая экономика": "Digital economy",
+  "Человек": "Human capital",
+  "Туризм": "Tourism",
+  "Россия": "Russia"
+ },
+ "charts": {
+  "sheet:pol": "Politics",
+  "sheet:gdp": "GDP growth",
+  "sheet:debt": "Finance: external debt",
+  "sheet:str_econ": "Economic structure",
+  "sheet:import": "Imports",
+  "sheet:import_half": "Imports",
+  "sheet:export": "Exports",
+  "sheet:export_full": "Exports",
+  "sheet:top_com": "Resources: extractive sector",
+  "sheet:top_com_half": "Resources: extractive sector",
+  "sheet:agro": "Agriculture",
+  "sheet:energy_tiles": "Energy: tiles and generation",
+  "sheet:energy": "Energy (dashboard block)",
+  "sheet:inv_pr": "Key investment projects",
+  "sheet:investors": "Key investors",
+  "sheet:rails": "Railways (dashboard block)",
+  "sheet:roads": "Roads",
+  "sheet:ports": "Ports (dashboard block)",
+  "sheet:airports": "Airports",
+  "sheet:digital": "Digital economy",
+  "sheet:digital_metrics": "Digital economy: indicators",
+  "sheet:digital_map": "Digital economy: cable map",
+  "sheet:pop": "Population",
+  "sheet:edu": "Education",
+  "sheet:health": "Health",
+  "sheet:health_half": "Health",
+  "sheet:food": "Food: calorie supply",
+  "sheet:water": "Access to water",
+  "sheet:tourism": "Tourism",
+  "sheet:tourism_half": "Tourism",
+  "sheet:tourism_flow": "Tourism: arrivals by country",
+  "sheet:tourism_kpi": "Tourism: contribution to GDP and jobs",
+  "sheet:tr_ru": "Cooperation with Russia",
+  "slide:rails": "Railways",
+  "slide:energy": "Energy",
+  "slide:agro": "Agriculture",
+  "slide:roads": "Roads",
+  "slide:food": "Food",
+  "slide:water": "Access to water",
+  "slide:edu": "Education",
+  "slide:pop": "Population",
+  "slide:digit": "Digital economy",
+  "slide:top_com": "Extractive sector"
+ }
+}

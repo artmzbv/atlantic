@@ -1,10 +1,14 @@
-"""Английский шаблон дашборда: копия template_ru.pptx с переведёнными текстами.
+"""Шаблон на другом языке: копия русского шаблона с переведёнными текстами.
 
     python scripts/translate_template.py [template_ru.pptx] [template_eng.pptx] [translation.json]
+    python scripts/translate_template.py template_ru.pptx template_fra.pptx src/data/sheet_fr/translation.json
+    python scripts/translate_template.py slide_1.pptx slide_1_fra.pptx src/data/sheet_fr/translation.json
 
-template_ru.pptx только читается — пишется отдельный template_eng.pptx.
-Перевод лежит в src/data/sheet_en/translation.json (его же берёт веб,
-чтобы перевести шаблонные подписи в контенте стран):
+Русский шаблон только читается — пишется отдельный файл. По умолчанию —
+английский (src/data/sheet_en/translation.json). Перевод на языке — один
+файл на оба шаблона, дашборд и слайд (его же берёт веб, чтобы перевести
+шаблонные подписи в контенте стран); _lang в нём — язык прогонов для
+проверки орфографии PowerPoint:
   paragraphs — абзацы фигур, таблиц и заголовков диаграмм;
   charts     — подписи внутри диаграмм (категории, названия рядов).
 
@@ -35,13 +39,17 @@ A = 'http://schemas.openxmlformats.org/drawingml/2006/main'
 C = 'http://schemas.openxmlformats.org/drawingml/2006/chart'
 CX = 'http://schemas.microsoft.com/office/drawing/2014/chartex'
 S = 'http://schemas.openxmlformats.org/spreadsheetml/2006/main'
+P = 'http://schemas.openxmlformats.org/presentationml/2006/main'
 CYR = re.compile('[А-Яа-яЁё]')
 # атрибуты прогона, которые не меняют вид (язык, проверка орфографии)
 NOISE = {'lang', 'altLang', 'dirty', 'err', 'smtClean', 'noProof', 'bmk'}
-PARTS = re.compile(r'ppt/(slides/slide\d+|charts/chart[^/]*|slideLayouts/slideLayout\d+'
-                   r'|slideMasters/slideMaster\d+)\.xml$')
+# drawings — надписи поверх диаграмм (c:userShapes): так набрана подпись
+# «Все ж/д по текущему статусу» на слайде
+PARTS = re.compile(r'ppt/(slides/slide\d+|charts/chart[^/]*|drawings/drawing\d+'
+                   r'|slideLayouts/slideLayout\d+|slideMasters/slideMaster\d+)\.xml$')
 WORKBOOKS = re.compile(r'ppt/embeddings/[^/]+\.xlsx$')
 TAG = re.compile(r'<(\d+)>(.*?)</\1>|<br/>', re.S)
+# язык прогонов (проверка орфографии в PowerPoint) — из файла перевода, _lang
 LANG = 'en-US'
 
 
@@ -146,11 +154,31 @@ def translate_paragraph(p, paragraphs, report):
     return True
 
 
+def keep_single_words(root, translated):
+    """Фигура, где после перевода одно слово («Tourisme», «Échanges»), — без
+    переноса: рамка рассчитана на русское слово, и длинное слово PowerPoint
+    рвал посередине («Commerc-e»). Слово выходит за рамку на пару пикселей,
+    но читается целым."""
+    for shape in root.iter('{%s}sp' % P):
+        body = shape.find('{%s}txBody' % P)
+        if body is None or not any(p in translated for p in body.iter('{%s}p' % A)):
+            continue
+        text = ''.join(t.text or '' for t in body.iter('{%s}t' % A)).strip()
+        if text and not re.search(r'\s', text):
+            props = body.find('{%s}bodyPr' % A)
+            if props is not None:
+                props.set('wrap', 'none')
+
+
 def translate_part(xml, table, report, chart):
     root = etree.fromstring(xml)
     changed = 0
+    translated = set()
     for p in root.iter('{%s}p' % A):
-        changed += translate_paragraph(p, table['paragraphs'], report)
+        if translate_paragraph(p, table['paragraphs'], report):
+            changed += 1
+            translated.add(p)
+    keep_single_words(root, translated)
     if chart:
         # подписи диаграмм: кэш строк обычных (c:v) и treemap (cx:pt, cx:v)
         labels = [*root.iter('{%s}v' % C), *root.iter('{%s}v' % CX), *root.iter('{%s}pt' % CX)]
@@ -162,6 +190,18 @@ def translate_part(xml, table, report, chart):
                     continue
                 v.text = en
                 changed += 1
+        # Внешний уровень многоуровневых категорий из одних номеров (баланс
+        # культур: группы 1–5) — служебный. В русском его прячут длинные
+        # «Использование/Ресурсы», короткие «Use/Supply» его открывают:
+        # номера заменяются пробелом (пустую группу PowerPoint не рисует,
+        # и пропали бы линии между культурами).
+        for cache in root.iter('{%s}multiLvlStrCache' % C):
+            for level in cache.findall('{%s}lvl' % C)[1:]:
+                values = level.findall('{%s}pt/{%s}v' % (C, C))
+                if values and all(re.fullmatch(r'\d+', v.text or '') for v in values):
+                    for v in values:
+                        v.text = ' '
+                    changed += 1
     if not changed:
         return None
     return etree.tostring(root, xml_declaration=True, encoding='UTF-8', standalone=True)
@@ -204,6 +244,8 @@ def main(source=SOURCE, target=TARGET, translation=TRANSLATION):
         raise SystemExit('шаблон не переписывается: укажите другой файл для результата')
     with open(translation, encoding='utf-8') as f:
         table = json.load(f)
+    global LANG
+    LANG = table.get('_lang', 'en-US')
     report = {'missing': [], 'mismatch': [], 'workbook': []}
     parts = 0
     with zipfile.ZipFile(source) as src, zipfile.ZipFile(target, 'w', zipfile.ZIP_DEFLATED) as out:

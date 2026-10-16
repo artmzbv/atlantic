@@ -945,9 +945,9 @@ export const exportSlide = async (country, content) => {
             if (target) chartScales.set(resolvePart(dirOf(slidePath), target), scale);
           });
       }
-      // перенос строки шаблона (у заголовка — после второго фрагмента)
-      // остался бы пустой строкой: текст страны идёт своими прогонами
-      if (/^p1-port_\d_card$/.test(id) || id === 'p1-title') {
+      // перенос строки шаблона остался бы пустой строкой: текст страны
+      // идёт своими прогонами
+      if (/^p1-port_\d_card$/.test(id) || id === 'p1-country') {
         Array.from(node.getElementsByTagNameNS(NS.a, 'br'))
           .forEach((br) => br.parentNode.removeChild(br));
       }

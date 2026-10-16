@@ -720,38 +720,119 @@ const copySheetBlock = async ({
   }
 };
 
-// Образцы блоков, стоящие в шаблоне справа за краем слайда (цифровая
-// экономика, энергетика, сельское хозяйство, добыча), и пустые группы от
-// неиспользованных блоков в файл не уходят: в PowerPoint они висели за
-// слайдом рядом с блоками слайда. Убирается только то, что целиком вне
-// слайда; поставленные в ряды блоки к этому моменту уже на слайде.
+// Рамки групп и образцы за краем слайда. Блок шаблона слайда, поставленный
+// в ряд, переезжает фигурами внутри своей группы, а рамка группы остаётся
+// там, где в шаблоне стоял образец, — справа за краем слайда (энергетика у
+// Алжира): в PowerPoint блок выделялся вместе с пустым местом за слайдом.
+// Поэтому рамка каждой группы пересчитывается по её фигурам — рисунок не
+// меняется, рамка обнимает блок. После этого из файла уходит только то,
+// что целиком вне слайда (неиспользованные образцы цифровой экономики,
+// энергетики, сельского хозяйства, добычи), и пустые группы.
 const SHAPE_TAGS = new Set(['sp', 'pic', 'graphicFrame', 'grpSp', 'cxnSp']);
 const elementsOf = (node) => Array.from(node.childNodes).filter((child) => child.nodeType === 1);
+const isShape = (node) => SHAPE_TAGS.has(node.localName) || node.localName === 'AlternateContent';
 const isEmptyGroup = (node) => node.localName === 'grpSp'
-  && !elementsOf(node).some((child) => SHAPE_TAGS.has(child.localName) && !isEmptyGroup(child));
+  && !elementsOf(node).some((child) => isShape(child) && !isEmptyGroup(child));
+const frameOf = (node) => {
+  let shape = node;
+  if (node.localName === 'AlternateContent') {
+    const choice = elementsOf(node).find((child) => child.localName === 'Choice');
+    shape = choice && elementsOf(choice).find((child) => SHAPE_TAGS.has(child.localName));
+    if (!shape) return null;
+  }
+  const props = elementsOf(shape).find((child) => ['spPr', 'grpSpPr', 'xfrm'].includes(child.localName));
+  const xfrm = props && (props.localName === 'xfrm'
+    ? props : elementsOf(props).find((child) => child.localName === 'xfrm'));
+  const part = (name) => xfrm && elementsOf(xfrm).find((child) => child.localName === name);
+  const off = part('off');
+  const ext = part('ext');
+  if (!off || !ext) return null;
+  return {
+    part,
+    x: Number(off.getAttribute('x')),
+    y: Number(off.getAttribute('y')),
+    w: Number(ext.getAttribute('cx')),
+    h: Number(ext.getAttribute('cy')),
+  };
+};
+const tighten = (group) => {
+  const kids = elementsOf(group).filter(isShape);
+  kids.filter((child) => child.localName === 'grpSp').forEach(tighten);
+  const own = frameOf(group);
+  const frames = kids.map(frameOf).filter(Boolean);
+  const chOff = own && own.part('chOff');
+  const chExt = own && own.part('chExt');
+  if (!frames.length || !chOff || !chExt) return;
+  const childW = Number(chExt.getAttribute('cx'));
+  const childH = Number(chExt.getAttribute('cy'));
+  const minX = Math.min(...frames.map((frame) => frame.x));
+  const minY = Math.min(...frames.map((frame) => frame.y));
+  const width = Math.max(...frames.map((frame) => frame.x + frame.w)) - minX;
+  const height = Math.max(...frames.map((frame) => frame.y + frame.h)) - minY;
+  if (!childW || !childH || width <= 0 || height <= 0) return;
+  const sx = own.w / childW;
+  const sy = own.h / childH;
+  const set = (node, name, value) => node.setAttribute(name, String(Math.round(value)));
+  set(own.part('off'), 'x', own.x + (minX - Number(chOff.getAttribute('x'))) * sx);
+  set(own.part('off'), 'y', own.y + (minY - Number(chOff.getAttribute('y'))) * sy);
+  set(own.part('ext'), 'cx', width * sx);
+  set(own.part('ext'), 'cy', height * sy);
+  set(chOff, 'x', minX);
+  set(chOff, 'y', minY);
+  set(chExt, 'cx', width);
+  set(chExt, 'cy', height);
+};
+// Перевод рамки из системы координат группы в систему её родителя
+// (parent — такой же перевод выше, у верхних групп — сам слайд).
+const childMapper = (frame, parent) => {
+  const chOff = frame && frame.part('chOff');
+  const chExt = frame && frame.part('chExt');
+  const childW = chExt && Number(chExt.getAttribute('cx'));
+  const childH = chExt && Number(chExt.getAttribute('cy'));
+  if (!chOff || !childW || !childH) return null;
+  const sx = frame.w / childW;
+  const sy = frame.h / childH;
+  const cx = Number(chOff.getAttribute('x'));
+  const cy = Number(chOff.getAttribute('y'));
+  return (rect) => parent({
+    x: frame.x + (rect.x - cx) * sx, y: frame.y + (rect.y - cy) * sy, w: rect.w * sx, h: rect.h * sy,
+  });
+};
+// Фигуры внутри групп, которые рисуются целиком за слайдом: часть образца,
+// не поставленная в ряд. О группе судят по её фигурам, а не по рамке: рамка
+// вложенной группы тоже могла остаться за краем, хотя фигуры на слайде
+// (плитки энергетики Алжира). Группа уходит, только если опустела.
+const prune = (group, toSlide, isOutside) => {
+  const map = childMapper(frameOf(group), toSlide);
+  if (!map) return;
+  elementsOf(group).filter(isShape).forEach((child) => {
+    if (child.localName === 'grpSp') {
+      prune(child, map, isOutside);
+      if (isEmptyGroup(child)) group.removeChild(child);
+      return;
+    }
+    const frame = frameOf(child);
+    if (frame && isOutside(map(frame))) group.removeChild(child);
+  });
+};
 const dropOffSlide = async (zip, slidePath) => {
   const presentation = parse(await zip.file('ppt/presentation.xml').async('string'));
   const size = presentation.getElementsByTagNameNS(NS.p, 'sldSz')[0];
-  const width = Number(size?.getAttribute('cx')) || 0;
-  const height = Number(size?.getAttribute('cy')) || 0;
-  if (!width || !height) return;
+  const slideW = Number(size?.getAttribute('cx')) || 0;
+  const slideH = Number(size?.getAttribute('cy')) || 0;
+  if (!slideW || !slideH) return;
   const doc = parse(await zip.file(slidePath).async('string'));
   const tree = doc.getElementsByTagNameNS(NS.p, 'spTree')[0];
-  const outside = (node) => {
-    const props = elementsOf(node).find((child) => ['spPr', 'grpSpPr', 'xfrm'].includes(child.localName));
-    const xfrm = props && (props.localName === 'xfrm' ? props : props.getElementsByTagNameNS(NS.a, 'xfrm')[0]);
-    const off = xfrm && xfrm.getElementsByTagNameNS(NS.a, 'off')[0];
-    const ext = xfrm && xfrm.getElementsByTagNameNS(NS.a, 'ext')[0];
-    if (!off || !ext) return false;
-    const x = Number(off.getAttribute('x'));
-    const y = Number(off.getAttribute('y'));
-    return x >= width || y >= height
-      || x + Number(ext.getAttribute('cx')) <= 0 || y + Number(ext.getAttribute('cy')) <= 0;
-  };
-  const drop = elementsOf(tree)
-    .filter((node) => SHAPE_TAGS.has(node.localName) && (outside(node) || isEmptyGroup(node)));
-  drop.forEach((node) => tree.removeChild(node));
-  if (drop.length) zip.file(slidePath, serialize(doc));
+  const isOutside = (rect) => rect.x >= slideW || rect.y >= slideH
+    || rect.x + rect.w <= 0 || rect.y + rect.h <= 0;
+  const groups = elementsOf(tree).filter((node) => node.localName === 'grpSp');
+  groups.forEach((group) => prune(group, (rect) => rect, isOutside));
+  groups.forEach(tighten);
+  elementsOf(tree)
+    .filter((node) => isShape(node)
+      && (isEmptyGroup(node) || (frameOf(node) && isOutside(frameOf(node)))))
+    .forEach((node) => tree.removeChild(node));
+  zip.file(slidePath, serialize(doc));
 };
 
 export const exportSlide = async (country, content) => {

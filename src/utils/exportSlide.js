@@ -32,6 +32,13 @@ import {
   directionLabel, langSuffix, slideLanguage, slideTemplates,
 } from './slideLang';
 
+// Графики, у которых легенда в выгрузке занимает всю высоту диаграммы и
+// доходит до правого края. В шаблоне слайда рамка легенды населения ниже
+// и уже: подписи из данных («Люди в возрасте 15-59 лет») переносятся в
+// 2–3 строки, и четвёртый пункт — «Медианный возраст, лет (пр. ось)» —
+// PowerPoint выбрасывал. В вебе легенда и так помещается вся.
+const FULL_LEGEND_CHARTS = new Set(['p1-pop_chart']);
+
 const XMLNS = 'http://www.w3.org/2000/xmlns/';
 const PACKAGE_REL_NS = 'http://schemas.openxmlformats.org/package/2006/relationships';
 
@@ -805,7 +812,14 @@ export const exportSlide = async (country, content) => {
     const targetOf = new Map(Array.from(slideRels.getElementsByTagName('Relationship'))
       .map((rel) => [rel.getAttribute('Id'), rel.getAttribute('Target')]));
     const chartScales = new Map();
+    const fullLegends = new Set();
+    const chartPartsOf = (node) => Array.from(node.getElementsByTagName('*'))
+      .filter((child) => child.localName === 'chart' && child.getAttributeNS(NS.r, 'id'))
+      .map((chart) => targetOf.get(chart.getAttributeNS(NS.r, 'id')))
+      .filter(Boolean)
+      .map((target) => resolvePart(dirOf(slidePath), target));
     shapeIdsOf(spTree, 'p1-').forEach((id, node) => {
+      if (FULL_LEGEND_CHARTS.has(id)) chartPartsOf(node).forEach((path) => fullLegends.add(path));
       if (fontScale.has(id)) {
         const scale = fontScale.get(id);
         scaleAll(node, scale);
@@ -835,6 +849,19 @@ export const exportSlide = async (country, content) => {
       const chart = parse(await zip.file(path).async('string'));
       scaleAll(chart, scale);
       zip.file(path, serialize(chart));
+    }
+    for (const path of fullLegends) {
+      const chart = parse(await zip.file(path).async('string'));
+      const legend = chart.getElementsByTagNameNS(NS.c, 'legend')[0];
+      const layout = legend && legend.getElementsByTagNameNS(NS.c, 'manualLayout')[0];
+      const value = (name) => layout && layout.getElementsByTagNameNS(NS.c, name)[0];
+      if (value('x') && value('y') && value('w') && value('h')) {
+        const x = Number(value('x').getAttribute('val')) || 0;
+        value('y').setAttribute('val', '0');
+        value('h').setAttribute('val', '1');
+        value('w').setAttribute('val', String(Math.max(0, 1 - x)));
+        zip.file(path, serialize(chart));
+      }
     }
   });
 

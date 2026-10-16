@@ -12,9 +12,9 @@ import { loadEdits } from './edits';
 import { exportSheet } from './exportPptx';
 import { exportSlide, slideFileName } from './exportSlide';
 import {
-  loadCountryLanguage, loadLanguage, sheetFileName, templateUrl, ui,
+  LANGS, loadCountryLanguage, loadLanguage, localizeName, sheetFileName, templateUrl, ui,
 } from './lang';
-import { slideLanguage } from './slideLang';
+import { loadSlideLanguage, slideLanguage, withSlideLanguage } from './slideLang';
 
 // Имя архива: «Все_страны_лист.zip», «All_countries_slide_EN.zip».
 export const allFileName = (view, lang) => {
@@ -65,6 +65,55 @@ export const exportAll = async ({
   onProgress(list.length, list.length);
   if (failed.length) zip.file('errors.txt', failed.join('\r\n'));
   // PPTX уже сжат: архив только складывает файлы
+  const blob = await zip.generateAsync({ type: 'blob', compression: 'STORE' });
+  return { blob, failed };
+};
+
+// Имя архива страны: «Мадагаскар_лист_RU_EN_FR.zip» — на языке экрана.
+export const countryFileName = (view, lang, name) => {
+  const format = view === 'slide' ? (lang === 'ru' ? 'слайд' : 'slide') : ui(lang, 'fileSuffix');
+  return `${name}_${format}_${LANGS.map((item) => item.toUpperCase()).join('_')}.zip`;
+};
+
+// «Скачать страну»: одна страна в формате вкладки на всех языках (RU, EN,
+// FR) одним zip. Контент каждого языка — как на экране этого языка
+// (countryContent.js), название страны и имя файла — на нём же; слайд
+// выгружается с языком слайда, поставленным на время выгрузки.
+export const exportCountry = async ({
+  view, country, countries, onProgress,
+}) => {
+  const zip = new JSZip();
+  const failed = [];
+  for (let index = 0; index < LANGS.length; index += 1) {
+    const lang = LANGS[index];
+    onProgress(index, LANGS.length);
+    try {
+      const bundle = lang === 'ru' ? null : await loadLanguage(lang);
+      const translated = lang === 'ru' ? null : await loadCountryLanguage(lang, country.code);
+      const named = localizeName(country, bundle && bundle.names);
+      const content = screenContent({
+        country,
+        edits: loadEdits(country.code),
+        lang,
+        bundle,
+        translated,
+        countries,
+        explicit: view === 'slide',
+      });
+      if (view === 'slide') {
+        const slide = lang === 'ru' ? null : await loadSlideLanguage(lang);
+        await withSlideLanguage(lang, bundle, slide, async () => {
+          zip.file(slideFileName(named), await exportSlide(named, content));
+        });
+      } else {
+        zip.file(sheetFileName(named, lang), await exportSheet({ ...country, ...content }, templateUrl(lang)));
+      }
+    } catch (error) {
+      failed.push(`${lang.toUpperCase()}: ${error.message}`);
+    }
+  }
+  onProgress(LANGS.length, LANGS.length);
+  if (failed.length) zip.file('errors.txt', failed.join('\r\n'));
   const blob = await zip.generateAsync({ type: 'blob', compression: 'STORE' });
   return { blob, failed };
 };

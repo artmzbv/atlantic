@@ -54,6 +54,12 @@ const SKIP = new Set([]);
 
 const IDS = dashboardIds();
 
+// Диаграммы дашборда по id — по ним видно, автоматическая ли у графика ось.
+const DASHBOARD_CHARTS = new Map(sheetLayout.sheets
+  .flatMap((sheet) => sheet.elements || [])
+  .filter((element) => element.chart)
+  .map((element) => [element.id, element.chart]));
+
 const sourceFor = (id) => {
   const name = nameOf(id);
   if (name in MANUAL) return MANUAL[name];
@@ -187,6 +193,9 @@ const hasData = (country, name, agro) => {
   if (!source) return true;
   if ((country.hidden || []).includes(source)) return false;
   if (((country.charts || {})[source]) === null) return false;
+  // график, которого импорт не дал (у Эритреи и Экваториальной Гвинеи нет
+  // данных ФАО), — тоже нет данных: иначе на слайде вставал образец шаблона
+  if (DASHBOARD_CHARTS.has(source) && (country.charts || {})[source] === undefined) return false;
   const text = (country.text || {})[source];
   if (text === undefined) return true;
   const plain = plainText(text);
@@ -509,6 +518,15 @@ export const slideContent = (country, directions) => {
         return;
       }
       if (part === 'charts' && name === 'agro_chart') value = agro;
+      // Шкала графика из дашборда — по правилу дашборда: в шаблоне слайда
+      // граница оси прибита под страну-образец (население — до 25 млн), а в
+      // дашборде ось автоматическая. Иначе у Эритреи (6 млн) столбцы лежали
+      // на дне шкалы до 24. Правило то же в выгрузке (exportPptx.js).
+      if (part === 'charts' && value && value.valMax === undefined
+        && element.chart?.axis?.valMax !== undefined
+        && DASHBOARD_CHARTS.get(source)?.axis?.valMax === undefined) {
+        value = { ...value, valAuto: true };
+      }
       // Карта на слайде растянута по рамке, как картинка в шаблоне
       // (stretch без сохранения пропорций): рамка выше, чем у дашборда,
       // и легенда стоит вплотную к её низу. Пропорции дашборда (aspect)

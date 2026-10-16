@@ -46,6 +46,10 @@ const Header = ({ view = 'sheet', setView }) => {
           </div>
         </div>
 
+        {/* Выгрузка — справа в первом ряду: три кнопки помещаются на всех
+            языках, второй ряд остаётся переключателям */}
+        <ExportButton view={view} />
+
         <div className="header__controls">
           {/* Переключатель формата: дашборд и отдельный слайд. Адрес
               меняется, чтобы ссылку можно было отправить. */}
@@ -120,7 +124,6 @@ const Header = ({ view = 'sheet', setView }) => {
             </>
           )}
 
-          <ExportButton view={view} />
         </div>
       </div>
     </header>

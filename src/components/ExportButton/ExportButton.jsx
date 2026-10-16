@@ -2,7 +2,7 @@ import React, { useRef, useState } from 'react';
 import { downloadSheet } from '../../utils/exportPptx';
 import { downloadSlide } from '../../utils/exportSlide';
 import {
-  allFileName, exportAll, exportableCountries, saveBlob,
+  allFileName, countryFileName, exportAll, exportCountry, exportableCountries, saveBlob,
 } from '../../utils/exportAll';
 import { useSheet } from '../../contexts/SheetContext';
 import { sheetFileName, templateUrl, ui } from '../../utils/lang';
@@ -24,6 +24,8 @@ const ExportButton = ({ view = 'sheet' }) => {
   // ход «Скачать всё»: {done, total}, пока идёт; повторный клик — стоп
   const [all, setAll] = useState(null);
   const stopped = useRef(false);
+  // ход «Скачать страну»: {done, total} по языкам
+  const [trio, setTrio] = useState(null);
 
   const handleClick = async () => {
     setIsBusy(true);
@@ -81,19 +83,48 @@ const ExportButton = ({ view = 'sheet' }) => {
     }
   };
 
+  // «Скачать страну»: эта страна на трёх языках
+  const handleCountry = async () => {
+    setError('');
+    setTrio({ done: 0, total: 3 });
+    try {
+      const result = await exportCountry({
+        view, country, countries, onProgress: (done, total) => setTrio({ done, total }),
+      });
+      saveBlob(result.blob, countryFileName(view, sheetLang, countryName));
+      if (result.failed.length) setError(ui(lang, 'allFailed', { count: result.failed.length }));
+    } catch (err) {
+      setError(`${ui(lang, 'failed')}: ${err.message}`);
+    } finally {
+      setTrio(null);
+    }
+  };
+
+  const busy = isBusy || Boolean(all) || Boolean(trio);
+  const format = ui(lang, view).toLowerCase();
+
   return (
     <div className="export">
       {error && <span className="export__error">{error}</span>}
       <button
         className="export__button export__button_all"
         type="button"
+        onClick={handleCountry}
+        disabled={busy}
+        title={ui(lang, 'countryTitle', { name: countryName, format })}
+      >
+        {trio ? ui(lang, 'countryBusy', trio) : ui(lang, 'downloadCountry')}
+      </button>
+      <button
+        className="export__button export__button_all"
+        type="button"
         onClick={handleAll}
-        disabled={isBusy}
-        title={all ? ui(lang, 'allStop') : ui(lang, 'allTitle', { format: ui(lang, view).toLowerCase() })}
+        disabled={isBusy || Boolean(trio)}
+        title={all ? ui(lang, 'allStop') : ui(lang, 'allTitle', { format })}
       >
         {all ? ui(lang, 'allBusy', all) : ui(lang, 'downloadAll')}
       </button>
-      <button className="export__button" type="button" onClick={handleClick} disabled={isBusy || Boolean(all)}>
+      <button className="export__button" type="button" onClick={handleClick} disabled={busy}>
         {isBusy ? ui(lang, 'busy') : ui(lang, 'download')}
       </button>
     </div>

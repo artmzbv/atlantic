@@ -125,6 +125,14 @@ const UI = {
   busy: { ru: 'Собираю…', en: 'Building…', fr: 'Génération…' },
   failed: { ru: 'Не удалось собрать файл', en: 'Could not build the file', fr: 'Échec de la génération du fichier' },
   fileSuffix: { ru: 'лист', en: 'sheet', fr: 'feuille' },
+  // «Скачать страну»: эта страна в формате вкладки на RU, ENG и FR, одним zip
+  downloadCountry: { ru: 'Скачать страну', en: 'Download country', fr: 'Télécharger le pays' },
+  countryTitle: {
+    ru: '{name} на трёх языках – RU, ENG, FR – {format}, один zip',
+    en: '{name} in three languages – RU, ENG, FR – {format}, one zip',
+    fr: '{name} en trois langues – RU, ENG, FR – {format}, un zip',
+  },
+  countryBusy: { ru: 'Языки: {done} из {total}', en: 'Languages: {done} of {total}', fr: 'Langues : {done} sur {total}' },
   // «Скачать всё»: все страны на языке экрана в формате вкладки, одним zip
   downloadAll: { ru: 'Скачать всё', en: 'Download all', fr: 'Tout télécharger' },
   allTitle: {

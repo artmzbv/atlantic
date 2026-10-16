@@ -5,8 +5,8 @@
 названные по-английски. Русские карты → ``public/africa_infra``, английские
 и французские → ``public/africa_infra_en`` и ``public/africa_infra_fr``;
 список стран, у которых карта на языке есть, — ``src/data/infra_maps.json``
-(по нему веб берёт карту языка, а без неё — русскую). Каждый файл уже снят по своей стране атласом QGIS на холст под рамку блока
-(1263×1346, ≈107×114 мм) — это и есть готовый кадр, включая архипелаги
+(по нему веб берёт карту языка, а без неё — русскую). Каждый файл уже снят по своей стране атласом QGIS на холст
+2468×2952 (в именах пробелы или подчёркивания) — это и есть готовый кадр, включая архипелаги
 вроде Сейшел, где страна — точки в океане. Карта не перекраивается и не
 дополняется полями: PNG — это холст как есть, а под его пропорции
 вписывается сам объект на листе (см. infraAspect в src/data/bindings.js) —
@@ -15,10 +15,16 @@
 
 Растеризует headless Chrome: он единственный на машине умеет SVG.
 
+Перерисовывается только то, что изменилось: карта, у которой PNG новее
+SVG, пропускается (--force — заново все). Chrome рисуют параллельно, по
+несколько штук сразу: одна карта — это отдельный запуск Chrome на несколько
+секунд, и 54 страны × 3 языка по одной шли бы минут пятнадцать.
+
 Запуск:
     python scripts/import_infra.py                 # все страны, все языки
     python scripts/import_infra.py KEN MDG         # только эти
     python scripts/import_infra.py --lang en KEN   # только английские
+    python scripts/import_infra.py --force         # перерисовать все
 """
 import json
 import os
@@ -26,6 +32,7 @@ import re
 import subprocess
 import sys
 import tempfile
+from concurrent.futures import ThreadPoolExecutor, as_completed
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # язык → (папка исходников, папка PNG); русская карта — обязательная,
@@ -59,6 +66,12 @@ CHROME_PATHS = (
 )
 
 OUTPUT_WIDTH = 1220    # итоговая ширина PNG — втрое больше рамки листа
+# сколько Chrome рисуют одновременно: половина ядер, не больше шести
+WORKERS = max(1, min(6, (os.cpu_count() or 2) // 2))
+# Chrome изредка не выходит после снимка (так висела ETH): через две минуты
+# он снимается, и карта рисуется ещё раз
+SHOT_TIMEOUT = 120
+SHOT_TRIES = 2
 
 
 def chrome_path():
@@ -74,9 +87,11 @@ def source_file(country, source):
         f"{country.get('nameImf', '')}.svg",
         f"{country.get('nameWb', '')}.svg",
     ]
+    # выгрузка QGIS называет файлы то с пробелами, то с подчёркиваниями
     for name in candidates:
-        if name and os.path.isfile(os.path.join(source, name)):
-            return name
+        for variant in (name, name and name.replace(' ', '_')):
+            if variant and os.path.isfile(os.path.join(source, variant)):
+                return variant
     return None
 
 
@@ -92,8 +107,11 @@ def svg_size(path):
 
 
 def shoot(chrome, page_html, png_path, width, height):
-    """Скриншот страницы: фон прозрачный, масштаб 1:1."""
-    with tempfile.TemporaryDirectory() as profile:
+    """Скриншот страницы: фон прозрачный, масштаб 1:1.
+
+    Chrome иногда ещё держит файл кэша, когда профиль удаляется, — Windows
+    не даёт его стереть; на снимок это не влияет, поэтому сборка не падает."""
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as profile:
         page = os.path.join(profile, 'page.html')
         with open(page, 'w', encoding='utf-8') as stream:
             stream.write(page_html)
@@ -108,7 +126,8 @@ def shoot(chrome, page_html, png_path, width, height):
             f'--window-size={width},{height}',
             f'--screenshot={png_path}',
             'file:///' + page.replace('\\', '/'),
-        ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+            timeout=SHOT_TIMEOUT)
 
 
 def page_source(svg_path, width, height):
@@ -140,6 +159,22 @@ def write_manifest():
     return manifest
 
 
+def render(chrome, svg, target):
+    """Карта → PNG; None — получилось, иначе — почему нет (после повтора)."""
+    canvas_w, canvas_h = svg_size(svg)
+    height = round(OUTPUT_WIDTH / (canvas_w / canvas_h))
+    problem = None
+    for _ in range(SHOT_TRIES):
+        try:
+            shoot(chrome, page_source(svg, OUTPUT_WIDTH, height), target, OUTPUT_WIDTH, height)
+            return None
+        except subprocess.TimeoutExpired:
+            problem = f'Chrome не ответил за {SHOT_TIMEOUT} с'
+        except subprocess.CalledProcessError as error:
+            problem = f'Chrome завершился с кодом {error.returncode}'
+    return problem
+
+
 def main():
     args = sys.argv[1:]
     langs = list(LANGUAGES)
@@ -147,6 +182,8 @@ def main():
         index = args.index('--lang')
         langs = [args[index + 1]]
         del args[index:index + 2]
+    force = '--force' in args
+    args = [arg for arg in args if arg != '--force']
 
     with open(COUNTRIES, encoding='utf-8') as stream:
         countries = json.load(stream)
@@ -156,37 +193,54 @@ def main():
     if only:
         countries = [item for item in countries if item['code'] in only]
 
-    chrome = None
-    missing_ru = []
+    # что рисовать: карта без PNG или с SVG новее PNG
+    jobs, missing_ru = [], []
     for lang in langs:
         source, output = LANGUAGES[lang]
         os.makedirs(output, exist_ok=True)
-        done, missing = [], []
+        missing, fresh = [], 0
         for country in countries:
             filename = source_file(country, source) if os.path.isdir(source) else None
             if filename is None:
                 missing.append(f"{country['code']} — {country['name']}")
                 continue
-
-            chrome = chrome or chrome_path()
             svg = os.path.join(source, filename)
-            canvas_w, canvas_h = svg_size(svg)
-            height = round(OUTPUT_WIDTH / (canvas_w / canvas_h))
-
             target = os.path.join(output, f"{country['code']}.png")
-            shoot(chrome, page_source(svg, OUTPUT_WIDTH, height),
-                  target, OUTPUT_WIDTH, height)
-            done.append(country['code'])
-            print(f"{lang} {country['code']}: {filename}", flush=True)
-
-        print(f'{lang}: готово {len(done)} карт → {output}')
+            if not force and os.path.exists(target) \
+                    and os.path.getmtime(target) >= os.path.getmtime(svg):
+                fresh += 1
+                continue
+            jobs.append((lang, country['code'], filename, svg, target))
+        print(f'{lang}: перерисовать {sum(1 for job in jobs if job[0] == lang)}, '
+              f'без изменений {fresh}', flush=True)
         if missing and lang == 'ru':
             missing_ru = missing
         elif missing:
             print(f'  без своей карты (на листе русская): {len(missing)}')
 
+    failed = []
+    if jobs:
+        chrome = chrome_path()
+        print(f'рисую {len(jobs)} карт, по {WORKERS} сразу…', flush=True)
+        with ThreadPoolExecutor(max_workers=WORKERS) as pool:
+            running = {pool.submit(render, chrome, svg, target): (lang, code, filename)
+                       for lang, code, filename, svg, target in jobs}
+            for done, future in enumerate(as_completed(running), 1):
+                lang, code, filename = running[future]
+                problem = future.result()
+                if problem:
+                    failed.append(f'{lang} {code}: {problem}')
+                print(f'  {done}/{len(jobs)} {lang} {code}: {filename}'
+                      + (f' – НЕ НАРИСОВАНА ({problem})' if problem else ''), flush=True)
+
     manifest = write_manifest()
     print('карты языков: ' + ', '.join(f'{lang} — {len(codes)}' for lang, codes in manifest.items()))
+    if failed:
+        # старый PNG остаётся (если был), а SVG новее — следующий запуск
+        # попробует эти карты снова
+        print('не нарисованы, запустите ещё раз:')
+        for item in failed:
+            print(' ', item)
     if missing_ru:
         print('нет русского исходника:')
         for item in missing_ru:

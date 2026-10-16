@@ -722,7 +722,7 @@
      "box": [
       177.16,
       620.1,
-      6.48,
+      7.56,
       7.4
      ],
      "fill": "#FF0000",
@@ -752,7 +752,7 @@
         "align": "left",
         "runs": [
          {
-          "t": "крупнейший город",
+          "t": "столица",
           "sz": 8.27,
           "b": false,
           "i": false,
@@ -777,41 +777,6 @@
        4.8
       ],
       "wrap": true
-     },
-     "structural": true
-    },
-    {
-     "id": "p1-Овал 76",
-     "name": "Овал 76",
-     "nameIndex": 1,
-     "box": [
-      175.81,
-      633.76,
-      9.48,
-      10.83
-     ],
-     "fill": "#FFFFFF",
-     "line": {
-      "color": "#000000",
-      "w": 0.33,
-      "dash": null
-     },
-     "kind": "shape",
-     "geom": "ellipse"
-    },
-    {
-     "id": "p1-Рисунок 74",
-     "name": "Рисунок 74",
-     "nameIndex": 1,
-     "box": [
-      176.77,
-      635.32,
-      7.33,
-      8.38
-     ],
-     "kind": "image",
-     "image": {
-      "src": "image3.png"
      },
      "structural": true
     },
@@ -862,48 +827,12 @@
      "structural": true
     },
     {
-     "id": "p1-Овал 78",
-     "name": "Овал 78",
-     "nameIndex": 1,
-     "box": [
-      175.44,
-      649.59,
-      9.48,
-      10.83
-     ],
-     "fill": "#FFFFFF",
-     "line": {
-      "color": "#000000",
-      "w": 0.33,
-      "dash": null
-     },
-     "kind": "shape",
-     "geom": "ellipse",
-     "structural": true
-    },
-    {
-     "id": "p1-Рисунок 77",
-     "name": "Рисунок 77",
-     "nameIndex": 1,
-     "box": [
-      176.77,
-      651.01,
-      6.91,
-      8.4
-     ],
-     "kind": "image",
-     "image": {
-      "src": "image4.png"
-     },
-     "structural": true
-    },
-    {
      "id": "p1-TextBox 30",
      "name": "TextBox 30",
      "nameIndex": 1,
      "box": [
       185.72,
-      645.7,
+      645.54,
       124.33,
       19.71
      ],
@@ -6372,7 +6301,7 @@
      ],
      "kind": "image",
      "image": {
-      "src": "image5.png",
+      "src": "image3.png",
       "crop": {
        "l": -0.00259,
        "t": 0.0,
@@ -8495,6 +8424,67 @@
        3.4
       ],
       "wrap": true
+     },
+     "structural": true
+    },
+    {
+     "id": "p1-Rectangle 84",
+     "name": "Rectangle 84",
+     "nameIndex": 1,
+     "box": [
+      175.17,
+      635.38,
+      11.17,
+      11.17
+     ],
+     "fill": "#112C3FCC",
+     "kind": "shape",
+     "geom": "rect"
+    },
+    {
+     "id": "p1-Graphic 86",
+     "name": "Graphic 86",
+     "nameIndex": 1,
+     "box": [
+      176.97,
+      637.19,
+      7.56,
+      7.56
+     ],
+     "kind": "image",
+     "image": {
+      "svg": "image4.svg"
+     },
+     "structural": true
+    },
+    {
+     "id": "p1-Rectangle 113",
+     "name": "Rectangle 113",
+     "nameIndex": 1,
+     "box": [
+      175.17,
+      651.38,
+      11.17,
+      11.17
+     ],
+     "fill": "#2E6EA0CC",
+     "kind": "shape",
+     "geom": "rect",
+     "structural": true
+    },
+    {
+     "id": "p1-Graphic 116",
+     "name": "Graphic 116",
+     "nameIndex": 1,
+     "box": [
+      176.31,
+      652.53,
+      8.88,
+      8.88
+     ],
+     "kind": "image",
+     "image": {
+      "svg": "image5.svg"
      },
      "structural": true
     }

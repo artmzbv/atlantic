@@ -930,8 +930,10 @@ const setValueAxisScale = (doc, data, box) => {
       valMin: percent ? 0 : numericAttribute(scaling, 'min'),
       // максимум страна может задать сама: у сельского хозяйства
       // шаблонная ось зафиксирована под цифры Мадагаскара
+      // valAuto — граница шаблона не действует (график слайда из дашборда
+      // с автоматической осью, slideContent.js)
       valMax: (isPrimary ? data.valMax : undefined)
-        ?? (percent ? 1 : numericAttribute(scaling, 'max')),
+        ?? (percent ? 1 : (isPrimary && data.valAuto ? undefined : numericAttribute(scaling, 'max'))),
       // шаг оси страна может задать сама: у торговли с Россией суммы разного
       // порядка, и шаблонный шаг давал то десяток делений, то одно
       valUnit: (isPrimary ? data.valUnit : undefined)

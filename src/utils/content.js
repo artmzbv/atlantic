@@ -116,6 +116,10 @@ const applyChart = (chart, replacement) => {
 
   return {
     ...chart,
+    // valAuto — ось без границы шаблона (график слайда из дашборда, где
+    // ось автоматическая: slideContent.js)
+    axis: replacement.valAuto && chart.axis ? { ...chart.axis, valMax: undefined } : chart.axis,
+    valAuto: replacement.valAuto ?? chart.valAuto,
     // записи легенды, удалённые в шаблоне, привязаны к номерам его рядов;
     // у страны на этих местах стоят свои ряды — легенда показывает все
     legend: chart.legend ? { ...chart.legend, deleted: [] } : chart.legend,

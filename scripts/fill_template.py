@@ -52,8 +52,9 @@ INFRA_DIR = os.path.join(ROOT, 'public', 'africa_infra')
 DIGIT_DIR = os.path.join(ROOT, 'public', 'africa_digit')
 # Пропорции холстов карт: под них вписывается объект картинки на листе.
 # Те же значения — infraAspect и digitAspect в src/data/bindings.js.
-# Инфраструктура: атлас QGIS снят под рамку блока (1263×1346, ≈107×114 мм).
-INFRA_CANVAS_RATIO = 1263 / 1346
+# Инфраструктура: атлас QGIS, холст 2468×2952 — выше слота блока,
+# поэтому карта вписывается по высоте.
+INFRA_CANVAS_RATIO = 2468 / 2952
 # Цифровая экономика: альбомный холст 3507×2480.
 DIGIT_CANVAS_RATIO = 3507 / 2480
 

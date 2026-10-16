@@ -24,13 +24,36 @@ export const slideLanguage = () => current;
 
 // bundle — {layout, translation} дашборда на языке (lang.js), slide —
 // {layout, catalog} слайда на нём же (loadSlideLanguage).
+const languageOf = (lang, bundle, slide) => (lang !== 'ru' && bundle && slide
+  ? {
+    lang, sheetLayout: bundle.layout, slideLayout: slide.layout, catalog: slide.catalog,
+  }
+  : RUSSIAN);
+
+// выгрузка на другом языке (withSlideLanguage): язык экрана, пришедший за
+// это время, только запоминается и встаёт после выгрузки
+let held = null;
+
 export const setSlideLanguage = (lang, bundle, slide) => {
-  const next = lang !== 'ru' && bundle && slide
-    ? {
-      lang, sheetLayout: bundle.layout, slideLayout: slide.layout, catalog: slide.catalog,
-    }
-    : RUSSIAN;
-  if (next.lang !== current.lang || next.slideLayout !== current.slideLayout) current = next;
+  const next = languageOf(lang, bundle, slide);
+  const base = held ? held.screen : current;
+  const value = next.lang !== base.lang || next.slideLayout !== base.slideLayout ? next : base;
+  if (held) held.screen = value;
+  else current = value;
+};
+
+// Слайд на другом языке, чем экран («Скачать страну» — на трёх языках):
+// язык ставится на время fn и потом возвращается к языку экрана.
+export const withSlideLanguage = async (lang, bundle, slide, fn) => {
+  const hold = { screen: current };
+  held = hold;
+  current = languageOf(lang, bundle, slide);
+  try {
+    return await fn();
+  } finally {
+    held = null;
+    current = hold.screen;
+  }
 };
 
 // Пути — явные: сборщик кладёт в отдельный кусок только то, что здесь названо.

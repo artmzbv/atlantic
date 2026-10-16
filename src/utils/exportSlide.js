@@ -720,6 +720,40 @@ const copySheetBlock = async ({
   }
 };
 
+// Образцы блоков, стоящие в шаблоне справа за краем слайда (цифровая
+// экономика, энергетика, сельское хозяйство, добыча), и пустые группы от
+// неиспользованных блоков в файл не уходят: в PowerPoint они висели за
+// слайдом рядом с блоками слайда. Убирается только то, что целиком вне
+// слайда; поставленные в ряды блоки к этому моменту уже на слайде.
+const SHAPE_TAGS = new Set(['sp', 'pic', 'graphicFrame', 'grpSp', 'cxnSp']);
+const elementsOf = (node) => Array.from(node.childNodes).filter((child) => child.nodeType === 1);
+const isEmptyGroup = (node) => node.localName === 'grpSp'
+  && !elementsOf(node).some((child) => SHAPE_TAGS.has(child.localName) && !isEmptyGroup(child));
+const dropOffSlide = async (zip, slidePath) => {
+  const presentation = parse(await zip.file('ppt/presentation.xml').async('string'));
+  const size = presentation.getElementsByTagNameNS(NS.p, 'sldSz')[0];
+  const width = Number(size?.getAttribute('cx')) || 0;
+  const height = Number(size?.getAttribute('cy')) || 0;
+  if (!width || !height) return;
+  const doc = parse(await zip.file(slidePath).async('string'));
+  const tree = doc.getElementsByTagNameNS(NS.p, 'spTree')[0];
+  const outside = (node) => {
+    const props = elementsOf(node).find((child) => ['spPr', 'grpSpPr', 'xfrm'].includes(child.localName));
+    const xfrm = props && (props.localName === 'xfrm' ? props : props.getElementsByTagNameNS(NS.a, 'xfrm')[0]);
+    const off = xfrm && xfrm.getElementsByTagNameNS(NS.a, 'off')[0];
+    const ext = xfrm && xfrm.getElementsByTagNameNS(NS.a, 'ext')[0];
+    if (!off || !ext) return false;
+    const x = Number(off.getAttribute('x'));
+    const y = Number(off.getAttribute('y'));
+    return x >= width || y >= height
+      || x + Number(ext.getAttribute('cx')) <= 0 || y + Number(ext.getAttribute('cy')) <= 0;
+  };
+  const drop = elementsOf(tree)
+    .filter((node) => SHAPE_TAGS.has(node.localName) && (outside(node) || isEmptyGroup(node)));
+  drop.forEach((node) => tree.removeChild(node));
+  if (drop.length) zip.file(slidePath, serialize(doc));
+};
+
 export const exportSlide = async (country, content) => {
   const source = { ...country, ...content };
   const directions = readDirections(country.code);
@@ -904,6 +938,7 @@ export const exportSlide = async (country, content) => {
     zip.file(slideRelsPath, serialize(slideRels));
   }
 
+  await dropOffSlide(zip, slidePath);
   return zip.generateAsync({ type: 'blob', mimeType: MIME, compression: 'DEFLATE' });
 };
 

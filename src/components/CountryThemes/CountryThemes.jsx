@@ -4,22 +4,20 @@ import React, {
 import { createPortal } from 'react-dom';
 import PickerMenu from '../Slide/PickerMenu';
 import { useSheet } from '../../contexts/SheetContext';
-import { DIRECTION_MAX, directionGroups, directionOf } from '../../utils/slideContent';
-import {
-  directionLabel, itemLabel, slideText as t,
-} from '../../utils/slideLang';
+import { DIRECTION_MAX, directionGroups } from '../../utils/slideContent';
+import { directionLabel, slideText as t } from '../../utils/slideLang';
 import {
   CHOICE_EVENT, clearDirections, directionsOrigin, readDirections, writeDirections,
 } from '../../utils/slideChoice';
 import './CountryThemes.css';
 
 // «Темы стран»: кнопка в шапке слайда на месте «Лист 1». Наведение
-// показывает таблицу — все страны и выбранные у них темы (суб-направления
-// правой колонки слайда). Таблица открыта, пока над ней мышь или открыт
+// показывает таблицу — все страны и выбранные у них темы (направления
+// правой колонки слайда, без суб-направлений). Таблица открыта, пока над ней мышь или открыт
 // список выбора; уходит — когда мышь ушла, по Esc или клику мимо.
 //
 // Тема в ячейке — «чип»: щелчок открывает тот же список, что у блока
-// направления на слайде (PickerMenu: группы, поиск, «тема N» у занятых),
+// направления на слайде (PickerMenu: список направлений, поиск, «тема N» у занятых),
 // крестик убирает тему сразу, «Отменить» в шапке таблицы её возвращает.
 // Предвыбор (страну ещё не трогали, темы — из разметки её проектов)
 // показан бледнее. Щелчок по стране открывает её слайд.
@@ -59,15 +57,12 @@ const CountryThemes = () => {
   const [shift, setShift] = useState(0);
 
   // ключ — русское название (так хранится выбор), подписи — на языке слайда
-  const groups = useMemo(() => directionGroups().map((group) => ({
-    title: directionLabel(group.title),
-    items: group.items.map((item) => {
-      const label = itemLabel(item);
-      return { key: item.title, title: label.title, details: label.details };
-    }),
+  const groups = useMemo(() => [{
+    title: t('Направления', 'Directions'),
+    items: directionGroups().map((group) => ({ key: group.title, title: directionLabel(group.title) })),
     // подписи из slideLang.js — модульный язык: пересчёт при его смене
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  })), [lang]);
+  }], [lang]);
   const sorted = useMemo(
     () => [...countries].sort((a, b) => a.name.localeCompare(b.name, lang)),
     [countries, lang]
@@ -244,7 +239,7 @@ const CountryThemes = () => {
           usedLabel={(key) => (at(key) >= 0 && at(key) !== menu.slot ? `${t('тема', 'theme')} ${at(key) + 1}` : null)}
           isLocked={(key) => isNew && at(key) >= 0}
           lockedTitle={(key) => `${t('Уже стоит темой', 'Already theme')} ${at(key) + 1}`}
-          placeholder={t('Поиск: порты, ИИ, вакцины…', 'Search: ports, AI, vaccines…')}
+          placeholder={t('Поиск: энергия, логистика…', 'Search: energy, logistics…')}
           searchLabel={t('Поиск темы', 'Search themes')}
           dialogLabel={`${t('Тема страны', 'Theme of')} «${menu.name}»`}
           groupsLabel={t('Направления', 'Directions')}
@@ -366,8 +361,7 @@ const CountryThemes = () => {
                                 aria-expanded={isOpen}
                                 onClick={(event) => openMenu(row, slot, event)}
                               >
-                                <span className="country-themes__theme">{itemLabel({ title }).title}</span>
-                                <span className="country-themes__group">{directionLabel(directionOf(title))}</span>
+                                <span className="country-themes__theme">{directionLabel(title)}</span>
                               </button>
                               <button
                                 type="button"

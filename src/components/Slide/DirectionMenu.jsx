@@ -1,23 +1,20 @@
 import React, { forwardRef, useMemo } from 'react';
 import PickerMenu from './PickerMenu';
 import { directionGroups, DIRECTION_MIN } from '../../utils/slideContent';
-import { directionLabel, itemLabel, slideText as t } from '../../utils/slideLang';
+import { directionLabel, slideText as t } from '../../utils/slideLang';
 
-// Список направлений у блока dir_N правой колонки: справочник —
-// направления и суб-направления, «занято» — стоит в другом блоке.
+// Список направлений у блока dir_N правой колонки: девять направлений
+// справочника (без суб-направлений), «занято» — стоит в другом блоке.
 // Пункт из другого блока при выборе меняется с этим блоком местами;
 // в новый блок занятое не ставится.
 const DirectionMenu = forwardRef(({
   slot, directions, onChoose, onRemove, onClose,
 }, ref) => {
   // ключ — русское название (так хранится выбор), подписи — на языке слайда
-  const groups = useMemo(() => directionGroups().map((group) => ({
-    title: directionLabel(group.title),
-    items: group.items.map((item) => {
-      const label = itemLabel(item);
-      return { key: item.title, title: label.title, details: label.details };
-    }),
-  })), []);
+  const groups = useMemo(() => [{
+    title: t('Направления', 'Directions'),
+    items: directionGroups().map((group) => ({ key: group.title, title: directionLabel(group.title) })),
+  }], []);
   const isNew = slot >= directions.length;
   const canRemove = !isNew && directions.length > DIRECTION_MIN;
   const at = (key) => directions.indexOf(key);
@@ -32,7 +29,7 @@ const DirectionMenu = forwardRef(({
       usedLabel={(key) => (at(key) >= 0 && at(key) !== slot ? `${t('в блоке', 'in block')} ${at(key) + 1}` : null)}
       isLocked={(key) => isNew && at(key) >= 0}
       lockedTitle={(key) => `${t('Уже стоит в блоке', 'Already in block')} ${at(key) + 1}`}
-      placeholder={t('Поиск: порты, ИИ, вакцины…', 'Search: ports, AI, vaccines…')}
+      placeholder={t('Поиск: энергия, логистика…', 'Search: energy, logistics…')}
       searchLabel={t('Поиск по направлениям', 'Search directions')}
       dialogLabel={t('Выбор направления', 'Choose a direction')}
       groupsLabel={t('Направления', 'Directions')}

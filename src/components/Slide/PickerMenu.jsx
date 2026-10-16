@@ -120,6 +120,8 @@ const PickerMenu = forwardRef(({
   onClose,
 }, ref) => {
   const isLocked = (key) => Boolean(lockedKey && lockedKey(key));
+  // одна группа — плоский список без колонки групп
+  const flat = groups.length === 1;
   const ownGroup = groups.findIndex((group) => group.items.some((item) => item.key === currentKey));
   const currentItem = ownGroup >= 0
     ? groups[ownGroup].items.find((item) => item.key === currentKey)
@@ -133,7 +135,7 @@ const PickerMenu = forwardRef(({
 
   const [query, setQuery] = useState('');
   const [shown, setShown] = useState(() => Math.max(ownGroup, 0));
-  const [pane, setPane] = useState('groups');
+  const [pane, setPane] = useState(flat ? 'items' : 'groups');
   const [item, setItem] = useState(() => startItem(Math.max(ownGroup, 0)));
   const [hit, setHit] = useState(0);
   const [place, setPlace] = useState(null);
@@ -298,7 +300,7 @@ const PickerMenu = forwardRef(({
 
   const clearSearch = () => {
     setQuery('');
-    setPane('groups');
+    setPane(flat ? 'items' : 'groups');
   };
 
   const onKeyDown = (event) => {
@@ -316,7 +318,7 @@ const PickerMenu = forwardRef(({
     if (key === 'Escape') {
       event.preventDefault();
       if (needle) clearSearch();
-      else if (pane === 'items') setPane('groups');
+      else if (pane === 'items' && !flat) setPane('groups');
       else close(true);
       return;
     }
@@ -352,7 +354,7 @@ const PickerMenu = forwardRef(({
     } else if (key === 'Enter' && items[item]) {
       event.preventDefault();
       choose(items[item]);
-    } else if (key === 'ArrowLeft') {
+    } else if (key === 'ArrowLeft' && !flat) {
       event.preventDefault();
       setPane('groups');
     }
@@ -469,6 +471,7 @@ const PickerMenu = forwardRef(({
         </div>
       ) : (
         <div className="direction-menu__body">
+          {!flat && (
           <div className="direction-menu__groups" id={`${ids}-groups`} role="listbox" aria-label={groupsLabel}>
             {groups.map((group, index) => {
               const taken = group.items.some((entry) => entry.key === currentKey
@@ -503,6 +506,7 @@ const PickerMenu = forwardRef(({
               );
             })}
           </div>
+          )}
 
           <div
             className="direction-menu__items"

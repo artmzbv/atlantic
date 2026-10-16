@@ -324,11 +324,18 @@ const DIRECTIONS = (() => {
 
 export const directionGroups = () => reference.directions || [];
 
-// направление (из 9), к которому относится суб-направление
+// направление (из 9), к которому относится суб-направление; у самого
+// направления — оно же
 export const directionOf = (title) => (DIRECTIONS.get(title) || {}).direction || title;
 
-// есть ли такое суб-направление в справочнике
-export const isDirection = (title) => DIRECTIONS.has(title);
+// Тема страны — направление справочника (без суб-направлений). Старый
+// выбор суб-направлениями читается через directionOf.
+const GROUP_TITLES = new Set((reference.directions || []).map((direction) => direction.title));
+export const isDirection = (title) => GROUP_TITLES.has(title);
+
+// выбор → направления по порядку, без повторов и незнакомых
+export const toDirections = (titles) => (titles || []).map(directionOf)
+  .filter((title, index, list) => isDirection(title) && list.indexOf(title) === index);
 
 const slotElement = (id) => slideSheet().elements.find((element) => element.id === id);
 
@@ -390,8 +397,8 @@ const rowBand = (index) => [index ? ROW_LINES[index - 1] : COLUMN_TOP,
 // Рамки и тексты выбранных направлений плюс место под следующее.
 // blocks: [{ index, title: {id, box, text}, text: {id, box, text}, box }].
 export const directionLayout = (directions) => {
-  const picked = (directions || []).map((title) => DIRECTIONS.get(title)).filter(Boolean)
-    .slice(0, DIRECTION_MAX);
+  const picked = toDirections(directions).slice(0, DIRECTION_MAX)
+    .map((title) => ({ direction: title, title }));
   const slots = DIRECTION_SLOTS.map((slot) => ({
     ...slot, titleElement: slotElement(slot.title), textElement: slotElement(slot.text),
   }));

@@ -10,7 +10,7 @@
 
 import saved from '../data/slide/choice.json';
 import suggested from '../data/slide/directions_suggested.json';
-import { DIRECTION_MAX, isDirection } from './slideContent';
+import { DIRECTION_MAX, directionOf, toDirections } from './slideContent';
 
 // Дев-сервер переписывает choice.json при каждом выборе. Без этого
 // webpack заново выполнял бы этот модуль и все экраны, что его берут:
@@ -142,9 +142,8 @@ const directionsFrom = (code) => {
   return (suggested.countries || {})[code] || [];
 };
 
-export const readDirections = (code) => directionsFrom(code)
-  .filter((title, index, list) => isDirection(title) && list.indexOf(title) === index)
-  .slice(0, DIRECTION_MAX);
+// старый выбор суб-направлениями встаёт их направлениями
+export const readDirections = (code) => toDirections(directionsFrom(code)).slice(0, DIRECTION_MAX);
 
 // Откуда направления страны: выбраны (в браузере или в файле выбора),
 // предвыбор по её проектам или ничего.
@@ -170,12 +169,19 @@ export const clearDirections = (code) => {
   announce(code);
 };
 
-// Правки рядов графиков: { «суб-направление»: [ключи графиков] }. Ряд без
+// Правки рядов графиков: { «направление»: [ключи графиков] }. Ряд без
 // правки берёт графики по умолчанию из привязки к направлению. Битые
-// значения (не массивы) отбрасываются.
-const chartsOnly = (value) => (value && typeof value === 'object' && !Array.isArray(value)
-  ? Object.fromEntries(Object.entries(value).filter(([, keys]) => Array.isArray(keys)))
-  : null);
+// значения (не массивы) отбрасываются; старые ключи-суб-направления
+// встают своим направлением (первая правка направления главнее).
+const chartsOnly = (value) => {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) return null;
+  const out = {};
+  Object.entries(value).forEach(([title, keys]) => {
+    const key = directionOf(title);
+    if (Array.isArray(keys) && !(key in out)) out[key] = keys;
+  });
+  return out;
+};
 
 export const readCharts = (code) => chartsOnly(fromStorage(CHARTS, code))
   || chartsOnly((saved.charts || {})[code])

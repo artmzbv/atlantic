@@ -32,6 +32,7 @@ import re
 import subprocess
 import sys
 import tempfile
+import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -66,8 +67,9 @@ CHROME_PATHS = (
 )
 
 OUTPUT_WIDTH = 1220    # итоговая ширина PNG — втрое больше рамки листа
-# сколько Chrome рисуют одновременно: половина ядер, не больше шести
-WORKERS = max(1, min(6, (os.cpu_count() or 2) // 2))
+# Chrome рисуют по одному: несколько сразу иногда выходят без ошибки, но
+# и без картинки (так не обновились 42 русские карты из 54)
+WORKERS = 1
 # Chrome изредка не выходит после снимка (так висела ETH): через две минуты
 # он снимается, и карта рисуется ещё раз
 SHOT_TIMEOUT = 120
@@ -165,13 +167,19 @@ def render(chrome, svg, target):
     height = round(OUTPUT_WIDTH / (canvas_w / canvas_h))
     problem = None
     for _ in range(SHOT_TRIES):
+        start = time.time()
         try:
             shoot(chrome, page_source(svg, OUTPUT_WIDTH, height), target, OUTPUT_WIDTH, height)
-            return None
         except subprocess.TimeoutExpired:
             problem = f'Chrome не ответил за {SHOT_TIMEOUT} с'
+            continue
         except subprocess.CalledProcessError as error:
             problem = f'Chrome завершился с кодом {error.returncode}'
+            continue
+        # Chrome может выйти без ошибки, но и без картинки — проверяем файл
+        if os.path.exists(target) and os.path.getmtime(target) >= start - 1:
+            return None
+        problem = 'Chrome не записал картинку'
     return problem
 
 

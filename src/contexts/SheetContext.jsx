@@ -19,7 +19,7 @@ export const SheetProvider = ({ children }) => {
   const [code, setCode] = useState(DEFAULT_COUNTRY);
   const [page, setPage] = useState(1);
   const [isEditing, setIsEditing] = useState(false);
-  // печать в PDF: на время печати App рисует все листы в натуральную величину
+  // выгрузка PDF: на это время App рисует все листы в натуральную величину
   const [printing, setPrinting] = useState(false);
   const [selectedId, setSelectedId] = useState(null);
   const [edits, setEdits] = useState(() => loadEdits(DEFAULT_COUNTRY));

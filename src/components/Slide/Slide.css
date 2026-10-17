@@ -121,6 +121,12 @@
   transform-origin: top right;
 }
 
+/* плоский список без колонки разделов (темы): девять направлений,
+   600 px ему ни к чему */
+.direction-menu.direction-menu_flat {
+  width: 360px;
+}
+
 .direction-menu_above {
   animation-name: direction-menu-in-up;
   transform-origin: bottom right;
@@ -403,8 +409,9 @@
 
 .direction-menu__item-head {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 6px;
+  gap: 2px 6px;
 }
 
 .direction-menu__item-title {

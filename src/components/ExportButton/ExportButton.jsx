@@ -1,6 +1,9 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { downloadSheet } from '../../utils/exportPptx';
-import { downloadSlide } from '../../utils/exportSlide';
+import { downloadSlide, slideFileName } from '../../utils/exportSlide';
+import { pagesReady, pagesToPdf } from '../../utils/exportPdf';
+import { slideSize } from '../../utils/slideContent';
+import { PAGES } from '../../utils/constants/constants';
 import {
   countryFileName, everythingFileName, exportCountry, exportEverything, saveBlob,
 } from '../../utils/exportAll';
@@ -10,12 +13,13 @@ import './ExportButton.css';
 
 // Выгрузка — две кнопки. «Скачать PPTX ▾» с меню: эта страна, страна на
 // трёх языках и всё сразу (все страны × языки × дашборд и слайд) — zip.
-// «Скачать PDF» — эта страна печатью браузера (App.jsx). Формат — как на
+// «Скачать PDF» — эта страна сразу файлом (exportPdf.js). Формат — как на
 // открытой вкладке: дашборд или слайд. Подстановка идёт по тому же
 // контенту, которым нарисован экран (exportAll.js, countryContent.js).
 const ExportButton = ({ view = 'sheet' }) => {
   const {
     country, countryName, countries, sheetContent, slideSource, lang, sheetLang, setPrinting,
+    sheetLayout,
   } = useSheet();
   // имя файла — с названием страны на языке экрана
   const named = { ...country, name: countryName };
@@ -74,11 +78,24 @@ const ExportButton = ({ view = 'sheet' }) => {
     await downloadSheet(sheet, templateUrl(sheetLang), sheetFileName(named, sheetLang));
   });
 
-  const pdf = () => {
-    setOpen(false);
-    setError('');
+  // PDF сразу файлом: слайд снимается с экрана, листы дашборда — с копий
+  // в натуральную величину, которые App рисует на это время (printing)
+  const pdf = () => run('pdf', async () => {
+    const toPdf = (name) => name.replace(/\.pptx$/, '.pdf');
+    if (view === 'slide') {
+      const { w, h } = slideSize();
+      const pages = await pagesReady('.slide__page', 1);
+      await pagesToPdf(pages.slice(0, 1), w, h, toPdf(slideFileName(named)));
+      return;
+    }
     setPrinting(true);
-  };
+    try {
+      const pages = await pagesReady('.print-pages .sheet__page', PAGES.length);
+      await pagesToPdf(pages, sheetLayout.w, sheetLayout.h, toPdf(sheetFileName(named, sheetLang)));
+    } finally {
+      setPrinting(false);
+    }
+  });
 
   const trio = () => run('trio', async () => {
     const result = await exportCountry({
@@ -141,9 +158,9 @@ const ExportButton = ({ view = 'sheet' }) => {
         type="button"
         onClick={pdf}
         disabled={Boolean(job)}
-        title={`${countryName} · ${format} · ${ui(lang, 'menuPdfHint')}`}
+        title={`${countryName} · ${format}`}
       >
-        {ui(lang, 'downloadPdf')}
+        {job && job.kind === 'pdf' ? ui(lang, 'busy') : ui(lang, 'downloadPdf')}
       </button>
       {open && (
         <div className="export__menu" role="menu">

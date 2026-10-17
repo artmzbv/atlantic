@@ -27,6 +27,9 @@ const EXIT_MS = 140;    // равна direction-menu-out в Slide.css
 const EDGE = 8;         // отступ от края окна
 const GAP = 6;          // зазор между блоком и списком
 const MIN_HEIGHT = 200;
+const SIDE_WIDTH = 560;      // список графиков сбоку от блока: две колонки
+const SIDE_MAX_HEIGHT = 480; // выше — прокрутка внутри списка
+const SIDE_MIN_WIDTH = 300;  // уже — список слева не ставится
 
 const reducedMotion = () => Boolean(window.matchMedia
   && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -116,6 +119,7 @@ const PickerMenu = forwardRef(({
   focusOwn,       // вернуть фокус на свой блок (для Tab)
   keepOpenOn = '.slide__slot',   // клик по таким элементам список не закрывает:
                                  // обёртка сама переоткроет его на новом месте
+  side,           // 'left' | 'right' — список сбоку от блока, с этой стороны (графики)
   onChoose,
   onClose,
 }, ref) => {
@@ -205,7 +209,25 @@ const PickerMenu = forwardRef(({
     let mode;
     let top;
     let height = natural;
-    if (natural <= below) {
+    // Список графиков — сбоку от блока, компактный (SIDE_WIDTH × до
+    // SIDE_MAX_HEIGHT), на сам блок не заходит: у левой половины ряда —
+    // справа, у остальных — слева (side). Места с этой стороны мало —
+    // с другой; меньше SIDE_WIDTH — список сужается (не уже
+    // SIDE_MIN_WIDTH), остальное прокручивается внутри.
+    const room = {
+      left: box.left - GAP - EDGE,
+      right: document.documentElement.clientWidth - EDGE - box.right - GAP,
+    };
+    const order = side === 'right' ? ['right', 'left'] : ['left', 'right'];
+    const chosen = side ? order.find((name) => Math.min(SIDE_WIDTH, room[name]) >= SIDE_MIN_WIDTH) : null;
+    let narrow = null;
+    if (chosen) {
+      mode = 'side';
+      narrow = Math.min(SIDE_WIDTH, room[chosen]);
+      height = Math.max(Math.min(SIDE_MAX_HEIGHT, floor - ceiling), Math.min(MIN_HEIGHT, floor - ceiling));
+      top = Math.min(Math.max(box.top, ceiling), floor - height) - box.top;
+      left = chosen === 'left' ? -GAP - narrow : box.width + GAP;
+    } else if (natural <= below) {
       mode = 'below';
       top = box.height + GAP;
     } else if (natural <= above) {
@@ -222,7 +244,7 @@ const PickerMenu = forwardRef(({
       top = mode === 'below' ? box.height + GAP : -GAP - height;
     }
     setPlace({
-      mode, top, left, height,
+      mode, top, left, height, width: narrow,
     });
   }, []);
 
@@ -408,9 +430,15 @@ const PickerMenu = forwardRef(({
   const classes = [
     'direction-menu',
     `direction-menu_${place ? place.mode : 'below'}`,
+    // плоский список (темы) — без колонки разделов, окно уже
+    flat ? 'direction-menu_flat' : '',
     leaving ? 'direction-menu_leaving' : '',
   ].filter(Boolean).join(' ');
-  const style = place ? { left: place.left, top: place.top, height: place.height } : { left: 0, top: 0 };
+  const style = place
+    ? {
+      left: place.left, top: place.top, height: place.height, ...(place.width ? { width: place.width } : {}),
+    }
+    : { left: 0, top: 0 };
 
   return (
     <div

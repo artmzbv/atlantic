@@ -1,7 +1,7 @@
 import React, { forwardRef, useMemo } from 'react';
 import PickerMenu from './PickerMenu';
 import {
-  chartItem, chartSections, directionCharts, itemAvailable, sameKey,
+  chartItem, chartSections, directionCharts, itemAvailable, rowPlaces, sameKey,
 } from '../../utils/slideRows';
 import { chartLabel, directionLabel, slideText as t } from '../../utils/slideLang';
 
@@ -55,6 +55,9 @@ const ChartMenu = forwardRef(({
     <PickerMenu
       ref={ref}
       ids={`chart-menu-${row.index}-${part}`}
+      // у левой половины ряда список справа, иначе — слева: на свой
+      // график он не заходит
+      side={part === 0 && !(rowPlaces(row).find((place) => place.part === part) || {}).full ? 'right' : 'left'}
       slotLabel={`${t('Ряд', 'Row')} ${row.index + 1}`}
       currentKey={current}
       groups={groups}

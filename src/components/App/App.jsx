@@ -21,7 +21,7 @@ const startView = () => {
 
 const App = () => {
   const {
-    page, country, countryName, isEditing, setCountry, lang, printing, setPrinting,
+    page, country, countryName, isEditing, setCountry, lang, printing,
   } = useSheet();
   const [view, setView] = useState(startView);
 
@@ -36,38 +36,8 @@ const App = () => {
     return () => window.removeEventListener('hashchange', onHash);
   }, [setCountry]);
 
-  // PDF через печать браузера: страница — лист A3 дашборда или слайд 16:9
-  // в натуральную величину. Печать вызывается, когда листы нарисованы и
-  // картинки (карты) загружены; после неё экран возвращается как был.
-  useEffect(() => {
-    if (!printing) return undefined;
-    let alive = true;
-    const size = document.createElement('style');
-    size.textContent = view === 'slide'
-      ? '@page { size: 338.67mm 190.5mm; margin: 0; }'
-      : '@page { size: 297mm 420mm; margin: 0; }';
-    document.head.appendChild(size);
-    const run = async () => {
-      await new Promise((resolve) => { requestAnimationFrame(() => requestAnimationFrame(resolve)); });
-      await Promise.all(Array.from(document.images)
-        .filter((image) => !image.complete)
-        .map((image) => new Promise((resolve) => {
-          image.addEventListener('load', resolve, { once: true });
-          image.addEventListener('error', resolve, { once: true });
-        })));
-      if (!alive) return;
-      window.print();
-      setPrinting(false);
-    };
-    run();
-    return () => {
-      alive = false;
-      size.remove();
-    };
-  }, [printing, view, setPrinting]);
-
   return (
-    <div className={`app ${printing ? `app_printing app_printing_${view}` : ''}`}>
+    <div className="app">
       <Header view={view} setView={setView} />
       <main className={view === 'slide' ? 'app__content app__content_slide' : 'app__content'}>
         {/* Без своего контента показывается каркас листа: рубрики и пустые
@@ -87,7 +57,8 @@ const App = () => {
           </div>
         )}
 
-        {/* для печати: все листы дашборда по странице на лист */}
+        {/* для PDF: все листы дашборда в натуральную величину за краем
+            экрана — с них снимаются страницы (ExportButton, exportPdf.js) */}
         {printing && view !== 'slide' && (
           <div className="print-pages">
             {PAGES.map((item) => (

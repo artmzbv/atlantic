@@ -57,81 +57,17 @@
   }
 }
 
-/* PDF через печать браузера (App.jsx). Листы для печати рисуются за краем
-   экрана, а не скрываются: графикам и подгонке текста нужен настоящий
-   размер. Страница — лист A3 дашборда или слайд 16:9 в натуральную
-   величину, размер страницы ставит App.jsx (@page). */
+/* Листы для PDF (App.jsx): за краем экрана, в натуральную величину — с них
+   снимаются страницы (exportPdf.js). Не скрываются: графикам и подгонке
+   текста нужен настоящий размер. */
 .print-pages {
   position: absolute;
   top: 0;
   left: -100000px;
 }
 
-@media print {
-  html,
-  body {
-    margin: 0;
-    background: #fff;
-  }
-
-  * {
-    -webkit-print-color-adjust: exact;
-    print-color-adjust: exact;
-  }
-
-  .app_printing .header,
-  .app_printing .app__notice,
-  .app_printing .app__work {
-    display: none !important;
-  }
-
-  .app_printing .app__content {
-    max-width: none;
-    margin: 0;
-    padding: 0;
-  }
-
-  .app_printing .print-pages {
-    position: static;
-  }
-
-  .print-page {
-    width: 1122.5px;
-    height: 1587.33px;
-    overflow: hidden;
-    break-after: page;
-  }
-
-  .print-page:last-child {
-    break-after: auto;
-  }
-
-  /* лист внутри — во всю страницу: страница листа лежит в нём абсолютно,
-     и без высоты он обрезал бы её целиком */
-  .print-page .sheet {
-    width: 1122.5px;
-    height: 1587.33px !important;
-    box-shadow: none;
-  }
-
-  .print-page .sheet__page {
-    transform: none !important;
-  }
-
-  .app_printing_slide .slide-frame {
-    width: 1280px !important;
-  }
-
-  .app_printing_slide .slide {
-    height: 720px !important;
-    box-shadow: none;
-  }
-
-  .app_printing_slide .slide__page {
-    transform: none !important;
-  }
-
-  .app_printing_slide .slide__slot {
-    display: none !important;
-  }
+.print-page,
+.print-page .sheet {
+  width: 1122.5px;
+  height: 1587.33px;
 }

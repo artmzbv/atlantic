@@ -154,6 +154,22 @@ def translate_paragraph(p, paragraphs, report):
     return True
 
 
+# Подписи, которые в переводе остаются в одну строку: рамка на слайде узкая
+# (97 px), и «La population va encore croître» иначе переносилась. Справа
+# от подписи пусто — строка уходит туда.
+NO_WRAP = {'pop_subtitle'}
+# правило только для шаблона слайда (slide_1.pptx), дашборд не трогается
+ONE_LINE = False
+
+
+def keep_one_line(root):
+    for shape in root.iter('{%s}sp' % P):
+        props = shape.find('{%s}nvSpPr/{%s}cNvPr' % (P, P))
+        body = shape.find('{%s}txBody/{%s}bodyPr' % (P, A))
+        if props is not None and body is not None and props.get('name') in NO_WRAP:
+            body.set('wrap', 'none')
+
+
 def keep_single_words(root, translated):
     """Фигура, где после перевода одно слово («Tourisme», «Échanges»), — без
     переноса: рамка рассчитана на русское слово, и длинное слово PowerPoint
@@ -179,6 +195,8 @@ def translate_part(xml, table, report, chart):
             changed += 1
             translated.add(p)
     keep_single_words(root, translated)
+    if ONE_LINE:
+        keep_one_line(root)
     if chart:
         # подписи диаграмм: кэш строк обычных (c:v) и treemap (cx:pt, cx:v)
         labels = [*root.iter('{%s}v' % C), *root.iter('{%s}v' % CX), *root.iter('{%s}pt' % CX)]
@@ -244,8 +262,9 @@ def main(source=SOURCE, target=TARGET, translation=TRANSLATION):
         raise SystemExit('шаблон не переписывается: укажите другой файл для результата')
     with open(translation, encoding='utf-8') as f:
         table = json.load(f)
-    global LANG
+    global LANG, ONE_LINE
     LANG = table.get('_lang', 'en-US')
+    ONE_LINE = 'slide' in os.path.basename(source).lower()
     report = {'missing': [], 'mismatch': [], 'workbook': []}
     parts = 0
     with zipfile.ZipFile(source) as src, zipfile.ZipFile(target, 'w', zipfile.ZIP_DEFLATED) as out:

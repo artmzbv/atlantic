@@ -56,6 +56,11 @@ const SKIP = new Set([]);
 
 const IDS = dashboardIds();
 
+// Графики слайда с автоматической осью, хотя и в шаблоне слайда, и в
+// дашборде граница прибита: калорийность — под Гвинею (3 500), у Чада
+// (2 567) ось нужна до 3 000.
+const AUTO_AXIS = new Set(['food_chart']);
+
 // Диаграммы дашборда по id — по ним видно, автоматическая ли у графика ось.
 const DASHBOARD_CHARTS = new Map(sheetLayout.sheets
   .flatMap((sheet) => sheet.elements || [])
@@ -545,7 +550,7 @@ export const slideContent = (country, directions) => {
       // на дне шкалы до 24. Правило то же в выгрузке (exportPptx.js).
       if (part === 'charts' && value && value.valMax === undefined
         && element.chart?.axis?.valMax !== undefined
-        && DASHBOARD_CHARTS.get(source)?.axis?.valMax === undefined) {
+        && (DASHBOARD_CHARTS.get(source)?.axis?.valMax === undefined || AUTO_AXIS.has(name))) {
         value = { ...value, valAuto: true };
       }
       // Карта на слайде растянута по рамке, как картинка в шаблоне

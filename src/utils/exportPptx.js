@@ -2452,7 +2452,8 @@ const walk = (nodes, prefix, seen, content, onChart, onImage, onHyperlink,
         const column = COLUMN_TOTALS.find((item) => item.id === id);
         if (column) {
           alignColumnTotal(
-            node, column.chart, column.index, content.charts?.[column.chart]
+            node, column.chart, column.index, content.charts?.[column.chart],
+            groupShift, content.boxes?.[column.chart]
           );
         }
       }
@@ -2652,11 +2653,20 @@ const pushBelow = (node, anchorId, content, limitId) => {
 // Подпись-итог встаёт над вершиной своего столбца: в шаблоне блок стоит
 // на высоте столбцов Мадагаскара, и у страны с другим рационом цифра
 // оказывается внутри столбца.
-const alignColumnTotal = (node, chartId, index, chartData) => {
-  const box = elementBox(chartId);
+// groupShift — перевод координат группы (подпись блока слайда живёт в
+// группе блока); chartBox — рамка графика из данных, если блок переставлен.
+const alignColumnTotal = (node, chartId, index, chartData,
+  groupShift = { x: 0, y: 0, sx: 1, sy: 1 }, chartBox = null) => {
+  const box = chartBox || elementBox(chartId);
   if (!box || !chartData) return;
+  // ось — та, по которой нарисован график: valAuto снимает границу шаблона
+  const axis = chartAxis(chartId) || {};
   const spot = columnTop(
-    { ...chartData, plot: chartPlot(chartId), axis: chartAxis(chartId) },
+    {
+      ...chartData,
+      plot: chartPlot(chartId),
+      axis: chartData.valAuto ? { ...axis, valMax: undefined } : axis,
+    },
     index,
     box
   );
@@ -2668,13 +2678,16 @@ const alignColumnTotal = (node, chartId, index, chartData) => {
   const ext = xfrm && child(xfrm, NS.a, 'ext');
   if (!off || !ext) return;
 
-  const width = Number(ext.getAttribute('cx')) / EMU_PER_PX;
-  const height = Number(ext.getAttribute('cy')) / EMU_PER_PX;
-  off.setAttribute('x', String(Math.round((spot.center - width / 2) * EMU_PER_PX)));
-  off.setAttribute(
-    'y',
-    String(Math.round((spot.top - height - COLUMN_TOTAL_GAP) * EMU_PER_PX))
-  );
+  // размер подписи на слайде — с масштабом группы
+  const width = (Number(ext.getAttribute('cx')) * groupShift.sx) / EMU_PER_PX;
+  const height = (Number(ext.getAttribute('cy')) * groupShift.sy) / EMU_PER_PX;
+  // на слайде подпись шире столбца: у первого она не заходит на ось
+  const x = (chartId.startsWith('p1-')
+    ? Math.max(spot.center - width / 2, spot.left + COLUMN_TOTAL_GAP)
+    : spot.center - width / 2) * EMU_PER_PX;
+  const y = (spot.top - height - COLUMN_TOTAL_GAP) * EMU_PER_PX;
+  off.setAttribute('x', String(Math.round((x - groupShift.x) / groupShift.sx)));
+  off.setAttribute('y', String(Math.round((y - groupShift.y) / groupShift.sy)));
 
   // текст в шаблоне прижат влево, и подпись вставала не по центру столбца
   const txBody = child(node, NS.p, 'txBody');

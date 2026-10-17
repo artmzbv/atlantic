@@ -209,6 +209,8 @@ export const columnTop = (chart, index, box) => {
   return {
     center: x + (plot.x + (plot.w * (index + 0.5)) / categories) * w,
     top: y + plot.y * h + bars * (1 - totals[index] / max),
+    // левый край области построения — там ось значений
+    left: x + plot.x * w,
   };
 };
 

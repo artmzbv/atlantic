@@ -6528,6 +6528,18 @@ def _plain(value):
     return RUN_TAG.sub(lambda m: m.group(2), value)
 
 
+# Значение по правилу веба (isValue в src/utils/lang.js): начинается с цифры,
+# короткое и не подпись года. Повтор шаблона-значение («3 % ВВП», «2556 ккал»)
+# веб не переводит — его переводит память.
+VALUE_START = re.compile(r'^[+\-−]?\d')
+YEAR_LABEL = re.compile(r'^(19|20)\d{2}(\s*[-–/]\s*((19|20)?\d{2}))?\s*(гг?\.)?$')
+
+
+def _is_value(plain):
+    plain = plain.strip()
+    return bool(VALUE_START.match(plain)) and len(plain) <= 15 and not YEAR_LABEL.match(plain)
+
+
 def _numbers(value):
     """Числа без оформления: «4,1» и «4.1», «1 300» и «1,300» — одно; нули
     в конце не считаются — «7,5 тыс.» и «7,500» тоже одно."""
@@ -6678,6 +6690,10 @@ def _translation_seeds():
         for section in ('charts', 'labels'):
             for ru, value in (table.get(section) or {}).items():
                 seeds.setdefault(ru, {})[lang] = value
+        # значения шаблона («3 % ВВП», «2556 ккал») — абзацы без меток с цифрами
+        for ru, value in (table.get('paragraphs') or {}).items():
+            if '<' not in ru and re.search(r'\d', ru):
+                seeds.setdefault(ru, {}).setdefault(lang, value)
     return seeds
 
 
@@ -6732,9 +6748,12 @@ def translate_countries(wanted=None):
                 for index, paragraph in enumerate(paragraphs):
                     runs = _runs_of(paragraph)
                     plain = ''.join(_run_text(run) for run in runs)
-                    # не по-русски или повтор шаблона — веб переведёт сам
+                    # не по-русски или повтор шаблона — веб переведёт сам;
+                    # но значения (с цифрами: «3 % ВВП», «2556 ккал») веб не
+                    # переводит — их перевод здесь, готовый берётся из шаблона
                     if not CYRILLIC.search(plain) \
-                            or (index < len(template) and plain == template[index]):
+                            or (index < len(template) and plain == template[index]
+                                and not _is_value(plain)):
                         result.append(paragraph)
                         continue
                     key = _paragraph_key(runs)

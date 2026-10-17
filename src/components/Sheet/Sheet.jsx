@@ -4,7 +4,9 @@ import { useSheet } from '../../contexts/SheetContext';
 import {
   applyContent, blankElement, hasContentFor, sheetOf,
 } from '../../utils/content';
-import { columnTop, rankColumnRight, textLines } from '../../utils/sheetChart';
+import {
+  GLYPH_WIDTH, columnTop, makeFormatter, niceScale, rankColumnRight, textLines,
+} from '../../utils/sheetChart';
 import {
   RESOURCE_CHART_ID,
   AIRPORT_CARDS,
@@ -228,18 +230,44 @@ const centerPieLabels = (elements) => {
 // Итоги над столбцами калорийности: в шаблоне они стоят на высоте столбцов
 // Мадагаскара, поэтому у страны с другим рационом цифра оказывалась внутри
 // столбца. Считаем вершину столбца по шкале — той же, что рисует график.
-const alignColumnTotals = (elements) => {
+// Область построения, как её рисует веб (SheetChart): под метки оси полоса
+// не уже, чем им нужно, — у маленького графика слайда шире шаблонной, и
+// столбцы на экране правее, чем в PowerPoint. Подписи над столбцами слайда
+// считаются по видимой области.
+const webPlot = (chart, box) => {
+  const totals = chart.categories.map((_, position) => chart.series.reduce((sum, series) => {
+    const value = series.values?.[position];
+    return sum + (typeof value === 'number' ? value : 0);
+  }, 0));
+  const scale = niceScale(totals, chart.axis || {});
+  const format = makeFormatter(chart.valNumFmt || chart.axis?.valFormat);
+  const longest = (scale?.ticks || []).reduce(
+    (max, tick) => Math.max(max, String(format(tick) ?? '').length), 0
+  );
+  const fontSize = chart.axis?.valFont?.sz || chart.font?.sz || 8;
+  const left = Math.max(chart.plot.x * box[2], Math.ceil(GLYPH_WIDTH * fontSize * longest) + 10);
+  return { ...chart.plot, x: left / box[2] };
+};
+
+export const alignColumnTotals = (elements) => {
   const byId = new Map(elements.map((element) => [element.id, element]));
 
   COLUMN_TOTALS.forEach(({ id, chart: chartId, index }) => {
     const label = byId.get(id);
     const chart = byId.get(chartId);
     if (!label || !chart?.chart) return;
-    const spot = columnTop(chart.chart, index, chart.box);
+    const drawn = id.startsWith('p1-') && chart.chart.plot && chart.chart.categories
+      ? { ...chart.chart, plot: webPlot(chart.chart, chart.box) }
+      : chart.chart;
+    const spot = columnTop(drawn, index, chart.box);
     if (!spot) return;
 
     const [, , w, h] = label.box;
-    label.box = [spot.center - w / 2, spot.top - h - COLUMN_TOTAL_GAP, w, h];
+    // на слайде подпись шире столбца: у первого она не заходит на ось
+    const left = id.startsWith('p1-')
+      ? Math.max(spot.center - w / 2, spot.left + COLUMN_TOTAL_GAP)
+      : spot.center - w / 2;
+    label.box = [left, spot.top - h - COLUMN_TOTAL_GAP, w, h];
     // текст в шаблоне прижат влево, и подпись вставала не по центру столбца
     if (label.text?.paragraphs) {
       label.text = {

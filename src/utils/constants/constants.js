@@ -135,6 +135,9 @@ export const TEXT_ABOVE_GAP = 4; // px листа между низом текс
 export const COLUMN_TOTALS = [
   { id: 'p2-food_africa_total', chart: 'p2-food_chart', index: 0 },
   { id: 'p2-food_country_total', chart: 'p2-food_chart', index: 1 },
+  // то же на слайде: в шаблоне слайда подписи стоят под столбцы Гвинеи
+  { id: 'p1-food_africa_total', chart: 'p1-food_chart', index: 0 },
+  { id: 'p1-food_country_total', chart: 'p1-food_chart', index: 1 },
 ];
 export const COLUMN_TOTAL_GAP = 3; // px листа между вершиной столбца и подписью
 

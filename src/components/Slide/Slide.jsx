@@ -3,6 +3,7 @@ import React, {
 } from 'react';
 import SheetElement from '../SheetElement/SheetElement';
 import { applyContent } from '../../utils/content';
+import { alignColumnTotals } from '../Sheet/Sheet';
 import {
   slideContent, slideSheet, slideSize, directionLayout, slideChart, missingBlocks, DIRECTION_IDS,
 } from '../../utils/slideContent';
@@ -91,9 +92,10 @@ const Slide = ({
   const elements = useMemo(() => {
     const content = slideContent(country, directions);
     const hidden = new Set(content.hidden);
-    return (slideSheet().elements || [])
+    // подписи «… ккал» — над вершинами своих столбцов, как на листе
+    return alignColumnTotals((slideSheet().elements || [])
       .filter((element) => !hidden.has(element.id))
-      .map((element) => slideChart(applyContent(element, content)))
+      .map((element) => ({ ...slideChart(applyContent(element, content)) })))
       // Рамка направления уже обнимает свой текст. Якорь шаблона «снизу»
       // при лишней строке (браузер перенёс иначе, чем замер) поднял бы
       // текст на блок выше; от верха рамки строка уходит в зазор под ней.

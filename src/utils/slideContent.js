@@ -564,7 +564,9 @@ export const slideContent = (country, directions) => {
       // (у комментариев 12 px) и перебивал бы оформление шаблона слайда.
       // Текст страны длиннее образца — ужимаем кегль под рамку слайда.
       if (part === 'text' && name === 'country') value = countryRuns(value);
-      out[part][element.id] = part === 'text' ? fitText(element, withoutSizes(value)) : value;
+      const total = name === 'food_africa_total' || name === 'food_country_total';
+      out[part][element.id] = part === 'text'
+        ? (total ? withoutSizes(value) : fitText(element, withoutSizes(value))) : value;
     });
     if ((country.hidden || []).includes(source)) out.hidden.push(element.id);
   });

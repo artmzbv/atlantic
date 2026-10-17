@@ -1,5 +1,6 @@
 import JSZip from 'jszip';
 import layout from '../data/sheet/layout.json';
+import { applyContent } from './content';
 import {
   AIRPORT_CARDS,
   ALIGN_TOP_TO,
@@ -31,7 +32,8 @@ import {
   fitLegendBox,
   labelColorOn,
   layoutTreemap,
-  columnTop,
+  columnTotalPositions,
+  columnTotalText,
   textLines,
   legendLayout,
   makeFormatter,
@@ -2452,7 +2454,7 @@ const walk = (nodes, prefix, seen, content, onChart, onImage, onHyperlink,
         const column = COLUMN_TOTALS.find((item) => item.id === id);
         if (column) {
           alignColumnTotal(
-            node, column.chart, column.index, content.charts?.[column.chart],
+            node, column.chart, column.index, content,
             groupShift, content.boxes?.[column.chart]
           );
         }
@@ -2655,22 +2657,30 @@ const pushBelow = (node, anchorId, content, limitId) => {
 // оказывается внутри столбца.
 // groupShift — перевод координат группы (подпись блока слайда живёт в
 // группе блока); chartBox — рамка графика из данных, если блок переставлен.
-const alignColumnTotal = (node, chartId, index, chartData,
+const alignColumnTotal = (node, chartId, index, content,
   groupShift = { x: 0, y: 0, sx: 1, sy: 1 }, chartBox = null) => {
   const box = chartBox || elementBox(chartId);
+  const chartData = content.charts?.[chartId];
   if (!box || !chartData) return;
   // ось — та, по которой нарисован график: valAuto снимает границу шаблона
   const axis = chartAxis(chartId) || {};
-  const spot = columnTop(
-    {
-      ...chartData,
-      plot: chartPlot(chartId),
-      axis: chartData.valAuto ? { ...axis, valMax: undefined } : axis,
-    },
-    index,
-    box
-  );
-  if (!spot) return;
+  const drawn = {
+    ...chartData, plot: chartPlot(chartId),
+    axis: chartData.valAuto ? { ...axis, valMax: undefined } : axis,
+  };
+  const labels = COLUMN_TOTALS.filter((item) => item.chart === chartId)
+    .sort((a, b) => a.index - b.index)
+    .map((item) => {
+      const element = layoutElement(item.id);
+      if (!element) return null;
+      const own = applyContent(element, content);
+      return { ...own, text: columnTotalText(own.text) };
+    });
+  const position = columnTotalPositions(
+    drawn,
+    box, labels, COLUMN_TOTAL_GAP
+  )[index];
+  if (!position) return;
 
   const spPr = child(node, NS.p, 'spPr');
   const xfrm = spPr && child(spPr, NS.a, 'xfrm');
@@ -2678,20 +2688,24 @@ const alignColumnTotal = (node, chartId, index, chartData,
   const ext = xfrm && child(xfrm, NS.a, 'ext');
   if (!off || !ext) return;
 
-  // размер подписи на слайде — с масштабом группы
-  const width = (Number(ext.getAttribute('cx')) * groupShift.sx) / EMU_PER_PX;
-  const height = (Number(ext.getAttribute('cy')) * groupShift.sy) / EMU_PER_PX;
-  // на слайде подпись шире столбца: у первого она не заходит на ось
-  const x = (chartId.startsWith('p1-')
-    ? Math.max(spot.center - width / 2, spot.left + 1)
-    : spot.center - width / 2) * EMU_PER_PX;
-  const y = (spot.top - height - COLUMN_TOTAL_GAP) * EMU_PER_PX;
+  const [left, top, width, height] = position;
+  const x = left * EMU_PER_PX;
+  const y = top * EMU_PER_PX;
   off.setAttribute('x', String(Math.round((x - groupShift.x) / groupShift.sx)));
   off.setAttribute('y', String(Math.round((y - groupShift.y) / groupShift.sy)));
+  ext.setAttribute('cx', String(Math.round(width * EMU_PER_PX / groupShift.sx)));
+  ext.setAttribute('cy', String(Math.round(height * EMU_PER_PX / groupShift.sy)));
 
   // текст в шаблоне прижат влево, и подпись вставала не по центру столбца
   const txBody = child(node, NS.p, 'txBody');
   if (!txBody) return;
+  setParagraphs(txBody, labels[index].text.paragraphs.map((paragraph) => paragraph.runs));
+  const bodyPr = child(txBody, NS.a, 'bodyPr');
+  if (bodyPr) {
+    ['lIns', 'rIns', 'tIns', 'bIns'].forEach((key) => bodyPr.setAttribute(key, '0'));
+    bodyPr.setAttribute('wrap', 'none');
+    bodyPr.setAttribute('anchor', 't');
+  }
   children(txBody, NS.a, 'p').forEach((paragraph) => {
     let props = child(paragraph, NS.a, 'pPr');
     if (!props) {

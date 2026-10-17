@@ -5,7 +5,7 @@ import {
   applyContent, blankElement, hasContentFor, sheetOf,
 } from '../../utils/content';
 import {
-  GLYPH_WIDTH, columnTop, makeFormatter, niceScale, rankColumnRight, textLines,
+  GLYPH_WIDTH, columnTotalPositions, columnTotalText, makeFormatter, niceScale, rankColumnRight, textLines,
 } from '../../utils/sheetChart';
 import {
   RESOURCE_CHART_ID,
@@ -262,24 +262,18 @@ export const alignColumnTotals = (elements) => {
     const drawn = id.startsWith('p1-') && chart.chart.plot && chart.chart.categories
       ? { ...chart.chart, plot: webPlot(chart.chart, chart.box) }
       : chart.chart;
-    const spot = columnTop(drawn, index, chart.box);
-    if (!spot) return;
-
-    const [, , w, h] = label.box;
-    // на слайде подпись шире столбца: у первого она не заходит на ось
-    const left = id.startsWith('p1-')
-      ? Math.max(spot.center - w / 2, spot.left + 1)
-      : spot.center - w / 2;
-    label.box = [left, spot.top - h - COLUMN_TOTAL_GAP, w, h];
+    const labels = COLUMN_TOTALS.filter((item) => item.chart === chartId)
+      .sort((x, y) => x.index - y.index)
+      .map((item) => {
+        const own = byId.get(item.id);
+        return own ? { ...own, text: columnTotalText(own.text) } : null;
+      });
+    const box = columnTotalPositions(drawn, chart.box, labels, COLUMN_TOTAL_GAP)[index];
+    if (!box) return;
+    label.box = box;
     // текст в шаблоне прижат влево, и подпись вставала не по центру столбца
     if (label.text?.paragraphs) {
-      label.text = {
-        ...label.text,
-        paragraphs: label.text.paragraphs.map((paragraph) => ({
-          ...paragraph,
-          align: 'center',
-        })),
-      };
+      label.text = labels[index].text;
     }
   });
 

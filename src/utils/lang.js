@@ -129,9 +129,9 @@ const UI = {
   downloadPdf: { ru: 'Скачать PDF', en: 'Download PDF', fr: 'Télécharger le PDF' },
   menuOne: { ru: 'Эта страна', en: 'This country', fr: 'Ce pays' },
   menuPdfHint: {
-    ru: 'печать: выберите «Сохранить как PDF»',
-    en: 'print: choose “Save as PDF”',
-    fr: 'impression : choisissez « Enregistrer au format PDF »',
+    ru: 'векторный PDF без окна печати',
+    en: 'vector PDF without a print dialog',
+    fr: 'PDF vectoriel sans boîte de dialogue d’impression',
   },
   menuCountry: { ru: 'Страна на 3 языках – zip', en: 'Country in 3 languages – zip', fr: 'Pays en 3 langues – zip' },
   menuAll: { ru: 'Всё – zip', en: 'Everything – zip', fr: 'Tout – zip' },

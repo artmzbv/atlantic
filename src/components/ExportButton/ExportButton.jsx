@@ -13,7 +13,7 @@ import './ExportButton.css';
 
 // Выгрузка — две кнопки. «Скачать PPTX ▾» с меню: эта страна, страна на
 // трёх языках и всё сразу (все страны × языки × дашборд и слайд) — zip.
-// «Скачать PDF» — эта страна сразу файлом (exportPdf.js). Формат — как на
+// «Скачать PDF» — эта страна файлом через локальный сервер. Формат — как на
 // открытой вкладке: дашборд или слайд. Подстановка идёт по тому же
 // контенту, которым нарисован экран (exportAll.js, countryContent.js).
 const ExportButton = ({ view = 'sheet' }) => {
@@ -78,8 +78,8 @@ const ExportButton = ({ view = 'sheet' }) => {
     await downloadSheet(sheet, templateUrl(sheetLang), sheetFileName(named, sheetLang));
   });
 
-  // PDF сразу файлом: слайд снимается с экрана, листы дашборда — с копий
-  // в натуральную величину, которые App рисует на это время (printing)
+  // Векторный PDF: печатается копия HTML/SVG в натуральную величину.
+  // Все листы дашборда App рисует на это время через printing.
   const pdf = () => run('pdf', async () => {
     const toPdf = (name) => name.replace(/\.pptx$/, '.pdf');
     if (view === 'slide') {
@@ -158,7 +158,7 @@ const ExportButton = ({ view = 'sheet' }) => {
         type="button"
         onClick={pdf}
         disabled={Boolean(job)}
-        title={`${countryName} · ${format}`}
+        title={`${countryName} · ${format} · ${ui(lang, 'menuPdfHint')}`}
       >
         {job && job.kind === 'pdf' ? ui(lang, 'busy') : ui(lang, 'downloadPdf')}
       </button>

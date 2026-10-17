@@ -58,7 +58,7 @@ const App = () => {
         )}
 
         {/* для PDF: все листы дашборда в натуральную величину за краем
-            экрана — с них снимаются страницы (ExportButton, exportPdf.js) */}
+            экрана — их копии печатаются через exportPdf.js */}
         {printing && view !== 'slide' && (
           <div className="print-pages">
             {PAGES.map((item) => (

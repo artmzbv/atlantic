@@ -214,7 +214,90 @@ export const columnTop = (chart, index, box) => {
   };
 };
 
-// Сколько строк займёт текст в блоке заданной ширины. Оценка по числу
+// Подписи итогов над соседними столбцами («2556 ккал», «2581 ккал») шире
+// шага столбцов: на одной высоте они наезжают друг на друга. Тогда правая
+// поднимается над левой. widths — ширины текстов подписей по порядку
+// столбцов, height — высота подписи, gap — зазор над столбцом; ответ —
+// на сколько px поднять подпись index.
+export const totalLift = (chart, box, index, widths, height, gap) => {
+  if (!index) return 0;
+  const a = columnTop(chart, index - 1, box);
+  const b = columnTop(chart, index, box);
+  if (!a || !b) return 0;
+  if (Math.abs(b.center - a.center) >= (widths[index - 1] + widths[index]) / 2 + 4) return 0;
+  const topA = a.top - height - gap;
+  const topB = b.top - height - gap;
+  if (topB + height <= topA - 2 || topB >= topA + height + 2) return 0;
+  return topB - (topA - height - 2);
+};
+
+// Ширина подписи по числу знаков: цифры и буквы жирного Arial — около
+// 0,6 кегля.
+export const labelWidth = (text, fontSize) => String(text || '').trim().length * fontSize * 0.6;
+
+const totalRunWidth = (run) => {
+  const size = run.sz || 12;
+  const font = `${run.i ? 'italic ' : ''}${run.b ? 'bold ' : ''}${size}px ${run.font || 'Arial'}`;
+  return measureText(String(run.t || ''), font) ?? labelWidth(run.t, size);
+};
+
+// Над столбцами — только числа; единицы остаются в описании графика.
+// Сохраняем пробелы в числах. Запятые тысяч из английского перевода — пробелы.
+export const columnTotalText = (text) => {
+  const paragraphs = (text?.paragraphs || []).map((paragraph) => {
+    const runs = paragraph.runs || [];
+    const value = runs.map((run) => run.t || '').join('')
+      .replace(/\s*(?:ккал|kcal(?:\/jour)?)\s*$/i, '').trimEnd();
+    const number = /^\d{1,3}(?:,\d{3})+$/.test(value) ? value.replace(/,/g, ' ') : value;
+    let offset = 0;
+    return {
+      ...paragraph,
+      runs: runs.map((run) => {
+        const start = offset;
+        offset += String(run.t || '').length;
+        return { ...run, t: number.slice(start, offset) };
+      }).filter((run) => run.t),
+    };
+  });
+  return {
+    ...text, pad: [0, 0, 0, 0], wrap: false, anchor: 'flex-start',
+    paragraphs: paragraphs.map((paragraph) => ({
+      ...paragraph, align: 'center', spaceBefore: 0, spaceAfter: 0, lineSpacing: 1.2,
+    })),
+  };
+};
+
+// Итоги над столбцами: рамка по реальному тексту без внутренних полей.
+// Проверяем уже размещённые прямоугольники, включая сдвиг от оси,
+// а не только центры столбцов и слишком низкие рамки из шаблона.
+export const columnTotalPositions = (chart, box, labels, gap = 3) => {
+  const placed = [];
+  return labels.map((label, index) => {
+    const spot = columnTop(chart, index, box);
+    const paragraphs = label?.text?.paragraphs || [];
+    if (!spot || !paragraphs.length) return null;
+    const width = 2 + Math.max(...paragraphs.map((paragraph) => (
+      (paragraph.runs || []).reduce((sum, run) => sum + totalRunWidth(run), 0)
+    )));
+    const height = 2 + paragraphs.reduce((sum, paragraph) => (
+      sum + Math.max(...(paragraph.runs || []).map((run) => (run.sz || 12) * 1.2), 1)
+    ), 0);
+    const left = Math.max(spot.center - width / 2, spot.left + 2);
+    let top = spot.top - height - gap;
+    for (let attempt = 0; attempt < placed.length; attempt += 1) {
+      const currentTop = top;
+      const collision = placed.find(([x, y, w, h]) => left < x + w + 3 && left + width + 3 > x
+        && currentTop < y + h + 2.99 && currentTop + height + 2.99 > y);
+      if (!collision) break;
+      top = collision[1] - height - 3;
+    }
+    const result = [left, top, width, height];
+    placed.push(result);
+    return result;
+  });
+};
+
+// Оценка по числу
 // знаков: жирный Arial шире обычного примерно на пятую часть.
 export const textLines = (text, boxWidth, fontSize, bold = false) => {
   const room = boxWidth - 19.2; // внутренние поля блока в PowerPoint

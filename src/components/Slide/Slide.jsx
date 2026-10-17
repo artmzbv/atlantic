@@ -62,10 +62,13 @@ const Slide = ({
   const { w, h } = slideSize();
 
   // Слайд целиком в окне: масштаб — по ширине места и по высоте окна под
-  // шапкой (до нижнего поля страницы), что теснее. Прокрутки нет ни при
-  // каком размере окна; по ширине слайд встаёт по центру. Считается до
-  // первой отрисовки, чтобы слайд не мелькал в полный размер; шапка может
-  // переноситься в две строки — за ней тоже следим.
+  // шапкой (до нижнего поля страницы), что теснее; по ширине слайд встаёт
+  // по центру. Считается до первой отрисовки, чтобы слайд не мелькал в
+  // полный размер; шапка может переноситься в две строки — за ней тоже
+  // следим. Масштаб браузера (Ctrl+ / Ctrl−) меняет devicePixelRatio:
+  // слайд растёт вместе со страницей (с прокруткой), а не ужимается
+  // обратно под окно. Отсчёт — от масштаба, с которым страницу открыли.
+  const baseRatio = useRef(window.devicePixelRatio || 1);
   useLayoutEffect(() => {
     const frame = frameRef.current;
     const room = frame && frame.parentElement;
@@ -75,7 +78,8 @@ const Slide = ({
       const below = page ? parseFloat(window.getComputedStyle(page).paddingBottom) || 0 : 0;
       const top = frame.getBoundingClientRect().top + window.scrollY;
       const height = document.documentElement.clientHeight - top - below;
-      setScale(Math.max(0.2, Math.min(room.clientWidth / w, height / h)));
+      const zoom = (window.devicePixelRatio || 1) / baseRatio.current;
+      setScale(Math.max(0.2, Math.min(room.clientWidth / w, height / h) * zoom));
     };
     fit();
     const observer = new ResizeObserver(fit);

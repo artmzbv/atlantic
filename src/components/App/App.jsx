@@ -7,6 +7,7 @@ import { useSheet } from '../../contexts/SheetContext';
 import { readRoute } from '../../utils/route';
 import { adoptLegacyLink } from '../../utils/slideChoice';
 import { ui } from '../../utils/lang';
+import { PAGES } from '../../utils/constants/constants';
 import './App.css';
 
 // Режим задаётся адресом: «#/slide/KEN» открывает слайд страны, без хэша —
@@ -20,7 +21,7 @@ const startView = () => {
 
 const App = () => {
   const {
-    page, country, countryName, isEditing, setCountry, lang,
+    page, country, countryName, isEditing, setCountry, lang, printing, setPrinting,
   } = useSheet();
   const [view, setView] = useState(startView);
 
@@ -35,8 +36,38 @@ const App = () => {
     return () => window.removeEventListener('hashchange', onHash);
   }, [setCountry]);
 
+  // PDF через печать браузера: страница — лист A3 дашборда или слайд 16:9
+  // в натуральную величину. Печать вызывается, когда листы нарисованы и
+  // картинки (карты) загружены; после неё экран возвращается как был.
+  useEffect(() => {
+    if (!printing) return undefined;
+    let alive = true;
+    const size = document.createElement('style');
+    size.textContent = view === 'slide'
+      ? '@page { size: 338.67mm 190.5mm; margin: 0; }'
+      : '@page { size: 297mm 420mm; margin: 0; }';
+    document.head.appendChild(size);
+    const run = async () => {
+      await new Promise((resolve) => { requestAnimationFrame(() => requestAnimationFrame(resolve)); });
+      await Promise.all(Array.from(document.images)
+        .filter((image) => !image.complete)
+        .map((image) => new Promise((resolve) => {
+          image.addEventListener('load', resolve, { once: true });
+          image.addEventListener('error', resolve, { once: true });
+        })));
+      if (!alive) return;
+      window.print();
+      setPrinting(false);
+    };
+    run();
+    return () => {
+      alive = false;
+      size.remove();
+    };
+  }, [printing, view, setPrinting]);
+
   return (
-    <div className="app">
+    <div className={`app ${printing ? `app_printing app_printing_${view}` : ''}`}>
       <Header view={view} setView={setView} />
       <main className={view === 'slide' ? 'app__content app__content_slide' : 'app__content'}>
         {/* Без своего контента показывается каркас листа: рубрики и пустые
@@ -53,6 +84,17 @@ const App = () => {
               <Sheet page={page} />
             </div>
             {isEditing && <Editor />}
+          </div>
+        )}
+
+        {/* для печати: все листы дашборда по странице на лист */}
+        {printing && view !== 'slide' && (
+          <div className="print-pages">
+            {PAGES.map((item) => (
+              <div className="print-page" key={item}>
+                <Sheet page={item} />
+              </div>
+            ))}
           </div>
         )}
       </main>

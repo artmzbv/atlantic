@@ -7,6 +7,7 @@
 // таких стран ложится в архив файлом errors.txt.
 
 import JSZip from 'jszip';
+import { COUNTRIES } from '../data/countries';
 import { screenContent } from './countryContent';
 import { loadEdits } from './edits';
 import { exportSheet } from './exportPptx';
@@ -113,6 +114,58 @@ export const exportCountry = async ({
     }
   }
   onProgress(LANGS.length, LANGS.length);
+  if (failed.length) zip.file('errors.txt', failed.join('\r\n'));
+  const blob = await zip.generateAsync({ type: 'blob', compression: 'STORE' });
+  return { blob, failed };
+};
+
+// «Всё»: все страны × все языки × дашборд и слайд одним zip, по папкам
+// «RU/Дашборд», «EN/Slide»… Страны и их названия — русские из справочника,
+// на каждом языке — свои (на экране список может быть уже на другом языке).
+export const everythingFileName = (lang) => `${ui(lang, 'allName')}_${LANGS.map((item) => item.toUpperCase()).join('_')}.zip`;
+
+export const exportEverything = async ({ onProgress, isStopped }) => {
+  const list = exportableCountries(COUNTRIES);
+  const total = list.length * LANGS.length * 2;
+  const zip = new JSZip();
+  const failed = [];
+  let done = 0;
+  for (const lang of LANGS) {
+    const bundle = lang === 'ru' ? null : await loadLanguage(lang);
+    const slide = lang === 'ru' ? null : await loadSlideLanguage(lang);
+    for (const view of ['sheet', 'slide']) {
+      const folder = `${lang.toUpperCase()}/${ui(lang, view)}`;
+      for (const country of list) {
+        if (isStopped()) return null;
+        onProgress(done, total);
+        try {
+          const translated = lang === 'ru' ? null : await loadCountryLanguage(lang, country.code);
+          const named = localizeName(country, bundle && bundle.names);
+          const content = screenContent({
+            country,
+            edits: loadEdits(country.code),
+            lang,
+            bundle,
+            translated,
+            countries: COUNTRIES,
+            explicit: view === 'slide',
+          });
+          if (view === 'slide') {
+            await withSlideLanguage(lang, bundle, slide, async () => {
+              zip.file(`${folder}/${slideFileName(named)}`, await exportSlide(named, content));
+            });
+          } else {
+            zip.file(`${folder}/${sheetFileName(named, lang)}`,
+              await exportSheet({ ...country, ...content }, templateUrl(lang)));
+          }
+        } catch (error) {
+          failed.push(`${folder} ${country.name}: ${error.message}`);
+        }
+        done += 1;
+      }
+    }
+  }
+  onProgress(total, total);
   if (failed.length) zip.file('errors.txt', failed.join('\r\n'));
   const blob = await zip.generateAsync({ type: 'blob', compression: 'STORE' });
   return { blob, failed };

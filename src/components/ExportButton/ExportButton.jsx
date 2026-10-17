@@ -1,132 +1,166 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { downloadSheet } from '../../utils/exportPptx';
 import { downloadSlide } from '../../utils/exportSlide';
 import {
-  allFileName, countryFileName, exportAll, exportCountry, exportableCountries, saveBlob,
+  countryFileName, everythingFileName, exportCountry, exportEverything, saveBlob,
 } from '../../utils/exportAll';
 import { useSheet } from '../../contexts/SheetContext';
 import { sheetFileName, templateUrl, ui } from '../../utils/lang';
 import './ExportButton.css';
 
-// Выгрузка в PPTX прямо из браузера: шаблон лежит рядом с сайтом,
-// подстановка идёт по тому же контенту, которым нарисован экран. На вкладке
-// «Слайд» выгружается слайд (с выбранными направлениями и рядами), иначе —
-// листы дашборда на языке листа: английский — из template_eng.pptx.
-// «Скачать всё» — то же для всех стран сразу, одним zip (exportAll.js).
+// Выгрузка — две кнопки. «Скачать PPTX ▾» с меню: эта страна, страна на
+// трёх языках и всё сразу (все страны × языки × дашборд и слайд) — zip.
+// «Скачать PDF» — эта страна печатью браузера (App.jsx). Формат — как на
+// открытой вкладке: дашборд или слайд. Подстановка идёт по тому же
+// контенту, которым нарисован экран (exportAll.js, countryContent.js).
 const ExportButton = ({ view = 'sheet' }) => {
   const {
-    country, countryName, countries, sheetContent, slideSource, lang, sheetLang,
+    country, countryName, countries, sheetContent, slideSource, lang, sheetLang, setPrinting,
   } = useSheet();
   // имя файла — с названием страны на языке экрана
   const named = { ...country, name: countryName };
-  const [isBusy, setIsBusy] = useState(false);
+  const [open, setOpen] = useState(false);
   const [error, setError] = useState('');
-  // ход «Скачать всё»: {done, total}, пока идёт; повторный клик — стоп
-  const [all, setAll] = useState(null);
+  // идущая выгрузка: { kind: 'one' | 'trio' | 'all', done, total }
+  const [job, setJob] = useState(null);
   const stopped = useRef(false);
-  // ход «Скачать страну»: {done, total} по языкам
-  const [trio, setTrio] = useState(null);
+  const rootRef = useRef(null);
 
-  const handleClick = async () => {
-    setIsBusy(true);
+  // меню закрывается кликом мимо и Escape
+  useEffect(() => {
+    if (!open) return undefined;
+    const onClick = (event) => {
+      if (rootRef.current && !rootRef.current.contains(event.target)) setOpen(false);
+    };
+    const onKey = (event) => { if (event.key === 'Escape') setOpen(false); };
+    document.addEventListener('mousedown', onClick);
+    document.addEventListener('keydown', onKey);
+    return () => {
+      document.removeEventListener('mousedown', onClick);
+      document.removeEventListener('keydown', onKey);
+    };
+  }, [open]);
+
+  const run = async (kind, task) => {
+    setOpen(false);
     setError('');
+    setJob({ kind, done: 0, total: 0 });
     try {
-      if (view === 'slide') {
-        // слайд на языке листа: шаблоны и текст — из slideLang.js
-        await downloadSlide(named, slideSource);
-        return;
-      }
-      // в файл уходит ровно то, что нарисовано на листе: ручной контент
-      // вместе с посчитанными привязками, а не только файл страны
-      const sheet = {
-        ...country,
-        text: sheetContent.text,
-        charts: sheetContent.charts,
-        images: sheetContent.images,
-        boxes: sheetContent.boxes,
-        hidden: sheetContent.hidden,
-        tables: sheetContent.tables,
-      };
-      await downloadSheet(sheet, templateUrl(sheetLang), sheetFileName(named, sheetLang));
+      await task();
     } catch (err) {
       setError(`${ui(lang, 'failed')}: ${err.message}`);
     } finally {
-      setIsBusy(false);
+      setJob(null);
     }
   };
 
-  const handleAll = async () => {
-    if (all) {
+  const pptx = () => run('one', async () => {
+    if (view === 'slide') {
+      // слайд на языке листа: шаблоны и текст — из slideLang.js
+      await downloadSlide(named, slideSource);
+      return;
+    }
+    // в файл уходит ровно то, что нарисовано на листе: ручной контент
+    // вместе с посчитанными привязками, а не только файл страны
+    const sheet = {
+      ...country,
+      text: sheetContent.text,
+      charts: sheetContent.charts,
+      images: sheetContent.images,
+      boxes: sheetContent.boxes,
+      hidden: sheetContent.hidden,
+      tables: sheetContent.tables,
+    };
+    await downloadSheet(sheet, templateUrl(sheetLang), sheetFileName(named, sheetLang));
+  });
+
+  const pdf = () => {
+    setOpen(false);
+    setError('');
+    setPrinting(true);
+  };
+
+  const trio = () => run('trio', async () => {
+    const result = await exportCountry({
+      view, country, countries, onProgress: (done, total) => setJob({ kind: 'trio', done, total }),
+    });
+    saveBlob(result.blob, countryFileName(view, sheetLang, countryName));
+    if (result.failed.length) setError(ui(lang, 'allFailed', { count: result.failed.length }));
+  });
+
+  const everything = () => {
+    stopped.current = false;
+    return run('all', async () => {
+      const result = await exportEverything({
+        onProgress: (done, total) => setJob({ kind: 'all', done, total }),
+        isStopped: () => stopped.current,
+      });
+      if (!result) return;
+      saveBlob(result.blob, everythingFileName(lang));
+      if (result.failed.length) setError(ui(lang, 'allFailed', { count: result.failed.length }));
+    });
+  };
+
+  // большую выгрузку можно остановить повторным нажатием
+  const onMain = () => {
+    if (job && job.kind === 'all') {
       stopped.current = true;
       return;
     }
-    stopped.current = false;
-    setError('');
-    setAll({ done: 0, total: exportableCountries(countries).length });
-    try {
-      // язык — тот, которым экран уже нарисован (на нём стоят шаблоны слайда)
-      const result = await exportAll({
-        view,
-        lang: sheetLang,
-        countries,
-        onProgress: (done, total) => setAll({ done, total }),
-        isStopped: () => stopped.current,
-      });
-      if (result) {
-        saveBlob(result.blob, allFileName(view, sheetLang));
-        if (result.failed.length) setError(ui(lang, 'allFailed', { count: result.failed.length }));
-      }
-    } catch (err) {
-      setError(`${ui(lang, 'failed')}: ${err.message}`);
-    } finally {
-      setAll(null);
-    }
+    if (!job) setOpen((value) => !value);
   };
 
-  // «Скачать страну»: эта страна на трёх языках
-  const handleCountry = async () => {
-    setError('');
-    setTrio({ done: 0, total: 3 });
-    try {
-      const result = await exportCountry({
-        view, country, countries, onProgress: (done, total) => setTrio({ done, total }),
-      });
-      saveBlob(result.blob, countryFileName(view, sheetLang, countryName));
-      if (result.failed.length) setError(ui(lang, 'allFailed', { count: result.failed.length }));
-    } catch (err) {
-      setError(`${ui(lang, 'failed')}: ${err.message}`);
-    } finally {
-      setTrio(null);
-    }
-  };
+  let label = `${ui(lang, 'download')} ▾`;
+  if (job && job.kind === 'one') label = ui(lang, 'busy');
+  if (job && job.kind === 'trio') label = ui(lang, 'countryBusy', job);
+  if (job && job.kind === 'all') label = ui(lang, 'allBusy', job);
 
-  const busy = isBusy || Boolean(all) || Boolean(trio);
   const format = ui(lang, view).toLowerCase();
+  const items = [
+    { key: 'pptx', title: ui(lang, 'menuOne'), hint: `${countryName} · ${format}`, onClick: pptx },
+    { key: 'trio', title: ui(lang, 'menuCountry'), hint: `${countryName} · RU · ENG · FR · ${format}`, onClick: trio },
+    { key: 'all', title: ui(lang, 'menuAll'), hint: ui(lang, 'menuAllHint'), onClick: everything },
+  ];
 
   return (
-    <div className="export">
+    <div className="export" ref={rootRef}>
       {error && <span className="export__error">{error}</span>}
       <button
-        className="export__button export__button_all"
+        className="export__button"
         type="button"
-        onClick={handleCountry}
-        disabled={busy}
-        title={ui(lang, 'countryTitle', { name: countryName, format })}
+        onClick={onMain}
+        disabled={Boolean(job) && job.kind !== 'all'}
+        aria-haspopup="menu"
+        aria-expanded={open}
+        title={job && job.kind === 'all' ? ui(lang, 'allStop') : undefined}
       >
-        {trio ? ui(lang, 'countryBusy', trio) : ui(lang, 'downloadCountry')}
+        {label}
       </button>
       <button
         className="export__button export__button_all"
         type="button"
-        onClick={handleAll}
-        disabled={isBusy || Boolean(trio)}
-        title={all ? ui(lang, 'allStop') : ui(lang, 'allTitle', { format })}
+        onClick={pdf}
+        disabled={Boolean(job)}
+        title={`${countryName} · ${format} · ${ui(lang, 'menuPdfHint')}`}
       >
-        {all ? ui(lang, 'allBusy', all) : ui(lang, 'downloadAll')}
+        {ui(lang, 'downloadPdf')}
       </button>
-      <button className="export__button" type="button" onClick={handleClick} disabled={busy}>
-        {isBusy ? ui(lang, 'busy') : ui(lang, 'download')}
-      </button>
+      {open && (
+        <div className="export__menu" role="menu">
+          {items.map((item) => (
+            <button
+              key={item.key}
+              type="button"
+              role="menuitem"
+              className="export__item"
+              onClick={item.onClick}
+            >
+              <span className="export__item-title">{item.title}</span>
+              <span className="export__item-hint">{item.hint}</span>
+            </button>
+          ))}
+        </div>
+      )}
     </div>
   );
 };

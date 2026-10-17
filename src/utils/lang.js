@@ -125,6 +125,21 @@ const UI = {
   busy: { ru: 'Собираю…', en: 'Building…', fr: 'Génération…' },
   failed: { ru: 'Не удалось собрать файл', en: 'Could not build the file', fr: 'Échec de la génération du fichier' },
   fileSuffix: { ru: 'лист', en: 'sheet', fr: 'feuille' },
+  // меню «Скачать ▾» (ExportButton)
+  downloadPdf: { ru: 'Скачать PDF', en: 'Download PDF', fr: 'Télécharger le PDF' },
+  menuOne: { ru: 'Эта страна', en: 'This country', fr: 'Ce pays' },
+  menuPdfHint: {
+    ru: 'печать: выберите «Сохранить как PDF»',
+    en: 'print: choose “Save as PDF”',
+    fr: 'impression : choisissez « Enregistrer au format PDF »',
+  },
+  menuCountry: { ru: 'Страна на 3 языках – zip', en: 'Country in 3 languages – zip', fr: 'Pays en 3 langues – zip' },
+  menuAll: { ru: 'Всё – zip', en: 'Everything – zip', fr: 'Tout – zip' },
+  menuAllHint: {
+    ru: 'все страны · RU · ENG · FR · дашборд и слайд · ~30 мин',
+    en: 'all countries · RU · ENG · FR · dashboard and slide · ~30 min',
+    fr: 'tous les pays · RU · ENG · FR · tableau de bord et diapositive · ~30 min',
+  },
   // «Скачать страну»: эта страна в формате вкладки на RU, ENG и FR, одним zip
   downloadCountry: { ru: 'Скачать страну', en: 'Download country', fr: 'Télécharger le pays' },
   countryTitle: {

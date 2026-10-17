@@ -2683,7 +2683,7 @@ const alignColumnTotal = (node, chartId, index, chartData,
   const height = (Number(ext.getAttribute('cy')) * groupShift.sy) / EMU_PER_PX;
   // на слайде подпись шире столбца: у первого она не заходит на ось
   const x = (chartId.startsWith('p1-')
-    ? Math.max(spot.center - width / 2, spot.left + COLUMN_TOTAL_GAP)
+    ? Math.max(spot.center - width / 2, spot.left + 1)
     : spot.center - width / 2) * EMU_PER_PX;
   const y = (spot.top - height - COLUMN_TOTAL_GAP) * EMU_PER_PX;
   off.setAttribute('x', String(Math.round((x - groupShift.x) / groupShift.sx)));

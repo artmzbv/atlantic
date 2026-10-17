@@ -19,6 +19,8 @@ export const SheetProvider = ({ children }) => {
   const [code, setCode] = useState(DEFAULT_COUNTRY);
   const [page, setPage] = useState(1);
   const [isEditing, setIsEditing] = useState(false);
+  // печать в PDF: на время печати App рисует все листы в натуральную величину
+  const [printing, setPrinting] = useState(false);
   const [selectedId, setSelectedId] = useState(null);
   const [edits, setEdits] = useState(() => loadEdits(DEFAULT_COUNTRY));
   // Язык листа (utils/lang.js). Макеты дашборда и слайда на другом языке
@@ -142,6 +144,8 @@ export const SheetProvider = ({ children }) => {
     sheetLang: localSheet ? lang : 'ru',
     setLang,
     page,
+    printing,
+    setPrinting,
     isEditing,
     selectedId,
     setCountry: setCode,
@@ -153,7 +157,7 @@ export const SheetProvider = ({ children }) => {
     resetAll,
   }), [countries, country, countryName, content, sheetContent, sheetLayout, slideSource, lang,
     localSheet, setLang,
-    page, isEditing, selectedId, edits, updateText, resetElement, resetAll]);
+    page, printing, isEditing, selectedId, edits, updateText, resetElement, resetAll]);
 
   return <SheetContext.Provider value={value}>{children}</SheetContext.Provider>;
 };

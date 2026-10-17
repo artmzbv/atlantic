@@ -246,7 +246,10 @@ const webPlot = (chart, box) => {
   );
   const fontSize = chart.axis?.valFont?.sz || chart.font?.sz || 8;
   const left = Math.max(chart.plot.x * box[2], Math.ceil(GLYPH_WIDTH * fontSize * longest) + 10);
-  return { ...chart.plot, x: left / box[2] };
+  // правый край области построения остаётся шаблонным: столбцы не сдвигаются,
+  // а сужаются (SheetChart: поле справа — шаблонное, слева — под метки)
+  const x = left / box[2];
+  return { ...chart.plot, x, w: Math.max(chart.plot.x + chart.plot.w - x, 0.01) };
 };
 
 export const alignColumnTotals = (elements) => {
@@ -265,7 +268,7 @@ export const alignColumnTotals = (elements) => {
     const [, , w, h] = label.box;
     // на слайде подпись шире столбца: у первого она не заходит на ось
     const left = id.startsWith('p1-')
-      ? Math.max(spot.center - w / 2, spot.left + COLUMN_TOTAL_GAP)
+      ? Math.max(spot.center - w / 2, spot.left + 1)
       : spot.center - w / 2;
     label.box = [left, spot.top - h - COLUMN_TOTAL_GAP, w, h];
     // текст в шаблоне прижат влево, и подпись вставала не по центру столбца

@@ -1,7 +1,7 @@
 import React from 'react';
 import SheetText from '../SheetText/SheetText';
 import SheetChart from '../SheetChart/SheetChart';
-import { TREEMAP_INSETS } from '../../utils/constants/constants';
+import { FOOD_COLUMN_GAPS, TREEMAP_INSETS } from '../../utils/constants/constants';
 import './SheetElement.css';
 
 // Диспетчер: один объект листа → нужный примитив.
@@ -217,7 +217,9 @@ const SheetElement = ({ element }) => {
         <div className="sheet-el" style={style}>
           <div style={{ position: 'absolute', top: overlayTop, left: 0 }}>
             <SheetChart
-              chart={element.chart}
+              chart={FOOD_COLUMN_GAPS[element.id] === undefined ? element.chart : {
+                ...element.chart, gapWidth: FOOD_COLUMN_GAPS[element.id],
+              }}
               width={w}
               height={h - overlayTop}
               inset={TREEMAP_INSETS[element.id] || 0}

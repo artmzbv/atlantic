@@ -6,6 +6,7 @@ import {
   ALIGN_TOP_TO,
   COLUMN_TOTALS,
   COLUMN_TOTAL_GAP,
+  FOOD_COLUMN_GAPS,
   TEXT_BELOW,
   NO_WRAP_IDS,
   RESOURCE_CHART_ID,
@@ -1797,6 +1798,12 @@ const setChart = (doc, data, box, id) => {
   // блоке): копировать нечего, оставляем её как есть — правило то же
   // в fill_template.py
   if (!templateCount) return;
+
+  if (FOOD_COLUMN_GAPS[id] !== undefined) {
+    Array.from(doc.getElementsByTagNameNS(NS.c, 'barChart')).forEach((bar) => {
+      setNumericAttribute(bar, 'gapWidth', FOOD_COLUMN_GAPS[id]);
+    });
+  }
 
   // Рядов в данных больше, чем в шаблоне (третий вид перевозок у железных
   // дорог): недостающие дописываются копиями последнего со своими

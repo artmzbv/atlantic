@@ -284,6 +284,7 @@ COLUMN_TOTALS = (
     ('p2-food_country_total', 'p2-food_chart', 1),
 )
 COLUMN_TOTAL_GAP = 3.0  # px листа между вершиной столбца и подписью
+FOOD_COLUMN_GAPS = {'p1-food_chart': 70, 'p2-food_chart': 110}
 
 
 def align_column_total(node, chart_id, index, chart_data):
@@ -2877,6 +2878,16 @@ def set_chart(part, data, box=None, ident=None):
     # выгрузка падала на первой же такой стране
     if not series_nodes:
         return
+
+    if ident in FOOD_COLUMN_GAPS:
+        for bar in root.iter(f'{{{C}}}barChart'):
+            gap = bar.find(f'{{{C}}}gapWidth')
+            if gap is None:
+                gap = etree.Element(f'{{{C}}}gapWidth')
+                before = next((node for node in bar if etree.QName(node).localname
+                               in ('overlap', 'serLines', 'axId', 'extLst')), None)
+                bar.insert(list(bar).index(before) if before is not None else len(bar), gap)
+            gap.set('val', str(FOOD_COLUMN_GAPS[ident]))
 
     # Рядов в данных больше, чем в шаблоне (третий вид перевозок у железных
     # дорог): недостающие дописываются копиями последнего со своими

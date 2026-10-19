@@ -61,18 +61,20 @@ const applyText = (text, replacement) => {
   // Абзацев больше, чем в шаблоне, — дописываются стилем последнего:
   // так описание энергосектора ложится в правую колонку любым числом
   // абзацев. Правило то же в обеих выгрузках.
+  // false — абзац шаблона снимается: у комментария на слайде образец из
+  // нескольких абзацев, а текст страны — один (slideContent.js).
   const last = text.paragraphs[text.paragraphs.length - 1];
   return {
     ...text,
     paragraphs: [
-      ...text.paragraphs.map((paragraph, index) => (
-        index < paragraphs.length && paragraphs[index] !== null
+      ...text.paragraphs.map((paragraph, index) => {
+        if (paragraphs[index] === false) return null;
+        return index < paragraphs.length && paragraphs[index] !== null
           ? applyParagraph(paragraph, paragraphs[index])
-          : paragraph
-      )),
-      ...paragraphs.slice(text.paragraphs.length).map((extra) => (
-        extra !== null ? applyParagraph(last, extra) : last
-      )),
+          : paragraph;
+      }).filter(Boolean),
+      ...paragraphs.slice(text.paragraphs.length).filter((extra) => extra !== false)
+        .map((extra) => (extra !== null ? applyParagraph(last, extra) : last)),
     ],
   };
 };

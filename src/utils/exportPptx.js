@@ -34,6 +34,7 @@ import {
   labelColorOn,
   layoutTreemap,
   columnTotalPositions,
+  webPlot,
   columnTotalText,
   textLines,
   legendLayout,
@@ -578,9 +579,16 @@ const setParagraphs = (txBody, paragraphs, onHyperlink) => {
     own.push(clone);
   }
 
+  // false — абзац шаблона снимается (так же в content.js); один абзац
+  // в фигуре остаётся всегда — без него PowerPoint считает файл битым
+  const dropped = [];
   children(txBody, NS.a, 'p').forEach((paragraph, index) => {
     if (index >= paragraphs.length) return;
     let texts = paragraphs[index];
+    if (texts === false) {
+      dropped.push(paragraph);
+      return;
+    }
     // null — замены нет, абзац остаётся как в шаблоне (так же в content.js:
     // английский лист снимает так абзацы, повторяющие русский шаблон)
     if (texts === null || texts === undefined) return;
@@ -632,6 +640,9 @@ const setParagraphs = (txBody, paragraphs, onHyperlink) => {
         paragraph.removeChild(run);
       }
     });
+  });
+  dropped.forEach((paragraph) => {
+    if (children(txBody, NS.a, 'p').length > 1) paragraph.parentNode.removeChild(paragraph);
   });
 };
 
@@ -1886,7 +1897,9 @@ const setChart = (doc, data, box, id) => {
   hideSmallPieLabels(doc, data);
   showLegendEntries(doc, seriesData.length, data);
   fitLegend(doc, data, box);
-  if (id === RESOURCE_CHART_ID) setResourcePlotArea(doc, box);
+  // на слайде рамка области — из его шаблона (как в вебе): отступы
+  // RESOURCE_PLOT сняты с листа дашборда и ужимали полосы
+  if (id === RESOURCE_CHART_ID && !layoutOverride) setResourcePlotArea(doc, box);
   syncChartLayout(doc);
 };
 
@@ -2420,7 +2433,7 @@ const walk = (nodes, prefix, seen, content, onChart, onImage, onHyperlink,
     // шапка колонки мест едет влево вместе с числами. Рамка из контента
     // важнее: на слайде место блока задаёт раскладка ряда (exportSlide.js)
     if (id === RESOURCE_RANK_TITLE_ID && content.charts?.[RESOURCE_CHART_ID]
-      && !content.boxes?.[id]) {
+      && !content.boxes?.[id] && !layoutOverride) {
       pinToAxis(node, content.charts[RESOURCE_CHART_ID],
         content.boxes?.[RESOURCE_CHART_ID]);
     }
@@ -2484,6 +2497,20 @@ const walk = (nodes, prefix, seen, content, onChart, onImage, onHyperlink,
       if (imageData.crop === null) {
         const srcRect = node.getElementsByTagNameNS(NS.a, 'srcRect')[0];
         if (srcRect) srcRect.parentNode.removeChild(srcRect);
+      }
+      // своя обрезка (карта слайда заполняет рамку без искажения, см.
+      // slideContent.js): srcRect в тысячных долях процента, сразу за blip
+      if (imageData.crop && blip) {
+        let srcRect = node.getElementsByTagNameNS(NS.a, 'srcRect')[0];
+        if (!srcRect) {
+          srcRect = node.ownerDocument.createElementNS(NS.a, 'a:srcRect');
+          blip.parentNode.insertBefore(srcRect, blip.nextSibling);
+        }
+        ['l', 't', 'r', 'b'].forEach((side) => {
+          const value = Math.round((imageData.crop[side] || 0) * 100000);
+          if (value) srcRect.setAttribute(side, String(value));
+          else srcRect.removeAttribute(side);
+        });
       }
 
       // Пропорции пришедшей картинки: объект вписывается в слот шаблона —
@@ -2683,10 +2710,14 @@ const alignColumnTotal = (node, chartId, index, content,
       const own = applyContent(element, content);
       return { ...own, text: columnTotalText(own.text) };
     });
-  const position = columnTotalPositions(
-    drawn,
-    box, labels, COLUMN_TOTAL_GAP
-  )[index];
+  // На слайде — та же область построения, что рисует веб (webPlot): поле
+  // под метки оси не уже, чем им нужно, правый край шаблонный. По ней же
+  // подписи стоят в вебе, и в новом шаблоне слайда она совпадает со
+  // столбцами PowerPoint; подписи образца стоят левее столбцов.
+  const plotted = chartId.startsWith('p1-') && drawn.plot && drawn.categories
+    ? { ...drawn, plot: webPlot({ ...drawn, font: layoutElement(chartId)?.chart?.font }, box) }
+    : drawn;
+  const position = columnTotalPositions(plotted, box, labels, COLUMN_TOTAL_GAP)[index];
   if (!position) return;
 
   const spPr = child(node, NS.p, 'spPr');

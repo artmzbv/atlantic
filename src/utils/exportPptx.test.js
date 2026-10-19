@@ -1142,7 +1142,7 @@ test.each(RAILS_ALTERNATIVES)(
 
     // родной блок снят целиком: рубрика, полосы с подписями, примечание
     // о коридорах, длина сети и место (вложенная группа metrics_13)
-    ['TextBox 27', 'rail_usage_chart', 'TextBox 3598', 'rail_status_chart', 'TextBox 3626',
+    ['rail_title', 'rail_usage_chart', 'TextBox 3598', 'rail_status_chart', 'TextBox 3626',
       'TextBox 3630', 'rail_km', 'rail_km_rank']
       .forEach((name) => expect(names.has(name)).toBe(false));
     RAILS_ALTERNATIVES
@@ -1156,7 +1156,7 @@ test.each(RAILS_ALTERNATIVES)(
       expect(Math.abs(x - box[0])).toBeLessThan(1);
       expect(Math.abs(y - box[1])).toBeLessThan(1);
     });
-    const rubric = layout.sheets[1].elements.find((element) => element.id === 'p2-TextBox 27').box;
+    const rubric = layout.sheets[1].elements.find((element) => element.id === 'p2-rail_title').box;
     expect(Math.abs(country.boxes[`p2-${group}_title`][0] - rubric[0])).toBeLessThan(0.5);
     expect(Math.abs(country.boxes[`p2-${group}_title`][1] - rubric[1])).toBeLessThan(0.5);
   },

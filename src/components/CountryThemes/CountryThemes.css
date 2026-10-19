@@ -324,3 +324,53 @@
     animation: none;
   }
 }
+
+/* «Темы по умолчанию» — справа в шапке таблицы; вопрос «Вы уверены?»
+   встаёт на её место */
+.country-themes__reset {
+  flex: none;
+  margin-left: auto;
+  padding: 3px 10px;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font: inherit;
+  font-size: var(--font-size-xs);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.country-themes__reset:hover:not(:disabled),
+.country-themes__reset:focus-visible {
+  border-color: var(--color-ink);
+}
+
+.country-themes__reset:disabled {
+  opacity: .5;
+  cursor: default;
+}
+
+.country-themes__confirm {
+  flex: 1 1 auto;
+  display: inline-flex;
+  justify-content: flex-end;
+  gap: var(--gap-s);
+  align-items: baseline;
+  margin-left: auto;
+  color: var(--color-ink);
+  font-size: var(--font-size-xs);
+  animation: country-themes-in 140ms ease-out;
+}
+
+.country-themes__confirm-yes {
+  padding: 3px 10px;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--color-accent);
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}

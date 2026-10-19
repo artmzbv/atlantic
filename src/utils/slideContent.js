@@ -7,10 +7,11 @@
 // Рамки (boxes) не переносятся — геометрия слайда своя.
 
 import sheetLayout from '../data/sheet/layout.json';
+import slideLayout from '../data/slide/layout.json';
 import reference from '../data/slide/directions.json';
 import { applyContent } from './content';
 import {
-  fitScale, legendPlan, paragraphsHeight, scaleParagraphs,
+  fitScale, legendPlan, measure, paragraphsHeight, scaleParagraphs,
 } from './slideFit';
 import {
   directionLabel, itemLabel, slideLanguage, slideText,
@@ -46,6 +47,11 @@ const MANUAL = {
   'TextBox 3588': 'p1-TextBox 3588',
   // название страны на слайде — из заголовка дашборда (countryRuns)
   country: 'p1-title',
+  // короткие комментарии про еду и воду: колонки food_comment_brief и
+  // water_comment_brief, на дашборде своих фигур нет — import_gdp.py
+  // кладёт их отдельными id
+  food_comment_brief: 'p2-food_comment_brief',
+  water_comment_brief: 'p2-water_comment_brief',
 };
 
 const GENERIC = /^(TextBox|Rectangle|Прямоугольник|Скругленный прямоугольник|Группа|Group|Диаграмма|Chart|Таблица|Рисунок|Picture|Овал|Freeform|Полилиния|Прямая соединительная линия|Заголовок)\s*\d/;
@@ -67,10 +73,73 @@ const DASHBOARD_CHARTS = new Map(sheetLayout.sheets
   .filter((element) => element.chart)
   .map((element) => [element.id, element.chart]));
 
+// Группа фигуры дашборда (внешняя именованная) — по ней из тёзок на слайде
+// выбирается та, что стоит в том же блоке.
+const DASHBOARD_GROUPS = new Map(sheetLayout.sheets
+  .flatMap((sheet) => sheet.elements || [])
+  .map((element) => [element.id, (element.groupPath || [])[0]]));
+
+// Фигуры, скопированные автором из соседнего блока вместе с именем: у
+// источника образования имя pop_source, как у населения, а текст у стран
+// свой (p2-edu_source). Чья это фигура, видно по заголовку блока в той же
+// группе шаблона (sibling).
+const RENAMED = [
+  { name: 'pop_source', sibling: 'edu_title', source: 'p2-edu_source' },
+];
+
+// Фигуры, чей текст у страны — цельный комментарий (а не число под
+// подписью шаблона): абзацы образца сверх текста страны снимаются.
+const WHOLE_TEXT = new Set([
+  'food_comment', 'water_comment', 'food_comment_brief', 'water_comment_brief',
+]);
+
+// Абзацы шаблона сверх текста страны помечаются false — снимаются.
+const wholeText = (element, value) => {
+  const own = (Array.isArray(value) ? value : [value]).filter((paragraph) => paragraph !== false);
+  const extra = ((element.text || {}).paragraphs || []).length - own.length;
+  return extra > 0 ? [...own, ...Array(extra).fill(false)] : own;
+};
+
+// имя без номера тёзки: food_info#2 → food_info
+const baseOf = (name) => name.replace(/#\d+$/, '');
+const groupOf = (element) => element.outerGroup || (element.groupPath || [])[0];
+
+// тёзки на слайде текущего языка: базовое имя → фигуры
+const TWINS = new WeakMap();
+const twinsOf = (base) => {
+  const sheet = slideSheet();
+  if (!TWINS.has(sheet)) {
+    const map = new Map();
+    sheet.elements.forEach((element) => {
+      const key = baseOf(nameOf(element.id));
+      map.set(key, [...(map.get(key) || []), element]);
+    });
+    TWINS.set(sheet, map);
+  }
+  return TWINS.get(sheet).get(base) || [];
+};
+
+// Источник контента для фигуры слайда. Имя повторяется (food_info —
+// подзаголовок «Добывающего сектора» и подпись блока еды; pop_source —
+// источник у трёх блоков): контент дашборда получает тёзка из того же
+// блока, что фигура дашборда, остальные остаются с текстом шаблона. Без
+// этого подзаголовок добычи получал текст про калорийность.
 const sourceFor = (id) => {
   const name = nameOf(id);
+  const base = baseOf(name);
   if (name in MANUAL) return MANUAL[name];
-  return GENERIC.test(name) ? null : IDS.get(name);
+  if (GENERIC.test(base)) return null;
+  const twins = twinsOf(base);
+  const self = twins.find((element) => element.id === id);
+  const renamed = self && RENAMED.find((rule) => rule.name === base
+    && twinsOf(rule.sibling).some((other) => groupOf(other) && groupOf(other) === groupOf(self)));
+  if (renamed) return renamed.source;
+  const target = IDS.get(base);
+  if (!target || twins.length < 2) return name === base ? target : null;
+  const group = DASHBOARD_GROUPS.get(target);
+  const owner = twins.find((element) => group && (element.groupPath || [])[0] === group);
+  if (owner) return owner.id === id ? target : null;
+  return name === base ? target : null;
 };
 
 // Лист слайда на текущем языке (slideLang.js): у английского другой текст
@@ -193,6 +262,18 @@ const agroSlideChart = (country, element) => {
   };
 };
 
+// Обрезка холста с пропорциями aspect под рамку box без искажения (доли
+// холста, как srcRect PowerPoint); пропорции почти совпали — без обрезки.
+const coverCrop = (aspect, box) => {
+  const frame = box[2] / box[3];
+  if (!aspect || !frame || Math.abs(aspect / frame - 1) < 0.005) return null;
+  const side = aspect > frame ? (1 - frame / aspect) / 2 : (1 - aspect / frame) / 2;
+  const round = (value) => Number(value.toFixed(5));
+  return aspect > frame
+    ? { l: round(side), r: round(side), t: 0, b: 0 }
+    : { l: 0, r: 0, t: round(side), b: round(side) };
+};
+
 // Есть ли у страны данные под фигуру слайда.
 const hasData = (country, name, agro) => {
   if (name === 'agro_chart') return Boolean(agro);
@@ -313,9 +394,22 @@ export const DIRECTION_MIN = 2;
 // направлений не больше трёх — по одному на ряд графиков слева
 export const DIRECTION_MAX = 3;
 // Линии рядов (px слайда, по шаблону): над первым рядом, между рядами и
-// под последним. Слот направления не заходит за линию своего ряда.
-const COLUMN_TOP = 136;
-export const ROW_LINES = [310, 487, 664];
+// под последним. Слот направления не заходит за линию своего ряда. Берутся
+// из шаблона: горизонтальные линии во всю среднюю колонку (короткие —
+// у правой колонки, внутри блоков — не в счёт). Геометрия у слайдов на всех
+// языках одна, поэтому — по русскому макету.
+const MIDDLE_LINES = (() => {
+  const lines = slideLayout.sheets[0].elements
+    .filter((element) => element.kind === 'line' && element.box[2] > 400 && element.box[3] < 1)
+    .map((element) => element.box)
+    .sort((a, b) => a[1] - b[1]);
+  return lines.length === 4 ? lines : null;
+})();
+export const COLUMN_TOP = MIDDLE_LINES ? MIDDLE_LINES[0][1] : 98.3;
+export const ROW_LINES = MIDDLE_LINES ? MIDDLE_LINES.slice(1).map((box) => box[1]) : [288.9, 479.6, 670.2];
+// средняя колонка по горизонтали — по тем же линиям
+export const COLUMN_X = MIDDLE_LINES
+  ? [MIDDLE_LINES[0][0], MIDDLE_LINES[0][0] + MIDDLE_LINES[0][2]] : [410.2, 1004.9];
 
 const DIRECTIONS = (() => {
   const byItem = new Map();
@@ -352,10 +446,24 @@ const runStyle = (element) => {
 };
 
 // Слова направления — на языке слайда; ключ выбора остаётся русским.
+// Заголовки направлений в шаблоне набраны прописными («ДОСТУПНАЯ
+// ЭНЕРГИЯ…») — так же пишется и выбранное направление.
+const isUpper = (element) => {
+  const text = plainText((((element || {}).text || {}).paragraphs || [])
+    .map((paragraph) => paragraph.runs || []));
+  return /[A-Za-zА-Яа-яЁё]/.test(text) && text === text.toLocaleUpperCase();
+};
+
 const directionDraft = (choice, titleElement, textElement) => {
   const item = { ...itemLabel(choice), direction: directionLabel(choice.direction) };
+  const upper = isUpper(titleElement)
+    ? item.direction.toLocaleUpperCase(slideLanguage().lang) : item.direction;
+  // Короткое слово не висит в конце строки: в шаблоне «И ДОСТУП К ВОДЕ»
+  // перенесено вместе с «И» — пробел после слова в одну-две буквы
+  // неразрывный (и в вебе, и в PowerPoint).
+  const direction = upper.replace(/(^|\s)(\S{1,2}) +/gu, '$1$2\u00a0');
   return {
-    title: [[{ t: item.direction, ...runStyle(titleElement) }]],
+    title: [[{ t: direction, ...runStyle(titleElement) }]],
     // по-французски перед двоеточием неразрывный пробел
     text: textElement ? [[{
       t: item.details ?`${item.title}${slideText(': ', ': ', ' : ')}${item.details}` : item.title,
@@ -491,9 +599,121 @@ const alignRanks = (country, out) => {
   });
 };
 
+// Значения плиток длиннее образца («100%» вместо «52%», «106 %» вместо
+// «33%»): рамки шаблона рассчитаны на образец, и длинное значение
+// переносилось в PowerPoint («100 / %») или наезжало в вебе на место
+// в Африке. Значение раздвигает свою строку: рамка — по тексту (без
+// переноса, noWrap), соседи справа в той же строке (место, год, среднее)
+// сдвигаются на прирост ширины текста. Значение — крупный кегль (от 12 px)
+// и короткий образец; соседи — не дальше двух ширин рамки, дальше уже
+// другая колонка блока (и не дальше 120 px).
+const VALUE_MIN_SIZE = 12;
+const VALUE_MAX_CHARS = 10;
+// крупнее — уже заголовки (название страны), их соседи — чужие блоки
+const VALUE_MAX_SIZE = 24;
+const VALUE_REACH = 120;   // дальше соседа справа не ищем, px
+const runsWidth = (runs, size) => runs.reduce((sum, run) => sum + measure(String(run.t || ''),
+  `${run.b ? 'bold ' : ''}${run.sz || size}px ${run.font || 'Arial'}`), 0);
+
+const pushValues = (out) => {
+  const hidden = new Set(out.hidden);
+  // скрытое (нет данных) ничего не двигает и не выравнивается
+  const elements = slideSheet().elements.filter((element) => !hidden.has(element.id));
+  const boxOf = (element) => out.boxes[element.id] || element.box;
+  out.noWrap = out.noWrap || [];
+
+  // 1. Прирост ширины значений; рамка — по тексту, без переноса.
+  const grow = new Map();
+  elements.forEach((element) => {
+    const value = out.text[element.id];
+    if (value === undefined || !element.text || element.text.paragraphs.length !== 1) return;
+    const sample = element.text.paragraphs[0].runs || [];
+    const size = Math.max(0, ...sample.map((run) => run.sz || 0));
+    const sampleText = sample.map((run) => run.t || '').join('');
+    if (size < VALUE_MIN_SIZE || size > VALUE_MAX_SIZE || !sampleText.trim()
+      || sampleText.length > VALUE_MAX_CHARS) return;
+    const merged = applyContent(element, { text: { [element.id]: value } }).text.paragraphs;
+    if (merged.length !== 1) return;
+    const runs = merged[0].runs || [];
+    const text = runs.map((run) => run.t || '').join('');
+    if (!text.trim() || text.length > VALUE_MAX_CHARS) return;
+    const [left = 0, , right = 0] = element.text.pad || [];
+    const box = boxOf(element);
+    const need = left + runsWidth(runs, size) + right + 1;
+    if (need > box[2]) {
+      out.boxes[element.id] = [box[0], box[1], need, box[3]];
+      out.noWrap.push(element.id);
+    }
+    const delta = runsWidth(runs, size) - runsWidth(sample, size);
+    if (delta > 0.5) grow.set(element.id, delta);
+  });
+  if (!grow.size) return;
+
+  // Сдвиги считаются по рамкам шаблона, пока не перестанут меняться:
+  // строка — фигура толкает соседей справа (на свой сдвиг плюс свой рост:
+  // среднее по Африке, сдвинутое ростом значения, само может вырасти и
+  // сдвинуть свою подпись дальше); колонка — фигуры с тем же левым краем в
+  // соседних строках блока (места, годы, средние) встают на общий,
+  // наибольший сдвиг, и колонки шаблона остаются ровными.
+  const COLUMN_EDGE = 3;     // в шаблоне колонка подписей гуляет на 2–3 px
+  const ROW_STEP = 100;
+  const shift = new Map();
+  const raise = (id, value) => {
+    if ((shift.get(id) || 0) + 0.01 >= value) return false;
+    shift.set(id, value);
+    return true;
+  };
+  const sorted = [...elements].sort((a, b) => a.box[0] - b.box[0]);
+  // строка: фигура толкает соседей справа
+  const rowPass = () => {
+    let moved = false;
+    sorted.forEach((element) => {
+      const push = (shift.get(element.id) || 0) + (grow.get(element.id) || 0);
+      if (push <= 0) return;
+      const [x, y, w, h] = element.box;
+      sorted.forEach((other) => {
+        if (other.id === element.id) return;
+        const [ox, oy, , oh] = other.box;
+        const middle = oy + oh / 2;
+        if (middle < y || middle > y + h || ox <= x + w / 2
+          || ox > x + w + Math.min(2 * w, VALUE_REACH)) return;
+        if (raise(other.id, push)) moved = true;
+      });
+    });
+    return moved;
+  };
+  // колонка: общий сдвиг у фигур с тем же левым краем
+  const columnPass = () => {
+    let moved = false;
+    sorted.forEach((element) => {
+      const own = shift.get(element.id) || 0;
+      if (!own) return;
+      const [x, y] = element.box;
+      sorted.forEach((other) => {
+        const [ox, oy] = other.box;
+        if (other.id === element.id || Math.abs(ox - x) > COLUMN_EDGE
+          || Math.abs(oy - y) > ROW_STEP) return;
+        if (raise(other.id, own)) moved = true;
+      });
+    });
+    return moved;
+  };
+  for (let pass = 0; pass < 20; pass += 1) {
+    const byRows = rowPass();
+    const byColumns = columnPass();
+    if (!byRows && !byColumns) break;
+  }
+
+  shift.forEach((value, id) => {
+    const element = elements.find((item) => item.id === id);
+    const [x, y, w, h] = boxOf(element);
+    out.boxes[id] = [x + value, y, w, h];
+  });
+};
+
 export const slideContent = (country, directions) => {
   const out = {
-    text: {}, charts: {}, images: {}, tables: {}, boxes: {}, hidden: [],
+    text: {}, charts: {}, images: {}, tables: {}, boxes: {}, hidden: [], noWrap: [],
   };
   if (!country) return out;
 
@@ -553,24 +773,40 @@ export const slideContent = (country, directions) => {
         && (DASHBOARD_CHARTS.get(source)?.axis?.valMax === undefined || AUTO_AXIS.has(name))) {
         value = { ...value, valAuto: true };
       }
-      // Карта на слайде растянута по рамке, как картинка в шаблоне
-      // (stretch без сохранения пропорций): рамка выше, чем у дашборда,
-      // и легенда стоит вплотную к её низу. Пропорции дашборда (aspect)
-      // здесь вписали бы карту с пустой полосой над легендой.
+      // Карта на слайде заполняет рамку шаблона целиком: легенда стоит
+      // вплотную к её низу, и вписанная по пропорциям карта оставила бы
+      // пустую полосу. Растягивать нельзя — рамка уже и выше холста карты
+      // (0,71 против 0,84), карта вытянулась бы на 18%. Поэтому холст
+      // обрезается поровну по бокам (у более широкой рамки — сверху и
+      // снизу), как «Заливка» в PowerPoint; обрезку берёт и выгрузка.
+      // Карта цифровой экономики — целиком, вписанная по своим пропорциям
+      // (как на дашборде): обрезка образца в шаблоне подогнана под Гвинею
+      // и растягивала бы чужую карту.
+      if (part === 'images' && nameOf(element.id) === 'digit_map') {
+        value = { ...value, crop: null };
+      }
       if (part === 'images' && nameOf(element.id) === 'map') {
-        value = { ...value, aspect: null };
+        value = { ...value, aspect: null, crop: coverCrop(value && value.aspect, element.box) };
       }
       // Кегль — слайда: явный кегль в контенте подогнан под рамку дашборда
       // (у комментариев 12 px) и перебивал бы оформление шаблона слайда.
       // Текст страны длиннее образца — ужимаем кегль под рамку слайда.
       if (part === 'text' && name === 'country') value = countryRuns(value);
+      // Комментарий страны заменяет текст фигуры целиком: образец в шаблоне
+      // бывает в несколько абзацев (у еды — три), и лишние абзацы образца
+      // встали бы под текстом любой страны.
+      const whole = part === 'text' && WHOLE_TEXT.has(baseOf(name));
+      if (whole) value = wholeText(element, value);
       const total = name === 'food_africa_total' || name === 'food_country_total';
-      out[part][element.id] = part === 'text'
-        ? (total ? withoutSizes(value) : fitText(element, withoutSizes(value))) : value;
+      let ready = value;
+      if (part === 'text') ready = total ? withoutSizes(value) : fitText(element, withoutSizes(value));
+      // ужатый кегль приходит готовыми абзацами — пометки снова дописываются
+      out[part][element.id] = whole ? wholeText(element, ready) : ready;
     });
     if ((country.hidden || []).includes(source)) out.hidden.push(element.id);
   });
   alignRanks(country, out);
+  pushValues(out);
   return out;
 };
 

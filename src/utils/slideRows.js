@@ -22,38 +22,41 @@ import sheetLayout from '../data/sheet/layout.json';
 import catalog from '../data/slide/charts.json';
 import { sheetOf } from './content';
 import { sheetElements } from '../components/Sheet/Sheet';
-import { directionOf, slideSheet } from './slideContent';
+import {
+  COLUMN_TOP, COLUMN_X, ROW_LINES, directionOf, slideSheet,
+} from './slideContent';
 import { measure, textHeight } from './slideFit';
 import {
   chartLabel, directionLabel, sectionLabel, slideLanguage,
 } from './slideLang';
 
-// Ряды шаблона слайда: место под графики (px слайда). Ряды разделены
-// линиями (ROW_LINES в slideContent.js); место ряда кончается до линии.
-export const ROWS = [
-  { header: null, top: 143, height: 159 },
-  { header: null, top: 316, height: 163 },
-  { header: null, top: 495, height: 165 },
-];
-const AREA_LEFT = 483;
-// до тёмной колонки направлений (907) с небольшим полем
-const AREA_WIDTH = 417;
-// половины ряда — по блокам шаблона: дорогам и ж/д, культуре и воде,
-// образованию и населению
-const HALVES = [[483, 192], [668, 207]];
-
 // Блоки шаблона слайда — в слайдовом оформлении (кегли, поля, легенды
-// под слайд). Шесть стоят в рядах образца (home — родное место), три лежат
-// за правым краем и встают в ряд целиком. replaces — блок дашборда, место
-// которого блок шаблона занимает в списке графиков и в сохранённом выборе.
-// block — блок в смысле наличия данных у страны (missingBlocks).
+// под слайд). Три стоят в рядах образца во всю ширину (home — родной ряд:
+// там блок стоит ровно на своём месте), остальные лежат за правым краем
+// слайда и встают на место ряда. Состав блока:
+//   group — именованная группа образца;
+//   home  — у блока на слайде без группы: всё, что в его ряду средней
+//           колонки (линии рядов не в счёт);
+//   outer — образец в безымянной группе («Group 476» у образования):
+//           все фигуры той группы, где стоит его заголовок (anchor);
+//   names — отдельные фигуры вне группы; у повторяющегося имени берётся
+//           ближайший к блоку экземпляр (рубрика «Продовольствие и вода»
+//           есть и у агро на слайде, и у еды за краем).
+// anchor — заголовок блока: на месте ряда он встаёт в левый верхний угол,
+// как заголовки блоков в шаблоне. side — половина ряда, на которую блок
+// встаёт по умолчанию. alignWith — блок без своей рубрики (вода) стоит
+// заголовком на уровне подзаголовка соседа, под общей рубрикой.
+// replaces — блок дашборда, место которого блок шаблона занимает в списке
+// графиков и в сохранённом выборе. block — блок в смысле наличия данных
+// у страны (missingBlocks).
 export const SLIDE_ITEMS = [
   {
     key: 'slide:roads',
     title: 'Автодороги',
     width: 'half',
-    home: { row: 0, part: 0 },
+    side: 0,
     group: 'roads',
+    anchor: 'roads_title',
     block: 'roads',
     replaces: 'sheet:roads',
   },
@@ -61,8 +64,9 @@ export const SLIDE_ITEMS = [
     key: 'slide:rails',
     title: 'Железные дороги',
     width: 'half',
-    home: { row: 0, part: 1 },
+    side: 1,
     group: 'rails',
+    anchor: 'rail_title',
     block: 'rails',
     replaces: 'sheet:rails',
   },
@@ -70,10 +74,11 @@ export const SLIDE_ITEMS = [
     key: 'slide:food',
     title: 'Продовольствие',
     width: 'half',
-    home: { row: 1, part: 0 },
+    side: 0,
     group: 'food',
     // рубрика «Продовольствие и вода» стоит над блоком вне его группы
     names: ['title_food_water'],
+    anchor: 'title_food_water',
     block: 'food',
     replaces: 'sheet:food',
   },
@@ -81,8 +86,10 @@ export const SLIDE_ITEMS = [
     key: 'slide:water',
     title: 'Доступ к воде',
     width: 'half',
-    home: { row: 1, part: 1 },
+    side: 1,
     group: 'water',
+    anchor: 'water_title',
+    alignWith: { key: 'slide:food', name: 'food_title' },
     block: 'water',
     replaces: 'sheet:water',
   },
@@ -90,10 +97,9 @@ export const SLIDE_ITEMS = [
     key: 'slide:edu',
     title: 'Образование',
     width: 'half',
-    home: { row: 2, part: 0 },
-    group: 'edu',
-    // подпись среднего по Африке у госрасходов лежит вне группы
-    names: ['gov_sub_saharan_africa_caption'],
+    side: 0,
+    outer: true,
+    anchor: 'edu_title',
     block: 'edu',
     replaces: 'sheet:edu',
   },
@@ -101,8 +107,9 @@ export const SLIDE_ITEMS = [
     key: 'slide:pop',
     title: 'Население',
     width: 'half',
-    home: { row: 2, part: 1 },
+    side: 1,
     group: 'pop',
+    anchor: 'pop_title',
     block: 'pop',
     replaces: 'sheet:pop',
   },
@@ -111,39 +118,138 @@ export const SLIDE_ITEMS = [
     title: 'Цифровая экономика',
     width: 'full',
     group: 'digit',
+    anchor: 'digital_title',
     block: 'digit',
     replaces: 'sheet:digital',
-  },
-  {
-    key: 'slide:agro',
-    title: 'Сельское хозяйство',
-    width: 'full',
-    group: 'agro',
-    block: 'agro',
-    replaces: 'sheet:agro',
   },
   {
     key: 'slide:top_com',
     title: 'Добывающий сектор',
     width: 'full',
-    group: 'top_com',
+    home: { row: 0, part: 0 },
+    anchor: 'top_com_subtitle',
     block: 'top_com',
     replaces: 'sheet:top_com',
     // половинный вариант дашборда — тот же блок: на слайде один из них
     same: 'sheet:top_com',
   },
   {
+    key: 'slide:agro',
+    title: 'Сельское хозяйство',
+    width: 'full',
+    home: { row: 1, part: 0 },
+    anchor: 'title_food_water',
+    block: 'agro',
+    replaces: 'sheet:agro',
+  },
+  {
     key: 'slide:energy',
     title: 'Энергетика',
     width: 'full',
-    group: 'energy',
-    // фигуры с именами — на случай, если группа в шаблоне без имени
-    names: ['el_access', 'el_rank', 'el_firms', 'el_firms_rank', 'el_firms_year', 'el_losses',
-      'el_losses_title', 'el_losses_africa', 'el_losses_year', 'poll_fuels_hh_comment',
-      'generation_title', 'generation_chart'],
+    home: { row: 2, part: 0 },
+    anchor: 'energy_title',
     block: 'energy',
     replaces: 'sheet:energy_tiles',
   },
+];
+
+const nameOf = (id) => id.slice(id.indexOf('-') + 1);
+// имя фигуры без номера тёзки: p1-food_info#2 → food_info
+const baseName = (id) => nameOf(id).replace(/#\d+$/, '');
+
+const union = (boxes) => {
+  const x = Math.min(...boxes.map((box) => box[0]));
+  const y = Math.min(...boxes.map((box) => box[1]));
+  const right = Math.max(...boxes.map((box) => box[0] + box[2]));
+  const bottom = Math.max(...boxes.map((box) => box[1] + box[3]));
+  return [x, y, right - x, bottom - y];
+};
+
+// расстояние между рамками (0 — касаются или пересекаются)
+const gap = (a, b) => {
+  const dx = Math.max(0, a[0] - (b[0] + b[2]), b[0] - (a[0] + a[2]));
+  const dy = Math.max(0, a[1] - (b[1] + b[3]), b[1] - (a[1] + a[3]));
+  return Math.hypot(dx, dy);
+};
+
+// Ряд средней колонки между линиями (px слайда).
+const rowRegion = (index) => {
+  const top = index ? ROW_LINES[index - 1] : COLUMN_TOP;
+  return [COLUMN_X[0], top, COLUMN_X[1] - COLUMN_X[0], ROW_LINES[index] - top];
+};
+const centerIn = ([x, y, w, h], [rx, ry, rw, rh]) => x + w / 2 > rx && x + w / 2 < rx + rw
+  && y + h / 2 > ry + 1 && y + h / 2 < ry + rh - 1;
+// линии рядов во всю колонку — рамка слайда, а не часть блока
+const isRowLine = (element) => element.kind === 'line' && element.box[2] > 400;
+
+// фигуры блока шаблона слайда
+export const slideMembers = (item) => {
+  const { elements } = slideSheet();
+  const picked = new Map();
+  const add = (element) => picked.set(element.id, element);
+  if (item.group) {
+    elements.filter((element) => (element.groupPath || []).includes(item.group)).forEach(add);
+  }
+  if (item.home && !item.group) {
+    const region = rowRegion(item.home.row);
+    elements.filter((element) => !isRowLine(element) && centerIn(element.box, region)).forEach(add);
+  }
+  if (item.outer && item.anchor) {
+    const anchor = elements.find((element) => baseName(element.id) === item.anchor
+      && element.outerGroup);
+    if (anchor) {
+      elements.filter((element) => element.outerGroup === anchor.outerGroup).forEach(add);
+    }
+  }
+  (item.names || []).forEach((name) => {
+    const candidates = elements.filter((element) => baseName(element.id) === name);
+    if (!candidates.length) return;
+    const near = picked.size ? union([...picked.values()].map((element) => element.box)) : null;
+    const best = near
+      ? candidates.reduce((a, b) => (gap(b.box, near) < gap(a.box, near) ? b : a))
+      : candidates[0];
+    add(best);
+  });
+  return [...picked.keys()];
+};
+
+const SLIDE_MEMBERS = new Map(SLIDE_ITEMS.map((item) => [item.key, slideMembers(item)]));
+export const allSlideMembers = () => new Set([...SLIDE_MEMBERS.values()].flat());
+
+// Заголовок блока (anchor) среди его фигур: по нему блок встаёт на место.
+const anchorOf = (item, name = item.anchor) => {
+  const members = new Set(SLIDE_MEMBERS.get(item.key) || []);
+  return slideSheet().elements.find((element) => members.has(element.id)
+    && baseName(element.id) === name) || null;
+};
+
+// Ряды шаблона слайда: место под графики (px слайда) — от заголовка блока,
+// который стоит в этом ряду в шаблоне, до линии под рядом (ROW_LINES в
+// slideContent.js). Заголовки рядов в шаблоне стоят на разном расстоянии
+// от своей линии, поэтому верх — по заголовку.
+const ROW_TOPS = [108.8, 295.9, 484.6];
+export const ROWS = ROW_LINES.map((line, index) => {
+  const item = SLIDE_ITEMS.find((other) => other.home && other.home.row === index);
+  const anchor = item && anchorOf(item);
+  const top = anchor ? anchor.box[1] : ROW_TOPS[index];
+  return { header: null, top, height: line - top - 0.5 };
+});
+// Левый край мест — по заголовкам блоков шаблона; правый — по правому краю
+// полос и графиков на слайде (992 px), чтобы блок дашборда не подходил
+// к тёмной колонке вплотную.
+const AREA_LEFT = (() => {
+  const item = SLIDE_ITEMS.find((other) => other.home);
+  const anchor = item && anchorOf(item);
+  return anchor ? anchor.box[0] : 432.4;
+})();
+const AREA_RIGHT = 992;
+const AREA_WIDTH = AREA_RIGHT - AREA_LEFT;
+// правая половина — от заголовков правых блоков (вода, ж/д: 545,4 pt)
+const RIGHT_HALF = 727.2;
+const HALF_GAP = 12;
+const HALVES = [
+  [AREA_LEFT, RIGHT_HALF - HALF_GAP - AREA_LEFT],
+  [RIGHT_HALF, AREA_RIGHT - RIGHT_HALF],
 ];
 
 // Сохранённый выбор со старыми ключами: блоки дашборда, которые заменил
@@ -155,13 +261,11 @@ const LEGACY_KEYS = {
   'slide:agro_half': 'slide:agro',
 };
 
-const nameOf = (id) => id.slice(id.indexOf('-') + 1);
-
-// Блоки дашборда на слайде — не крупнее блоков шаблона: те сделаны из тех
-// же блоков дашборда примерно в 0,62 (подпись 9,33 → 5,92, значение 16 →
-// 9,45, заголовок 13,33 → 8,27). Иначе небольшой блок вставал крупнее
-// соседей шаблона.
-export const SHEET_SCALE = 0.62;
+// Блоки дашборда на слайде — не крупнее блоков шаблона: подписи в блоках
+// шаблона — 0,71 дашбордных (9,33 → 6,67 px; значения 16 → 13,33,
+// заголовки 13,33 → 12 ужаты меньше). Иначе небольшой блок вставал
+// с подписями крупнее, чем у соседей шаблона.
+export const SHEET_SCALE = 0.71;
 
 // Рубрики дашборда — белая плашка с серым текстом 13,33 px («Туризм»,
 // «Финансы»). На слайде они оформлены как заголовки блоков шаблона:
@@ -292,12 +396,12 @@ const defaults = (category, used, missing) => {
   return picked;
 };
 
-// Блок шаблона по умолчанию встаёт на свою родную половину: у страны
+// Блок шаблона по умолчанию встаёт на свою половину (side): у страны
 // без моря ж/д остаются справа, как в шаблоне, а не съезжают влево.
-const homeSides = (keys, index) => {
+const homeSides = (keys) => {
   const items = keys.map(chartItem);
   if (!items.length || items[0].width === 'full') return keys;
-  const homeOf = (item) => (item && item.home && item.home.row === index ? item.home.part : null);
+  const homeOf = (item) => (item && item.side !== undefined ? item.side : null);
   if (keys.length === 2) {
     return items.some((item, at) => homeOf(item) !== null && homeOf(item) !== at)
       ? [keys[1], keys[0]]
@@ -329,7 +433,7 @@ export const resolveRows = (directions, overrides, missing) => {
     const custom = customs[index];
     let keys = custom;
     if (!keys) {
-      keys = homeSides(defaults(category, used, missing), index);
+      keys = homeSides(defaults(category, used, missing));
       keys.forEach((key) => key && used.add(sameKey(key)));
     }
     return {
@@ -394,24 +498,6 @@ export const restorePart = (row, part, initial) => {
 };
 
 // ---------------------------------------------------------------- отрисовка
-
-const union = (boxes) => {
-  const x = Math.min(...boxes.map((box) => box[0]));
-  const y = Math.min(...boxes.map((box) => box[1]));
-  const right = Math.max(...boxes.map((box) => box[0] + box[2]));
-  const bottom = Math.max(...boxes.map((box) => box[1] + box[3]));
-  return [x, y, right - x, bottom - y];
-};
-
-// фигуры блока шаблона слайда
-export const slideMembers = (item) => slideSheet().elements
-  .filter((element) => (item.group && (element.groupPath || []).includes(item.group))
-    || (item.groups || []).some((group) => (element.groupPath || []).includes(group))
-    || (item.names || []).includes(nameOf(element.id)))
-  .map((element) => element.id);
-
-const SLIDE_MEMBERS = new Map(SLIDE_ITEMS.map((item) => [item.key, slideMembers(item)]));
-export const allSlideMembers = () => new Set([...SLIDE_MEMBERS.values()].flat());
 
 // Фигура, которую блок не берёт, хотя она в его группе: у энергетики
 // без текста — текст о секторе, рубрика и серая подложка (exclude), у
@@ -542,11 +628,34 @@ export const placeLayout = ({
     // в родном ряду и на родной половине блок стоит ровно на своём месте
     const home = Boolean(item.home) && item.home.row === row.index
       && (place.full || item.home.part === place.part);
-    const scale = home ? 1 : Math.min(1, place.box[2] / bbox[2], place.box[3] / bbox[3]);
+    if (home) {
+      return {
+        source: 'slide', item, ids, bbox, scale: 1, home, x: bbox[0], y: bbox[1],
+      };
+    }
+    // В чужом месте блок встаёт заголовком в левый верхний угол места,
+    // как заголовки блоков в шаблоне; рамка графика левее заголовка (поле
+    // подписей оси у агро) остаётся левее. Вода — заголовком на уровне
+    // подзаголовка еды, под общей рубрикой. Ужимается, только если не
+    // влезает от заголовка до правого края и низа места.
+    const anchor = (anchorOf(item) || {}).box || bbox;
+    let offset = 0;
+    // без еды в ряду общей рубрики над водой нет — вода встаёт в верх места
+    if (item.alignWith && (row.keys || []).includes(item.alignWith.key)) {
+      const other = chartItem(item.alignWith.key);
+      const rubric = other && anchorOf(other);
+      const level = other && anchorOf(other, item.alignWith.name);
+      if (rubric && level) offset = level.box[1] - rubric.box[1];
+    }
+    const scale = Math.min(
+      1,
+      place.box[2] / (bbox[0] + bbox[2] - anchor[0]),
+      (place.box[3] - offset) / (bbox[1] + bbox[3] - anchor[1]),
+    );
     return {
       source: 'slide', item, ids, bbox, scale, home,
-      x: home ? bbox[0] : place.box[0],
-      y: home ? bbox[1] : place.box[1],
+      x: place.box[0] - (anchor[0] - bbox[0]) * scale,
+      y: place.box[1] + offset - (anchor[1] - bbox[1]) * scale,
     };
   }
   const region = sheetRegion(item, country);

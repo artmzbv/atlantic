@@ -119,8 +119,8 @@ export const exportCountry = async ({
   return { blob, failed };
 };
 
-// «Всё»: все страны × все языки × дашборд и слайд одним zip, по папкам
-// «RU/Дашборд», «EN/Slide»… Страны и их названия — русские из справочника,
+// «Всё»: все страны × все языки × дашборд и слайд одним zip, папка на
+// страну («Лесото/Лесото_слайд.pptx», «Лесото/Lesotho_slide_EN.pptx»…). Страны и их названия — русские из справочника,
 // на каждом языке — свои (на экране список может быть уже на другом языке).
 export const everythingFileName = (lang) => `${ui(lang, 'allName')}_${LANGS.map((item) => item.toUpperCase()).join('_')}.zip`;
 
@@ -134,8 +134,9 @@ export const exportEverything = async ({ onProgress, isStopped }) => {
     const bundle = lang === 'ru' ? null : await loadLanguage(lang);
     const slide = lang === 'ru' ? null : await loadSlideLanguage(lang);
     for (const view of ['sheet', 'slide']) {
-      const folder = `${lang.toUpperCase()}/${ui(lang, view)}`;
       for (const country of list) {
+        // папка на страну (русское название): в ней дашборд и слайд на всех языках
+        const folder = country.name;
         if (isStopped()) return null;
         onProgress(done, total);
         try {
@@ -159,7 +160,7 @@ export const exportEverything = async ({ onProgress, isStopped }) => {
               await exportSheet({ ...country, ...content }, templateUrl(lang)));
           }
         } catch (error) {
-          failed.push(`${folder} ${country.name}: ${error.message}`);
+          failed.push(`${country.name} · ${lang.toUpperCase()} · ${ui(lang, view)}: ${error.message}`);
         }
         done += 1;
       }

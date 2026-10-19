@@ -77,10 +77,17 @@ const heightAt = (paragraphs, width, base, scale) => {
     };
     runs.forEach((run) => {
       const font = runFont(run, (run.sz || base.sz) * scale, base);
-      runText(run).split(/(\s+)/).forEach((piece) => {
+      // неразрывный пробел строку не рвёт (так же и браузер, и PowerPoint):
+      // им склеены короткие слова с соседними; «\n» — перенос из шаблона
+      runText(run).split(/([^\S\u00a0]+)/).forEach((piece) => {
         if (!piece) return;
-        if (/^\s+$/.test(piece)) {
+        if (/^[^\S\u00a0]+$/.test(piece)) {
           place();
+          const breaks = piece.split('\n').length - 1;
+          if (breaks) {
+            count += breaks;
+            used = 0;
+          }
           space = measure(' ', font);
         } else {
           word += measure(piece, font);
@@ -155,7 +162,8 @@ export const paragraphsHeight = (paragraphs, width, indents = [], scale = 1) => 
     const room = Math.max(width - (indents[index] || 0), 10);
     let lines = 1;
     let used = 0;
-    runs.map(runText).join('').split(/\s+/).filter(Boolean).forEach((word) => {
+    // неразрывный пробел строку не рвёт — как в heightAt
+    runs.map(runText).join('').split(/[^\S\u00a0]+/).filter(Boolean).forEach((word) => {
       const w = measure(word, font);
       const space = used ? measure(' ', font) : 0;
       if (used + space + w > room && used) {

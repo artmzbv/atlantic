@@ -17,7 +17,7 @@
 
 import JSZip from 'jszip';
 import {
-  exportSheet, fillSlidePart, withLayout, shapeIdsOf, slidePartsInOrder,
+  exportSheet, fillSlidePart, withLayout, slidePartsInOrder,
   NS, MIME, EMU_PER_PX, parse, serialize,
 } from './exportPptx';
 import {
@@ -854,6 +854,10 @@ export const exportSlide = async (country, content) => {
     hidden: new Set(base.hidden),
     tables: base.tables || {},
     blankEmpty: false,
+    // id фигур метятся при заполнении: после него снятые фигуры удалены из
+    // дерева, и пересчёт id по именам путал тёзок (food_info блока еды
+    // становился food_info «Добывающего сектора»)
+    onNode: markIds,
   };
   const placed = new Set();
   const fontScale = new Map();
@@ -933,7 +937,10 @@ export const exportSlide = async (country, content) => {
       .map((chart) => targetOf.get(chart.getAttributeNS(NS.r, 'id')))
       .filter(Boolean)
       .map((target) => resolvePart(dirOf(slidePath), target));
-    shapeIdsOf(spTree, 'p1-').forEach((id, node) => {
+    const marked = new Map(Array.from(spTree.getElementsByTagName('*'))
+      .filter((node) => node.getAttribute && node.getAttribute(ID_MARK))
+      .map((node) => [node.getAttribute(ID_MARK), node]));
+    marked.forEach((node, id) => {
       if (FULL_LEGEND_CHARTS.has(id)) chartPartsOf(node).forEach((path) => fullLegends.add(path));
       if (fontScale.has(id)) {
         const scale = fontScale.get(id);
@@ -951,6 +958,23 @@ export const exportSlide = async (country, content) => {
         Array.from(node.getElementsByTagNameNS(NS.a, 'br'))
           .forEach((br) => br.parentNode.removeChild(br));
       }
+      // значение длиннее образца — в одну строку (pushValues в slideContent.js)
+      if ((base.noWrap || []).includes(id)) {
+        Array.from(node.getElementsByTagNameNS(NS.a, 'bodyPr'))
+          .forEach((body) => body.setAttribute('wrap', 'none'));
+      }
+      // Перенос строки шаблона (Shift+Enter) между прогонами образца: текст
+      // страны встаёт в первые прогоны, лишние уходят, а перенос оставался
+      // в конце абзаца пустой строкой (подпись калорийности на слайде).
+      if (fill.text[id] !== undefined) {
+        Array.from(node.getElementsByTagNameNS(NS.a, 'p')).forEach((paragraph) => {
+          const parts = Array.from(paragraph.childNodes)
+            .filter((item) => item.nodeType === 1 && ['r', 'br', 'fld'].includes(item.localName));
+          while (parts.length && parts[parts.length - 1].localName === 'br') {
+            paragraph.removeChild(parts.pop());
+          }
+        });
+      }
       // Блок направления стоит напротив своего ряда по верху рамки
       // (directionLayout); якорь шаблона «снизу» при строке, перенесённой
       // PowerPoint иначе, чем замер, уводил бы заголовок с уровня ряда.
@@ -959,6 +983,8 @@ export const exportSlide = async (country, content) => {
           .forEach((body) => body.setAttribute('anchor', 't'));
       }
     });
+    // метки id — служебные, в файл не идут
+    marked.forEach((node) => node.removeAttribute(ID_MARK));
     zip.file(slidePath, serialize(doc));
     for (const [path, scale] of chartScales) {
       const chart = parse(await zip.file(path).async('string'));

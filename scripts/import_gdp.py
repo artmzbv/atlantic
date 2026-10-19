@@ -5723,6 +5723,11 @@ PROJECT_TABLE_ROWS = 6
 # 12 px листа = 9 pt в PowerPoint, как и стоит в шаблоне.
 FOOD_COMMENT_ID = 'p2-food_comment'
 WATER_COMMENT_ID = 'p2-water_comment'
+# короткие версии комментариев — только для слайда (фигуры
+# food_comment_brief и water_comment_brief в slide_1.pptx); на дашборде
+# таких фигур нет
+FOOD_BRIEF_ID = 'p2-food_comment_brief'
+WATER_BRIEF_ID = 'p2-water_comment_brief'
 FOOD_COMMENT_FONT = 12.0
 
 
@@ -5731,6 +5736,8 @@ def build_food_comments(record, food_box, water_box):
     for ident, column, box in (
         (FOOD_COMMENT_ID, 'food_comment', food_box),
         (WATER_COMMENT_ID, 'water_comment', water_box),
+        (FOOD_BRIEF_ID, 'food_comment_brief', food_box),
+        (WATER_BRIEF_ID, 'water_comment_brief', water_box),
     ):
         value = _project_value(record, column)
         if not value:
@@ -6105,7 +6112,8 @@ def drop_stale_ids(content):
 
     Фигуру переименовали — прежние тексты и рамки иначе остаются в файле
     страны навсегда и однажды всплывают на чужом объекте."""
-    known = layout_ids()
+    # тексты только для слайда: в макете дашборда их фигур нет
+    known = layout_ids() | {FOOD_BRIEF_ID, WATER_BRIEF_ID}
     for key in ('text', 'charts', 'boxes', 'tables', 'images'):
         section = content.get(key)
         if not isinstance(section, dict):

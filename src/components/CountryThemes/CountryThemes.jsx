@@ -7,7 +7,8 @@ import { useSheet } from '../../contexts/SheetContext';
 import { DIRECTION_MAX, directionGroups } from '../../utils/slideContent';
 import { directionLabel, slideText as t } from '../../utils/slideLang';
 import {
-  CHOICE_EVENT, clearDirections, directionsOrigin, readDirections, writeDirections,
+  CHOICE_EVENT, clearDirections, directionsOrigin, readCharts, readDirections, writeCharts,
+  writeDirections,
 } from '../../utils/slideChoice';
 import './CountryThemes.css';
 
@@ -46,6 +47,8 @@ const CountryThemes = () => {
     country, countries, setCountry, sheetLang: lang,
   } = useSheet();
   const [open, setOpen] = useState(false);
+  // «Темы по умолчанию»: вопрос «Вы уверены?» на месте кнопки
+  const [confirming, setConfirming] = useState(false);
   const [menu, setMenu] = useState(null);       // { code, name, slot, rect }
   const [undo, setUndo] = useState(null);       // { code, name, list, title }
   const [version, setVersion] = useState(0);
@@ -193,6 +196,23 @@ const CountryThemes = () => {
     setUndo(null);
   };
 
+  // Всё к исходному состоянию: темы — к предвыбору (clearDirections),
+  // графики рядов — по умолчанию (пустая правка: дев-сервер убирает
+  // страну из файла выбора). В браузере и в файле выбора.
+  const resetAll = () => {
+    changed.forEach((row) => {
+      if (row.origin === 'chosen') clearDirections(row.code);
+      if (row.charts) writeCharts(row.code, {});
+    });
+    clearTimeout(undoTimer.current);
+    setUndo(null);
+    setConfirming(false);
+  };
+
+  useEffect(() => {
+    if (!open) setConfirming(false);
+  }, [open]);
+
   // Повторный щелчок по той же ячейке закрывает список, по другой —
   // список сначала доигрывает исчезновение и открывается на новом месте.
   const openMenu = (row, slot, event) => {
@@ -268,6 +288,10 @@ const CountryThemes = () => {
   }
 
   const chosen = rows.filter((row) => row.origin === 'chosen').length;
+  // страны, где что-то меняли: темы или графики рядов
+  const changed = rows
+    .map((row) => ({ ...row, charts: Object.keys(readCharts(row.code)).length > 0 }))
+    .filter((row) => row.origin === 'chosen' || row.charts);
 
   // Галочка у страны: стоит — темы выбраны; поставить — подтвердить
   // предвыбор как есть, снять — вернуть страну к предвыбору.
@@ -303,7 +327,7 @@ const CountryThemes = () => {
           <div id="country-themes-table" className="country-themes__card" role="region" aria-label={t('Темы стран', 'Country themes')}>
             <div className="country-themes__head">
               <span className="country-themes__title">{t('Темы стран', 'Country themes')}</span>
-              {undo ? (
+              {!confirming && (undo ? (
                 <span className="country-themes__undo" role="status">
                   {`«${undo.title}» убрана у страны «${undo.name}»`}
                   <button type="button" className="country-themes__undo-button" onClick={restore}>Отменить</button>
@@ -314,6 +338,31 @@ const CountryThemes = () => {
                     `chosen for ${chosen} of ${rows.length} · pale – suggested, the tick confirms it`,
                     `choisi pour ${chosen} sur ${rows.length} · en pâle : présélection, la coche la confirme`)}
                 </span>
+              ))}
+              {confirming ? (
+                <span className="country-themes__confirm" role="alert">
+                  {t(`Вы уверены? Темы и графики по умолчанию вернутся у ${changed.length} ${changed.length % 10 === 1 && changed.length % 100 !== 11 ? 'страны' : 'стран'}`,
+                    `Are you sure? Default themes and charts will return for ${changed.length} ${changed.length === 1 ? 'country' : 'countries'}`,
+                    `Vous êtes sûr ? Les thèmes et graphiques par défaut reviendront pour ${changed.length} pays`)}
+                  <button type="button" className="country-themes__confirm-yes" onClick={resetAll}>
+                    {t('Да, вернуть', 'Yes, restore', 'Oui, rétablir')}
+                  </button>
+                  <button type="button" className="country-themes__undo-button" onClick={() => setConfirming(false)}>
+                    {t('Отмена', 'Cancel', 'Annuler')}
+                  </button>
+                </span>
+              ) : (
+                <button
+                  type="button"
+                  className="country-themes__reset"
+                  disabled={!changed.length}
+                  title={t('Вернуть темы и графики по умолчанию для всех стран',
+                    'Restore default themes and charts for all countries',
+                    'Rétablir les thèmes et graphiques par défaut pour tous les pays')}
+                  onClick={() => setConfirming(true)}
+                >
+                  {t('Всё по умолчанию', 'Reset to defaults', 'Tout par défaut')}
+                </button>
               )}
             </div>
             <div

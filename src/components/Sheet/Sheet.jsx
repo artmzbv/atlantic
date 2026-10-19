@@ -5,7 +5,7 @@ import {
   applyContent, blankElement, hasContentFor, sheetOf,
 } from '../../utils/content';
 import {
-  GLYPH_WIDTH, columnTotalPositions, columnTotalText, makeFormatter, niceScale, rankColumnRight, textLines,
+  columnTotalPositions, columnTotalText, rankColumnRight, textLines, webPlot,
 } from '../../utils/sheetChart';
 import {
   RESOURCE_CHART_ID,
@@ -230,28 +230,6 @@ const centerPieLabels = (elements) => {
 // Итоги над столбцами калорийности: в шаблоне они стоят на высоте столбцов
 // Мадагаскара, поэтому у страны с другим рационом цифра оказывалась внутри
 // столбца. Считаем вершину столбца по шкале — той же, что рисует график.
-// Область построения, как её рисует веб (SheetChart): под метки оси полоса
-// не уже, чем им нужно, — у маленького графика слайда шире шаблонной, и
-// столбцы на экране правее, чем в PowerPoint. Подписи над столбцами слайда
-// считаются по видимой области.
-const webPlot = (chart, box) => {
-  const totals = chart.categories.map((_, position) => chart.series.reduce((sum, series) => {
-    const value = series.values?.[position];
-    return sum + (typeof value === 'number' ? value : 0);
-  }, 0));
-  const scale = niceScale(totals, chart.axis || {});
-  const format = makeFormatter(chart.valNumFmt || chart.axis?.valFormat);
-  const longest = (scale?.ticks || []).reduce(
-    (max, tick) => Math.max(max, String(format(tick) ?? '').length), 0
-  );
-  const fontSize = chart.axis?.valFont?.sz || chart.font?.sz || 8;
-  const left = Math.max(chart.plot.x * box[2], Math.ceil(GLYPH_WIDTH * fontSize * longest) + 10);
-  // правый край области построения остаётся шаблонным: столбцы не сдвигаются,
-  // а сужаются (SheetChart: поле справа — шаблонное, слева — под метки)
-  const x = left / box[2];
-  return { ...chart.plot, x, w: Math.max(chart.plot.x + chart.plot.w - x, 0.01) };
-};
-
 export const alignColumnTotals = (elements) => {
   const byId = new Map(elements.map((element) => [element.id, element]));
 

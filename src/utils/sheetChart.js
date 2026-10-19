@@ -267,10 +267,35 @@ export const columnTotalText = (text) => {
   };
 };
 
+// Область построения, как её рисует веб (SheetChart): под метки оси полоса
+// не уже, чем им нужно, — у маленького графика слайда шире шаблонной, и
+// столбцы на экране правее, чем в PowerPoint. Подписи над столбцами слайда
+// считаются по видимой области.
+export const webPlot = (chart, box) => {
+  const totals = chart.categories.map((_, position) => chart.series.reduce((sum, series) => {
+    const value = series.values?.[position];
+    return sum + (typeof value === 'number' ? value : 0);
+  }, 0));
+  const scale = niceScale(totals, chart.axis || {});
+  const format = makeFormatter(chart.valNumFmt || chart.axis?.valFormat);
+  const longest = (scale?.ticks || []).reduce(
+    (max, tick) => Math.max(max, String(format(tick) ?? '').length), 0
+  );
+  const fontSize = chart.axis?.valFont?.sz || chart.font?.sz || 8;
+  const left = Math.max(chart.plot.x * box[2], Math.ceil(GLYPH_WIDTH * fontSize * longest) + 10);
+  // правый край области построения остаётся шаблонным: столбцы не сдвигаются,
+  // а сужаются (SheetChart: поле справа — шаблонное, слева — под метки)
+  const x = left / box[2];
+  return { ...chart.plot, x, w: Math.max(chart.plot.x + chart.plot.w - x, 0.01) };
+};
+
 // Итоги над столбцами: рамка по реальному тексту без внутренних полей.
 // Проверяем уже размещённые прямоугольники, включая сдвиг от оси,
 // а не только центры столбцов и слишком низкие рамки из шаблона.
-export const columnTotalPositions = (chart, box, labels, gap = 3) => {
+// centers — центры подписей по горизонтали, если они известны точнее
+// расчёта (в PPTX слайда — из шаблона: там подписи стоят над столбцами так,
+// как их рисует PowerPoint).
+export const columnTotalPositions = (chart, box, labels, gap = 3, centers = []) => {
   const placed = [];
   return labels.map((label, index) => {
     const spot = columnTop(chart, index, box);
@@ -282,7 +307,8 @@ export const columnTotalPositions = (chart, box, labels, gap = 3) => {
     const height = 2 + paragraphs.reduce((sum, paragraph) => (
       sum + Math.max(...(paragraph.runs || []).map((run) => (run.sz || 12) * 1.2), 1)
     ), 0);
-    const left = Math.max(spot.center - width / 2, spot.left + 2);
+    const center = Number.isFinite(centers[index]) ? centers[index] : spot.center;
+    const left = Math.max(center - width / 2, spot.left + 2);
     let top = spot.top - height - gap;
     for (let attempt = 0; attempt < placed.length; attempt += 1) {
       const currentTop = top;

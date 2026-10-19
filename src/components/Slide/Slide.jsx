@@ -96,10 +96,15 @@ const Slide = ({
   const elements = useMemo(() => {
     const content = slideContent(country, directions);
     const hidden = new Set(content.hidden);
+    // значение длиннее образца — в одну строку по своей рамке (pushValues)
+    const noWrap = new Set(content.noWrap || []);
     // подписи «… ккал» — над вершинами своих столбцов, как на листе
     return alignColumnTotals((slideSheet().elements || [])
       .filter((element) => !hidden.has(element.id))
-      .map((element) => ({ ...slideChart(applyContent(element, content)) })))
+      .map((element) => ({ ...slideChart(applyContent(element, content)) }))
+      .map((element) => (noWrap.has(element.id) && element.text
+        ? { ...element, text: { ...element.text, wrap: false } }
+        : element)))
       // Рамка направления уже обнимает свой текст. Якорь шаблона «снизу»
       // при лишней строке (браузер перенёс иначе, чем замер) поднял бы
       // текст на блок выше; от верха рамки строка уходит в зазор под ней.

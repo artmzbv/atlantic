@@ -2400,8 +2400,8 @@
      "structural": true
     },
     {
-     "id": "p1-TextBox 3457",
-     "name": "TextBox 3457",
+     "id": "p1-energy_title",
+     "name": "energy_title",
      "nameIndex": 1,
      "groupPath": [
       "energy"
@@ -2461,8 +2461,8 @@
      "box": [
       433.3,
       1472.45,
-      96.8,
-      21.0
+      116.28,
+      19.39
      ],
      "kind": "text",
      "geom": "rect",
@@ -2472,7 +2472,17 @@
         "align": "left",
         "runs": [
          {
-          "t": "Source : Ember",
+          "t": "Source : Ember, 2024",
+          "sz": 8.0,
+          "b": false,
+          "i": true,
+          "u": false,
+          "color": "#595959",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "",
           "sz": 8.0,
           "b": false,
           "i": true,
@@ -21954,8 +21964,8 @@
      "structural": true
     },
     {
-     "id": "p2-TextBox 62",
-     "name": "TextBox 62",
+     "id": "p2-digit_source",
+     "name": "digit_source",
      "nameIndex": 1,
      "box": [
       500.14,
@@ -26633,8 +26643,8 @@
      "structural": true
     },
     {
-     "id": "p2-TextBox 27",
-     "name": "TextBox 27",
+     "id": "p2-rail_title",
+     "name": "rail_title",
      "nameIndex": 1,
      "groupPath": [
       "rails"
@@ -27288,6 +27298,10 @@
      "id": "p2-roads_chart",
      "name": "roads_chart",
      "nameIndex": 1,
+     "groupPath": [
+      "roads"
+     ],
+     "group": "roads",
      "box": [
       475.04,
       106.7,
@@ -27442,6 +27456,10 @@
      "id": "p2-Прямая соединительная линия 111",
      "name": "Прямая соединительная линия 111",
      "nameIndex": 1,
+     "groupPath": [
+      "roads"
+     ],
+     "group": "roads",
      "box": [
       735.79,
       141.93,
@@ -27462,6 +27480,10 @@
      "id": "p2-Прямая соединительная линия 112",
      "name": "Прямая соединительная линия 112",
      "nameIndex": 1,
+     "groupPath": [
+      "roads"
+     ],
+     "group": "roads",
      "box": [
       735.79,
       150.72,
@@ -27482,6 +27504,10 @@
      "id": "p2-Прямая соединительная линия 114",
      "name": "Прямая соединительная линия 114",
      "nameIndex": 1,
+     "groupPath": [
+      "roads"
+     ],
+     "group": "roads",
      "box": [
       735.79,
       179.81,
@@ -27502,6 +27528,10 @@
      "id": "p2-Прямая соединительная линия 115",
      "name": "Прямая соединительная линия 115",
      "nameIndex": 1,
+     "groupPath": [
+      "roads"
+     ],
+     "group": "roads",
      "box": [
       735.79,
       237.27,
@@ -27522,6 +27552,10 @@
      "id": "p2-Прямая соединительная линия 118",
      "name": "Прямая соединительная линия 118",
      "nameIndex": 1,
+     "groupPath": [
+      "roads"
+     ],
+     "group": "roads",
      "box": [
       735.79,
       208.61,
@@ -27542,6 +27576,10 @@
      "id": "p2-roads_note",
      "name": "roads_note",
      "nameIndex": 1,
+     "groupPath": [
+      "roads"
+     ],
+     "group": "roads",
      "box": [
       471.07,
       272.63,
@@ -27588,6 +27626,10 @@
      "id": "p2-roads_km_1",
      "name": "roads_km_1",
      "nameIndex": 1,
+     "groupPath": [
+      "roads"
+     ],
+     "group": "roads",
      "box": [
       740.55,
       140.39,
@@ -27633,6 +27675,10 @@
      "id": "p2-roads_km_2",
      "name": "roads_km_2",
      "nameIndex": 1,
+     "groupPath": [
+      "roads"
+     ],
+     "group": "roads",
      "box": [
       740.55,
       168.96,
@@ -27678,6 +27724,10 @@
      "id": "p2-roads_km_3",
      "name": "roads_km_3",
      "nameIndex": 1,
+     "groupPath": [
+      "roads"
+     ],
+     "group": "roads",
      "box": [
       740.55,
       197.96,
@@ -27723,6 +27773,10 @@
      "id": "p2-roads_km_4",
      "name": "roads_km_4",
      "nameIndex": 1,
+     "groupPath": [
+      "roads"
+     ],
+     "group": "roads",
      "box": [
       740.55,
       226.55,
@@ -27768,6 +27822,10 @@
      "id": "p2-TextBox 3591",
      "name": "TextBox 3591",
      "nameIndex": 1,
+     "groupPath": [
+      "roads"
+     ],
+     "group": "roads",
      "box": [
       721.16,
       108.87,
@@ -27834,6 +27892,10 @@
      "id": "p2-roads_title",
      "name": "roads_title",
      "nameIndex": 1,
+     "groupPath": [
+      "roads"
+     ],
+     "group": "roads",
      "box": [
       471.07,
       86.18,
@@ -27966,10 +28028,6 @@
      "id": "p2-infra_map",
      "name": "infra_map",
      "nameIndex": 1,
-     "groupPath": [
-      "map"
-     ],
-     "group": "map",
      "box": [
       53.19,
       97.46,
@@ -27997,9 +28055,10 @@
      "name": "Прямая соединительная линия 3632",
      "nameIndex": 1,
      "groupPath": [
-      "map"
+      "infra_legend_rails_exist",
+      "infra_legend_rails_exist_icon"
      ],
-     "group": "map",
+     "group": "infra_legend_rails_exist_icon",
      "box": [
       53.5,
       535.16,
@@ -28021,9 +28080,10 @@
      "name": "Прямая соединительная линия 3633",
      "nameIndex": 1,
      "groupPath": [
-      "map"
+      "infra_legend_rails_exist",
+      "infra_legend_rails_exist_icon"
      ],
-     "group": "map",
+     "group": "infra_legend_rails_exist_icon",
      "box": [
       53.5,
       538.16,
@@ -28041,13 +28101,13 @@
      "structural": true
     },
     {
-     "id": "p2-TextBox 3638",
-     "name": "TextBox 3638",
+     "id": "p2-infra_legend_rails_exist_text",
+     "name": "infra_legend_rails_exist_text",
      "nameIndex": 1,
      "groupPath": [
-      "map"
+      "infra_legend_rails_exist"
      ],
-     "group": "map",
+     "group": "infra_legend_rails_exist",
      "box": [
       56.63,
       524.84,
@@ -28095,9 +28155,10 @@
      "name": "Прямая соединительная линия 3644",
      "nameIndex": 1,
      "groupPath": [
-      "map"
+      "infra_legend_rails_prop_icon",
+      "infra_legend_rails_prop"
      ],
-     "group": "map",
+     "group": "infra_legend_rails_prop",
      "box": [
       53.5,
       549.32,
@@ -28119,9 +28180,10 @@
      "name": "Прямая соединительная линия 3646",
      "nameIndex": 1,
      "groupPath": [
-      "map"
+      "infra_legend_rails_prop_icon",
+      "infra_legend_rails_prop"
      ],
-     "group": "map",
+     "group": "infra_legend_rails_prop",
      "box": [
       53.5,
       552.32,
@@ -28139,13 +28201,13 @@
      "structural": true
     },
     {
-     "id": "p2-TextBox 64",
-     "name": "TextBox 64",
+     "id": "p2-infra_legend_rails_prop_text",
+     "name": "infra_legend_rails_prop_text",
      "nameIndex": 1,
      "groupPath": [
-      "map"
+      "infra_legend_rails_prop_icon"
      ],
-     "group": "map",
+     "group": "infra_legend_rails_prop_icon",
      "box": [
       56.63,
       539.84,
@@ -28160,7 +28222,7 @@
         "align": "left",
         "runs": [
          {
-          "t": "voie ferrée prévue",
+          "t": "projets ferroviaires",
           "sz": 9.33,
           "b": false,
           "i": false,
@@ -28189,16 +28251,16 @@
      "structural": true
     },
     {
-     "id": "p2-Прямая соединительная линия 66",
-     "name": "Прямая соединительная линия 66",
+     "id": "p2-infra_legend_auto_icon",
+     "name": "infra_legend_auto_icon",
      "nameIndex": 1,
      "groupPath": [
-      "map"
+      "infra_legend_auto"
      ],
-     "group": "map",
+     "group": "infra_legend_auto",
      "box": [
-      198.41,
-      535.21,
+      194.3,
+      550.21,
       8.74,
       0.0
      ],
@@ -28213,16 +28275,16 @@
      "structural": true
     },
     {
-     "id": "p2-TextBox 71",
-     "name": "TextBox 71",
+     "id": "p2-infra_legend_auto_text",
+     "name": "infra_legend_auto_text",
      "nameIndex": 1,
      "groupPath": [
-      "map"
+      "infra_legend_auto"
      ],
-     "group": "map",
+     "group": "infra_legend_auto",
      "box": [
-      204.56,
-      524.84,
+      200.45,
+      539.84,
       110.09,
       21.0
      ],
@@ -28263,16 +28325,16 @@
      "structural": true
     },
     {
-     "id": "p2-Овал 72",
-     "name": "Овал 72",
+     "id": "p2-infra_legend_capital_icon",
+     "name": "infra_legend_capital_icon",
      "nameIndex": 1,
      "groupPath": [
-      "map"
+      "infra_legend_capital"
      ],
-     "group": "map",
+     "group": "infra_legend_capital",
      "box": [
-      198.41,
-      547.66,
+      194.3,
+      531.87,
       7.56,
       7.56
      ],
@@ -28287,16 +28349,16 @@
      "structural": true
     },
     {
-     "id": "p2-TextBox 73",
-     "name": "TextBox 73",
+     "id": "p2-infra_legend_capital_text",
+     "name": "infra_legend_capital_text",
      "nameIndex": 1,
      "groupPath": [
-      "map"
+      "infra_legend_capital"
      ],
-     "group": "map",
+     "group": "infra_legend_capital",
      "box": [
-      204.56,
-      540.62,
+      200.45,
+      524.84,
       108.4,
       21.0
      ],
@@ -28333,194 +28395,6 @@
        4.8
       ],
       "wrap": false
-     },
-     "structural": true
-    },
-    {
-     "id": "p2-Овал 76",
-     "name": "Овал 76",
-     "nameIndex": 1,
-     "groupPath": [
-      "map"
-     ],
-     "group": "map",
-     "box": [
-      356.58,
-      530.87,
-      11.06,
-      11.06
-     ],
-     "fill": "#FFFFFF",
-     "line": {
-      "color": "#000000",
-      "w": 0.33,
-      "dash": null
-     },
-     "kind": "shape",
-     "geom": "ellipse",
-     "structural": true
-    },
-    {
-     "id": "p2-Рисунок 74",
-     "name": "Рисунок 74",
-     "nameIndex": 1,
-     "groupPath": [
-      "map"
-     ],
-     "group": "map",
-     "box": [
-      357.7,
-      532.47,
-      8.55,
-      8.55
-     ],
-     "kind": "image",
-     "image": {
-      "src": "image15.png"
-     },
-     "structural": true
-    },
-    {
-     "id": "p2-TextBox 75",
-     "name": "TextBox 75",
-     "nameIndex": 1,
-     "groupPath": [
-      "map"
-     ],
-     "group": "map",
-     "box": [
-      362.33,
-      525.31,
-      145.08,
-      21.0
-     ],
-     "kind": "text",
-     "geom": "rect",
-     "text": {
-      "paragraphs": [
-       {
-        "align": "left",
-        "runs": [
-         {
-          "t": "grands aéroports",
-          "sz": 9.33,
-          "b": false,
-          "i": false,
-          "u": false,
-          "color": "#000000",
-          "font": "Arial",
-          "spc": null
-         }
-        ],
-        "lineSpacing": null,
-        "spaceBefore": 0,
-        "spaceAfter": 0,
-        "bullet": null,
-        "marginLeft": 0
-       }
-      ],
-      "anchor": "flex-start",
-      "pad": [
-       9.6,
-       4.8,
-       9.6,
-       4.8
-      ],
-      "wrap": true
-     },
-     "structural": true
-    },
-    {
-     "id": "p2-Овал 78",
-     "name": "Овал 78",
-     "nameIndex": 1,
-     "groupPath": [
-      "map"
-     ],
-     "group": "map",
-     "box": [
-      356.16,
-      546.4,
-      11.06,
-      11.06
-     ],
-     "fill": "#FFFFFF",
-     "line": {
-      "color": "#000000",
-      "w": 0.33,
-      "dash": null
-     },
-     "kind": "shape",
-     "geom": "ellipse",
-     "structural": true
-    },
-    {
-     "id": "p2-Рисунок 77",
-     "name": "Рисунок 77",
-     "nameIndex": 1,
-     "groupPath": [
-      "map"
-     ],
-     "group": "map",
-     "box": [
-      357.7,
-      547.85,
-      8.06,
-      8.57
-     ],
-     "kind": "image",
-     "image": {
-      "src": "image18.png"
-     },
-     "structural": true
-    },
-    {
-     "id": "p2-TextBox 79",
-     "name": "TextBox 79",
-     "nameIndex": 1,
-     "groupPath": [
-      "map"
-     ],
-     "group": "map",
-     "box": [
-      362.33,
-      541.49,
-      145.08,
-      21.0
-     ],
-     "kind": "text",
-     "geom": "rect",
-     "text": {
-      "paragraphs": [
-       {
-        "align": "left",
-        "runs": [
-         {
-          "t": "grands ports",
-          "sz": 9.33,
-          "b": false,
-          "i": false,
-          "u": false,
-          "color": "#000000",
-          "font": "Arial",
-          "spc": null
-         }
-        ],
-        "lineSpacing": null,
-        "spaceBefore": 0,
-        "spaceAfter": 0,
-        "bullet": null,
-        "marginLeft": 0
-       }
-      ],
-      "anchor": "flex-start",
-      "pad": [
-       9.6,
-       4.8,
-       9.6,
-       4.8
-      ],
-      "wrap": true
      },
      "structural": true
     },
@@ -28867,7 +28741,7 @@
      ],
      "kind": "image",
      "image": {
-      "svg": "image19.svg"
+      "svg": "image18.svg"
      },
      "structural": true
     },
@@ -28966,7 +28840,7 @@
      ],
      "kind": "image",
      "image": {
-      "svg": "image19.svg"
+      "svg": "image18.svg"
      },
      "structural": true
     },
@@ -29046,7 +28920,7 @@
      ],
      "kind": "image",
      "image": {
-      "svg": "image19.svg"
+      "svg": "image18.svg"
      },
      "structural": true
     },
@@ -32545,7 +32419,7 @@
      ],
      "kind": "image",
      "image": {
-      "src": "image20.png"
+      "src": "image19.png"
      }
     },
     {
@@ -41891,6 +41765,188 @@
       ],
       "wrap": true
      }
+    },
+    {
+     "id": "p2-infra_legend_avia_text",
+     "name": "infra_legend_avia_text",
+     "nameIndex": 1,
+     "groupPath": [
+      "infra_legend_avia"
+     ],
+     "group": "infra_legend_avia",
+     "box": [
+      358.2,
+      524.84,
+      107.03,
+      21.0
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "grands aéroports",
+          "sz": 9.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     },
+     "structural": true
+    },
+    {
+     "id": "p2-infra_legend_avia_rect",
+     "name": "infra_legend_avia_rect",
+     "nameIndex": 1,
+     "groupPath": [
+      "infra_legend_avia",
+      "infra_legend_avia_icon"
+     ],
+     "group": "infra_legend_avia_icon",
+     "box": [
+      351.19,
+      529.11,
+      11.17,
+      11.17
+     ],
+     "fill": "#112C3FCC",
+     "kind": "shape",
+     "geom": "rect",
+     "structural": true
+    },
+    {
+     "id": "p2-Graphic 3802",
+     "name": "Graphic 3802",
+     "nameIndex": 1,
+     "groupPath": [
+      "infra_legend_avia",
+      "infra_legend_avia_icon"
+     ],
+     "group": "infra_legend_avia_icon",
+     "box": [
+      353.0,
+      530.91,
+      7.56,
+      7.56
+     ],
+     "kind": "image",
+     "image": {
+      "svg": "image20.svg"
+     },
+     "structural": true
+    },
+    {
+     "id": "p2-infra_legend_ports_text",
+     "name": "infra_legend_ports_text",
+     "nameIndex": 1,
+     "groupPath": [
+      "infra_legend_ports"
+     ],
+     "group": "infra_legend_ports",
+     "box": [
+      358.2,
+      539.84,
+      101.21,
+      21.0
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "grands ports",
+          "sz": 9.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     },
+     "structural": true
+    },
+    {
+     "id": "p2-Rectangle 3809",
+     "name": "Rectangle 3809",
+     "nameIndex": 1,
+     "groupPath": [
+      "infra_legend_ports",
+      "infra_legend_ports_icon"
+     ],
+     "group": "infra_legend_ports_icon",
+     "box": [
+      351.19,
+      544.11,
+      11.17,
+      11.17
+     ],
+     "fill": "#2E6EA0CC",
+     "kind": "shape",
+     "geom": "rect",
+     "structural": true
+    },
+    {
+     "id": "p2-Graphic 3810",
+     "name": "Graphic 3810",
+     "nameIndex": 1,
+     "groupPath": [
+      "infra_legend_ports",
+      "infra_legend_ports_icon"
+     ],
+     "group": "infra_legend_ports_icon",
+     "box": [
+      352.34,
+      545.25,
+      8.88,
+      8.88
+     ],
+     "kind": "image",
+     "image": {
+      "svg": "image21.svg"
+     },
+     "structural": true
     }
    ],
    "groupParents": {
@@ -41908,7 +41964,11 @@
     "metrics_24": "edu",
     "metrics_15": "tourism",
     "metrics_14": "tourism",
-    "metrics_13": "rails"
+    "metrics_13": "rails",
+    "infra_legend_rails_exist_icon": "infra_legend_rails_exist",
+    "infra_legend_rails_prop": "infra_legend_rails_prop_icon",
+    "infra_legend_avia_icon": "infra_legend_avia",
+    "infra_legend_ports_icon": "infra_legend_ports"
    }
   },
   {
@@ -95336,8 +95396,8 @@
      "box": [
       436.52,
       1213.6,
-      96.8,
-      21.0
+      141.49,
+      19.39
      ],
      "kind": "text",
      "geom": "rect",
@@ -95365,6 +95425,46 @@
           "color": "#595959",
           "font": "Arial",
           "spc": 0.0
+         },
+         {
+          "t": ", 2024",
+          "sz": 8.0,
+          "b": false,
+          "i": true,
+          "u": false,
+          "color": "#595959",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "",
+          "sz": 8.0,
+          "b": false,
+          "i": true,
+          "u": false,
+          "color": "#595959",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "",
+          "sz": 8.0,
+          "b": false,
+          "i": true,
+          "u": false,
+          "color": "#595959",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "",
+          "sz": 8.0,
+          "b": false,
+          "i": true,
+          "u": false,
+          "color": "#595959",
+          "font": "Arial",
+          "spc": null
          }
         ],
         "lineSpacing": 1.0,

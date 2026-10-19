@@ -71,6 +71,10 @@ FRAME_IDS = {
     'p2-TextBox 61',
     # источник под картой блока «Логистика и инфраструктура», 165 знаков
     'p2-map_source',
+    # источник генерации «Источник: Ember, 2024 г.» в блоке «Энергетика»:
+    # с годом в подписи есть цифры, и по общему правилу она считалась бы
+    # данными страны и пустела у всех, кроме Мадагаскара
+    'p1-TextBox 3647',
     # подпись оси бублика в блоке «Туризм», 42 знака
     'p2-tourism_info',
     # примечание под стеком «Автодороги», 122 знака
@@ -93,10 +97,11 @@ FRAME_IDS = {
     'p2-Прямая соединительная линия 3633',
     'p2-Прямая соединительная линия 3644',
     'p2-Прямая соединительная линия 3646',
-    'p2-Прямая соединительная линия 66',
-    'p2-Овал 72',
-    'p2-Овал 76',
-    'p2-Овал 78',
+    # (с 2026-10-19 элементы легенды названы автором infra_legend_*)
+    'p2-infra_legend_auto_icon',
+    'p2-infra_legend_capital_icon',
+    'p2-infra_legend_avia_rect',
+    'p2-Rectangle 3809',
     # заголовки плиток «Цифровой экономики» («Моб. подключения 3G+…»,
     # «Активные пользователи соц. сетей…») — одни на все страны
     'p2-TextBox 97',
@@ -381,6 +386,11 @@ def run_style(r, p, tx_body, theme_colors, theme_fonts, font_scale):
     }
 
 
+# Переносы строки внутри абзаца — только у шаблона слайда (main): у листа
+# дашборда их до сих пор не было, и его вёрстка подогнана без них.
+KEEP_BREAKS = False
+
+
 def text_of(tx_body, theme_colors, theme_fonts):
     if tx_body is None:
         return None
@@ -400,12 +410,18 @@ def text_of(tx_body, theme_colors, theme_fonts):
         # с внешним источником (TxLink на ячейку Excel), но внутри у него
         # те же rPr и a:t: так набраны места «73-е» в блоке ресурсов.
         # Обходим детей по порядку, чтобы прогоны и поля не перемешались.
-        runs = [
-            run_style(r, p, tx_body, theme_colors, theme_fonts, font_scale)
-            for r in p
-            if r.tag in (f'{{{A}}}r', f'{{{A}}}fld')
-            and r.find(f'{{{A}}}t') is not None
-        ]
+        runs = []
+        for r in p:
+            if (r.tag in (f'{{{A}}}r', f'{{{A}}}fld')
+                    and r.find(f'{{{A}}}t') is not None):
+                runs.append(run_style(r, p, tx_body, theme_colors, theme_fonts, font_scale))
+            elif r.tag == f'{{{A}}}br' and KEEP_BREAKS and runs:
+                # Перенос строки внутри абзаца (Shift+Enter): в шаблоне
+                # слайда им разбиты заголовки («ПЕРСПЕКТИВНЫЕ НАПРАВЛЕНИЯ /
+                # ДЛЯ СОТРУДНИЧЕСТВА»). Веб рисует текст с pre-wrap, поэтому
+                # перенос — «\n» в конце прогона перед ним; число прогонов
+                # то же, контент страны адресует их по номеру.
+                runs[-1] = dict(runs[-1], t=runs[-1]['t'] + '\n')
         ppr = p.find(f'{{{A}}}pPr')
         align = ppr.get('algn') if ppr is not None else None
         line_spacing = None
@@ -1218,7 +1234,7 @@ def _named(name):
             and not AUTO_NAME.match(name))
 
 
-def walk(nodes, slide, ctx, tf=None, prefix='', group=None, path=(), junk=False):
+def walk(nodes, slide, ctx, tf=None, prefix='', group=None, path=(), junk=False, outer=None):
     """Обход дерева фигур прямо по XML: сохраняет порядок отрисовки
     и видит mc:AlternateContent, который python-pptx пропускает."""
     out = []
@@ -1229,7 +1245,7 @@ def walk(nodes, slide, ctx, tf=None, prefix='', group=None, path=(), junk=False)
             # современные объекты (treemap) лежат в mc:Choice
             choice = node.find(f'{{{MC}}}Choice')
             if choice is not None:
-                out += walk(list(choice), slide, ctx, tf, prefix, group, path, junk)
+                out += walk(list(choice), slide, ctx, tf, prefix, group, path, junk, outer)
             continue
 
         if tag == 'grpSp':
@@ -1251,7 +1267,8 @@ def walk(nodes, slide, ctx, tf=None, prefix='', group=None, path=(), junk=False)
             out += walk(children, slide, ctx, combined, prefix,
                         group_name if named else group,
                         path + (group_name,) if named else path,
-                        junk or (group_name or '').strip().lower() in JUNK_NAMES)
+                        junk or (group_name or '').strip().lower() in JUNK_NAMES,
+                        outer or group_name or '')
             continue
 
         if tag not in ('sp', 'pic', 'cxnSp', 'graphicFrame'):
@@ -1275,7 +1292,11 @@ def walk(nodes, slide, ctx, tf=None, prefix='', group=None, path=(), junk=False)
             # Содержимое контейнера «null» — всегда мусор: там лежат
             # остатки прежней вёрстки, и живые id (p2-d_pay_%) забирали
             # себе именно они
-            if junk or not (_named(name_of(node)) or group):
+            # В шаблоне слайда за краем лежат только образцы блоков, и
+            # группа образца бывает без имени («Group 476» у образования):
+            # её подписи и подложка — тоже часть блока (keep_grouped).
+            if junk or not (_named(name_of(node)) or group
+                            or (ctx.get('keep_grouped') and outer is not None)):
                 # счётчик тёзок двигаем даже для выброшенного: выгрузки
                 # идут по тому же дереву и считают все фигуры, а находят
                 # id в макете по номеру тёзки (nameIndex). Без этого
@@ -1295,6 +1316,9 @@ def walk(nodes, slide, ctx, tf=None, prefix='', group=None, path=(), junk=False)
             # и по одному имени блок собирался с чужими фигурами
             **({'groupPath': list(path)} if path else {}),
             **({'group': group} if group else {}),
+            # внешняя группа фигуры, с именем или без (только у слайда):
+            # по ней собирается блок, чья группа осталась безымянной
+            **({'outerGroup': outer} if ctx.get('keep_grouped') and outer else {}),
             'box': [
                 round(x / EMU_IN * DPI, 2), round(y / EMU_IN * DPI, 2),
                 round(w / EMU_IN * DPI, 2), round(h / EMU_IN * DPI, 2),
@@ -1575,6 +1599,8 @@ def main(path, out_data=OUT_DATA, out_img=OUT_IMG, template_name='template.pptx'
         shutil.rmtree(out_img)
     os.makedirs(out_img, exist_ok=True)
 
+    global KEEP_BREAKS
+    KEEP_BREAKS = template_name == 'slide_1.pptx'
     prs = Presentation(path)
     colors, fonts = parse_theme(prs)
     ctx = {
@@ -1584,6 +1610,8 @@ def main(path, out_data=OUT_DATA, out_img=OUT_IMG, template_name='template.pptx'
         'out_img': out_img,
         'sheet_w': prs.slide_width,
         'sheet_h': prs.slide_height,
+        # шаблон слайда: образцы блоков за краем — в безымянных группах тоже
+        'keep_grouped': template_name == 'slide_1.pptx',
     }
 
     sheet = {

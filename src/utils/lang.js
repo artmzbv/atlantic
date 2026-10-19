@@ -136,9 +136,9 @@ const UI = {
   menuCountry: { ru: 'Страна на 3 языках – zip', en: 'Country in 3 languages – zip', fr: 'Pays en 3 langues – zip' },
   menuAll: { ru: 'Всё – zip', en: 'Everything – zip', fr: 'Tout – zip' },
   menuAllHint: {
-    ru: 'все страны · RU · ENG · FR · дашборд и слайд · ~30 мин',
-    en: 'all countries · RU · ENG · FR · dashboard and slide · ~30 min',
-    fr: 'tous les pays · RU · ENG · FR · tableau de bord et diapositive · ~30 min',
+    ru: 'папка на страну · RU · ENG · FR · дашборд и слайд · ~30 мин',
+    en: 'a folder per country · RU · ENG · FR · dashboard and slide · ~30 min',
+    fr: 'un dossier par pays · RU · ENG · FR · tableau de bord et diapositive · ~30 min',
   },
   // «Скачать страну»: эта страна в формате вкладки на RU, ENG и FR, одним zip
   downloadCountry: { ru: 'Скачать страну', en: 'Download country', fr: 'Télécharger le pays' },

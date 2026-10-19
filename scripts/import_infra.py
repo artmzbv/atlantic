@@ -29,6 +29,7 @@ SVG, пропускается (--force — заново все). Chrome рису
 import json
 import os
 import re
+import struct
 import subprocess
 import sys
 import tempfile
@@ -143,20 +144,33 @@ def page_source(svg_path, width, height):
     )
 
 
+def png_aspect(path):
+    """Ширина / высота PNG по заголовку (IHDR)."""
+    with open(path, 'rb') as stream:
+        head = stream.read(24)
+    width, height = struct.unpack('>II', head[16:24])
+    return round(width / height, 5) if height else None
+
+
 def write_manifest():
     """Страны, у которых есть карта на языке, — по готовым PNG, а не по
-    прогону: пересборка одной страны не стирает остальные."""
-    manifest = {}
+    прогону: пересборка одной страны не стирает остальные. aspect —
+    пропорции каждой карты: холсты атласа у языков бывают разные
+    (английские с 2026-10-19 — под рамку слайда, 2258×3191), и веб с
+    выгрузкой вписывают карту по её собственным пропорциям."""
+    manifest, aspect = {}, {}
     for lang, (_, output) in LANGUAGES.items():
-        if lang == 'ru':
-            continue
-        manifest[lang] = sorted(
+        codes = sorted(
             name[:-4] for name in (os.listdir(output) if os.path.isdir(output) else [])
             if re.fullmatch(r'[A-Z]{3}\.png', name))
+        aspect[lang] = {code: png_aspect(os.path.join(output, f'{code}.png')) for code in codes}
+        if lang != 'ru':
+            manifest[lang] = codes
     with open(MANIFEST, 'w', encoding='utf-8') as stream:
         json.dump({'_comment': ('Карты инфраструктуры на языке (scripts/import_infra.py): коды '
                                 'стран с public/africa_infra_<язык>/<КОД>.png. Нет кода — '
-                                'на листе русская карта.'), **manifest},
+                                'на листе русская карта. aspect — ширина/высота каждой '
+                                'карты по языкам.'), **manifest, 'aspect': aspect},
                   stream, ensure_ascii=False, indent=1)
     return manifest
 

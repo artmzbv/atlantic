@@ -11,6 +11,7 @@
 //   'p1-40': { series: [{ values: gdpGrowth(data) }] },
 
 import { formatNumber } from '../utils/format';
+import infraMaps from './infra_maps.json';
 import {
   DIGITAL_MAP_ID,
   HEADER_MAP_ID,
@@ -50,7 +51,9 @@ const bindings = (data) => {
     // в scripts/fill_template.py.
     // Инфраструктура: атлас QGIS, холст 2468×2952 — выше слота блока,
     // поэтому карта вписывается по высоте.
-    const infraAspect = 2468 / 2952;
+    // Пропорции своей карты — из списка карт (import_infra.py), иначе холст
+    // атласа по умолчанию.
+    const infraAspect = (infraMaps.aspect?.ru || {})[data.code] || 2468 / 2952;
     // Цифровая экономика: альбомный холст 3507×2480.
     const digitAspect = 3507 / 2480;
     // обрезку шаблона снимаем: она была подогнана под картинку Мадагаскара

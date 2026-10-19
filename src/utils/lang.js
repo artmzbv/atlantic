@@ -104,11 +104,17 @@ export const localizeName = (country, names) => (names && names[country.code]
 // Карта инфраструктуры с подписями на языке листа: public/africa_infra_<язык>
 // (scripts/import_infra.py, список стран — src/data/infra_maps.json). Нет
 // карты на языке — остаётся русская.
+// Пропорции — у каждой карты свои (infra_maps.json, aspect): английский
+// атлас нарисован под рамку слайда, его холст уже и выше русского.
 export const localizeMaps = (content, lang, code) => {
   const image = content?.images?.[INFRA_MAP_ID];
   if (!image || !(infraMaps[lang] || []).includes(code)) return content;
   const url = `${process.env.PUBLIC_URL || ''}/africa_infra_${lang}/${code}.png`;
-  return { ...content, images: { ...content.images, [INFRA_MAP_ID]: { ...image, url } } };
+  const aspect = (infraMaps.aspect?.[lang] || {})[code];
+  return {
+    ...content,
+    images: { ...content.images, [INFRA_MAP_ID]: { ...image, url, ...(aspect ? { aspect } : {}) } },
+  };
 };
 
 // Надписи интерфейса вокруг листа.

@@ -199,6 +199,49 @@ export const SLIDE_ITEMS = [
     anchor: 'title_food_water',
     block: 'agro',
     replaces: 'sheet:agro',
+    // половинный вариант — тот же блок: на слайде один из них (решение
+    // автора, 2026-10-20)
+    same: 'sheet:agro',
+  },
+  {
+    // Добывающий сектор на половину ряда в слайдовом оформлении (шаблон
+    // автора, 2026-10-20): тот же график долей мировой добычи, по ширине —
+    // под место вместо карты. Встаёт вместо половинного блока дашборда.
+    key: 'slide:top_com_half',
+    title: 'Добывающий сектор',
+    width: 'half',
+    group: 'top_com_chart_half',
+    anchor: 'top_com_subtitle',
+    block: 'top_com',
+    replaces: 'sheet:top_com_half',
+    same: 'sheet:top_com',
+  },
+  {
+    // Сельское хозяйство на половину ряда в слайдовом оформлении (шаблон
+    // автора, 2026-10-20): как на дашборде — культуры подписями слева,
+    // пары «Ресурсы / Использование»; по ширине — под место вместо карты.
+    // Встаёт вместо половинного блока дашборда.
+    key: 'slide:agro_half',
+    title: 'Сельское хозяйство',
+    width: 'half',
+    group: 'agro',
+    anchor: 'agro_title',
+    block: 'agro',
+    replaces: 'sheet:agro_half',
+    same: 'sheet:agro',
+  },
+  {
+    // Здравоохранение в слайдовом оформлении (шаблон автора, 2026-10-20):
+    // шесть плиток в две колонки, по ширине — под место вместо карты.
+    // Встаёт вместо половинного блока дашборда.
+    key: 'slide:health',
+    title: 'Здравоохранение',
+    width: 'half',
+    group: 'health',
+    anchor: 'health_title',
+    block: 'health',
+    replaces: 'sheet:health_half',
+    same: 'sheet:health',
   },
   {
     key: 'slide:energy',
@@ -322,7 +365,6 @@ const LEGACY_KEYS = {
   ...Object.fromEntries(SLIDE_ITEMS.filter((item) => item.replaces)
     .map((item) => [item.replaces, item.key])),
   'slide:ports': 'sheet:ports',
-  'slide:agro_half': 'slide:agro',
 };
 
 // Блоки дашборда на слайде — не крупнее блоков шаблона: подписи в блоках

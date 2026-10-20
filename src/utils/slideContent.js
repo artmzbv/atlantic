@@ -95,6 +95,16 @@ const DASHBOARD_GROUPS = new Map(sheetLayout.sheets
 // источника образования имя pop_source, как у населения, а текст у стран
 // свой (p2-edu_source). Чья это фигура, видно по заголовку блока в той же
 // группе шаблона (sibling).
+// Тёзки в разных блоках слайда, которые показывают одни и те же данные:
+// у сельского хозяйства и добывающего сектора на весь ряд (на слайде) и
+// на половину ряда (за краем) график и подписи берут данные одной фигуры
+// дашборда — иначе данные доставались бы только одному из тёзок.
+const SHARED_TWINS = new Set([
+  'agro_chart', 'agro_info',
+  'top_com_chart', 'top_com_subtitle', 'top_com_source', 'top_com_text',
+  ...Array.from({ length: 10 }, (_, index) => `top_com_${index + 1}_rank`),
+]);
+
 const RENAMED = [
   { name: 'pop_source', sibling: 'edu_title', source: 'p2-edu_source' },
   // источник в продовольствии Экваториальной Гвинеи на слайде назван
@@ -168,6 +178,7 @@ const sourceFor = (id) => {
   const base = baseOf(name);
   if (name in MANUAL) return MANUAL[name];
   if (GENERIC.test(base)) return null;
+  if (SHARED_TWINS.has(base)) return IDS.get(base) || null;
   const twins = twinsOf(base);
   const self = twins.find((element) => element.id === id);
   const renamed = self && RENAMED.find((rule) => rule.name === base
@@ -210,6 +221,7 @@ const BLOCKS = [
   // продовольствие Экваториальной Гвинеи — импорт по странам и товарам
   { id: 'food_alt_gnq', key: 'rem_chart_alt_equatorial_guinea' },
   { id: 'gdp', key: 'gdp_chart' },
+  { id: 'health', key: 'h_spend_sh_gdp' },
 ]
 
 
@@ -626,10 +638,35 @@ export const directionLayout = (directions) => {
 // шаблоне их десять, по полосам образца; у страны полос столько, сколько
 // ресурсов, и полосы шире. Место i встаёт на середину полосы i, лишние
 // снимаются. Область полос — по местам шаблона (первое и последнее).
+// У половинного блока (top_com_chart_half) места свои, те же по именам:
+// выравниваются так же, по его полосам.
 const RANK_IDS = Array.from({ length: 10 }, (_, index) => `p1-top_com_${index + 1}_rank`);
+const RANK_NAMES = RANK_IDS.map((id) => nameOf(id));
 const alignRanks = (country, out) => {
+  const halfRanks = RANK_NAMES.map((name) => slideSheet().elements.find((element) => (
+    baseOf(nameOf(element.id)) === name && (element.groupPath || [])[0] === 'top_com_chart_half')));
+  alignRankSet(country, out, RANK_IDS.map((id) => slideSheet().elements.find((element) => element.id === id)));
+  alignRankSet(country, out, halfRanks);
+  // места — в строку, как у широкого блока (в копии у половинного в
+  // шаблоне включён перенос, и английское «32nd» ломалось на две строки);
+  // текст прижат вправо и растёт влево
+  out.noWrap = out.noWrap || [];
+  halfRanks.filter(Boolean).forEach((element) => out.noWrap.push(element.id));
+  // шрифт — Arial, как у мест широкого блока (в копии шаблона — Calibri;
+  // решение автора, 2026-10-20)
+  halfRanks.filter(Boolean).forEach((element) => {
+    if (out.text[element.id] !== undefined) out.text[element.id] = withFont(out.text[element.id], 'Arial');
+  });
+};
+
+// прогоны текста (строки или объекты) — с заданным шрифтом
+const withFont = (value, font) => {
+  const run = (item) => (item && typeof item === 'object' ? { ...item, font } : { t: item ?? '', font });
+  const paragraph = (item) => (Array.isArray(item) ? item.map(run) : [run(item)]);
+  return (Array.isArray(value) ? value : [value]).map(paragraph);
+};
+const alignRankSet = (country, out, ranks) => {
   const rows = ((((country && country.charts) || {})['p1-top_com_chart'] || {}).categories || []).length;
-  const ranks = RANK_IDS.map((id) => slideSheet().elements.find((element) => element.id === id));
   if (!rows || ranks.some((element) => !element)) return;
   const center = (element) => element.box[1] + element.box[3] / 2;
   const band = (center(ranks[ranks.length - 1]) - center(ranks[0])) / (ranks.length - 1);
@@ -1045,6 +1082,36 @@ export const mapIds = () => slideSheet().elements
     || ((element.groupPath || [])[0] || '').startsWith('infra_legend_'))
   .map((element) => element.id);
 
+// Логотип внизу слайда — на языке слайда (шаблон автора, 2026-10-20):
+// logo_footer_ru у русского, logo_footer_eng у английского, logo_footer_fr
+// у французского. Нерусские лежат в шаблоне ниже края слайда и встают на
+// место русского: по вертикали низом к его низу, по горизонтали — как
+// расставил автор (у французского свой отступ); остальные снимаются — в
+// вебе и в выгрузке одинаково. Нет логотипа языка — остаётся русский.
+const FOOTER_LOGOS = { ru: 'p1-logo_footer_ru', en: 'p1-logo_footer_eng', fr: 'p1-logo_footer_fr' };
+
+const footerLogo = (out) => {
+  const { elements } = slideSheet();
+  const byId = (id) => elements.find((element) => element.id === id);
+  const ru = byId(FOOTER_LOGOS.ru);
+  if (!ru) return;
+  const own = byId(FOOTER_LOGOS[slideLanguage().lang || 'ru']) || ru;
+  Object.values(FOOTER_LOGOS).forEach((id) => {
+    if (id !== own.id && byId(id)) out.hidden.push(id);
+  });
+  if (own !== ru) {
+    const [, y, , h] = ru.box;
+    out.boxes[own.id] = [own.box[0], y + h - own.box[3], own.box[2], own.box[3]];
+  }
+};
+
+// Линии рядов средней колонки (те же, по которым MIDDLE_LINES) и рамка
+// карты: при графиках вместо карты линии продлеваются влево до её края.
+const rowLineIds = () => slideSheet().elements
+  .filter((element) => element.kind === 'line' && element.box[2] > 400 && element.box[3] < 1)
+  .map((element) => element.id);
+const mapFrame = () => (slideSheet().elements.find((element) => element.id === 'p1-map') || {}).box;
+
 // options.mapOff — на месте карты графики (выбор страны, slideChoice.readMap)
 export const slideContent = (country, directions, options = {}) => {
   const out = {
@@ -1185,7 +1252,17 @@ export const slideContent = (country, directions, options = {}) => {
 
   alignRanks(country, out);
   pushValues(out);
-  if (options.mapOff) out.hidden.push(...mapIds());
+  if (options.mapOff) {
+    out.hidden.push(...mapIds());
+    // линии рядов — и под местами слева: от левого края колонки карты
+    rowLineIds().forEach((id) => {
+      const element = slideSheet().elements.find((item) => item.id === id);
+      const [x, y, w, h] = out.boxes[id] || element.box;
+      const left = (mapFrame() || [x])[0];
+      out.boxes[id] = [left, y, x + w - left, h];
+    });
+  }
+  footerLogo(out);
   return out;
 };
 

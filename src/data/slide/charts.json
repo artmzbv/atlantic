@@ -115,6 +115,16 @@
           "width": "full"
         },
         {
+          "key": "sheet:agro_half",
+          "title": "Сельское хозяйство",
+          "page": 1,
+          "groups": [
+            "agro"
+          ],
+          "width": "half",
+          "same": "sheet:agro"
+        },
+        {
           "key": "sheet:energy_tiles",
           "title": "Энергетика: плитки и генерация",
           "page": 1,

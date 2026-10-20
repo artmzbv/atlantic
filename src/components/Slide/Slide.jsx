@@ -247,6 +247,20 @@ const Slide = ({
             ? <Placed key={`left-${place.left}`} view={view} />
             : null))}
 
+          {/* зона левой колонки: наведение на карту (или места вместо неё)
+              показывает переключатель; лежит под кнопками мест, их клики не перехватывает */}
+          {onSlotClick && onMapToggle && (
+            <div
+              className="slide__map-zone"
+              style={{
+                left: MAP_FRAME[0],
+                top: TOGGLE_BOX[1],
+                width: MAP_FRAME[2],
+                height: ROWS[ROWS.length - 1].top + ROWS[ROWS.length - 1].height - TOGGLE_BOX[1],
+              }}
+            />
+          )}
+
           {onSlotClick && leftViews.map(({ place, view }) => slotButton(
             { kind: 'left', slot: place.left },
             place.box,

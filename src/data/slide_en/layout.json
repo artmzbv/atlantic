@@ -11291,7 +11291,7 @@
      "outerGroup": "food_alt_equatorial_guinea",
      "box": [
       1332.8,
-      722.01,
+      736.64,
       131.22,
       92.29
      ],
@@ -11428,7 +11428,7 @@
      "outerGroup": "food_alt_equatorial_guinea",
      "box": [
       1464.2,
-      699.03,
+      713.67,
       131.22,
       103.07
      ],
@@ -11565,7 +11565,7 @@
      "outerGroup": "food_alt_equatorial_guinea",
      "box": [
       1467.94,
-      700.69,
+      715.33,
       98.26,
       20.78
      ],
@@ -11616,7 +11616,7 @@
      "outerGroup": "food_alt_equatorial_guinea",
      "box": [
       1335.97,
-      700.69,
+      715.33,
       98.26,
       20.78
      ],
@@ -11667,7 +11667,7 @@
      "outerGroup": "food_alt_equatorial_guinea",
      "box": [
       1335.97,
-      800.4,
+      815.03,
       245.81,
       27.54
      ],
@@ -11718,7 +11718,7 @@
      "outerGroup": "food_alt_equatorial_guinea",
      "box": [
       1335.97,
-      688.82,
+      703.46,
       161.95,
       14.79
      ],
@@ -11769,7 +11769,7 @@
      "outerGroup": "food_alt_equatorial_guinea",
      "box": [
       1335.97,
-      830.32,
+      844.96,
       211.91,
       14.36
      ],
@@ -11828,6 +11828,3450 @@
       "wrap": true
      },
      "structural": true
+    },
+    {
+     "id": "p1-logo_footer_ru",
+     "name": "logo_footer_ru",
+     "nameIndex": 1,
+     "box": [
+      35.17,
+      691.83,
+      212.83,
+      10.79
+     ],
+     "kind": "image",
+     "image": {
+      "src": "image7.png"
+     },
+     "structural": true
+    },
+    {
+     "id": "p1-logo_footer_eng",
+     "name": "logo_footer_eng",
+     "nameIndex": 1,
+     "box": [
+      35.17,
+      727.74,
+      108.69,
+      10.79
+     ],
+     "kind": "image",
+     "image": {
+      "src": "image8.png"
+     },
+     "structural": true
+    },
+    {
+     "id": "p1-logo_footer_fr",
+     "name": "logo_footer_fr",
+     "nameIndex": 1,
+     "box": [
+      35.17,
+      748.37,
+      105.51,
+      10.79
+     ],
+     "kind": "image",
+     "image": {
+      "src": "image9.png"
+     },
+     "structural": true
+    },
+    {
+     "id": "p1-health_title",
+     "name": "health_title",
+     "nameIndex": 1,
+     "groupPath": [
+      "health"
+     ],
+     "group": "health",
+     "outerGroup": "health",
+     "box": [
+      1628.16,
+      674.45,
+      121.64,
+      21.42
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Health",
+          "sz": 12.0,
+          "b": true,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       6.2,
+       3.1,
+       6.2,
+       3.1
+      ],
+      "wrap": false
+     },
+     "structural": true
+    },
+    {
+     "id": "p1-Прямоугольник 118#2",
+     "name": "Прямоугольник 118",
+     "nameIndex": 2,
+     "groupPath": [
+      "health"
+     ],
+     "group": "health",
+     "outerGroup": "health",
+     "box": [
+      1635.22,
+      694.82,
+      353.6,
+      154.73
+     ],
+     "fill": "#F2F2F2",
+     "kind": "shape",
+     "geom": "rect",
+     "structural": true
+    },
+    {
+     "id": "p1-pop_source#4",
+     "name": "pop_source",
+     "nameIndex": 4,
+     "groupPath": [
+      "health"
+     ],
+     "group": "health",
+     "outerGroup": "health",
+     "box": [
+      1636.67,
+      832.86,
+      129.73,
+      14.36
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Source: World Bank",
+          "sz": 6.67,
+          "b": false,
+          "i": true,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       6.2,
+       3.1,
+       6.2,
+       3.1
+      ],
+      "wrap": true
+     },
+     "structural": true
+    },
+    {
+     "id": "p1-Прямая соединительная линия 4#2",
+     "name": "Прямая соединительная линия 4",
+     "nameIndex": 2,
+     "groupPath": [
+      "health"
+     ],
+     "group": "health",
+     "outerGroup": "health",
+     "box": [
+      1797.6,
+      704.91,
+      0.0,
+      114.61
+     ],
+     "line": {
+      "color": "#A6A6A6",
+      "w": 0.33,
+      "dash": "lgDash"
+     },
+     "kind": "line",
+     "flipH": false,
+     "flipV": false,
+     "structural": true
+    },
+    {
+     "id": "p1-h_spend_sh_gdp",
+     "name": "h_spend_sh_gdp",
+     "nameIndex": 1,
+     "groupPath": [
+      "health",
+      "metrics_28"
+     ],
+     "group": "metrics_28",
+     "outerGroup": "health",
+     "box": [
+      1637.63,
+      717.84,
+      52.45,
+      22.43
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "6",
+          "sz": 13.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": ",1",
+          "sz": 13.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": " %",
+          "sz": 13.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       6.2,
+       3.1,
+       6.2,
+       3.1
+      ],
+      "wrap": true
+     },
+     "structural": true
+    },
+    {
+     "id": "p1-h_spend_year",
+     "name": "h_spend_year",
+     "nameIndex": 1,
+     "groupPath": [
+      "health",
+      "metrics_28"
+     ],
+     "group": "metrics_28",
+     "outerGroup": "health",
+     "box": [
+      1672.06,
+      719.88,
+      35.82,
+      12.74
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "2023",
+          "sz": 5.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       6.2,
+       3.1,
+       6.2,
+       3.1
+      ],
+      "wrap": false
+     },
+     "structural": true
+    },
+    {
+     "id": "p1-TextBox 3587#3",
+     "name": "TextBox 3587",
+     "nameIndex": 3,
+     "groupPath": [
+      "health",
+      "metrics_28"
+     ],
+     "group": "metrics_28",
+     "outerGroup": "health",
+     "box": [
+      1636.67,
+      698.11,
+      127.98,
+      22.43
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Public health spending, \n",
+          "sz": 6.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "% of GDP",
+          "sz": 6.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       6.2,
+       3.1,
+       6.2,
+       3.1
+      ],
+      "wrap": true
+     },
+     "structural": true
+    },
+    {
+     "id": "p1-h_spend_sh_gdp_rank",
+     "name": "h_spend_sh_gdp_rank",
+     "nameIndex": 1,
+     "groupPath": [
+      "health",
+      "metrics_28"
+     ],
+     "group": "metrics_28",
+     "outerGroup": "health",
+     "box": [
+      1698.43,
+      717.84,
+      52.45,
+      22.43
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "18/54",
+          "sz": 13.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#9A4937",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       6.0,
+       3.0,
+       6.0,
+       3.0
+      ],
+      "wrap": true
+     },
+     "structural": true
+    },
+    {
+     "id": "p1-basic_sanit",
+     "name": "basic_sanit",
+     "nameIndex": 1,
+     "groupPath": [
+      "health",
+      "metrics_31"
+     ],
+     "group": "metrics_31",
+     "outerGroup": "health",
+     "box": [
+      1637.63,
+      760.86,
+      52.45,
+      22.43
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "88 ",
+          "sz": 13.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "%",
+          "sz": 13.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       6.2,
+       3.1,
+       6.2,
+       3.1
+      ],
+      "wrap": true
+     },
+     "structural": true
+    },
+    {
+     "id": "p1-basic_sanit_year",
+     "name": "basic_sanit_year",
+     "nameIndex": 1,
+     "groupPath": [
+      "health",
+      "metrics_31"
+     ],
+     "group": "metrics_31",
+     "outerGroup": "health",
+     "box": [
+      1672.06,
+      762.96,
+      35.82,
+      12.74
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "2024",
+          "sz": 5.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "",
+          "sz": 5.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "",
+          "sz": 5.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       6.2,
+       3.1,
+       6.2,
+       3.1
+      ],
+      "wrap": false
+     },
+     "structural": true
+    },
+    {
+     "id": "p1-TextBox 3587#4",
+     "name": "TextBox 3587",
+     "nameIndex": 4,
+     "groupPath": [
+      "health",
+      "metrics_31"
+     ],
+     "group": "metrics_31",
+     "outerGroup": "health",
+     "box": [
+      1636.67,
+      741.28,
+      119.14,
+      22.43
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Population with \n",
+          "sz": 6.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "basic sanitation",
+          "sz": 6.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       6.2,
+       3.1,
+       6.2,
+       3.1
+      ],
+      "wrap": true
+     },
+     "structural": true
+    },
+    {
+     "id": "p1-basic_sanit_rank",
+     "name": "basic_sanit_rank",
+     "nameIndex": 1,
+     "groupPath": [
+      "health",
+      "metrics_31"
+     ],
+     "group": "metrics_31",
+     "outerGroup": "health",
+     "box": [
+      1698.43,
+      760.86,
+      52.45,
+      22.43
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "6/54",
+          "sz": 13.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#9A4937",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       6.0,
+       3.0,
+       6.0,
+       3.0
+      ],
+      "wrap": true
+     },
+     "structural": true
+    },
+    {
+     "id": "p1-inf_mort",
+     "name": "inf_mort",
+     "nameIndex": 1,
+     "groupPath": [
+      "health",
+      "metrics_30"
+     ],
+     "group": "metrics_30",
+     "outerGroup": "health",
+     "box": [
+      1637.63,
+      804.53,
+      35.82,
+      22.43
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "15",
+          "sz": 13.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       6.2,
+       3.1,
+       6.2,
+       3.1
+      ],
+      "wrap": true
+     },
+     "structural": true
+    },
+    {
+     "id": "p1-inf_mort_year",
+     "name": "inf_mort_year",
+     "nameIndex": 1,
+     "groupPath": [
+      "health",
+      "metrics_30"
+     ],
+     "group": "metrics_30",
+     "outerGroup": "health",
+     "box": [
+      1657.16,
+      805.72,
+      35.82,
+      12.74
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "2024",
+          "sz": 5.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "",
+          "sz": 5.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "",
+          "sz": 5.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       6.2,
+       3.1,
+       6.2,
+       3.1
+      ],
+      "wrap": false
+     },
+     "structural": true
+    },
+    {
+     "id": "p1-TextBox 3587#5",
+     "name": "TextBox 3587",
+     "nameIndex": 5,
+     "groupPath": [
+      "health",
+      "metrics_30"
+     ],
+     "group": "metrics_30",
+     "outerGroup": "health",
+     "box": [
+      1636.67,
+      784.29,
+      100.81,
+      22.43
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Infant mortality, per 1,000 live births",
+          "sz": 6.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       6.2,
+       3.1,
+       6.2,
+       3.1
+      ],
+      "wrap": true
+     },
+     "structural": true
+    },
+    {
+     "id": "p1-inf_mort_africa",
+     "name": "inf_mort_africa",
+     "nameIndex": 1,
+     "groupPath": [
+      "health",
+      "metrics_30"
+     ],
+     "group": "metrics_30",
+     "outerGroup": "health",
+     "box": [
+      1698.43,
+      804.53,
+      52.45,
+      22.43
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "47",
+          "sz": 13.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#9A4937",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       6.0,
+       3.0,
+       6.0,
+       3.0
+      ],
+      "wrap": true
+     },
+     "structural": true
+    },
+    {
+     "id": "p1-TextBox 219",
+     "name": "TextBox 219",
+     "nameIndex": 1,
+     "groupPath": [
+      "health",
+      "metrics_30"
+     ],
+     "group": "metrics_30",
+     "outerGroup": "health",
+     "box": [
+      1716.88,
+      805.72,
+      61.85,
+      19.03
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Sub-Saharan Africa average",
+          "sz": 5.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#9A4937",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       6.0,
+       3.0,
+       6.0,
+       3.0
+      ],
+      "wrap": true
+     },
+     "structural": true
+    },
+    {
+     "id": "p1-fert_rate",
+     "name": "fert_rate",
+     "nameIndex": 1,
+     "groupPath": [
+      "health",
+      "metrics_29"
+     ],
+     "group": "metrics_29",
+     "outerGroup": "health",
+     "box": [
+      1817.29,
+      717.84,
+      32.31,
+      22.43
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "2,2",
+          "sz": 13.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       6.2,
+       3.1,
+       6.2,
+       3.1
+      ],
+      "wrap": true
+     },
+     "structural": true
+    },
+    {
+     "id": "p1-fert_rate_year",
+     "name": "fert_rate_year",
+     "nameIndex": 1,
+     "groupPath": [
+      "health",
+      "metrics_29"
+     ],
+     "group": "metrics_29",
+     "outerGroup": "health",
+     "box": [
+      1840.83,
+      719.88,
+      35.82,
+      12.74
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "2024",
+          "sz": 5.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       6.2,
+       3.1,
+       6.2,
+       3.1
+      ],
+      "wrap": false
+     },
+     "structural": true
+    },
+    {
+     "id": "p1-TextBox 3587#6",
+     "name": "TextBox 3587",
+     "nameIndex": 6,
+     "groupPath": [
+      "health",
+      "metrics_29"
+     ],
+     "group": "metrics_29",
+     "outerGroup": "health",
+     "box": [
+      1816.34,
+      698.11,
+      127.98,
+      22.43
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "TFR,",
+          "sz": 6.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       },
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "children per woman",
+          "sz": 6.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       6.2,
+       3.1,
+       6.2,
+       3.1
+      ],
+      "wrap": true
+     },
+     "structural": true
+    },
+    {
+     "id": "p1-fert_rate_rank",
+     "name": "fert_rate_rank",
+     "nameIndex": 1,
+     "groupPath": [
+      "health",
+      "metrics_29"
+     ],
+     "group": "metrics_29",
+     "outerGroup": "health",
+     "box": [
+      1878.09,
+      717.84,
+      52.45,
+      22.43
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "49/54",
+          "sz": 13.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#9A4937",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       6.0,
+       3.0,
+       6.0,
+       3.0
+      ],
+      "wrap": true
+     },
+     "structural": true
+    },
+    {
+     "id": "p1-out_pocket_exp",
+     "name": "out_pocket_exp",
+     "nameIndex": 1,
+     "groupPath": [
+      "health",
+      "metrics_32"
+     ],
+     "group": "metrics_32",
+     "outerGroup": "health",
+     "box": [
+      1817.29,
+      760.86,
+      52.45,
+      22.43
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "37 ",
+          "sz": 13.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "%",
+          "sz": 13.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       6.2,
+       3.1,
+       6.2,
+       3.1
+      ],
+      "wrap": true
+     },
+     "structural": true
+    },
+    {
+     "id": "p1-out_pocket_exp_year",
+     "name": "out_pocket_exp_year",
+     "nameIndex": 1,
+     "groupPath": [
+      "health",
+      "metrics_32"
+     ],
+     "group": "metrics_32",
+     "outerGroup": "health",
+     "box": [
+      1851.07,
+      762.96,
+      35.82,
+      12.74
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "2023",
+          "sz": 5.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "",
+          "sz": 5.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "",
+          "sz": 5.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       6.2,
+       3.1,
+       6.2,
+       3.1
+      ],
+      "wrap": false
+     },
+     "structural": true
+    },
+    {
+     "id": "p1-TextBox 3698",
+     "name": "TextBox 3698",
+     "nameIndex": 1,
+     "groupPath": [
+      "health",
+      "metrics_32"
+     ],
+     "group": "metrics_32",
+     "outerGroup": "health",
+     "box": [
+      1816.34,
+      741.28,
+      137.71,
+      22.43
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Out-of-pocket spending,",
+          "sz": 6.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       },
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "% of current health spending",
+          "sz": 6.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       6.2,
+       3.1,
+       6.2,
+       3.1
+      ],
+      "wrap": true
+     },
+     "structural": true
+    },
+    {
+     "id": "p1-out_pocket_exp_rank",
+     "name": "out_pocket_exp_rank",
+     "nameIndex": 1,
+     "groupPath": [
+      "health",
+      "metrics_32"
+     ],
+     "group": "metrics_32",
+     "outerGroup": "health",
+     "box": [
+      1878.09,
+      760.86,
+      52.45,
+      22.43
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "26/54",
+          "sz": 13.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#9A4937",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       6.0,
+       3.0,
+       6.0,
+       3.0
+      ],
+      "wrap": true
+     },
+     "structural": true
+    },
+    {
+     "id": "p1-beds_per_10000",
+     "name": "beds_per_10000",
+     "nameIndex": 1,
+     "groupPath": [
+      "health",
+      "metrics_33"
+     ],
+     "group": "metrics_33",
+     "outerGroup": "health",
+     "box": [
+      1817.29,
+      804.53,
+      35.82,
+      22.43
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "7,3",
+          "sz": 13.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       6.2,
+       3.1,
+       6.2,
+       3.1
+      ],
+      "wrap": true
+     },
+     "structural": true
+    },
+    {
+     "id": "p1-beds_per_10000_year",
+     "name": "beds_per_10000_year",
+     "nameIndex": 1,
+     "groupPath": [
+      "health",
+      "metrics_33"
+     ],
+     "group": "metrics_33",
+     "outerGroup": "health",
+     "box": [
+      1840.83,
+      805.72,
+      35.82,
+      12.74
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "2023",
+          "sz": 5.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "",
+          "sz": 5.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "",
+          "sz": 5.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       6.2,
+       3.1,
+       6.2,
+       3.1
+      ],
+      "wrap": false
+     },
+     "structural": true
+    },
+    {
+     "id": "p1-TextBox 3587#7",
+     "name": "TextBox 3587",
+     "nameIndex": 7,
+     "groupPath": [
+      "health",
+      "metrics_33"
+     ],
+     "group": "metrics_33",
+     "outerGroup": "health",
+     "box": [
+      1816.34,
+      784.29,
+      100.81,
+      22.43
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Hospital beds",
+          "sz": 6.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       },
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "per 10,000 people",
+          "sz": 6.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       6.2,
+       3.1,
+       6.2,
+       3.1
+      ],
+      "wrap": true
+     },
+     "structural": true
+    },
+    {
+     "id": "p1-beds_per_10000#2",
+     "name": "beds_per_10000",
+     "nameIndex": 2,
+     "groupPath": [
+      "health",
+      "metrics_33"
+     ],
+     "group": "metrics_33",
+     "outerGroup": "health",
+     "box": [
+      1878.09,
+      804.53,
+      52.45,
+      22.43
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "12",
+          "sz": 13.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#9A4937",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       6.0,
+       3.0,
+       6.0,
+       3.0
+      ],
+      "wrap": true
+     },
+     "structural": true
+    },
+    {
+     "id": "p1-TextBox 205",
+     "name": "TextBox 205",
+     "nameIndex": 1,
+     "groupPath": [
+      "health",
+      "metrics_33"
+     ],
+     "group": "metrics_33",
+     "outerGroup": "health",
+     "box": [
+      1896.55,
+      805.72,
+      61.85,
+      19.03
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Africa",
+          "sz": 5.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#9A4937",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       },
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "average",
+          "sz": 5.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#9A4937",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       6.0,
+       3.0,
+       6.0,
+       3.0
+      ],
+      "wrap": false
+     },
+     "structural": true
+    },
+    {
+     "id": "p1-agro_title",
+     "name": "agro_title",
+     "nameIndex": 1,
+     "groupPath": [
+      "agro"
+     ],
+     "group": "agro",
+     "outerGroup": "agro",
+     "box": [
+      2045.97,
+      699.79,
+      148.28,
+      20.82
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Agriculture",
+          "sz": 12.0,
+          "b": true,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       6.2,
+       3.1,
+       6.2,
+       3.1
+      ],
+      "wrap": false
+     },
+     "structural": true
+    },
+    {
+     "id": "p1-agro_chart#2",
+     "name": "agro_chart",
+     "nameIndex": 2,
+     "groupPath": [
+      "agro"
+     ],
+     "group": "agro",
+     "outerGroup": "agro",
+     "box": [
+      2097.28,
+      717.79,
+      307.08,
+      150.06
+     ],
+     "kind": "chart",
+     "chart": {
+      "kind": "bar",
+      "plot": {
+       "x": 0.31467065781214715,
+       "y": 0.208075717363304,
+       "w": 0.4983044322711377,
+       "h": 0.6749441552654992
+      },
+      "barDir": "bar",
+      "grouping": "stacked",
+      "holeSize": null,
+      "gapWidth": 50,
+      "overlap": 100,
+      "categories": [
+       "Supply",
+       "Use",
+       "Supply",
+       "Use",
+       "Supply",
+       "Use",
+       "Supply",
+       "Use",
+       "Supply",
+       "Use"
+      ],
+      "categoriesOuter": {
+       "0": " ",
+       "2": " ",
+       "4": " ",
+       "6": " ",
+       "8": " "
+      },
+      "series": [
+       {
+        "name": "Consumption, etc.",
+        "format": "General",
+        "values": [
+         null,
+         9.92,
+         null,
+         0.67,
+         null,
+         1.9,
+         null,
+         0.14,
+         null,
+         3.32
+        ],
+        "color": "#112C3F",
+        "points": {},
+        "labels": {
+         "showVal": true,
+         "showCat": false,
+         "showPercent": false,
+         "showSer": false,
+         "position": "ctr",
+         "numFmt": "0",
+         "font": {
+          "sz": 5.56,
+          "b": false,
+          "color": "#FFFFFF"
+         },
+         "points": {
+          "3": {
+           "delete": true
+          },
+          "7": {
+           "delete": true
+          }
+         }
+        },
+        "kind": "bar"
+       },
+       {
+        "name": "Processing ",
+        "format": "General",
+        "values": [
+         null,
+         4.72,
+         null,
+         0.12,
+         null,
+         null,
+         null,
+         2.14,
+         null,
+         6.75
+        ],
+        "color": "#4190CB",
+        "points": {},
+        "labels": {
+         "showVal": true,
+         "showCat": false,
+         "showPercent": false,
+         "showSer": false,
+         "position": "ctr",
+         "numFmt": "0",
+         "font": {
+          "sz": 5.56,
+          "b": false,
+          "color": "#FFFFFF"
+         },
+         "points": {
+          "3": {
+           "delete": true
+          }
+         }
+        },
+        "kind": "bar"
+       },
+       {
+        "name": "Exports",
+        "format": "General",
+        "values": [
+         null,
+         1.5,
+         null,
+         0.66
+        ],
+        "color": "#C0DAEE",
+        "points": {},
+        "labels": {
+         "showVal": true,
+         "showCat": false,
+         "showPercent": false,
+         "showSer": false,
+         "position": "ctr",
+         "numFmt": "0",
+         "font": {
+          "sz": 5.56,
+          "b": false,
+          "color": "#404040"
+         },
+         "points": {
+          "3": {
+           "delete": true
+          }
+         }
+        },
+        "kind": "bar"
+       },
+       {
+        "name": "Production",
+        "format": "General",
+        "values": [
+         11.33,
+         null,
+         1.44,
+         null,
+         1.82,
+         null,
+         1.47,
+         null,
+         4.16
+        ],
+        "color": "#808080",
+        "points": {},
+        "labels": {
+         "showVal": true,
+         "showCat": false,
+         "showPercent": false,
+         "showSer": false,
+         "position": "ctr",
+         "numFmt": "0",
+         "font": {
+          "sz": 5.56,
+          "b": false,
+          "color": "#FFFFFF"
+         },
+         "points": {}
+        },
+        "kind": "bar"
+       },
+       {
+        "name": "Stock change",
+        "format": "General",
+        "values": [
+         0.5,
+         null,
+         null,
+         null,
+         0.02,
+         null,
+         0.81,
+         null,
+         0.04
+        ],
+        "color": "#BFBFBF",
+        "points": {},
+        "labels": {
+         "showVal": true,
+         "showCat": false,
+         "showPercent": false,
+         "showSer": false,
+         "position": "ctr",
+         "numFmt": "0",
+         "font": {
+          "sz": 5.56,
+          "b": false,
+          "color": "#FFFFFF"
+         },
+         "points": {
+          "0": {
+           "delete": true
+          },
+          "4": {
+           "delete": true
+          },
+          "6": {
+           "delete": true
+          },
+          "8": {
+           "delete": true
+          }
+         }
+        },
+        "kind": "bar"
+       },
+       {
+        "name": "Imports",
+        "format": "General",
+        "values": [
+         4.31,
+         null,
+         null,
+         null,
+         0.06,
+         null,
+         null,
+         null,
+         5.87
+        ],
+        "color": "#D9D9D9",
+        "points": {},
+        "labels": {
+         "showVal": true,
+         "showCat": false,
+         "showPercent": false,
+         "showSer": false,
+         "position": "ctr",
+         "numFmt": "0",
+         "font": {
+          "sz": 5.56,
+          "b": false,
+          "color": "#404040"
+         },
+         "points": {
+          "4": {
+           "delete": true
+          }
+         }
+        },
+        "kind": "bar"
+       }
+      ],
+      "legend": {
+       "pos": "r",
+       "font": {
+        "sz": 5.85,
+        "b": false,
+        "color": "#000000"
+       },
+       "box": {
+        "x": 0.7539025066504751,
+        "y": 0.2106311111608617,
+        "w": 0.22004602426205452,
+        "h": 0.40992001970123526
+       }
+      },
+      "shapes": null,
+      "labels": {
+       "showVal": false,
+       "showCat": false,
+       "showPercent": false,
+       "showSer": false,
+       "position": null,
+       "numFmt": null,
+       "font": null,
+       "points": {}
+      },
+      "axis": {
+       "valVisible": true,
+       "valGrid": false,
+       "valFormat": "General",
+       "valFont": {
+        "sz": 6.49,
+        "b": false,
+        "color": "#000000"
+       },
+       "valMin": 0.0,
+       "valMax": 20.0,
+       "valUnit": 5.0,
+       "valLine": {
+        "color": "#000000",
+        "w": 0.47,
+        "dash": null
+       },
+       "valTick": "out",
+       "catVisible": true,
+       "catFont": {
+        "sz": 6.49,
+        "b": false,
+        "color": "#000000"
+       },
+       "catLine": {
+        "color": "#000000",
+        "w": 0.47,
+        "dash": null
+       },
+       "catTick": "none"
+      },
+      "axis2": null,
+      "font": {
+       "sz": null,
+       "b": false,
+       "color": null
+      }
+     },
+     "structural": true
+    },
+    {
+     "id": "p1-agro_info#2",
+     "name": "agro_info",
+     "nameIndex": 2,
+     "groupPath": [
+      "agro"
+     ],
+     "group": "agro",
+     "outerGroup": "agro",
+     "box": [
+      2045.97,
+      722.29,
+      136.5,
+      14.81
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Top 4 crops, 2023, mn t",
+          "sz": 7.04,
+          "b": true,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "",
+          "sz": 7.04,
+          "b": true,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "",
+          "sz": 7.04,
+          "b": true,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       6.2,
+       3.1,
+       6.2,
+       3.1
+      ],
+      "wrap": true
+     },
+     "structural": true
+    },
+    {
+     "id": "p1-top_1_production_name",
+     "name": "top_1_production_name",
+     "nameIndex": 1,
+     "groupPath": [
+      "agro",
+      "agro_names"
+     ],
+     "group": "agro_names",
+     "outerGroup": "agro",
+     "box": [
+      2054.24,
+      751.84,
+      67.21,
+      14.91
+     ],
+     "fill": "#F6F6F6",
+     "kind": "shape",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Пшеница",
+          "sz": 6.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       6.8,
+       3.4,
+       6.8,
+       3.4
+      ],
+      "wrap": true
+     },
+     "structural": true
+    },
+    {
+     "id": "p1-top_2_production_name",
+     "name": "top_2_production_name",
+     "nameIndex": 1,
+     "groupPath": [
+      "agro",
+      "agro_names"
+     ],
+     "group": "agro_names",
+     "outerGroup": "agro",
+     "box": [
+      2054.24,
+      772.28,
+      67.38,
+      14.96
+     ],
+     "fill": "#F6F6F6",
+     "kind": "shape",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Сахарная свёкла",
+          "sz": 6.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       6.8,
+       3.4,
+       6.8,
+       3.4
+      ],
+      "wrap": true
+     },
+     "structural": true
+    },
+    {
+     "id": "p1-top_3_production_name",
+     "name": "top_3_production_name",
+     "nameIndex": 1,
+     "groupPath": [
+      "agro",
+      "agro_names"
+     ],
+     "group": "agro_names",
+     "outerGroup": "agro",
+     "box": [
+      2054.24,
+      792.77,
+      67.21,
+      14.91
+     ],
+     "fill": "#F6F6F6",
+     "kind": "shape",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Картофель",
+          "sz": 6.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       6.8,
+       3.4,
+       6.8,
+       3.4
+      ],
+      "wrap": true
+     },
+     "structural": true
+    },
+    {
+     "id": "p1-top_4_production_name",
+     "name": "top_4_production_name",
+     "nameIndex": 1,
+     "groupPath": [
+      "agro",
+      "agro_names"
+     ],
+     "group": "agro_names",
+     "outerGroup": "agro",
+     "box": [
+      2054.24,
+      813.21,
+      67.21,
+      14.91
+     ],
+     "fill": "#F6F6F6",
+     "kind": "shape",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Томаты",
+          "sz": 6.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       6.8,
+       3.4,
+       6.8,
+       3.4
+      ],
+      "wrap": true
+     },
+     "structural": true
+    },
+    {
+     "id": "p1-agro_others",
+     "name": "agro_others",
+     "nameIndex": 1,
+     "groupPath": [
+      "agro",
+      "agro_names"
+     ],
+     "group": "agro_names",
+     "outerGroup": "agro",
+     "box": [
+      2054.24,
+      833.65,
+      67.21,
+      14.91
+     ],
+     "fill": "#F6F6F6",
+     "kind": "shape",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Other",
+          "sz": 6.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       6.8,
+       3.4,
+       6.8,
+       3.4
+      ],
+      "wrap": false
+     },
+     "structural": true
+    },
+    {
+     "id": "p1-agro_source",
+     "name": "agro_source",
+     "nameIndex": 1,
+     "groupPath": [
+      "agro"
+     ],
+     "group": "agro",
+     "outerGroup": "agro",
+     "box": [
+      2045.97,
+      863.79,
+      79.2,
+      14.36
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Source: FAO",
+          "sz": 6.67,
+          "b": false,
+          "i": true,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "",
+          "sz": 6.67,
+          "b": false,
+          "i": true,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "",
+          "sz": 6.67,
+          "b": false,
+          "i": true,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       6.2,
+       3.1,
+       6.2,
+       3.1
+      ],
+      "wrap": true
+     },
+     "structural": true
+    },
+    {
+     "id": "p1-top_com_chart#2",
+     "name": "top_com_chart",
+     "nameIndex": 2,
+     "groupPath": [
+      "top_com_chart_half"
+     ],
+     "group": "top_com_chart_half",
+     "outerGroup": "top_com_chart_half",
+     "box": [
+      1323.37,
+      950.79,
+      364.05,
+      125.01
+     ],
+     "kind": "chart",
+     "chart": {
+      "kind": "bar",
+      "plot": {
+       "x": 0.24,
+       "y": 0.070268,
+       "w": 0.636396,
+       "h": 0.80699
+      },
+      "barDir": "bar",
+      "grouping": "clustered",
+      "holeSize": null,
+      "gapWidth": 50,
+      "overlap": null,
+      "categories": [
+       "Цинк",
+       "Марганец",
+       "Бентонит",
+       "Кобальт",
+       "Свинец",
+       "Серебро",
+       "Полевой шпат",
+       "Барит",
+       "Мышьяк",
+       "Фосфатное сырье"
+      ],
+      "categoriesOuter": null,
+      "series": [
+       {
+        "name": "Share in %",
+        "format": "0.0%",
+        "values": [
+         0.002143,
+         0.002214,
+         0.004633,
+         0.004785,
+         0.005893,
+         0.007615,
+         0.0307,
+         0.080842,
+         0.082845,
+         0.14586
+        ],
+        "color": "#4190CB",
+        "points": {},
+        "labels": {
+         "showVal": true,
+         "showCat": false,
+         "showPercent": false,
+         "showSer": false,
+         "position": "outEnd",
+         "numFmt": "0.0%",
+         "font": {
+          "sz": 6.27,
+          "b": false,
+          "color": "#404040"
+         },
+         "points": {}
+        },
+        "kind": "bar"
+       }
+      ],
+      "legend": null,
+      "shapes": null,
+      "labels": {
+       "showVal": false,
+       "showCat": false,
+       "showPercent": false,
+       "showSer": false,
+       "position": null,
+       "numFmt": null,
+       "font": null,
+       "points": {}
+      },
+      "axis": {
+       "valVisible": true,
+       "valGrid": false,
+       "valFormat": "0%",
+       "valFont": {
+        "sz": 6.27,
+        "b": false,
+        "color": null
+       },
+       "valMin": 0.0,
+       "valMax": 0.2,
+       "valUnit": 0.05,
+       "valLine": {
+        "color": "#000000",
+        "w": 0.46,
+        "dash": null
+       },
+       "valTick": "out",
+       "catVisible": true,
+       "catFont": {
+        "sz": 6.67,
+        "b": false,
+        "color": null
+       },
+       "catLine": {
+        "color": "#000000",
+        "w": 0.46,
+        "dash": null
+       },
+       "catTick": "none"
+      },
+      "axis2": null,
+      "font": {
+       "sz": null,
+       "b": false,
+       "color": null
+      }
+     },
+     "structural": true
+    },
+    {
+     "id": "p1-top_com_1_rank#2",
+     "name": "top_com_1_rank",
+     "nameIndex": 2,
+     "groupPath": [
+      "top_com_chart_half",
+      "top_com_list"
+     ],
+     "group": "top_com_list",
+     "outerGroup": "top_com_chart_half",
+     "box": [
+      1650.12,
+      957.94,
+      26.1,
+      11.03
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "right",
+        "runs": [
+         {
+          "t": "2-е",
+          "sz": 6.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Calibri",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       6.6,
+       3.3,
+       6.6,
+       3.3
+      ],
+      "wrap": true
+     },
+     "structural": true
+    },
+    {
+     "id": "p1-top_com_2_rank#2",
+     "name": "top_com_2_rank",
+     "nameIndex": 2,
+     "groupPath": [
+      "top_com_chart_half",
+      "top_com_list"
+     ],
+     "group": "top_com_list",
+     "outerGroup": "top_com_chart_half",
+     "box": [
+      1644.13,
+      967.19,
+      32.1,
+      12.88
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "right",
+        "runs": [
+         {
+          "t": "3-е",
+          "sz": 6.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Calibri",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       6.6,
+       3.3,
+       6.6,
+       3.3
+      ],
+      "wrap": true
+     },
+     "structural": true
+    },
+    {
+     "id": "p1-top_com_3_rank#2",
+     "name": "top_com_3_rank",
+     "nameIndex": 2,
+     "groupPath": [
+      "top_com_chart_half",
+      "top_com_list"
+     ],
+     "group": "top_com_list",
+     "outerGroup": "top_com_chart_half",
+     "box": [
+      1650.12,
+      978.38,
+      26.1,
+      10.86
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "right",
+        "runs": [
+         {
+          "t": "4-е",
+          "sz": 6.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Calibri",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       6.6,
+       3.3,
+       6.6,
+       3.3
+      ],
+      "wrap": true
+     },
+     "structural": true
+    },
+    {
+     "id": "p1-top_com_4_rank#2",
+     "name": "top_com_4_rank",
+     "nameIndex": 2,
+     "groupPath": [
+      "top_com_chart_half",
+      "top_com_list"
+     ],
+     "group": "top_com_list",
+     "outerGroup": "top_com_chart_half",
+     "box": [
+      1650.12,
+      988.47,
+      26.1,
+      11.03
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "right",
+        "runs": [
+         {
+          "t": "7-е",
+          "sz": 6.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Calibri",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       6.6,
+       3.3,
+       6.6,
+       3.3
+      ],
+      "wrap": true
+     },
+     "structural": true
+    },
+    {
+     "id": "p1-top_com_5_rank#2",
+     "name": "top_com_5_rank",
+     "nameIndex": 2,
+     "groupPath": [
+      "top_com_chart_half",
+      "top_com_list"
+     ],
+     "group": "top_com_list",
+     "outerGroup": "top_com_chart_half",
+     "box": [
+      1650.12,
+      998.65,
+      26.1,
+      11.03
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "right",
+        "runs": [
+         {
+          "t": "17-е",
+          "sz": 6.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Calibri",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       6.6,
+       3.3,
+       6.6,
+       3.3
+      ],
+      "wrap": true
+     },
+     "structural": true
+    },
+    {
+     "id": "p1-top_com_6_rank#2",
+     "name": "top_com_6_rank",
+     "nameIndex": 2,
+     "groupPath": [
+      "top_com_chart_half",
+      "top_com_list"
+     ],
+     "group": "top_com_list",
+     "outerGroup": "top_com_chart_half",
+     "box": [
+      1650.12,
+      1008.91,
+      26.1,
+      10.86
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "right",
+        "runs": [
+         {
+          "t": "19-е",
+          "sz": 6.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Calibri",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       6.6,
+       3.3,
+       6.6,
+       3.3
+      ],
+      "wrap": true
+     },
+     "structural": true
+    },
+    {
+     "id": "p1-top_com_7_rank#2",
+     "name": "top_com_7_rank",
+     "nameIndex": 2,
+     "groupPath": [
+      "top_com_chart_half",
+      "top_com_list"
+     ],
+     "group": "top_com_list",
+     "outerGroup": "top_com_chart_half",
+     "box": [
+      1650.12,
+      1019.0,
+      26.1,
+      11.03
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "right",
+        "runs": [
+         {
+          "t": "13-е",
+          "sz": 6.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Calibri",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       6.6,
+       3.3,
+       6.6,
+       3.3
+      ],
+      "wrap": true
+     },
+     "structural": true
+    },
+    {
+     "id": "p1-top_com_8_rank#2",
+     "name": "top_com_8_rank",
+     "nameIndex": 2,
+     "groupPath": [
+      "top_com_chart_half",
+      "top_com_list"
+     ],
+     "group": "top_com_list",
+     "outerGroup": "top_com_chart_half",
+     "box": [
+      1650.12,
+      1029.18,
+      26.1,
+      11.03
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "right",
+        "runs": [
+         {
+          "t": "19-е",
+          "sz": 6.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Calibri",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       6.6,
+       3.3,
+       6.6,
+       3.3
+      ],
+      "wrap": true
+     },
+     "structural": true
+    },
+    {
+     "id": "p1-top_com_9_rank#2",
+     "name": "top_com_9_rank",
+     "nameIndex": 2,
+     "groupPath": [
+      "top_com_chart_half",
+      "top_com_list"
+     ],
+     "group": "top_com_list",
+     "outerGroup": "top_com_chart_half",
+     "box": [
+      1650.12,
+      1039.35,
+      26.1,
+      11.03
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "right",
+        "runs": [
+         {
+          "t": "18-е",
+          "sz": 6.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Calibri",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       6.6,
+       3.3,
+       6.6,
+       3.3
+      ],
+      "wrap": true
+     },
+     "structural": true
+    },
+    {
+     "id": "p1-top_com_10_rank#2",
+     "name": "top_com_10_rank",
+     "nameIndex": 2,
+     "groupPath": [
+      "top_com_chart_half",
+      "top_com_list"
+     ],
+     "group": "top_com_list",
+     "outerGroup": "top_com_chart_half",
+     "box": [
+      1650.12,
+      1049.61,
+      26.1,
+      10.86
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "right",
+        "runs": [
+         {
+          "t": "32-е",
+          "sz": 6.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Calibri",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       6.6,
+       3.3,
+       6.6,
+       3.3
+      ],
+      "wrap": true
+     },
+     "structural": true
+    },
+    {
+     "id": "p1-top_com_text#2",
+     "name": "top_com_text",
+     "nameIndex": 2,
+     "groupPath": [
+      "top_com_chart_half"
+     ],
+     "group": "top_com_chart_half",
+     "outerGroup": "top_com_chart_half",
+     "box": [
+      1637.41,
+      924.73,
+      37.7,
+      24.38
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "right",
+        "runs": [
+         {
+          "t": "World",
+          "sz": 7.16,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       },
+       {
+        "align": "right",
+        "runs": [
+         {
+          "t": "rank",
+          "sz": 7.16,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       6.6,
+       3.3,
+       6.6,
+       3.3
+      ],
+      "wrap": false
+     },
+     "structural": true
+    },
+    {
+     "id": "p1-top_com_info",
+     "name": "top_com_info",
+     "nameIndex": 1,
+     "groupPath": [
+      "top_com_chart_half"
+     ],
+     "group": "top_com_chart_half",
+     "outerGroup": "top_com_chart_half",
+     "box": [
+      1324.38,
+      934.44,
+      140.5,
+      14.81
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Share of global output, 2024",
+          "sz": 7.04,
+          "b": true,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       6.2,
+       3.1,
+       6.2,
+       3.1
+      ],
+      "wrap": true
+     },
+     "structural": true
+    },
+    {
+     "id": "p1-top_com_subtitle#2",
+     "name": "top_com_subtitle",
+     "nameIndex": 2,
+     "groupPath": [
+      "top_com_chart_half"
+     ],
+     "group": "top_com_chart_half",
+     "outerGroup": "top_com_chart_half",
+     "box": [
+      1324.38,
+      913.03,
+      143.27,
+      20.82
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Extractive sector",
+          "sz": 12.0,
+          "b": true,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       6.2,
+       3.1,
+       6.2,
+       3.1
+      ],
+      "wrap": true
+     },
+     "structural": true
+    },
+    {
+     "id": "p1-top_com_source#2",
+     "name": "top_com_source",
+     "nameIndex": 2,
+     "groupPath": [
+      "top_com_chart_half"
+     ],
+     "group": "top_com_chart_half",
+     "outerGroup": "top_com_chart_half",
+     "box": [
+      1324.38,
+      1071.44,
+      99.33,
+      14.73
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Source: World Mining",
+          "sz": 6.67,
+          "b": false,
+          "i": true,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "",
+          "sz": 6.67,
+          "b": false,
+          "i": true,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       6.2,
+       3.1,
+       6.2,
+       3.1
+      ],
+      "wrap": true
+     },
+     "structural": true
     }
    ],
    "groupParents": {
@@ -11836,7 +15280,15 @@
     "infra_legend_avia_icon": "infra_legend_avia",
     "infra_legend_ports_icon": "infra_legend_ports",
     "metrics_12": "digit",
-    "infra_legend_auto": "digit"
+    "infra_legend_auto": "digit",
+    "metrics_28": "health",
+    "metrics_31": "health",
+    "metrics_30": "health",
+    "metrics_29": "health",
+    "metrics_32": "health",
+    "metrics_33": "health",
+    "agro_names": "agro",
+    "top_com_list": "top_com_chart_half"
    }
   }
  ],

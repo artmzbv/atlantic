@@ -524,9 +524,11 @@ const cloneRun = (run) => {
 };
 
 // Подчёркивание и цвет прогона из контента: у ссылки на глаголе их в шаблоне
-// нет, а на листе ссылки подчёркнуты и выделены цветом.
+// нет, а на листе ссылки подчёркнуты и выделены цветом. Шрифт — тоже: у мест
+// половинного «Добывающего сектора» в шаблоне Calibri, а должен быть Arial,
+// как у широкого (slideContent.js, alignRanks); так же рисует веб.
 const setRunStyle = (run, value) => {
-  if (value.u === undefined && value.color === undefined) return;
+  if (value.u === undefined && value.color === undefined && !value.font) return;
   let props = child(run, NS.a, 'rPr');
   if (!props) {
     props = run.ownerDocument.createElementNS(NS.a, 'a:rPr');
@@ -550,6 +552,18 @@ const setRunStyle = (run, value) => {
     fill.appendChild(srgb);
     // заливка идёт перед шрифтами и ссылкой
     props.insertBefore(fill, props.firstChild);
+  }
+  if (value.font) {
+    ['latin', 'ea', 'cs'].forEach((tag) => children(props, NS.a, tag)
+      .forEach((node) => props.removeChild(node)));
+    // шрифты — после заливки, перед ссылкой
+    const before = child(props, NS.a, 'sym') || child(props, NS.a, 'hlinkClick')
+      || child(props, NS.a, 'hlinkMouseOver') || child(props, NS.a, 'rtl') || child(props, NS.a, 'extLst');
+    ['latin', 'ea', 'cs'].forEach((tag) => {
+      const node = props.ownerDocument.createElementNS(NS.a, `a:${tag}`);
+      node.setAttribute('typeface', value.font);
+      props.insertBefore(node, before);
+    });
   }
 };
 
@@ -1319,6 +1333,23 @@ const hideTightLabels = (doc, seriesNodes, data, box) => {
   });
 };
 
+// Внешний уровень подписей оси с номерами групп («1»…«5» у пар «Ресурсы /
+// Использование» сельского хозяйства): на дашборде номера закрыты плашками
+// с названиями культур, а в половинном блоке слайда плашки стоят левее, и
+// номера вылезали между ними и подписями. На слайде номера стираются —
+// уровень остаётся (раскладка оси та же), веб их и не рисует.
+const blankNumberLevels = (doc) => {
+  Array.from(doc.getElementsByTagNameNS(NS.c, 'multiLvlStrCache')).forEach((cache) => {
+    const levels = Array.from(cache.getElementsByTagNameNS(NS.c, 'lvl'));
+    levels.slice(1).forEach((level) => {
+      const values = Array.from(level.getElementsByTagNameNS(NS.c, 'v'));
+      if (values.length && values.every((node) => /^\d+$/.test(node.textContent.trim()))) {
+        values.forEach((node) => { node.textContent = ''; });
+      }
+    });
+  });
+};
+
 // Кегль подписей категорий из данных (px макета): у Экваториальной Гвинеи
 // подписи столбцов воды на слайде — 4 pt. Правило то же в вебе (content.js).
 const setCategoryFont = (doc, sizePx) => {
@@ -1990,6 +2021,7 @@ const setChart = (doc, data, box, id) => {
   syncDataLabels(doc, activeSeries, data);
   hideTightLabels(doc, activeSeries, data, box);
   if (data.catSize) setCategoryFont(doc, data.catSize);
+  if (layoutOverride) blankNumberLevels(doc);
   if (layoutOverride && id && id.slice(id.indexOf('-') + 1) === 'generation_chart') {
     hideSmallShareLabels(doc, activeSeries, data, GENERATION_HIDDEN_PERCENT);
   }

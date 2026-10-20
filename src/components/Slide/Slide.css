@@ -578,8 +578,25 @@
   background: rgba(242, 193, 78, .1);
 }
 
-/* Переключатель «карта / графики» над правым краем карты: тихая
-   текстовая кнопка, видна только при редактировании (в PDF её нет). */
+/* Переключатель «карта / графики» над правым краем карты: появляется при
+   наведении на левую колонку (карту или места вместо неё) и на саму кнопку,
+   как подсветка мест в рядах; с клавиатуры — по фокусу. В PDF его нет. */
+.slide__map-zone {
+  position: absolute;
+}
+
+.slide__map-toggle {
+  opacity: 0;
+  transition: opacity .12s, border-color .12s, background-color .12s;
+}
+
+.slide__page:has(.slide__map-zone:hover) .slide__map-toggle,
+.slide__page:has([data-slot^="left-"]:hover) .slide__map-toggle,
+.slide__map-toggle:hover,
+.slide__map-toggle:focus-visible {
+  opacity: 1;
+}
+
 .slide__map-toggle {
   position: absolute;
   padding: 0 6px;
@@ -590,10 +607,10 @@
   font: 600 10px/14px Arial, sans-serif;
   text-align: center;
   cursor: pointer;
-  transition: border-color .12s, background-color .12s;
 }
 
 .slide__map-toggle:hover {
-  border-color: rgba(31, 56, 100, .55);
-  background: rgba(31, 56, 100, .04);
+  border-color: #1f3864;
+  background: #1f3864;
+  color: #fff;
 }

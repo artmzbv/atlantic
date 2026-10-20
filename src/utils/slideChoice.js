@@ -1,4 +1,5 @@
-// Выбор на слайде: направления правой колонки и правки рядов графиков.
+// Выбор на слайде: направления правой колонки, правки рядов графиков и
+// графики вместо карты в левой колонке.
 //
 // Приоритет источников: браузер → файл проекта
 // (src/data/slide/choice.json) → предвыбор. Браузер первый: правки,
@@ -10,7 +11,9 @@
 
 import saved from '../data/slide/choice.json';
 import suggested from '../data/slide/directions_suggested.json';
-import { DIRECTION_MAX, directionOf, toDirections } from './slideContent';
+import {
+  DIRECTION_MAX, ROW_LINES, directionOf, toDirections,
+} from './slideContent';
 
 // Дев-сервер переписывает choice.json при каждом выборе. Без этого
 // webpack заново выполнял бы этот модуль и все экраны, что его берут:
@@ -21,6 +24,7 @@ if (module.hot) module.hot.accept('../data/slide/choice.json');
 
 const DIRECTIONS = 'slide-directions';
 const CHARTS = 'slide-charts';
+const MAP = 'slide-map';
 
 // Сброс выбора в браузере. Когда выбор пересчитан целиком (новый предвыбор
 // тем по всем странам), в файле выбора меняется метка reset: браузер,
@@ -35,6 +39,7 @@ const RESET = 'slide-choice-reset';
     if (window.localStorage.getItem(RESET) === mark) return;
     window.localStorage.removeItem(DIRECTIONS);
     window.localStorage.removeItem(CHARTS);
+    window.localStorage.removeItem(MAP);
     window.localStorage.setItem(RESET, mark);
   } catch (error) {
     // хранилище недоступно — сбрасывать нечего
@@ -190,6 +195,38 @@ export const readCharts = (code) => chartsOnly(fromStorage(CHARTS, code))
 export const writeCharts = (code, overrides) => {
   toStorage(CHARTS, code, overrides);
   toProject(code, { charts: overrides });
+  announce(code);
+};
+
+// Графики вместо карты (левая колонка слайда, решение автора 2026-10-20):
+// места по уровням рядов, [ключ|null, …] — по месту на ряд. Нет записи —
+// на месте карта. «Вернули карту» в браузере хранится как false: пустое
+// значение уступило бы файлу выбора, где страна ещё с графиками.
+export const MAP_SLOTS = ROW_LINES.length;
+const mapOnly = (value) => (Array.isArray(value)
+  ? Array.from({ length: MAP_SLOTS }, (_, index) => (
+    typeof value[index] === 'string' && value[index] ? value[index] : null))
+  : null);
+
+const mapStored = (code) => {
+  try {
+    return JSON.parse(window.localStorage.getItem(MAP) || '{}')[code];
+  } catch (error) {
+    return undefined;
+  }
+};
+
+export const readMap = (code) => {
+  const stored = mapStored(code);
+  if (stored === false) return null;
+  return mapOnly(stored) || mapOnly((saved.map || {})[code]);
+};
+
+// slots — места слева (графики вместо карты) или null — вернуть карту
+export const writeMap = (code, slots) => {
+  const value = mapOnly(slots);
+  toStorage(MAP, code, value || false);
+  toProject(code, { map: value });
   announce(code);
 };
 

@@ -7,8 +7,8 @@ import { useSheet } from '../../contexts/SheetContext';
 import { DIRECTION_MAX, directionGroups } from '../../utils/slideContent';
 import { directionLabel, slideText as t } from '../../utils/slideLang';
 import {
-  CHOICE_EVENT, clearDirections, directionsOrigin, readCharts, readDirections, writeCharts,
-  writeDirections,
+  CHOICE_EVENT, clearDirections, directionsOrigin, readCharts, readDirections, readMap,
+  writeCharts, writeDirections, writeMap,
 } from '../../utils/slideChoice';
 import './CountryThemes.css';
 
@@ -203,6 +203,8 @@ const CountryThemes = () => {
     changed.forEach((row) => {
       if (row.origin === 'chosen') clearDirections(row.code);
       if (row.charts) writeCharts(row.code, {});
+      // графики вместо карты — тоже правка: по умолчанию на месте карта
+      if (row.map) writeMap(row.code, null);
     });
     clearTimeout(undoTimer.current);
     setUndo(null);
@@ -288,10 +290,14 @@ const CountryThemes = () => {
   }
 
   const chosen = rows.filter((row) => row.origin === 'chosen').length;
-  // страны, где что-то меняли: темы или графики рядов
+  // страны, где что-то меняли: темы, графики рядов или графики вместо карты
   const changed = rows
-    .map((row) => ({ ...row, charts: Object.keys(readCharts(row.code)).length > 0 }))
-    .filter((row) => row.origin === 'chosen' || row.charts);
+    .map((row) => ({
+      ...row,
+      charts: Object.keys(readCharts(row.code)).length > 0,
+      map: Boolean(readMap(row.code)),
+    }))
+    .filter((row) => row.origin === 'chosen' || row.charts || row.map);
 
   // Галочка у страны: стоит — темы выбраны; поставить — подтвердить
   // предвыбор как есть, снять — вернуть страну к предвыбору.

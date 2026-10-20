@@ -277,11 +277,17 @@
       35.0,
       98.07,
       361.14,
-      510.74
+      510.61
      ],
      "kind": "image",
      "image": {
-      "src": "image2.png"
+      "src": "image2.png",
+      "crop": {
+       "l": 0.0,
+       "t": 0.0,
+       "r": 0.0,
+       "b": 0.00025
+      }
      }
     },
     {
@@ -290,7 +296,7 @@
      "nameIndex": 1,
      "box": [
       28.86,
-      648.92,
+      645.35,
       363.81,
       25.85
      ],
@@ -953,7 +959,7 @@
          "position": "ctr",
          "numFmt": "0%",
          "font": {
-          "sz": 6.55,
+          "sz": 8.0,
           "b": false,
           "color": "#FFFFFF"
          },
@@ -977,7 +983,7 @@
          "position": "ctr",
          "numFmt": "0%",
          "font": {
-          "sz": 6.55,
+          "sz": 8.0,
           "b": false,
           "color": "#FFFFFF"
          },
@@ -1041,7 +1047,7 @@
          "position": "ctr",
          "numFmt": "0%",
          "font": {
-          "sz": 6.55,
+          "sz": 8.0,
           "b": false,
           "color": "#000000"
          },
@@ -1059,7 +1065,7 @@
        },
        "box": {
         "x": 0.0,
-        "y": 0.05806077903114375,
+        "y": 0.037734203258779346,
         "w": 0.6631592520217585,
         "h": 0.3578111922306564
        }
@@ -2113,7 +2119,7 @@
      "nameIndex": 1,
      "box": [
       438.36,
-      504.97,
+      505.42,
       254.68,
       154.73
      ],
@@ -2172,7 +2178,11 @@
      "id": "p1-el_firms",
      "name": "el_firms",
      "nameIndex": 1,
-     "outerGroup": "Группа 500",
+     "groupPath": [
+      "metrics_10"
+     ],
+     "group": "metrics_10",
+     "outerGroup": "metrics_10",
      "box": [
       541.5,
       603.24,
@@ -2218,7 +2228,11 @@
      "id": "p1-TextBox 3597",
      "name": "TextBox 3597",
      "nameIndex": 1,
-     "outerGroup": "Группа 500",
+     "groupPath": [
+      "metrics_10"
+     ],
+     "group": "metrics_10",
+     "outerGroup": "metrics_10",
      "box": [
       442.07,
       603.24,
@@ -2275,7 +2289,11 @@
      "id": "p1-el_firms_rank",
      "name": "el_firms_rank",
      "nameIndex": 1,
-     "outerGroup": "Группа 500",
+     "groupPath": [
+      "metrics_10"
+     ],
+     "group": "metrics_10",
+     "outerGroup": "metrics_10",
      "box": [
       574.19,
       603.24,
@@ -2331,7 +2349,11 @@
      "id": "p1-el_firms_year",
      "name": "el_firms_year",
      "nameIndex": 1,
-     "outerGroup": "Группа 500",
+     "groupPath": [
+      "metrics_10"
+     ],
+     "group": "metrics_10",
+     "outerGroup": "metrics_10",
      "box": [
       541.5,
       620.02,
@@ -2387,7 +2409,11 @@
      "id": "p1-el_access",
      "name": "el_access",
      "nameIndex": 1,
-     "outerGroup": "Группа 505",
+     "groupPath": [
+      "metrics_11"
+     ],
+     "group": "metrics_11",
+     "outerGroup": "metrics_11",
      "box": [
       541.5,
       515.76,
@@ -2433,7 +2459,11 @@
      "id": "p1-TextBox 3584",
      "name": "TextBox 3584",
      "nameIndex": 1,
-     "outerGroup": "Группа 505",
+     "groupPath": [
+      "metrics_11"
+     ],
+     "group": "metrics_11",
+     "outerGroup": "metrics_11",
      "box": [
       442.07,
       515.76,
@@ -2480,7 +2510,11 @@
      "id": "p1-TextBox 3588",
      "name": "TextBox 3588",
      "nameIndex": 1,
-     "outerGroup": "Группа 505",
+     "groupPath": [
+      "metrics_11"
+     ],
+     "group": "metrics_11",
+     "outerGroup": "metrics_11",
      "box": [
       541.5,
       534.38,
@@ -2556,7 +2590,11 @@
      "id": "p1-el_rank",
      "name": "el_rank",
      "nameIndex": 1,
-     "outerGroup": "Группа 505",
+     "groupPath": [
+      "metrics_11"
+     ],
+     "group": "metrics_11",
+     "outerGroup": "metrics_11",
      "box": [
       574.19,
       515.76,
@@ -2602,7 +2640,11 @@
      "id": "p1-el_losses",
      "name": "el_losses",
      "nameIndex": 1,
-     "outerGroup": "Группа 510",
+     "groupPath": [
+      "metrics_12"
+     ],
+     "group": "metrics_12",
+     "outerGroup": "metrics_12",
      "box": [
       541.5,
       559.91,
@@ -2648,7 +2690,11 @@
      "id": "p1-el_losses_title",
      "name": "el_losses_title",
      "nameIndex": 1,
-     "outerGroup": "Группа 510",
+     "groupPath": [
+      "metrics_12"
+     ],
+     "group": "metrics_12",
+     "outerGroup": "metrics_12",
      "box": [
       442.07,
       559.91,
@@ -2695,7 +2741,11 @@
      "id": "p1-el_losses_africa",
      "name": "el_losses_africa",
      "nameIndex": 1,
-     "outerGroup": "Группа 510",
+     "groupPath": [
+      "metrics_12"
+     ],
+     "group": "metrics_12",
+     "outerGroup": "metrics_12",
      "box": [
       574.19,
       559.91,
@@ -2742,7 +2792,11 @@
      "id": "p1-el_losses_year",
      "name": "el_losses_year",
      "nameIndex": 1,
-     "outerGroup": "Группа 510",
+     "groupPath": [
+      "metrics_12"
+     ],
+     "group": "metrics_12",
+     "outerGroup": "metrics_12",
      "box": [
       541.5,
       577.71,
@@ -2792,52 +2846,6 @@
        2.8
       ],
       "wrap": false
-     }
-    },
-    {
-     "id": "p1-poll_fuels_hh_comment",
-     "name": "poll_fuels_hh_comment",
-     "nameIndex": 1,
-     "outerGroup": "Группа 510",
-     "box": [
-      616.1,
-      561.66,
-      70.51,
-      24.95
-     ],
-     "kind": "text",
-     "geom": "rect",
-     "text": {
-      "paragraphs": [
-       {
-        "align": "left",
-        "runs": [
-         {
-          "t": "*bois, charbon (de bois), fumier, résidus végétaux, kérosène",
-          "sz": 5.33,
-          "b": false,
-          "i": true,
-          "u": false,
-          "color": "#000000",
-          "font": "Arial",
-          "spc": null
-         }
-        ],
-        "lineSpacing": null,
-        "spaceBefore": 0,
-        "spaceAfter": 0,
-        "bullet": null,
-        "marginLeft": 0
-       }
-      ],
-      "anchor": "flex-start",
-      "pad": [
-       5.5,
-       2.8,
-       5.5,
-       2.8
-      ],
-      "wrap": true
      }
     },
     {
@@ -2899,1818 +2907,6 @@
         "runs": [
          {
           "t": "Source : Banque mondiale, OMS",
-          "sz": 6.67,
-          "b": false,
-          "i": true,
-          "u": false,
-          "color": "#000000",
-          "font": "Arial",
-          "spc": null
-         },
-         {
-          "t": "",
-          "sz": 6.67,
-          "b": false,
-          "i": true,
-          "u": false,
-          "color": "#000000",
-          "font": "Arial",
-          "spc": null
-         },
-         {
-          "t": "",
-          "sz": 6.67,
-          "b": false,
-          "i": true,
-          "u": false,
-          "color": "#000000",
-          "font": "Arial",
-          "spc": null
-         }
-        ],
-        "lineSpacing": null,
-        "spaceBefore": 0,
-        "spaceAfter": 0,
-        "bullet": null,
-        "marginLeft": 0
-       }
-      ],
-      "anchor": "flex-start",
-      "pad": [
-       6.2,
-       3.1,
-       6.2,
-       3.1
-      ],
-      "wrap": true
-     },
-     "structural": true
-    },
-    {
-     "id": "p1-Прямоугольник 387",
-     "name": "Прямоугольник 387",
-     "nameIndex": 1,
-     "groupPath": [
-      "digit"
-     ],
-     "group": "digit",
-     "outerGroup": "digit",
-     "box": [
-      1628.51,
-      108.79,
-      269.31,
-      171.38
-     ],
-     "fill": "#F2F2F2",
-     "kind": "shape",
-     "geom": "rect",
-     "structural": true
-    },
-    {
-     "id": "p1-broad_mob_conn",
-     "name": "broad_mob_conn",
-     "nameIndex": 1,
-     "groupPath": [
-      "digit"
-     ],
-     "group": "digit",
-     "outerGroup": "digit",
-     "box": [
-      1637.64,
-      233.69,
-      40.75,
-      22.43
-     ],
-     "kind": "text",
-     "geom": "rect",
-     "text": {
-      "paragraphs": [
-       {
-        "align": "left",
-        "runs": [
-         {
-          "t": "84%",
-          "sz": 13.33,
-          "b": false,
-          "i": false,
-          "u": false,
-          "color": "#000000",
-          "font": "Arial",
-          "spc": null
-         }
-        ],
-        "lineSpacing": null,
-        "spaceBefore": 0,
-        "spaceAfter": 0,
-        "bullet": null,
-        "marginLeft": 0
-       }
-      ],
-      "anchor": "flex-start",
-      "pad": [
-       6.2,
-       3.1,
-       6.2,
-       3.1
-      ],
-      "wrap": true
-     }
-    },
-    {
-     "id": "p1-TextBox 97",
-     "name": "TextBox 97",
-     "nameIndex": 1,
-     "groupPath": [
-      "digit"
-     ],
-     "group": "digit",
-     "outerGroup": "digit",
-     "box": [
-      1637.64,
-      216.46,
-      106.18,
-      22.43
-     ],
-     "kind": "text",
-     "geom": "rect",
-     "text": {
-      "paragraphs": [
-       {
-        "align": "left",
-        "runs": [
-         {
-          "t": "Connexions 3G+, % des connexions mobiles",
-          "sz": 6.67,
-          "b": false,
-          "i": false,
-          "u": false,
-          "color": "#000000",
-          "font": "Arial",
-          "spc": null
-         },
-         {
-          "t": "",
-          "sz": 6.67,
-          "b": false,
-          "i": false,
-          "u": false,
-          "color": "#000000",
-          "font": "Arial",
-          "spc": null
-         },
-         {
-          "t": "",
-          "sz": 6.67,
-          "b": false,
-          "i": false,
-          "u": false,
-          "color": "#000000",
-          "font": "Arial",
-          "spc": null
-         },
-         {
-          "t": "",
-          "sz": 6.67,
-          "b": false,
-          "i": false,
-          "u": false,
-          "color": "#000000",
-          "font": "Arial",
-          "spc": null
-         },
-         {
-          "t": "",
-          "sz": 6.67,
-          "b": false,
-          "i": false,
-          "u": false,
-          "color": "#000000",
-          "font": "Arial",
-          "spc": null
-         }
-        ],
-        "lineSpacing": null,
-        "spaceBefore": 0,
-        "spaceAfter": 0,
-        "bullet": null,
-        "marginLeft": 0
-       }
-      ],
-      "anchor": "flex-start",
-      "pad": [
-       6.2,
-       3.1,
-       6.2,
-       3.1
-      ],
-      "wrap": true
-     }
-    },
-    {
-     "id": "p1-broad_mob_conn_rank",
-     "name": "broad_mob_conn_rank",
-     "nameIndex": 1,
-     "groupPath": [
-      "digit"
-     ],
-     "group": "digit",
-     "outerGroup": "digit",
-     "box": [
-      1669.47,
-      233.69,
-      60.39,
-      22.43
-     ],
-     "kind": "text",
-     "geom": "rect",
-     "text": {
-      "paragraphs": [
-       {
-        "align": "left",
-        "runs": [
-         {
-          "t": "35/54",
-          "sz": 13.33,
-          "b": false,
-          "i": false,
-          "u": false,
-          "color": "#9A4937",
-          "font": "Arial",
-          "spc": null
-         }
-        ],
-        "lineSpacing": null,
-        "spaceBefore": 0,
-        "spaceAfter": 0,
-        "bullet": null,
-        "marginLeft": 0
-       }
-      ],
-      "anchor": "flex-start",
-      "pad": [
-       6.2,
-       3.1,
-       6.2,
-       3.1
-      ],
-      "wrap": true
-     }
-    },
-    {
-     "id": "p1-broad_mob_conn_year",
-     "name": "broad_mob_conn_year",
-     "nameIndex": 1,
-     "groupPath": [
-      "digit"
-     ],
-     "group": "digit",
-     "outerGroup": "digit",
-     "box": [
-      1637.64,
-      249.1,
-      40.75,
-      12.74
-     ],
-     "kind": "text",
-     "geom": "rect",
-     "text": {
-      "paragraphs": [
-       {
-        "align": "left",
-        "runs": [
-         {
-          "t": "2025",
-          "sz": 5.33,
-          "b": false,
-          "i": false,
-          "u": false,
-          "color": "#000000",
-          "font": "Arial",
-          "spc": null
-         },
-         {
-          "t": "",
-          "sz": 5.33,
-          "b": false,
-          "i": false,
-          "u": false,
-          "color": "#000000",
-          "font": "Arial",
-          "spc": null
-         }
-        ],
-        "lineSpacing": null,
-        "spaceBefore": 0,
-        "spaceAfter": 0,
-        "bullet": null,
-        "marginLeft": 0
-       }
-      ],
-      "anchor": "flex-start",
-      "pad": [
-       6.2,
-       3.1,
-       6.2,
-       3.1
-      ],
-      "wrap": false
-     }
-    },
-    {
-     "id": "p1-median_speed_fixed_internet_ookla",
-     "name": "median_speed_fixed_internet_ookla",
-     "nameIndex": 1,
-     "groupPath": [
-      "digit"
-     ],
-     "group": "digit",
-     "outerGroup": "digit",
-     "box": [
-      1774.81,
-      233.69,
-      32.01,
-      22.43
-     ],
-     "kind": "text",
-     "geom": "rect",
-     "text": {
-      "paragraphs": [
-       {
-        "align": "left",
-        "runs": [
-         {
-          "t": "19",
-          "sz": 13.33,
-          "b": false,
-          "i": false,
-          "u": false,
-          "color": "#000000",
-          "font": "Arial",
-          "spc": null
-         }
-        ],
-        "lineSpacing": null,
-        "spaceBefore": 0,
-        "spaceAfter": 0,
-        "bullet": null,
-        "marginLeft": 0
-       }
-      ],
-      "anchor": "flex-start",
-      "pad": [
-       6.2,
-       3.1,
-       6.2,
-       3.1
-      ],
-      "wrap": true
-     }
-    },
-    {
-     "id": "p1-TextBox 3707",
-     "name": "TextBox 3707",
-     "nameIndex": 1,
-     "groupPath": [
-      "digit"
-     ],
-     "group": "digit",
-     "outerGroup": "digit",
-     "box": [
-      1774.81,
-      216.46,
-      102.28,
-      22.43
-     ],
-     "kind": "text",
-     "geom": "rect",
-     "text": {
-      "paragraphs": [
-       {
-        "align": "left",
-        "runs": [
-         {
-          "t": "Débit descendant médian du haut débit fixe, Mbit/s*",
-          "sz": 6.67,
-          "b": false,
-          "i": false,
-          "u": false,
-          "color": "#000000",
-          "font": "Arial",
-          "spc": null
-         }
-        ],
-        "lineSpacing": null,
-        "spaceBefore": 0,
-        "spaceAfter": 0,
-        "bullet": null,
-        "marginLeft": 0
-       }
-      ],
-      "anchor": "flex-start",
-      "pad": [
-       6.2,
-       3.1,
-       6.2,
-       3.1
-      ],
-      "wrap": true
-     }
-    },
-    {
-     "id": "p1-TextBox 3705",
-     "name": "TextBox 3705",
-     "nameIndex": 1,
-     "groupPath": [
-      "digit"
-     ],
-     "group": "digit",
-     "outerGroup": "digit",
-     "box": [
-      1774.81,
-      249.1,
-      32.01,
-      12.74
-     ],
-     "kind": "text",
-     "geom": "rect",
-     "text": {
-      "paragraphs": [
-       {
-        "align": "left",
-        "runs": [
-         {
-          "t": "2026",
-          "sz": 5.33,
-          "b": false,
-          "i": false,
-          "u": false,
-          "color": "#000000",
-          "font": "Arial",
-          "spc": null
-         },
-         {
-          "t": "",
-          "sz": 5.33,
-          "b": false,
-          "i": false,
-          "u": false,
-          "color": "#000000",
-          "font": "Arial",
-          "spc": null
-         }
-        ],
-        "lineSpacing": null,
-        "spaceBefore": 0,
-        "spaceAfter": 0,
-        "bullet": null,
-        "marginLeft": 0
-       }
-      ],
-      "anchor": "flex-start",
-      "pad": [
-       6.2,
-       3.1,
-       6.2,
-       3.1
-      ],
-      "wrap": false
-     }
-    },
-    {
-     "id": "p1-TextBox 3709",
-     "name": "TextBox 3709",
-     "nameIndex": 1,
-     "groupPath": [
-      "digit"
-     ],
-     "group": "digit",
-     "outerGroup": "digit",
-     "box": [
-      1810.64,
-      233.69,
-      43.52,
-      22.43
-     ],
-     "kind": "text",
-     "geom": "rect",
-     "text": {
-      "paragraphs": [
-       {
-        "align": "left",
-        "runs": [
-         {
-          "t": "128",
-          "sz": 13.33,
-          "b": false,
-          "i": false,
-          "u": false,
-          "color": "#9A4937",
-          "font": "Arial",
-          "spc": null
-         }
-        ],
-        "lineSpacing": null,
-        "spaceBefore": 0,
-        "spaceAfter": 0,
-        "bullet": null,
-        "marginLeft": 0
-       }
-      ],
-      "anchor": "flex-start",
-      "pad": [
-       6.2,
-       3.1,
-       6.2,
-       3.1
-      ],
-      "wrap": true
-     }
-    },
-    {
-     "id": "p1-TextBox 3710",
-     "name": "TextBox 3710",
-     "nameIndex": 1,
-     "groupPath": [
-      "digit"
-     ],
-     "group": "digit",
-     "outerGroup": "digit",
-     "box": [
-      1810.64,
-      249.1,
-      59.53,
-      12.74
-     ],
-     "kind": "text",
-     "geom": "rect",
-     "text": {
-      "paragraphs": [
-       {
-        "align": "left",
-        "runs": [
-         {
-          "t": "moyenne mondiale",
-          "sz": 5.33,
-          "b": false,
-          "i": false,
-          "u": false,
-          "color": "#9A4937",
-          "font": "Arial",
-          "spc": null
-         }
-        ],
-        "lineSpacing": null,
-        "spaceBefore": 0,
-        "spaceAfter": 0,
-        "bullet": null,
-        "marginLeft": 0
-       }
-      ],
-      "anchor": "flex-start",
-      "pad": [
-       6.2,
-       3.1,
-       6.2,
-       3.1
-      ],
-      "wrap": true
-     },
-     "structural": true
-    },
-    {
-     "id": "p1-ind_mob",
-     "name": "ind_mob",
-     "nameIndex": 1,
-     "groupPath": [
-      "digit"
-     ],
-     "group": "digit",
-     "outerGroup": "digit",
-     "box": [
-      1774.81,
-      183.43,
-      39.21,
-      22.43
-     ],
-     "kind": "text",
-     "geom": "rect",
-     "text": {
-      "paragraphs": [
-       {
-        "align": "left",
-        "runs": [
-         {
-          "t": "85%",
-          "sz": 13.33,
-          "b": false,
-          "i": false,
-          "u": false,
-          "color": "#000000",
-          "font": "Arial",
-          "spc": null
-         }
-        ],
-        "lineSpacing": null,
-        "spaceBefore": 0,
-        "spaceAfter": 0,
-        "bullet": null,
-        "marginLeft": 0
-       }
-      ],
-      "anchor": "flex-start",
-      "pad": [
-       6.2,
-       3.1,
-       6.2,
-       3.1
-      ],
-      "wrap": true
-     }
-    },
-    {
-     "id": "p1-TextBox 90",
-     "name": "TextBox 90",
-     "nameIndex": 1,
-     "groupPath": [
-      "digit"
-     ],
-     "group": "digit",
-     "outerGroup": "digit",
-     "box": [
-      1774.81,
-      166.77,
-      79.35,
-      22.43
-     ],
-     "kind": "text",
-     "geom": "rect",
-     "text": {
-      "paragraphs": [
-       {
-        "align": "left",
-        "runs": [
-         {
-          "t": "Connexions mobiles, % des habitants",
-          "sz": 6.67,
-          "b": false,
-          "i": false,
-          "u": false,
-          "color": "#000000",
-          "font": "Arial",
-          "spc": null
-         },
-         {
-          "t": "",
-          "sz": 6.67,
-          "b": false,
-          "i": false,
-          "u": false,
-          "color": "#000000",
-          "font": "Arial",
-          "spc": null
-         },
-         {
-          "t": "",
-          "sz": 6.67,
-          "b": false,
-          "i": false,
-          "u": false,
-          "color": "#000000",
-          "font": "Arial",
-          "spc": null
-         }
-        ],
-        "lineSpacing": null,
-        "spaceBefore": 0,
-        "spaceAfter": 0,
-        "bullet": null,
-        "marginLeft": 0
-       }
-      ],
-      "anchor": "flex-start",
-      "pad": [
-       6.2,
-       3.1,
-       6.2,
-       3.1
-      ],
-      "wrap": true
-     },
-     "structural": true
-    },
-    {
-     "id": "p1-ind_mob_rank",
-     "name": "ind_mob_rank",
-     "nameIndex": 1,
-     "groupPath": [
-      "digit"
-     ],
-     "group": "digit",
-     "outerGroup": "digit",
-     "box": [
-      1810.64,
-      183.43,
-      49.32,
-      22.43
-     ],
-     "kind": "text",
-     "geom": "rect",
-     "text": {
-      "paragraphs": [
-       {
-        "align": "left",
-        "runs": [
-         {
-          "t": "35/54",
-          "sz": 13.33,
-          "b": false,
-          "i": false,
-          "u": false,
-          "color": "#9A4937",
-          "font": "Arial",
-          "spc": null
-         }
-        ],
-        "lineSpacing": null,
-        "spaceBefore": 0,
-        "spaceAfter": 0,
-        "bullet": null,
-        "marginLeft": 0
-       }
-      ],
-      "anchor": "flex-start",
-      "pad": [
-       6.2,
-       3.1,
-       6.2,
-       3.1
-      ],
-      "wrap": true
-     }
-    },
-    {
-     "id": "p1-ind_mob_year",
-     "name": "ind_mob_year",
-     "nameIndex": 1,
-     "groupPath": [
-      "digit"
-     ],
-     "group": "digit",
-     "outerGroup": "digit",
-     "box": [
-      1774.81,
-      200.26,
-      32.01,
-      12.74
-     ],
-     "kind": "text",
-     "geom": "rect",
-     "text": {
-      "paragraphs": [
-       {
-        "align": "left",
-        "runs": [
-         {
-          "t": "2025",
-          "sz": 5.33,
-          "b": false,
-          "i": false,
-          "u": false,
-          "color": "#000000",
-          "font": "Arial",
-          "spc": null
-         },
-         {
-          "t": "",
-          "sz": 5.33,
-          "b": false,
-          "i": false,
-          "u": false,
-          "color": "#000000",
-          "font": "Arial",
-          "spc": null
-         }
-        ],
-        "lineSpacing": null,
-        "spaceBefore": 0,
-        "spaceAfter": 0,
-        "bullet": null,
-        "marginLeft": 0
-       }
-      ],
-      "anchor": "flex-start",
-      "pad": [
-       6.2,
-       3.1,
-       6.2,
-       3.1
-      ],
-      "wrap": false
-     }
-    },
-    {
-     "id": "p1-price_mob_internet",
-     "name": "price_mob_internet",
-     "nameIndex": 1,
-     "groupPath": [
-      "digit"
-     ],
-     "group": "digit",
-     "outerGroup": "digit",
-     "box": [
-      1637.64,
-      183.43,
-      40.75,
-      22.43
-     ],
-     "kind": "text",
-     "geom": "rect",
-     "text": {
-      "paragraphs": [
-       {
-        "align": "left",
-        "runs": [
-         {
-          "t": "1,5",
-          "sz": 13.33,
-          "b": false,
-          "i": false,
-          "u": false,
-          "color": "#000000",
-          "font": "Arial",
-          "spc": null
-         }
-        ],
-        "lineSpacing": null,
-        "spaceBefore": 0,
-        "spaceAfter": 0,
-        "bullet": null,
-        "marginLeft": 0
-       }
-      ],
-      "anchor": "flex-start",
-      "pad": [
-       6.2,
-       3.1,
-       6.2,
-       3.1
-      ],
-      "wrap": true
-     }
-    },
-    {
-     "id": "p1-TextBox 132",
-     "name": "TextBox 132",
-     "nameIndex": 1,
-     "groupPath": [
-      "digit"
-     ],
-     "group": "digit",
-     "outerGroup": "digit",
-     "box": [
-      1637.64,
-      166.77,
-      90.24,
-      22.43
-     ],
-     "kind": "text",
-     "geom": "rect",
-     "text": {
-      "paragraphs": [
-       {
-        "align": "left",
-        "runs": [
-         {
-          "t": "Prix du Go mobile, USD",
-          "sz": 6.67,
-          "b": false,
-          "i": false,
-          "u": false,
-          "color": "#000000",
-          "font": "Arial",
-          "spc": null
-         }
-        ],
-        "lineSpacing": null,
-        "spaceBefore": 0,
-        "spaceAfter": 0,
-        "bullet": null,
-        "marginLeft": 0
-       }
-      ],
-      "anchor": "flex-start",
-      "pad": [
-       6.2,
-       3.1,
-       6.2,
-       3.1
-      ],
-      "wrap": true
-     }
-    },
-    {
-     "id": "p1-price_mob_internet_rank",
-     "name": "price_mob_internet_rank",
-     "nameIndex": 1,
-     "groupPath": [
-      "digit"
-     ],
-     "group": "digit",
-     "outerGroup": "digit",
-     "box": [
-      1669.47,
-      183.43,
-      46.94,
-      22.43
-     ],
-     "kind": "text",
-     "geom": "rect",
-     "text": {
-      "paragraphs": [
-       {
-        "align": "left",
-        "runs": [
-         {
-          "t": "30",
-          "sz": 13.33,
-          "b": false,
-          "i": false,
-          "u": false,
-          "color": "#9A4937",
-          "font": "Arial",
-          "spc": null
-         },
-         {
-          "t": "/54",
-          "sz": 13.33,
-          "b": false,
-          "i": false,
-          "u": false,
-          "color": "#9A4937",
-          "font": "Arial",
-          "spc": null
-         }
-        ],
-        "lineSpacing": null,
-        "spaceBefore": 0,
-        "spaceAfter": 0,
-        "bullet": null,
-        "marginLeft": 0
-       }
-      ],
-      "anchor": "flex-start",
-      "pad": [
-       6.2,
-       3.1,
-       6.2,
-       3.1
-      ],
-      "wrap": true
-     }
-    },
-    {
-     "id": "p1-price_mob_internet_year",
-     "name": "price_mob_internet_year",
-     "nameIndex": 1,
-     "groupPath": [
-      "digit"
-     ],
-     "group": "digit",
-     "outerGroup": "digit",
-     "box": [
-      1637.64,
-      200.26,
-      35.21,
-      12.74
-     ],
-     "kind": "text",
-     "geom": "rect",
-     "text": {
-      "paragraphs": [
-       {
-        "align": "left",
-        "runs": [
-         {
-          "t": "2025",
-          "sz": 5.33,
-          "b": false,
-          "i": false,
-          "u": false,
-          "color": "#000000",
-          "font": "Arial",
-          "spc": null
-         }
-        ],
-        "lineSpacing": null,
-        "spaceBefore": 0,
-        "spaceAfter": 0,
-        "bullet": null,
-        "marginLeft": 0
-       }
-      ],
-      "anchor": "flex-start",
-      "pad": [
-       6.2,
-       3.1,
-       6.2,
-       3.1
-      ],
-      "wrap": false
-     }
-    },
-    {
-     "id": "p1-made_rec_paym",
-     "name": "made_rec_paym",
-     "nameIndex": 1,
-     "groupPath": [
-      "digit"
-     ],
-     "group": "digit",
-     "outerGroup": "digit",
-     "box": [
-      1774.81,
-      130.78,
-      46.52,
-      22.43
-     ],
-     "kind": "text",
-     "geom": "rect",
-     "text": {
-      "paragraphs": [
-       {
-        "align": "left",
-        "runs": [
-         {
-          "t": "21%",
-          "sz": 13.33,
-          "b": false,
-          "i": false,
-          "u": false,
-          "color": "#000000",
-          "font": "Arial",
-          "spc": null
-         }
-        ],
-        "lineSpacing": null,
-        "spaceBefore": 0,
-        "spaceAfter": 0,
-        "bullet": null,
-        "marginLeft": 0
-       }
-      ],
-      "anchor": "flex-start",
-      "pad": [
-       6.2,
-       3.1,
-       6.2,
-       3.1
-      ],
-      "wrap": true
-     }
-    },
-    {
-     "id": "p1-TextBox 138",
-     "name": "TextBox 138",
-     "nameIndex": 1,
-     "groupPath": [
-      "digit"
-     ],
-     "group": "digit",
-     "outerGroup": "digit",
-     "box": [
-      1774.81,
-      113.29,
-      105.62,
-      22.43
-     ],
-     "kind": "text",
-     "geom": "rect",
-     "text": {
-      "paragraphs": [
-       {
-        "align": "left",
-        "runs": [
-         {
-          "t": "Population utilisant les paiements numériques, %",
-          "sz": 6.67,
-          "b": false,
-          "i": false,
-          "u": false,
-          "color": "#000000",
-          "font": "Arial",
-          "spc": null
-         }
-        ],
-        "lineSpacing": null,
-        "spaceBefore": 0,
-        "spaceAfter": 0,
-        "bullet": null,
-        "marginLeft": 0
-       }
-      ],
-      "anchor": "flex-start",
-      "pad": [
-       6.2,
-       3.1,
-       6.2,
-       3.1
-      ],
-      "wrap": true
-     }
-    },
-    {
-     "id": "p1-benchmark_made_rec_paym_value",
-     "name": "benchmark_made_rec_paym_value",
-     "nameIndex": 1,
-     "groupPath": [
-      "digit"
-     ],
-     "group": "digit",
-     "outerGroup": "digit",
-     "box": [
-      1810.64,
-      130.78,
-      43.59,
-      22.43
-     ],
-     "kind": "text",
-     "geom": "rect",
-     "text": {
-      "paragraphs": [
-       {
-        "align": "left",
-        "runs": [
-         {
-          "t": "36%",
-          "sz": 13.33,
-          "b": false,
-          "i": false,
-          "u": false,
-          "color": "#9A4937",
-          "font": "Arial",
-          "spc": null
-         }
-        ],
-        "lineSpacing": null,
-        "spaceBefore": 0,
-        "spaceAfter": 0,
-        "bullet": null,
-        "marginLeft": 0
-       }
-      ],
-      "anchor": "flex-start",
-      "pad": [
-       6.2,
-       3.1,
-       6.2,
-       3.1
-      ],
-      "wrap": true
-     }
-    },
-    {
-     "id": "p1-made_rec_paym_year",
-     "name": "made_rec_paym_year",
-     "nameIndex": 1,
-     "groupPath": [
-      "digit"
-     ],
-     "group": "digit",
-     "outerGroup": "digit",
-     "box": [
-      1774.81,
-      146.61,
-      35.82,
-      12.74
-     ],
-     "kind": "text",
-     "geom": "rect",
-     "text": {
-      "paragraphs": [
-       {
-        "align": "left",
-        "runs": [
-         {
-          "t": "2024",
-          "sz": 5.33,
-          "b": false,
-          "i": false,
-          "u": false,
-          "color": "#000000",
-          "font": "Arial",
-          "spc": null
-         },
-         {
-          "t": "",
-          "sz": 5.33,
-          "b": false,
-          "i": false,
-          "u": false,
-          "color": "#000000",
-          "font": "Arial",
-          "spc": null
-         }
-        ],
-        "lineSpacing": null,
-        "spaceBefore": 0,
-        "spaceAfter": 0,
-        "bullet": null,
-        "marginLeft": 0
-       }
-      ],
-      "anchor": "flex-start",
-      "pad": [
-       6.2,
-       3.1,
-       6.2,
-       3.1
-      ],
-      "wrap": false
-     }
-    },
-    {
-     "id": "p1-TextBox 165",
-     "name": "TextBox 165",
-     "nameIndex": 1,
-     "groupPath": [
-      "digit"
-     ],
-     "group": "digit",
-     "outerGroup": "digit",
-     "box": [
-      1810.64,
-      146.61,
-      70.52,
-      19.2
-     ],
-     "kind": "text",
-     "geom": "rect",
-     "text": {
-      "paragraphs": [
-       {
-        "align": "left",
-        "runs": [
-         {
-          "t": "moyenne de l'Afrique subsaharienne en 2024",
-          "sz": 5.33,
-          "b": false,
-          "i": false,
-          "u": false,
-          "color": "#9A4937",
-          "font": "Arial",
-          "spc": null
-         }
-        ],
-        "lineSpacing": null,
-        "spaceBefore": 0,
-        "spaceAfter": 0,
-        "bullet": null,
-        "marginLeft": 0
-       }
-      ],
-      "anchor": "flex-start",
-      "pad": [
-       6.2,
-       3.1,
-       6.2,
-       3.1
-      ],
-      "wrap": true
-     }
-    },
-    {
-     "id": "p1-ind_internet",
-     "name": "ind_internet",
-     "nameIndex": 1,
-     "groupPath": [
-      "digit"
-     ],
-     "group": "digit",
-     "outerGroup": "digit",
-     "box": [
-      1637.64,
-      130.78,
-      47.16,
-      22.43
-     ],
-     "kind": "text",
-     "geom": "rect",
-     "text": {
-      "paragraphs": [
-       {
-        "align": "left",
-        "runs": [
-         {
-          "t": "33%",
-          "sz": 13.33,
-          "b": false,
-          "i": false,
-          "u": false,
-          "color": "#000000",
-          "font": "Arial",
-          "spc": null
-         }
-        ],
-        "lineSpacing": null,
-        "spaceBefore": 0,
-        "spaceAfter": 0,
-        "bullet": null,
-        "marginLeft": 0
-       }
-      ],
-      "anchor": "flex-start",
-      "pad": [
-       6.2,
-       3.1,
-       6.2,
-       3.1
-      ],
-      "wrap": true
-     }
-    },
-    {
-     "id": "p1-TextBox 3587",
-     "name": "TextBox 3587",
-     "nameIndex": 1,
-     "groupPath": [
-      "digit"
-     ],
-     "group": "digit",
-     "outerGroup": "digit",
-     "box": [
-      1637.64,
-      113.29,
-      115.77,
-      22.43
-     ],
-     "kind": "text",
-     "geom": "rect",
-     "text": {
-      "paragraphs": [
-       {
-        "align": "left",
-        "runs": [
-         {
-          "t": "Internautes, % de la population",
-          "sz": 6.67,
-          "b": false,
-          "i": false,
-          "u": false,
-          "color": "#000000",
-          "font": "Arial",
-          "spc": null
-         }
-        ],
-        "lineSpacing": null,
-        "spaceBefore": 0,
-        "spaceAfter": 0,
-        "bullet": null,
-        "marginLeft": 0
-       }
-      ],
-      "anchor": "flex-start",
-      "pad": [
-       6.2,
-       3.1,
-       6.2,
-       3.1
-      ],
-      "wrap": true
-     },
-     "structural": true
-    },
-    {
-     "id": "p1-ind_internet_rank",
-     "name": "ind_internet_rank",
-     "nameIndex": 1,
-     "groupPath": [
-      "digit"
-     ],
-     "group": "digit",
-     "outerGroup": "digit",
-     "box": [
-      1669.47,
-      130.78,
-      54.32,
-      22.43
-     ],
-     "kind": "text",
-     "geom": "rect",
-     "text": {
-      "paragraphs": [
-       {
-        "align": "left",
-        "runs": [
-         {
-          "t": "32/54",
-          "sz": 13.33,
-          "b": false,
-          "i": false,
-          "u": false,
-          "color": "#9A4937",
-          "font": "Arial",
-          "spc": null
-         }
-        ],
-        "lineSpacing": null,
-        "spaceBefore": 0,
-        "spaceAfter": 0,
-        "bullet": null,
-        "marginLeft": 0
-       }
-      ],
-      "anchor": "flex-start",
-      "pad": [
-       6.2,
-       3.1,
-       6.2,
-       3.1
-      ],
-      "wrap": true
-     }
-    },
-    {
-     "id": "p1-ind_internet_year",
-     "name": "ind_internet_year",
-     "nameIndex": 1,
-     "groupPath": [
-      "digit"
-     ],
-     "group": "digit",
-     "outerGroup": "digit",
-     "box": [
-      1637.64,
-      146.61,
-      40.75,
-      12.74
-     ],
-     "kind": "text",
-     "geom": "rect",
-     "text": {
-      "paragraphs": [
-       {
-        "align": "left",
-        "runs": [
-         {
-          "t": "2024",
-          "sz": 5.33,
-          "b": false,
-          "i": false,
-          "u": false,
-          "color": "#000000",
-          "font": "Arial",
-          "spc": null
-         },
-         {
-          "t": "",
-          "sz": 5.33,
-          "b": false,
-          "i": false,
-          "u": false,
-          "color": "#000000",
-          "font": "Arial",
-          "spc": null
-         },
-         {
-          "t": "",
-          "sz": 5.33,
-          "b": false,
-          "i": false,
-          "u": false,
-          "color": "#000000",
-          "font": "Arial",
-          "spc": null
-         },
-         {
-          "t": "",
-          "sz": 5.33,
-          "b": false,
-          "i": false,
-          "u": false,
-          "color": "#000000",
-          "font": "Arial",
-          "spc": null
-         }
-        ],
-        "lineSpacing": null,
-        "spaceBefore": 0,
-        "spaceAfter": 0,
-        "bullet": null,
-        "marginLeft": 0
-       }
-      ],
-      "anchor": "flex-start",
-      "pad": [
-       6.2,
-       3.1,
-       6.2,
-       3.1
-      ],
-      "wrap": false
-     }
-    },
-    {
-     "id": "p1-digital_title",
-     "name": "digital_title",
-     "nameIndex": 1,
-     "groupPath": [
-      "digit"
-     ],
-     "group": "digit",
-     "outerGroup": "digit",
-     "box": [
-      1342.83,
-      108.79,
-      245.81,
-      20.82
-     ],
-     "kind": "text",
-     "geom": "rect",
-     "text": {
-      "paragraphs": [
-       {
-        "align": "left",
-        "runs": [
-         {
-          "t": "Économie numérique",
-          "sz": 12.0,
-          "b": true,
-          "i": false,
-          "u": false,
-          "color": "#000000",
-          "font": "Arial",
-          "spc": null
-         }
-        ],
-        "lineSpacing": null,
-        "spaceBefore": 0,
-        "spaceAfter": 0,
-        "bullet": null,
-        "marginLeft": 0
-       }
-      ],
-      "anchor": "flex-start",
-      "pad": [
-       6.2,
-       3.1,
-       6.2,
-       3.1
-      ],
-      "wrap": true
-     },
-     "structural": true
-    },
-    {
-     "id": "p1-TextBox 3713",
-     "name": "TextBox 3713",
-     "nameIndex": 1,
-     "groupPath": [
-      "digit"
-     ],
-     "group": "digit",
-     "outerGroup": "digit",
-     "box": [
-      1342.83,
-      130.07,
-      186.72,
-      15.97
-     ],
-     "kind": "text",
-     "geom": "rect",
-     "text": {
-      "paragraphs": [
-       {
-        "align": "left",
-        "runs": [
-         {
-          "t": "Câbles internationaux à fibre optique",
-          "sz": 8.0,
-          "b": false,
-          "i": false,
-          "u": false,
-          "color": "#000000",
-          "font": "Arial",
-          "spc": null
-         }
-        ],
-        "lineSpacing": null,
-        "spaceBefore": 0,
-        "spaceAfter": 0,
-        "bullet": null,
-        "marginLeft": 0
-       }
-      ],
-      "anchor": "flex-start",
-      "pad": [
-       6.2,
-       3.1,
-       6.2,
-       3.1
-      ],
-      "wrap": true
-     },
-     "structural": true
-    },
-    {
-     "id": "p1-digit_map",
-     "name": "digit_map",
-     "nameIndex": 1,
-     "groupPath": [
-      "digit"
-     ],
-     "group": "digit",
-     "outerGroup": "digit",
-     "box": [
-      1348.91,
-      149.92,
-      255.33,
-      108.19
-     ],
-     "kind": "image",
-     "image": {
-      "src": "image3.png",
-      "crop": {
-       "l": -0.00259,
-       "t": 0.0,
-       "r": 0.0,
-       "b": 0.0
-      }
-     }
-    },
-    {
-     "id": "p1-Прямая соединительная линия 3637",
-     "name": "Прямая соединительная линия 3637",
-     "nameIndex": 1,
-     "groupPath": [
-      "digit"
-     ],
-     "group": "digit",
-     "outerGroup": "digit",
-     "box": [
-      1349.95,
-      268.16,
-      7.34,
-      0.0
-     ],
-     "line": {
-      "color": "#D8A5A3",
-      "w": 2.92,
-      "dash": null
-     },
-     "kind": "line",
-     "flipH": false,
-     "flipV": false
-    },
-    {
-     "id": "p1-TextBox 3728",
-     "name": "TextBox 3728",
-     "nameIndex": 1,
-     "groupPath": [
-      "digit"
-     ],
-     "group": "digit",
-     "outerGroup": "digit",
-     "box": [
-      1355.55,
-      259.17,
-      111.55,
-      15.97
-     ],
-     "kind": "text",
-     "geom": "rect",
-     "text": {
-      "paragraphs": [
-       {
-        "align": "left",
-        "runs": [
-         {
-          "t": "câbles à fibre optique",
-          "sz": 8.0,
-          "b": false,
-          "i": false,
-          "u": false,
-          "color": "#000000",
-          "font": "Arial",
-          "spc": null
-         }
-        ],
-        "lineSpacing": null,
-        "spaceBefore": 0,
-        "spaceAfter": 0,
-        "bullet": null,
-        "marginLeft": 0
-       }
-      ],
-      "anchor": "flex-start",
-      "pad": [
-       6.2,
-       3.1,
-       6.2,
-       3.1
-      ],
-      "wrap": true
-     },
-     "structural": true
-    },
-    {
-     "id": "p1-Овал 110",
-     "name": "Овал 110",
-     "nameIndex": 1,
-     "groupPath": [
-      "digit"
-     ],
-     "group": "digit",
-     "outerGroup": "digit",
-     "box": [
-      1476.38,
-      265.71,
-      4.89,
-      4.89
-     ],
-     "fill": "#000000",
-     "line": {
-      "color": "#000000",
-      "w": 0.49,
-      "dash": null
-     },
-     "kind": "shape",
-     "geom": "ellipse"
-    },
-    {
-     "id": "p1-TextBox 3722",
-     "name": "TextBox 3722",
-     "nameIndex": 1,
-     "groupPath": [
-      "digit"
-     ],
-     "group": "digit",
-     "outerGroup": "digit",
-     "box": [
-      1479.49,
-      259.17,
-      81.16,
-      15.97
-     ],
-     "kind": "text",
-     "geom": "rect",
-     "text": {
-      "paragraphs": [
-       {
-        "align": "left",
-        "runs": [
-         {
-          "t": "grandes villes",
-          "sz": 8.0,
-          "b": false,
-          "i": false,
-          "u": false,
-          "color": "#000000",
-          "font": "Arial",
-          "spc": null
-         }
-        ],
-        "lineSpacing": null,
-        "spaceBefore": 0,
-        "spaceAfter": 0,
-        "bullet": null,
-        "marginLeft": 0
-       }
-      ],
-      "anchor": "flex-start",
-      "pad": [
-       6.2,
-       3.1,
-       6.2,
-       3.1
-      ],
-      "wrap": true
-     },
-     "structural": true
-    },
-    {
-     "id": "p1-digit_source",
-     "name": "digit_source",
-     "nameIndex": 1,
-     "groupPath": [
-      "digit"
-     ],
-     "group": "digit",
-     "outerGroup": "digit",
-     "box": [
-      1637.64,
-      263.02,
-      129.73,
-      14.36
-     ],
-     "kind": "text",
-     "geom": "rect",
-     "text": {
-      "paragraphs": [
-       {
-        "align": "left",
-        "runs": [
-         {
-          "t": "Source : calculs TRIM",
           "sz": 6.67,
           "b": false,
           "i": true,
@@ -4960,10 +3156,10 @@
      "group": "food",
      "outerGroup": "food",
      "box": [
-      1360.85,
+      1372.17,
       376.19,
       31.35,
-      11.6
+      12.52
      ],
      "kind": "text",
      "geom": "rect",
@@ -4974,7 +3170,7 @@
         "runs": [
          {
           "t": "2556",
-          "sz": 5.91,
+          "sz": 6.67,
           "b": true,
           "i": false,
           "u": false,
@@ -5010,10 +3206,10 @@
      "group": "food",
      "outerGroup": "food",
      "box": [
-      1389.4,
+      1409.96,
       366.96,
       31.35,
-      11.6
+      12.52
      ],
      "kind": "text",
      "geom": "rect",
@@ -5024,7 +3220,7 @@
         "runs": [
          {
           "t": "2948",
-          "sz": 5.91,
+          "sz": 6.67,
           "b": true,
           "i": false,
           "u": false,
@@ -5051,8 +3247,8 @@
      }
     },
     {
-     "id": "p1-food_comment",
-     "name": "food_comment",
+     "id": "p1-food_comment_brief",
+     "name": "food_comment_brief",
      "nameIndex": 1,
      "groupPath": [
       "food"
@@ -5503,7 +3699,7 @@
      "group": "water",
      "outerGroup": "water",
      "box": [
-      1636.01,
+      1634.35,
       318.4,
       224.38,
       15.97
@@ -5595,8 +3791,8 @@
      }
     },
     {
-     "id": "p1-water_comment",
-     "name": "water_comment",
+     "id": "p1-water_comment_brief",
+     "name": "water_comment_brief",
      "nameIndex": 1,
      "groupPath": [
       "water"
@@ -6434,9 +4630,9 @@
      }
     },
     {
-     "id": "p1-TextBox 97#2",
+     "id": "p1-TextBox 97",
      "name": "TextBox 97",
-     "nameIndex": 2,
+     "nameIndex": 1,
      "outerGroup": "Group 476",
      "box": [
       1640.96,
@@ -6593,9 +4789,9 @@
      }
     },
     {
-     "id": "p1-TextBox 138#2",
+     "id": "p1-TextBox 138",
      "name": "TextBox 138",
-     "nameIndex": 2,
+     "nameIndex": 1,
      "outerGroup": "Group 476",
      "box": [
       1811.28,
@@ -6901,9 +5097,9 @@
      }
     },
     {
-     "id": "p1-TextBox 132#2",
+     "id": "p1-TextBox 132",
      "name": "TextBox 132",
-     "nameIndex": 2,
+     "nameIndex": 1,
      "outerGroup": "Group 476",
      "box": [
       1640.96,
@@ -6994,9 +5190,9 @@
      }
     },
     {
-     "id": "p1-TextBox 3587#2",
+     "id": "p1-TextBox 3587",
      "name": "TextBox 3587",
-     "nameIndex": 2,
+     "nameIndex": 1,
      "outerGroup": "Group 476",
      "box": [
       1640.96,
@@ -7266,9 +5462,9 @@
      "structural": true
     },
     {
-     "id": "p1-TextBox 132#3",
+     "id": "p1-TextBox 132#2",
      "name": "TextBox 132",
-     "nameIndex": 3,
+     "nameIndex": 2,
      "outerGroup": "Group 476",
      "box": [
       1640.96,
@@ -7585,9 +5781,9 @@
        },
        "box": {
         "x": 0.0,
-        "y": 0.04356282980417561,
+        "y": 0.032765533447369405,
         "w": 0.9723904586353721,
-        "h": 0.12060710959957893
+        "h": 0.13140390193804644
        }
       },
       "shapes": null,
@@ -8529,7 +6725,7 @@
      ],
      "kind": "image",
      "image": {
-      "svg": "image4.svg"
+      "svg": "image3.svg"
      },
      "structural": true
     },
@@ -8544,7 +6740,7 @@
      "outerGroup": "infra_legend_ports",
      "box": [
       300.76,
-      623.62,
+      625.64,
       101.21,
       19.71
      ],
@@ -8622,17 +6818,5025 @@
      ],
      "kind": "image",
      "image": {
-      "svg": "image5.svg"
+      "svg": "image4.svg"
+     },
+     "structural": true
+    },
+    {
+     "id": "p1-Прямоугольник 387",
+     "name": "Прямоугольник 387",
+     "nameIndex": 1,
+     "groupPath": [
+      "digit"
+     ],
+     "group": "digit",
+     "outerGroup": "digit",
+     "box": [
+      1628.51,
+      108.79,
+      269.31,
+      171.38
+     ],
+     "fill": "#F2F2F2",
+     "kind": "shape",
+     "geom": "rect",
+     "structural": true
+    },
+    {
+     "id": "p1-broad_mob_conn",
+     "name": "broad_mob_conn",
+     "nameIndex": 1,
+     "groupPath": [
+      "digit"
+     ],
+     "group": "digit",
+     "outerGroup": "digit",
+     "box": [
+      1637.64,
+      233.69,
+      40.75,
+      22.43
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "84%",
+          "sz": 13.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       6.2,
+       3.1,
+       6.2,
+       3.1
+      ],
+      "wrap": true
+     }
+    },
+    {
+     "id": "p1-TextBox 97#2",
+     "name": "TextBox 97",
+     "nameIndex": 2,
+     "groupPath": [
+      "digit"
+     ],
+     "group": "digit",
+     "outerGroup": "digit",
+     "box": [
+      1637.64,
+      216.46,
+      106.18,
+      22.43
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Connexions 3G+, % des connexions mobiles",
+          "sz": 6.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "",
+          "sz": 6.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "",
+          "sz": 6.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "",
+          "sz": 6.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "",
+          "sz": 6.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       6.2,
+       3.1,
+       6.2,
+       3.1
+      ],
+      "wrap": true
+     }
+    },
+    {
+     "id": "p1-broad_mob_conn_rank",
+     "name": "broad_mob_conn_rank",
+     "nameIndex": 1,
+     "groupPath": [
+      "digit"
+     ],
+     "group": "digit",
+     "outerGroup": "digit",
+     "box": [
+      1669.47,
+      233.69,
+      60.39,
+      22.43
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "35/54",
+          "sz": 13.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#9A4937",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       6.2,
+       3.1,
+       6.2,
+       3.1
+      ],
+      "wrap": true
+     }
+    },
+    {
+     "id": "p1-broad_mob_conn_year",
+     "name": "broad_mob_conn_year",
+     "nameIndex": 1,
+     "groupPath": [
+      "digit"
+     ],
+     "group": "digit",
+     "outerGroup": "digit",
+     "box": [
+      1637.64,
+      249.1,
+      40.75,
+      12.74
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "2025",
+          "sz": 5.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "",
+          "sz": 5.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       6.2,
+       3.1,
+       6.2,
+       3.1
+      ],
+      "wrap": false
+     }
+    },
+    {
+     "id": "p1-median_speed_fixed_internet_ookla",
+     "name": "median_speed_fixed_internet_ookla",
+     "nameIndex": 1,
+     "groupPath": [
+      "digit"
+     ],
+     "group": "digit",
+     "outerGroup": "digit",
+     "box": [
+      1774.81,
+      233.69,
+      32.01,
+      22.43
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "19",
+          "sz": 13.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       6.2,
+       3.1,
+       6.2,
+       3.1
+      ],
+      "wrap": true
+     }
+    },
+    {
+     "id": "p1-TextBox 3707",
+     "name": "TextBox 3707",
+     "nameIndex": 1,
+     "groupPath": [
+      "digit"
+     ],
+     "group": "digit",
+     "outerGroup": "digit",
+     "box": [
+      1774.81,
+      216.46,
+      102.28,
+      22.43
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Débit descendant médian du haut débit fixe, Mbit/s*",
+          "sz": 6.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       6.2,
+       3.1,
+       6.2,
+       3.1
+      ],
+      "wrap": true
+     }
+    },
+    {
+     "id": "p1-TextBox 3705",
+     "name": "TextBox 3705",
+     "nameIndex": 1,
+     "groupPath": [
+      "digit"
+     ],
+     "group": "digit",
+     "outerGroup": "digit",
+     "box": [
+      1774.81,
+      249.1,
+      32.01,
+      12.74
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "2026",
+          "sz": 5.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "",
+          "sz": 5.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       6.2,
+       3.1,
+       6.2,
+       3.1
+      ],
+      "wrap": false
+     }
+    },
+    {
+     "id": "p1-TextBox 3709",
+     "name": "TextBox 3709",
+     "nameIndex": 1,
+     "groupPath": [
+      "digit"
+     ],
+     "group": "digit",
+     "outerGroup": "digit",
+     "box": [
+      1810.64,
+      233.69,
+      43.52,
+      22.43
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "128",
+          "sz": 13.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#9A4937",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       6.2,
+       3.1,
+       6.2,
+       3.1
+      ],
+      "wrap": true
+     }
+    },
+    {
+     "id": "p1-TextBox 3710",
+     "name": "TextBox 3710",
+     "nameIndex": 1,
+     "groupPath": [
+      "digit"
+     ],
+     "group": "digit",
+     "outerGroup": "digit",
+     "box": [
+      1810.64,
+      249.1,
+      59.53,
+      12.74
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "moyenne mondiale",
+          "sz": 5.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#9A4937",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       6.2,
+       3.1,
+       6.2,
+       3.1
+      ],
+      "wrap": true
+     },
+     "structural": true
+    },
+    {
+     "id": "p1-ind_mob",
+     "name": "ind_mob",
+     "nameIndex": 1,
+     "groupPath": [
+      "digit"
+     ],
+     "group": "digit",
+     "outerGroup": "digit",
+     "box": [
+      1774.81,
+      183.43,
+      39.21,
+      22.43
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "85%",
+          "sz": 13.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       6.2,
+       3.1,
+       6.2,
+       3.1
+      ],
+      "wrap": true
+     }
+    },
+    {
+     "id": "p1-TextBox 90",
+     "name": "TextBox 90",
+     "nameIndex": 1,
+     "groupPath": [
+      "digit"
+     ],
+     "group": "digit",
+     "outerGroup": "digit",
+     "box": [
+      1774.81,
+      166.77,
+      79.35,
+      22.43
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Connexions mobiles, % des habitants",
+          "sz": 6.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "",
+          "sz": 6.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "",
+          "sz": 6.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       6.2,
+       3.1,
+       6.2,
+       3.1
+      ],
+      "wrap": true
+     },
+     "structural": true
+    },
+    {
+     "id": "p1-ind_mob_rank",
+     "name": "ind_mob_rank",
+     "nameIndex": 1,
+     "groupPath": [
+      "digit"
+     ],
+     "group": "digit",
+     "outerGroup": "digit",
+     "box": [
+      1810.64,
+      183.43,
+      49.32,
+      22.43
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "35/54",
+          "sz": 13.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#9A4937",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       6.2,
+       3.1,
+       6.2,
+       3.1
+      ],
+      "wrap": true
+     }
+    },
+    {
+     "id": "p1-ind_mob_year",
+     "name": "ind_mob_year",
+     "nameIndex": 1,
+     "groupPath": [
+      "digit"
+     ],
+     "group": "digit",
+     "outerGroup": "digit",
+     "box": [
+      1774.81,
+      200.26,
+      32.01,
+      12.74
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "2025",
+          "sz": 5.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "",
+          "sz": 5.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       6.2,
+       3.1,
+       6.2,
+       3.1
+      ],
+      "wrap": false
+     }
+    },
+    {
+     "id": "p1-price_mob_internet",
+     "name": "price_mob_internet",
+     "nameIndex": 1,
+     "groupPath": [
+      "digit"
+     ],
+     "group": "digit",
+     "outerGroup": "digit",
+     "box": [
+      1637.64,
+      183.43,
+      40.75,
+      22.43
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "1,5",
+          "sz": 13.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       6.2,
+       3.1,
+       6.2,
+       3.1
+      ],
+      "wrap": true
+     }
+    },
+    {
+     "id": "p1-TextBox 132#3",
+     "name": "TextBox 132",
+     "nameIndex": 3,
+     "groupPath": [
+      "digit"
+     ],
+     "group": "digit",
+     "outerGroup": "digit",
+     "box": [
+      1637.64,
+      166.77,
+      90.24,
+      22.43
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Prix du Go mobile, USD",
+          "sz": 6.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       6.2,
+       3.1,
+       6.2,
+       3.1
+      ],
+      "wrap": true
+     }
+    },
+    {
+     "id": "p1-price_mob_internet_rank",
+     "name": "price_mob_internet_rank",
+     "nameIndex": 1,
+     "groupPath": [
+      "digit"
+     ],
+     "group": "digit",
+     "outerGroup": "digit",
+     "box": [
+      1669.47,
+      183.43,
+      46.94,
+      22.43
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "30",
+          "sz": 13.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#9A4937",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "/54",
+          "sz": 13.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#9A4937",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       6.2,
+       3.1,
+       6.2,
+       3.1
+      ],
+      "wrap": true
+     }
+    },
+    {
+     "id": "p1-price_mob_internet_year",
+     "name": "price_mob_internet_year",
+     "nameIndex": 1,
+     "groupPath": [
+      "digit"
+     ],
+     "group": "digit",
+     "outerGroup": "digit",
+     "box": [
+      1637.64,
+      200.26,
+      35.21,
+      12.74
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "2025",
+          "sz": 5.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       6.2,
+       3.1,
+       6.2,
+       3.1
+      ],
+      "wrap": false
+     }
+    },
+    {
+     "id": "p1-made_rec_paym",
+     "name": "made_rec_paym",
+     "nameIndex": 1,
+     "groupPath": [
+      "digit"
+     ],
+     "group": "digit",
+     "outerGroup": "digit",
+     "box": [
+      1774.81,
+      130.78,
+      46.52,
+      22.43
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "21%",
+          "sz": 13.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       6.2,
+       3.1,
+       6.2,
+       3.1
+      ],
+      "wrap": true
+     }
+    },
+    {
+     "id": "p1-TextBox 138#2",
+     "name": "TextBox 138",
+     "nameIndex": 2,
+     "groupPath": [
+      "digit"
+     ],
+     "group": "digit",
+     "outerGroup": "digit",
+     "box": [
+      1774.81,
+      113.29,
+      105.62,
+      22.43
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Population utilisant les paiements numériques, %",
+          "sz": 6.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       6.2,
+       3.1,
+       6.2,
+       3.1
+      ],
+      "wrap": true
+     }
+    },
+    {
+     "id": "p1-benchmark_made_rec_paym_value",
+     "name": "benchmark_made_rec_paym_value",
+     "nameIndex": 1,
+     "groupPath": [
+      "digit"
+     ],
+     "group": "digit",
+     "outerGroup": "digit",
+     "box": [
+      1810.64,
+      130.78,
+      43.59,
+      22.43
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "36%",
+          "sz": 13.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#9A4937",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       6.2,
+       3.1,
+       6.2,
+       3.1
+      ],
+      "wrap": true
+     }
+    },
+    {
+     "id": "p1-made_rec_paym_year",
+     "name": "made_rec_paym_year",
+     "nameIndex": 1,
+     "groupPath": [
+      "digit"
+     ],
+     "group": "digit",
+     "outerGroup": "digit",
+     "box": [
+      1774.81,
+      146.61,
+      35.82,
+      12.74
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "2024",
+          "sz": 5.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "",
+          "sz": 5.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       6.2,
+       3.1,
+       6.2,
+       3.1
+      ],
+      "wrap": false
+     }
+    },
+    {
+     "id": "p1-TextBox 165",
+     "name": "TextBox 165",
+     "nameIndex": 1,
+     "groupPath": [
+      "digit"
+     ],
+     "group": "digit",
+     "outerGroup": "digit",
+     "box": [
+      1810.64,
+      146.61,
+      70.52,
+      19.2
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "moyenne de l'Afrique subsaharienne en 2024",
+          "sz": 5.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#9A4937",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       6.2,
+       3.1,
+       6.2,
+       3.1
+      ],
+      "wrap": true
+     }
+    },
+    {
+     "id": "p1-ind_internet",
+     "name": "ind_internet",
+     "nameIndex": 1,
+     "groupPath": [
+      "digit"
+     ],
+     "group": "digit",
+     "outerGroup": "digit",
+     "box": [
+      1637.64,
+      130.78,
+      47.16,
+      22.43
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "33%",
+          "sz": 13.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       6.2,
+       3.1,
+       6.2,
+       3.1
+      ],
+      "wrap": true
+     }
+    },
+    {
+     "id": "p1-TextBox 3587#2",
+     "name": "TextBox 3587",
+     "nameIndex": 2,
+     "groupPath": [
+      "digit"
+     ],
+     "group": "digit",
+     "outerGroup": "digit",
+     "box": [
+      1637.64,
+      113.29,
+      115.77,
+      22.43
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Internautes, % de la population",
+          "sz": 6.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       6.2,
+       3.1,
+       6.2,
+       3.1
+      ],
+      "wrap": true
+     },
+     "structural": true
+    },
+    {
+     "id": "p1-ind_internet_rank",
+     "name": "ind_internet_rank",
+     "nameIndex": 1,
+     "groupPath": [
+      "digit"
+     ],
+     "group": "digit",
+     "outerGroup": "digit",
+     "box": [
+      1669.47,
+      130.78,
+      54.32,
+      22.43
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "32/54",
+          "sz": 13.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#9A4937",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       6.2,
+       3.1,
+       6.2,
+       3.1
+      ],
+      "wrap": true
+     }
+    },
+    {
+     "id": "p1-ind_internet_year",
+     "name": "ind_internet_year",
+     "nameIndex": 1,
+     "groupPath": [
+      "digit"
+     ],
+     "group": "digit",
+     "outerGroup": "digit",
+     "box": [
+      1637.64,
+      146.61,
+      40.75,
+      12.74
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "2024",
+          "sz": 5.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "",
+          "sz": 5.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "",
+          "sz": 5.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "",
+          "sz": 5.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       6.2,
+       3.1,
+       6.2,
+       3.1
+      ],
+      "wrap": false
+     }
+    },
+    {
+     "id": "p1-digital_title",
+     "name": "digital_title",
+     "nameIndex": 1,
+     "groupPath": [
+      "digit"
+     ],
+     "group": "digit",
+     "outerGroup": "digit",
+     "box": [
+      1342.83,
+      108.79,
+      245.81,
+      20.82
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Économie numérique",
+          "sz": 12.0,
+          "b": true,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       6.2,
+       3.1,
+       6.2,
+       3.1
+      ],
+      "wrap": true
+     },
+     "structural": true
+    },
+    {
+     "id": "p1-TextBox 3713",
+     "name": "TextBox 3713",
+     "nameIndex": 1,
+     "groupPath": [
+      "digit"
+     ],
+     "group": "digit",
+     "outerGroup": "digit",
+     "box": [
+      1342.83,
+      130.07,
+      186.72,
+      15.97
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Câbles internationaux à fibre optique",
+          "sz": 8.0,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       6.2,
+       3.1,
+       6.2,
+       3.1
+      ],
+      "wrap": true
+     },
+     "structural": true
+    },
+    {
+     "id": "p1-digit_map",
+     "name": "digit_map",
+     "nameIndex": 1,
+     "groupPath": [
+      "digit"
+     ],
+     "group": "digit",
+     "outerGroup": "digit",
+     "box": [
+      1348.91,
+      149.92,
+      178.21,
+      128.94
+     ],
+     "kind": "image",
+     "image": {
+      "src": "image5.png",
+      "crop": {
+       "l": -0.00259,
+       "t": 0.0,
+       "r": 0.0,
+       "b": 0.0
+      }
+     }
+    },
+    {
+     "id": "p1-Прямая соединительная линия 3637",
+     "name": "Прямая соединительная линия 3637",
+     "nameIndex": 1,
+     "groupPath": [
+      "digit"
+     ],
+     "group": "digit",
+     "outerGroup": "digit",
+     "box": [
+      1535.16,
+      157.86,
+      7.34,
+      0.0
+     ],
+     "line": {
+      "color": "#D8A5A3",
+      "w": 2.92,
+      "dash": null
+     },
+     "kind": "line",
+     "flipH": false,
+     "flipV": false
+    },
+    {
+     "id": "p1-TextBox 3728",
+     "name": "TextBox 3728",
+     "nameIndex": 1,
+     "groupPath": [
+      "digit"
+     ],
+     "group": "digit",
+     "outerGroup": "digit",
+     "box": [
+      1542.81,
+      149.88,
+      111.55,
+      22.43
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "câbles",
+          "sz": 6.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       },
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "à fibre optique",
+          "sz": 6.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       6.2,
+       3.1,
+       6.2,
+       3.1
+      ],
+      "wrap": true
+     },
+     "structural": true
+    },
+    {
+     "id": "p1-Овал 110",
+     "name": "Овал 110",
+     "nameIndex": 1,
+     "groupPath": [
+      "digit"
+     ],
+     "group": "digit",
+     "outerGroup": "digit",
+     "box": [
+      1536.07,
+      180.57,
+      4.89,
+      4.89
+     ],
+     "fill": "#000000",
+     "line": {
+      "color": "#000000",
+      "w": 0.49,
+      "dash": null
+     },
+     "kind": "shape",
+     "geom": "ellipse"
+    },
+    {
+     "id": "p1-TextBox 3722",
+     "name": "TextBox 3722",
+     "nameIndex": 1,
+     "groupPath": [
+      "digit"
+     ],
+     "group": "digit",
+     "outerGroup": "digit",
+     "box": [
+      1542.57,
+      174.28,
+      81.16,
+      22.43
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "grandes",
+          "sz": 6.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       },
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "villes",
+          "sz": 6.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       6.2,
+       3.1,
+       6.2,
+       3.1
+      ],
+      "wrap": false
+     },
+     "structural": true
+    },
+    {
+     "id": "p1-digit_source",
+     "name": "digit_source",
+     "nameIndex": 1,
+     "groupPath": [
+      "digit"
+     ],
+     "group": "digit",
+     "outerGroup": "digit",
+     "box": [
+      1637.64,
+      263.02,
+      129.73,
+      14.36
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Source : calculs TRIM",
+          "sz": 6.67,
+          "b": false,
+          "i": true,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "",
+          "sz": 6.67,
+          "b": false,
+          "i": true,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "",
+          "sz": 6.67,
+          "b": false,
+          "i": true,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       6.2,
+       3.1,
+       6.2,
+       3.1
+      ],
+      "wrap": true
+     },
+     "structural": true
+    },
+    {
+     "id": "p1-infra_legend_auto_icon#2",
+     "name": "infra_legend_auto_icon",
+     "nameIndex": 2,
+     "groupPath": [
+      "digit",
+      "infra_legend_auto"
+     ],
+     "group": "infra_legend_auto",
+     "outerGroup": "digit",
+     "box": [
+      1536.07,
+      207.64,
+      8.74,
+      0.0
+     ],
+     "line": {
+      "color": "#868686",
+      "w": 2.0,
+      "dash": null
+     },
+     "kind": "line",
+     "flipH": false,
+     "flipV": false
+    },
+    {
+     "id": "p1-infra_legend_auto_text#2",
+     "name": "infra_legend_auto_text",
+     "nameIndex": 2,
+     "groupPath": [
+      "digit",
+      "infra_legend_auto"
+     ],
+     "group": "infra_legend_auto",
+     "outerGroup": "digit",
+     "box": [
+      1539.75,
+      198.18,
+      110.09,
+      25.85
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "routes",
+          "sz": 6.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       },
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "principales",
+          "sz": 6.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": false
+     },
+     "structural": true
+    },
+    {
+     "id": "p1-Прямоугольник 77",
+     "name": "Прямоугольник 77",
+     "nameIndex": 1,
+     "groupPath": [
+      "tourism"
+     ],
+     "group": "tourism",
+     "outerGroup": "tourism",
+     "box": [
+      2268.49,
+      504.97,
+      270.94,
+      154.73
+     ],
+     "fill": "#F2F2F2",
+     "kind": "shape",
+     "geom": "rect",
+     "structural": true
+    },
+    {
+     "id": "p1-tourism_source",
+     "name": "tourism_source",
+     "nameIndex": 1,
+     "groupPath": [
+      "tourism"
+     ],
+     "group": "tourism",
+     "outerGroup": "tourism",
+     "box": [
+      2277.62,
+      643.01,
+      218.2,
+      14.36
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Source : World Travel & Tourism Council",
+          "sz": 6.67,
+          "b": false,
+          "i": true,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "",
+          "sz": 6.67,
+          "b": false,
+          "i": true,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       6.2,
+       3.1,
+       6.2,
+       3.1
+      ],
+      "wrap": true
+     },
+     "structural": true
+    },
+    {
+     "id": "p1-tourism_title",
+     "name": "tourism_title",
+     "nameIndex": 1,
+     "groupPath": [
+      "tourism"
+     ],
+     "group": "tourism",
+     "outerGroup": "tourism",
+     "box": [
+      1982.81,
+      484.6,
+      130.61,
+      20.82
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Tourisme",
+          "sz": 12.0,
+          "b": true,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       6.2,
+       3.1,
+       6.2,
+       3.1
+      ],
+      "wrap": false
+     },
+     "structural": true
+    },
+    {
+     "id": "p1-TextBox 132#4",
+     "name": "TextBox 132",
+     "nameIndex": 4,
+     "groupPath": [
+      "tourism"
+     ],
+     "group": "tourism",
+     "outerGroup": "tourism",
+     "box": [
+      2277.62,
+      514.63,
+      146.62,
+      14.36
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Contribution directe du tourisme au PIB, %",
+          "sz": 6.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       6.2,
+       3.1,
+       6.2,
+       3.1
+      ],
+      "wrap": true
+     },
+     "structural": true
+    },
+    {
+     "id": "p1-inbound_arrivals_chart",
+     "name": "inbound_arrivals_chart",
+     "nameIndex": 1,
+     "groupPath": [
+      "tourism"
+     ],
+     "group": "tourism",
+     "outerGroup": "tourism",
+     "box": [
+      1986.29,
+      533.62,
+      272.61,
+      109.21
+     ],
+     "kind": "chart",
+     "chart": {
+      "kind": "doughnut",
+      "plot": {
+       "x": 0.05276716131427454,
+       "y": 0.0757465495246674,
+       "w": 0.376173064139612,
+       "h": 0.7866458889906837
+      },
+      "barDir": null,
+      "grouping": null,
+      "holeSize": 60,
+      "gapWidth": null,
+      "overlap": null,
+      "categories": [
+       "France",
+       "États-Unis",
+       "Burkina Faso",
+       "Sénégal",
+       "Mali",
+       "Autres"
+      ],
+      "categoriesOuter": null,
+      "series": [
+       {
+        "name": "Part",
+        "format": "0%",
+        "values": [
+         0.27,
+         0.06,
+         0.06,
+         0.05,
+         0.05,
+         0.51
+        ],
+        "color": null,
+        "points": {
+         "0": "#112C3F",
+         "1": "#4190CB",
+         "2": "#80B5DC",
+         "3": "#C0DAEE",
+         "4": "#B3C5CE",
+         "5": "#D9D9D9B8"
+        },
+        "labels": {
+         "showVal": true,
+         "showCat": false,
+         "showPercent": false,
+         "showSer": false,
+         "position": null,
+         "numFmt": "0%",
+         "font": {
+          "sz": 8.0,
+          "b": false,
+          "color": "#000000"
+         },
+         "points": {
+          "0": {
+           "dx": 0.06735206313100899,
+           "dy": -0.12248286178199014
+          },
+          "1": {
+           "dx": 0.085394,
+           "dy": 0.045824
+          },
+          "2": {
+           "dx": 0.069183,
+           "dy": 0.094523
+          },
+          "3": {
+           "dx": 0.045706,
+           "dy": 0.127638
+          },
+          "4": {
+           "dx": 0.019587,
+           "dy": 0.144717
+          },
+          "5": {
+           "dx": -0.05962894074618234,
+           "dy": -0.3494023854592158
+          }
+         }
+        },
+        "kind": "doughnut"
+       }
+      ],
+      "legend": {
+       "pos": "r",
+       "font": {
+        "sz": 6.67,
+        "b": false,
+        "color": "#000000"
+       },
+       "box": {
+        "x": 0.5261915985390103,
+        "y": 0.07666078008573195,
+        "w": 0.4253618968834582,
+        "h": 0.2820675261651633
+       }
+      },
+      "shapes": null,
+      "labels": {
+       "showVal": false,
+       "showCat": false,
+       "showPercent": false,
+       "showSer": false,
+       "position": null,
+       "numFmt": null,
+       "font": null,
+       "points": {}
+      },
+      "axis": {},
+      "axis2": null,
+      "font": {
+       "sz": null,
+       "b": false,
+       "color": null
+      }
+     }
+    },
+    {
+     "id": "p1-total_visitors_mln",
+     "name": "total_visitors_mln",
+     "nameIndex": 1,
+     "groupPath": [
+      "tourism"
+     ],
+     "group": "tourism",
+     "outerGroup": "tourism",
+     "box": [
+      2020.27,
+      567.21,
+      65.61,
+      32.31
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "center",
+        "runs": [
+         {
+          "t": "Total",
+          "sz": 6.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       },
+       {
+        "align": "center",
+        "runs": [
+         {
+          "t": "776",
+          "sz": 13.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       },
+       {
+        "align": "center",
+        "runs": [
+         {
+          "t": "milliers",
+          "sz": 6.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "wrap": false
+     }
+    },
+    {
+     "id": "p1-tourism_info",
+     "name": "tourism_info",
+     "nameIndex": 1,
+     "groupPath": [
+      "tourism"
+     ],
+     "group": "tourism",
+     "outerGroup": "tourism",
+     "box": [
+      1982.81,
+      520.15,
+      212.26,
+      13.78
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Arrivées de touristes internationaux, part en %, 2025",
+          "sz": 6.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "",
+          "sz": 6.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "",
+          "sz": 6.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       5.6,
+       2.8,
+       5.6,
+       2.8
+      ],
+      "wrap": true
+     }
+    },
+    {
+     "id": "p1-inbound_arrivals_title",
+     "name": "inbound_arrivals_title",
+     "nameIndex": 1,
+     "groupPath": [
+      "tourism"
+     ],
+     "group": "tourism",
+     "outerGroup": "tourism",
+     "box": [
+      1982.81,
+      508.28,
+      228.38,
+      15.97
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "La plupart des voyages viennent de France et des États-Unis",
+          "sz": 8.0,
+          "b": true,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       6.2,
+       3.1,
+       6.2,
+       3.1
+      ],
+      "wrap": true
+     }
+    },
+    {
+     "id": "p1-tourism_source#2",
+     "name": "tourism_source",
+     "nameIndex": 2,
+     "groupPath": [
+      "tourism"
+     ],
+     "group": "tourism",
+     "outerGroup": "tourism",
+     "box": [
+      1982.81,
+      643.01,
+      162.72,
+      14.36
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Source : World Travel & Tourism Council",
+          "sz": 6.67,
+          "b": false,
+          "i": true,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "",
+          "sz": 6.67,
+          "b": false,
+          "i": true,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       6.2,
+       3.1,
+       6.2,
+       3.1
+      ],
+      "wrap": true
+     },
+     "structural": true
+    },
+    {
+     "id": "p1-tourism_note",
+     "name": "tourism_note",
+     "nameIndex": 1,
+     "groupPath": [
+      "tourism"
+     ],
+     "group": "tourism",
+     "outerGroup": "tourism",
+     "box": [
+      2129.27,
+      581.87,
+      125.26,
+      54.75
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Note : \n",
+          "sz": 6.67,
+          "b": false,
+          "i": true,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "Les arrivées de touristes internationaux incluent loisirs, visites familiales, achats et voyages d'affaires, mais pas la migration de travail.",
+          "sz": 6.67,
+          "b": false,
+          "i": true,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       6.2,
+       3.1,
+       6.2,
+       3.1
+      ],
+      "wrap": true
+     }
+    },
+    {
+     "id": "p1-tour_dir_gdp",
+     "name": "tour_dir_gdp",
+     "nameIndex": 1,
+     "groupPath": [
+      "tourism"
+     ],
+     "group": "tourism",
+     "outerGroup": "tourism",
+     "box": [
+      2277.62,
+      525.64,
+      73.99,
+      29.08
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "3,0%",
+          "sz": 16.0,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     }
+    },
+    {
+     "id": "p1-tour_dir_gdp_year",
+     "name": "tour_dir_gdp_year",
+     "nameIndex": 1,
+     "groupPath": [
+      "tourism"
+     ],
+     "group": "tourism",
+     "outerGroup": "tourism",
+     "box": [
+      2277.62,
+      544.5,
+      67.49,
+      21.0
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "2025",
+          "sz": 9.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "",
+          "sz": 9.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "",
+          "sz": 9.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": false
+     }
+    },
+    {
+     "id": "p1-tour_dir_gdp_africa_value",
+     "name": "tour_dir_gdp_africa_value",
+     "nameIndex": 1,
+     "groupPath": [
+      "tourism"
+     ],
+     "group": "tourism",
+     "outerGroup": "tourism",
+     "box": [
+      2328.58,
+      525.64,
+      73.99,
+      29.08
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "3,0%",
+          "sz": 16.0,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#9A4937",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     }
+    },
+    {
+     "id": "p1-tour_dir_gdp_africa_text",
+     "name": "tour_dir_gdp_africa_text",
+     "nameIndex": 1,
+     "groupPath": [
+      "tourism"
+     ],
+     "group": "tourism",
+     "outerGroup": "tourism",
+     "box": [
+      2328.58,
+      544.5,
+      122.46,
+      21.0
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "moyenne africaine",
+          "sz": 9.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#9A4937",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     },
+     "structural": true
+    },
+    {
+     "id": "p1-Прямая соединительная линия 125#2",
+     "name": "Прямая соединительная линия 125",
+     "nameIndex": 2,
+     "groupPath": [
+      "tourism"
+     ],
+     "group": "tourism",
+     "outerGroup": "tourism",
+     "box": [
+      2284.58,
+      571.49,
+      232.82,
+      0.0
+     ],
+     "line": {
+      "color": "#A6A6A6",
+      "w": 0.33,
+      "dash": "lgDash"
+     },
+     "kind": "line",
+     "flipH": false,
+     "flipV": false,
+     "structural": true
+    },
+    {
+     "id": "p1-TextBox 132#5",
+     "name": "TextBox 132",
+     "nameIndex": 5,
+     "groupPath": [
+      "tourism"
+     ],
+     "group": "tourism",
+     "outerGroup": "tourism",
+     "box": [
+      2277.62,
+      581.48,
+      209.19,
+      14.36
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Contribution directe du tourisme à l'emploi, % de l'emploi total",
+          "sz": 6.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       6.2,
+       3.1,
+       6.2,
+       3.1
+      ],
+      "wrap": true
+     }
+    },
+    {
+     "id": "p1-tour_dir_empl",
+     "name": "tour_dir_empl",
+     "nameIndex": 1,
+     "groupPath": [
+      "tourism"
+     ],
+     "group": "tourism",
+     "outerGroup": "tourism",
+     "box": [
+      2277.62,
+      592.49,
+      73.99,
+      29.08
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "3,2%",
+          "sz": 16.0,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     }
+    },
+    {
+     "id": "p1-tour_dir_empl_year",
+     "name": "tour_dir_empl_year",
+     "nameIndex": 1,
+     "groupPath": [
+      "tourism"
+     ],
+     "group": "tourism",
+     "outerGroup": "tourism",
+     "box": [
+      2277.62,
+      611.35,
+      67.49,
+      21.0
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "2025",
+          "sz": 9.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": false
+     }
+    },
+    {
+     "id": "p1-tour_dir_empl_africa_value",
+     "name": "tour_dir_empl_africa_value",
+     "nameIndex": 1,
+     "groupPath": [
+      "tourism"
+     ],
+     "group": "tourism",
+     "outerGroup": "tourism",
+     "box": [
+      2328.58,
+      592.49,
+      73.99,
+      29.08
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "2,1%",
+          "sz": 16.0,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#9A4937",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     }
+    },
+    {
+     "id": "p1-tour_dir_empl_africa_text",
+     "name": "tour_dir_empl_africa_text",
+     "nameIndex": 1,
+     "groupPath": [
+      "tourism"
+     ],
+     "group": "tourism",
+     "outerGroup": "tourism",
+     "box": [
+      2328.58,
+      611.35,
+      122.46,
+      21.0
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "moyenne africaine",
+          "sz": 9.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#9A4937",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     },
+     "structural": true
+    },
+    {
+     "id": "p1-poll_fuels_hh",
+     "name": "poll_fuels_hh",
+     "nameIndex": 1,
+     "groupPath": [
+      "metrics_el_alt"
+     ],
+     "group": "metrics_el_alt",
+     "outerGroup": "metrics_el_alt",
+     "box": [
+      541.6,
+      724.31,
+      42.61,
+      21.72
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "1",
+          "sz": 13.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "5%",
+          "sz": 13.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       5.5,
+       2.8,
+       5.5,
+       2.8
+      ],
+      "wrap": true
+     },
+     "structural": true
+    },
+    {
+     "id": "p1-poll_fuels_hh#2",
+     "name": "poll_fuels_hh",
+     "nameIndex": 2,
+     "groupPath": [
+      "metrics_el_alt"
+     ],
+     "group": "metrics_el_alt",
+     "outerGroup": "metrics_el_alt",
+     "box": [
+      441.84,
+      724.31,
+      103.7,
+      30.51
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Cuisson aux combustibles polluants*, % des ménages",
+          "sz": 6.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       },
+       {
+        "align": "left",
+        "runs": [],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0,
+        "endSz": 6.67
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       6.2,
+       3.1,
+       6.2,
+       3.1
+      ],
+      "wrap": true
+     },
+     "structural": true
+    },
+    {
+     "id": "p1-poll_fuels_hh_rank",
+     "name": "poll_fuels_hh_rank",
+     "nameIndex": 1,
+     "groupPath": [
+      "metrics_el_alt"
+     ],
+     "group": "metrics_el_alt",
+     "outerGroup": "metrics_el_alt",
+     "box": [
+      574.5,
+      724.31,
+      45.91,
+      21.72
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "9",
+          "sz": 13.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#9A4937",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "/54",
+          "sz": 13.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#9A4937",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       5.5,
+       2.8,
+       5.5,
+       2.8
+      ],
+      "wrap": true
+     },
+     "structural": true
+    },
+    {
+     "id": "p1-poll_fuels_hh_year",
+     "name": "poll_fuels_hh_year",
+     "nameIndex": 1,
+     "groupPath": [
+      "metrics_el_alt"
+     ],
+     "group": "metrics_el_alt",
+     "outerGroup": "metrics_el_alt",
+     "box": [
+      541.61,
+      742.12,
+      37.68,
+      12.02
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "2023",
+          "sz": 5.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "",
+          "sz": 5.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       5.5,
+       2.8,
+       5.5,
+       2.8
+      ],
+      "wrap": false
+     },
+     "structural": true
+    },
+    {
+     "id": "p1-poll_fuels_hh_comment",
+     "name": "poll_fuels_hh_comment",
+     "nameIndex": 1,
+     "groupPath": [
+      "metrics_el_alt"
+     ],
+     "group": "metrics_el_alt",
+     "outerGroup": "metrics_el_alt",
+     "box": [
+      617.88,
+      726.06,
+      73.08,
+      18.49
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "*bois, charbon (de bois), fumier, résidus végétaux, kérosène",
+          "sz": 5.33,
+          "b": false,
+          "i": true,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       5.5,
+       2.8,
+       5.5,
+       2.8
+      ],
+      "wrap": true
+     },
+     "structural": true
+    },
+    {
+     "id": "p1-social_users",
+     "name": "social_users",
+     "nameIndex": 1,
+     "groupPath": [
+      "metrics_23"
+     ],
+     "group": "metrics_23",
+     "outerGroup": "metrics_23",
+     "box": [
+      1775.28,
+      69.39,
+      46.52,
+      22.43
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "21%",
+          "sz": 13.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       6.2,
+       3.1,
+       6.2,
+       3.1
+      ],
+      "wrap": true
+     }
+    },
+    {
+     "id": "p1-TextBox 138#3",
+     "name": "TextBox 138",
+     "nameIndex": 3,
+     "groupPath": [
+      "metrics_23"
+     ],
+     "group": "metrics_23",
+     "outerGroup": "metrics_23",
+     "box": [
+      1775.28,
+      51.9,
+      105.62,
+      30.51
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Utilisateurs de réseaux sociaux, % de la pop.",
+          "sz": 6.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       },
+       {
+        "align": "left",
+        "runs": [],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0,
+        "endSz": 6.67
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       6.2,
+       3.1,
+       6.2,
+       3.1
+      ],
+      "wrap": true
+     }
+    },
+    {
+     "id": "p1-social_users_rank",
+     "name": "social_users_rank",
+     "nameIndex": 1,
+     "groupPath": [
+      "metrics_23"
+     ],
+     "group": "metrics_23",
+     "outerGroup": "metrics_23",
+     "box": [
+      1811.11,
+      69.39,
+      43.59,
+      22.43
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "36%",
+          "sz": 13.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#9A4937",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       6.2,
+       3.1,
+       6.2,
+       3.1
+      ],
+      "wrap": true
+     }
+    },
+    {
+     "id": "p1-made_rec_paym_year#2",
+     "name": "made_rec_paym_year",
+     "nameIndex": 2,
+     "groupPath": [
+      "metrics_23"
+     ],
+     "group": "metrics_23",
+     "outerGroup": "metrics_23",
+     "box": [
+      1775.28,
+      85.22,
+      35.82,
+      12.74
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "2024",
+          "sz": 5.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "",
+          "sz": 5.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       6.2,
+       3.1,
+       6.2,
+       3.1
+      ],
+      "wrap": false
+     }
+    },
+    {
+     "id": "p1-social_users_year",
+     "name": "social_users_year",
+     "nameIndex": 1,
+     "groupPath": [
+      "metrics_23"
+     ],
+     "group": "metrics_23",
+     "outerGroup": "metrics_23",
+     "box": [
+      1811.11,
+      85.22,
+      70.52,
+      19.2
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "moyenne de l'Afrique subsaharienne en 2024",
+          "sz": 5.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#9A4937",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       6.2,
+       3.1,
+       6.2,
+       3.1
+      ],
+      "wrap": true
+     }
+    },
+    {
+     "id": "p1-debt_title",
+     "name": "debt_title",
+     "nameIndex": 1,
+     "groupPath": [
+      "debt"
+     ],
+     "group": "debt",
+     "outerGroup": "debt",
+     "box": [
+      1967.46,
+      295.9,
+      108.53,
+      20.82
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Finances",
+          "sz": 12.0,
+          "b": true,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       6.2,
+       3.1,
+       6.2,
+       3.1
+      ],
+      "wrap": false
+     },
+     "structural": true
+    },
+    {
+     "id": "p1-debt_source",
+     "name": "debt_source",
+     "nameIndex": 1,
+     "groupPath": [
+      "debt"
+     ],
+     "group": "debt",
+     "outerGroup": "debt",
+     "box": [
+      1968.14,
+      456.62,
+      105.28,
+      14.36
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Source : FMI",
+          "sz": 6.67,
+          "b": false,
+          "i": true,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       6.2,
+       3.1,
+       6.2,
+       3.1
+      ],
+      "wrap": true
+     },
+     "structural": true
+    },
+    {
+     "id": "p1-debt_note",
+     "name": "debt_note",
+     "nameIndex": 1,
+     "groupPath": [
+      "debt"
+     ],
+     "group": "debt",
+     "outerGroup": "debt",
+     "box": [
+      2141.71,
+      392.81,
+      88.88,
+      54.75
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Прим: Кредиты \n",
+          "sz": 6.67,
+          "b": false,
+          "i": true,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "от международных организаций, как правило, низкорисковые и предоставляются \n",
+          "sz": 6.67,
+          "b": false,
+          "i": true,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "по льготным ставкам",
+          "sz": 6.67,
+          "b": false,
+          "i": true,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       6.2,
+       3.1,
+       6.2,
+       3.1
+      ],
+      "wrap": true
+     }
+    },
+    {
+     "id": "p1-debt_treemap",
+     "name": "debt_treemap",
+     "nameIndex": 1,
+     "groupPath": [
+      "debt"
+     ],
+     "group": "debt",
+     "outerGroup": "debt",
+     "box": [
+      1965.46,
+      332.86,
+      176.25,
+      119.85
+     ],
+     "kind": "chart",
+     "chart": {
+      "kind": "treemap",
+      "nodes": [
+       {
+        "path": [
+         "Créanciers multilatéraux",
+         "Créanciers multilatéraux"
+        ],
+        "value": 0.04327382007413078,
+        "color": "#80B5DC"
+       },
+       {
+        "path": [
+         "Obligations",
+         "Obligations"
+        ],
+        "value": 6.255121409970955e-07,
+        "color": "#80B5DC"
+       },
+       {
+        "path": [
+         "Créanciers\nbilatéraux",
+         "Chine"
+        ],
+        "value": 0.05,
+        "color": "#C0DAEE"
+       },
+       {
+        "path": [
+         "Créanciers\nbilatéraux",
+         "Allemagne"
+        ],
+        "value": 0.00945766918476087,
+        "color": "#C0DAEE"
+       },
+       {
+        "path": [
+         "Créanciers\nbilatéraux",
+         "Autres"
+        ],
+        "value": 0.025242801290901652,
+        "color": "#112C3F"
+       }
+      ],
+      "parentLabel": "overlapping"
+     }
+    },
+    {
+     "id": "p1-debt_caption",
+     "name": "debt_caption",
+     "nameIndex": 1,
+     "groupPath": [
+      "debt"
+     ],
+     "group": "debt",
+     "outerGroup": "debt",
+     "box": [
+      1967.46,
+      312.36,
+      207.76,
+      25.41
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Уровень внешнего долга в 2024 г. – 13% ВВП",
+          "sz": 8.0,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       },
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Риск невыплаты - ",
+          "sz": 8.0,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "критический",
+          "sz": 8.0,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       6.0,
+       3.0,
+       6.0,
+       3.0
+      ],
+      "wrap": true
+     }
+    },
+    {
+     "id": "p1-debt_legend_rect",
+     "name": "debt_legend_rect",
+     "nameIndex": 1,
+     "groupPath": [
+      "debt"
+     ],
+     "group": "debt",
+     "outerGroup": "debt",
+     "box": [
+      2150.06,
+      343.48,
+      75.09,
+      22.18
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Prêts bilatéraux",
+          "sz": 6.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       6.0,
+       3.0,
+       6.0,
+       3.0
+      ],
+      "wrap": true
+     },
+     "structural": true
+    },
+    {
+     "id": "p1-debt_rect",
+     "name": "debt_rect",
+     "nameIndex": 1,
+     "groupPath": [
+      "debt"
+     ],
+     "group": "debt",
+     "outerGroup": "debt",
+     "box": [
+      2146.97,
+      348.28,
+      4.7,
+      4.7
+     ],
+     "fill": "#112C3F",
+     "kind": "shape",
+     "geom": "rect",
+     "structural": true
+    },
+    {
+     "id": "p1-gdp_note",
+     "name": "gdp_note",
+     "nameIndex": 1,
+     "groupPath": [
+      "gdp"
+     ],
+     "group": "gdp",
+     "outerGroup": "gdp",
+     "box": [
+      2442.57,
+      315.83,
+      83.15,
+      135.74
+     ],
+     "fill": "#CDDEEF",
+     "kind": "shape",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Среднегодовой темп роста в 2021 -2025 гг. составил 5,2%.",
+          "sz": 6.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 8.0,
+        "bullet": null,
+        "marginLeft": 0
+       },
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "В 2025 г. рост ",
+          "sz": 6.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "ускорился",
+          "sz": 6.67,
+          "b": false,
+          "i": false,
+          "u": true,
+          "color": "#0563C1",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": " с 1,7% г./г. до 7,6% г./г. Сельское хозяйство выросло на 24% г./г. после благоприятных осадков, добывающая промышленность — \n",
+          "sz": 6.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "на 7,3% г./г., \n",
+          "sz": 6.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "а обрабатывающая — \n",
+          "sz": 6.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "на 4,2% г./г.",
+          "sz": 6.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 8.0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       6.8,
+       6.8,
+       5.7,
+       3.8
+      ],
+      "wrap": true
+     }
+    },
+    {
+     "id": "p1-gdp_rect",
+     "name": "gdp_rect",
+     "nameIndex": 1,
+     "groupPath": [
+      "gdp"
+     ],
+     "group": "gdp",
+     "outerGroup": "gdp",
+     "box": [
+      2320.29,
+      328.11,
+      50.43,
+      102.75
+     ],
+     "fill": "#D9D9D94C",
+     "kind": "shape",
+     "geom": "rect",
+     "structural": true
+    },
+    {
+     "id": "p1-gdp_title",
+     "name": "gdp_title",
+     "nameIndex": 1,
+     "groupPath": [
+      "gdp"
+     ],
+     "group": "gdp",
+     "outerGroup": "gdp",
+     "box": [
+      2262.25,
+      295.9,
+      130.41,
+      20.82
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Croissance du PIB",
+          "sz": 12.0,
+          "b": true,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       6.2,
+       3.1,
+       6.2,
+       3.1
+      ],
+      "wrap": true
+     },
+     "structural": true
+    },
+    {
+     "id": "p1-gdp_source",
+     "name": "gdp_source",
+     "nameIndex": 1,
+     "groupPath": [
+      "gdp"
+     ],
+     "group": "gdp",
+     "outerGroup": "gdp",
+     "box": [
+      2262.25,
+      456.62,
+      228.53,
+      14.36
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Sources : Banque africaine de développement, FMI",
+          "sz": 6.67,
+          "b": false,
+          "i": true,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       6.2,
+       3.1,
+       6.2,
+       3.1
+      ],
+      "wrap": true
+     },
+     "structural": true
+    },
+    {
+     "id": "p1-gdp_chart",
+     "name": "gdp_chart",
+     "nameIndex": 1,
+     "groupPath": [
+      "gdp"
+     ],
+     "group": "gdp",
+     "outerGroup": "gdp",
+     "box": [
+      2264.1,
+      321.8,
+      170.45,
+      134.82
+     ],
+     "kind": "chart",
+     "chart": {
+      "kind": "line",
+      "plot": {
+       "x": 0.04305238665908111,
+       "y": 0.06418618859036064,
+       "w": 0.5184806496437405,
+       "h": 0.8282857310379224
+      },
+      "barDir": null,
+      "grouping": "standard",
+      "holeSize": null,
+      "gapWidth": null,
+      "overlap": null,
+      "categories": [
+       "2021",
+       "2022",
+       "2023",
+       "2024",
+       "2025",
+       "2026",
+       "2027",
+       "2028",
+       "2029",
+       "2030",
+       "2031"
+      ],
+      "categoriesOuter": null,
+      "series": [
+       {
+        "name": "Zimbabwe,\nBAD, mai 2026",
+        "format": "General",
+        "values": [
+         null,
+         null,
+         null,
+         null,
+         8.3,
+         4.3091,
+         4.5383
+        ],
+        "color": "#C0DAEE",
+        "points": {},
+        "labels": null,
+        "kind": "line"
+       },
+       {
+        "name": "Zimbabwe,\nFMI, oct. 2026",
+        "format": "General",
+        "values": [
+         7.9,
+         5.7,
+         5.3,
+         1.7,
+         8.3,
+         5.0,
+         3.5,
+         5.0,
+         4.2,
+         4.2,
+         4.2
+        ],
+        "color": "#4190CB",
+        "points": {},
+        "labels": null,
+        "kind": "line"
+       },
+       {
+        "name": "Afrique,\nFMI, oct. 2026",
+        "format": "General",
+        "values": [
+         4.1,
+         4.5,
+         3.4,
+         3.5,
+         4.5,
+         4.6,
+         4.5,
+         4.5,
+         4.7,
+         4.6,
+         4.6
+        ],
+        "color": "#112C3F",
+        "points": {},
+        "labels": null,
+        "kind": "line"
+       }
+      ],
+      "legend": {
+       "pos": "r",
+       "font": {
+        "sz": 5.33,
+        "b": false,
+        "color": "#000000"
+       },
+       "box": {
+        "x": 0.610572232460506,
+        "y": 0.10558345987618269,
+        "w": 0.38026751485646143,
+        "h": 0.65647704707394
+       }
+      },
+      "shapes": null,
+      "labels": {
+       "showVal": false,
+       "showCat": false,
+       "showPercent": false,
+       "showSer": false,
+       "position": null,
+       "numFmt": null,
+       "font": null,
+       "points": {}
+      },
+      "axis": {
+       "valVisible": true,
+       "valGrid": false,
+       "valFormat": "General",
+       "valFont": {
+        "sz": 6.67,
+        "b": false,
+        "color": "#000000"
+       },
+       "valMin": 0.0,
+       "valMax": 10.0,
+       "valUnit": 2.0,
+       "valLine": {
+        "color": "#000000",
+        "w": 0.67,
+        "dash": null
+       },
+       "valTick": "out",
+       "catVisible": true,
+       "catFont": {
+        "sz": 6.67,
+        "b": false,
+        "color": "#000000"
+       },
+       "catLine": {
+        "color": "#000000",
+        "w": 0.67,
+        "dash": null
+       },
+       "catTick": "none",
+       "catRot": -90
+      },
+      "axis2": null,
+      "font": {
+       "sz": 6.67,
+       "b": false,
+       "color": "#000000"
+      }
+     }
+    },
+    {
+     "id": "p1-rem_chart_alt_equatorial_guinea",
+     "name": "rem_chart_alt_equatorial_guinea",
+     "nameIndex": 1,
+     "groupPath": [
+      "food_alt_equatorial_guinea"
+     ],
+     "group": "food_alt_equatorial_guinea",
+     "outerGroup": "food_alt_equatorial_guinea",
+     "box": [
+      1332.8,
+      722.01,
+      131.22,
+      92.29
+     ],
+     "kind": "chart",
+     "chart": {
+      "kind": "doughnut",
+      "plot": {
+       "x": 0.07247624512531857,
+       "y": 0.05808246855041829,
+       "w": 0.4112045445453454,
+       "h": 0.5846744009847262
+      },
+      "barDir": null,
+      "grouping": null,
+      "holeSize": 60,
+      "gapWidth": null,
+      "overlap": null,
+      "categories": [
+       "Brésil",
+       "Turquie",
+       "Pologne",
+       "Espagne",
+       "Pays-Bas",
+       "Autres"
+      ],
+      "categoriesOuter": null,
+      "series": [
+       {
+        "name": "part des importations alimentaires, %",
+        "format": "0%",
+        "values": [
+         0.196,
+         0.10099999999999999,
+         0.085,
+         0.081,
+         0.07400000000000001,
+         0.46299999999999997
+        ],
+        "color": null,
+        "points": {
+         "0": "#0C1D2A",
+         "1": "#112C3F",
+         "2": "#4190CB",
+         "3": "#80B5DC",
+         "4": "#C0DAEE",
+         "5": "#C0DAEE99",
+         "6": "#F2F2F2"
+        },
+        "labels": {
+         "showVal": true,
+         "showCat": false,
+         "showPercent": false,
+         "showSer": false,
+         "position": null,
+         "numFmt": "0%",
+         "font": {
+          "sz": 6.67,
+          "b": false,
+          "color": "#000000"
+         },
+         "points": {
+          "0": {
+           "dx": 0.07827373398948852,
+           "dy": -0.07792915629686717
+          },
+          "1": {
+           "dx": 0.09402568308196975,
+           "dy": 0.055008611804428995
+          },
+          "2": {
+           "dx": 0.06464291648909741,
+           "dy": 0.062101454982599724
+          },
+          "3": {
+           "dx": 0.054335233241014004,
+           "dy": 0.1032759400044968
+          },
+          "4": {
+           "dx": -0.004024351543650212,
+           "dy": 0.12851351294024796
+          },
+          "5": {
+           "dx": -0.023230787694523344,
+           "dy": 0.29159660806392534
+          }
+         }
+        },
+        "kind": "doughnut"
+       }
+      ],
+      "legend": {
+       "pos": "r",
+       "font": {
+        "sz": 5.33,
+        "b": false,
+        "color": "#000000"
+       },
+       "box": {
+        "x": 0.5944353322398688,
+        "y": 0.04813281973456986,
+        "w": 0.34459735168220185,
+        "h": 0.5136435099758141
+       }
+      },
+      "shapes": null,
+      "labels": {
+       "showVal": false,
+       "showCat": false,
+       "showPercent": false,
+       "showSer": false,
+       "position": null,
+       "numFmt": null,
+       "font": null,
+       "points": {}
+      },
+      "axis": {},
+      "axis2": null,
+      "font": {
+       "sz": 6.67,
+       "b": false,
+       "color": "#000000"
+      }
+     },
+     "structural": true
+    },
+    {
+     "id": "p1-rem_chart_alt_equatorial_guinea#2",
+     "name": "rem_chart_alt_equatorial_guinea",
+     "nameIndex": 2,
+     "groupPath": [
+      "food_alt_equatorial_guinea"
+     ],
+     "group": "food_alt_equatorial_guinea",
+     "outerGroup": "food_alt_equatorial_guinea",
+     "box": [
+      1464.2,
+      699.03,
+      131.22,
+      103.07
+     ],
+     "kind": "chart",
+     "chart": {
+      "kind": "doughnut",
+      "plot": {
+       "x": 0.0901140136816418,
+       "y": 0.13587449846152488,
+       "w": 0.4082715588723052,
+       "h": 0.8045351307189543
+      },
+      "barDir": null,
+      "grouping": null,
+      "holeSize": 60,
+      "gapWidth": null,
+      "overlap": null,
+      "categories": [
+       "Viandes et abats",
+       "Boissons",
+       "Produits de la minoterie",
+       "Céréales",
+       "Poissons et fruits de mer",
+       "Autres"
+      ],
+      "categoriesOuter": null,
+      "series": [
+       {
+        "name": "part, %",
+        "format": "0%",
+        "values": [
+         0.368,
+         0.095,
+         0.09300000000000001,
+         0.086,
+         0.085,
+         0.273
+        ],
+        "color": null,
+        "points": {
+         "0": "#0C1D2A",
+         "1": "#112C3F",
+         "2": "#4190CB",
+         "3": "#80B5DC",
+         "4": "#C0DAEE",
+         "5": "#C0DAEE99",
+         "6": "#F2F2F2"
+        },
+        "labels": {
+         "showVal": true,
+         "showCat": false,
+         "showPercent": false,
+         "showSer": false,
+         "position": null,
+         "numFmt": "0%",
+         "font": {
+          "sz": 6.67,
+          "b": false,
+          "color": "#000000"
+         },
+         "points": {
+          "0": {
+           "dx": 0.07292845117845118,
+           "dy": -0.09275212450206527
+          },
+          "1": {
+           "dx": 0.04587147595356546,
+           "dy": 0.1161968954248367
+          },
+          "2": {
+           "dx": -0.02515941449662136,
+           "dy": 0.11001763241910655
+          },
+          "3": {
+           "dx": -0.05212810945273632,
+           "dy": 0.10776960784313716
+          },
+          "4": {
+           "dx": -0.06775497512437813,
+           "dy": 0.055316993464052285
+          },
+          "5": {
+           "dx": -0.0566473063973064,
+           "dy": -0.09192867925479983
+          }
+         }
+        },
+        "kind": "doughnut"
+       }
+      ],
+      "legend": {
+       "pos": "r",
+       "font": {
+        "sz": 5.33,
+        "b": false,
+        "color": "#000000"
+       },
+       "box": {
+        "x": 0.5752162259471136,
+        "y": 0.19938169742900216,
+        "w": 0.363816457974957,
+        "h": 0.6755388501813144
+       }
+      },
+      "shapes": null,
+      "labels": {
+       "showVal": false,
+       "showCat": false,
+       "showPercent": false,
+       "showSer": false,
+       "position": null,
+       "numFmt": null,
+       "font": null,
+       "points": {}
+      },
+      "axis": {},
+      "axis2": null,
+      "font": {
+       "sz": 6.67,
+       "b": false,
+       "color": "#000000"
+      }
+     },
+     "structural": true
+    },
+    {
+     "id": "p1-food_info_alt_equatorial_guinea",
+     "name": "food_info_alt_equatorial_guinea",
+     "nameIndex": 1,
+     "groupPath": [
+      "food_alt_equatorial_guinea"
+     ],
+     "group": "food_alt_equatorial_guinea",
+     "outerGroup": "food_alt_equatorial_guinea",
+     "box": [
+      1467.94,
+      700.69,
+      98.26,
+      20.78
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Importations alimentaires par produit, 2024",
+          "sz": 6.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       4.6,
+       2.3,
+       4.6,
+       2.3
+      ],
+      "wrap": true
+     },
+     "structural": true
+    },
+    {
+     "id": "p1-food_info_alt_equatorial_guinea#2",
+     "name": "food_info_alt_equatorial_guinea",
+     "nameIndex": 2,
+     "groupPath": [
+      "food_alt_equatorial_guinea"
+     ],
+     "group": "food_alt_equatorial_guinea",
+     "outerGroup": "food_alt_equatorial_guinea",
+     "box": [
+      1335.97,
+      700.69,
+      98.26,
+      20.78
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Importations alimentaires par pays, 2024",
+          "sz": 6.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       4.6,
+       2.3,
+       4.6,
+       2.3
+      ],
+      "wrap": true
+     },
+     "structural": true
+    },
+    {
+     "id": "p1-food_comment_alt_equatorial_guinea",
+     "name": "food_comment_alt_equatorial_guinea",
+     "nameIndex": 1,
+     "groupPath": [
+      "food_alt_equatorial_guinea"
+     ],
+     "group": "food_alt_equatorial_guinea",
+     "outerGroup": "food_alt_equatorial_guinea",
+     "box": [
+      1335.97,
+      800.4,
+      245.81,
+      27.54
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Environ 80 % des besoins alimentaires sont couverts par des importations commerciales. Le blé et le riz sont presque entièrement importés, ce qui rend les prix sensibles aux chocs extérieurs.",
+          "sz": 6.17,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 4.2,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       5.0,
+       2.5,
+       5.0,
+       2.5
+      ],
+      "wrap": true
+     },
+     "structural": true
+    },
+    {
+     "id": "p1-food_title_alt_equatorial_guinea",
+     "name": "food_title_alt_equatorial_guinea",
+     "nameIndex": 1,
+     "groupPath": [
+      "food_alt_equatorial_guinea"
+     ],
+     "group": "food_alt_equatorial_guinea",
+     "outerGroup": "food_alt_equatorial_guinea",
+     "box": [
+      1335.97,
+      688.82,
+      161.95,
+      14.79
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "80% продовольствия импортируется",
+          "sz": 8.0,
+          "b": true,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       6.2,
+       3.1,
+       6.2,
+       3.1
+      ],
+      "wrap": true
+     },
+     "structural": true
+    },
+    {
+     "id": "p1-food_source#3",
+     "name": "food_source",
+     "nameIndex": 3,
+     "groupPath": [
+      "food_alt_equatorial_guinea"
+     ],
+     "group": "food_alt_equatorial_guinea",
+     "outerGroup": "food_alt_equatorial_guinea",
+     "box": [
+      1335.97,
+      830.32,
+      211.91,
+      14.36
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Source : Institut national de la statistique de Guinée équatoriale (INEGE)",
+          "sz": 6.67,
+          "b": false,
+          "i": true,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "",
+          "sz": 6.67,
+          "b": false,
+          "i": true,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "",
+          "sz": 6.67,
+          "b": false,
+          "i": true,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       6.2,
+       3.1,
+       6.2,
+       3.1
+      ],
+      "wrap": true
      },
      "structural": true
     }
    ],
    "groupParents": {
-    "metrics_12": "digit",
     "infra_legend_rails_exist_icon": "infra_legend_rails_exist",
     "infra_legend_rails_prop": "infra_legend_rails_prop_icon",
     "infra_legend_avia_icon": "infra_legend_avia",
-    "infra_legend_ports_icon": "infra_legend_ports"
+    "infra_legend_ports_icon": "infra_legend_ports",
+    "metrics_12": "digit",
+    "infra_legend_auto": "digit"
    }
   }
  ],

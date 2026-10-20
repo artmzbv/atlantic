@@ -175,6 +175,31 @@ export const LEGEND_MARKER = 2.2;
 // а переносит название на вторую строку и режет то, что не влезло по высоте
 // (у Мадагаскара так пропадали «Другие страны»). Поэтому бокс расширяется
 // вправо до края рамки — ровно настолько, чтобы пункт вставал в одну строку.
+// Легенда круговой на слайде — так, как её раскладывает PowerPoint в
+// шаблоне: по три пункта в колонке, колонок сколько нужно, рамка шаблона.
+// Если колонки в рамку не влезают, кегль уменьшается (не ниже 4 pt):
+// иначе PowerPoint оставляет одну колонку и выкидывает пункты, не влезшие
+// по высоте (у Кении — «Танзанию» и «Прочие»). Колонка — самое длинное
+// имя плюс значок и поле, 2,3 кегля (замерено по рендеру PowerPoint:
+// «Великобритания» встаёт в две колонки при 4,5 pt и не встаёт при 5 pt).
+export const SLIDE_LEGEND_ROWS = 3;
+const SLIDE_LEGEND_MIN = 5.33;   // 4 pt
+// Легенда круговой на слайде колонками по три — только когда в одну
+// колонку пункты не помещаются по высоте рамки (туризм). Высокую рамку
+// (импорт продовольствия Экв. Гвинеи) PowerPoint заполняет одной
+// колонкой, длинные названия переносит.
+export const slidePieNeedsGrid = (count, boxHeight, fontSize) =>
+  count * (fontSize || 8) * 1.2 > boxHeight;
+
+export const slidePieLegend = (names, boxWidth, fontSize) => {
+  const columns = Math.max(1, Math.ceil(names.length / SLIDE_LEGEND_ROWS));
+  const longest = Math.max(1, ...names.map((name) => String(name).length));
+  const fits = (size) => columns * (GLYPH_WIDTH * longest * size + 2.3 * size) <= boxWidth;
+  let size = fontSize;
+  while (size > SLIDE_LEGEND_MIN && !fits(size)) size -= 0.05;
+  return { columns, fontSize: Number(Math.max(size, SLIDE_LEGEND_MIN).toFixed(2)) };
+};
+
 export const fitLegendBox = (names, box, fontSize, chartWidth) => {
   if (!box || !names?.length || !chartWidth) return box;
   const longest = Math.max(
@@ -384,6 +409,12 @@ const measureText = (text, font) => {
   return measureContext.measureText(text).width;
 };
 
+// Ширина строки шрифтом Arial (canvas; без него — по средней ширине знака).
+export const textWidth = (text, fontSize, fontFamily = 'Arial') => {
+  const value = String(text ?? '');
+  return measureText(value, `${fontSize}px ${fontFamily}`) ?? GLYPH_WIDTH * fontSize * value.length;
+};
+
 // Подпись категории по ширине оси: PowerPoint не переносит её на вторую
 // строку, а обрезает и ставит многоточие. Recharts переносит, и у длинных
 // названий товарных групп строки соседних полос налезают друг на друга.
@@ -412,11 +443,75 @@ export const clipLabel = (text, width, fontSize, fontFamily = 'Arial', room = In
   return '';
 };
 
+// Ось категорий горизонтальных полос при ручной рамке области построения.
+// PowerPoint подпись не режет: если она не помещается слева от рамки, он
+// сдвигает левый край полос вправо (правый край стоит на месте) до
+// «самая широкая подпись + отступ», а слишком длинную подпись переносит
+// по словам. Замерено по его раскладке (COM, roads_chart слайда, кегли
+// 5 и 7 пт, ширина 167 и 300 пт): отступ = 0,87 кегля + 1,45 пт + поле
+// у края диаграммы (5 пт при кегле до 6 пт, иначе 2 пт); строка не шире
+// 0,08 ширины диаграммы + 55 пт. Строк — сколько помещается в полосу
+// категории; не поместившееся кончается многоточием, как у PowerPoint.
+// Размеры — в px макета (1 пт = 4/3 px). Выгрузке правило не нужно:
+// раскладку там делает сам PowerPoint.
+const PX_PER_PT = 4 / 3;
+export const categoryAxisPlan = (categories, {
+  width, fontSize, manualLeft, band, fontFamily = 'Arial',
+}) => {
+  const size = fontSize || 8;
+  const font = `${size}px ${fontFamily || 'Arial'}`;
+  const measureLine = (text) => measureText(text, font) ?? GLYPH_WIDTH * size * text.length;
+  const pointSize = size / PX_PER_PT;
+  const cap = Math.max(manualLeft, (0.08 * (width / PX_PER_PT) + 55) * PX_PER_PT);
+  const maxLines = Math.max(1, Math.floor((band || size * 1.2) / (size * 1.2)));
+  const clip = (text) => {
+    if (measureLine(text) <= cap) return text;
+    let end = text.length - 1;
+    while (end > 1 && measureLine(`${text.slice(0, end).trimEnd()}…`) > cap) end -= 1;
+    return `${text.slice(0, end).trimEnd()}…`;
+  };
+
+  const lines = (categories || []).map((name) => {
+    const text = String(name ?? '');
+    if (measureLine(text) <= cap) return [text];
+    const words = text.split(/\s+/).filter(Boolean);
+    const out = [];
+    let current = '';
+    words.forEach((word) => {
+      const candidate = current ? `${current} ${word}` : word;
+      if (!current || measureLine(candidate) <= cap) {
+        current = candidate;
+        return;
+      }
+      out.push(current);
+      current = word;
+    });
+    if (current) out.push(current);
+    if (out.length > maxLines) {
+      const kept = out.slice(0, maxLines);
+      kept[maxLines - 1] = clip(`${kept[maxLines - 1]} ${out.slice(maxLines).join(' ')}…`);
+      return kept.map(clip);
+    }
+    return out.map(clip);
+  });
+
+  const widest = Math.max(0, ...lines.flat().map(measureLine));
+  const gap = (0.87 * pointSize + 1.45 + (pointSize < 6 ? 5 : 2.05)) * PX_PER_PT;
+  return { left: Math.max(manualLeft, widest + gap), lines };
+};
+
 // Влезает ли подпись внутрь сегмента накопительной полосы. Узкие доли в
 // шаблоне гасились вручную, но состав рядов у стран разный, поэтому решает
 // ширина самого сегмента: иначе соседние проценты наезжают друг на друга.
 export const fitsInsideSegment = (segmentPx, text, fontSize) =>
   segmentPx >= 0.8 * GLYPH_WIDTH * (fontSize || 8) * String(text).length;
+
+// Доля в полосе генерации на слайде («Электроэнергетика»), у которой подпись
+// гасится: 3% и меньше (по округлённой подписи) — решение автора. Правило
+// одно для веба (slideChart → labelMaxHidden) и выгрузки (exportPptx.js).
+export const GENERATION_HIDDEN_PERCENT = 3;
+export const hiddenShareLabel = (share, maxPercent) =>
+  Number.isFinite(share) && Math.round(share * 100) <= maxPercent;
 
 // Цвет подписи внутри сегмента: на тёмной заливке белый, на светлой чёрный.
 // В шаблоне это расставлено руками по рядам, но состав рядов у стран разный

@@ -159,6 +159,12 @@
   padding-left: var(--legend-indent, 0px);
 }
 
+/* перенос строки в имени ряда («с твердым» / «покрытием») — как в шаблоне
+   слайда: вторая строка под текстом, маркер у первой */
+.sheet-chart__bar-legend-overlay_ppt .sheet-chart__bar-legend-item span {
+  white-space: pre-line;
+}
+
 .sheet-chart__bar-legend-overlay_ppt .sheet-chart__bar-legend-item i {
   width: 0.5em;
   height: 0.5em;
@@ -204,6 +210,24 @@
   flex: none;
   width: 0.75em;
   height: 0.75em;
+}
+
+/* Слайд, высокая рамка легенды: одна колонка во всю ширину рамки, длинное
+   название переносится («Мясо и / субпродукты»), маркер — у первой
+   строки, строки названия плотнее, чем пункты между собой (как у PowerPoint) */
+.sheet-chart__pie-legend-overlay_wrap {
+  grid-template-columns: 100%;
+  justify-content: stretch;
+}
+
+.sheet-chart__pie-legend-overlay_wrap .sheet-chart__pie-legend-item {
+  align-items: flex-start;
+  white-space: normal;
+  line-height: 1.1;
+}
+
+.sheet-chart__pie-legend-overlay_wrap .sheet-chart__pie-legend-item i {
+  margin-top: 0.18em;
 }
 
 /* Легенда столбчатой диаграммы стоит в узкой рамке шаблона, поэтому

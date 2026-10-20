@@ -19,11 +19,12 @@
 // ровно на своём месте; в чужом — переносится и, если не влезает, ужимается.
 
 import sheetLayout from '../data/sheet/layout.json';
+import slideLayout from '../data/slide/layout.json';
 import catalog from '../data/slide/charts.json';
 import { sheetOf } from './content';
 import { sheetElements } from '../components/Sheet/Sheet';
 import {
-  COLUMN_TOP, COLUMN_X, ROW_LINES, directionOf, slideSheet,
+  COLUMN_TOP, COLUMN_X, ROW_LINES, borrowedRubric, directionOf, slideSheet,
 } from './slideContent';
 import { measure, textHeight } from './slideFit';
 import {
@@ -81,6 +82,22 @@ export const SLIDE_ITEMS = [
     anchor: 'title_food_water',
     block: 'food',
     replaces: 'sheet:food',
+    // без данных ФАО у страны встаёт её блок из шаблона слайда (alts),
+    // а если его нет — её альтернатива с дашборда (fallbackOf)
+    alts: ['slide:food_alt_gnq'],
+  },
+  {
+    // Продовольствие Экваториальной Гвинеи в слайдовом оформлении
+    // (2026-10-20): импорт продовольствия по странам и по товарам, как
+    // food_alt_equatorial_guinea на дашборде. В списке графиков не стоит —
+    // встаёт вместо «Продовольствия», когда у страны нет данных ФАО.
+    key: 'slide:food_alt_gnq',
+    title: 'Продовольствие',
+    width: 'half',
+    side: 0,
+    group: 'food_alt_equatorial_guinea',
+    anchor: 'food_title_alt_equatorial_guinea',
+    block: 'food_alt_gnq',
   },
   {
     key: 'slide:water',
@@ -118,9 +135,50 @@ export const SLIDE_ITEMS = [
     title: 'Цифровая экономика',
     width: 'full',
     group: 'digit',
+    // запасная плитка «Активные пользователи соц. сетей» лежит над блоком
+    // и встаёт на место плитки с показателем старше 2020 г. (digitTiles)
+    alt: 'metrics_23',
     anchor: 'digital_title',
     block: 'digit',
     replaces: 'sheet:digital',
+  },
+  {
+    // Финансы и темпы роста ВВП в слайдовом оформлении (2026-10-20):
+    // блоки шаблона слайда вместо блоков дашборда; в шаблоне «Финансы»
+    // слева, «ВВП» справа.
+    key: 'slide:debt',
+    title: 'Финансы: внешний долг',
+    width: 'half',
+    side: 0,
+    group: 'debt',
+    anchor: 'debt_title',
+    block: 'debt',
+    replaces: 'sheet:debt',
+  },
+  {
+    key: 'slide:gdp',
+    title: 'Темпы роста ВВП',
+    width: 'half',
+    side: 1,
+    group: 'gdp',
+    anchor: 'gdp_title',
+    block: 'gdp',
+    replaces: 'sheet:gdp',
+  },
+  {
+    // Туризм в слайдовом оформлении (2026-10-19). Блок дашборда не
+    // заменяет: у восьми стран (Либерия, Джибути…) на дашборде свои
+    // альтернативы туризма, шаблон слайда их не покрывает — у них блока
+    // шаблона нет (missingBlocks), и ряд берёт блок дашборда. same — на
+    // слайде стоит один из них.
+    key: 'slide:tourism',
+    title: 'Туризм',
+    width: 'full',
+    group: 'tourism',
+    anchor: 'tourism_title',
+    block: 'tourism',
+    same: 'sheet:tourism',
+    place: { section: 'Туризм', before: 'sheet:tourism' },
   },
   {
     key: 'slide:top_com',
@@ -147,6 +205,9 @@ export const SLIDE_ITEMS = [
     title: 'Энергетика',
     width: 'full',
     home: { row: 2, part: 0 },
+    // запасная плитка «Готовят на загрязняющем топливе» лежит под слайдом
+    // и встаёт на место пустой плитки (slideContent.js, energyTiles)
+    alt: 'metrics_el_alt',
     anchor: 'energy_title',
     block: 'energy',
     replaces: 'sheet:energy_tiles',
@@ -193,6 +254,9 @@ export const slideMembers = (item) => {
   if (item.home && !item.group) {
     const region = rowRegion(item.home.row);
     elements.filter((element) => !isRowLine(element) && centerIn(element.box, region)).forEach(add);
+  }
+  if (item.alt) {
+    elements.filter((element) => (element.groupPath || []).includes(item.alt)).forEach(add);
   }
   if (item.outer && item.anchor) {
     const anchor = elements.find((element) => baseName(element.id) === item.anchor
@@ -362,8 +426,33 @@ export const directionCharts = (category) => ((catalog.byDirection || {})[catego
 // Есть ли у страны данные под блок: у блоков шаблона — по фигуре-признаку
 // (missingBlocks), у блоков дашборда — по его фигурам на листе страны
 // (missingCharts).
+// Блок шаблона слайда, под который у страны нет данных, уступает место
+// своему блоку дашборда, если там у страны есть что показать — обычно
+// её альтернатива с дашборда: у Экваториальной Гвинеи нет данных ФАО, и в
+// графе «Продовольствие» встаёт её импорт продовольствия
+// (food_alt_equatorial_guinea), у стран без ж/д — их текст о железных
+// дорогах (решение автора, 2026-10-20). Выбор хранит ключ блока шаблона,
+// замена — только при раскладке; ширина у пары одна.
+const fallbackOf = (item, missing) => {
+  if (!item || item.source !== 'slide' || !missing || !missing.has(item.block)) return null;
+  // сначала — блок страны в шаблоне слайда (продовольствие Экв. Гвинеи)
+  const own = (item.alts || []).map((key) => ITEMS.get(key))
+    .find((alt) => alt && alt.width === item.width && !missing.has(alt.block));
+  if (own) return own;
+  if (!item.replaces) return null;
+  const sheet = ITEMS.get(item.replaces);
+  return sheet && sheet.width === item.width && !missing.has(sheet.key) ? sheet : null;
+};
+
+// Что на деле встаёт на место ключа у этой страны.
+export const placedItem = (key, missing) => {
+  const item = chartItem(key);
+  return fallbackOf(item, missing) || item;
+};
+
 export const itemAvailable = (item, missing) => Boolean(item)
-  && (!missing || !missing.has(item.source === 'slide' ? item.block : item.key));
+  && (!missing || !missing.has(item.source === 'slide' ? item.block : item.key)
+    || Boolean(fallbackOf(item, missing)));
 
 // Состав ряда приводится к правилу «один широкий или два половинных».
 // Битое значение (не массив, чужие ключи) даёт пустой ряд, а не падение.
@@ -411,13 +500,15 @@ const homeSides = (keys) => {
 };
 
 // Ряды слайда для выбранных направлений: что в каждом стоит.
-export const resolveRows = (directions, overrides, missing) => {
+// reserved — графики, уже стоящие на месте карты (resolveLeft): в ряды
+// они не встают ни правкой, ни по умолчанию.
+export const resolveRows = (directions, overrides, missing, reserved = []) => {
   const titles = (directions || []).slice(0, ROWS.length);
   // Сначала правки, по порядку рядов: график, уже занятый рядом выше,
   // из правки нижнего ряда выпадает, как и график, под который у страны
   // нет данных (правка из файла выбора или от другой страны). Если из
   // правки не осталось ничего, ряд берёт графики по умолчанию.
-  const used = new Set();
+  const used = new Set((reserved || []).filter(Boolean).map(sameKey));
   const customs = titles.map((title) => {
     if (!overrides || !Object.prototype.hasOwnProperty.call(overrides, title)) return null;
     const raw = normalize(overrides[title]);
@@ -439,6 +530,44 @@ export const resolveRows = (directions, overrides, missing) => {
     return {
       index, title, category, keys, custom: Boolean(custom),
     };
+  });
+};
+
+// Графики вместо карты (решение автора, 2026-10-20): в левой колонке
+// вместо карты с легендой и источником — места по уровням рядов, в каждое
+// встаёт половинный график, как в половину ряда. Левый край и ширина —
+// по рамке карты шаблона, верх и высота — как у ряда. Номер «ряда» места
+// слева — вне 0–2: блоки шаблона с родным рядом (home) не должны
+// принять место слева за свой ряд.
+export const MAP_FRAME = (slideSheet().elements.find((element) => element.id === 'p1-map') || {}).box
+  || [35, 98.1, 361.1, 510.6];
+const LEFT_ROW_BASE = 100;
+export const leftPlaces = (keys) => ROWS.map((row, index) => ({
+  part: 0,
+  key: (keys && keys[index]) || null,
+  box: [MAP_FRAME[0], row.top, MAP_FRAME[2], row.height],
+  left: index,
+}));
+// «ряд» для места слева: один половинный график, без направления
+export const leftRow = (index, key) => ({
+  index: LEFT_ROW_BASE + index, left: index, title: null, category: null, keys: [key || null], custom: false,
+});
+
+// Места слева, как их рисовать: только половинные графики, под которые у
+// страны есть данные, без повторов (первое место главнее); старые ключи —
+// новыми. null — на месте карта.
+export const resolveLeft = (slots, missing) => {
+  if (!Array.isArray(slots)) return null;
+  const used = new Set();
+  return ROWS.map((_, index) => {
+    const raw = slots[index];
+    const key = raw ? (LEGACY_KEYS[raw] || raw) : null;
+    const item = key ? chartItem(key) : null;
+    if (!item || item.width !== 'half' || !itemAvailable(item, missing) || used.has(sameKey(key))) {
+      return null;
+    }
+    used.add(sameKey(key));
+    return key;
   });
 };
 
@@ -617,13 +746,27 @@ export const missingCharts = (country) => {
 export const placeLayout = ({
   place, row, country, sheetCache, missing,
 }) => {
-  const item = chartItem(place.key);
+  const item = placedItem(place.key, missing);
   if (!item) return null;
   if (item.source === 'slide') {
     const members = new Set(SLIDE_MEMBERS.get(item.key));
     const template = slideSheet().elements.filter((element) => members.has(element.id));
     if (!template.length) return null;
-    const bbox = union(template.map((element) => element.box));
+    // заимствованная рубрика (продовольствие Экв. Гвинеи): фигура блока
+    // ФАО на своём месте над заголовком альтернативы (borrowedRubric)
+    const borrowed = item.group ? borrowedRubric(item.group) : null;
+    const rubricElement = borrowed
+      && slideSheet().elements.find((element) => element.id === borrowed.id);
+    if (rubricElement) template.push({ ...rubricElement, box: borrowed.box });
+    // запасные фигуры блока на слайде, запаркованные за краем (metrics_el_alt),
+    // рамку блока не раздувают: на месте они встают внутрь неё
+    const { w: slideW, h: slideH } = slideLayout;
+    const parked = (box) => item.home && (box[0] >= slideW || box[1] >= slideH);
+    // запасная группа (alt) в рамку блока не входит, где бы ни лежала:
+    // у «Цифровой экономики» она над блоком, а не за краем слайда
+    const spare = (element) => Boolean(item.alt) && (element.groupPath || []).includes(item.alt);
+    const framed = template.filter((element) => !parked(element.box) && !spare(element));
+    const bbox = union((framed.length ? framed : template).map((element) => element.box));
     const ids = new Set(template.map((element) => element.id));
     // в родном ряду и на родной половине блок стоит ровно на своём месте
     const home = Boolean(item.home) && item.home.row === row.index
@@ -638,7 +781,7 @@ export const placeLayout = ({
     // подписей оси у агро) остаётся левее. Вода — заголовком на уровне
     // подзаголовка еды, под общей рубрикой. Ужимается, только если не
     // влезает от заголовка до правого края и низа места.
-    const anchor = (anchorOf(item) || {}).box || bbox;
+    const anchor = (rubricElement ? { box: borrowed.box } : anchorOf(item) || {}).box || bbox;
     let offset = 0;
     // без еды в ряду общей рубрики над водой нет — вода встаёт в верх места
     if (item.alignWith && (row.keys || []).includes(item.alignWith.key)) {

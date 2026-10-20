@@ -8,7 +8,8 @@ import {
   slideContent, slideSheet, slideSize, directionLayout, slideChart, missingBlocks, DIRECTION_IDS,
 } from '../../utils/slideContent';
 import {
-  ROWS, allSlideMembers, placeView, rowHeader, rowPlaces,
+  MAP_FRAME, ROWS, allSlideMembers, leftPlaces, leftRow, missingCharts, placeView, rowHeader,
+  rowPlaces,
 } from '../../utils/slideRows';
 import { slideText as t } from '../../utils/slideLang';
 import './Slide.css';
@@ -26,8 +27,21 @@ import './Slide.css';
 // menu — выпадающий список у активной зоны: он лежит в рамке слайда, а не
 // в самом слайде, поэтому не обрезается его краем и не масштабируется
 // вместе с ним. Это только веб-слой, в выгрузку он не попадает.
-const slotKey = (slot) => (slot.kind === 'dir' ? `dir-${slot.slot}` : `chart-${slot.row}-${slot.part}`);
+//
+// left — графики вместо карты (места левой колонки, resolveLeft) или null —
+// на месте карта; onMapToggle — переключатель «карта / графики».
+export const slotKey = (slot) => {
+  if (slot.kind === 'dir') return `dir-${slot.slot}`;
+  if (slot.kind === 'left') return `left-${slot.slot}`;
+  return `chart-${slot.row}-${slot.part}`;
+};
 const sameSlot = (a, b) => Boolean(a && b) && slotKey(a) === slotKey(b);
+
+// Переключатель «карта / графики» — над правым краем карты, в полосе между
+// названием страны и картой. Только веб: в выгрузку не попадает, в PDF
+// прячется вместе с зонами клика (exportPdf.js).
+const TOGGLE_WIDTH = 170;
+const TOGGLE_BOX = [MAP_FRAME[0] + MAP_FRAME[2] - TOGGLE_WIDTH, MAP_FRAME[1] - 19, TOGGLE_WIDTH, 16];
 
 const NATIVE = allSlideMembers();
 const HEADERS = new Set(ROWS.map((row) => row.header));
@@ -55,7 +69,7 @@ const Placed = ({ view }) => (
 );
 
 const Slide = ({
-  country, directions, rows, active, onSlotClick, menu,
+  country, directions, rows, left = null, active, onSlotClick, onMapToggle, menu,
 }) => {
   const frameRef = useRef(null);
   const [scale, setScale] = useState(1);
@@ -93,8 +107,9 @@ const Slide = ({
     };
   }, [w, h]);
 
+  const mapOff = Boolean(left);
   const elements = useMemo(() => {
-    const content = slideContent(country, directions);
+    const content = slideContent(country, directions, { mapOff });
     const hidden = new Set(content.hidden);
     // значение длиннее образца — в одну строку по своей рамке (pushValues)
     const noWrap = new Set(content.noWrap || []);
@@ -111,7 +126,7 @@ const Slide = ({
       .map((element) => (DIRECTION_IDS.includes(element.id) && element.text
         ? { ...element, text: { ...element.text, anchor: 'flex-start' } }
         : element));
-  }, [country, directions]);
+  }, [country, directions, mapOff]);
 
   // блоки шаблона и рубрики рядов рисуют ряды, остальное — как есть
   const base = useMemo(
@@ -119,7 +134,12 @@ const Slide = ({
     [elements]
   );
 
-  const missing = useMemo(() => missingBlocks(country), [country]);
+  // и блоки дашборда без данных: по ним блок шаблона без данных решает,
+  // встать ли на его место альтернативе страны (placedItem)
+  const missing = useMemo(
+    () => new Set([...missingBlocks(country), ...missingCharts(country)]),
+    [country]
+  );
   const rowViews = useMemo(() => {
     const sheetCache = new Map();
     return (rows || []).map((row) => ({
@@ -136,6 +156,20 @@ const Slide = ({
     }));
   }, [rows, elements, country, missing]);
 
+  // места слева (графики вместо карты): тот же блок, что в половине ряда
+  const leftViews = useMemo(() => {
+    if (!left) return [];
+    const sheetCache = new Map();
+    return leftPlaces(left).map((place) => ({
+      place,
+      view: place.key
+        ? placeView({
+          place, row: leftRow(place.left, place.key), slideElements: elements, country, sheetCache, missing,
+        })
+        : null,
+    }));
+  }, [left, elements, country, missing]);
+
   // зоны клика направлений — по фактическим рамкам и месту под следующее
   const directionSlots = useMemo(() => {
     const column = directionLayout(directions);
@@ -146,6 +180,10 @@ const Slide = ({
   const anchor = (() => {
     if (!menu || !active) return null;
     if (active.kind === 'dir') return directionSlots[active.slot] || null;
+    if (active.kind === 'left') {
+      const spot = leftViews[active.slot];
+      return spot ? spot.place.box : null;
+    }
     const view = rowViews.find((item) => item.row.index === active.row);
     const spot = view && view.places.find((item) => item.place.part === active.part);
     return spot ? spot.place.box : null;
@@ -156,7 +194,7 @@ const Slide = ({
     const open = sameSlot(active, slot);
     const classes = [
       'slide__slot',
-      slot.kind === 'chart' ? 'slide__slot_chart' : '',
+      slot.kind === 'chart' || slot.kind === 'left' ? 'slide__slot_chart' : '',
       empty ? 'slide__slot_empty' : '',
       open ? 'slide__slot_active' : '',
     ].filter(Boolean).join(' ');
@@ -204,6 +242,33 @@ const Slide = ({
                 : null))}
             </React.Fragment>
           ))}
+
+          {leftViews.map(({ place, view }) => (view
+            ? <Placed key={`left-${place.left}`} view={view} />
+            : null))}
+
+          {onSlotClick && leftViews.map(({ place, view }) => slotButton(
+            { kind: 'left', slot: place.left },
+            place.box,
+            view ? t('Сменить график', 'Change chart') : t('Добавить график', 'Add chart'),
+            !view,
+            t('+ Добавить график', '+ Add chart'),
+          ))}
+
+          {onSlotClick && onMapToggle && (
+            <button
+              type="button"
+              className="slide__map-toggle"
+              style={{
+                left: TOGGLE_BOX[0], top: TOGGLE_BOX[1], width: TOGGLE_BOX[2], height: TOGGLE_BOX[3],
+              }}
+              onClick={onMapToggle}
+            >
+              {left
+                ? t('Вернуть карту', 'Restore map', 'Rétablir la carte')
+                : t('Графики вместо карты', 'Charts instead of map', 'Graphiques au lieu de la carte')}
+            </button>
+          )}
 
           {onSlotClick && rowViews.map(({ row, places }) => places.map(({ place, view }) => slotButton(
             { kind: 'chart', row: row.index, part: place.part },

@@ -138,7 +138,10 @@ const LEGEND_KEY_GAP = 2;     // от маркера до текста, px
 export const legendPlan = (names, size, width) => {
   if (!names.length || !size || !width) return null;
   const font = `${size}px Arial`;
-  const widths = names.map((name) => measure(String(name), font));
+  // имя ряда с переносом («с твердым» / «покрытием») — ширина по длинной строке
+  const widths = names.map((name) => Math.max(
+    ...String(name).split('\n').map((line) => measure(line, font))
+  ));
   const inRow = widths.reduce((sum, w) => sum + w + size * LEGEND_KEY + LEGEND_KEY_GAP, 0);
   if (inRow <= width) return { mode: 'row' };
   const entry = 1.049 * Math.max(...widths) + 4.6;

@@ -887,6 +887,12 @@ def chart_of(part, theme_colors, theme_fonts=None):
         axis['catFont'] = _label_font(cat_ax.find(f'{{{C}}}txPr'), theme_colors)
         axis['catLine'] = line_of(cat_ax.find(f'{{{C}}}spPr'), theme_colors)
         axis['catTick'] = _tick_mark(cat_ax)
+        # подписи категорий, повёрнутые на 90° (годы темпов роста ВВП на
+        # слайде) — веб рисует их так же, выгрузка их не прореживает
+        body = cat_ax.find(f'{{{C}}}txPr/{{{A}}}bodyPr')
+        rot = body.get('rot', '') if body is not None else ''
+        if rot in ('-5400000', '5400000'):
+            axis['catRot'] = int(rot) // 60000
 
     # Комбинированная диаграмма: в блоке населения к столбцам добавлена
     # линия медианного возраста на правой оси. Ряды остальных областей

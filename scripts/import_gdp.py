@@ -1479,6 +1479,112 @@ def _are_islands(record):
         'yes', 'y', 'да')
 
 
+# Легенда карты «Логистика и инфраструктура»: пункты — именованные группы
+# infra_legend_*. У страны без моря (isSea = no) снимается пункт «крупные
+# порты», у островной (areIslands = yes) — «существующие ж/д» и «проекты
+# ж/д». Пункт — все фигуры групп, чьё имя начинается с имени пункта: у
+# «проектов ж/д» внешняя группа названа infra_legend_rails_prop_icon.
+# Слайд снимает те же пункты по именам групп (slideContent.js).
+LEGEND_PORTS = 'infra_legend_ports'
+LEGEND_RAILS = ('infra_legend_rails_exist', 'infra_legend_rails_prop')
+
+
+def _legend_elements(*items):
+    with open(LAYOUT, encoding='utf-8') as f:
+        layout = json.load(f)
+    out = []
+    for sheet in layout['sheets']:
+        for el in sheet.get('elements', []):
+            groups = el.get('groupPath') or []
+            if any(group == item or group.startswith(item + '_')
+                   for group in groups for item in items):
+                out.append(el['id'])
+    return out
+
+
+LEGEND_PORTS_IDS = _legend_elements(LEGEND_PORTS)
+LEGEND_RAILS_IDS = _legend_elements(*LEGEND_RAILS)
+LEGEND_RAILS_EXIST_IDS = _legend_elements('infra_legend_rails_exist')
+LEGEND_RAILS_PROP_IDS = _legend_elements('infra_legend_rails_prop')
+
+
+# Страны без железных дорог на карте (ни действующих, ни проектов) — по
+# списку автора, 2026-10-19: у них оба пункта легенды ж/д тоже снимаются.
+LEGEND_NO_RAILS = {'TCD', 'LBY', 'SOM', 'GNB', 'GNQ', 'CAF', 'GMB'}
+# действующих ж/д нет, а проекты есть — снимается только «существующие ж/д»
+LEGEND_NO_RAILS_EXIST = {'RWA', 'BDI'}
+# проекты ж/д на карте — только у этих стран (список автора, 2026-10-19);
+# у остальных пункт «проекты ж/д» снимается
+LEGEND_RAILS_PROP = {'KEN', 'UGA', 'COD', 'RWA', 'BDI', 'SSD', 'ETH', 'TZA', 'GIN', 'TGO'}
+
+
+# Раскладка оставшихся пунктов легенды (2026-10-19): сетка шаблона —
+# три столбца по два пункта (ж/д, столица и дороги, аэропорты и порты).
+# Пункты идут по порядку шаблона (по столбцам) в ячейки: шесть — как в
+# шаблоне; пять — все ячейки, кроме правой нижней; четыре — два первых
+# столбца; три — первая строка; меньше — первая строка слева. Пункт
+# переезжает целиком — значок и подпись. Правило то же на слайде
+# (slideContent.js, LEGEND_SLOTS).
+LEGEND_ITEMS = ('infra_legend_rails_exist', 'infra_legend_rails_prop',
+                'infra_legend_capital', 'infra_legend_auto',
+                'infra_legend_avia', 'infra_legend_ports')
+LEGEND_SLOTS = {6: (0, 1, 2, 3, 4, 5), 5: (0, 1, 2, 3, 4), 4: (0, 1, 2, 3),
+                3: (0, 2, 4), 2: (0, 2), 1: (0,)}
+
+
+def _legend_members():
+    """Пункт легенды → [(id, box)] его фигур на листе 2."""
+    with open(LAYOUT, encoding='utf-8') as f:
+        layout = json.load(f)
+    members = {item: [] for item in LEGEND_ITEMS}
+    for sheet in layout['sheets']:
+        for el in sheet.get('elements', []):
+            outer = (el.get('groupPath') or [None])[0]
+            for item in LEGEND_ITEMS:
+                if outer and (outer == item or outer.startswith(item + '_')):
+                    members[item].append((el['id'], el['box']))
+    return members
+
+
+LEGEND_MEMBERS = _legend_members()
+
+
+def legend_boxes(hidden):
+    """Рамки пунктов легенды, переложенных по правилу раскладки."""
+    hidden = set(hidden)
+    origin = {item: (min(box[0] for _, box in members), min(box[1] for _, box in members))
+              for item, members in LEGEND_MEMBERS.items() if members}
+    if len(origin) != len(LEGEND_ITEMS):
+        return {}
+    slots = [origin[item] for item in LEGEND_ITEMS]
+    shown = [item for item in LEGEND_ITEMS
+             if not any(ident in hidden for ident, _ in LEGEND_MEMBERS[item])]
+    boxes = {}
+    for item, slot in zip(shown, LEGEND_SLOTS.get(len(shown), ())):
+        dx = slots[slot][0] - origin[item][0]
+        dy = slots[slot][1] - origin[item][1]
+        if abs(dx) < 0.01 and abs(dy) < 0.01:
+            continue
+        for ident, (x, y, w, h) in LEGEND_MEMBERS[item]:
+            boxes[ident] = [round(x + dx, 2), round(y + dy, 2), w, h]
+    return boxes
+
+
+def legend_hidden(record, code=None):
+    """Пункты легенды карты, которых у страны нет: порты, ж/д."""
+    hidden = []
+    if _is_landlocked(record):
+        hidden += LEGEND_PORTS_IDS
+    if _are_islands(record) or code in LEGEND_NO_RAILS:
+        hidden += LEGEND_RAILS_IDS
+    else:
+        if code in LEGEND_NO_RAILS_EXIST:
+            hidden += LEGEND_RAILS_EXIST_IDS
+        if code not in LEGEND_RAILS_PROP:
+            hidden += LEGEND_RAILS_PROP_IDS
+    return hidden
+
+
 def _islands_count_text(record):
     """Строка «Всего островов – 18, обитаемых – 9» с числами страны.
 
@@ -4689,6 +4795,25 @@ def build_ports(record):
             text[ident] = empty_card
         return text
 
+    # Порт «нет данных» (ноль судов в год) при остальных портах списка,
+    # дающих вместе 100% и морского импорта, и экспорта, на внешнюю торговлю
+    # не работает: в «В стране действует N портов» он не считается (у Кении
+    # Килифи — Момбаса и Ламу дают 100%). Карточка порта остаётся.
+    idle, imports, exports, counted = 0, 0.0, 0.0, 0
+    for k in range(1, len(PORT_CARD_IDS) + 1):
+        name = record.get(f'port_{k}_name')
+        if is_missing(name) or not isinstance(name, str) or not name.strip():
+            continue
+        ships = number(record.get(f'port_{k}_value'))
+        if ships is not None and round(ships) == 0:
+            idle += 1
+        elif ships is not None:
+            counted += 1
+            imports += number(record.get(f'import_maritime_{k}')) or 0
+            exports += number(record.get(f'export_maritime_{k}')) or 0
+    if idle and counted and imports >= 99.5 and exports >= 99.5:
+        total = max(total - idle, counted)
+
     # прогоны как в шаблоне: «В стране действует », «7 », «портов»
     text[PORTS_INTRO_ID] = [[
         'В стране действует ', f'{total} ',
@@ -6550,8 +6675,10 @@ def _is_value(plain):
 
 def _numbers(value):
     """Числа без оформления: «4,1» и «4.1», «1 300» и «1,300» — одно; нули
-    в конце не считаются — «7,5 тыс.» и «7,500» тоже одно."""
-    text = re.sub(r'(?<=\d)[\s  ,.](?=\d)', '', _plain(value))
+    в конце не считаются — «7,5 тыс.» и «7,500» тоже одно. Степень у единиц
+    не число: «м3» в русском и «m³» в переводе — одно."""
+    text = re.sub(r'(?<=[мmМM])[23²³](?!\d)', '', _plain(value))
+    text = re.sub(r'(?<=\d)[\s  ,.](?=\d)', '', text)
     return sorted(number.rstrip('0') or '0' for number in re.findall(r'\d+', text))
 
 
@@ -7071,11 +7198,20 @@ def main():
             set(rail_hidden) | set(HIDDEN_EVERYWHERE) | set(project_hidden)
             | set(ports_alt_hidden) | set(rails_alt_hidden)
             | set(res_comment_hidden)
+            # легенда карты: без портов у страны без моря, без ж/д у островной
+            # и у стран без железных дорог (LEGEND_NO_RAILS)
+            | set(legend_hidden(record or {}, country['code']))
             # врезка о переработке — только у своей страны
             | {ident for code, idents in FISHING_PROCESSED_ALT.items()
                for ident in idents
                if code != country['code'] and element_box(ident)}
         )
+        # легенда карты: оставшиеся пункты — по правилу раскладки; следы
+        # прежней раскладки (страна сменила isSea/areIslands) сначала уходят
+        for members in LEGEND_MEMBERS.values():
+            for ident, _ in members:
+                content.setdefault('boxes', {}).pop(ident, None)
+        content['boxes'].update(legend_boxes(content['hidden']))
         text.update(build_energy_text(record or {}, country_energy_box))
         # след бывшей энергетической колонки: её id теперь носит подпись
         # «Источник: FAO» в сельском хозяйстве, пустота из старых импортов

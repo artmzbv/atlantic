@@ -24,10 +24,10 @@ import {
   DIRECTION_IDS, slideContent, slideSheet, missingBlocks,
 } from './slideContent';
 import {
-  ROWS, RUBRIC_IDS, allSlideMembers, missingCharts, placeLayout, resolveRows, rowHeader, rowPlaces,
-  titleStyle,
+  ROWS, RUBRIC_IDS, allSlideMembers, leftPlaces, leftRow, missingCharts, placeLayout, resolveLeft,
+  resolveRows, rowHeader, rowPlaces, titleStyle,
 } from './slideRows';
-import { readCharts, readDirections } from './slideChoice';
+import { readCharts, readDirections, readMap } from './slideChoice';
 import {
   directionLabel, langSuffix, slideLanguage, slideTemplates,
 } from './slideLang';
@@ -839,8 +839,10 @@ export const exportSlide = async (country, content) => {
   const source = { ...country, ...content };
   const directions = readDirections(country.code);
   const missing = new Set([...missingBlocks(source), ...missingCharts(source)]);
-  const rows = resolveRows(directions, readCharts(country.code), missing);
-  const base = slideContent(source, directions);
+  // графики вместо карты (места левой колонки) — главнее рядов, как в вебе
+  const left = resolveLeft(readMap(country.code), missing);
+  const rows = resolveRows(directions, readCharts(country.code), missing, left || []);
+  const base = slideContent(source, directions, { mapOff: Boolean(left) });
 
   // содержимое фигур слайда — как в вебе; плюс раскладка рядов
   const fill = {
@@ -863,39 +865,44 @@ export const exportSlide = async (country, content) => {
   const fontScale = new Map();
   const sheetBlocks = [];
   const cache = new Map();
+  // блок на место: шаблонный — его фигуры переезжают, дашбордный — копией
+  // из выгрузки листа (общий путь для рядов и мест слева)
+  const placeBlock = (place, row) => {
+    if (!place.key) return;
+    const layout = placeLayout({
+      place, row, country: source, sheetCache: cache, missing,
+    });
+    if (!layout) return;
+    if (layout.source === 'sheet') {
+      sheetBlocks.push(layout);
+      return;
+    }
+    layout.ids.forEach((id) => {
+      placed.add(id);
+      if (layout.home) return;
+      // рамка фигуры — с поправкой контента (среднее по Африке шире места,
+      // место отодвинуто от «100%»), как в вебе: иначе вне своего ряда
+      // поправка терялась
+      const [x, y, w, h] = base.boxes[id] || elementById.get(id).box;
+      fill.boxes[id] = [
+        layout.x + (x - layout.bbox[0]) * layout.scale,
+        layout.y + (y - layout.bbox[1]) * layout.scale,
+        w * layout.scale,
+        h * layout.scale,
+      ];
+      if (layout.scale < 0.999) fontScale.set(id, layout.scale);
+    });
+  };
   rows.forEach((row) => {
     const header = rowHeader(row);
     if (header) {
       fill.text[header.id] = [[directionLabel(row.category)]];
       fill.boxes[header.id] = header.box;
     }
-    rowPlaces(row).forEach((place) => {
-      if (!place.key) return;
-      const layout = placeLayout({
-        place, row, country: source, sheetCache: cache, missing,
-      });
-      if (!layout) return;
-      if (layout.source === 'sheet') {
-        sheetBlocks.push(layout);
-        return;
-      }
-      layout.ids.forEach((id) => {
-        placed.add(id);
-        if (layout.home) return;
-        // рамка фигуры — с поправкой контента (среднее по Африке шире места,
-        // место отодвинуто от «100%»), как в вебе: иначе вне своего ряда
-        // поправка терялась
-        const [x, y, w, h] = base.boxes[id] || elementById.get(id).box;
-        fill.boxes[id] = [
-          layout.x + (x - layout.bbox[0]) * layout.scale,
-          layout.y + (y - layout.bbox[1]) * layout.scale,
-          w * layout.scale,
-          h * layout.scale,
-        ];
-        if (layout.scale < 0.999) fontScale.set(id, layout.scale);
-      });
-    });
+    rowPlaces(row).forEach((place) => placeBlock(place, row));
   });
+  // места слева — вместо карты (её фигуры сняты в slideContent, mapOff)
+  if (left) leftPlaces(left).forEach((place) => placeBlock(place, leftRow(place.left, place.key)));
   allSlideMembers().forEach((id) => { if (!placed.has(id)) fill.hidden.add(id); });
   ROWS.forEach((row, index) => { if (row.header && index >= rows.length) fill.hidden.add(row.header); });
 
@@ -973,6 +980,16 @@ export const exportSlide = async (country, content) => {
           while (parts.length && parts[parts.length - 1].localName === 'br') {
             paragraph.removeChild(parts.pop());
           }
+          // «\n» в конце прогона — перенос шаблона, взятый в текст для веба
+          // («Примечание: \n» у туризма); в PowerPoint перенос уже стоит
+          // своим a:br за прогоном, и строка вышла бы пустой
+          parts.forEach((part, index) => {
+            const next = parts[index + 1];
+            const t = part.localName === 'r' && part.getElementsByTagNameNS(NS.a, 't')[0];
+            if (t && next && next.localName === 'br' && /\n$/.test(t.textContent)) {
+              t.textContent = t.textContent.replace(/\s*\n$/, ' ');
+            }
+          });
         });
       }
       // Блок направления стоит напротив своего ряда по верху рамки

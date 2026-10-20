@@ -31,6 +31,8 @@ import {
 import {
   GLYPH_WIDTH,
   fitLegendBox,
+  slidePieLegend,
+  slidePieNeedsGrid,
   labelColorOn,
   layoutTreemap,
   columnTotalPositions,
@@ -44,6 +46,8 @@ import {
   pieLabelOffsets,
   treemapCellPresentation,
   treemapGroupFontSize,
+  GENERATION_HIDDEN_PERCENT,
+  hiddenShareLabel,
 } from './sheetChart';
 
 // Элементы колонок, стоящих напротив строк графиков: id → график и номер
@@ -395,7 +399,7 @@ const replaceTreemapWithShapes = (graphicFrame, data) => {
         w: size.w,
         h: size.h,
       },
-      ['Нет отраслевых данных'],
+      [data.emptyLabel || 'Нет отраслевых данных'],
       {
         color: '#6D7D88',
         fontSize: 9,
@@ -758,6 +762,15 @@ const textCategoryCache = (cat, categories) => {
   cat.replaceChild(text, reference);
   return cache;
 };
+
+// Подпись категории с ручным переносом («Африка» / «южнее Сахары»): строки
+// задал автор, и веб рисует ровно их (WrappedTick). PowerPoint же вдобавок
+// переносит строку по ширине столбца — у воды «южнее Сахары» на грани и
+// уходила на третью строку (так и в рендере шаблона). Пробелы внутри строк
+// неразрывные: строк столько, сколько в шаблоне.
+const keepAuthorLines = (value) => (typeof value === 'string' && value.includes('\n')
+  ? value.split(/\r?\n/).map((line) => line.trim().replace(/ /g, '\u00a0')).join('\n')
+  : value);
 
 const setFormula = (reference, formula) => {
   const node = reference && child(reference, NS.c, 'f');
@@ -1306,6 +1319,34 @@ const hideTightLabels = (doc, seriesNodes, data, box) => {
   });
 };
 
+// Кегль подписей категорий из данных (px макета): у Экваториальной Гвинеи
+// подписи столбцов воды на слайде — 4 pt. Правило то же в вебе (content.js).
+const setCategoryFont = (doc, sizePx) => {
+  const axis = doc.getElementsByTagNameNS(NS.c, 'catAx')[0];
+  if (!axis) return;
+  const units = String(Math.round(sizePx * PX_PER_FONT_UNIT));
+  Array.from(axis.getElementsByTagNameNS(NS.a, 'defRPr'))
+    .forEach((node) => node.setAttribute('sz', units));
+};
+
+// Полоса генерации на слайде («Электроэнергетика»): доли 3% и меньше без
+// подписи — правило веба (slideChart → labelMaxHidden, hiddenShareLabel).
+const hideSmallShareLabels = (doc, seriesNodes, data, maxPercent) => {
+  const seriesData = data.series || [];
+  const totals = (seriesData[0]?.values || []).map((_, index) =>
+    seriesData.reduce((sum, series) => sum + (Number(series.values?.[index]) || 0), 0));
+  seriesNodes.forEach((ser, seriesIndex) => {
+    const labels = child(ser, NS.c, 'dLbls');
+    if (!labels || !labelsEnabled(labels)) return;
+    (seriesData[seriesIndex]?.values || []).forEach((value, index) => {
+      if (value === null || value === undefined || !totals[index]) return;
+      if (hiddenShareLabel(Number(value) / totals[index], maxPercent)) {
+        upsertLabelDelete(labels, index);
+      }
+    });
+  });
+};
+
 // Доля сектора, начиная с которой у бублика подписывается значение —
 // правило то же, что в веб-версии: подписи мелких соседних секторов
 // неизбежно наезжают друг на друга.
@@ -1395,6 +1436,11 @@ const lineCategoryStep = (doc, data, box, id) => {
   const categories = data.categories || [];
   if (!box || !id || categories.length < 2) return 1;
   if (!doc.getElementsByTagNameNS(NS.c, 'lineChart')[0]) return 1;
+  // повёрнутые на 90° подписи (годы ВВП на слайде) помещаются все — как
+  // в шаблоне; прореживание считано под горизонтальные
+  const catBody = doc.getElementsByTagNameNS(NS.c, 'catAx')[0]
+    ?.getElementsByTagNameNS(NS.a, 'bodyPr')[0];
+  if (['-5400000', '5400000'].includes(catBody?.getAttribute('rot'))) return 1;
   const width = box[2];
   const plot = chartPlot(id);
   const axis = chartAxis(id) || {};
@@ -1494,7 +1540,22 @@ const fitLegend = (doc, data, box) => {
   if (!manual || !box || !names.length) return;
   // На слайде легенду раскладывает сам PowerPoint, как в его шаблоне: кегль
   // не подгоняется (оценка по числу знаков ужимала её до трёх колонок).
-  if (layoutOverride) return;
+  // Кроме круговой: по три пункта в колонке, и если колонки не влезают в
+  // рамку, кегль меньше — иначе PowerPoint выкидывает пункты (slidePieLegend,
+  // то же в вебе).
+  if (layoutOverride) {
+    const pieNodes = isPie ? Array.from(legend.getElementsByTagNameNS(NS.a, 'defRPr')) : [];
+    const pieSize = Number(pieNodes[0]?.getAttribute('sz') || 500) / PX_PER_FONT_UNIT;
+    if (isPie && slidePieNeedsGrid(names.length, manualValue(manual, 'h') * box[3], pieSize)) {
+      const nodes = pieNodes;
+      const sizePx = pieSize;
+      const plan = slidePieLegend(names, manualValue(manual, 'w') * box[2], sizePx);
+      if (plan.fontSize < sizePx - 0.01) {
+        nodes.forEach((node) => node.setAttribute('sz', String(Math.round(plan.fontSize * PX_PER_FONT_UNIT))));
+      }
+    }
+    return;
+  }
 
   const fontNodes = Array.from(legend.getElementsByTagNameNS(NS.a, 'defRPr'));
   const fontPx = Number(fontNodes[0]?.getAttribute('sz') || 700) / PX_PER_FONT_UNIT;
@@ -1717,6 +1778,30 @@ const setCxLabelFont = (series, size) => {
   });
 };
 
+const hideTreemapBranchLabels = (series, nodes) => {
+  const labels = child(series, NS.cx, 'dataLabels');
+  if (!labels) return;
+  const body = child(labels, NS.cx, 'txPr')?.getElementsByTagNameNS(NS.a, 'bodyPr')[0];
+  if (body) body.setAttribute('wrap', 'none');
+  [...children(labels, NS.cx, 'dataLabel'), ...children(labels, NS.cx, 'dataLabelHidden')]
+    .forEach((node) => labels.removeChild(node));
+  // номера точек — обходом дерева, как в setTreemapColors: ветка занимает
+  // свой номер перед листьями
+  let index = 0;
+  let previousParent = null;
+  nodes.forEach((node) => {
+    const parent = node.path.length > 1 ? node.path.slice(0, -1).join(' / ') : null;
+    if (parent !== null && parent !== previousParent) {
+      const hidden = series.ownerDocument.createElementNS(NS.cx, 'cx:dataLabelHidden');
+      hidden.setAttribute('idx', String(index));
+      labels.appendChild(hidden);
+      index += 1;
+    }
+    previousParent = parent;
+    index += 1;
+  });
+};
+
 const setTreemap = (doc, data, box) => {
   const nodes = (data.nodes || [])
     .map((node) => ({
@@ -1742,7 +1827,14 @@ const setTreemap = (doc, data, box) => {
   }
   levels.slice(2).forEach((level) => stringDimension.removeChild(level));
 
-  const leaves = nodes.map((node) => node.path[node.path.length - 1]);
+  // На слайде слово подписи не рвётся посередине: PowerPoint переносил
+  // «Международны / е организации» в узкой ячейке. Каждое слово — своей
+  // строкой, перенос по ширине выключен (hideTreemapBranchLabels); так же
+  // рисует веб (slideChart → cellLabels), так же и в образце шаблона.
+  const leaves = nodes.map((node) => {
+    const name = node.path[node.path.length - 1];
+    return layoutOverride ? String(name).trim().split(/\s+/).join('\n') : name;
+  });
   const parents = nodes.map((node) => (
     node.path.length > 1 ? node.path.slice(0, -1).join(' / ') : null
   ));
@@ -1764,7 +1856,13 @@ const setTreemap = (doc, data, box) => {
 
   setTreemapColors(series, nodes);
   upsertCxLabels(series);
-  setCxLabelFont(series, treemapLabelFont(nodes, box));
+  // На слайде кегль и раскладка подписей — из его шаблона (5 pt, название
+  // и доля в две строки); подписи веток («Облигации» над листом
+  // «Облигации») прячутся по данным страны, а не по номерам образца, и
+  // ручные подписи образца («Международные организации 4%») снимаются.
+  // Тот же вид рисует веб (slideChart → cellLabels).
+  if (layoutOverride) hideTreemapBranchLabels(series, nodes);
+  else setCxLabelFont(series, treemapLabelFont(nodes, box));
 
   // Расположение подписи родителя («Баннер»/«Нет»/«Перекрытие») —
   // настройка автора в шаблоне, выгрузка её не переписывает: у структуры
@@ -1854,7 +1952,7 @@ const setChart = (doc, data, box, id) => {
         || cat.getElementsByTagNameNS(NS.c, 'strCache')[0]
         || cat.getElementsByTagNameNS(NS.c, 'numCache')[0]
       );
-      if (cache) fillCache(cache, categories);
+      if (cache) fillCache(cache, categories.map(keepAuthorLines));
     }
     if (next.name) {
       const tx = child(ser, NS.c, 'tx');
@@ -1891,6 +1989,10 @@ const setChart = (doc, data, box, id) => {
   setValueAxisScale(doc, data, box);
   syncDataLabels(doc, activeSeries, data);
   hideTightLabels(doc, activeSeries, data, box);
+  if (data.catSize) setCategoryFont(doc, data.catSize);
+  if (layoutOverride && id && id.slice(id.indexOf('-') + 1) === 'generation_chart') {
+    hideSmallShareLabels(doc, activeSeries, data, GENERATION_HIDDEN_PERCENT);
+  }
   hideThinValueLabels(doc, box, id);
   setCategoryLabelSkip(doc, lineCategoryStep(doc, data, box, id));
   setPieLabelOffsets(doc, data, box, id ? chartPlot(id) : null);

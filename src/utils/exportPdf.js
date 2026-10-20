@@ -1,7 +1,7 @@
 // PDF из HTML/SVG через локальный сервер: текст и диаграммы остаются векторными.
 // Копия в iframe не меняет масштаб и состояние рабочего экрана.
 // Исходные растровые изображения (например, PNG-карты) остаются растровыми.
-const EDITOR_UI = '.slide__slot, .direction-menu, .sheet__hit';
+const EDITOR_UI = '.slide__slot, .slide__map-toggle, .direction-menu, .sheet__hit';
 const TIMEOUT = 15000;
 
 const dataUrl = (blob) => new Promise((resolve, reject) => {

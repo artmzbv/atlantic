@@ -578,3 +578,22 @@
   background: rgba(242, 193, 78, .1);
 }
 
+/* Переключатель «карта / графики» над правым краем карты: тихая
+   текстовая кнопка, видна только при редактировании (в PDF её нет). */
+.slide__map-toggle {
+  position: absolute;
+  padding: 0 6px;
+  border: 1px solid rgba(31, 56, 100, .28);
+  border-radius: 3px;
+  background: #fff;
+  color: #1f3864;
+  font: 600 10px/14px Arial, sans-serif;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color .12s, background-color .12s;
+}
+
+.slide__map-toggle:hover {
+  border-color: rgba(31, 56, 100, .55);
+  background: rgba(31, 56, 100, .04);
+}

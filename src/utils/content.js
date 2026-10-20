@@ -79,11 +79,23 @@ const applyText = (text, replacement) => {
   };
 };
 
+// Кегль подписей категорий из данных: у Экваториальной Гвинеи на слайде
+// «Экваториальная» в 5 pt не влезает в столбец воды (slideContent.js).
+// Правило то же в выгрузке (exportPptx.js, setCategoryFont).
+const categoryFont = (axis, size) => (axis && size
+  ? { ...axis, catFont: { ...(axis.catFont || {}), sz: size } }
+  : axis);
+
 const applyChart = (chart, replacement) => {
   if (!chart || !replacement) return chart;
 
   if (chart.kind === 'treemap') {
-    return { ...chart, nodes: replacement.nodes || chart.nodes };
+    // emptyLabel — заглушка без данных на языке листа (localizeChart, lang.js)
+    return {
+      ...chart,
+      nodes: replacement.nodes || chart.nodes,
+      ...(replacement.emptyLabel ? { emptyLabel: replacement.emptyLabel } : {}),
+    };
   }
 
   if (!replacement.series) {
@@ -120,7 +132,10 @@ const applyChart = (chart, replacement) => {
     ...chart,
     // valAuto — ось без границы шаблона (график слайда из дашборда, где
     // ось автоматическая: slideContent.js)
-    axis: replacement.valAuto && chart.axis ? { ...chart.axis, valMax: undefined } : chart.axis,
+    axis: categoryFont(
+      replacement.valAuto && chart.axis ? { ...chart.axis, valMax: undefined } : chart.axis,
+      replacement.catSize
+    ),
     valAuto: replacement.valAuto ?? chart.valAuto,
     // записи легенды, удалённые в шаблоне, привязаны к номерам его рядов;
     // у страны на этих местах стоят свои ряды — легенда показывает все

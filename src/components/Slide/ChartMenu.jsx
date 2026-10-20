@@ -20,17 +20,31 @@ const entryOf = (item) => ({
 // в другом ряду, второй раз не ставится; блок шаблона, под который у
 // страны нет данных, тоже.
 // restore — первоначальный график места ({keys, next}, restorePart) или null.
+// Место слева (графики вместо карты, row.left — его номер) берёт только
+// половинные графики; у него нет направления, первоначального графика и
+// «по умолчанию». В rows — и ряды, и места слева: что стоит в одном,
+// в другое не ставится.
 const ChartMenu = forwardRef(({
   rows, row, part, missing, restore, onChoose, onRemove, onRestore, onReset, onClose,
 }, ref) => {
   const current = row.keys[part] || null;
+  const isLeft = row.left !== undefined;
   const groups = useMemo(() => {
-    const own = directionCharts(row.category).map(chartItem).filter(Boolean).map(entryOf);
+    const fits = (item) => !isLeft || item.width === 'half';
+    const own = row.category
+      ? directionCharts(row.category).map(chartItem).filter(Boolean).filter(fits).map(entryOf)
+      : [];
     return [
       { title: `${t('Для', 'For')} «${directionLabel(row.category)}»`, items: own },
-      ...chartSections().map((section) => ({ title: section.title, items: section.items.map(entryOf) })),
+      ...chartSections().map((section) => ({
+        title: section.title, items: section.items.filter(fits).map(entryOf),
+      })),
     ].filter((group) => group.items.length);
-  }, [row.category]);
+  }, [row.category, isLeft]);
+  // где стоит: «в ряду N» или «на месте карты»
+  const placeOf = (other) => (other.left !== undefined
+    ? t('на месте карты', 'in place of the map', 'à la place de la carte')
+    : `${t('в ряду', 'in row')} ${other.index + 1}`);
 
   // ряд, где уже стоит этот график — в любом из вариантов ширины
   const rowOf = (key) => rows.find((other) => other.keys
@@ -57,13 +71,16 @@ const ChartMenu = forwardRef(({
       ids={`chart-menu-${row.index}-${part}`}
       // у левой половины ряда список справа, иначе — слева: на свой
       // график он не заходит
-      side={part === 0 && !(rowPlaces(row).find((place) => place.part === part) || {}).full ? 'right' : 'left'}
-      slotLabel={`${t('Ряд', 'Row')} ${row.index + 1}`}
+      side={isLeft || (part === 0 && !(rowPlaces(row).find((place) => place.part === part) || {}).full)
+        ? 'right' : 'left'}
+      slotLabel={isLeft
+        ? `${t('Вместо карты', 'Instead of the map', 'À la place de la carte')}, ${row.left + 1}`
+        : `${t('Ряд', 'Row')} ${row.index + 1}`}
       currentKey={current}
       groups={groups}
       usedLabel={(key) => {
         const other = rowOf(key);
-        if (other && other.index !== row.index) return `${t('в ряду', 'in row')} ${other.index + 1}`;
+        if (other && other.index !== row.index) return placeOf(other);
         // соседняя половина этого ряда: выбор меняет половины местами
         return row.keys.indexOf(key) >= 0 && row.keys.indexOf(key) !== part
           ? t('в соседней половине', 'in the other half') : null;
@@ -74,9 +91,12 @@ const ChartMenu = forwardRef(({
       }}
       lockedTitle={(key) => {
         const other = rowOf(key);
-        return other && other.index !== row.index
-          ? `${t('Уже стоит в ряду', 'Already in row')} ${other.index + 1}`
-          : t('У страны нет данных под этот блок', 'No data for this block in this country');
+        if (other && other.index !== row.index) {
+          return other.left !== undefined
+            ? t('Уже стоит на месте карты', 'Already in place of the map', 'Déjà à la place de la carte')
+            : `${t('Уже стоит в ряду', 'Already in row')} ${other.index + 1}`;
+        }
+        return t('У страны нет данных под этот блок', 'No data for this block in this country');
       }}
       placeholder={t('Поиск: туризм, долг, порты…', 'Search: tourism, debt, ports…')}
       searchLabel={t('Поиск по графикам', 'Search charts')}
@@ -84,7 +104,9 @@ const ChartMenu = forwardRef(({
       groupsLabel={t('Разделы', 'Sections')}
       footer={footer}
       focusOwn={() => {
-        const own = document.querySelector(`[data-slot="chart-${row.index}-${part}"]`);
+        const own = document.querySelector(isLeft
+          ? `[data-slot="left-${row.left}"]`
+          : `[data-slot="chart-${row.index}-${part}"]`);
         if (own) own.focus({ preventScroll: true });
       }}
       onChoose={onChoose}

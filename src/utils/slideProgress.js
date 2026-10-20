@@ -1,8 +1,12 @@
 import bindings from '../data/bindings';
 import { buildContent } from './content';
 import { DIRECTION_MAX, missingBlocks } from './slideContent';
-import { chartItem, missingCharts, resolveRows } from './slideRows';
-import { directionsOrigin, readCharts, readDirections } from './slideChoice';
+import {
+  chartItem, missingCharts, resolveLeft, resolveRows,
+} from './slideRows';
+import {
+  directionsOrigin, readCharts, readDirections, readMap,
+} from './slideChoice';
 
 // Готовность слайда страны — для списка стран во вкладке «Слайд» (у
 // дашборда своя мера, utils/coverage.js). Места слайда: три темы справа
@@ -46,7 +50,10 @@ const rowFill = (row) => {
 export const slideStats = (countries) => countries
   .map((country) => {
     const directions = readDirections(country.code);
-    const rows = resolveRows(directions, readCharts(country.code), missingFor(country));
+    // графики на месте карты в ряды не встают — как на самом слайде
+    const missing = missingFor(country);
+    const left = resolveLeft(readMap(country.code), missing);
+    const rows = resolveRows(directions, readCharts(country.code), missing, left || []);
     const origin = directionsOrigin(country.code);
     let filled = directions.length;
     const halfRows = [];
@@ -60,15 +67,28 @@ export const slideStats = (countries) => countries
     const gaps = [];
     if (halfRows.length) gaps.push(rowList(halfRows, 'пустая половина в ряду', 'пустые половины в рядах'));
     if (emptyRows.length) gaps.push(rowList(emptyRows, 'пустой ряд', 'пустые ряды'));
-    const complete = filled === PLACES && origin === 'chosen';
+    // графики вместо карты — места слева тоже места слайда: пустое место
+    // там — пустая колонка в выгрузке
+    let total = PLACES;
+    if (left) {
+      total += left.length;
+      filled += left.filter(Boolean).length;
+      const emptyLeft = left.map((key, index) => (key ? null : index + 1)).filter(Boolean);
+      if (emptyLeft.length) {
+        gaps.push(emptyLeft.length === 1
+          ? 'пустое место вместо карты'
+          : `пустые места вместо карты: ${emptyLeft.length}`);
+      }
+    }
+    const complete = filled === total && origin === 'chosen';
     return {
       code: country.code,
       name: country.name,
       status: themeStatus(directions.length, origin),
       filled,
-      total: PLACES,
+      total,
       gaps,
-      percent: complete ? 100 : Math.min(99, Math.round((100 * filled) / PLACES)),
+      percent: complete ? 100 : Math.min(99, Math.round((100 * filled) / total)),
       complete,
     };
   })

@@ -126,16 +126,18 @@ export const everythingFileName = (lang) => `${ui(lang, 'allName')}_${LANGS.map(
 
 export const exportEverything = async ({ onProgress, isStopped }) => {
   const list = exportableCountries(COUNTRIES);
-  const total = list.length * LANGS.length * 2;
+  // только слайды: дашборды в «Всё» не входят (решение автора, 2026-10-19)
+  const views = ['slide'];
+  const total = list.length * LANGS.length * views.length;
   const zip = new JSZip();
   const failed = [];
   let done = 0;
   for (const lang of LANGS) {
     const bundle = lang === 'ru' ? null : await loadLanguage(lang);
     const slide = lang === 'ru' ? null : await loadSlideLanguage(lang);
-    for (const view of ['sheet', 'slide']) {
+    for (const view of views) {
       for (const country of list) {
-        // папка на страну (русское название): в ней дашборд и слайд на всех языках
+        // папка на страну (русское название): в ней слайд на всех языках
         const folder = country.name;
         if (isStopped()) return null;
         onProgress(done, total);

@@ -26,12 +26,17 @@ import {
   barSize,
   layoutTreemap,
   treemapCellPresentation,
+  textWidth,
   treemapGroupFontSize,
   labelText,
   labelOffset,
   clipLabel,
+  categoryAxisPlan,
   fitsInsideSegment,
+  hiddenShareLabel,
   fitLegendBox,
+  slidePieLegend,
+  SLIDE_LEGEND_ROWS,
   hasLabels,
   legendLayout,
   niceScale,
@@ -194,6 +199,24 @@ const LabelLines = ({ x, y, lines, font, anchor = 'middle', centered = false }) 
   </text>
 );
 
+// Подпись категории, повёрнутая на 90° (catRot в шаблоне): годы темпов
+// роста ВВП на слайде стоят вертикально, как у PowerPoint, — снизу вверх,
+// концом к оси.
+const RotatedTick = ({ x, y, payload, font, angle }) => (
+  <text
+    x={x}
+    y={y}
+    transform={`rotate(${angle}, ${x}, ${y})`}
+    textAnchor={angle < 0 ? 'end' : 'start'}
+    dy={(font.fontSize || 8) * 0.36}
+    fontSize={font.fontSize}
+    fill={font.fill}
+    fontFamily={font.fontFamily}
+  >
+    {payload.value}
+  </text>
+);
+
 // Подпись категории в одну строку с многоточием — так её рисует PowerPoint.
 const ClippedTick = ({ x, y, payload, font, width }) => (
   <text
@@ -208,6 +231,29 @@ const ClippedTick = ({ x, y, payload, font, width }) => (
     {clipLabel(payload.value, width, font.fontSize, font.fontFamily, x)}
   </text>
 );
+
+// Подпись категории по раскладке PowerPoint (categoryAxisPlan): целиком,
+// длинная — в несколько строк, центр строк на середине полосы.
+const PlannedTick = ({ x, y, payload, font, plan, categories }) => {
+  const index = (categories || []).indexOf(payload.value);
+  const lines = plan.lines[index] || [String(payload.value ?? '')];
+  const size = font.fontSize || 8;
+  const first = size * 0.36 - ((lines.length - 1) * size * 1.2) / 2;
+  return (
+    <text
+      x={x}
+      y={y}
+      textAnchor="end"
+      fontSize={font.fontSize}
+      fill={font.fill}
+      fontFamily={font.fontFamily}
+    >
+      {lines.map((line, i) => (
+        <tspan key={i} x={x} dy={i === 0 ? first : size * 1.2}>{line}</tspan>
+      ))}
+    </text>
+  );
+};
 
 // Подпись категории с переносами: в шаблоне «Африка южнее Сахары» разбита
 // на две строки, а recharts рисует tick одной строкой и перенос теряется.
@@ -282,7 +328,15 @@ const useLegendFontSize = (ref, box, base, key) => {
   return layout;
 };
 
-const SheetChart = ({ chart, width, height, inset = 0 }) => {
+const NO_MARGIN = {
+  top: 0, right: 0, bottom: 0, left: 0,
+};
+
+const SheetChart = ({
+  chart, width, height, inset: frameInset = 0,
+}) => {
+  // у treemap на слайде поле своё, как у PowerPoint (slideChart → cellLabels)
+  const inset = chart?.cellLabels?.inset ?? frameInset;
   const treemapUid = React.useId().replace(/:/g, '');
   const legendRef = React.useRef(null);
 
@@ -319,12 +373,22 @@ const SheetChart = ({ chart, width, height, inset = 0 }) => {
   // а не «как получится» справа: иначе веб и выгрузка расходятся.
   const isPie = chart.kind === 'doughnut' || chart.kind === 'pie';
   const pieLegendNames = isPie ? toSlices(chart).map((slice) => slice.name) : null;
+  // на слайде — колонками по три в рамке шаблона, как у PowerPoint
+  // (slidePieLegend; пометку grid ставит slideChart)
+  const pieGrid = isPie && chart.legend?.box && chart.legend.grid
+    ? slidePieLegend(pieLegendNames, chart.legend.box.w * width, legendFont?.sz || 8)
+    : null;
+  // на слайде в высокой рамке — одна колонка в кегле шаблона с переносом
+  // длинных названий по ширине рамки (пометку wrap ставит slideChart)
+  const pieWrap = isPie && Boolean(chart.legend?.box) && Boolean(chart.legend.wrap);
   const pieLegendBox = isPie && chart.legend?.box
-    ? fitLegendBox(pieLegendNames, chart.legend.box, legendFont?.sz || 8, width)
+    ? (pieGrid || pieWrap
+      ? chart.legend.box
+      : fitLegendBox(pieLegendNames, chart.legend.box, legendFont?.sz || 8, width))
     : null;
   // кегль подбирается той же формулой, что и в выгрузке: у длинных названий
   // («Брит. Виргинские о-ва») он уменьшается, чтобы имя встало в строку
-  const pieLegendFont = pieLegendBox
+  const pieLegendFont = pieGrid ? pieGrid.fontSize : pieWrap ? (legendFont?.sz || 8) : pieLegendBox
     ? legendLayout(
       pieLegendNames.map(
         (name) => (LEGEND_MARKER + GLYPH_WIDTH * String(name).length) * (legendFont?.sz || 8)
@@ -370,6 +434,15 @@ const SheetChart = ({ chart, width, height, inset = 0 }) => {
       // цифры и «%» в Arial шире средней буквы, поэтому запас щедрый
       Math.ceil(GLYPH_WIDTH * fontSize * longest) + 10
     );
+    // повёрнутые на 90° подписи категорий (годы ВВП на слайде): PowerPoint
+    // поднимает низ области построения, чтобы они целиком встали над краем
+    // рамки, а не легли на подпись источника (рендер выгрузки)
+    if (chart.axis?.catRot) {
+      const catSize = chart.axis?.catFont?.sz || 8;
+      const longestCat = Math.max(0, ...(chart.categories || [])
+        .map((name) => textWidth(name, catSize)));
+      columnPlot.bottom = Math.max(columnPlot.bottom, Math.ceil(longestCat + catSize * 0.5 + 2));
+    }
   }
 
   // Легенда вертикальных столбцов рисуется оверлеем: компонент recharts
@@ -489,7 +562,7 @@ const SheetChart = ({ chart, width, height, inset = 0 }) => {
       {barLegendEntries.map((entry) => (
         <span key={entry.id || entry.value} className="sheet-chart__bar-legend-item">
           <i style={{ background: entry.color }} />
-          {entry.value}
+          <span>{entry.value}</span>
         </span>
       ))}
     </div>
@@ -497,7 +570,8 @@ const SheetChart = ({ chart, width, height, inset = 0 }) => {
 
   const pieLegendOverlay = pieLegendBox && (
     <div
-      className="sheet-chart__pie-legend-overlay sheet-chart__pie-legend-overlay_ppt"
+      className={`sheet-chart__pie-legend-overlay sheet-chart__pie-legend-overlay_ppt${
+        pieWrap ? ' sheet-chart__pie-legend-overlay_wrap' : ''}`}
       style={{
         left: pieLegendBox.x * width,
         top: pieLegendBox.y * height,
@@ -505,12 +579,19 @@ const SheetChart = ({ chart, width, height, inset = 0 }) => {
         height: pieLegendBox.h * height,
         fontSize: pieLegendFont,
         color: legendFont?.color || '#595959',
+        ...(pieGrid ? {
+          gridTemplateColumns: `repeat(${pieGrid.columns}, 1fr)`,
+          gridTemplateRows: `repeat(${SLIDE_LEGEND_ROWS}, 1fr)`,
+          gridAutoFlow: 'row',
+          justifyContent: 'stretch',
+          alignContent: 'stretch',
+        } : {}),
       }}
     >
       {legendPayload(chart, isStacked).map((entry) => (
         <span key={entry.id || entry.value} className="sheet-chart__pie-legend-item">
           <i style={{ background: entry.color }} />
-          {entry.value}
+          <span>{entry.value}</span>
         </span>
       ))}
     </div>
@@ -550,7 +631,7 @@ const SheetChart = ({ chart, width, height, inset = 0 }) => {
           width={width}
           height={height}
           role="img"
-          aria-label="Нет отраслевых данных"
+          aria-label={chart.emptyLabel || 'Нет отраслевых данных'}
         >
           <rect width={width} height={height} fill="transparent" />
           <text
@@ -562,11 +643,73 @@ const SheetChart = ({ chart, width, height, inset = 0 }) => {
             fontFamily="Arial"
             fontSize={9}
           >
-            Нет отраслевых данных
+            {/* на языке листа — localizeChart в lang.js */}
+            {chart.emptyLabel || 'Нет отраслевых данных'}
           </text>
         </svg>
       );
     }
+    // Подписи ячеек на слайде рисуются отдельным слоем поверх всех ячеек.
+    const slideCellLabel = (cell, index) => {
+      const slideLabels = chart.cellLabels;
+      const color = cell.color || '#80B5DC';
+      const cellHeight = Math.max(cell.rect.h, 0);
+      const fontSize = slideLabels.fontSize;
+      const lines = [...String(cell.name).trim().split(/\s+/), `${Math.round(cell.value * 100)}%`];
+      const widest = Math.max(...lines.map((line) => textWidth(line, fontSize)));
+      // ячейка у правого края мозаики: подпись, как у PowerPoint, может
+      // выйти в пустое поле справа (у Малави «Индия» в узкой полосе)
+      const contentRight = width - inset * 2;
+      // группа отстоит от края на 0,75 px (layoutTreemap) — допуск 2 px
+      const atRight = cell.rect.x + cell.rect.w >= contentRight - 2;
+      const clipId = `treemap-label-${treemapUid}-${index}`;
+      // узкая ячейка: с отступом слева подпись упиралась в правый край
+      // (у Малави «Индия») — тогда она встаёт по центру ячейки, поля
+      // слева и справа поровну
+      const left = widest + slideLabels.padLeft * 2 > cell.rect.w
+        ? Math.max((cell.rect.w - widest) / 2, 0.5)
+        : slideLabels.padLeft;
+      return (
+        <g key={`label-${index}`}>
+          <defs>
+            <clipPath id={clipId}>
+              <rect
+                x={cell.rect.x + 1}
+                y={cell.rect.y + 1}
+                width={Math.max((atRight ? contentRight + inset : cell.rect.x + cell.rect.w)
+                  - cell.rect.x - 2, 0)}
+                height={Math.max(cellHeight - 2, 0)}
+              />
+            </clipPath>
+          </defs>
+          <text
+            className="sheet-chart__treemap-label"
+            x={cell.rect.x + left}
+            y={cell.rect.y + cellHeight - slideLabels.padBottom
+              - (lines.length - 1) * slideLabels.step}
+            fill={readableTextColor(color)}
+            fontFamily="Arial"
+            fontSize={fontSize}
+            fontWeight={400}
+            // раскладка ячеек у веба и PowerPoint местами разная (у PowerPoint
+            // своя, не squarify): слово шире ячейки обрезается её краем, а не
+            // ложится на подпись соседа
+            clipPath={`url(#${clipId})`}
+          >
+            {lines.map((line, lineIndex) => (
+              <tspan
+                key={lineIndex}
+                x={cell.rect.x + left + widest / 2}
+                textAnchor="middle"
+                dy={lineIndex === 0 ? 0 : slideLabels.step}
+              >
+                {line}
+              </tspan>
+            ))}
+          </text>
+        </g>
+      );
+    };
     return (
       <svg
         className="sheet-chart sheet-chart_treemap"
@@ -604,13 +747,12 @@ const SheetChart = ({ chart, width, height, inset = 0 }) => {
 
           {cells.map((cell, index) => {
             const color = cell.color || '#80B5DC';
-            const {
-              cellWidth,
-              cellHeight,
-              percent,
-              fontSize,
-              lines,
-            } = treemapCellPresentation(cell);
+            const presentation = treemapCellPresentation(cell);
+            const { cellWidth, cellHeight, percent } = presentation;
+            // на слайде подписи рисуются отдельным слоем поверх ячеек
+            // (slideCellLabel): название по словам и доля, блок внизу слева
+            const slideLabels = chart.cellLabels || null;
+            const { fontSize, lines } = presentation;
             const clipId = `treemap-${treemapUid}-${index}`;
 
             return (
@@ -636,7 +778,7 @@ const SheetChart = ({ chart, width, height, inset = 0 }) => {
                   fill={color}
                   stroke="none"
                 />
-                {lines.length > 0 && (
+                {!slideLabels && lines.length > 0 && (
                   <text
                     className="sheet-chart__treemap-label"
                     x={cell.rect.x + 4.5}
@@ -662,6 +804,7 @@ const SheetChart = ({ chart, width, height, inset = 0 }) => {
               </g>
             );
           })}
+          {chart.cellLabels && cells.map(slideCellLabel)}
         </g>
       </svg>
     );
@@ -801,7 +944,10 @@ const SheetChart = ({ chart, width, height, inset = 0 }) => {
     return (
       <div className="sheet-chart__pie-wrap" style={{ width, height }}>
         {pieLegendOverlay}
-        <PieChart width={width} height={height}>
+        {/* без полей recharts (по 5 px): центр кольца — ровно центр ручной
+            рамки, как у PowerPoint; с полями кольцо уезжало на 5 px вправо
+            и вниз от подписи «Всего…», стоящей по шаблону */}
+        <PieChart width={width} height={height} margin={pieBox ? NO_MARGIN : undefined}>
           {legend}
           <Pie
             data={slices}
@@ -950,6 +1096,15 @@ const SheetChart = ({ chart, width, height, inset = 0 }) => {
           });
           if (!lines) return null;
 
+          // у полосы генерации на слайде доли 3% и меньше не подписываются
+          // (slideChart → labelMaxHidden; то же в выгрузке)
+          if (isStacked && chart.labelMaxHidden !== undefined) {
+            const total = chart.series.reduce(
+              (sum, item) => sum + (Number(item.values?.[dataIndex]) || 0), 0
+            );
+            if (total && hiddenShareLabel(value / total, chart.labelMaxHidden)) return null;
+          }
+
           // дедупликация нужна только линиям — на стыке факта и прогноза
           // значение совпадает. В накопительной полосе одинаковые доли
           // (уголь и ГЭС по 37%) — это разные сегменты со своими подписями.
@@ -1006,7 +1161,22 @@ const SheetChart = ({ chart, width, height, inset = 0 }) => {
   // если в шаблоне задана ручная рамка области построения — ровно её отступ,
   // иначе столько, сколько просит самая длинная подпись (так PowerPoint
   // размещает ось сам), но не больше 45% ширины графика.
-  const categoryWidth = chart.plot?.x
+  // При ручной рамке длинная подпись не режется: PowerPoint сдвигает левый
+  // край полос под неё, а не помещающуюся переносит (categoryAxisPlan).
+  // У «Ресурсов» (plotInsets, внешние группы) полосы держат сетку надписей.
+  const categoryPlan = horizontal && chart.plot?.x && chart.axis?.catVisible !== false
+    && !chart.plotInsets && !chart.categoriesOuter
+    ? categoryAxisPlan(chart.categories, {
+      width,
+      fontSize: catTick.fontSize,
+      fontFamily: catTick.fontFamily,
+      manualLeft: chart.plot.x * width,
+      band: ((chart.plot.h || 1) * height) / Math.max((chart.categories || []).length, 1),
+    })
+    : null;
+  const categoryWidth = categoryPlan
+    ? Math.round(categoryPlan.left)
+    : chart.plot?.x
     ? Math.round(chart.plot.x * width)
     : Math.min(
       Math.round(width * 0.45),
@@ -1022,7 +1192,7 @@ const SheetChart = ({ chart, width, height, inset = 0 }) => {
   const insets = chart.plotInsets || (chart.barDir === 'bar' && chart.plot ? {
     top: chart.plot.y * height,
     bottom: (1 - chart.plot.y - chart.plot.h) * height,
-    left: chart.plot.x * width,
+    left: categoryPlan ? categoryPlan.left : chart.plot.x * width,
     right: (1 - chart.plot.x - chart.plot.w) * width,
   } : null);
   // Под подписи оси значений у горизонтальных полос отведена полоса
@@ -1116,15 +1286,23 @@ const SheetChart = ({ chart, width, height, inset = 0 }) => {
     );
     return (
       <div className="sheet-chart__line-wrap" style={{ width, height }}>
-        <LineChart {...common} data={rows}>
+        <LineChart
+          {...common}
+          data={rows}
+          // повёрнутые годы (ВВП на слайде) длиннее поля под осью и, как у
+          // PowerPoint, выходят за нижний край рамки — рисунок их не режет
+          className={chart.axis?.catRot ? 'sheet-chart_col' : undefined}
+        >
           {chart.axis?.valGrid && <CartesianGrid stroke="#D9D9D9" vertical={false} />}
           <XAxis
             dataKey="label"
             // PowerPoint прореживает подписи категорий, когда они не
             // помещаются: у добычи Лесото девять лет в узкой рамке
             // сливались в «201620172018…». Считаем, сколько влезает.
-            interval={lineCategoryStep - 1}
-            tick={catTick}
+            interval={chart.axis?.catRot ? 0 : lineCategoryStep - 1}
+            tick={chart.axis?.catRot
+              ? <RotatedTick font={catTick} angle={chart.axis.catRot} />
+              : catTick}
             tickLine={tickLineProps(chart.axis?.catLine, chart.axis?.catTick)}
             axisLine={axisLineProps(chart.axis?.catLine) || { stroke: '#D9D9D9' }}
             height={columnPlot ? Math.max(Math.round(columnPlot.bottom), 1) : undefined}
@@ -1249,7 +1427,9 @@ const SheetChart = ({ chart, width, height, inset = 0 }) => {
             interval={0}
             tick={chart.axis?.catVisible === false
               ? false
-              : <ClippedTick font={catTick} width={categoryWidth - 12} />}
+              : categoryPlan
+                ? <PlannedTick font={catTick} plan={categoryPlan} categories={chart.categories} />
+                : <ClippedTick font={catTick} width={categoryWidth - 12} />}
             tickLine={tickLineProps(chart.axis?.catLine, chart.axis?.catTick)}
             axisLine={axisLineProps(chart.axis?.catLine)}
             // скрытая ось категорий не занимает места, но ручная рамка

@@ -142,9 +142,9 @@ const UI = {
   menuCountry: { ru: 'Страна на 3 языках – zip', en: 'Country in 3 languages – zip', fr: 'Pays en 3 langues – zip' },
   menuAll: { ru: 'Всё – zip', en: 'Everything – zip', fr: 'Tout – zip' },
   menuAllHint: {
-    ru: 'папка на страну · RU · ENG · FR · дашборд и слайд · ~30 мин',
-    en: 'a folder per country · RU · ENG · FR · dashboard and slide · ~30 min',
-    fr: 'un dossier par pays · RU · ENG · FR · tableau de bord et diapositive · ~30 min',
+    ru: 'папка на страну · RU · ENG · FR · слайд · ~15 мин',
+    en: 'a folder per country · RU · ENG · FR · slide · ~15 min',
+    fr: 'un dossier par pays · RU · ENG · FR · diapositive · ~15 min',
   },
   // «Скачать страну»: эта страна в формате вкладки на RU, ENG и FR, одним zip
   downloadCountry: { ru: 'Скачать страну', en: 'Download country', fr: 'Télécharger le pays' },
@@ -431,8 +431,15 @@ const ROUND_CHARTS = new Set(['pie', 'doughnut']);
 const categoriesHidden = (template) => Boolean(template
   && !ROUND_CHARTS.has(template.kind) && template.axis?.catVisible === false);
 
+// Заглушка treemap без данных (SheetChart, exportPptx) — на языке листа.
+export const TREEMAP_EMPTY = 'Нет отраслевых данных';
+
 const localizeChart = (chart, translation, template) => {
   if (!chart || typeof chart !== 'object') return chart;
+  if (chart.nodes && !chart.emptyLabel) {
+    const empty = chartLabel(translation, TREEMAP_EMPTY);
+    if (empty !== undefined && empty !== TREEMAP_EMPTY) chart = { ...chart, emptyLabel: empty };
+  }
   const labels = [
     ...(categoriesHidden(template) ? [] : chart.categories || []),
     ...(chart.series || []).map((series) => series.name),

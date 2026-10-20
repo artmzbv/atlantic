@@ -1,15 +1,16 @@
 import React, {
   useCallback, useEffect, useMemo, useRef, useState,
 } from 'react';
-import Slide from './Slide';
+import Slide, { slotKey } from './Slide';
 import DirectionMenu from './DirectionMenu';
 import ChartMenu from './ChartMenu';
 import { missingBlocks } from '../../utils/slideContent';
 import {
-  missingCharts, resolveRows, restorePart, withChoice, withoutPart,
+  leftRow, missingCharts, resolveLeft, resolveRows, restorePart, withChoice, withoutPart,
 } from '../../utils/slideRows';
 import {
-  CHOICE_EVENT, readCharts, readDirections, writeCharts, writeDirections,
+  CHOICE_EVENT, MAP_SLOTS, readCharts, readDirections, readMap, writeCharts, writeDirections,
+  writeMap,
 } from '../../utils/slideChoice';
 import { readRoute, showRoute } from '../../utils/route';
 import { useSheet } from '../../contexts/SheetContext';
@@ -19,8 +20,9 @@ import { useSheet } from '../../contexts/SheetContext';
 // выпадает список. Темы всех стран — в таблице «Темы стран» в шапке. Ряды идут за первыми тремя
 // направлениями, их графики по умолчанию — из привязки к направлению.
 // Выбор живёт в браузере (slideChoice.js), в адресе — только экран
-// и страна (route.js).
-const slotKey = (slot) => (slot.kind === 'dir' ? `dir-${slot.slot}` : `chart-${slot.row}-${slot.part}`);
+// и страна (route.js). Вместо карты в левой колонке можно поставить
+// графики: места по уровням рядов, по половинному графику (slideRows.js,
+// leftPlaces), переключатель — над картой.
 
 const SlidePicker = () => {
   // slideSource — контент на языке слайда (на английском — с явным
@@ -47,6 +49,8 @@ const SlidePicker = () => {
 
   const [directions, setDirections] = useState([]);
   const [charts, setCharts] = useState({});
+  // места слева (графики вместо карты) как сохранены или null — карта
+  const [mapSlots, setMapSlots] = useState(null);
   const [active, setActive] = useState(null);
   const menuRef = useRef(null);
 
@@ -60,6 +64,7 @@ const SlidePicker = () => {
     const list = readDirections(country.code);
     setDirections(list);
     setCharts(readCharts(country.code));
+    setMapSlots(readMap(country.code));
     setActive(null);
   }, [country.code]);
 
@@ -69,6 +74,7 @@ const SlidePicker = () => {
       if (event.detail && event.detail.code !== country.code) return;
       setDirections(readDirections(country.code));
       setCharts(readCharts(country.code));
+      setMapSlots(readMap(country.code));
     };
     window.addEventListener(CHOICE_EVENT, onChoice);
     return () => window.removeEventListener(CHOICE_EVENT, onChoice);
@@ -81,7 +87,18 @@ const SlidePicker = () => {
     () => new Set([...missingBlocks(source), ...missingCharts(source)]),
     [source]
   );
-  const rows = useMemo(() => resolveRows(directions, charts, missing), [directions, charts, missing]);
+  // графики слева главнее рядов: в ряды они не встают (resolveRows, reserved)
+  const left = useMemo(() => resolveLeft(mapSlots, missing), [mapSlots, missing]);
+  const rows = useMemo(
+    () => resolveRows(directions, charts, missing, left || []),
+    [directions, charts, missing, left]
+  );
+  // места слева — для списка графиков как «ряды»: занятое там не ставится
+  // в ряд и наоборот
+  const leftRows = useMemo(
+    () => (left || []).map((key, index) => leftRow(index, key)),
+    [left]
+  );
 
   const saveDirections = (next) => {
     setDirections(next);
@@ -90,6 +107,10 @@ const SlidePicker = () => {
   const saveCharts = (next) => {
     setCharts(next);
     writeCharts(country.code, next);
+  };
+  const saveMap = (next) => {
+    setMapSlots(next);
+    writeMap(country.code, next);
   };
 
   // Фокус возвращается на блок, с которого открывали список. Если места
@@ -131,6 +152,9 @@ const SlidePicker = () => {
   // Правки ряда хранятся по его направлению: переставил направления —
   // графики переехали вместе с ними.
   const activeRow = active && active.kind === 'chart' ? rows[active.row] : null;
+  // место слева — «ряд» из одного половинного графика
+  const activeLeft = active && active.kind === 'left' && left
+    ? leftRow(active.slot, left[active.slot]) : null;
 
   // Последний выбор побеждает: выбранный график снимается с правок
   // направлений, которых сейчас нет на слайде, — вернёшь направление,
@@ -168,9 +192,9 @@ const SlidePicker = () => {
     if (!activeRow) return null;
     const others = { ...charts };
     delete others[activeRow.title];
-    const initial = resolveRows(directions, others, missing)[activeRow.index].keys;
+    const initial = resolveRows(directions, others, missing, left || [])[activeRow.index].keys;
     return restorePart(activeRow, active.part, initial);
-  }, [activeRow, active, charts, directions, missing]);
+  }, [activeRow, active, charts, directions, missing, left]);
 
   const restoreChart = () => {
     focusSlot(active);
@@ -193,6 +217,35 @@ const SlidePicker = () => {
     delete next[activeRow.title];
     saveCharts(next);
     setActive(null);
+  };
+
+  // Места слева: выбор пишется в своё место, остальные — как были
+  // (сохранённые, а не отфильтрованные: график без данных у этой страны
+  // не стирается из выбора)
+  const chooseLeft = (key) => {
+    focusSlot(active);
+    const next = Array.from({ length: MAP_SLOTS }, (_, index) => (mapSlots || [])[index] || null);
+    next[active.slot] = key;
+    saveMap(next);
+    setActive(null);
+  };
+  const removeLeft = () => {
+    focusSlot(active);
+    const next = Array.from({ length: MAP_SLOTS }, (_, index) => (mapSlots || [])[index] || null);
+    next[active.slot] = null;
+    saveMap(next);
+    setActive(null);
+  };
+
+  // Карта ↔ графики: графики встают пустыми местами, «Вернуть карту»
+  // снимает их выбор. Открытый список закрывается.
+  // Список, который ещё доигрывает исчезновение после выбора, держит этот
+  // выбор до конца анимации: переключение в этот миг сняло бы список вместе
+  // с ним — такой клик пропускаем (повторный уже сработает).
+  const toggleMap = () => {
+    if (menuRef.current && menuRef.current.isLeaving()) return;
+    setActive(null);
+    saveMap(mapSlots ? null : Array.from({ length: MAP_SLOTS }, () => null));
   };
 
   // restore — список закрыли клавиатурой: фокус обратно на блок;
@@ -248,12 +301,27 @@ const SlidePicker = () => {
         onClose={closeMenu}
       />
     );
+  } else if (activeLeft) {
+    menu = (
+      <ChartMenu
+        key={slotKey(active)}
+        ref={menuRef}
+        rows={[...rows, ...leftRows]}
+        row={activeLeft}
+        part={0}
+        missing={missing}
+        onChoose={chooseLeft}
+        onRemove={removeLeft}
+        restore={null}
+        onClose={closeMenu}
+      />
+    );
   } else if (activeRow) {
     menu = (
       <ChartMenu
         key={slotKey(active)}
         ref={menuRef}
-        rows={rows}
+        rows={[...rows, ...leftRows]}
         row={activeRow}
         part={active.part}
         missing={missing}
@@ -277,8 +345,10 @@ const SlidePicker = () => {
           country={source}
           directions={directions}
           rows={rows}
+          left={left}
           active={active}
           onSlotClick={clickSlot}
+          onMapToggle={toggleMap}
           menu={menu}
         />
       </div>

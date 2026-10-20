@@ -16,6 +16,7 @@ import {
 import {
   directionLabel, itemLabel, slideLanguage, slideText,
 } from './slideLang';
+import { GENERATION_HIDDEN_PERCENT, slidePieNeedsGrid } from './sheetChart';
 
 const nameOf = (id) => id.slice(id.indexOf('-') + 1);
 
@@ -50,6 +51,17 @@ const MANUAL = {
   // короткие комментарии про еду и воду: колонки food_comment_brief и
   // water_comment_brief, на дашборде своих фигур нет — import_gdp.py
   // кладёт их отдельными id
+  // плитки туризма: на дашборде годы и средние по Африке — безымянные
+  // фигуры (TOURISM_KPI в import_gdp.py), на слайде автор их назвал
+  tour_dir_gdp_year: 'p2-TextBox 10',
+  tour_dir_gdp_africa_value: 'p2-TextBox 15',
+  tour_dir_gdp_africa_text: 'p2-TextBox 16',
+  tour_dir_empl_year: 'p2-TextBox 34',
+  tour_dir_empl_africa_value: 'p2-TextBox 18',
+  tour_dir_empl_africa_text: 'p2-TextBox 20',
+  // год запасной плитки энергетики: в шаблоне дашборда имя poll_fuels_hh_year
+  // носит подпись плитки, а год — её тёзка #2
+  poll_fuels_hh_year: 'p1-poll_fuels_hh_year#2',
   food_comment_brief: 'p2-food_comment_brief',
   water_comment_brief: 'p2-water_comment_brief',
 };
@@ -85,13 +97,40 @@ const DASHBOARD_GROUPS = new Map(sheetLayout.sheets
 // группе шаблона (sibling).
 const RENAMED = [
   { name: 'pop_source', sibling: 'edu_title', source: 'p2-edu_source' },
+  // источник в продовольствии Экваториальной Гвинеи на слайде назван
+  // food_source, как у блока ФАО, а на дашборде — своим именем
+  {
+    name: 'food_source',
+    sibling: 'food_title_alt_equatorial_guinea',
+    source: 'p2-food_source_alt_equatorial_guinea',
+  },
 ];
+
+// Кегль шаблона без подгонки под рамку: заголовок генерации всегда 6 pt
+// (у Буркина-Фасо длинный заголовок ужимался мельче соседних подписей) —
+// длинный переносится на вторую строку.
+const FIXED_SIZE = new Set(['generation_title']);
 
 // Фигуры, чей текст у страны — цельный комментарий (а не число под
 // подписью шаблона): абзацы образца сверх текста страны снимаются.
 const WHOLE_TEXT = new Set([
   'food_comment', 'water_comment', 'food_comment_brief', 'water_comment_brief',
 ]);
+
+// Примечание туризма на слайде — как в шаблоне: заголовок «Примечание:»
+// отдельной строкой (первый прогон шаблона, с переносом), за ним текст.
+// У страны в примечании дашборда — «Прим: …» и второй абзац с источником;
+// источник у блока слайда свой, поэтому берётся только первый абзац.
+const tourismNote = (element, value) => {
+  const first = (Array.isArray(value) ? value : [value])[0];
+  const runs = Array.isArray(first) ? first : [first];
+  const text = runs.map((run) => (run && typeof run === 'object' ? run.t || '' : String(run ?? ''))).join('').trim();
+  const prefix = (((element.text.paragraphs || [])[0] || {}).runs || [])[0];
+  // «Прим: », «Note: », «Note : » — подпись до двоеточия
+  const body = text.replace(/^[^:\s][^:]{0,15}:\s*/, '');
+  if (!prefix || body === text) return [[text]];
+  return [[prefix.t, body]];
+};
 
 // Абзацы шаблона сверх текста страны помечаются false — снимаются.
 const wholeText = (element, value) => {
@@ -164,6 +203,13 @@ const BLOCKS = [
   { id: 'energy', key: 'el_access' },
   { id: 'agro', key: 'agro_chart' },
   { id: 'top_com', key: 'top_com_chart' },
+  // у стран с альтернативным туризмом (Либерия, Джибути…) бублика нет
+  { id: 'tourism', key: 'inbound_arrivals_chart' },
+  // у Ливии долга нет — блок стоит с «нет данных», как на дашборде
+  { id: 'debt', key: 'debt_treemap' },
+  // продовольствие Экваториальной Гвинеи — импорт по странам и товарам
+  { id: 'food_alt_gnq', key: 'rem_chart_alt_equatorial_guinea' },
+  { id: 'gdp', key: 'gdp_chart' },
 ]
 
 
@@ -615,10 +661,43 @@ const VALUE_REACH = 120;   // дальше соседа справа не ище
 const runsWidth = (runs, size) => runs.reduce((sum, run) => sum + measure(String(run.t || ''),
   `${run.b ? 'bold ' : ''}${run.sz || size}px ${run.font || 'Arial'}`), 0);
 
+// Блок фигуры для pushValues: значение двигает только фигуры своего блока.
+// На слайде — ряд средней колонки, за краем — внешняя группа образца:
+// запаркованные блоки стоят там вплотную, и значение «Образования»
+// сдвигало часть фигур «Туризма» (подпись «Всего…» уехала с кольца).
+// Запасные плитки (digitTiles, energyTiles) встают на место чужой плитки:
+// двигаются и выравниваются вместе с блоком, куда встали, и по своей
+// новой рамке — иначе место «соцсетей» у Ливии не уезжало вместе с
+// колонкой мест, сдвинутой длинным «199%» соседа.
+const ALT_HOST = { metrics_23: 'digit', metrics_el_alt: null };
+const altGroupOf = (element) => {
+  const group = element.outerGroup || (element.groupPath || [])[0];
+  return Object.prototype.hasOwnProperty.call(ALT_HOST, group) ? group : null;
+};
+
+const pushBlock = (element, box = element.box) => {
+  const [x, y, w, h] = box;
+  const { w: slideW, h: slideH } = slideLanguage().slideLayout;
+  if (x < slideW && y < slideH) {
+    const middle = y + h / 2;
+    const row = ROW_LINES.findIndex((line) => middle < line);
+    return x + w / 2 >= COLUMN_X[0] && x + w / 2 <= COLUMN_X[1] ? `row${row}` : 'slide';
+  }
+  const alt = altGroupOf(element);
+  if (alt && ALT_HOST[alt]) return ALT_HOST[alt];
+  return element.outerGroup || (element.groupPath || [])[0] || element.id;
+};
+
 const pushValues = (out) => {
   const hidden = new Set(out.hidden);
   // скрытое (нет данных) ничего не двигает и не выравнивается
-  const elements = slideSheet().elements.filter((element) => !hidden.has(element.id));
+  // рамка для сдвигов — шаблонная; у вставшей на место запасной — новая
+  const sourceElements = slideSheet().elements.filter((element) => !hidden.has(element.id));
+  const elements = sourceElements.map((element) => (altGroupOf(element) && out.boxes[element.id]
+    ? { ...element, box: out.boxes[element.id] }
+    : element));
+  const blockOf = new Map(elements.map((element) => [element.id, pushBlock(element)]));
+  const sameBlock = (a, b) => blockOf.get(a.id) === blockOf.get(b.id);
   const boxOf = (element) => out.boxes[element.id] || element.box;
   out.noWrap = out.noWrap || [];
 
@@ -672,7 +751,7 @@ const pushValues = (out) => {
       if (push <= 0) return;
       const [x, y, w, h] = element.box;
       sorted.forEach((other) => {
-        if (other.id === element.id) return;
+        if (other.id === element.id || !sameBlock(element, other)) return;
         const [ox, oy, , oh] = other.box;
         const middle = oy + oh / 2;
         if (middle < y || middle > y + h || ox <= x + w / 2
@@ -691,7 +770,7 @@ const pushValues = (out) => {
       const [x, y] = element.box;
       sorted.forEach((other) => {
         const [ox, oy] = other.box;
-        if (other.id === element.id || Math.abs(ox - x) > COLUMN_EDGE
+        if (other.id === element.id || !sameBlock(element, other) || Math.abs(ox - x) > COLUMN_EDGE
           || Math.abs(oy - y) > ROW_STEP) return;
         if (raise(other.id, own)) moved = true;
       });
@@ -711,7 +790,263 @@ const pushValues = (out) => {
   });
 };
 
-export const slideContent = (country, directions) => {
+// Плитки «Электроэнергии»: пустую плитку (её значение снято у страны на
+// дашборде — пусто или ноль) заменяет запасная metrics_el_alt «Готовят на
+// загрязняющем топливе», как на дашборде (BLOCK_ALT_ROWS в import_gdp.py):
+// запасная одна, её берёт первая пустая по порядку дашборда, и только если
+// у страны есть её значение. Плитка — внешняя группа слайда со значением
+// (номера групп на слайде другие, чем на дашборде, поэтому — по значению);
+// запасная встаёт по её левому верхнему углу, пустая снимается целиком
+// вместе с подписью. Запасная без дела снимается.
+const EL_TILES = ['el_access', 'el_firms', 'el_losses'];
+const EL_ALT = { group: 'metrics_el_alt', value: 'poll_fuels_hh' };
+
+const energyTiles = (out) => {
+  const { elements } = slideSheet();
+  const hidden = new Set(out.hidden);
+  const outer = (element) => (element.groupPath || [])[0];
+  const alt = elements.filter((element) => outer(element) === EL_ALT.group);
+  if (!alt.length) return;
+  const altValue = alt.find((element) => nameOf(element.id) === EL_ALT.value);
+  const empty = EL_TILES.map((name) => elements.find((element) => nameOf(element.id) === name))
+    .find((element) => element && hidden.has(element.id) && outer(element));
+  if (!empty || !altValue || hidden.has(altValue.id)) {
+    alt.forEach((element) => out.hidden.push(element.id));
+    return;
+  }
+  const tile = elements.filter((element) => outer(element) === outer(empty));
+  tile.forEach((element) => out.hidden.push(element.id));
+  const origin = (list) => [Math.min(...list.map((element) => element.box[0])),
+    Math.min(...list.map((element) => element.box[1]))];
+  const [tx, ty] = origin(tile);
+  const [ax, ay] = origin(alt);
+  alt.forEach((element) => {
+    const [x, y, w, h] = out.boxes[element.id] || element.box;
+    out.boxes[element.id] = [x + tx - ax, y + ty - ay, w, h];
+  });
+};
+
+// Плитки «Цифровой экономики»: показатель старше 2020 г. (у семи стран —
+// цифровые платежи 2014–2017 гг.) заменяет запасная metrics_23 «Активные
+// пользователи соц. сетей» (решение автора, 2026-10-19). Запасная одна —
+// её берёт самая старая из устаревших плиток, и только если у
+// страны есть её значение; без дела запасная снимается. На слайде плитки
+// не сгруппированы: плитка — фигуры ячейки её значения (столбец — от
+// значения до следующего столбца, строка — от подписи над значением до
+// строки года под ним). Год запасной встаёт под её значением (фигура там
+// в шаблоне названа made_rec_paym_year); прочие её фигуры, кроме подписи,
+// значения и места, снимаются. Запасная встаёт по левому верхнему углу.
+const DIGIT_TILES = ['ind_internet', 'made_rec_paym', 'price_mob_internet', 'ind_mob',
+  'broad_mob_conn', 'median_speed_fixed_internet_ookla'];
+const DIGIT_ALT = {
+  group: 'metrics_23', value: 'social_users', rank: 'social_users_rank', year: 'social_users_year',
+};
+const DIGIT_OLDEST = 2020;
+
+// Страны, у которых подписи столбцов воды на слайде — 4 pt (см. slideContent).
+const WATER_SMALL_LABELS = new Set(['GNQ']);
+
+const textOfValue = (value) => {
+  if (value === null || value === undefined) return '';
+  if (typeof value === 'string' || typeof value === 'number') return String(value);
+  if (Array.isArray(value)) return value.map(textOfValue).join('');
+  if (typeof value === 'object') {
+    if (value.t !== undefined) return String(value.t);
+    return Object.values(value).map(textOfValue).join('');
+  }
+  return '';
+};
+
+const digitTiles = (out) => {
+  const { elements } = slideSheet();
+  const outer = (element) => (element.groupPath || [])[0];
+  const alt = elements.filter((element) => outer(element) === DIGIT_ALT.group);
+  if (!alt.length) return;
+  const hidden = new Set(out.hidden);
+  const block = elements.filter((element) => outer(element) === 'digit' && !hidden.has(element.id));
+  const values = DIGIT_TILES
+    .map((name) => block.find((element) => nameOf(element.id) === name))
+    .filter(Boolean);
+  const columns = [...new Set(values.map((element) => element.box[0]))].sort((a, b) => a - b);
+  const textOf = (element) => textOfValue(out.text[element.id] !== undefined
+    ? out.text[element.id] : element.text);
+  const above = (list, value) => list
+    .filter((element) => element !== value && Math.abs(element.box[0] - value.box[0]) < 2
+      && element.box[1] < value.box[1])
+    .sort((a, b) => b.box[1] - a.box[1])[0];
+  const below = (list, value) => list
+    .filter((element) => element !== value && Math.abs(element.box[0] - value.box[0]) < 2
+      && element.box[1] > value.box[1])
+    .sort((a, b) => a.box[1] - b.box[1])[0];
+  const tileOf = (value) => {
+    const label = above(block, value);
+    const right = columns.find((x) => x > value.box[0] + 2) ?? Infinity;
+    const top = (label ? label.box[1] : value.box[1]) - 2;
+    return block.filter((element) => element.box[0] >= value.box[0] - 2
+      && element.box[0] < right - 2 && element.box[1] >= top && element.box[1] < value.box[1] + 25);
+  };
+  const yearOf = (value) => {
+    const slot = below(tileOf(value), value);
+    const found = slot && textOf(slot).replace(/\s/g, '').match(/(19|20)\d{2}/);
+    return found ? Number(found[0]) : null;
+  };
+  // устаревших бывает две (у Судана интернет 2017 г. и платежи 2014 г.):
+  // запасная встаёт на место самой старой, при равных — первой по порядку
+  const stale = values
+    .map((value) => ({ value, year: yearOf(value) }))
+    .filter(({ year }) => year !== null && year < DIGIT_OLDEST)
+    .sort((a, b) => a.year - b.year)[0]?.value;
+  const altValue = alt.find((element) => nameOf(element.id) === DIGIT_ALT.value);
+  if (!stale || !altValue || hidden.has(altValue.id) || !textOf(altValue).trim()) {
+    alt.forEach((element) => out.hidden.push(element.id));
+    return;
+  }
+
+  const tile = tileOf(stale);
+  tile.forEach((element) => out.hidden.push(element.id));
+  const label = above(alt, altValue);
+  const slot = below(alt, altValue);
+  const rank = alt.find((element) => nameOf(element.id) === DIGIT_ALT.rank);
+  const year = alt.find((element) => nameOf(element.id) === DIGIT_ALT.year);
+  if (slot && year && slot !== year && out.text[year.id] !== undefined) {
+    out.text[slot.id] = out.text[year.id];
+  }
+  const keep = new Set([altValue, label, slot, rank].filter(Boolean));
+  alt.filter((element) => !keep.has(element)).forEach((element) => out.hidden.push(element.id));
+
+  const origin = (list) => [Math.min(...list.map((element) => element.box[0])),
+    Math.min(...list.map((element) => element.box[1]))];
+  const [tx, ty] = origin(tile);
+  const [ax, ay] = origin([...keep]);
+  alt.forEach((element) => {
+    const [x, y, w, h] = out.boxes[element.id] || element.box;
+    out.boxes[element.id] = [x + tx - ax, y + ty - ay, w, h];
+  });
+  // место запасной — в колонке мест той плитки, которую она заменила: в
+  // шаблоне запасная скопирована с плитки платежей, где справа от значения
+  // стоит среднее по Африке, и в левой колонке (интернет у Южного Судана)
+  // место стояло на 5 px правее мест соседей
+  const beside = tile.filter((element) => element !== stale
+    && Math.abs(element.box[1] - stale.box[1]) < 3 && element.box[0] > stale.box[0])
+    .sort((a, b) => a.box[0] - b.box[0])[0];
+  if (rank && beside) {
+    const [, y, w, h] = out.boxes[rank.id];
+    out.boxes[rank.id] = [beside.box[0], y, w, h];
+  }
+};
+
+// Рубрика «Продовольствие и вода» над продовольствием Экваториальной
+// Гвинеи: в ряду одна рубрика на оба блока (слева продовольствие, справа
+// вода), а в группе альтернативы своей рубрики нет. Берётся рубрика блока
+// ФАО (её экземпляр у еды за краем слайда) и ставится над заголовком
+// альтернативы так же, как над заголовком «Основная культура…» (решение
+// автора, 2026-10-20). Рамка общая для раскладки ряда (slideRows.js) и
+// для отрисовки в вебе и выгрузке.
+const BORROWED_RUBRICS = {
+  food_alt_equatorial_guinea: {
+    rubric: 'title_food_water', host: 'food', hostTitle: 'food_title',
+    title: 'food_title_alt_equatorial_guinea',
+  },
+};
+
+export const borrowedRubric = (group) => {
+  const rule = BORROWED_RUBRICS[group];
+  if (!rule) return null;
+  const { elements } = slideSheet();
+  const inGroup = (element, name) => (element.groupPath || [])[0] === name;
+  const hostTitle = elements.find((element) => baseOf(nameOf(element.id)) === rule.hostTitle
+    && inGroup(element, rule.host));
+  const title = elements.find((element) => baseOf(nameOf(element.id)) === rule.title
+    && inGroup(element, group));
+  if (!hostTitle || !title) return null;
+  const distance = (element) => Math.hypot(element.box[0] - hostTitle.box[0],
+    element.box[1] - hostTitle.box[1]);
+  const rubric = elements.filter((element) => baseOf(nameOf(element.id)) === rule.rubric)
+    .sort((a, b) => distance(a) - distance(b))[0];
+  if (!rubric) return null;
+  const [rx, ry, rw, rh] = rubric.box;
+  return {
+    id: rubric.id,
+    box: [title.box[0] + rx - hostTitle.box[0], title.box[1] + ry - hostTitle.box[1], rw, rh],
+  };
+};
+
+// Treemap «Финансов» шире шаблонного у стран, где полоса двусторонних
+// кредитов узкая и названия стран в неё не влезали (решение автора,
+// 2026-10-20: Малави — «Китай», «Индия»). grow — на сколько шире (px
+// слайда), легенда и примечание сдвигаются вправо на столько же; note —
+// на сколько уже примечание, чтобы блок остался в своей половине ряда
+// без ужатия. Рамки — общие для веба и выгрузки.
+const DEBT_WIDER = { MWI: { grow: 36, note: 16 } };
+
+const widerDebt = (country, out) => {
+  const rule = country && DEBT_WIDER[country.code];
+  if (!rule) return;
+  const byName = (name) => slideSheet().elements.find((element) => nameOf(element.id) === name);
+  const move = (name, dx, dw = 0) => {
+    const element = byName(name);
+    if (!element) return;
+    const [x, y, w, h] = out.boxes[element.id] || element.box;
+    out.boxes[element.id] = [x + dx, y, w + dw, h];
+  };
+  move('debt_treemap', 0, rule.grow);
+  ['debt_legend_rect', 'debt_rect'].forEach((name) => move(name, rule.grow));
+  move('debt_note', rule.grow, -(rule.note || 0));
+};
+
+// Раскладка оставшихся пунктов легенды карты — как на дашборде
+// (legend_boxes в import_gdp.py): сетка шаблона из трёх столбцов по два
+// пункта, пункты по порядку шаблона (по столбцам) встают в ячейки: шесть —
+// как в шаблоне; пять — все, кроме правой нижней; четыре — два первых
+// столбца; три — первая строка. Пункт переезжает целиком.
+const LEGEND_ITEMS = ['infra_legend_rails_exist', 'infra_legend_rails_prop',
+  'infra_legend_capital', 'infra_legend_auto', 'infra_legend_avia', 'infra_legend_ports'];
+const LEGEND_SLOTS = {
+  6: [0, 1, 2, 3, 4, 5], 5: [0, 1, 2, 3, 4], 4: [0, 1, 2, 3], 3: [0, 2, 4], 2: [0, 2], 1: [0],
+};
+
+const legendBoxes = (hidden) => {
+  // пункт — фигуры его внешней группы (у «проектов ж/д» она названа
+  // infra_legend_rails_prop_icon); легенда в блоке цифровой экономики —
+  // во внешней группе digit и сюда не попадает
+  const members = LEGEND_ITEMS.map((item) => slideSheet().elements.filter((element) => {
+    const outer = (element.groupPath || [])[0];
+    return outer && (outer === item || outer.startsWith(`${item}_`));
+  }));
+  if (members.some((list) => !list.length)) return {};
+  const origins = members.map((list) => [
+    Math.min(...list.map((element) => element.box[0])),
+    Math.min(...list.map((element) => element.box[1])),
+  ]);
+  const shown = LEGEND_ITEMS.map((_, index) => index)
+    .filter((index) => !members[index].some((element) => hidden.has(element.id)));
+  const slots = LEGEND_SLOTS[shown.length] || [];
+  const boxes = {};
+  shown.forEach((index, at) => {
+    const slot = origins[slots[at]];
+    const dx = slot[0] - origins[index][0];
+    const dy = slot[1] - origins[index][1];
+    if (Math.abs(dx) < 0.01 && Math.abs(dy) < 0.01) return;
+    members[index].forEach((element) => {
+      const [x, y, w, h] = element.box;
+      boxes[element.id] = [x + dx, y + dy, w, h];
+    });
+  });
+  return boxes;
+};
+
+// Карта инфраструктуры с легендой и источником — левая колонка слайда.
+// В режиме «графики вместо карты» (slideRows.js, leftPlaces) она снимается
+// целиком — одним набором фигур в вебе и в выгрузке. Пункты легенды — по
+// внешней группе: у «Цифровой экономики» своя легенда во внешней группе
+// digit, её не трогаем.
+export const mapIds = () => slideSheet().elements
+  .filter((element) => element.id === 'p1-map' || element.id === 'p1-map_source'
+    || ((element.groupPath || [])[0] || '').startsWith('infra_legend_'))
+  .map((element) => element.id);
+
+// options.mapOff — на месте карты графики (выбор страны, slideChoice.readMap)
+export const slideContent = (country, directions, options = {}) => {
   const out = {
     text: {}, charts: {}, images: {}, tables: {}, boxes: {}, hidden: [], noWrap: [],
   };
@@ -764,6 +1099,13 @@ export const slideContent = (country, directions) => {
         return;
       }
       if (part === 'charts' && name === 'agro_chart') value = agro;
+      // подписи столбцов воды мельче шаблонных 5 pt — 4 pt (решение автора,
+      // 2026-10-20): у Экваториальной Гвинеи «Экваториальная» не влезала в
+      // столбец, и PowerPoint клал подписи наискось с многоточием
+      if (part === 'charts' && name === 'water_chart' && value
+        && WATER_SMALL_LABELS.has(country.code)) {
+        value = { ...value, catSize: 5.33 };
+      }
       // Шкала графика из дашборда — по правилу дашборда: в шаблоне слайда
       // граница оси прибита под страну-образец (население — до 25 млн), а в
       // дашборде ось автоматическая. Иначе у Эритреи (6 млн) столбцы лежали
@@ -792,21 +1134,58 @@ export const slideContent = (country, directions) => {
       // (у комментариев 12 px) и перебивал бы оформление шаблона слайда.
       // Текст страны длиннее образца — ужимаем кегль под рамку слайда.
       if (part === 'text' && name === 'country') value = countryRuns(value);
+      // Текст о темпах роста на слайде — без прогноза АфБР (forecast_abr):
+      // в шаблоне слайда два абзаца, третий у страны — прогноз (решение
+      // автора, 2026-10-20); на дашборде он остаётся
+      if (part === 'text' && name === 'gdp_note' && Array.isArray(value)) {
+        value = value.slice(0, 2);
+      }
       // Комментарий страны заменяет текст фигуры целиком: образец в шаблоне
       // бывает в несколько абзацев (у еды — три), и лишние абзацы образца
       // встали бы под текстом любой страны.
+      if (part === 'text' && baseOf(name) === 'tourism_note' && element.text) {
+        value = tourismNote(element, value);
+      }
       const whole = part === 'text' && WHOLE_TEXT.has(baseOf(name));
       if (whole) value = wholeText(element, value);
       const total = name === 'food_africa_total' || name === 'food_country_total';
+      const fixed = total || FIXED_SIZE.has(baseOf(name));
       let ready = value;
-      if (part === 'text') ready = total ? withoutSizes(value) : fitText(element, withoutSizes(value));
+      if (part === 'text') ready = fixed ? withoutSizes(value) : fitText(element, withoutSizes(value));
       // ужатый кегль приходит готовыми абзацами — пометки снова дописываются
       out[part][element.id] = whole ? wholeText(element, ready) : ready;
     });
     if ((country.hidden || []).includes(source)) out.hidden.push(element.id);
   });
+  energyTiles(out);
+  digitTiles(out);
+  widerDebt(country, out);
+  // без данных ФАО у страны с альтернативой продовольствия рубрика блока
+  // ФАО встаёт над альтернативой (borrowedRubric)
+  if (!hasData(country, 'food_chart') && hasData(country, 'rem_chart_alt_equatorial_guinea')) {
+    const borrowed = borrowedRubric('food_alt_equatorial_guinea');
+    if (borrowed) out.boxes[borrowed.id] = borrowed.box;
+  }
+
+  // Легенда карты: пункты, снятые у страны на дашборде (порты у страны без
+  // моря, ж/д у островной — legend_hidden в import_gdp.py), снимаются и на
+  // слайде — по именам групп пункта: значки в них безымянные.
+  const hidden = new Set(country.hidden || []);
+  const legendGroups = new Set(sheetLayout.sheets
+    .flatMap((sheet) => sheet.elements || [])
+    .filter((element) => hidden.has(element.id))
+    .flatMap((element) => element.groupPath || [])
+    .filter((group) => group.startsWith('infra_legend_')));
+  if (legendGroups.size) {
+    slideSheet().elements
+      .filter((element) => (element.groupPath || []).some((group) => legendGroups.has(group)))
+      .forEach((element) => out.hidden.push(element.id));
+  }
+  Object.assign(out.boxes, legendBoxes(new Set(out.hidden)));
+
   alignRanks(country, out);
   pushValues(out);
+  if (options.mapOff) out.hidden.push(...mapIds());
   return out;
 };
 
@@ -833,8 +1212,34 @@ export const slideChart = (element) => {
   if (name === 'generation_chart' && chart.plot) {
     chart = { ...chart, plot: { ...chart.plot, ...GENERATION_PLOT } };
   }
+  // treemap долга — подписями шаблона слайда: название и доля в две строки,
+  // 5 pt, внизу ячейки слева (то же в выгрузке: кегль шаблона)
+  if (name === 'debt_treemap') {
+    // поле вокруг мозаики — как у PowerPoint на слайде (5,75 pt = 7,67 px,
+    // замерено по рендеру): с дашбордными 9,5 px полоса двусторонних у
+    // Малави выходила на 2 px уже, и «Индия» не влезала
+    chart = {
+      ...chart,
+      cellLabels: {
+        fontSize: 6.67, padLeft: 4.5, padBottom: 6, step: 10, inset: 7.67,
+      },
+    };
+  }
+  // подписи долей 3% и меньше не рисуются (то же в выгрузке)
+  if (name === 'generation_chart') {
+    chart = { ...chart, labelMaxHidden: GENERATION_HIDDEN_PERCENT };
+  }
   if (AXIS_TICKS[name]) chart = { ...chart, ...AXIS_TICKS[name] };
 
+  // легенда круговой — колонками по три, как PowerPoint в шаблоне слайда
+  // (slidePieLegend; та же раскладка в выгрузке, exportPptx.js)
+  // Высокая рамка — одной колонкой в кегле шаблона, длинное название
+  // переносится по ширине рамки (wrap), как у PowerPoint
+  if ((chart.kind === 'doughnut' || chart.kind === 'pie') && chart.legend && chart.legend.box) {
+    const grid = slidePieNeedsGrid((chart.categories || []).length,
+      chart.legend.box.h * element.box[3], (chart.legend.font || {}).sz);
+    chart = { ...chart, legend: { ...chart.legend, ...(grid ? { grid: true } : { wrap: true }) } };
+  }
   // легенда над полосами — раскладкой PowerPoint, без ужатия кегля
   const legend = chart.legend || {};
   if (chart.barDir === 'bar' && legend.box && legend.box.y < 0.5 && chart.series) {

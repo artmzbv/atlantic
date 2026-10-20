@@ -643,7 +643,32 @@ const setParagraphs = (txBody, paragraphs, onHyperlink) => {
 
     // текста больше, чем прогонов в шаблоне: дописываем копии последнего,
     // иначе хвост абзаца молча потерялся бы в выгрузке
-    const existing = paragraphRuns(paragraph);
+    let existing = paragraphRuns(paragraph);
+    // Пустой абзац шаблона без прогонов, а у страны в нём текст (строки
+    // товарных групп у третьей карточки порта — в шаблоне там два пустых
+    // абзаца): прогон берётся у ближайшего абзаца выше, иначе текст
+    // пропадал из выгрузки, а в вебе был
+    if (!existing.length && !blank) {
+      const above = children(txBody, NS.a, 'p').slice(0, index).reverse()
+        .map(paragraphRuns).find((runs) => runs.length);
+      const doc = paragraph.ownerDocument;
+      let run;
+      if (above) {
+        run = cloneRun(above[above.length - 1]);
+      } else {
+        run = doc.createElementNS(NS.a, 'a:r');
+        const end = child(paragraph, NS.a, 'endParaRPr');
+        const props = doc.createElementNS(NS.a, 'a:rPr');
+        if (end) {
+          Array.from(end.attributes).forEach((attr) => props.setAttribute(attr.name, attr.value));
+          Array.from(end.childNodes).forEach((node) => props.appendChild(node.cloneNode(true)));
+        }
+        run.appendChild(props);
+        run.appendChild(doc.createElementNS(NS.a, 'a:t'));
+      }
+      paragraph.insertBefore(run, child(paragraph, NS.a, 'endParaRPr') || null);
+      existing = [run];
+    }
     for (let extra = existing.length; extra > 0 && extra < texts.length; extra += 1) {
       const last = existing[existing.length - 1];
       const clone = cloneRun(last);
@@ -1429,6 +1454,30 @@ const setLegendFont = (doc, sizePx) => {
     .forEach((node) => node.setAttribute('sz', units));
 };
 
+// Подписи оси категорий — горизонтально (rot="0"): при «авто» (-60000000)
+// PowerPoint клал длинную подпись («Буркина-Фасо») наискось и сжимал
+// область графика; перенос строки задают данные (slideContent.js).
+const keepCategoriesHorizontal = (doc) => {
+  Array.from(doc.getElementsByTagNameNS(NS.c, 'catAx')).forEach((axis) => {
+    Array.from(axis.getElementsByTagNameNS(NS.a, 'bodyPr'))
+      .forEach((body) => body.setAttribute('rot', '0'));
+  });
+};
+
+// Подписи значений над вершинами столбцов — без ручных сдвигов шаблона:
+// сдвиги отдельных подписей (layout у c:dLbl) подогнаны под образец, и у
+// страны проценты над столбцами воды вставали неровно. Удалённые подписи
+// (delete) остаются.
+const labelsAtBarEnds = (doc) => {
+  Array.from(doc.getElementsByTagNameNS(NS.c, 'dLbl')).forEach((label) => {
+    children(label, NS.c, 'layout').forEach((layout) => label.removeChild(layout));
+    children(label, NS.c, 'dLblPos').forEach((pos) => pos.setAttribute('val', 'outEnd'));
+  });
+  Array.from(doc.getElementsByTagNameNS(NS.c, 'dLbls')).forEach((labels) => {
+    children(labels, NS.c, 'dLblPos').forEach((pos) => pos.setAttribute('val', 'outEnd'));
+  });
+};
+
 // Рамка легенды из данных (доли рамки диаграммы): у половинного сельского
 // хозяйства легенда шире шаблонной, чтобы пункты шли в одну строку.
 const setLegendLayout = (doc, box) => {
@@ -2033,7 +2082,9 @@ const setChart = (doc, data, box, id) => {
   // в fill_template.py
   if (!templateCount) return;
 
-  if (data.flatCategories && data.plot) setPlotLayout(doc, data.plot);
+  if ((data.flatCategories || data.plotLayout) && data.plot) setPlotLayout(doc, data.plot);
+  if (data.catNoRotate) keepCategoriesHorizontal(doc);
+  if (data.labelsOutEnd) labelsAtBarEnds(doc);
   if (data.legendSize) setLegendFont(doc, data.legendSize);
   if (data.legendBox) setLegendLayout(doc, data.legendBox);
 

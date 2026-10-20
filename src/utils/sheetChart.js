@@ -44,9 +44,21 @@ export const makeFormatter = (formatCode) => {
   return (value) => formatNumber(value, decimals, grouped);
 };
 
+// Числа подписей — по языку листа: в английском десятичная точка и
+// разряды через запятую («2.1%», «1,400»), в русском и французском —
+// запятая и пробел (решение автора, 2026-10-21). Язык — тот же ключ
+// хранилища, что у переключателя языка (lang.js).
+const numberLocale = () => {
+  try {
+    return window.localStorage.getItem('sheet-lang') === 'en' ? 'en-US' : 'ru-RU';
+  } catch (error) {
+    return 'ru-RU';
+  }
+};
+
 const formatNumber = (value, decimals = 0, grouped = true) => {
   if (value === null || value === undefined || Number.isNaN(value)) return '';
-  return new Intl.NumberFormat('ru-RU', {
+  return new Intl.NumberFormat(numberLocale(), {
     minimumFractionDigits: decimals,
     maximumFractionDigits: decimals,
     useGrouping: grouped,

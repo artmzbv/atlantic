@@ -209,7 +209,10 @@ const BLOCKS = [
   { id: 'rails', key: 'rail_km' },
   { id: 'food', key: 'food_chart' },
   { id: 'water', key: 'water_chart' },
-  { id: 'edu', key: 'gov_exp_on_edu_%_gdp' },
+  // по охвату начальным образованием: госрасходов нет и у Эритреи («—»),
+  // а блок шаблона с прочерком лучше альтернативы с дашборда (решение
+  // автора, 2026-10-20)
+  { id: 'edu', key: 'school_enrollment_primary' },
   { id: 'pop', key: 'pop_chart' },
   { id: 'digit', key: 'ind_internet' },
   { id: 'energy', key: 'el_access' },
@@ -343,18 +346,13 @@ const AGRO_LEGEND_SIZE = 6.67;   // легенда — 5 pt (решение ав
 // диаграммы; общее для веба (slideChart) и выгрузки (agroHalfChart).
 const AGRO_LEGEND_ROOM = 12;   // поля рамки легенды и зазор маркера, px
 const AGRO_LEGEND_GAP = 0.01;  // от конца области графика до легенды
-// По высоте рамка — под сами пункты: в высокой рамке шаблона PowerPoint
-// разносил три пункта на всю её высоту, а веб ставит их плотно.
-const agroLegend = (legend, names, width, height) => {
+const agroLegend = (legend, names, width) => {
   if (!legend || !legend.box || !width) return null;
   const text = Math.max(0, ...names.map((name) => textWidth(String(name || '').trim(), AGRO_LEGEND_SIZE)));
   const need = (text + AGRO_LEGEND_SIZE * 1.6 + AGRO_LEGEND_ROOM) / width;
   const w = need <= legend.box.w ? legend.box.w : Math.min(need, 0.5);
   const x = Math.min(legend.box.x, 1 - w - 0.003);
-  const h = height
-    ? Math.min(legend.box.h, (names.length * AGRO_LEGEND_SIZE * 1.4 + 4) / height)
-    : legend.box.h;
-  return { box: { ...legend.box, x, w, h } };
+  return { box: { ...legend.box, x, w } };
 };
 
 const agroHalfChart = (country, element, mapOff) => {
@@ -415,7 +413,7 @@ const agroHalfChart = (country, element, mapOff) => {
     if (left < plot.x) plot = { ...plot, x: left, w: plot.w + plot.x - left };
   }
   const legend = agroLegend(template.legend && { ...template.legend, box: rescale(template.legend.box) },
-    use.map(({ series, index }) => (template.series[index] || series).name), width, element.box[3]);
+    use.map(({ series, index }) => (template.series[index] || series).name), width);
   if (legend && plot && legend.box.x - AGRO_LEGEND_GAP < plot.x + plot.w) {
     plot = { ...plot, w: Math.max(0.1, legend.box.x - AGRO_LEGEND_GAP - plot.x) };
   }
@@ -424,7 +422,6 @@ const agroHalfChart = (country, element, mapOff) => {
     flatCategories: true,
     plot,
     frame: width !== oldWidth ? frame : null,
-    legendSize: AGRO_LEGEND_SIZE,
     legendBox: legend && legend.box,
     valMax,
     valUnit,
@@ -439,6 +436,27 @@ const agroHalfChart = (country, element, mapOff) => {
       },
     })),
   };
+};
+
+const horizontalCategories = (element, value) => {
+  const template = element.chart || {};
+  const plot = value.plot || template.plot;
+  const categories = value.categories || template.categories;
+  if (!plot || !categories || !categories.length) return { ...value, catNoRotate: true };
+  const size = value.catSize || (((template.axis || {}).catFont || {}).sz) || 6.67;
+  const room = (plot.w * element.box[2]) / categories.length - 4;
+  const fits = (line) => textWidth(line, size) <= room;
+  // подпись со строками автора («Африка» / «южнее Сахары») — как есть:
+  // переносится только однострочная, не влезающая в столбец
+  const wrap = (label) => {
+    const line = String(label);
+    if (line.includes('\n') || fits(line)) return line;
+    const hyphen = line.indexOf('-');
+    if (hyphen > 0 && hyphen < line.length - 1) return `${line.slice(0, hyphen + 1)}\n${line.slice(hyphen + 1)}`;
+    const space = line.lastIndexOf(' ');
+    return space > 0 ? `${line.slice(0, space)}\n${line.slice(space + 1)}` : line;
+  };
+  return { ...value, categories: categories.map(wrap), catNoRotate: true };
 };
 
 // Обрезка холста с пропорциями aspect под рамку box без искажения (доли
@@ -549,8 +567,8 @@ const stripSize = (value) => (Array.isArray(value) ? value : [value]).map((parag
 // места от левого края блока: с картой — правой половины ряда (264,8 px,
 // она уже левой), без карты — колонки (EVEN_COLUMN_WIDTH). Рамка третьей
 // карточки в шаблоне ниже её текста и выводила блок за высоту ряда
-// (185,6 px при 179,6) — блок ужимался на 3%; рамка обрезается по высоте
-// ряда. Все карточки раскладываются по образцу port_2 (как данные: четыре
+// (185,6 px при 179,6) — блок ужимался на 3%; при раскладке блок
+// считается по высоте ряда (maxHeight). Все карточки раскладываются по образцу port_2 (как данные: четыре
 // абзаца) — у port_3 в шаблоне два пустых абзаца без оформления, и строки
 // товарных групп Босасо выходили другим кеглем и шрифтом. Длинный текст
 // переносится и при нужде ужимается под рамку (fitScale).
@@ -581,9 +599,11 @@ const portCard = (element, value, mapOff) => {
     ? slideSheet().elements.filter((other) => other.outerGroup && other.outerGroup === title.outerGroup)
     : [];
   const left = block.length ? Math.min(...block.map((other) => other.box[0])) : own[0];
-  const top = block.length ? Math.min(...block.map((other) => other.box[1])) : own[1];
   const right = left + (mapOff ? EVEN_COLUMN_WIDTH : PORTS_WIDTH);
-  const box = [own[0], own[1], Math.min(own[2], right - own[0]), Math.min(own[3], top + PORTS_HEIGHT - own[1])];
+  // по высоте рамка карточки — шаблонная: обрезанная по ряду, третья
+  // карточка с четырьмя строками ужималась до 4,8 pt; по высоте ряда блок
+  // считается только при раскладке (maxHeight, slideRows.js)
+  const box = [own[0], own[1], Math.min(own[2], right - own[0]), own[3]];
   const merged = applyContent(layout, { text: { [element.id]: paragraphs } }).text.paragraphs;
   return { box, text: scaleRuns(merged, fitScale(merged, box, element.text.pad)) };
 };
@@ -1323,6 +1343,180 @@ const digitYears = (out) => {
   });
 };
 
+// Легенды на слайде — не мельче 5 pt с учётом ужатия блока (решение
+// автора, 2026-10-20). Исключение — Буркина-Фасо и Экваториальная Гвинея:
+// если в легенде есть длинное название страны, все легенды слайда — 4 pt.
+// names — подписи легенд стоящих на слайде диаграмм (ряды, у круговых —
+// категории). Ответ — кегль в px слайда и «ровно» (exact) или «не мельче».
+export const LEGEND_MIN = 6.67;
+const LEGEND_SMALL_SIZE = 5.33;
+const LEGEND_SMALL = {
+  BFA: ['буркина-фасо', 'burkina faso'],
+  GNQ: ['экваториальная гвинея', 'equatorial guinea', 'guinée équatoriale'],
+};
+export const legendFloor = (code, names) => {
+  const own = LEGEND_SMALL[code];
+  const flat = (text) => String(text || '').replace(/[\s ]+/g, ' ').toLowerCase();
+  if (own && (names || []).some((name) => own.some((word) => flat(name).includes(word)))) {
+    return { size: LEGEND_SMALL_SIZE, exact: true };
+  }
+  return { size: LEGEND_MIN, exact: false };
+};
+// Ширина пункта боковой легенды в px: самая длинная строка подписи плюс
+// значок и поля PowerPoint (у линии значок — около 22 pt при любом кегле).
+// По ней рамка боковой легенды: пункты в столбик, как в шаблоне, — в
+// широкой рамке PowerPoint ставил короткие пункты в строку (генерация
+// у Зимбабве), — и без разрыва слов (веб — withLegendFloor, выгрузка —
+// floorLegends).
+export const sideLegendWidth = (names, size, line) => {
+  const longest = Math.max(0, ...(names || []).flatMap((name) => String(name || '').split(/\n/))
+    .map((part) => textWidth(part.trim(), size)));
+  // PowerPoint шире канвы на несколько процентов и с полями у пункта:
+  // без запаса «Соевое масло» и «Другие страны» переносились
+  return longest * 1.08 + (line ? LINE_KEY_PX : size * 0.75 + 4) + LINE_LEGEND_ROOM + 12;
+};
+
+// подписи диаграммы, где ищется название страны: ряды и категории (у
+// Экв. Гвинеи название стоит в подписях столбцов графика воды)
+export const legendNames = (chart) => {
+  if (!chart) return [];
+  return [
+    ...(chart.categories || []).map(String),
+    ...(chart.series || []).map((series) => String(series.name || '')),
+  ];
+};
+
+// Блоки шире колонки без карты («Добывающий сектор» на половину — 363 px,
+// «Население» — 341 px при колонке 303 px) не ужимаются целиком — иначе
+// мельче шаблона выходили и источник (4 pt вместо 5), и заголовок, и
+// легенда (решение автора, 2026-10-20). Уже становится сам график: поле
+// подписей категорий — в пикселях шаблона, область построения короче на
+// лишнее, легенда и фигуры правее области (места в мире) — левее на столько
+// же. Доли — от новой ширины рамки (веб — applyChart, выгрузка — plotLayout).
+const NARROW_CHARTS = [
+  { group: 'top_com_chart_half', chart: 'top_com_chart#2' },
+  { group: 'pop', chart: 'pop_chart' },
+];
+const narrowCharts = (out) => {
+  const { elements } = slideSheet();
+  NARROW_CHARTS.forEach(({ group, chart: chartName }) => {
+    const members = elements.filter((element) => (element.groupPath || [])[0] === group);
+    const chart = members.find((element) => nameOf(element.id) === chartName);
+    const value = chart && out.charts[chart.id];
+    if (!chart || !chart.chart || !value || out.hidden.includes(chart.id)) return;
+    const left = Math.min(...members.map((element) => element.box[0]));
+    const right = Math.max(...members.map((element) => element.box[0] + element.box[2]));
+    const delta = right - left - EVEN_COLUMN_WIDTH;
+    if (delta <= 0.5) return;
+    const [x, y, width, height] = out.boxes[chart.id] || chart.box;
+    const narrow = width - delta;
+    const plot = value.plot || chart.chart.plot;
+    const legend = value.legendBox || (chart.chart.legend && chart.chart.legend.box);
+    const next = { ...value };
+    if (plot) {
+      next.plot = {
+        ...plot,
+        x: (plot.x * width) / narrow,
+        w: Math.max(0.1, (plot.w * width - delta) / narrow),
+      };
+      next.plotLayout = true;
+    }
+    if (legend) {
+      next.legendBox = { ...legend, x: (legend.x * width - delta) / narrow, w: (legend.w * width) / narrow };
+    }
+    out.charts[chart.id] = next;
+    out.boxes[chart.id] = [x, y, narrow, height];
+    // правее поля подписей — места в мире и их шапка: левее на столько же
+    const labels = x + (plot ? plot.x * width : 0);
+    members.forEach((element) => {
+      if (element === chart || element.box[0] < labels + 1) return;
+      const [ex, ey, ew, eh] = out.boxes[element.id] || element.box;
+      out.boxes[element.id] = [ex - delta, ey, ew, eh];
+    });
+  });
+};
+
+// Боковая легенда линий (темпы роста ВВП): у PowerPoint значок линии —
+// около 22 pt при любом кегле, и в рамке шаблона на текст оставалось меньше
+// самого длинного слова: «Зимбабве,» рвалось («Зимбабве / ,»), пункты
+// налезали друг на друга. Если слово не влезает (в 5 pt), рамка легенды
+// сдвигается влево, область построения кончается перед ней (веб и выгрузка).
+const LINE_KEY_PX = 29;
+const LINE_LEGEND_ROOM = 8;
+const fitLineLegends = (out) => {
+  slideSheet().elements.forEach((element) => {
+    const template = element.chart;
+    const value = out.charts[element.id];
+    if (!template || !value || template.kind !== 'line' || !template.legend
+      || template.legend.pos !== 'r' || !template.legend.box || out.hidden.includes(element.id)) return;
+    const width = (out.boxes[element.id] || element.box)[2];
+    const legend = value.legendBox || template.legend.box;
+    const plot = value.plot || template.plot;
+    const words = (value.series || template.series || [])
+      .flatMap((series) => String(series.name || '').split(/\s+/)).filter(Boolean);
+    const longest = Math.max(0, ...words.map((word) => textWidth(word, LEGEND_MIN)));
+    const need = (longest + LINE_KEY_PX + LINE_LEGEND_ROOM) / width;
+    const room = 1 - legend.x - 0.003;
+    if (need <= room) return;
+    const x = Math.max(plot ? plot.x + 0.25 : 0.4, 1 - 0.003 - need);
+    const next = { ...value, legendBox: { ...legend, x, w: 1 - 0.003 - x } };
+    if (plot && plot.x + plot.w > x - 0.01) {
+      next.plot = { ...plot, w: Math.max(0.1, x - 0.01 - plot.x) };
+      next.plotLayout = true;
+    }
+    out.charts[element.id] = next;
+  });
+};
+
+// Плитки «Здравоохранения»: показатель старше 2019 г. снимается вместе
+// со своей плиткой (решение автора, 2026-10-20; у Эритреи доступ
+// к санитарии — 2016 г.). Плитка — фигуры её ячейки: колонка — по
+// разделительной линии панели, строка — от подписи над значением до
+// подписи следующего показателя в колонке (у нижних — до источника).
+const HEALTH_TILES = [
+  ['h_spend_sh_gdp', 'h_spend_year'], ['basic_sanit', 'basic_sanit_year'],
+  ['inf_mort', 'inf_mort_year'], ['fert_rate', 'fert_rate_year'],
+  ['out_pocket_exp', 'out_pocket_exp_year'], ['beds_per_10000', 'beds_per_10000_year'],
+];
+const HEALTH_OLDEST = 2019;
+const healthTiles = (out) => {
+  const group = slideSheet().elements.filter((element) => (element.groupPath || [])[0] === 'health');
+  if (!group.length) return;
+  const area = (element) => element.box[2] * element.box[3];
+  const panel = group.filter((element) => element.kind === 'shape')
+    .reduce((best, element) => (!best || area(element) > area(best) ? element : best), null);
+  const divider = group.find((element) => element.kind === 'line' && element.box[2] < 1 && element.box[3] > 40);
+  const title = group.find((element) => nameOf(element.id) === 'health_title');
+  const texts = group.filter((element) => element.kind === 'text' && element !== title);
+  const source = texts.reduce((low, element) => (!low || element.box[1] > low.box[1] ? element : low), null);
+  const cells = group.filter((element) => element !== panel && element !== divider
+    && element !== title && element !== source);
+  const split = divider ? divider.box[0] : null;
+  const side = (element) => (split === null ? 0 : (element.box[0] + element.box[2] / 2 < split ? 0 : 1));
+  const tiles = HEALTH_TILES.map(([valueName, yearName]) => {
+    const value = group.find((element) => nameOf(element.id) === valueName);
+    const year = group.find((element) => nameOf(element.id) === yearName);
+    if (!value) return null;
+    // подпись над значением — ближайший текст выше него в той же колонке
+    const label = cells.filter((element) => element.kind === 'text' && side(element) === side(value)
+      && element.box[1] < value.box[1] - 4 && element.box[1] > value.box[1] - 32)
+      .reduce((top, element) => (!top || element.box[1] < top.box[1] ? element : top), null);
+    return { value, year, top: label ? label.box[1] : value.box[1] - 20 };
+  }).filter(Boolean);
+  tiles.forEach((tile) => {
+    if (!tile.year) return;
+    const match = plainText(out.text[tile.year.id] || '').match(/(19|20)\d{2}/);
+    if (!match || Number(match[0]) >= HEALTH_OLDEST) return;
+    const below = tiles.filter((other) => side(other.value) === side(tile.value) && other.top > tile.top);
+    const bottom = below.length ? Math.min(...below.map((other) => other.top))
+      : (source ? source.box[1] : Infinity);
+    cells.forEach((element) => {
+      const cy = element.box[1] + element.box[3] / 2;
+      if (side(element) === side(tile.value) && cy >= tile.top - 1 && cy < bottom) out.hidden.push(element.id);
+    });
+  });
+};
+
 // Колонка объёмов импорта — строками напротив полос (как на дашборде,
 // Sheet.jsx alignTradeTotals): рамка — по высоте области построения
 // графика слайда. В выгрузке рамка идёт отсюда, как у прочих фигур (с
@@ -1421,6 +1615,16 @@ export const slideContent = (country, directions, options = {}) => {
         && WATER_SMALL_LABELS.has(country.code)) {
         value = { ...value, catSize: 5.33 };
       }
+      // Подписи столбцов еды и воды — горизонтально (решение автора,
+      // 2026-10-21): длинная подпись («Буркина-Фасо») не влезала в ширину
+      // столбца, и PowerPoint клал подписи наискось, а веб склеивал соседние.
+      // Не влезает — переносится после дефиса или по пробелу, в выгрузке
+      // поворот запрещён (catNoRotate). Проценты над столбцами воды — без
+      // ручных сдвигов шаблона, ровно над вершинами (labelsOutEnd).
+      if (part === 'charts' && (name === 'food_chart' || name === 'water_chart') && value) {
+        value = horizontalCategories(element, value);
+        if (name === 'water_chart') value = { ...value, labelsOutEnd: true };
+      }
       // Шкала графика из дашборда — по правилу дашборда: в шаблоне слайда
       // граница оси прибита под страну-образец (население — до 25 млн), а в
       // дашборде ось автоматическая. Иначе у Эритреи (6 млн) столбцы лежали
@@ -1504,6 +1708,9 @@ export const slideContent = (country, directions, options = {}) => {
   pushValues(out);
   tradeTotals(out);
   digitYears(out);
+  healthTiles(out);
+  if (options.mapOff) narrowCharts(out);
+  fitLineLegends(out);
   if (options.mapOff) {
     out.hidden.push(...mapIds());
     // линии рядов — и под местами слева: от левого края колонки карты
@@ -1577,6 +1784,11 @@ export const slideChart = (element) => {
     chart = { ...chart, legend: { ...chart.legend, ...(grid ? { grid: true } : { wrap: true }) } };
   }
   // легенда над полосами — раскладкой PowerPoint, без ужатия кегля
+  // легенда слайда: пункты боковой легенды делят рамку по высоте, как у
+  // PowerPoint (SheetChart.jsx, legend.slide)
+  if (chart.legend && chart.legend.box && !chart.legend.slide) {
+    chart = { ...chart, legend: { ...chart.legend, slide: true } };
+  }
   const legend = chart.legend || {};
   if (chart.barDir === 'bar' && legend.box && legend.box.y < 0.5 && chart.series) {
     const deleted = new Set(legend.deleted || []);

@@ -140,15 +140,18 @@ const lineLegendRowLayout = (names, boxW, boxH, base) => {
   return { fontSize: Number(Math.max(best.fontSize, 4).toFixed(2)), columns: best.columns };
 };
 
-const PowerPointLineLegend = ({ payload = [], font, row = false, box = null }) => {
+const PowerPointLineLegend = ({
+  payload = [], font, row = false, box = null, spread = false, clamp = (size) => size,
+}) => {
   const fitted = row && box
     ? lineLegendRowLayout(payload.map((entry) => entry.value), box.w, box.h, font?.sz || 8)
     : null;
   return (
   <ul
-    className={`sheet-chart__line-legend${row ? ' sheet-chart__line-legend_row' : ''}`}
+    className={`sheet-chart__line-legend${row ? ' sheet-chart__line-legend_row' : ''}${
+      spread && !row ? ' sheet-chart__line-legend_spread' : ''}`}
     style={{
-      fontSize: fitted ? fitted.fontSize : (font?.sz || 8),
+      fontSize: clamp(fitted ? fitted.fontSize : (font?.sz || 8)),
       color: font?.color || '#595959',
       '--legend-basis': fitted ? `calc(100% / ${fitted.columns})` : undefined,
     }}
@@ -366,6 +369,16 @@ const SheetChart = ({
   const valTick = axisTick(chart.axis?.valFont || chart.font);
   const catTick = axisTick(chart.axis?.catFont || chart.font);
   const legendFont = chart.legend?.font;
+  // Порог кегля легенды на слайде (withLegendFloor, slideRows.js): подбор
+  // кегля по рамке не опускается ниже него, «ровно» — ставит его.
+  const clampLegend = (size) => (chart.legend?.exactSz
+    || Math.max(size, chart.legend?.minSz || 0));
+  // маркер линии на слайде — как в шаблоне: кружок размера 2 (2 pt ≈ 2,7 px),
+  // крупные точки закрывали подписи столбцов («20» у населения Анголы)
+  const slideDot = chart.legend?.slide ? 1.35 : 0;
+  // пункты боковой легенды слайда делят рамку по высоте, как у PowerPoint
+  const slideSide = Boolean(chart.legend?.slide)
+    && (chart.legend?.pos === 'r' || chart.legend?.pos === 'l');
   const isStacked = chart.grouping === 'stacked' || chart.grouping === 'percentStacked';
   const horizontal = chart.barDir === 'bar';
   const lineLegendBox = chart.kind === 'line' ? chart.legend?.box : null;
@@ -484,22 +497,29 @@ const SheetChart = ({
     ).fontSize
     : null;
 
+  // Столбцы с линией (население с медианным возрастом): значки легенды у
+  // PowerPoint — широкие полоски, у линии — отрезок; подписи от этого
+  // переносятся раньше. На слайде веб рисует так же.
+  const wideKeys = slideSide && (chart.series || []).some((series) => series.kind === 'line');
   const columnLegendOverlay = columnLegendBox && (
     <div
-      className="sheet-chart__pie-legend-overlay"
+      className={`sheet-chart__pie-legend-overlay${slideSide
+        ? ' sheet-chart__pie-legend-overlay_ppt sheet-chart__pie-legend-overlay_wrap' : ''}`}
       style={{
         left: columnLegendBox.left,
         top: columnLegendBox.top,
         width: columnLegendBox.width,
         height: columnLegendBox.height,
-        fontSize: columnLegendFont,
+        fontSize: clampLegend(columnLegendFont),
         color: legendFont?.color || '#595959',
       }}
     >
       {legendPayload(chart, isStacked).map((entry) => (
         <span
           key={entry.id || entry.value}
-          className="sheet-chart__pie-legend-item sheet-chart__pie-legend-item_wrap"
+          className={`sheet-chart__pie-legend-item sheet-chart__pie-legend-item_wrap${
+            wideKeys ? ' sheet-chart__pie-legend-item_wide' : ''}${
+            wideKeys && entry.kind === 'line' ? ' sheet-chart__pie-legend-item_line' : ''}`}
         >
           <i style={{ background: entry.color }} />
           <span>{entry.value}</span>
@@ -528,7 +548,7 @@ const SheetChart = ({
       )}
       payload={legendPayload(chart, isStacked)}
       wrapperStyle={{
-        fontSize: legendFont?.sz || 8,
+        fontSize: clampLegend(legendFont?.sz || 8),
         fontFamily: 'Arial',
         lineHeight: 1.35,
       }}
@@ -542,14 +562,15 @@ const SheetChart = ({
     <div
       ref={legendRef}
       className={pptLegend
-        ? `sheet-chart__bar-legend-overlay sheet-chart__bar-legend-overlay_ppt sheet-chart__bar-legend-overlay_${pptLegend.mode}`
+        ? `sheet-chart__bar-legend-overlay sheet-chart__bar-legend-overlay_ppt sheet-chart__bar-legend-overlay_${pptLegend.mode}${
+          slideSide ? ' sheet-chart__bar-legend-overlay_side' : ''}`
         : 'sheet-chart__bar-legend-overlay'}
       style={{
         left: barLegendBox.x * width,
         top: barLegendBox.y * height,
         width: barLegendBox.w * width,
         height: barLegendBox.h * height,
-        fontSize: pptLegend ? (legendFont?.sz || 8) : barLegend.fontSize,
+        fontSize: clampLegend(pptLegend ? (legendFont?.sz || 8) : barLegend.fontSize),
         color: legendFont?.color || '#595959',
         // в строку пункты идут по своей ширине, колонками — поровну
         '--legend-basis': pptLegend
@@ -577,7 +598,7 @@ const SheetChart = ({
         top: pieLegendBox.y * height,
         width: pieLegendBox.w * width,
         height: pieLegendBox.h * height,
-        fontSize: pieLegendFont,
+        fontSize: clampLegend(pieLegendFont),
         color: legendFont?.color || '#595959',
         ...(pieGrid ? {
           gridTemplateColumns: `repeat(${pieGrid.columns}, 1fr)`,
@@ -615,6 +636,8 @@ const SheetChart = ({
         font={legendFont}
         row={lineLegendBox.w > 0.5}
         box={{ w: lineLegendBox.w * width, h: lineLegendBox.h * height }}
+        spread={Boolean(chart.legend?.slide)}
+        clamp={clampLegend}
       />
     </div>
   );
@@ -1325,7 +1348,7 @@ const SheetChart = ({
               name={series.name}
               stroke={seriesColor(series, index)}
               strokeWidth={1.5}
-              dot={{ r: 2, strokeWidth: 0, fill: seriesColor(series, index) }}
+              dot={{ r: slideDot || 2, strokeWidth: 0, fill: seriesColor(series, index) }}
               isAnimationActive={false}
               connectNulls
             >
@@ -1510,7 +1533,7 @@ const SheetChart = ({
           name={series.name}
           stroke={seriesColor(series, index)}
           strokeWidth={2}
-          dot={{ r: 3, strokeWidth: 0, fill: seriesColor(series, index) }}
+          dot={{ r: slideDot || 3, strokeWidth: 0, fill: seriesColor(series, index) }}
           isAnimationActive={false}
           connectNulls
         />

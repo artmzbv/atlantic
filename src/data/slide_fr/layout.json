@@ -32,6 +32,21 @@
    "bg": "#FFFFFF",
    "elements": [
     {
+     "id": "p1-Прямоугольник 496",
+     "name": "Прямоугольник 496",
+     "nameIndex": 1,
+     "box": [
+      436.79,
+      504.49,
+      566.72,
+      154.73
+     ],
+     "fill": "#F2F2F2",
+     "kind": "shape",
+     "geom": "rect",
+     "structural": true
+    },
+    {
      "id": "p1-Прямая соединительная линия 16",
      "name": "Прямая соединительная линия 16",
      "nameIndex": 1,
@@ -782,335 +797,6 @@
       "wrap": true
      },
      "structural": true
-    },
-    {
-     "id": "p1-TextBox 3647",
-     "name": "TextBox 3647",
-     "nameIndex": 1,
-     "box": [
-      730.83,
-      645.35,
-      212.9,
-      14.36
-     ],
-     "kind": "text",
-     "geom": "rect",
-     "text": {
-      "paragraphs": [
-       {
-        "align": "left",
-        "runs": [
-         {
-          "t": "Source : Ember, 2024",
-          "sz": 6.67,
-          "b": false,
-          "i": true,
-          "u": false,
-          "color": "#000000",
-          "font": "Arial",
-          "spc": null
-         },
-         {
-          "t": "",
-          "sz": 6.67,
-          "b": false,
-          "i": true,
-          "u": false,
-          "color": "#000000",
-          "font": "Arial",
-          "spc": null
-         },
-         {
-          "t": "",
-          "sz": 6.67,
-          "b": false,
-          "i": true,
-          "u": false,
-          "color": "#000000",
-          "font": "Arial",
-          "spc": null
-         },
-         {
-          "t": "",
-          "sz": 6.67,
-          "b": false,
-          "i": true,
-          "u": false,
-          "color": "#000000",
-          "font": "Arial",
-          "spc": null
-         },
-         {
-          "t": "",
-          "sz": 6.67,
-          "b": false,
-          "i": true,
-          "u": false,
-          "color": "#000000",
-          "font": "Arial",
-          "spc": null
-         }
-        ],
-        "lineSpacing": null,
-        "spaceBefore": 0,
-        "spaceAfter": 0,
-        "bullet": null,
-        "marginLeft": 0
-       }
-      ],
-      "anchor": "flex-start",
-      "pad": [
-       6.2,
-       3.1,
-       6.2,
-       3.1
-      ],
-      "wrap": true
-     },
-     "structural": true
-    },
-    {
-     "id": "p1-generation_title",
-     "name": "generation_title",
-     "nameIndex": 1,
-     "box": [
-      733.39,
-      508.26,
-      239.96,
-      15.97
-     ],
-     "kind": "text",
-     "geom": "rect",
-     "text": {
-      "paragraphs": [
-       {
-        "align": "left",
-        "runs": [
-         {
-          "t": "Principales sources d'énergie – gaz et hydroélectricité",
-          "sz": 8.0,
-          "b": true,
-          "i": false,
-          "u": false,
-          "color": "#000000",
-          "font": "Arial",
-          "spc": null
-         }
-        ],
-        "lineSpacing": null,
-        "spaceBefore": 0,
-        "spaceAfter": 0,
-        "bullet": null,
-        "marginLeft": 0
-       }
-      ],
-      "anchor": "flex-start",
-      "pad": [
-       6.2,
-       3.1,
-       6.2,
-       3.1
-      ],
-      "wrap": true
-     }
-    },
-    {
-     "id": "p1-generation_chart",
-     "name": "generation_chart",
-     "nameIndex": 1,
-     "box": [
-      730.8,
-      522.58,
-      257.29,
-      131.19
-     ],
-     "kind": "chart",
-     "chart": {
-      "kind": "bar",
-      "plot": {
-       "x": 0.04042427740124883,
-       "y": 0.4495290495714471,
-       "w": 0.922988151318106,
-       "h": 0.3432614340982563
-      },
-      "barDir": "bar",
-      "grouping": "stacked",
-      "holeSize": null,
-      "gapWidth": 4,
-      "overlap": 100,
-      "categories": [
-       "Tanzanie"
-      ],
-      "categoriesOuter": null,
-      "series": [
-       {
-        "name": "Gaz",
-        "format": "0%",
-        "values": [
-         0.62783
-        ],
-        "color": "#0C1D2A",
-        "points": {},
-        "labels": {
-         "showVal": true,
-         "showCat": false,
-         "showPercent": false,
-         "showSer": false,
-         "position": "ctr",
-         "numFmt": "0%",
-         "font": {
-          "sz": 8.0,
-          "b": false,
-          "color": "#FFFFFF"
-         },
-         "points": {}
-        },
-        "kind": "bar"
-       },
-       {
-        "name": "Produits pétroliers et autres combustibles fossiles",
-        "format": "0%",
-        "values": [
-         0.04299
-        ],
-        "color": "#112C3F",
-        "points": {},
-        "labels": {
-         "showVal": true,
-         "showCat": false,
-         "showPercent": false,
-         "showSer": false,
-         "position": "ctr",
-         "numFmt": "0%",
-         "font": {
-          "sz": 8.0,
-          "b": false,
-          "color": "#FFFFFF"
-         },
-         "points": {}
-        },
-        "kind": "bar"
-       },
-       {
-        "name": "Bioénergie",
-        "format": "0%",
-        "values": [
-         0.00792
-        ],
-        "color": "#4190CB",
-        "points": {},
-        "labels": {
-         "showVal": false,
-         "showCat": false,
-         "showPercent": false,
-         "showSer": false,
-         "position": null,
-         "numFmt": null,
-         "font": null,
-         "points": {}
-        },
-        "kind": "bar"
-       },
-       {
-        "name": "Énergie solaire",
-        "format": "0%",
-        "values": [
-         0.00452
-        ],
-        "color": "#80B5DC",
-        "points": {},
-        "labels": {
-         "showVal": false,
-         "showCat": false,
-         "showPercent": false,
-         "showSer": false,
-         "position": null,
-         "numFmt": null,
-         "font": null,
-         "points": {}
-        },
-        "kind": "bar"
-       },
-       {
-        "name": "Hydroélectricité",
-        "format": "0%",
-        "values": [
-         0.31674
-        ],
-        "color": "#C0DAEE",
-        "points": {},
-        "labels": {
-         "showVal": true,
-         "showCat": false,
-         "showPercent": false,
-         "showSer": false,
-         "position": "ctr",
-         "numFmt": "0%",
-         "font": {
-          "sz": 8.0,
-          "b": false,
-          "color": "#000000"
-         },
-         "points": {}
-        },
-        "kind": "bar"
-       }
-      ],
-      "legend": {
-       "pos": "r",
-       "font": {
-        "sz": 6.67,
-        "b": false,
-        "color": "#000000"
-       },
-       "box": {
-        "x": 0.0,
-        "y": 0.037734203258779346,
-        "w": 0.6631592520217585,
-        "h": 0.3578111922306564
-       }
-      },
-      "shapes": null,
-      "labels": {
-       "showVal": true,
-       "showCat": false,
-       "showPercent": false,
-       "showSer": false,
-       "position": "ctr",
-       "numFmt": null,
-       "font": null,
-       "points": {}
-      },
-      "axis": {
-       "valVisible": true,
-       "valGrid": false,
-       "valFormat": "0%",
-       "valFont": {
-        "sz": 6.67,
-        "b": false,
-        "color": "#000000"
-       },
-       "valMin": 0.0,
-       "valMax": 1.0,
-       "valUnit": 0.2,
-       "valLine": {
-        "color": "#000000",
-        "w": 0.48,
-        "dash": null
-       },
-       "valTick": "out",
-       "catVisible": false,
-       "catFont": null,
-       "catLine": null,
-       "catTick": "none"
-      },
-      "axis2": null,
-      "font": {
-       "sz": null,
-       "b": false,
-       "color": null
-      }
-     }
     },
     {
      "id": "p1-top_com_chart",
@@ -2114,24 +1800,342 @@
      }
     },
     {
-     "id": "p1-Прямоугольник 496",
-     "name": "Прямоугольник 496",
+     "id": "p1-TextBox 3647",
+     "name": "TextBox 3647",
      "nameIndex": 1,
+     "outerGroup": "Group 37",
      "box": [
-      438.36,
-      505.42,
-      254.68,
-      154.73
+      730.83,
+      645.35,
+      212.9,
+      14.36
      ],
-     "fill": "#F2F2F2",
-     "kind": "shape",
+     "kind": "text",
      "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Source : Ember, 2024",
+          "sz": 6.67,
+          "b": false,
+          "i": true,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "",
+          "sz": 6.67,
+          "b": false,
+          "i": true,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "",
+          "sz": 6.67,
+          "b": false,
+          "i": true,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "",
+          "sz": 6.67,
+          "b": false,
+          "i": true,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "",
+          "sz": 6.67,
+          "b": false,
+          "i": true,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       6.2,
+       3.1,
+       6.2,
+       3.1
+      ],
+      "wrap": true
+     },
      "structural": true
+    },
+    {
+     "id": "p1-generation_title",
+     "name": "generation_title",
+     "nameIndex": 1,
+     "outerGroup": "Group 37",
+     "box": [
+      733.39,
+      508.26,
+      239.96,
+      15.97
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Principales sources d'énergie – gaz et hydroélectricité",
+          "sz": 8.0,
+          "b": true,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       6.2,
+       3.1,
+       6.2,
+       3.1
+      ],
+      "wrap": true
+     }
+    },
+    {
+     "id": "p1-generation_chart",
+     "name": "generation_chart",
+     "nameIndex": 1,
+     "outerGroup": "Group 37",
+     "box": [
+      730.8,
+      522.58,
+      257.29,
+      131.19
+     ],
+     "kind": "chart",
+     "chart": {
+      "kind": "bar",
+      "plot": {
+       "x": 0.04042427740124883,
+       "y": 0.4495290495714471,
+       "w": 0.922988151318106,
+       "h": 0.3432614340982563
+      },
+      "barDir": "bar",
+      "grouping": "stacked",
+      "holeSize": null,
+      "gapWidth": 4,
+      "overlap": 100,
+      "categories": [
+       "Tanzanie"
+      ],
+      "categoriesOuter": null,
+      "series": [
+       {
+        "name": "Gaz",
+        "format": "0%",
+        "values": [
+         0.62783
+        ],
+        "color": "#0C1D2A",
+        "points": {},
+        "labels": {
+         "showVal": true,
+         "showCat": false,
+         "showPercent": false,
+         "showSer": false,
+         "position": "ctr",
+         "numFmt": "0%",
+         "font": {
+          "sz": 8.0,
+          "b": false,
+          "color": "#FFFFFF"
+         },
+         "points": {}
+        },
+        "kind": "bar"
+       },
+       {
+        "name": "Produits pétroliers et autres combustibles fossiles",
+        "format": "0%",
+        "values": [
+         0.04299
+        ],
+        "color": "#112C3F",
+        "points": {},
+        "labels": {
+         "showVal": true,
+         "showCat": false,
+         "showPercent": false,
+         "showSer": false,
+         "position": "ctr",
+         "numFmt": "0%",
+         "font": {
+          "sz": 8.0,
+          "b": false,
+          "color": "#FFFFFF"
+         },
+         "points": {}
+        },
+        "kind": "bar"
+       },
+       {
+        "name": "Bioénergie",
+        "format": "0%",
+        "values": [
+         0.00792
+        ],
+        "color": "#4190CB",
+        "points": {},
+        "labels": {
+         "showVal": false,
+         "showCat": false,
+         "showPercent": false,
+         "showSer": false,
+         "position": null,
+         "numFmt": null,
+         "font": null,
+         "points": {}
+        },
+        "kind": "bar"
+       },
+       {
+        "name": "Énergie solaire",
+        "format": "0%",
+        "values": [
+         0.00452
+        ],
+        "color": "#80B5DC",
+        "points": {},
+        "labels": {
+         "showVal": false,
+         "showCat": false,
+         "showPercent": false,
+         "showSer": false,
+         "position": null,
+         "numFmt": null,
+         "font": null,
+         "points": {}
+        },
+        "kind": "bar"
+       },
+       {
+        "name": "Hydroélectricité",
+        "format": "0%",
+        "values": [
+         0.31674
+        ],
+        "color": "#C0DAEE",
+        "points": {},
+        "labels": {
+         "showVal": true,
+         "showCat": false,
+         "showPercent": false,
+         "showSer": false,
+         "position": "ctr",
+         "numFmt": "0%",
+         "font": {
+          "sz": 8.0,
+          "b": false,
+          "color": "#000000"
+         },
+         "points": {}
+        },
+        "kind": "bar"
+       }
+      ],
+      "legend": {
+       "pos": "r",
+       "font": {
+        "sz": 6.67,
+        "b": false,
+        "color": "#000000"
+       },
+       "box": {
+        "x": 0.0,
+        "y": 0.037734203258779346,
+        "w": 0.6631592520217585,
+        "h": 0.3578111922306564
+       }
+      },
+      "shapes": null,
+      "labels": {
+       "showVal": true,
+       "showCat": false,
+       "showPercent": false,
+       "showSer": false,
+       "position": "ctr",
+       "numFmt": null,
+       "font": null,
+       "points": {}
+      },
+      "axis": {
+       "valVisible": true,
+       "valGrid": false,
+       "valFormat": "0%",
+       "valFont": {
+        "sz": 6.67,
+        "b": false,
+        "color": "#000000"
+       },
+       "valMin": 0.0,
+       "valMax": 1.0,
+       "valUnit": 0.2,
+       "valLine": {
+        "color": "#000000",
+        "w": 0.48,
+        "dash": null
+       },
+       "valTick": "out",
+       "catVisible": false,
+       "catFont": null,
+       "catLine": null,
+       "catTick": "none"
+      },
+      "axis2": null,
+      "font": {
+       "sz": null,
+       "b": false,
+       "color": null
+      }
+     }
     },
     {
      "id": "p1-energy_title",
      "name": "energy_title",
      "nameIndex": 1,
+     "outerGroup": "Group 37",
      "box": [
       432.41,
       484.6,
@@ -2182,7 +2186,7 @@
       "metrics_10"
      ],
      "group": "metrics_10",
-     "outerGroup": "metrics_10",
+     "outerGroup": "Group 37",
      "box": [
       541.5,
       603.24,
@@ -2232,7 +2236,7 @@
       "metrics_10"
      ],
      "group": "metrics_10",
-     "outerGroup": "metrics_10",
+     "outerGroup": "Group 37",
      "box": [
       442.07,
       603.24,
@@ -2293,7 +2297,7 @@
       "metrics_10"
      ],
      "group": "metrics_10",
-     "outerGroup": "metrics_10",
+     "outerGroup": "Group 37",
      "box": [
       574.19,
       603.24,
@@ -2353,7 +2357,7 @@
       "metrics_10"
      ],
      "group": "metrics_10",
-     "outerGroup": "metrics_10",
+     "outerGroup": "Group 37",
      "box": [
       541.5,
       620.02,
@@ -2413,7 +2417,7 @@
       "metrics_11"
      ],
      "group": "metrics_11",
-     "outerGroup": "metrics_11",
+     "outerGroup": "Group 37",
      "box": [
       541.5,
       515.76,
@@ -2463,7 +2467,7 @@
       "metrics_11"
      ],
      "group": "metrics_11",
-     "outerGroup": "metrics_11",
+     "outerGroup": "Group 37",
      "box": [
       442.07,
       515.76,
@@ -2514,7 +2518,7 @@
       "metrics_11"
      ],
      "group": "metrics_11",
-     "outerGroup": "metrics_11",
+     "outerGroup": "Group 37",
      "box": [
       541.5,
       534.38,
@@ -2594,7 +2598,7 @@
       "metrics_11"
      ],
      "group": "metrics_11",
-     "outerGroup": "metrics_11",
+     "outerGroup": "Group 37",
      "box": [
       574.19,
       515.76,
@@ -2644,7 +2648,7 @@
       "metrics_12"
      ],
      "group": "metrics_12",
-     "outerGroup": "metrics_12",
+     "outerGroup": "Group 37",
      "box": [
       541.5,
       559.91,
@@ -2694,7 +2698,7 @@
       "metrics_12"
      ],
      "group": "metrics_12",
-     "outerGroup": "metrics_12",
+     "outerGroup": "Group 37",
      "box": [
       442.07,
       559.91,
@@ -2745,7 +2749,7 @@
       "metrics_12"
      ],
      "group": "metrics_12",
-     "outerGroup": "metrics_12",
+     "outerGroup": "Group 37",
      "box": [
       574.19,
       559.91,
@@ -2796,7 +2800,7 @@
       "metrics_12"
      ],
      "group": "metrics_12",
-     "outerGroup": "metrics_12",
+     "outerGroup": "Group 37",
      "box": [
       541.5,
       577.71,
@@ -2852,6 +2856,7 @@
      "id": "p1-Прямая соединительная линия 516",
      "name": "Прямая соединительная линия 516",
      "nameIndex": 1,
+     "outerGroup": "Group 37",
      "box": [
       446.78,
       597.04,
@@ -2872,6 +2877,7 @@
      "id": "p1-Прямая соединительная линия 517",
      "name": "Прямая соединительная линия 517",
      "nameIndex": 1,
+     "outerGroup": "Group 37",
      "box": [
       446.78,
       551.76,
@@ -2892,6 +2898,7 @@
      "id": "p1-pop_source",
      "name": "pop_source",
      "nameIndex": 1,
+     "outerGroup": "Group 37",
      "box": [
       439.82,
       643.01,
@@ -3576,9 +3583,9 @@
      "group": "pop",
      "outerGroup": "pop",
      "box": [
-      1338.19,
-      495.95,
-      130.61,
+      1294.31,
+      491.54,
+      179.61,
       20.82
      ],
      "kind": "text",
@@ -3627,9 +3634,9 @@
      "group": "pop",
      "outerGroup": "pop",
      "box": [
-      1338.19,
-      654.37,
-      245.56,
+      1294.31,
+      649.96,
+      337.7,
       14.36
      ],
      "kind": "text",
@@ -3738,9 +3745,9 @@
      "group": "pop",
      "outerGroup": "pop",
      "box": [
-      1338.86,
-      539.72,
-      247.37,
+      1295.22,
+      535.31,
+      340.19,
       111.08
      ],
      "kind": "chart",
@@ -3879,8 +3886,8 @@
         "color": "#000000"
        },
        "box": {
-        "x": 0.6148093681520687,
-        "y": 0.033135995867132485,
+        "x": 0.5756150326746958,
+        "y": 0.03313580386930921,
         "w": 0.3605350456346751,
         "h": 0.8175885469379021
        }
@@ -3964,9 +3971,9 @@
      "group": "pop",
      "outerGroup": "pop",
      "box": [
-      1346.58,
-      536.6,
-      37.41,
+      1305.85,
+      532.19,
+      51.45,
       11.53
      ],
      "kind": "text",
@@ -4015,9 +4022,9 @@
      "group": "pop",
      "outerGroup": "pop",
      "box": [
-      1457.16,
-      536.6,
-      23.27,
+      1457.92,
+      532.19,
+      32.0,
       11.53
      ],
      "kind": "text",
@@ -4066,9 +4073,9 @@
      "group": "pop",
      "outerGroup": "pop",
      "box": [
-      1338.19,
-      519.61,
-      164.89,
+      1294.31,
+      515.21,
+      226.76,
       15.97
      ],
      "kind": "text",
@@ -9725,9 +9732,9 @@
      "structural": true
     },
     {
-     "id": "p1-pop_source#4",
-     "name": "pop_source",
-     "nameIndex": 4,
+     "id": "p1-health_source",
+     "name": "health_source",
+     "nameIndex": 1,
      "groupPath": [
       "health"
      ],
@@ -9747,7 +9754,7 @@
         "align": "left",
         "runs": [
          {
-          "t": "Source : Banque mondiale, UNICEF, OMS",
+          "t": "Source : Banque mondiale, UNICEF, OMS, BAD",
           "sz": 6.67,
           "b": false,
           "i": true,
@@ -12196,8 +12203,8 @@
      "group": "top_com_chart_half",
      "outerGroup": "top_com_chart_half",
      "box": [
-      1303.97,
-      926.58,
+      1341.2,
+      932.01,
       364.05,
       125.01
      ],
@@ -12326,8 +12333,8 @@
      "group": "top_com_list",
      "outerGroup": "top_com_chart_half",
      "box": [
-      1630.73,
-      933.73,
+      1667.96,
+      939.16,
       26.1,
       11.03
      ],
@@ -12378,8 +12385,8 @@
      "group": "top_com_list",
      "outerGroup": "top_com_chart_half",
      "box": [
-      1624.73,
-      942.98,
+      1661.96,
+      948.41,
       32.1,
       12.88
      ],
@@ -12430,8 +12437,8 @@
      "group": "top_com_list",
      "outerGroup": "top_com_chart_half",
      "box": [
-      1630.73,
-      954.17,
+      1667.96,
+      959.6,
       26.1,
       10.86
      ],
@@ -12482,8 +12489,8 @@
      "group": "top_com_list",
      "outerGroup": "top_com_chart_half",
      "box": [
-      1630.73,
-      964.26,
+      1667.96,
+      969.69,
       26.1,
       11.03
      ],
@@ -12534,8 +12541,8 @@
      "group": "top_com_list",
      "outerGroup": "top_com_chart_half",
      "box": [
-      1630.73,
-      974.44,
+      1667.96,
+      979.87,
       26.1,
       11.03
      ],
@@ -12586,8 +12593,8 @@
      "group": "top_com_list",
      "outerGroup": "top_com_chart_half",
      "box": [
-      1630.73,
-      984.7,
+      1667.96,
+      990.13,
       26.1,
       10.86
      ],
@@ -12638,8 +12645,8 @@
      "group": "top_com_list",
      "outerGroup": "top_com_chart_half",
      "box": [
-      1630.73,
-      994.79,
+      1667.96,
+      1000.22,
       26.1,
       11.03
      ],
@@ -12690,8 +12697,8 @@
      "group": "top_com_list",
      "outerGroup": "top_com_chart_half",
      "box": [
-      1630.73,
-      1004.97,
+      1667.96,
+      1010.4,
       26.1,
       11.03
      ],
@@ -12742,8 +12749,8 @@
      "group": "top_com_list",
      "outerGroup": "top_com_chart_half",
      "box": [
-      1630.73,
-      1015.14,
+      1667.96,
+      1020.57,
       26.1,
       11.03
      ],
@@ -12794,8 +12801,8 @@
      "group": "top_com_list",
      "outerGroup": "top_com_chart_half",
      "box": [
-      1630.73,
-      1025.4,
+      1667.96,
+      1030.83,
       26.1,
       10.86
      ],
@@ -12845,8 +12852,8 @@
      "group": "top_com_chart_half",
      "outerGroup": "top_com_chart_half",
      "box": [
-      1618.02,
-      900.52,
+      1655.25,
+      905.95,
       37.7,
       24.38
      ],
@@ -12878,7 +12885,7 @@
         "align": "right",
         "runs": [
          {
-          "t": "monde",
+          "t": "mondial",
           "sz": 7.16,
           "b": false,
           "i": false,
@@ -12916,8 +12923,8 @@
      "group": "top_com_chart_half",
      "outerGroup": "top_com_chart_half",
      "box": [
-      1304.99,
-      910.23,
+      1342.22,
+      915.66,
       140.5,
       14.81
      ],
@@ -12967,8 +12974,8 @@
      "group": "top_com_chart_half",
      "outerGroup": "top_com_chart_half",
      "box": [
-      1304.99,
-      888.82,
+      1342.22,
+      891.28,
       143.27,
       20.82
      ],
@@ -13018,8 +13025,8 @@
      "group": "top_com_chart_half",
      "outerGroup": "top_com_chart_half",
      "box": [
-      1304.99,
-      1046.23,
+      1342.22,
+      1051.66,
       99.33,
       14.73
      ],

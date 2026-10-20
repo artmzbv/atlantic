@@ -6668,6 +6668,33 @@ def _run_text(run):
     return run.get('t', '') if isinstance(run, dict) else str(run)
 
 
+# Числа в английском тексте: десятичная запятая — точка, когда за ней одна
+# или две цифры («0,6», «2,5%»; «1,300» — разряды, их не трогаем), и без
+# пробела перед % («84 %»). Решение автора, 2026-10-21.
+EN_DECIMAL = re.compile(r'(?<=\d),(?=\d{1,2}(?!\d))')
+EN_PERCENT = re.compile(r'(?<=\d)[  ]%')
+
+
+def _en_number_text(text):
+    return EN_PERCENT.sub('%', EN_DECIMAL.sub('.', text))
+
+
+def _en_number_run(run):
+    if isinstance(run, dict):
+        new = _en_number_text(run.get('t', ''))
+        return run if new == run.get('t', '') else {**run, 't': new}
+    new = _en_number_text(str(run))
+    return run if new == str(run) else new
+
+
+def _en_numbers_paragraph(paragraph):
+    runs = _runs_of(paragraph)
+    local = [_en_number_run(run) for run in runs]
+    if all(a is b for a, b in zip(local, runs)):
+        return paragraph
+    return _with_runs(paragraph, local)
+
+
 def _runs_of(paragraph):
     return (paragraph.get('runs') or []) if isinstance(paragraph, dict) else paragraph
 
@@ -6930,7 +6957,11 @@ def translate_countries(wanted=None):
                     if not CYRILLIC.search(plain) \
                             or (index < len(template) and plain == template[index]
                                 and not _is_value(plain)):
-                        result.append(paragraph)
+                        # числа из таблицы в английском — с десятичной точкой
+                        # и без пробела перед % («0,6» → «0.6», «84 %» → «84%»)
+                        local = _en_numbers_paragraph(paragraph) if lang == 'en' else paragraph
+                        result.append(local)
+                        changed = changed or local is not paragraph
                         continue
                     key = _paragraph_key(runs)
                     value = lookup(key, lang, 'text', f'{code} {ident}')
@@ -6939,6 +6970,8 @@ def translate_countries(wanted=None):
                         checks.setdefault((lang, key), {
                             'lang': lang, 'where': f'{code} {ident}', 'ru': key,
                             'translation': value, 'problem': 'метки не совпадают с русскими'})
+                    if local is not None and lang == 'en':
+                        local = [_en_number_run(run) for run in local]
                     result.append(_with_runs(paragraph, local) if local is not None else paragraph)
                     changed = changed or local is not None
                 if changed:

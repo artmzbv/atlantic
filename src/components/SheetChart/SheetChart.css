@@ -241,3 +241,29 @@
 .sheet-chart__pie-legend-item_wrap i {
   margin-top: 0.2em;
 }
+
+/* Боковая легенда слайда — как у PowerPoint: пункты (строки сетки) делят
+   рамку по высоте поровну, каждый по середине своей доли (замер шаблона:
+   у генерации пять пунктов в 47 px — центры через 9,4 px от 4,7). */
+.sheet-chart__bar-legend-overlay_side {
+  align-content: space-around;
+}
+
+.sheet-chart__line-legend_spread {
+  justify-content: space-around;
+  gap: 0;
+  line-height: 1.15;
+}
+
+/* Значки легенды столбцов с линией на слайде — как у PowerPoint: широкая
+   полоска (у линии — отрезок 1,5 px), около 3 кеглей длиной. */
+.sheet-chart__pie-legend-item_wide i {
+  width: 3em;
+  height: 0.45em;
+  margin-top: 0.35em;
+}
+
+.sheet-chart__pie-legend-item_line i {
+  height: 1.5px;
+  margin-top: 0.55em;
+}

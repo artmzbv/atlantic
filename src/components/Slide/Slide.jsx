@@ -6,10 +6,11 @@ import { applyContent } from '../../utils/content';
 import { alignColumnTotals, alignTradeTotals } from '../Sheet/Sheet';
 import {
   slideContent, slideSheet, slideSize, directionLayout, slideChart, missingBlocks, DIRECTION_IDS,
+  legendFloor, legendNames,
 } from '../../utils/slideContent';
 import {
   MAP_FRAME, ROWS, allSlideMembers, leftPlaces, leftRow, missingCharts, placeView, rowHeader,
-  rowPlaces,
+  rowPlaces, withLegendFloor,
 } from '../../utils/slideRows';
 import { slideText as t } from '../../utils/slideLang';
 import './Slide.css';
@@ -150,7 +151,7 @@ const Slide = ({
         place,
         view: place.key
           ? placeView({
-            place, row, slideElements: elements, country, sheetCache, missing,
+            place, row, slideElements: elements, country, sheetCache, missing, context: { rows, left },
           })
           : null,
       })),
@@ -170,6 +171,18 @@ const Slide = ({
         : null,
     }));
   }, [left, rows, elements, country, missing]);
+
+  // порог кегля легенд — по легендам всех диаграмм на слайде (legendFloor):
+  // у Буркина-Фасо и Экв. Гвинеи с названием страны в легенде — 4 pt всем
+  const floor = useMemo(() => {
+    const views = [
+      ...rowViews.flatMap((item) => item.places.map((spot) => spot.view)),
+      ...leftViews.map((spot) => spot.view),
+    ].filter(Boolean);
+    const names = views.flatMap((view) => view.elements)
+      .flatMap((element) => legendNames(element.chart));
+    return legendFloor(country && country.code, names);
+  }, [rowViews, leftViews, country]);
 
   // зоны клика направлений — по фактическим рамкам и месту под следующее
   const directionSlots = useMemo(() => {
@@ -239,13 +252,13 @@ const Slide = ({
             <React.Fragment key={`row-${row.index}`}>
               {header && <SheetElement element={header} />}
               {places.map(({ place, view }) => (view
-                ? <Placed key={`place-${row.index}-${place.part}`} view={view} />
+                ? <Placed key={`place-${row.index}-${place.part}`} view={withLegendFloor(view, floor)} />
                 : null))}
             </React.Fragment>
           ))}
 
           {leftViews.map(({ place, view }) => (view
-            ? <Placed key={`left-${place.left}`} view={view} />
+            ? <Placed key={`left-${place.left}`} view={withLegendFloor(view, floor)} />
             : null))}
 
           {/* зона левой колонки: наведение на карту (или места вместо неё)

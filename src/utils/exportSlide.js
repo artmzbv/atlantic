@@ -21,7 +21,7 @@ import {
   NS, MIME, EMU_PER_PX, parse, serialize,
 } from './exportPptx';
 import {
-  DIRECTION_IDS, slideContent, slideSheet, missingBlocks,
+  DIRECTION_IDS, legendFloor, sideLegendWidth, slideContent, slideSheet, missingBlocks,
 } from './slideContent';
 import {
   ROWS, RUBRIC_IDS, allSlideMembers, leftPlaces, leftRow, missingCharts, placeLayout, resolveSlide,
@@ -563,10 +563,11 @@ const applyMoves = (root, moves) => {
 
 // Рубрика дашборда — заголовком блока шаблона (как в вебе, slideRows.js):
 // жирный чёрный, кегль до масштаба блока (scaleAll ужмёт его до шаблонного).
-const restyleRubrics = (root, scale) => {
+const restyleRubrics = (root, scale, titleIdOfBlock) => {
   const style = titleStyle();
   [root, ...Array.from(root.getElementsByTagName('*'))]
-    .filter((node) => node.localName === 'sp' && RUBRIC_IDS.has(node.getAttribute(ID_MARK)))
+    .filter((node) => node.localName === 'sp' && (RUBRIC_IDS.has(node.getAttribute(ID_MARK))
+      || (titleIdOfBlock && node.getAttribute(ID_MARK) === titleIdOfBlock)))
     .forEach((shape) => {
       // в одну строку: рамка плашки рассчитана на нежирный текст
       Array.from(shape.getElementsByTagNameNS(NS.a, 'bodyPr'))
@@ -611,7 +612,7 @@ const copySheetBlock = async ({
       .filter((node) => node.getAttribute && node.getAttribute('data-drop'))
       .forEach((node) => node.parentNode.removeChild(node));
     applyMoves(copy, layout.moves);
-    restyleRubrics(copy, layout.scale);
+    restyleRubrics(copy, layout.scale, layout.titleId);
     picked.push(copy);
   });
   if (!picked.length) return;
@@ -869,7 +870,7 @@ export const exportSlide = async (country, content) => {
   const placeBlock = (place, row) => {
     if (!place.key) return;
     const layout = placeLayout({
-      place, row, country: source, sheetCache: cache, missing,
+      place, row, country: source, sheetCache: cache, missing, context: { rows, left },
     });
     if (!layout) return;
     if (layout.source === 'sheet') {
@@ -1067,7 +1068,102 @@ export const exportSlide = async (country, content) => {
   }
 
   await dropOffSlide(zip, slidePath);
+  await floorLegends(zip, slidePath, country && country.code);
   return zip.generateAsync({ type: 'blob', mimeType: MIME, compression: 'DEFLATE' });
+};
+
+// Легенды на слайде — не мельче 5 pt (у Буркина-Фасо и Экв. Гвинеи с
+// названием страны в легенде — все ровно 4 pt): правило веба (legendFloor,
+// slideContent.js). Кегль в диаграмме абсолютный, ужатие блока уже в нём
+// (scaleAll), поэтому порог ставится последним, по готовым диаграммам.
+const LEGEND_UNITS_PER_PX = 75;
+const floorLegends = async (zip, slidePath, code) => {
+  const slideDoc = parse(await zip.file(slidePath).async('string'));
+  const relsFile = zip.file(relsPathOf(slidePath));
+  if (!relsFile) return;
+  const rels = parse(await relsFile.async('string'));
+  const targetOf = new Map(Array.from(rels.getElementsByTagName('Relationship'))
+    .map((rel) => [rel.getAttribute('Id'), rel.getAttribute('Target')]));
+  const paths = [...new Set(Array.from(slideDoc.getElementsByTagNameNS(NS.c, 'chart'))
+    .map((chart) => targetOf.get(chart.getAttributeNS(NS.r, 'id')))
+    .filter(Boolean)
+    .map((target) => resolvePart(dirOf(slidePath), target)))]
+    .filter((path) => zip.file(path));
+  // ширина рамки каждой диаграммы на слайде, px (для боковой легенды)
+  const frameWidth = new Map();
+  Array.from(slideDoc.getElementsByTagNameNS(NS.c, 'chart')).forEach((chart) => {
+    const target = targetOf.get(chart.getAttributeNS(NS.r, 'id'));
+    let frame = chart;
+    while (frame && frame.localName !== 'graphicFrame') frame = frame.parentNode;
+    // a:ext рамки — в p:xfrm (первый a:ext в фигуре — из extLst, без cx)
+    const xfrm = frame && Array.from(frame.childNodes).find((node) => node.localName === 'xfrm');
+    const ext = xfrm && Array.from(xfrm.childNodes).find((node) => node.localName === 'ext');
+    if (target && ext && Number(ext.getAttribute('cx'))) {
+      frameWidth.set(resolvePart(dirOf(slidePath), target), Number(ext.getAttribute('cx')) / EMU_PER_PX);
+    }
+  });
+  const charts = [];
+  for (const path of paths) {
+    // eslint-disable-next-line no-await-in-loop
+    charts.push({ path, doc: parse(await zip.file(path).async('string')) });
+  }
+  const texts = (node) => Array.from(node.getElementsByTagNameNS(NS.c, 'v')).map((v) => v.textContent);
+  // имена рядов и категории всех диаграмм слайда (как legendNames в вебе)
+  const names = charts.flatMap(({ doc }) => Array.from(doc.getElementsByTagNameNS(NS.c, 'ser'))
+    .flatMap((ser) => ['tx', 'cat'].flatMap((tag) => {
+      const node = ser.getElementsByTagNameNS(NS.c, tag)[0];
+      return node ? texts(node) : [];
+    })));
+  const floor = legendFloor(code, names);
+  const units = Math.round(floor.size * LEGEND_UNITS_PER_PX);
+  charts.forEach(({ path, doc }) => {
+    const legend = doc.getElementsByTagNameNS(NS.c, 'legend')[0];
+    if (!legend) return;
+    let changed = false;
+    // боковая легенда — по ширине самого длинного пункта, но не дальше края
+    // диаграммы (так же в вебе, withLegendFloor): пункты столбиком, как в
+    // шаблоне, и без разрыва слов в 5 pt
+    const position = legend.getElementsByTagNameNS(NS.c, 'legendPos')[0];
+    const manual = legend.getElementsByTagNameNS(NS.c, 'manualLayout')[0];
+    const value = (name) => manual && manual.getElementsByTagNameNS(NS.c, name)[0];
+    const frame = frameWidth.get(path);
+    if (frame && position && position.getAttribute('val') === 'r' && value('x') && value('w')
+      && (!value('xMode') || value('xMode').getAttribute('val') === 'edge')) {
+      const x = Number(value('x').getAttribute('val')) || 0;
+      const w = Number(value('w').getAttribute('val')) || 0;
+      const pie = doc.getElementsByTagNameNS(NS.c, 'pieChart')[0]
+        || doc.getElementsByTagNameNS(NS.c, 'doughnutChart')[0];
+      const series = Array.from(doc.getElementsByTagNameNS(NS.c, 'ser'));
+      const own = pie
+        ? texts((series[0] && series[0].getElementsByTagNameNS(NS.c, 'cat')[0]) || doc.createElement('x'))
+        : series.flatMap((ser) => {
+          const tx = ser.getElementsByTagNameNS(NS.c, 'tx')[0];
+          return tx ? texts(tx) : [];
+        });
+      const line = Boolean(doc.getElementsByTagNameNS(NS.c, 'lineChart')[0]);
+      // кегль — итоговый кегль легенды (порог ставится ниже)
+      const sizes = Array.from(legend.getElementsByTagNameNS(NS.a, '*'))
+        .filter((node) => node.localName === 'defRPr' || node.localName === 'rPr')
+        .map((node) => Number(node.getAttribute('sz')) || 0).filter(Boolean);
+      const own_ = sizes.length ? Math.max(...sizes) / LEGEND_UNITS_PER_PX : floor.size;
+      const size = floor.exact ? floor.size : Math.max(own_, floor.size);
+      const fitted = Math.min(1 - x - 0.003, sideLegendWidth(own, size, line) / frame);
+      if (Math.abs(fitted - w) > 1e-4) {
+        value('w').setAttribute('val', fitted.toFixed(6));
+        changed = true;
+      }
+    }
+    const props = Array.from(legend.getElementsByTagNameNS(NS.a, '*'))
+      .filter((node) => node.localName === 'defRPr' || node.localName === 'rPr');
+    props.forEach((node) => {
+      const own = Number(node.getAttribute('sz')) || 0;
+      if (floor.exact ? own !== units : (own && own < units)) {
+        node.setAttribute('sz', String(units));
+        changed = true;
+      }
+    });
+    if (changed) zip.file(path, serialize(doc));
+  });
 };
 
 // Имя файла слайда на текущем языке: «Кения_слайд.pptx», «Кения_slide_EN.pptx».

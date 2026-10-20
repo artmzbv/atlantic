@@ -6,7 +6,7 @@ import DirectionMenu from './DirectionMenu';
 import ChartMenu from './ChartMenu';
 import { missingBlocks } from '../../utils/slideContent';
 import {
-  leftRow, missingCharts, resolveLeft, resolveRows, restorePart, withChoice, withoutPart,
+  leftRow, missingCharts, resolveSlide, restorePart, withChoice, withoutPart,
 } from '../../utils/slideRows';
 import {
   CHOICE_EVENT, MAP_SLOTS, readCharts, readDirections, readMap, writeCharts, writeDirections,
@@ -20,9 +20,10 @@ import { useSheet } from '../../contexts/SheetContext';
 // выпадает список. Темы всех стран — в таблице «Темы стран» в шапке. Ряды идут за первыми тремя
 // направлениями, их графики по умолчанию — из привязки к направлению.
 // Выбор живёт в браузере (slideChoice.js), в адресе — только экран
-// и страна (route.js). Вместо карты в левой колонке можно поставить
-// графики: места по уровням рядов, по половинному графику (slideRows.js,
-// leftPlaces), переключатель — над картой.
+// и страна (route.js). В левой колонке по умолчанию вместо карты — графики
+// под направления рядов (slideRows.js, resolveSlide): места по уровням
+// рядов, по половинному графику; их можно сменить, вернуть по умолчанию
+// или вернуть карту (переключатель над колонкой).
 
 const SlidePicker = () => {
   // slideSource — контент на языке слайда (на английском — с явным
@@ -49,7 +50,8 @@ const SlidePicker = () => {
 
   const [directions, setDirections] = useState([]);
   const [charts, setCharts] = useState({});
-  // места слева (графики вместо карты) как сохранены или null — карта
+  // левая колонка как сохранена: null — по умолчанию, false — карта,
+  // массив — места выбраны вручную (slideChoice.readMap)
   const [mapSlots, setMapSlots] = useState(null);
   const [active, setActive] = useState(null);
   const menuRef = useRef(null);
@@ -87,17 +89,19 @@ const SlidePicker = () => {
     () => new Set([...missingBlocks(source), ...missingCharts(source)]),
     [source]
   );
-  // графики слева главнее рядов: в ряды они не встают (resolveRows, reserved)
-  const left = useMemo(() => resolveLeft(mapSlots, missing), [mapSlots, missing]);
-  const rows = useMemo(
-    () => resolveRows(directions, charts, missing, left || []),
-    [directions, charts, missing, left]
+  // ряды и места слева — одним правилом с выгрузкой (resolveSlide)
+  const resolved = useMemo(
+    () => resolveSlide(directions, charts, mapSlots, missing),
+    [directions, charts, mapSlots, missing]
   );
+  const { rows, left } = resolved;
+  const leftCustom = Array.isArray(mapSlots);
   // места слева — для списка графиков как «ряды»: занятое там не ставится
-  // в ряд и наоборот
+  // в другое место. Подобранные по умолчанию ряды не держат: график,
+  // выбранный в ряд, уйдёт с места слева, и туда подберётся другой.
   const leftRows = useMemo(
-    () => (left || []).map((key, index) => leftRow(index, key)),
-    [left]
+    () => (left || []).map((key, index) => leftRow(index, key, leftCustom)),
+    [left, leftCustom]
   );
 
   const saveDirections = (next) => {
@@ -154,7 +158,7 @@ const SlidePicker = () => {
   const activeRow = active && active.kind === 'chart' ? rows[active.row] : null;
   // место слева — «ряд» из одного половинного графика
   const activeLeft = active && active.kind === 'left' && left
-    ? leftRow(active.slot, left[active.slot]) : null;
+    ? leftRow(active.slot, left[active.slot], leftCustom) : null;
 
   // Последний выбор побеждает: выбранный график снимается с правок
   // направлений, которых сейчас нет на слайде, — вернёшь направление,
@@ -192,9 +196,9 @@ const SlidePicker = () => {
     if (!activeRow) return null;
     const others = { ...charts };
     delete others[activeRow.title];
-    const initial = resolveRows(directions, others, missing, left || [])[activeRow.index].keys;
+    const initial = resolveSlide(directions, others, mapSlots, missing).rows[activeRow.index].keys;
     return restorePart(activeRow, active.part, initial);
-  }, [activeRow, active, charts, directions, missing, left]);
+  }, [activeRow, active, charts, directions, missing, mapSlots]);
 
   const restoreChart = () => {
     focusSlot(active);
@@ -219,21 +223,30 @@ const SlidePicker = () => {
     setActive(null);
   };
 
-  // Места слева: выбор пишется в своё место, остальные — как были
-  // (сохранённые, а не отфильтрованные: график без данных у этой страны
-  // не стирается из выбора)
+  // Места слева: выбор пишется в своё место, остальные — как стоят сейчас
+  // (выбранные вручную — как сохранены, чтобы график без данных у этой
+  // страны не стирался из выбора; подобранные — как подобраны). С этого
+  // момента места страны выбраны вручную.
+  const leftBase = () => Array.from({ length: MAP_SLOTS }, (_, index) => (
+    (leftCustom ? mapSlots : left || [])[index] || null));
   const chooseLeft = (key) => {
     focusSlot(active);
-    const next = Array.from({ length: MAP_SLOTS }, (_, index) => (mapSlots || [])[index] || null);
+    const next = leftBase();
     next[active.slot] = key;
     saveMap(next);
     setActive(null);
   };
   const removeLeft = () => {
     focusSlot(active);
-    const next = Array.from({ length: MAP_SLOTS }, (_, index) => (mapSlots || [])[index] || null);
+    const next = leftBase();
     next[active.slot] = null;
     saveMap(next);
+    setActive(null);
+  };
+  // места слева — снова по умолчанию, под направления
+  const resetLeft = () => {
+    focusSlot(active);
+    saveMap(null);
     setActive(null);
   };
 
@@ -245,7 +258,8 @@ const SlidePicker = () => {
   const toggleMap = () => {
     if (menuRef.current && menuRef.current.isLeaving()) return;
     setActive(null);
-    saveMap(mapSlots ? null : Array.from({ length: MAP_SLOTS }, () => null));
+    // графики → карта; карта → графики по умолчанию
+    saveMap(left ? false : null);
   };
 
   // restore — список закрыли клавиатурой: фокус обратно на блок;
@@ -313,6 +327,7 @@ const SlidePicker = () => {
         onChoose={chooseLeft}
         onRemove={removeLeft}
         restore={null}
+        onReset={resetLeft}
         onClose={closeMenu}
       />
     );
@@ -321,7 +336,7 @@ const SlidePicker = () => {
       <ChartMenu
         key={slotKey(active)}
         ref={menuRef}
-        rows={[...rows, ...leftRows]}
+        rows={leftCustom ? [...rows, ...leftRows] : rows}
         row={activeRow}
         part={active.part}
         missing={missing}

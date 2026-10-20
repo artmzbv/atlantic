@@ -1566,7 +1566,12 @@ def _nice_scale(values, axis):
     # до 20%). Правило то же, что в niceScale (src/utils/sheetChart.js).
     ceiling = axis.get('val_ceiling')
     headroom = axis.get('val_headroom') or 0
-    if pinned_max is None and headroom             and maximum - data_max < step * headroom             and (ceiling is None or maximum + step <= ceiling):
+    # деление здесь не крупнее четверти оси: у оси в одно-два деления
+    # половина деления — это половина графика (Бурунди: 0,057% при оси
+    # до 0,2% вместо 0,1%), правило то же, что в niceScale
+    if (pinned_max is None and headroom
+            and maximum - data_max < min(step, (maximum - minimum) / 4) * headroom
+            and (ceiling is None or maximum + step <= ceiling)):
         maximum += step
 
     return minimum, maximum, step

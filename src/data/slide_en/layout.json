@@ -3567,281 +3567,6 @@
      "structural": true
     },
     {
-     "id": "p1-water_chart",
-     "name": "water_chart",
-     "nameIndex": 1,
-     "groupPath": [
-      "water"
-     ],
-     "group": "water",
-     "outerGroup": "water",
-     "box": [
-      1640.76,
-      367.22,
-      152.38,
-      98.34
-     ],
-     "kind": "chart",
-     "chart": {
-      "kind": "bar",
-      "plot": {
-       "x": 0.08426709929246565,
-       "y": 0.07713137748587405,
-       "w": 0.8852457012939711,
-       "h": 0.7653522171168495
-      },
-      "barDir": "col",
-      "grouping": "clustered",
-      "holeSize": null,
-      "gapWidth": 50,
-      "overlap": -27,
-      "categories": [
-       "Sub-Saharan\nAfrica",
-       "Guinea",
-       "World"
-      ],
-      "categoriesOuter": null,
-      "series": [
-       {
-        "name": "Improved source\n(<30 min round trip)",
-        "format": "0%",
-        "values": [
-         0.675358,
-         0.741925,
-         0.914529
-        ],
-        "color": "#4190CB",
-        "points": {
-         "0": "#4190CB99",
-         "1": "#4190CB",
-         "2": "#4190CB99"
-        },
-        "labels": {
-         "showVal": true,
-         "showCat": false,
-         "showPercent": false,
-         "showSer": false,
-         "position": "outEnd",
-         "numFmt": "0%",
-         "font": {
-          "sz": 6.67,
-          "b": false,
-          "color": "#000000"
-         },
-         "points": {
-          "2": {
-           "dx": 0.004503945385229022,
-           "dy": 0.007201526496797593
-          }
-         }
-        },
-        "kind": "bar"
-       }
-      ],
-      "legend": null,
-      "shapes": null,
-      "labels": {
-       "showVal": false,
-       "showCat": false,
-       "showPercent": false,
-       "showSer": false,
-       "position": null,
-       "numFmt": null,
-       "font": null,
-       "points": {}
-      },
-      "axis": {
-       "valVisible": true,
-       "valGrid": false,
-       "valFormat": "0%",
-       "valFont": {
-        "sz": 6.67,
-        "b": false,
-        "color": "#000000"
-       },
-       "valMin": 0.0,
-       "valMax": 1.0,
-       "valUnit": 0.2,
-       "valLine": {
-        "color": "#000000",
-        "w": 0.4,
-        "dash": null
-       },
-       "valTick": "out",
-       "catVisible": true,
-       "catFont": {
-        "sz": 6.67,
-        "b": false,
-        "color": "#000000"
-       },
-       "catLine": {
-        "color": "#000000",
-        "w": 0.4,
-        "dash": null
-       },
-       "catTick": "none"
-      },
-      "axis2": null,
-      "font": {
-       "sz": 6.67,
-       "b": false,
-       "color": "#000000"
-      }
-     }
-    },
-    {
-     "id": "p1-water_title",
-     "name": "water_title",
-     "nameIndex": 1,
-     "groupPath": [
-      "water"
-     ],
-     "group": "water",
-     "outerGroup": "water",
-     "box": [
-      1634.35,
-      318.4,
-      224.38,
-      15.97
-     ],
-     "kind": "text",
-     "geom": "rect",
-     "text": {
-      "paragraphs": [
-       {
-        "align": "left",
-        "runs": [
-         {
-          "t": "Access to water – medium",
-          "sz": 8.0,
-          "b": true,
-          "i": false,
-          "u": false,
-          "color": "#000000",
-          "font": "Arial",
-          "spc": null
-         }
-        ],
-        "lineSpacing": null,
-        "spaceBefore": 0,
-        "spaceAfter": 0,
-        "bullet": null,
-        "marginLeft": 0
-       }
-      ],
-      "anchor": "flex-start",
-      "pad": [
-       6.2,
-       3.1,
-       6.2,
-       3.1
-      ],
-      "wrap": true
-     },
-     "structural": true
-    },
-    {
-     "id": "p1-water_caption",
-     "name": "water_caption",
-     "nameIndex": 1,
-     "groupPath": [
-      "water"
-     ],
-     "group": "water",
-     "outerGroup": "water",
-     "box": [
-      1636.01,
-      330.27,
-      146.62,
-      28.86
-     ],
-     "kind": "text",
-     "geom": "rect",
-     "text": {
-      "paragraphs": [
-       {
-        "align": "left",
-        "runs": [
-         {
-          "t": "Access to improved water sources (under 30 min round trip), share of population, 2024",
-          "sz": 6.67,
-          "b": false,
-          "i": false,
-          "u": false,
-          "color": "#000000",
-          "font": "Arial",
-          "spc": null
-         }
-        ],
-        "lineSpacing": null,
-        "spaceBefore": 0,
-        "spaceAfter": 0,
-        "bullet": null,
-        "marginLeft": 0
-       }
-      ],
-      "anchor": "flex-start",
-      "pad": [
-       4.6,
-       2.3,
-       4.6,
-       2.3
-      ],
-      "wrap": true
-     }
-    },
-    {
-     "id": "p1-water_comment_brief",
-     "name": "water_comment_brief",
-     "nameIndex": 1,
-     "groupPath": [
-      "water"
-     ],
-     "group": "water",
-     "outerGroup": "water",
-     "box": [
-      1814.67,
-      326.13,
-      83.15,
-      129.19
-     ],
-     "fill": "#CDDEEF",
-     "kind": "shape",
-     "geom": "rect",
-     "text": {
-      "paragraphs": [
-       {
-        "align": "left",
-        "runs": [
-         {
-          "t": "28.4% of households have no handwashing facility and 11.8% of people practice open defecation, raising the risk of water contamination.",
-          "sz": 6.67,
-          "b": false,
-          "i": false,
-          "u": false,
-          "color": "#000000",
-          "font": "Arial",
-          "spc": null
-         }
-        ],
-        "lineSpacing": null,
-        "spaceBefore": 0,
-        "spaceAfter": 0,
-        "bullet": null,
-        "marginLeft": 0
-       }
-      ],
-      "anchor": "flex-start",
-      "pad": [
-       6.8,
-       6.8,
-       5.7,
-       3.8
-      ],
-      "wrap": true
-     }
-    },
-    {
      "id": "p1-pop_title",
      "name": "pop_title",
      "nameIndex": 1,
@@ -4417,7 +4142,7 @@
         "align": "left",
         "runs": [
          {
-          "t": "Sub-Saharan Africa average, 2024",
+          "t": "среднее по Африке южнее Сахары в 2024 г.",
           "sz": 5.33,
           "b": false,
           "i": false,
@@ -4545,7 +4270,7 @@
      "box": [
       1731.63,
       613.55,
-      70.55,
+      72.5,
       19.03
      ],
      "kind": "text",
@@ -4556,7 +4281,7 @@
         "align": "left",
         "runs": [
          {
-          "t": "Sub-Saharan Africa average, 2021",
+          "t": "среднее по Африке южнее Сахары в 2021 г.",
           "sz": 5.33,
           "b": false,
           "i": false,
@@ -5646,7 +5371,7 @@
      "group": "roads",
      "outerGroup": "roads",
      "box": [
-      1921.04,
+      2142.98,
       255.1,
       242.51,
       22.43
@@ -5696,7 +5421,7 @@
      "group": "roads",
      "outerGroup": "roads",
      "box": [
-      1925.34,
+      2147.28,
       128.61,
       222.96,
       123.49
@@ -5846,7 +5571,7 @@
      "group": "roads",
      "outerGroup": "roads",
      "box": [
-      1921.04,
+      2142.98,
       108.79,
       245.81,
       20.82
@@ -5897,8 +5622,8 @@
      "group": "rails",
      "outerGroup": "rails",
      "box": [
-      2195.24,
-      136.31,
+      2417.19,
+      129.61,
       99.91,
       40.39
      ],
@@ -5967,8 +5692,8 @@
      "group": "rails",
      "outerGroup": "rails",
      "box": [
-      2284.71,
-      136.31,
+      2506.65,
+      129.61,
       113.93,
       40.39
      ],
@@ -6037,8 +5762,8 @@
      "group": "rails",
      "outerGroup": "rails",
      "box": [
-      2186.95,
-      218.4,
+      2408.89,
+      186.47,
       267.15,
       67.4
      ],
@@ -6142,8 +5867,8 @@
         "color": "#000000"
        },
        "box": {
-        "x": 0.03827896475044195,
-        "y": 0.016482166858480234,
+        "x": 0.03827899553840731,
+        "y": 0.11538713144245596,
         "w": 0.899999882608762,
         "h": 0.268335052577148
        }
@@ -6192,8 +5917,8 @@
      "group": "rails",
      "outerGroup": "rails",
      "box": [
-      2189.45,
-      193.2,
+      2411.39,
+      174.36,
       196.3,
       20.82
      ],
@@ -6243,7 +5968,7 @@
      "group": "rails",
      "outerGroup": "rails",
      "box": [
-      2189.45,
+      2411.39,
       108.79,
       222.96,
       20.82
@@ -6823,1955 +6548,6 @@
      "structural": true
     },
     {
-     "id": "p1-Прямоугольник 387",
-     "name": "Прямоугольник 387",
-     "nameIndex": 1,
-     "groupPath": [
-      "digit"
-     ],
-     "group": "digit",
-     "outerGroup": "digit",
-     "box": [
-      1628.51,
-      108.79,
-      269.31,
-      171.38
-     ],
-     "fill": "#F2F2F2",
-     "kind": "shape",
-     "geom": "rect",
-     "structural": true
-    },
-    {
-     "id": "p1-broad_mob_conn",
-     "name": "broad_mob_conn",
-     "nameIndex": 1,
-     "groupPath": [
-      "digit"
-     ],
-     "group": "digit",
-     "outerGroup": "digit",
-     "box": [
-      1637.64,
-      233.69,
-      40.75,
-      22.43
-     ],
-     "kind": "text",
-     "geom": "rect",
-     "text": {
-      "paragraphs": [
-       {
-        "align": "left",
-        "runs": [
-         {
-          "t": "84%",
-          "sz": 13.33,
-          "b": false,
-          "i": false,
-          "u": false,
-          "color": "#000000",
-          "font": "Arial",
-          "spc": null
-         }
-        ],
-        "lineSpacing": null,
-        "spaceBefore": 0,
-        "spaceAfter": 0,
-        "bullet": null,
-        "marginLeft": 0
-       }
-      ],
-      "anchor": "flex-start",
-      "pad": [
-       6.2,
-       3.1,
-       6.2,
-       3.1
-      ],
-      "wrap": true
-     }
-    },
-    {
-     "id": "p1-TextBox 97#2",
-     "name": "TextBox 97",
-     "nameIndex": 2,
-     "groupPath": [
-      "digit"
-     ],
-     "group": "digit",
-     "outerGroup": "digit",
-     "box": [
-      1637.64,
-      216.46,
-      106.18,
-      22.43
-     ],
-     "kind": "text",
-     "geom": "rect",
-     "text": {
-      "paragraphs": [
-       {
-        "align": "left",
-        "runs": [
-         {
-          "t": "3G+ connections, % of mobile connections",
-          "sz": 6.67,
-          "b": false,
-          "i": false,
-          "u": false,
-          "color": "#000000",
-          "font": "Arial",
-          "spc": null
-         },
-         {
-          "t": "",
-          "sz": 6.67,
-          "b": false,
-          "i": false,
-          "u": false,
-          "color": "#000000",
-          "font": "Arial",
-          "spc": null
-         },
-         {
-          "t": "",
-          "sz": 6.67,
-          "b": false,
-          "i": false,
-          "u": false,
-          "color": "#000000",
-          "font": "Arial",
-          "spc": null
-         },
-         {
-          "t": "",
-          "sz": 6.67,
-          "b": false,
-          "i": false,
-          "u": false,
-          "color": "#000000",
-          "font": "Arial",
-          "spc": null
-         },
-         {
-          "t": "",
-          "sz": 6.67,
-          "b": false,
-          "i": false,
-          "u": false,
-          "color": "#000000",
-          "font": "Arial",
-          "spc": null
-         }
-        ],
-        "lineSpacing": null,
-        "spaceBefore": 0,
-        "spaceAfter": 0,
-        "bullet": null,
-        "marginLeft": 0
-       }
-      ],
-      "anchor": "flex-start",
-      "pad": [
-       6.2,
-       3.1,
-       6.2,
-       3.1
-      ],
-      "wrap": true
-     }
-    },
-    {
-     "id": "p1-broad_mob_conn_rank",
-     "name": "broad_mob_conn_rank",
-     "nameIndex": 1,
-     "groupPath": [
-      "digit"
-     ],
-     "group": "digit",
-     "outerGroup": "digit",
-     "box": [
-      1669.47,
-      233.69,
-      60.39,
-      22.43
-     ],
-     "kind": "text",
-     "geom": "rect",
-     "text": {
-      "paragraphs": [
-       {
-        "align": "left",
-        "runs": [
-         {
-          "t": "35/54",
-          "sz": 13.33,
-          "b": false,
-          "i": false,
-          "u": false,
-          "color": "#9A4937",
-          "font": "Arial",
-          "spc": null
-         }
-        ],
-        "lineSpacing": null,
-        "spaceBefore": 0,
-        "spaceAfter": 0,
-        "bullet": null,
-        "marginLeft": 0
-       }
-      ],
-      "anchor": "flex-start",
-      "pad": [
-       6.2,
-       3.1,
-       6.2,
-       3.1
-      ],
-      "wrap": true
-     }
-    },
-    {
-     "id": "p1-broad_mob_conn_year",
-     "name": "broad_mob_conn_year",
-     "nameIndex": 1,
-     "groupPath": [
-      "digit"
-     ],
-     "group": "digit",
-     "outerGroup": "digit",
-     "box": [
-      1637.64,
-      249.1,
-      40.75,
-      12.74
-     ],
-     "kind": "text",
-     "geom": "rect",
-     "text": {
-      "paragraphs": [
-       {
-        "align": "left",
-        "runs": [
-         {
-          "t": "2025",
-          "sz": 5.33,
-          "b": false,
-          "i": false,
-          "u": false,
-          "color": "#000000",
-          "font": "Arial",
-          "spc": null
-         },
-         {
-          "t": "",
-          "sz": 5.33,
-          "b": false,
-          "i": false,
-          "u": false,
-          "color": "#000000",
-          "font": "Arial",
-          "spc": null
-         }
-        ],
-        "lineSpacing": null,
-        "spaceBefore": 0,
-        "spaceAfter": 0,
-        "bullet": null,
-        "marginLeft": 0
-       }
-      ],
-      "anchor": "flex-start",
-      "pad": [
-       6.2,
-       3.1,
-       6.2,
-       3.1
-      ],
-      "wrap": false
-     }
-    },
-    {
-     "id": "p1-median_speed_fixed_internet_ookla",
-     "name": "median_speed_fixed_internet_ookla",
-     "nameIndex": 1,
-     "groupPath": [
-      "digit"
-     ],
-     "group": "digit",
-     "outerGroup": "digit",
-     "box": [
-      1774.81,
-      233.69,
-      32.01,
-      22.43
-     ],
-     "kind": "text",
-     "geom": "rect",
-     "text": {
-      "paragraphs": [
-       {
-        "align": "left",
-        "runs": [
-         {
-          "t": "19",
-          "sz": 13.33,
-          "b": false,
-          "i": false,
-          "u": false,
-          "color": "#000000",
-          "font": "Arial",
-          "spc": null
-         }
-        ],
-        "lineSpacing": null,
-        "spaceBefore": 0,
-        "spaceAfter": 0,
-        "bullet": null,
-        "marginLeft": 0
-       }
-      ],
-      "anchor": "flex-start",
-      "pad": [
-       6.2,
-       3.1,
-       6.2,
-       3.1
-      ],
-      "wrap": true
-     }
-    },
-    {
-     "id": "p1-TextBox 3707",
-     "name": "TextBox 3707",
-     "nameIndex": 1,
-     "groupPath": [
-      "digit"
-     ],
-     "group": "digit",
-     "outerGroup": "digit",
-     "box": [
-      1774.81,
-      216.46,
-      102.28,
-      22.43
-     ],
-     "kind": "text",
-     "geom": "rect",
-     "text": {
-      "paragraphs": [
-       {
-        "align": "left",
-        "runs": [
-         {
-          "t": "Median fixed broadband download speed, Mbps*",
-          "sz": 6.67,
-          "b": false,
-          "i": false,
-          "u": false,
-          "color": "#000000",
-          "font": "Arial",
-          "spc": null
-         }
-        ],
-        "lineSpacing": null,
-        "spaceBefore": 0,
-        "spaceAfter": 0,
-        "bullet": null,
-        "marginLeft": 0
-       }
-      ],
-      "anchor": "flex-start",
-      "pad": [
-       6.2,
-       3.1,
-       6.2,
-       3.1
-      ],
-      "wrap": true
-     }
-    },
-    {
-     "id": "p1-TextBox 3705",
-     "name": "TextBox 3705",
-     "nameIndex": 1,
-     "groupPath": [
-      "digit"
-     ],
-     "group": "digit",
-     "outerGroup": "digit",
-     "box": [
-      1774.81,
-      249.1,
-      32.01,
-      12.74
-     ],
-     "kind": "text",
-     "geom": "rect",
-     "text": {
-      "paragraphs": [
-       {
-        "align": "left",
-        "runs": [
-         {
-          "t": "2026",
-          "sz": 5.33,
-          "b": false,
-          "i": false,
-          "u": false,
-          "color": "#000000",
-          "font": "Arial",
-          "spc": null
-         },
-         {
-          "t": "",
-          "sz": 5.33,
-          "b": false,
-          "i": false,
-          "u": false,
-          "color": "#000000",
-          "font": "Arial",
-          "spc": null
-         }
-        ],
-        "lineSpacing": null,
-        "spaceBefore": 0,
-        "spaceAfter": 0,
-        "bullet": null,
-        "marginLeft": 0
-       }
-      ],
-      "anchor": "flex-start",
-      "pad": [
-       6.2,
-       3.1,
-       6.2,
-       3.1
-      ],
-      "wrap": false
-     }
-    },
-    {
-     "id": "p1-TextBox 3709",
-     "name": "TextBox 3709",
-     "nameIndex": 1,
-     "groupPath": [
-      "digit"
-     ],
-     "group": "digit",
-     "outerGroup": "digit",
-     "box": [
-      1810.64,
-      233.69,
-      43.52,
-      22.43
-     ],
-     "kind": "text",
-     "geom": "rect",
-     "text": {
-      "paragraphs": [
-       {
-        "align": "left",
-        "runs": [
-         {
-          "t": "128",
-          "sz": 13.33,
-          "b": false,
-          "i": false,
-          "u": false,
-          "color": "#9A4937",
-          "font": "Arial",
-          "spc": null
-         }
-        ],
-        "lineSpacing": null,
-        "spaceBefore": 0,
-        "spaceAfter": 0,
-        "bullet": null,
-        "marginLeft": 0
-       }
-      ],
-      "anchor": "flex-start",
-      "pad": [
-       6.2,
-       3.1,
-       6.2,
-       3.1
-      ],
-      "wrap": true
-     }
-    },
-    {
-     "id": "p1-TextBox 3710",
-     "name": "TextBox 3710",
-     "nameIndex": 1,
-     "groupPath": [
-      "digit"
-     ],
-     "group": "digit",
-     "outerGroup": "digit",
-     "box": [
-      1810.64,
-      249.1,
-      59.53,
-      12.74
-     ],
-     "kind": "text",
-     "geom": "rect",
-     "text": {
-      "paragraphs": [
-       {
-        "align": "left",
-        "runs": [
-         {
-          "t": "world average",
-          "sz": 5.33,
-          "b": false,
-          "i": false,
-          "u": false,
-          "color": "#9A4937",
-          "font": "Arial",
-          "spc": null
-         }
-        ],
-        "lineSpacing": null,
-        "spaceBefore": 0,
-        "spaceAfter": 0,
-        "bullet": null,
-        "marginLeft": 0
-       }
-      ],
-      "anchor": "flex-start",
-      "pad": [
-       6.2,
-       3.1,
-       6.2,
-       3.1
-      ],
-      "wrap": true
-     },
-     "structural": true
-    },
-    {
-     "id": "p1-ind_mob",
-     "name": "ind_mob",
-     "nameIndex": 1,
-     "groupPath": [
-      "digit"
-     ],
-     "group": "digit",
-     "outerGroup": "digit",
-     "box": [
-      1774.81,
-      183.43,
-      39.21,
-      22.43
-     ],
-     "kind": "text",
-     "geom": "rect",
-     "text": {
-      "paragraphs": [
-       {
-        "align": "left",
-        "runs": [
-         {
-          "t": "85%",
-          "sz": 13.33,
-          "b": false,
-          "i": false,
-          "u": false,
-          "color": "#000000",
-          "font": "Arial",
-          "spc": null
-         }
-        ],
-        "lineSpacing": null,
-        "spaceBefore": 0,
-        "spaceAfter": 0,
-        "bullet": null,
-        "marginLeft": 0
-       }
-      ],
-      "anchor": "flex-start",
-      "pad": [
-       6.2,
-       3.1,
-       6.2,
-       3.1
-      ],
-      "wrap": true
-     }
-    },
-    {
-     "id": "p1-TextBox 90",
-     "name": "TextBox 90",
-     "nameIndex": 1,
-     "groupPath": [
-      "digit"
-     ],
-     "group": "digit",
-     "outerGroup": "digit",
-     "box": [
-      1774.81,
-      166.77,
-      79.35,
-      22.43
-     ],
-     "kind": "text",
-     "geom": "rect",
-     "text": {
-      "paragraphs": [
-       {
-        "align": "left",
-        "runs": [
-         {
-          "t": "Mobile connections, % of population",
-          "sz": 6.67,
-          "b": false,
-          "i": false,
-          "u": false,
-          "color": "#000000",
-          "font": "Arial",
-          "spc": null
-         },
-         {
-          "t": "",
-          "sz": 6.67,
-          "b": false,
-          "i": false,
-          "u": false,
-          "color": "#000000",
-          "font": "Arial",
-          "spc": null
-         },
-         {
-          "t": "",
-          "sz": 6.67,
-          "b": false,
-          "i": false,
-          "u": false,
-          "color": "#000000",
-          "font": "Arial",
-          "spc": null
-         }
-        ],
-        "lineSpacing": null,
-        "spaceBefore": 0,
-        "spaceAfter": 0,
-        "bullet": null,
-        "marginLeft": 0
-       }
-      ],
-      "anchor": "flex-start",
-      "pad": [
-       6.2,
-       3.1,
-       6.2,
-       3.1
-      ],
-      "wrap": true
-     },
-     "structural": true
-    },
-    {
-     "id": "p1-ind_mob_rank",
-     "name": "ind_mob_rank",
-     "nameIndex": 1,
-     "groupPath": [
-      "digit"
-     ],
-     "group": "digit",
-     "outerGroup": "digit",
-     "box": [
-      1810.64,
-      183.43,
-      49.32,
-      22.43
-     ],
-     "kind": "text",
-     "geom": "rect",
-     "text": {
-      "paragraphs": [
-       {
-        "align": "left",
-        "runs": [
-         {
-          "t": "35/54",
-          "sz": 13.33,
-          "b": false,
-          "i": false,
-          "u": false,
-          "color": "#9A4937",
-          "font": "Arial",
-          "spc": null
-         }
-        ],
-        "lineSpacing": null,
-        "spaceBefore": 0,
-        "spaceAfter": 0,
-        "bullet": null,
-        "marginLeft": 0
-       }
-      ],
-      "anchor": "flex-start",
-      "pad": [
-       6.2,
-       3.1,
-       6.2,
-       3.1
-      ],
-      "wrap": true
-     }
-    },
-    {
-     "id": "p1-ind_mob_year",
-     "name": "ind_mob_year",
-     "nameIndex": 1,
-     "groupPath": [
-      "digit"
-     ],
-     "group": "digit",
-     "outerGroup": "digit",
-     "box": [
-      1774.81,
-      200.26,
-      32.01,
-      12.74
-     ],
-     "kind": "text",
-     "geom": "rect",
-     "text": {
-      "paragraphs": [
-       {
-        "align": "left",
-        "runs": [
-         {
-          "t": "2025",
-          "sz": 5.33,
-          "b": false,
-          "i": false,
-          "u": false,
-          "color": "#000000",
-          "font": "Arial",
-          "spc": null
-         },
-         {
-          "t": "",
-          "sz": 5.33,
-          "b": false,
-          "i": false,
-          "u": false,
-          "color": "#000000",
-          "font": "Arial",
-          "spc": null
-         }
-        ],
-        "lineSpacing": null,
-        "spaceBefore": 0,
-        "spaceAfter": 0,
-        "bullet": null,
-        "marginLeft": 0
-       }
-      ],
-      "anchor": "flex-start",
-      "pad": [
-       6.2,
-       3.1,
-       6.2,
-       3.1
-      ],
-      "wrap": false
-     }
-    },
-    {
-     "id": "p1-price_mob_internet",
-     "name": "price_mob_internet",
-     "nameIndex": 1,
-     "groupPath": [
-      "digit"
-     ],
-     "group": "digit",
-     "outerGroup": "digit",
-     "box": [
-      1637.64,
-      183.43,
-      40.75,
-      22.43
-     ],
-     "kind": "text",
-     "geom": "rect",
-     "text": {
-      "paragraphs": [
-       {
-        "align": "left",
-        "runs": [
-         {
-          "t": "1,5",
-          "sz": 13.33,
-          "b": false,
-          "i": false,
-          "u": false,
-          "color": "#000000",
-          "font": "Arial",
-          "spc": null
-         }
-        ],
-        "lineSpacing": null,
-        "spaceBefore": 0,
-        "spaceAfter": 0,
-        "bullet": null,
-        "marginLeft": 0
-       }
-      ],
-      "anchor": "flex-start",
-      "pad": [
-       6.2,
-       3.1,
-       6.2,
-       3.1
-      ],
-      "wrap": true
-     }
-    },
-    {
-     "id": "p1-TextBox 132#3",
-     "name": "TextBox 132",
-     "nameIndex": 3,
-     "groupPath": [
-      "digit"
-     ],
-     "group": "digit",
-     "outerGroup": "digit",
-     "box": [
-      1637.64,
-      166.77,
-      90.24,
-      22.43
-     ],
-     "kind": "text",
-     "geom": "rect",
-     "text": {
-      "paragraphs": [
-       {
-        "align": "left",
-        "runs": [
-         {
-          "t": "Mobile data price per GB, USD",
-          "sz": 6.67,
-          "b": false,
-          "i": false,
-          "u": false,
-          "color": "#000000",
-          "font": "Arial",
-          "spc": null
-         }
-        ],
-        "lineSpacing": null,
-        "spaceBefore": 0,
-        "spaceAfter": 0,
-        "bullet": null,
-        "marginLeft": 0
-       }
-      ],
-      "anchor": "flex-start",
-      "pad": [
-       6.2,
-       3.1,
-       6.2,
-       3.1
-      ],
-      "wrap": true
-     }
-    },
-    {
-     "id": "p1-price_mob_internet_rank",
-     "name": "price_mob_internet_rank",
-     "nameIndex": 1,
-     "groupPath": [
-      "digit"
-     ],
-     "group": "digit",
-     "outerGroup": "digit",
-     "box": [
-      1669.47,
-      183.43,
-      46.94,
-      22.43
-     ],
-     "kind": "text",
-     "geom": "rect",
-     "text": {
-      "paragraphs": [
-       {
-        "align": "left",
-        "runs": [
-         {
-          "t": "30",
-          "sz": 13.33,
-          "b": false,
-          "i": false,
-          "u": false,
-          "color": "#9A4937",
-          "font": "Arial",
-          "spc": null
-         },
-         {
-          "t": "/54",
-          "sz": 13.33,
-          "b": false,
-          "i": false,
-          "u": false,
-          "color": "#9A4937",
-          "font": "Arial",
-          "spc": null
-         }
-        ],
-        "lineSpacing": null,
-        "spaceBefore": 0,
-        "spaceAfter": 0,
-        "bullet": null,
-        "marginLeft": 0
-       }
-      ],
-      "anchor": "flex-start",
-      "pad": [
-       6.2,
-       3.1,
-       6.2,
-       3.1
-      ],
-      "wrap": true
-     }
-    },
-    {
-     "id": "p1-price_mob_internet_year",
-     "name": "price_mob_internet_year",
-     "nameIndex": 1,
-     "groupPath": [
-      "digit"
-     ],
-     "group": "digit",
-     "outerGroup": "digit",
-     "box": [
-      1637.64,
-      200.26,
-      35.21,
-      12.74
-     ],
-     "kind": "text",
-     "geom": "rect",
-     "text": {
-      "paragraphs": [
-       {
-        "align": "left",
-        "runs": [
-         {
-          "t": "2025",
-          "sz": 5.33,
-          "b": false,
-          "i": false,
-          "u": false,
-          "color": "#000000",
-          "font": "Arial",
-          "spc": null
-         }
-        ],
-        "lineSpacing": null,
-        "spaceBefore": 0,
-        "spaceAfter": 0,
-        "bullet": null,
-        "marginLeft": 0
-       }
-      ],
-      "anchor": "flex-start",
-      "pad": [
-       6.2,
-       3.1,
-       6.2,
-       3.1
-      ],
-      "wrap": false
-     }
-    },
-    {
-     "id": "p1-made_rec_paym",
-     "name": "made_rec_paym",
-     "nameIndex": 1,
-     "groupPath": [
-      "digit"
-     ],
-     "group": "digit",
-     "outerGroup": "digit",
-     "box": [
-      1774.81,
-      130.78,
-      46.52,
-      22.43
-     ],
-     "kind": "text",
-     "geom": "rect",
-     "text": {
-      "paragraphs": [
-       {
-        "align": "left",
-        "runs": [
-         {
-          "t": "21%",
-          "sz": 13.33,
-          "b": false,
-          "i": false,
-          "u": false,
-          "color": "#000000",
-          "font": "Arial",
-          "spc": null
-         }
-        ],
-        "lineSpacing": null,
-        "spaceBefore": 0,
-        "spaceAfter": 0,
-        "bullet": null,
-        "marginLeft": 0
-       }
-      ],
-      "anchor": "flex-start",
-      "pad": [
-       6.2,
-       3.1,
-       6.2,
-       3.1
-      ],
-      "wrap": true
-     }
-    },
-    {
-     "id": "p1-TextBox 138#2",
-     "name": "TextBox 138",
-     "nameIndex": 2,
-     "groupPath": [
-      "digit"
-     ],
-     "group": "digit",
-     "outerGroup": "digit",
-     "box": [
-      1774.81,
-      113.29,
-      105.62,
-      22.43
-     ],
-     "kind": "text",
-     "geom": "rect",
-     "text": {
-      "paragraphs": [
-       {
-        "align": "left",
-        "runs": [
-         {
-          "t": "Population using digital payments, %",
-          "sz": 6.67,
-          "b": false,
-          "i": false,
-          "u": false,
-          "color": "#000000",
-          "font": "Arial",
-          "spc": null
-         }
-        ],
-        "lineSpacing": null,
-        "spaceBefore": 0,
-        "spaceAfter": 0,
-        "bullet": null,
-        "marginLeft": 0
-       }
-      ],
-      "anchor": "flex-start",
-      "pad": [
-       6.2,
-       3.1,
-       6.2,
-       3.1
-      ],
-      "wrap": true
-     }
-    },
-    {
-     "id": "p1-benchmark_made_rec_paym_value",
-     "name": "benchmark_made_rec_paym_value",
-     "nameIndex": 1,
-     "groupPath": [
-      "digit"
-     ],
-     "group": "digit",
-     "outerGroup": "digit",
-     "box": [
-      1810.64,
-      130.78,
-      43.59,
-      22.43
-     ],
-     "kind": "text",
-     "geom": "rect",
-     "text": {
-      "paragraphs": [
-       {
-        "align": "left",
-        "runs": [
-         {
-          "t": "36%",
-          "sz": 13.33,
-          "b": false,
-          "i": false,
-          "u": false,
-          "color": "#9A4937",
-          "font": "Arial",
-          "spc": null
-         }
-        ],
-        "lineSpacing": null,
-        "spaceBefore": 0,
-        "spaceAfter": 0,
-        "bullet": null,
-        "marginLeft": 0
-       }
-      ],
-      "anchor": "flex-start",
-      "pad": [
-       6.2,
-       3.1,
-       6.2,
-       3.1
-      ],
-      "wrap": true
-     }
-    },
-    {
-     "id": "p1-made_rec_paym_year",
-     "name": "made_rec_paym_year",
-     "nameIndex": 1,
-     "groupPath": [
-      "digit"
-     ],
-     "group": "digit",
-     "outerGroup": "digit",
-     "box": [
-      1774.81,
-      146.61,
-      35.82,
-      12.74
-     ],
-     "kind": "text",
-     "geom": "rect",
-     "text": {
-      "paragraphs": [
-       {
-        "align": "left",
-        "runs": [
-         {
-          "t": "2024",
-          "sz": 5.33,
-          "b": false,
-          "i": false,
-          "u": false,
-          "color": "#000000",
-          "font": "Arial",
-          "spc": null
-         },
-         {
-          "t": "",
-          "sz": 5.33,
-          "b": false,
-          "i": false,
-          "u": false,
-          "color": "#000000",
-          "font": "Arial",
-          "spc": null
-         }
-        ],
-        "lineSpacing": null,
-        "spaceBefore": 0,
-        "spaceAfter": 0,
-        "bullet": null,
-        "marginLeft": 0
-       }
-      ],
-      "anchor": "flex-start",
-      "pad": [
-       6.2,
-       3.1,
-       6.2,
-       3.1
-      ],
-      "wrap": false
-     }
-    },
-    {
-     "id": "p1-TextBox 165",
-     "name": "TextBox 165",
-     "nameIndex": 1,
-     "groupPath": [
-      "digit"
-     ],
-     "group": "digit",
-     "outerGroup": "digit",
-     "box": [
-      1810.64,
-      146.61,
-      70.52,
-      19.2
-     ],
-     "kind": "text",
-     "geom": "rect",
-     "text": {
-      "paragraphs": [
-       {
-        "align": "left",
-        "runs": [
-         {
-          "t": "Sub-Saharan Africa average, 2024",
-          "sz": 5.33,
-          "b": false,
-          "i": false,
-          "u": false,
-          "color": "#9A4937",
-          "font": "Arial",
-          "spc": null
-         }
-        ],
-        "lineSpacing": null,
-        "spaceBefore": 0,
-        "spaceAfter": 0,
-        "bullet": null,
-        "marginLeft": 0
-       }
-      ],
-      "anchor": "flex-start",
-      "pad": [
-       6.2,
-       3.1,
-       6.2,
-       3.1
-      ],
-      "wrap": true
-     }
-    },
-    {
-     "id": "p1-ind_internet",
-     "name": "ind_internet",
-     "nameIndex": 1,
-     "groupPath": [
-      "digit"
-     ],
-     "group": "digit",
-     "outerGroup": "digit",
-     "box": [
-      1637.64,
-      130.78,
-      47.16,
-      22.43
-     ],
-     "kind": "text",
-     "geom": "rect",
-     "text": {
-      "paragraphs": [
-       {
-        "align": "left",
-        "runs": [
-         {
-          "t": "33%",
-          "sz": 13.33,
-          "b": false,
-          "i": false,
-          "u": false,
-          "color": "#000000",
-          "font": "Arial",
-          "spc": null
-         }
-        ],
-        "lineSpacing": null,
-        "spaceBefore": 0,
-        "spaceAfter": 0,
-        "bullet": null,
-        "marginLeft": 0
-       }
-      ],
-      "anchor": "flex-start",
-      "pad": [
-       6.2,
-       3.1,
-       6.2,
-       3.1
-      ],
-      "wrap": true
-     }
-    },
-    {
-     "id": "p1-TextBox 3587#2",
-     "name": "TextBox 3587",
-     "nameIndex": 2,
-     "groupPath": [
-      "digit"
-     ],
-     "group": "digit",
-     "outerGroup": "digit",
-     "box": [
-      1637.64,
-      113.29,
-      115.77,
-      22.43
-     ],
-     "kind": "text",
-     "geom": "rect",
-     "text": {
-      "paragraphs": [
-       {
-        "align": "left",
-        "runs": [
-         {
-          "t": "Internet users, % of population",
-          "sz": 6.67,
-          "b": false,
-          "i": false,
-          "u": false,
-          "color": "#000000",
-          "font": "Arial",
-          "spc": null
-         }
-        ],
-        "lineSpacing": null,
-        "spaceBefore": 0,
-        "spaceAfter": 0,
-        "bullet": null,
-        "marginLeft": 0
-       }
-      ],
-      "anchor": "flex-start",
-      "pad": [
-       6.2,
-       3.1,
-       6.2,
-       3.1
-      ],
-      "wrap": true
-     },
-     "structural": true
-    },
-    {
-     "id": "p1-ind_internet_rank",
-     "name": "ind_internet_rank",
-     "nameIndex": 1,
-     "groupPath": [
-      "digit"
-     ],
-     "group": "digit",
-     "outerGroup": "digit",
-     "box": [
-      1669.47,
-      130.78,
-      54.32,
-      22.43
-     ],
-     "kind": "text",
-     "geom": "rect",
-     "text": {
-      "paragraphs": [
-       {
-        "align": "left",
-        "runs": [
-         {
-          "t": "32/54",
-          "sz": 13.33,
-          "b": false,
-          "i": false,
-          "u": false,
-          "color": "#9A4937",
-          "font": "Arial",
-          "spc": null
-         }
-        ],
-        "lineSpacing": null,
-        "spaceBefore": 0,
-        "spaceAfter": 0,
-        "bullet": null,
-        "marginLeft": 0
-       }
-      ],
-      "anchor": "flex-start",
-      "pad": [
-       6.2,
-       3.1,
-       6.2,
-       3.1
-      ],
-      "wrap": true
-     }
-    },
-    {
-     "id": "p1-ind_internet_year",
-     "name": "ind_internet_year",
-     "nameIndex": 1,
-     "groupPath": [
-      "digit"
-     ],
-     "group": "digit",
-     "outerGroup": "digit",
-     "box": [
-      1637.64,
-      146.61,
-      40.75,
-      12.74
-     ],
-     "kind": "text",
-     "geom": "rect",
-     "text": {
-      "paragraphs": [
-       {
-        "align": "left",
-        "runs": [
-         {
-          "t": "2024",
-          "sz": 5.33,
-          "b": false,
-          "i": false,
-          "u": false,
-          "color": "#000000",
-          "font": "Arial",
-          "spc": null
-         },
-         {
-          "t": "",
-          "sz": 5.33,
-          "b": false,
-          "i": false,
-          "u": false,
-          "color": "#000000",
-          "font": "Arial",
-          "spc": null
-         },
-         {
-          "t": "",
-          "sz": 5.33,
-          "b": false,
-          "i": false,
-          "u": false,
-          "color": "#000000",
-          "font": "Arial",
-          "spc": null
-         },
-         {
-          "t": "",
-          "sz": 5.33,
-          "b": false,
-          "i": false,
-          "u": false,
-          "color": "#000000",
-          "font": "Arial",
-          "spc": null
-         }
-        ],
-        "lineSpacing": null,
-        "spaceBefore": 0,
-        "spaceAfter": 0,
-        "bullet": null,
-        "marginLeft": 0
-       }
-      ],
-      "anchor": "flex-start",
-      "pad": [
-       6.2,
-       3.1,
-       6.2,
-       3.1
-      ],
-      "wrap": false
-     }
-    },
-    {
-     "id": "p1-digital_title",
-     "name": "digital_title",
-     "nameIndex": 1,
-     "groupPath": [
-      "digit"
-     ],
-     "group": "digit",
-     "outerGroup": "digit",
-     "box": [
-      1342.83,
-      108.79,
-      245.81,
-      20.82
-     ],
-     "kind": "text",
-     "geom": "rect",
-     "text": {
-      "paragraphs": [
-       {
-        "align": "left",
-        "runs": [
-         {
-          "t": "Digital economy",
-          "sz": 12.0,
-          "b": true,
-          "i": false,
-          "u": false,
-          "color": "#000000",
-          "font": "Arial",
-          "spc": null
-         }
-        ],
-        "lineSpacing": null,
-        "spaceBefore": 0,
-        "spaceAfter": 0,
-        "bullet": null,
-        "marginLeft": 0
-       }
-      ],
-      "anchor": "flex-start",
-      "pad": [
-       6.2,
-       3.1,
-       6.2,
-       3.1
-      ],
-      "wrap": true
-     },
-     "structural": true
-    },
-    {
-     "id": "p1-TextBox 3713",
-     "name": "TextBox 3713",
-     "nameIndex": 1,
-     "groupPath": [
-      "digit"
-     ],
-     "group": "digit",
-     "outerGroup": "digit",
-     "box": [
-      1342.83,
-      130.07,
-      186.72,
-      15.97
-     ],
-     "kind": "text",
-     "geom": "rect",
-     "text": {
-      "paragraphs": [
-       {
-        "align": "left",
-        "runs": [
-         {
-          "t": "International fiber-optic cables",
-          "sz": 8.0,
-          "b": false,
-          "i": false,
-          "u": false,
-          "color": "#000000",
-          "font": "Arial",
-          "spc": null
-         }
-        ],
-        "lineSpacing": null,
-        "spaceBefore": 0,
-        "spaceAfter": 0,
-        "bullet": null,
-        "marginLeft": 0
-       }
-      ],
-      "anchor": "flex-start",
-      "pad": [
-       6.2,
-       3.1,
-       6.2,
-       3.1
-      ],
-      "wrap": true
-     },
-     "structural": true
-    },
-    {
-     "id": "p1-digit_map",
-     "name": "digit_map",
-     "nameIndex": 1,
-     "groupPath": [
-      "digit"
-     ],
-     "group": "digit",
-     "outerGroup": "digit",
-     "box": [
-      1348.91,
-      149.92,
-      178.21,
-      128.94
-     ],
-     "kind": "image",
-     "image": {
-      "src": "image5.png",
-      "crop": {
-       "l": -0.00259,
-       "t": 0.0,
-       "r": 0.0,
-       "b": 0.0
-      }
-     }
-    },
-    {
-     "id": "p1-Прямая соединительная линия 3637",
-     "name": "Прямая соединительная линия 3637",
-     "nameIndex": 1,
-     "groupPath": [
-      "digit"
-     ],
-     "group": "digit",
-     "outerGroup": "digit",
-     "box": [
-      1535.16,
-      157.86,
-      7.34,
-      0.0
-     ],
-     "line": {
-      "color": "#D8A5A3",
-      "w": 2.92,
-      "dash": null
-     },
-     "kind": "line",
-     "flipH": false,
-     "flipV": false
-    },
-    {
-     "id": "p1-TextBox 3728",
-     "name": "TextBox 3728",
-     "nameIndex": 1,
-     "groupPath": [
-      "digit"
-     ],
-     "group": "digit",
-     "outerGroup": "digit",
-     "box": [
-      1542.81,
-      149.88,
-      111.55,
-      22.43
-     ],
-     "kind": "text",
-     "geom": "rect",
-     "text": {
-      "paragraphs": [
-       {
-        "align": "left",
-        "runs": [
-         {
-          "t": "fiber-optic",
-          "sz": 6.67,
-          "b": false,
-          "i": false,
-          "u": false,
-          "color": "#000000",
-          "font": "Arial",
-          "spc": null
-         }
-        ],
-        "lineSpacing": null,
-        "spaceBefore": 0,
-        "spaceAfter": 0,
-        "bullet": null,
-        "marginLeft": 0
-       },
-       {
-        "align": "left",
-        "runs": [
-         {
-          "t": "cables",
-          "sz": 6.67,
-          "b": false,
-          "i": false,
-          "u": false,
-          "color": "#000000",
-          "font": "Arial",
-          "spc": null
-         }
-        ],
-        "lineSpacing": null,
-        "spaceBefore": 0,
-        "spaceAfter": 0,
-        "bullet": null,
-        "marginLeft": 0
-       }
-      ],
-      "anchor": "flex-start",
-      "pad": [
-       6.2,
-       3.1,
-       6.2,
-       3.1
-      ],
-      "wrap": false
-     },
-     "structural": true
-    },
-    {
-     "id": "p1-Овал 110",
-     "name": "Овал 110",
-     "nameIndex": 1,
-     "groupPath": [
-      "digit"
-     ],
-     "group": "digit",
-     "outerGroup": "digit",
-     "box": [
-      1536.07,
-      180.57,
-      4.89,
-      4.89
-     ],
-     "fill": "#000000",
-     "line": {
-      "color": "#000000",
-      "w": 0.49,
-      "dash": null
-     },
-     "kind": "shape",
-     "geom": "ellipse"
-    },
-    {
-     "id": "p1-TextBox 3722",
-     "name": "TextBox 3722",
-     "nameIndex": 1,
-     "groupPath": [
-      "digit"
-     ],
-     "group": "digit",
-     "outerGroup": "digit",
-     "box": [
-      1542.57,
-      174.28,
-      81.16,
-      22.43
-     ],
-     "kind": "text",
-     "geom": "rect",
-     "text": {
-      "paragraphs": [
-       {
-        "align": "left",
-        "runs": [
-         {
-          "t": "major",
-          "sz": 6.67,
-          "b": false,
-          "i": false,
-          "u": false,
-          "color": "#000000",
-          "font": "Arial",
-          "spc": null
-         }
-        ],
-        "lineSpacing": null,
-        "spaceBefore": 0,
-        "spaceAfter": 0,
-        "bullet": null,
-        "marginLeft": 0
-       },
-       {
-        "align": "left",
-        "runs": [
-         {
-          "t": "cities",
-          "sz": 6.67,
-          "b": false,
-          "i": false,
-          "u": false,
-          "color": "#000000",
-          "font": "Arial",
-          "spc": null
-         }
-        ],
-        "lineSpacing": null,
-        "spaceBefore": 0,
-        "spaceAfter": 0,
-        "bullet": null,
-        "marginLeft": 0
-       }
-      ],
-      "anchor": "flex-start",
-      "pad": [
-       6.2,
-       3.1,
-       6.2,
-       3.1
-      ],
-      "wrap": false
-     },
-     "structural": true
-    },
-    {
-     "id": "p1-digit_source",
-     "name": "digit_source",
-     "nameIndex": 1,
-     "groupPath": [
-      "digit"
-     ],
-     "group": "digit",
-     "outerGroup": "digit",
-     "box": [
-      1637.64,
-      263.02,
-      129.73,
-      14.36
-     ],
-     "kind": "text",
-     "geom": "rect",
-     "text": {
-      "paragraphs": [
-       {
-        "align": "left",
-        "runs": [
-         {
-          "t": "Source: TRIM calculations",
-          "sz": 6.67,
-          "b": false,
-          "i": true,
-          "u": false,
-          "color": "#000000",
-          "font": "Arial",
-          "spc": null
-         },
-         {
-          "t": "",
-          "sz": 6.67,
-          "b": false,
-          "i": true,
-          "u": false,
-          "color": "#000000",
-          "font": "Arial",
-          "spc": null
-         },
-         {
-          "t": "",
-          "sz": 6.67,
-          "b": false,
-          "i": true,
-          "u": false,
-          "color": "#000000",
-          "font": "Arial",
-          "spc": null
-         }
-        ],
-        "lineSpacing": null,
-        "spaceBefore": 0,
-        "spaceAfter": 0,
-        "bullet": null,
-        "marginLeft": 0
-       }
-      ],
-      "anchor": "flex-start",
-      "pad": [
-       6.2,
-       3.1,
-       6.2,
-       3.1
-      ],
-      "wrap": true
-     },
-     "structural": true
-    },
-    {
-     "id": "p1-infra_legend_auto_icon#2",
-     "name": "infra_legend_auto_icon",
-     "nameIndex": 2,
-     "groupPath": [
-      "digit",
-      "infra_legend_auto"
-     ],
-     "group": "infra_legend_auto",
-     "outerGroup": "digit",
-     "box": [
-      1536.07,
-      207.64,
-      8.74,
-      0.0
-     ],
-     "line": {
-      "color": "#868686",
-      "w": 2.0,
-      "dash": null
-     },
-     "kind": "line",
-     "flipH": false,
-     "flipV": false
-    },
-    {
-     "id": "p1-infra_legend_auto_text#2",
-     "name": "infra_legend_auto_text",
-     "nameIndex": 2,
-     "groupPath": [
-      "digit",
-      "infra_legend_auto"
-     ],
-     "group": "infra_legend_auto",
-     "outerGroup": "digit",
-     "box": [
-      1539.75,
-      198.18,
-      110.09,
-      25.85
-     ],
-     "kind": "text",
-     "geom": "rect",
-     "text": {
-      "paragraphs": [
-       {
-        "align": "left",
-        "runs": [
-         {
-          "t": "main",
-          "sz": 6.67,
-          "b": false,
-          "i": false,
-          "u": false,
-          "color": "#000000",
-          "font": "Arial",
-          "spc": null
-         }
-        ],
-        "lineSpacing": null,
-        "spaceBefore": 0,
-        "spaceAfter": 0,
-        "bullet": null,
-        "marginLeft": 0
-       },
-       {
-        "align": "left",
-        "runs": [
-         {
-          "t": "roads",
-          "sz": 6.67,
-          "b": false,
-          "i": false,
-          "u": false,
-          "color": "#000000",
-          "font": "Arial",
-          "spc": null
-         }
-        ],
-        "lineSpacing": null,
-        "spaceBefore": 0,
-        "spaceAfter": 0,
-        "bullet": null,
-        "marginLeft": 0
-       }
-      ],
-      "anchor": "flex-start",
-      "pad": [
-       9.6,
-       4.8,
-       9.6,
-       4.8
-      ],
-      "wrap": false
-     },
-     "structural": true
-    },
-    {
      "id": "p1-Прямоугольник 77",
      "name": "Прямоугольник 77",
      "nameIndex": 1,
@@ -8904,9 +6680,9 @@
      "structural": true
     },
     {
-     "id": "p1-TextBox 132#4",
+     "id": "p1-TextBox 132#3",
      "name": "TextBox 132",
-     "nameIndex": 4,
+     "nameIndex": 3,
      "groupPath": [
       "tourism"
      ],
@@ -9667,9 +7443,9 @@
      "structural": true
     },
     {
-     "id": "p1-TextBox 132#5",
+     "id": "p1-TextBox 132#4",
      "name": "TextBox 132",
-     "nameIndex": 5,
+     "nameIndex": 4,
      "groupPath": [
       "tourism"
      ],
@@ -10263,9 +8039,9 @@
      }
     },
     {
-     "id": "p1-TextBox 138#3",
+     "id": "p1-TextBox 138#2",
      "name": "TextBox 138",
-     "nameIndex": 3,
+     "nameIndex": 2,
      "groupPath": [
       "metrics_23"
      ],
@@ -10373,9 +8149,9 @@
      }
     },
     {
-     "id": "p1-made_rec_paym_year#2",
+     "id": "p1-made_rec_paym_year",
      "name": "made_rec_paym_year",
-     "nameIndex": 2,
+     "nameIndex": 1,
      "groupPath": [
       "metrics_23"
      ],
@@ -11835,13 +9611,13 @@
      "nameIndex": 1,
      "box": [
       35.17,
-      691.83,
+      753.2,
       212.83,
       10.79
      ],
      "kind": "image",
      "image": {
-      "src": "image7.png"
+      "src": "image5.png"
      },
      "structural": true
     },
@@ -11851,13 +9627,13 @@
      "nameIndex": 1,
      "box": [
       35.17,
-      727.74,
+      781.47,
       108.69,
       10.79
      ],
      "kind": "image",
      "image": {
-      "src": "image8.png"
+      "src": "image7.png"
      },
      "structural": true
     },
@@ -11867,13 +9643,13 @@
      "nameIndex": 1,
      "box": [
       35.17,
-      748.37,
+      809.75,
       105.51,
       10.79
      ],
      "kind": "image",
      "image": {
-      "src": "image9.png"
+      "src": "image8.png"
      },
      "structural": true
     },
@@ -11887,8 +9663,8 @@
      "group": "health",
      "outerGroup": "health",
      "box": [
-      1628.16,
-      674.45,
+      1627.66,
+      668.33,
       121.64,
       21.42
      ],
@@ -11938,8 +9714,8 @@
      "group": "health",
      "outerGroup": "health",
      "box": [
-      1635.22,
-      694.82,
+      1634.72,
+      688.7,
       353.6,
       154.73
      ],
@@ -11958,9 +9734,9 @@
      "group": "health",
      "outerGroup": "health",
      "box": [
-      1636.67,
-      832.86,
-      129.73,
+      1636.17,
+      826.66,
+      216.03,
       14.36
      ],
      "kind": "text",
@@ -11971,7 +9747,27 @@
         "align": "left",
         "runs": [
          {
-          "t": "Source: World Bank",
+          "t": "Source: World Bank, UNICEF, WHO",
+          "sz": 6.67,
+          "b": false,
+          "i": true,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "",
+          "sz": 6.67,
+          "b": false,
+          "i": true,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "",
           "sz": 6.67,
           "b": false,
           "i": true,
@@ -12009,8 +9805,8 @@
      "group": "health",
      "outerGroup": "health",
      "box": [
-      1797.6,
-      704.91,
+      1797.1,
+      698.79,
       0.0,
       114.61
      ],
@@ -12035,8 +9831,8 @@
      "group": "metrics_28",
      "outerGroup": "health",
      "box": [
-      1637.63,
-      717.84,
+      1637.12,
+      711.73,
       52.45,
       22.43
      ],
@@ -12107,8 +9903,8 @@
      "group": "metrics_28",
      "outerGroup": "health",
      "box": [
-      1672.06,
-      719.88,
+      1671.56,
+      713.77,
       35.82,
       12.74
      ],
@@ -12149,9 +9945,9 @@
      "structural": true
     },
     {
-     "id": "p1-TextBox 3587#3",
+     "id": "p1-TextBox 3587#2",
      "name": "TextBox 3587",
-     "nameIndex": 3,
+     "nameIndex": 2,
      "groupPath": [
       "health",
       "metrics_28"
@@ -12159,8 +9955,8 @@
      "group": "metrics_28",
      "outerGroup": "health",
      "box": [
-      1636.67,
-      698.11,
+      1636.17,
+      691.99,
       127.98,
       22.43
      ],
@@ -12221,8 +10017,8 @@
      "group": "metrics_28",
      "outerGroup": "health",
      "box": [
-      1698.43,
-      717.84,
+      1697.93,
+      711.73,
       52.45,
       22.43
      ],
@@ -12273,8 +10069,8 @@
      "group": "metrics_31",
      "outerGroup": "health",
      "box": [
-      1637.63,
-      760.86,
+      1637.12,
+      754.74,
       52.45,
       22.43
      ],
@@ -12335,8 +10131,246 @@
      "group": "metrics_31",
      "outerGroup": "health",
      "box": [
-      1672.06,
-      762.96,
+      1671.56,
+      756.84,
+      35.82,
+      12.74
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "2024",
+          "sz": 5.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "",
+          "sz": 5.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "",
+          "sz": 5.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       6.2,
+       3.1,
+       6.2,
+       3.1
+      ],
+      "wrap": false
+     },
+     "structural": true
+    },
+    {
+     "id": "p1-TextBox 3587#3",
+     "name": "TextBox 3587",
+     "nameIndex": 3,
+     "groupPath": [
+      "health",
+      "metrics_31"
+     ],
+     "group": "metrics_31",
+     "outerGroup": "health",
+     "box": [
+      1636.17,
+      735.16,
+      119.14,
+      22.43
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Population with \n",
+          "sz": 6.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "basic sanitation",
+          "sz": 6.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       6.2,
+       3.1,
+       6.2,
+       3.1
+      ],
+      "wrap": true
+     },
+     "structural": true
+    },
+    {
+     "id": "p1-basic_sanit_rank",
+     "name": "basic_sanit_rank",
+     "nameIndex": 1,
+     "groupPath": [
+      "health",
+      "metrics_31"
+     ],
+     "group": "metrics_31",
+     "outerGroup": "health",
+     "box": [
+      1697.93,
+      754.74,
+      52.45,
+      22.43
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "6/54",
+          "sz": 13.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#9A4937",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       6.0,
+       3.0,
+       6.0,
+       3.0
+      ],
+      "wrap": true
+     },
+     "structural": true
+    },
+    {
+     "id": "p1-inf_mort",
+     "name": "inf_mort",
+     "nameIndex": 1,
+     "groupPath": [
+      "health",
+      "metrics_30"
+     ],
+     "group": "metrics_30",
+     "outerGroup": "health",
+     "box": [
+      1637.12,
+      798.41,
+      35.82,
+      22.43
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "15",
+          "sz": 13.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       6.2,
+       3.1,
+       6.2,
+       3.1
+      ],
+      "wrap": true
+     },
+     "structural": true
+    },
+    {
+     "id": "p1-inf_mort_year",
+     "name": "inf_mort_year",
+     "nameIndex": 1,
+     "groupPath": [
+      "health",
+      "metrics_30"
+     ],
+     "group": "metrics_30",
+     "outerGroup": "health",
+     "box": [
+      1656.66,
+      799.6,
       35.82,
       12.74
      ],
@@ -12402,251 +10436,13 @@
      "nameIndex": 4,
      "groupPath": [
       "health",
-      "metrics_31"
-     ],
-     "group": "metrics_31",
-     "outerGroup": "health",
-     "box": [
-      1636.67,
-      741.28,
-      119.14,
-      22.43
-     ],
-     "kind": "text",
-     "geom": "rect",
-     "text": {
-      "paragraphs": [
-       {
-        "align": "left",
-        "runs": [
-         {
-          "t": "Population with \n",
-          "sz": 6.67,
-          "b": false,
-          "i": false,
-          "u": false,
-          "color": "#000000",
-          "font": "Arial",
-          "spc": null
-         },
-         {
-          "t": "basic sanitation",
-          "sz": 6.67,
-          "b": false,
-          "i": false,
-          "u": false,
-          "color": "#000000",
-          "font": "Arial",
-          "spc": null
-         }
-        ],
-        "lineSpacing": null,
-        "spaceBefore": 0,
-        "spaceAfter": 0,
-        "bullet": null,
-        "marginLeft": 0
-       }
-      ],
-      "anchor": "flex-start",
-      "pad": [
-       6.2,
-       3.1,
-       6.2,
-       3.1
-      ],
-      "wrap": true
-     },
-     "structural": true
-    },
-    {
-     "id": "p1-basic_sanit_rank",
-     "name": "basic_sanit_rank",
-     "nameIndex": 1,
-     "groupPath": [
-      "health",
-      "metrics_31"
-     ],
-     "group": "metrics_31",
-     "outerGroup": "health",
-     "box": [
-      1698.43,
-      760.86,
-      52.45,
-      22.43
-     ],
-     "kind": "text",
-     "geom": "rect",
-     "text": {
-      "paragraphs": [
-       {
-        "align": "left",
-        "runs": [
-         {
-          "t": "6/54",
-          "sz": 13.33,
-          "b": false,
-          "i": false,
-          "u": false,
-          "color": "#9A4937",
-          "font": "Arial",
-          "spc": null
-         }
-        ],
-        "lineSpacing": null,
-        "spaceBefore": 0,
-        "spaceAfter": 0,
-        "bullet": null,
-        "marginLeft": 0
-       }
-      ],
-      "anchor": "flex-start",
-      "pad": [
-       6.0,
-       3.0,
-       6.0,
-       3.0
-      ],
-      "wrap": true
-     },
-     "structural": true
-    },
-    {
-     "id": "p1-inf_mort",
-     "name": "inf_mort",
-     "nameIndex": 1,
-     "groupPath": [
-      "health",
       "metrics_30"
      ],
      "group": "metrics_30",
      "outerGroup": "health",
      "box": [
-      1637.63,
-      804.53,
-      35.82,
-      22.43
-     ],
-     "kind": "text",
-     "geom": "rect",
-     "text": {
-      "paragraphs": [
-       {
-        "align": "left",
-        "runs": [
-         {
-          "t": "15",
-          "sz": 13.33,
-          "b": false,
-          "i": false,
-          "u": false,
-          "color": "#000000",
-          "font": "Arial",
-          "spc": null
-         }
-        ],
-        "lineSpacing": null,
-        "spaceBefore": 0,
-        "spaceAfter": 0,
-        "bullet": null,
-        "marginLeft": 0
-       }
-      ],
-      "anchor": "flex-start",
-      "pad": [
-       6.2,
-       3.1,
-       6.2,
-       3.1
-      ],
-      "wrap": true
-     },
-     "structural": true
-    },
-    {
-     "id": "p1-inf_mort_year",
-     "name": "inf_mort_year",
-     "nameIndex": 1,
-     "groupPath": [
-      "health",
-      "metrics_30"
-     ],
-     "group": "metrics_30",
-     "outerGroup": "health",
-     "box": [
-      1657.16,
-      805.72,
-      35.82,
-      12.74
-     ],
-     "kind": "text",
-     "geom": "rect",
-     "text": {
-      "paragraphs": [
-       {
-        "align": "left",
-        "runs": [
-         {
-          "t": "2024",
-          "sz": 5.33,
-          "b": false,
-          "i": false,
-          "u": false,
-          "color": "#000000",
-          "font": "Arial",
-          "spc": null
-         },
-         {
-          "t": "",
-          "sz": 5.33,
-          "b": false,
-          "i": false,
-          "u": false,
-          "color": "#000000",
-          "font": "Arial",
-          "spc": null
-         },
-         {
-          "t": "",
-          "sz": 5.33,
-          "b": false,
-          "i": false,
-          "u": false,
-          "color": "#000000",
-          "font": "Arial",
-          "spc": null
-         }
-        ],
-        "lineSpacing": null,
-        "spaceBefore": 0,
-        "spaceAfter": 0,
-        "bullet": null,
-        "marginLeft": 0
-       }
-      ],
-      "anchor": "flex-start",
-      "pad": [
-       6.2,
-       3.1,
-       6.2,
-       3.1
-      ],
-      "wrap": false
-     },
-     "structural": true
-    },
-    {
-     "id": "p1-TextBox 3587#5",
-     "name": "TextBox 3587",
-     "nameIndex": 5,
-     "groupPath": [
-      "health",
-      "metrics_30"
-     ],
-     "group": "metrics_30",
-     "outerGroup": "health",
-     "box": [
-      1636.67,
-      784.29,
+      1636.17,
+      778.17,
       100.81,
       22.43
      ],
@@ -12697,8 +10493,8 @@
      "group": "metrics_30",
      "outerGroup": "health",
      "box": [
-      1698.43,
-      804.53,
+      1697.93,
+      798.41,
       52.45,
       22.43
      ],
@@ -12749,9 +10545,9 @@
      "group": "metrics_30",
      "outerGroup": "health",
      "box": [
-      1716.88,
-      805.72,
-      61.85,
+      1716.38,
+      799.6,
+      78.13,
       19.03
      ],
      "kind": "text",
@@ -12762,7 +10558,7 @@
         "align": "left",
         "runs": [
          {
-          "t": "Sub-Saharan Africa average",
+          "t": "Sub-Saharan Africa average, 2024",
           "sz": 5.33,
           "b": false,
           "i": false,
@@ -12801,8 +10597,8 @@
      "group": "metrics_29",
      "outerGroup": "health",
      "box": [
-      1817.29,
-      717.84,
+      1816.79,
+      711.73,
       32.31,
       22.43
      ],
@@ -12853,8 +10649,8 @@
      "group": "metrics_29",
      "outerGroup": "health",
      "box": [
-      1840.83,
-      719.88,
+      1840.33,
+      713.77,
       35.82,
       12.74
      ],
@@ -12895,9 +10691,9 @@
      "structural": true
     },
     {
-     "id": "p1-TextBox 3587#6",
+     "id": "p1-TextBox 3587#5",
      "name": "TextBox 3587",
-     "nameIndex": 6,
+     "nameIndex": 5,
      "groupPath": [
       "health",
       "metrics_29"
@@ -12905,8 +10701,8 @@
      "group": "metrics_29",
      "outerGroup": "health",
      "box": [
-      1816.34,
-      698.11,
+      1815.84,
+      691.99,
       127.98,
       22.43
      ],
@@ -12977,8 +10773,8 @@
      "group": "metrics_29",
      "outerGroup": "health",
      "box": [
-      1878.09,
-      717.84,
+      1877.59,
+      711.73,
       52.45,
       22.43
      ],
@@ -13029,8 +10825,8 @@
      "group": "metrics_32",
      "outerGroup": "health",
      "box": [
-      1817.29,
-      760.86,
+      1816.79,
+      754.74,
       52.45,
       22.43
      ],
@@ -13091,8 +10887,8 @@
      "group": "metrics_32",
      "outerGroup": "health",
      "box": [
-      1851.07,
-      762.96,
+      1850.57,
+      756.84,
       35.82,
       12.74
      ],
@@ -13163,8 +10959,8 @@
      "group": "metrics_32",
      "outerGroup": "health",
      "box": [
-      1816.34,
-      741.28,
+      1815.84,
+      735.16,
       137.71,
       22.43
      ],
@@ -13235,8 +11031,8 @@
      "group": "metrics_32",
      "outerGroup": "health",
      "box": [
-      1878.09,
-      760.86,
+      1877.59,
+      754.74,
       52.45,
       22.43
      ],
@@ -13287,8 +11083,8 @@
      "group": "metrics_33",
      "outerGroup": "health",
      "box": [
-      1817.29,
-      804.53,
+      1816.79,
+      798.41,
       35.82,
       22.43
      ],
@@ -13339,8 +11135,8 @@
      "group": "metrics_33",
      "outerGroup": "health",
      "box": [
-      1840.83,
-      805.72,
+      1840.33,
+      799.6,
       35.82,
       12.74
      ],
@@ -13401,9 +11197,9 @@
      "structural": true
     },
     {
-     "id": "p1-TextBox 3587#7",
+     "id": "p1-TextBox 3587#6",
      "name": "TextBox 3587",
-     "nameIndex": 7,
+     "nameIndex": 6,
      "groupPath": [
       "health",
       "metrics_33"
@@ -13411,8 +11207,8 @@
      "group": "metrics_33",
      "outerGroup": "health",
      "box": [
-      1816.34,
-      784.29,
+      1815.84,
+      778.17,
       100.81,
       22.43
      ],
@@ -13483,8 +11279,8 @@
      "group": "metrics_33",
      "outerGroup": "health",
      "box": [
-      1878.09,
-      804.53,
+      1877.59,
+      798.41,
       52.45,
       22.43
      ],
@@ -13535,8 +11331,8 @@
      "group": "metrics_33",
      "outerGroup": "health",
      "box": [
-      1896.55,
-      805.72,
+      1896.04,
+      799.6,
       61.85,
       19.03
      ],
@@ -13548,7 +11344,7 @@
         "align": "left",
         "runs": [
          {
-          "t": "Africa",
+          "t": "Africa average",
           "sz": 5.33,
           "b": false,
           "i": false,
@@ -13568,7 +11364,7 @@
         "align": "left",
         "runs": [
          {
-          "t": "average",
+          "t": "in 2021",
           "sz": 5.33,
           "b": false,
           "i": false,
@@ -13592,7 +11388,7 @@
        6.0,
        3.0
       ],
-      "wrap": false
+      "wrap": true
      },
      "structural": true
     },
@@ -14067,7 +11863,7 @@
      "box": [
       2054.24,
       751.84,
-      67.21,
+      83.15,
       14.91
      ],
      "fill": "#F6F6F6",
@@ -14120,7 +11916,7 @@
      "box": [
       2054.24,
       772.28,
-      67.38,
+      83.15,
       14.96
      ],
      "fill": "#F6F6F6",
@@ -14173,7 +11969,7 @@
      "box": [
       2054.24,
       792.77,
-      67.21,
+      83.15,
       14.91
      ],
      "fill": "#F6F6F6",
@@ -14226,7 +12022,7 @@
      "box": [
       2054.24,
       813.21,
-      67.21,
+      83.15,
       14.91
      ],
      "fill": "#F6F6F6",
@@ -14279,7 +12075,7 @@
      "box": [
       2054.24,
       833.65,
-      67.21,
+      83.15,
       14.91
      ],
      "fill": "#F6F6F6",
@@ -14400,8 +12196,8 @@
      "group": "top_com_chart_half",
      "outerGroup": "top_com_chart_half",
      "box": [
-      1323.37,
-      950.79,
+      1303.97,
+      926.58,
       364.05,
       125.01
      ],
@@ -14530,8 +12326,8 @@
      "group": "top_com_list",
      "outerGroup": "top_com_chart_half",
      "box": [
-      1650.12,
-      957.94,
+      1630.73,
+      933.73,
       26.1,
       11.03
      ],
@@ -14582,8 +12378,8 @@
      "group": "top_com_list",
      "outerGroup": "top_com_chart_half",
      "box": [
-      1644.13,
-      967.19,
+      1624.73,
+      942.98,
       32.1,
       12.88
      ],
@@ -14634,8 +12430,8 @@
      "group": "top_com_list",
      "outerGroup": "top_com_chart_half",
      "box": [
-      1650.12,
-      978.38,
+      1630.73,
+      954.17,
       26.1,
       10.86
      ],
@@ -14686,8 +12482,8 @@
      "group": "top_com_list",
      "outerGroup": "top_com_chart_half",
      "box": [
-      1650.12,
-      988.47,
+      1630.73,
+      964.26,
       26.1,
       11.03
      ],
@@ -14738,8 +12534,8 @@
      "group": "top_com_list",
      "outerGroup": "top_com_chart_half",
      "box": [
-      1650.12,
-      998.65,
+      1630.73,
+      974.44,
       26.1,
       11.03
      ],
@@ -14790,8 +12586,8 @@
      "group": "top_com_list",
      "outerGroup": "top_com_chart_half",
      "box": [
-      1650.12,
-      1008.91,
+      1630.73,
+      984.7,
       26.1,
       10.86
      ],
@@ -14842,8 +12638,8 @@
      "group": "top_com_list",
      "outerGroup": "top_com_chart_half",
      "box": [
-      1650.12,
-      1019.0,
+      1630.73,
+      994.79,
       26.1,
       11.03
      ],
@@ -14894,8 +12690,8 @@
      "group": "top_com_list",
      "outerGroup": "top_com_chart_half",
      "box": [
-      1650.12,
-      1029.18,
+      1630.73,
+      1004.97,
       26.1,
       11.03
      ],
@@ -14946,8 +12742,8 @@
      "group": "top_com_list",
      "outerGroup": "top_com_chart_half",
      "box": [
-      1650.12,
-      1039.35,
+      1630.73,
+      1015.14,
       26.1,
       11.03
      ],
@@ -14998,8 +12794,8 @@
      "group": "top_com_list",
      "outerGroup": "top_com_chart_half",
      "box": [
-      1650.12,
-      1049.61,
+      1630.73,
+      1025.4,
       26.1,
       10.86
      ],
@@ -15049,8 +12845,8 @@
      "group": "top_com_chart_half",
      "outerGroup": "top_com_chart_half",
      "box": [
-      1637.41,
-      924.73,
+      1618.02,
+      900.52,
       37.7,
       24.38
      ],
@@ -15120,8 +12916,8 @@
      "group": "top_com_chart_half",
      "outerGroup": "top_com_chart_half",
      "box": [
-      1324.38,
-      934.44,
+      1304.99,
+      910.23,
       140.5,
       14.81
      ],
@@ -15171,8 +12967,8 @@
      "group": "top_com_chart_half",
      "outerGroup": "top_com_chart_half",
      "box": [
-      1324.38,
-      913.03,
+      1304.99,
+      888.82,
       143.27,
       20.82
      ],
@@ -15222,8 +13018,8 @@
      "group": "top_com_chart_half",
      "outerGroup": "top_com_chart_half",
      "box": [
-      1324.38,
-      1071.44,
+      1304.99,
+      1046.23,
       99.33,
       14.73
      ],
@@ -15272,6 +13068,5104 @@
       "wrap": true
      },
      "structural": true
+    },
+    {
+     "id": "p1-status_dpi",
+     "name": "status_dpi",
+     "nameIndex": 1,
+     "groupPath": [
+      "metrics_dpi"
+     ],
+     "group": "metrics_dpi",
+     "outerGroup": "metrics_dpi",
+     "box": [
+      1894.06,
+      68.11,
+      86.81,
+      25.85
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Launched",
+          "sz": 13.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": false
+     },
+     "structural": true
+    },
+    {
+     "id": "p1-TextBox 335",
+     "name": "TextBox 335",
+     "nameIndex": 1,
+     "groupPath": [
+      "metrics_dpi"
+     ],
+     "group": "metrics_dpi",
+     "outerGroup": "metrics_dpi",
+     "box": [
+      1894.48,
+      51.31,
+      78.9,
+      25.85
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Public",
+          "sz": 6.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       },
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "e-services",
+          "sz": 6.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": false
+     },
+     "structural": true
+    },
+    {
+     "id": "p1-status_dpi_year",
+     "name": "status_dpi_year",
+     "nameIndex": 1,
+     "groupPath": [
+      "metrics_dpi"
+     ],
+     "group": "metrics_dpi",
+     "outerGroup": "metrics_dpi",
+     "box": [
+      1894.31,
+      83.81,
+      50.75,
+      16.16
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "as of 2026",
+          "sz": 5.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "",
+          "sz": 5.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "",
+          "sz": 5.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     }
+    },
+    {
+     "id": "p1-Прямоугольник 387",
+     "name": "Прямоугольник 387",
+     "nameIndex": 1,
+     "groupPath": [
+      "digit"
+     ],
+     "group": "digit",
+     "outerGroup": "digit",
+     "box": [
+      1628.51,
+      113.29,
+      374.08,
+      171.38
+     ],
+     "fill": "#F2F2F2",
+     "kind": "shape",
+     "geom": "rect",
+     "structural": true
+    },
+    {
+     "id": "p1-broad_mob_conn",
+     "name": "broad_mob_conn",
+     "nameIndex": 1,
+     "groupPath": [
+      "digit"
+     ],
+     "group": "digit",
+     "outerGroup": "digit",
+     "box": [
+      1637.64,
+      233.69,
+      40.75,
+      22.43
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "84%",
+          "sz": 13.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       6.2,
+       3.1,
+       6.2,
+       3.1
+      ],
+      "wrap": true
+     }
+    },
+    {
+     "id": "p1-TextBox 97#2",
+     "name": "TextBox 97",
+     "nameIndex": 2,
+     "groupPath": [
+      "digit"
+     ],
+     "group": "digit",
+     "outerGroup": "digit",
+     "box": [
+      1637.64,
+      216.46,
+      106.18,
+      22.43
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "3G+ connections, % of mobile connections",
+          "sz": 6.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "",
+          "sz": 6.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "",
+          "sz": 6.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "",
+          "sz": 6.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "",
+          "sz": 6.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       6.2,
+       3.1,
+       6.2,
+       3.1
+      ],
+      "wrap": true
+     }
+    },
+    {
+     "id": "p1-broad_mob_conn_rank",
+     "name": "broad_mob_conn_rank",
+     "nameIndex": 1,
+     "groupPath": [
+      "digit"
+     ],
+     "group": "digit",
+     "outerGroup": "digit",
+     "box": [
+      1669.47,
+      233.69,
+      60.39,
+      22.43
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "35/54",
+          "sz": 13.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#9A4937",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       6.2,
+       3.1,
+       6.2,
+       3.1
+      ],
+      "wrap": true
+     }
+    },
+    {
+     "id": "p1-broad_mob_conn_year",
+     "name": "broad_mob_conn_year",
+     "nameIndex": 1,
+     "groupPath": [
+      "digit"
+     ],
+     "group": "digit",
+     "outerGroup": "digit",
+     "box": [
+      1637.64,
+      249.1,
+      40.75,
+      12.74
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "2025",
+          "sz": 5.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "",
+          "sz": 5.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       6.2,
+       3.1,
+       6.2,
+       3.1
+      ],
+      "wrap": false
+     }
+    },
+    {
+     "id": "p1-median_speed_fixed_internet_ookla",
+     "name": "median_speed_fixed_internet_ookla",
+     "nameIndex": 1,
+     "groupPath": [
+      "digit"
+     ],
+     "group": "digit",
+     "outerGroup": "digit",
+     "box": [
+      1774.81,
+      233.69,
+      32.01,
+      22.43
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "19",
+          "sz": 13.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       6.2,
+       3.1,
+       6.2,
+       3.1
+      ],
+      "wrap": true
+     }
+    },
+    {
+     "id": "p1-TextBox 3707",
+     "name": "TextBox 3707",
+     "nameIndex": 1,
+     "groupPath": [
+      "digit"
+     ],
+     "group": "digit",
+     "outerGroup": "digit",
+     "box": [
+      1774.81,
+      216.46,
+      102.28,
+      22.43
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Median fixed broadband download speed, Mbps*",
+          "sz": 6.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       6.2,
+       3.1,
+       6.2,
+       3.1
+      ],
+      "wrap": true
+     }
+    },
+    {
+     "id": "p1-TextBox 3705",
+     "name": "TextBox 3705",
+     "nameIndex": 1,
+     "groupPath": [
+      "digit"
+     ],
+     "group": "digit",
+     "outerGroup": "digit",
+     "box": [
+      1774.81,
+      249.1,
+      32.01,
+      12.74
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "2026",
+          "sz": 5.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "",
+          "sz": 5.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       6.2,
+       3.1,
+       6.2,
+       3.1
+      ],
+      "wrap": false
+     }
+    },
+    {
+     "id": "p1-TextBox 3709",
+     "name": "TextBox 3709",
+     "nameIndex": 1,
+     "groupPath": [
+      "digit"
+     ],
+     "group": "digit",
+     "outerGroup": "digit",
+     "box": [
+      1810.64,
+      233.69,
+      43.52,
+      22.43
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "128",
+          "sz": 13.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#9A4937",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       6.2,
+       3.1,
+       6.2,
+       3.1
+      ],
+      "wrap": true
+     }
+    },
+    {
+     "id": "p1-TextBox 3710",
+     "name": "TextBox 3710",
+     "nameIndex": 1,
+     "groupPath": [
+      "digit"
+     ],
+     "group": "digit",
+     "outerGroup": "digit",
+     "box": [
+      1810.64,
+      249.1,
+      59.53,
+      12.74
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "world average",
+          "sz": 5.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#9A4937",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       6.2,
+       3.1,
+       6.2,
+       3.1
+      ],
+      "wrap": true
+     },
+     "structural": true
+    },
+    {
+     "id": "p1-ind_mob",
+     "name": "ind_mob",
+     "nameIndex": 1,
+     "groupPath": [
+      "digit"
+     ],
+     "group": "digit",
+     "outerGroup": "digit",
+     "box": [
+      1774.81,
+      183.43,
+      39.21,
+      22.43
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "85%",
+          "sz": 13.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       6.2,
+       3.1,
+       6.2,
+       3.1
+      ],
+      "wrap": true
+     }
+    },
+    {
+     "id": "p1-TextBox 90",
+     "name": "TextBox 90",
+     "nameIndex": 1,
+     "groupPath": [
+      "digit"
+     ],
+     "group": "digit",
+     "outerGroup": "digit",
+     "box": [
+      1774.81,
+      166.77,
+      79.35,
+      22.43
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Mobile connections, % of population",
+          "sz": 6.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "",
+          "sz": 6.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "",
+          "sz": 6.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       6.2,
+       3.1,
+       6.2,
+       3.1
+      ],
+      "wrap": true
+     },
+     "structural": true
+    },
+    {
+     "id": "p1-ind_mob_rank",
+     "name": "ind_mob_rank",
+     "nameIndex": 1,
+     "groupPath": [
+      "digit"
+     ],
+     "group": "digit",
+     "outerGroup": "digit",
+     "box": [
+      1810.64,
+      183.43,
+      49.32,
+      22.43
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "35/54",
+          "sz": 13.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#9A4937",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       6.2,
+       3.1,
+       6.2,
+       3.1
+      ],
+      "wrap": true
+     }
+    },
+    {
+     "id": "p1-ind_mob_year",
+     "name": "ind_mob_year",
+     "nameIndex": 1,
+     "groupPath": [
+      "digit"
+     ],
+     "group": "digit",
+     "outerGroup": "digit",
+     "box": [
+      1774.81,
+      200.26,
+      32.01,
+      12.74
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "2025",
+          "sz": 5.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "",
+          "sz": 5.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       6.2,
+       3.1,
+       6.2,
+       3.1
+      ],
+      "wrap": false
+     }
+    },
+    {
+     "id": "p1-price_mob_internet",
+     "name": "price_mob_internet",
+     "nameIndex": 1,
+     "groupPath": [
+      "digit"
+     ],
+     "group": "digit",
+     "outerGroup": "digit",
+     "box": [
+      1637.64,
+      183.43,
+      40.75,
+      22.43
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "1,5",
+          "sz": 13.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       6.2,
+       3.1,
+       6.2,
+       3.1
+      ],
+      "wrap": true
+     }
+    },
+    {
+     "id": "p1-TextBox 132#5",
+     "name": "TextBox 132",
+     "nameIndex": 5,
+     "groupPath": [
+      "digit"
+     ],
+     "group": "digit",
+     "outerGroup": "digit",
+     "box": [
+      1637.64,
+      166.77,
+      90.24,
+      22.43
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Mobile data price per GB, USD",
+          "sz": 6.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       6.2,
+       3.1,
+       6.2,
+       3.1
+      ],
+      "wrap": true
+     }
+    },
+    {
+     "id": "p1-price_mob_internet_rank",
+     "name": "price_mob_internet_rank",
+     "nameIndex": 1,
+     "groupPath": [
+      "digit"
+     ],
+     "group": "digit",
+     "outerGroup": "digit",
+     "box": [
+      1669.47,
+      183.43,
+      46.94,
+      22.43
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "30",
+          "sz": 13.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#9A4937",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "/54",
+          "sz": 13.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#9A4937",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       6.2,
+       3.1,
+       6.2,
+       3.1
+      ],
+      "wrap": true
+     }
+    },
+    {
+     "id": "p1-price_mob_internet_year",
+     "name": "price_mob_internet_year",
+     "nameIndex": 1,
+     "groupPath": [
+      "digit"
+     ],
+     "group": "digit",
+     "outerGroup": "digit",
+     "box": [
+      1637.64,
+      200.26,
+      35.21,
+      12.74
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "2025",
+          "sz": 5.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       6.2,
+       3.1,
+       6.2,
+       3.1
+      ],
+      "wrap": false
+     }
+    },
+    {
+     "id": "p1-made_rec_paym",
+     "name": "made_rec_paym",
+     "nameIndex": 1,
+     "groupPath": [
+      "digit"
+     ],
+     "group": "digit",
+     "outerGroup": "digit",
+     "box": [
+      1774.81,
+      130.78,
+      46.52,
+      22.43
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "21%",
+          "sz": 13.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       6.2,
+       3.1,
+       6.2,
+       3.1
+      ],
+      "wrap": true
+     }
+    },
+    {
+     "id": "p1-TextBox 138#3",
+     "name": "TextBox 138",
+     "nameIndex": 3,
+     "groupPath": [
+      "digit"
+     ],
+     "group": "digit",
+     "outerGroup": "digit",
+     "box": [
+      1774.81,
+      113.29,
+      105.62,
+      22.43
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Population using digital payments, %",
+          "sz": 6.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       6.2,
+       3.1,
+       6.2,
+       3.1
+      ],
+      "wrap": true
+     }
+    },
+    {
+     "id": "p1-benchmark_made_rec_paym_value",
+     "name": "benchmark_made_rec_paym_value",
+     "nameIndex": 1,
+     "groupPath": [
+      "digit"
+     ],
+     "group": "digit",
+     "outerGroup": "digit",
+     "box": [
+      1810.64,
+      130.78,
+      43.59,
+      22.43
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "36%",
+          "sz": 13.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#9A4937",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       6.2,
+       3.1,
+       6.2,
+       3.1
+      ],
+      "wrap": true
+     }
+    },
+    {
+     "id": "p1-made_rec_paym_year#2",
+     "name": "made_rec_paym_year",
+     "nameIndex": 2,
+     "groupPath": [
+      "digit"
+     ],
+     "group": "digit",
+     "outerGroup": "digit",
+     "box": [
+      1774.81,
+      146.61,
+      35.82,
+      12.74
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "2024",
+          "sz": 5.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "",
+          "sz": 5.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       6.2,
+       3.1,
+       6.2,
+       3.1
+      ],
+      "wrap": false
+     }
+    },
+    {
+     "id": "p1-TextBox 165",
+     "name": "TextBox 165",
+     "nameIndex": 1,
+     "groupPath": [
+      "digit"
+     ],
+     "group": "digit",
+     "outerGroup": "digit",
+     "box": [
+      1810.64,
+      146.61,
+      70.52,
+      19.2
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Sub-Saharan Africa average, 2024",
+          "sz": 5.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#9A4937",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       6.2,
+       3.1,
+       6.2,
+       3.1
+      ],
+      "wrap": true
+     }
+    },
+    {
+     "id": "p1-ind_internet",
+     "name": "ind_internet",
+     "nameIndex": 1,
+     "groupPath": [
+      "digit"
+     ],
+     "group": "digit",
+     "outerGroup": "digit",
+     "box": [
+      1637.64,
+      130.78,
+      47.16,
+      22.43
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "33%",
+          "sz": 13.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       6.2,
+       3.1,
+       6.2,
+       3.1
+      ],
+      "wrap": true
+     }
+    },
+    {
+     "id": "p1-TextBox 3587#7",
+     "name": "TextBox 3587",
+     "nameIndex": 7,
+     "groupPath": [
+      "digit"
+     ],
+     "group": "digit",
+     "outerGroup": "digit",
+     "box": [
+      1637.64,
+      113.29,
+      115.77,
+      22.43
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Internet users, % of population",
+          "sz": 6.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       6.2,
+       3.1,
+       6.2,
+       3.1
+      ],
+      "wrap": true
+     },
+     "structural": true
+    },
+    {
+     "id": "p1-ind_internet_rank",
+     "name": "ind_internet_rank",
+     "nameIndex": 1,
+     "groupPath": [
+      "digit"
+     ],
+     "group": "digit",
+     "outerGroup": "digit",
+     "box": [
+      1669.47,
+      130.78,
+      54.32,
+      22.43
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "32/54",
+          "sz": 13.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#9A4937",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       6.2,
+       3.1,
+       6.2,
+       3.1
+      ],
+      "wrap": true
+     }
+    },
+    {
+     "id": "p1-ind_internet_year",
+     "name": "ind_internet_year",
+     "nameIndex": 1,
+     "groupPath": [
+      "digit"
+     ],
+     "group": "digit",
+     "outerGroup": "digit",
+     "box": [
+      1637.64,
+      146.61,
+      40.75,
+      12.74
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "2024",
+          "sz": 5.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "",
+          "sz": 5.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "",
+          "sz": 5.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "",
+          "sz": 5.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       6.2,
+       3.1,
+       6.2,
+       3.1
+      ],
+      "wrap": false
+     }
+    },
+    {
+     "id": "p1-digital_title",
+     "name": "digital_title",
+     "nameIndex": 1,
+     "groupPath": [
+      "digit"
+     ],
+     "group": "digit",
+     "outerGroup": "digit",
+     "box": [
+      1342.83,
+      108.79,
+      245.81,
+      20.82
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Digital economy",
+          "sz": 12.0,
+          "b": true,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       6.2,
+       3.1,
+       6.2,
+       3.1
+      ],
+      "wrap": true
+     },
+     "structural": true
+    },
+    {
+     "id": "p1-TextBox 3713",
+     "name": "TextBox 3713",
+     "nameIndex": 1,
+     "groupPath": [
+      "digit"
+     ],
+     "group": "digit",
+     "outerGroup": "digit",
+     "box": [
+      1342.83,
+      130.07,
+      186.72,
+      15.97
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "International fiber-optic cables",
+          "sz": 8.0,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       6.2,
+       3.1,
+       6.2,
+       3.1
+      ],
+      "wrap": true
+     },
+     "structural": true
+    },
+    {
+     "id": "p1-digit_map",
+     "name": "digit_map",
+     "nameIndex": 1,
+     "groupPath": [
+      "digit"
+     ],
+     "group": "digit",
+     "outerGroup": "digit",
+     "box": [
+      1348.91,
+      149.92,
+      178.21,
+      128.94
+     ],
+     "kind": "image",
+     "image": {
+      "src": "image9.png",
+      "crop": {
+       "l": -0.00259,
+       "t": 0.0,
+       "r": 0.0,
+       "b": 0.0
+      }
+     }
+    },
+    {
+     "id": "p1-Прямая соединительная линия 3637",
+     "name": "Прямая соединительная линия 3637",
+     "nameIndex": 1,
+     "groupPath": [
+      "digit"
+     ],
+     "group": "digit",
+     "outerGroup": "digit",
+     "box": [
+      1535.16,
+      157.86,
+      7.34,
+      0.0
+     ],
+     "line": {
+      "color": "#D8A5A3",
+      "w": 2.92,
+      "dash": null
+     },
+     "kind": "line",
+     "flipH": false,
+     "flipV": false
+    },
+    {
+     "id": "p1-TextBox 3728",
+     "name": "TextBox 3728",
+     "nameIndex": 1,
+     "groupPath": [
+      "digit"
+     ],
+     "group": "digit",
+     "outerGroup": "digit",
+     "box": [
+      1542.81,
+      149.88,
+      111.55,
+      22.43
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "fiber-optic",
+          "sz": 6.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       },
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "cables",
+          "sz": 6.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       6.2,
+       3.1,
+       6.2,
+       3.1
+      ],
+      "wrap": false
+     },
+     "structural": true
+    },
+    {
+     "id": "p1-Овал 110",
+     "name": "Овал 110",
+     "nameIndex": 1,
+     "groupPath": [
+      "digit"
+     ],
+     "group": "digit",
+     "outerGroup": "digit",
+     "box": [
+      1536.07,
+      180.57,
+      4.89,
+      4.89
+     ],
+     "fill": "#000000",
+     "line": {
+      "color": "#000000",
+      "w": 0.49,
+      "dash": null
+     },
+     "kind": "shape",
+     "geom": "ellipse"
+    },
+    {
+     "id": "p1-TextBox 3722",
+     "name": "TextBox 3722",
+     "nameIndex": 1,
+     "groupPath": [
+      "digit"
+     ],
+     "group": "digit",
+     "outerGroup": "digit",
+     "box": [
+      1542.57,
+      174.28,
+      81.16,
+      22.43
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "major",
+          "sz": 6.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       },
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "cities",
+          "sz": 6.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       6.2,
+       3.1,
+       6.2,
+       3.1
+      ],
+      "wrap": false
+     },
+     "structural": true
+    },
+    {
+     "id": "p1-digit_source",
+     "name": "digit_source",
+     "nameIndex": 1,
+     "groupPath": [
+      "digit"
+     ],
+     "group": "digit",
+     "outerGroup": "digit",
+     "box": [
+      1637.64,
+      263.02,
+      129.73,
+      14.36
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Source: TRIM calculations",
+          "sz": 6.67,
+          "b": false,
+          "i": true,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "",
+          "sz": 6.67,
+          "b": false,
+          "i": true,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "",
+          "sz": 6.67,
+          "b": false,
+          "i": true,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       6.2,
+       3.1,
+       6.2,
+       3.1
+      ],
+      "wrap": true
+     },
+     "structural": true
+    },
+    {
+     "id": "p1-infra_legend_auto_icon#2",
+     "name": "infra_legend_auto_icon",
+     "nameIndex": 2,
+     "groupPath": [
+      "digit",
+      "infra_legend_auto"
+     ],
+     "group": "infra_legend_auto",
+     "outerGroup": "digit",
+     "box": [
+      1536.07,
+      207.64,
+      8.74,
+      0.0
+     ],
+     "line": {
+      "color": "#868686",
+      "w": 2.0,
+      "dash": null
+     },
+     "kind": "line",
+     "flipH": false,
+     "flipV": false
+    },
+    {
+     "id": "p1-infra_legend_auto_text#2",
+     "name": "infra_legend_auto_text",
+     "nameIndex": 2,
+     "groupPath": [
+      "digit",
+      "infra_legend_auto"
+     ],
+     "group": "infra_legend_auto",
+     "outerGroup": "digit",
+     "box": [
+      1539.75,
+      198.18,
+      110.09,
+      25.85
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "main",
+          "sz": 6.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       },
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "roads",
+          "sz": 6.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": false
+     },
+     "structural": true
+    },
+    {
+     "id": "p1-mode_IPS_ru",
+     "name": "mode_IPS_ru",
+     "nameIndex": 1,
+     "groupPath": [
+      "digit",
+      "metrics_ips"
+     ],
+     "group": "metrics_ips",
+     "outerGroup": "digit",
+     "box": [
+      1888.62,
+      181.63,
+      102.28,
+      24.23
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Cross-sectoral",
+          "sz": 12.0,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": false
+     },
+     "structural": true
+    },
+    {
+     "id": "p1-TextBox 243",
+     "name": "TextBox 243",
+     "nameIndex": 1,
+     "groupPath": [
+      "digit",
+      "metrics_ips"
+     ],
+     "group": "metrics_ips",
+     "outerGroup": "digit",
+     "box": [
+      1888.44,
+      165.81,
+      86.48,
+      25.85
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Instant payment system",
+          "sz": 6.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     },
+     "structural": true
+    },
+    {
+     "id": "p1-mode_IPS_ru_year",
+     "name": "mode_IPS_ru_year",
+     "nameIndex": 1,
+     "groupPath": [
+      "digit",
+      "metrics_ips"
+     ],
+     "group": "metrics_ips",
+     "outerGroup": "digit",
+     "box": [
+      1888.85,
+      196.62,
+      51.74,
+      16.16
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "2026",
+          "sz": 5.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "",
+          "sz": 5.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": false
+     }
+    },
+    {
+     "id": "p1-status_id",
+     "name": "status_id",
+     "nameIndex": 1,
+     "groupPath": [
+      "digit",
+      "metrics_id"
+     ],
+     "group": "metrics_id",
+     "outerGroup": "digit",
+     "box": [
+      1887.66,
+      233.69,
+      118.33,
+      21.0
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "План/Пилот",
+          "sz": 9.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     },
+     "structural": true
+    },
+    {
+     "id": "p1-TextBox 331",
+     "name": "TextBox 331",
+     "nameIndex": 1,
+     "groupPath": [
+      "digit",
+      "metrics_id"
+     ],
+     "group": "metrics_id",
+     "outerGroup": "digit",
+     "box": [
+      1887.79,
+      217.62,
+      94.5,
+      17.77
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Digital ID",
+          "sz": 6.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "",
+          "sz": 6.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     },
+     "structural": true
+    },
+    {
+     "id": "p1-status_id_year",
+     "name": "status_id_year",
+     "nameIndex": 1,
+     "groupPath": [
+      "digit",
+      "metrics_id"
+     ],
+     "group": "metrics_id",
+     "outerGroup": "digit",
+     "box": [
+      1887.27,
+      245.69,
+      87.74,
+      16.16
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "as of 2026",
+          "sz": 5.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "",
+          "sz": 5.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "",
+          "sz": 5.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     }
+    },
+    {
+     "id": "p1-datacenters",
+     "name": "datacenters",
+     "nameIndex": 1,
+     "groupPath": [
+      "digit",
+      "metrics_cod"
+     ],
+     "group": "metrics_cod",
+     "outerGroup": "digit",
+     "box": [
+      1891.84,
+      131.88,
+      94.67,
+      25.85
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "1",
+          "sz": 13.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     }
+    },
+    {
+     "id": "p1-TextBox 339",
+     "name": "TextBox 339",
+     "nameIndex": 1,
+     "groupPath": [
+      "digit",
+      "metrics_cod"
+     ],
+     "group": "metrics_cod",
+     "outerGroup": "digit",
+     "box": [
+      1891.97,
+      113.2,
+      94.5,
+      25.85
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Number",
+          "sz": 6.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       },
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "of data centers",
+          "sz": 6.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     },
+     "structural": true
+    },
+    {
+     "id": "p1-TextBox 3604",
+     "name": "TextBox 3604",
+     "nameIndex": 1,
+     "outerGroup": "Group 353",
+     "box": [
+      2694.73,
+      104.29,
+      91.75,
+      23.04
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Ports",
+          "sz": 13.33,
+          "b": true,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       6.8,
+       3.4,
+       6.8,
+       3.4
+      ],
+      "wrap": false
+     },
+     "structural": true
+    },
+    {
+     "id": "p1-ports_title",
+     "name": "ports_title",
+     "nameIndex": 1,
+     "outerGroup": "Group 353",
+     "box": [
+      2694.73,
+      122.15,
+      199.67,
+      16.58
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "В стране действует ",
+          "sz": 8.0,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "17 ",
+          "sz": 8.0,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "портов",
+          "sz": 8.0,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 3.8,
+        "bullet": null,
+        "marginLeft": 0.0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       6.8,
+       3.4,
+       6.8,
+       3.4
+      ],
+      "wrap": true
+     }
+    },
+    {
+     "id": "p1-Рисунок 55",
+     "name": "Рисунок 55",
+     "nameIndex": 1,
+     "outerGroup": "Group 353",
+     "box": [
+      2699.58,
+      151.4,
+      10.73,
+      10.73
+     ],
+     "kind": "image",
+     "image": {
+      "svg": "image10.svg"
+     },
+     "structural": true
+    },
+    {
+     "id": "p1-port_1_card",
+     "name": "port_1_card",
+     "nameIndex": 1,
+     "outerGroup": "Group 353",
+     "box": [
+      2706.87,
+      148.29,
+      328.72,
+      48.89
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Александрия",
+          "sz": 8.0,
+          "b": true,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": " (3 032 судна в год)",
+          "sz": 8.0,
+          "b": true,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       },
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Доля морского импорта – ",
+          "sz": 8.0,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "29%",
+          "sz": 8.0,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": ", экспорта – ",
+          "sz": 8.0,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "21%",
+          "sz": 8.0,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       },
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Main product groups in transit",
+          "sz": 8.0,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": ":",
+          "sz": 9.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       },
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "● ",
+          "sz": 9.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "Минпродукты ",
+          "sz": 8.0,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "● ",
+          "sz": 9.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "Раст. продукты ",
+          "sz": 8.0,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "● ",
+          "sz": 9.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "Металлы ",
+          "sz": 8.0,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       6.8,
+       3.4,
+       6.8,
+       3.4
+      ],
+      "wrap": true
+     }
+    },
+    {
+     "id": "p1-ports_caption",
+     "name": "ports_caption",
+     "nameIndex": 1,
+     "outerGroup": "Group 353",
+     "box": [
+      2694.73,
+      133.13,
+      76.43,
+      18.19
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Top 3 ports",
+          "sz": 9.33,
+          "b": false,
+          "i": false,
+          "u": true,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       6.8,
+       3.4,
+       6.8,
+       3.4
+      ],
+      "wrap": true
+     }
+    },
+    {
+     "id": "p1-Рисунок 3618",
+     "name": "Рисунок 3618",
+     "nameIndex": 1,
+     "outerGroup": "Group 353",
+     "box": [
+      2699.58,
+      198.67,
+      10.73,
+      10.73
+     ],
+     "kind": "image",
+     "image": {
+      "svg": "image10.svg"
+     },
+     "structural": true
+    },
+    {
+     "id": "p1-port_2_card",
+     "name": "port_2_card",
+     "nameIndex": 1,
+     "outerGroup": "Group 353",
+     "box": [
+      2705.63,
+      195.55,
+      338.0,
+      48.89
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Думьят",
+          "sz": 8.0,
+          "b": true,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": " (2 142 судна в год)",
+          "sz": 8.0,
+          "b": true,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       },
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Доля морского импорта – ",
+          "sz": 8.0,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "16%",
+          "sz": 8.0,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": ", экспорта – ",
+          "sz": 8.0,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "15%",
+          "sz": 8.0,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       },
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Main product groups in transit",
+          "sz": 8.0,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": ":",
+          "sz": 9.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       },
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "● ",
+          "sz": 9.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "Минпродукты ",
+          "sz": 8.0,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "● ",
+          "sz": 9.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "Химпром ",
+          "sz": 8.0,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "● ",
+          "sz": 9.33,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "Раст. продукты ",
+          "sz": 8.0,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       6.8,
+       3.4,
+       6.8,
+       3.4
+      ],
+      "wrap": true
+     }
+    },
+    {
+     "id": "p1-port_3_card",
+     "name": "port_3_card",
+     "nameIndex": 1,
+     "outerGroup": "Group 353",
+     "box": [
+      2706.87,
+      244.24,
+      389.58,
+      45.66
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Эль-Дехейла",
+          "sz": 8.0,
+          "b": true,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": " (1 555 судов в год)",
+          "sz": 8.0,
+          "b": true,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       },
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Доля морского импорта – ",
+          "sz": 8.0,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "26%",
+          "sz": 8.0,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": ", экспорта – ",
+          "sz": 8.0,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "8%",
+          "sz": 8.0,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       },
+       {
+        "align": "left",
+        "runs": [],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0,
+        "endSz": 8.0
+       },
+       {
+        "align": "left",
+        "runs": [],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0,
+        "endSz": 8.0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       6.8,
+       3.4,
+       6.8,
+       3.4
+      ],
+      "wrap": true
+     }
+    },
+    {
+     "id": "p1-Рисунок 3621",
+     "name": "Рисунок 3621",
+     "nameIndex": 1,
+     "outerGroup": "Group 353",
+     "box": [
+      2699.58,
+      246.51,
+      10.73,
+      10.73
+     ],
+     "kind": "image",
+     "image": {
+      "svg": "image10.svg"
+     },
+     "structural": true
+    },
+    {
+     "id": "p1-map_source#2",
+     "name": "map_source",
+     "nameIndex": 2,
+     "box": [
+      2408.99,
+      253.92,
+      561.62,
+      17.77
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Source: Colombo, S., Pant, R., Young, M. et al. The African Transport Systems Database – a geospatial database of multi-modal connected networks. Sci Data 13, 166 (2026).",
+          "sz": 6.67,
+          "b": false,
+          "i": true,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "",
+          "sz": 6.67,
+          "b": false,
+          "i": true,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "",
+          "sz": 6.67,
+          "b": false,
+          "i": true,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "",
+          "sz": 6.67,
+          "b": false,
+          "i": true,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       9.6,
+       4.8,
+       9.6,
+       4.8
+      ],
+      "wrap": true
+     },
+     "structural": true
+    },
+    {
+     "id": "p1-water_chart",
+     "name": "water_chart",
+     "nameIndex": 1,
+     "groupPath": [
+      "water"
+     ],
+     "group": "water",
+     "outerGroup": "water",
+     "box": [
+      1634.8,
+      358.23,
+      167.0,
+      98.34
+     ],
+     "kind": "chart",
+     "chart": {
+      "kind": "bar",
+      "plot": {
+       "x": 0.08426709929246565,
+       "y": 0.07713137748587405,
+       "w": 0.8852457012939711,
+       "h": 0.7653522171168495
+      },
+      "barDir": "col",
+      "grouping": "clustered",
+      "holeSize": null,
+      "gapWidth": 50,
+      "overlap": -27,
+      "categories": [
+       "Sub-Saharan\nAfrica",
+       "Guinea",
+       "World"
+      ],
+      "categoriesOuter": null,
+      "series": [
+       {
+        "name": "Improved source\n(<30 min round trip)",
+        "format": "0%",
+        "values": [
+         0.675358,
+         0.741925,
+         0.914529
+        ],
+        "color": "#4190CB",
+        "points": {
+         "0": "#4190CB99",
+         "1": "#4190CB",
+         "2": "#4190CB99"
+        },
+        "labels": {
+         "showVal": true,
+         "showCat": false,
+         "showPercent": false,
+         "showSer": false,
+         "position": "outEnd",
+         "numFmt": "0%",
+         "font": {
+          "sz": 6.67,
+          "b": false,
+          "color": "#000000"
+         },
+         "points": {
+          "2": {
+           "dx": 0.004503945385229022,
+           "dy": 0.007201526496797593
+          }
+         }
+        },
+        "kind": "bar"
+       }
+      ],
+      "legend": null,
+      "shapes": null,
+      "labels": {
+       "showVal": false,
+       "showCat": false,
+       "showPercent": false,
+       "showSer": false,
+       "position": null,
+       "numFmt": null,
+       "font": null,
+       "points": {}
+      },
+      "axis": {
+       "valVisible": true,
+       "valGrid": false,
+       "valFormat": "0%",
+       "valFont": {
+        "sz": 6.67,
+        "b": false,
+        "color": "#000000"
+       },
+       "valMin": 0.0,
+       "valMax": 1.0,
+       "valUnit": 0.2,
+       "valLine": {
+        "color": "#000000",
+        "w": 0.4,
+        "dash": null
+       },
+       "valTick": "out",
+       "catVisible": true,
+       "catFont": {
+        "sz": 6.67,
+        "b": false,
+        "color": "#000000"
+       },
+       "catLine": {
+        "color": "#000000",
+        "w": 0.4,
+        "dash": null
+       },
+       "catTick": "none"
+      },
+      "axis2": null,
+      "font": {
+       "sz": 6.67,
+       "b": false,
+       "color": "#000000"
+      }
+     }
+    },
+    {
+     "id": "p1-water_title",
+     "name": "water_title",
+     "nameIndex": 1,
+     "groupPath": [
+      "water"
+     ],
+     "group": "water",
+     "outerGroup": "water",
+     "box": [
+      1628.4,
+      318.4,
+      224.38,
+      15.97
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Access to water – medium",
+          "sz": 8.0,
+          "b": true,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       6.2,
+       3.1,
+       6.2,
+       3.1
+      ],
+      "wrap": true
+     },
+     "structural": true
+    },
+    {
+     "id": "p1-water_caption",
+     "name": "water_caption",
+     "nameIndex": 1,
+     "groupPath": [
+      "water"
+     ],
+     "group": "water",
+     "outerGroup": "water",
+     "box": [
+      1630.06,
+      330.27,
+      146.62,
+      28.86
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Access to improved water sources (under 30 min round trip), share of population, 2024",
+          "sz": 6.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       4.6,
+       2.3,
+       4.6,
+       2.3
+      ],
+      "wrap": true
+     }
+    },
+    {
+     "id": "p1-water_comment_brief",
+     "name": "water_comment_brief",
+     "nameIndex": 1,
+     "groupPath": [
+      "water"
+     ],
+     "group": "water",
+     "outerGroup": "water",
+     "box": [
+      1808.72,
+      326.13,
+      83.15,
+      129.19
+     ],
+     "fill": "#CDDEEF",
+     "kind": "shape",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "28.4% of households have no handwashing facility and 11.8% of people practice open defecation, raising the risk of water contamination.",
+          "sz": 6.67,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       6.8,
+       6.8,
+       5.7,
+       3.8
+      ],
+      "wrap": true
+     }
+    },
+    {
+     "id": "p1-water_source",
+     "name": "water_source",
+     "nameIndex": 1,
+     "groupPath": [
+      "water"
+     ],
+     "group": "water",
+     "outerGroup": "water",
+     "box": [
+      1628.45,
+      459.9,
+      176.74,
+      14.36
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Source: WHO",
+          "sz": 6.67,
+          "b": false,
+          "i": true,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "",
+          "sz": 6.67,
+          "b": false,
+          "i": true,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "",
+          "sz": 6.67,
+          "b": false,
+          "i": true,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       6.2,
+       3.1,
+       6.2,
+       3.1
+      ],
+      "wrap": true
+     },
+     "structural": true
+    },
+    {
+     "id": "p1-import_chart",
+     "name": "import_chart",
+     "nameIndex": 1,
+     "groupPath": [
+      "sheet_import_half",
+      "import"
+     ],
+     "group": "import",
+     "outerGroup": "sheet_import_half",
+     "box": [
+      2564.82,
+      318.4,
+      253.58,
+      145.82
+     ],
+     "kind": "chart",
+     "chart": {
+      "kind": "bar",
+      "plot": {
+       "x": 0.35302780729720157,
+       "y": 0.15842630667787205,
+       "w": 0.5774847608447752,
+       "h": 0.7099072741000848
+      },
+      "barDir": "bar",
+      "grouping": "percentStacked",
+      "holeSize": null,
+      "gapWidth": 50,
+      "overlap": 100,
+      "categories": [
+       "Other",
+       "Стройматериалы",
+       "Wood",
+       "Textiles",
+       "Metals",
+       "Mechanical equip.",
+       "Vegetable products",
+       "Oil products, gas",
+       "Machinery & equip.",
+       "Chemicals"
+      ],
+      "categoriesOuter": null,
+      "series": [
+       {
+        "name": "China",
+        "format": "General",
+        "values": [
+         0.777022,
+         0.6564,
+         0.3676,
+         0.8202,
+         0.618362,
+         0.454,
+         0.019,
+         0.0061,
+         0.5321,
+         0.2439
+        ],
+        "color": "#173A54",
+        "points": {},
+        "labels": null,
+        "kind": "bar"
+       },
+       {
+        "name": "India",
+        "format": "General",
+        "values": [
+         0.025097,
+         0.1733,
+         0.1711,
+         0.0578,
+         0.090509,
+         0.0416,
+         0.204,
+         0.0052,
+         0.1102,
+         0.1128
+        ],
+        "color": "#4190CB",
+        "points": {},
+        "labels": null,
+        "kind": "bar"
+       },
+       {
+        "name": "Saudi Arabia",
+        "format": "General",
+        "values": [
+         0.0038,
+         0.0116,
+         0.0138,
+         0.0033,
+         0.0036,
+         0.0003,
+         0.0027,
+         0.354,
+         0.0008,
+         0.0428
+        ],
+        "color": "#80B5DC",
+        "points": {},
+        "labels": null,
+        "kind": "bar"
+       },
+       {
+        "name": "US",
+        "format": "General",
+        "values": [
+         0.017898,
+         0.0035,
+         0.029,
+         0.0163,
+         0.008701,
+         0.0897,
+         0.1907,
+         0.0025,
+         0.081,
+         0.0369
+        ],
+        "color": "#C0DAEE",
+        "points": {},
+        "labels": null,
+        "kind": "bar"
+       },
+       {
+        "name": "Kuwait",
+        "format": "General",
+        "values": [
+         0.0,
+         0.0,
+         0.0,
+         0.0,
+         0.0,
+         0.0,
+         0.0,
+         0.5004,
+         0.0,
+         0.0002
+        ],
+        "color": "#C0DAEECC",
+        "points": {},
+        "labels": null,
+        "kind": "bar"
+       },
+       {
+        "name": "Other",
+        "format": "#,##0",
+        "values": [
+         0.176182,
+         0.1552,
+         0.4185,
+         0.1024,
+         0.278828,
+         0.4144,
+         0.5836,
+         0.1318,
+         0.2759,
+         0.5634
+        ],
+        "color": "#D9D9D9B8",
+        "points": {},
+        "labels": null,
+        "kind": "bar"
+       }
+      ],
+      "legend": {
+       "pos": "t",
+       "font": {
+        "sz": 5.33,
+        "b": false,
+        "color": "#000000"
+       },
+       "box": {
+        "x": 0.09953191358990729,
+        "y": 0.07552927081443338,
+        "w": 0.8215980518066414,
+        "h": 0.07923721676103615
+       }
+      },
+      "shapes": null,
+      "labels": {
+       "showVal": false,
+       "showCat": false,
+       "showPercent": false,
+       "showSer": false,
+       "position": null,
+       "numFmt": null,
+       "font": null,
+       "points": {}
+      },
+      "axis": {
+       "valVisible": true,
+       "valGrid": false,
+       "valFormat": "0%",
+       "valFont": {
+        "sz": 6.25,
+        "b": false,
+        "color": "#000000"
+       },
+       "valMin": 0.0,
+       "valMax": 1.0,
+       "valUnit": 0.2,
+       "valLine": {
+        "color": "#000000",
+        "w": 0.46,
+        "dash": null
+       },
+       "valTick": "out",
+       "catVisible": true,
+       "catFont": {
+        "sz": 6.25,
+        "b": false,
+        "color": "#000000"
+       },
+       "catLine": {
+        "color": "#000000",
+        "w": 0.46,
+        "dash": null
+       },
+       "catTick": "out"
+      },
+      "axis2": null,
+      "font": {
+       "sz": null,
+       "b": false,
+       "color": null
+      }
+     }
+    },
+    {
+     "id": "p1-import_subtitle",
+     "name": "import_subtitle",
+     "nameIndex": 1,
+     "groupPath": [
+      "sheet_import_half",
+      "import"
+     ],
+     "group": "import",
+     "outerGroup": "sheet_import_half",
+     "box": [
+      2571.57,
+      289.12,
+      265.97,
+      35.72
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Главная группа импорта – продукция химической промышленности",
+          "sz": 12.0,
+          "b": true,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       6.6,
+       3.3,
+       6.6,
+       3.3
+      ],
+      "wrap": true
+     },
+     "structural": true
+    },
+    {
+     "id": "p1-import_info",
+     "name": "import_info",
+     "nameIndex": 1,
+     "groupPath": [
+      "sheet_import_half",
+      "import"
+     ],
+     "group": "import",
+     "outerGroup": "sheet_import_half",
+     "box": [
+      2571.57,
+      316.72,
+      87.2,
+      14.64
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Импорт, 2023 г.",
+          "sz": 7.15,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       6.6,
+       3.3,
+       6.6,
+       3.3
+      ],
+      "wrap": true
+     }
+    },
+    {
+     "id": "p1-import_source",
+     "name": "import_source",
+     "nameIndex": 1,
+     "groupPath": [
+      "sheet_import_half",
+      "import"
+     ],
+     "group": "import",
+     "outerGroup": "sheet_import_half",
+     "box": [
+      2571.57,
+      451.66,
+      92.55,
+      12.55
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Источник: ",
+          "sz": 5.36,
+          "b": false,
+          "i": true,
+          "u": false,
+          "color": "#595959",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "UN Comtrade",
+          "sz": 5.36,
+          "b": false,
+          "i": true,
+          "u": false,
+          "color": "#595959",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       6.6,
+       3.3,
+       6.6,
+       3.3
+      ],
+      "wrap": true
+     },
+     "structural": true
+    },
+    {
+     "id": "p1-import_total",
+     "name": "import_total",
+     "nameIndex": 1,
+     "groupPath": [
+      "sheet_import_half",
+      "import"
+     ],
+     "group": "import",
+     "outerGroup": "sheet_import_half",
+     "box": [
+      2812.1,
+      337.57,
+      27.41,
+      104.51
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "right",
+        "runs": [
+         {
+          "t": "3855",
+          "sz": 6.25,
+          "b": true,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0.0,
+        "spaceAfter": 0.0,
+        "bullet": null,
+        "marginLeft": 0
+       },
+       {
+        "align": "right",
+        "runs": [
+         {
+          "t": "3256",
+          "sz": 6.25,
+          "b": true,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0.0,
+        "spaceAfter": 0.0,
+        "bullet": null,
+        "marginLeft": 0
+       },
+       {
+        "align": "right",
+        "runs": [
+         {
+          "t": "2651",
+          "sz": 6.25,
+          "b": true,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0.0,
+        "spaceAfter": 0.0,
+        "bullet": null,
+        "marginLeft": 0
+       },
+       {
+        "align": "right",
+        "runs": [
+         {
+          "t": "2380",
+          "sz": 6.25,
+          "b": true,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0.7,
+        "spaceAfter": 0.0,
+        "bullet": null,
+        "marginLeft": 0
+       },
+       {
+        "align": "right",
+        "runs": [
+         {
+          "t": "1928",
+          "sz": 6.25,
+          "b": true,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0.7,
+        "spaceAfter": 0.0,
+        "bullet": null,
+        "marginLeft": 0
+       },
+       {
+        "align": "right",
+        "runs": [
+         {
+          "t": "1302",
+          "sz": 6.25,
+          "b": true,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0.0,
+        "bullet": null,
+        "marginLeft": 0
+       },
+       {
+        "align": "right",
+        "runs": [
+         {
+          "t": "649",
+          "sz": 6.25,
+          "b": true,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0.0,
+        "bullet": null,
+        "marginLeft": 0
+       },
+       {
+        "align": "right",
+        "runs": [
+         {
+          "t": "367",
+          "sz": 6.25,
+          "b": true,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0.0,
+        "bullet": null,
+        "marginLeft": 0
+       },
+       {
+        "align": "right",
+        "runs": [
+         {
+          "t": "201",
+          "sz": 6.25,
+          "b": true,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0.0,
+        "bullet": null,
+        "marginLeft": 0
+       },
+       {
+        "align": "right",
+        "runs": [
+         {
+          "t": "462",
+          "sz": 6.25,
+          "b": true,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0.0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       6.6,
+       0.0,
+       6.6,
+       0.0
+      ],
+      "wrap": false
+     }
+    },
+    {
+     "id": "p1-TextBox 1",
+     "name": "TextBox 1",
+     "nameIndex": 1,
+     "groupPath": [
+      "sheet_import_half",
+      "import"
+     ],
+     "group": "import",
+     "outerGroup": "sheet_import_half",
+     "box": [
+      2800.18,
+      324.77,
+      35.07,
+      7.81
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "m",
+          "sz": 5.36,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "n",
+          "sz": 5.36,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0.0
+       },
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "USD",
+          "sz": 5.36,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0.0
+       }
+      ],
+      "anchor": "center",
+      "pad": [
+       6.6,
+       3.3,
+       6.6,
+       3.3
+      ],
+      "wrap": false
+     },
+     "structural": true
+    },
+    {
+     "id": "p1-Прямая соединительная линия 111",
+     "name": "Прямая соединительная линия 111",
+     "nameIndex": 1,
+     "groupPath": [
+      "sheet_import_half",
+      "import"
+     ],
+     "group": "import",
+     "outerGroup": "sheet_import_half",
+     "box": [
+      2810.87,
+      338.72,
+      0.0,
+      107.17
+     ],
+     "line": {
+      "color": "#000000",
+      "w": 0.46,
+      "dash": null
+     },
+     "kind": "line",
+     "flipH": false,
+     "flipV": false,
+     "structural": true
+    },
+    {
+     "id": "p1-Прямая соединительная линия 112",
+     "name": "Прямая соединительная линия 112",
+     "nameIndex": 1,
+     "groupPath": [
+      "sheet_import_half",
+      "import"
+     ],
+     "group": "import",
+     "outerGroup": "sheet_import_half",
+     "box": [
+      2810.87,
+      343.55,
+      5.35,
+      0.0
+     ],
+     "line": {
+      "color": "#000000",
+      "w": 0.46,
+      "dash": null
+     },
+     "kind": "line",
+     "flipH": false,
+     "flipV": false,
+     "structural": true
+    },
+    {
+     "id": "p1-Прямая соединительная линия 113",
+     "name": "Прямая соединительная линия 113",
+     "nameIndex": 1,
+     "groupPath": [
+      "sheet_import_half",
+      "import"
+     ],
+     "group": "import",
+     "outerGroup": "sheet_import_half",
+     "box": [
+      2810.87,
+      354.18,
+      5.35,
+      0.0
+     ],
+     "line": {
+      "color": "#000000",
+      "w": 0.46,
+      "dash": null
+     },
+     "kind": "line",
+     "flipH": false,
+     "flipV": false,
+     "structural": true
+    },
+    {
+     "id": "p1-Прямая соединительная линия 114",
+     "name": "Прямая соединительная линия 114",
+     "nameIndex": 1,
+     "groupPath": [
+      "sheet_import_half",
+      "import"
+     ],
+     "group": "import",
+     "outerGroup": "sheet_import_half",
+     "box": [
+      2810.87,
+      364.81,
+      5.35,
+      0.0
+     ],
+     "line": {
+      "color": "#000000",
+      "w": 0.46,
+      "dash": null
+     },
+     "kind": "line",
+     "flipH": false,
+     "flipV": false,
+     "structural": true
+    },
+    {
+     "id": "p1-Прямая соединительная линия 115",
+     "name": "Прямая соединительная линия 115",
+     "nameIndex": 1,
+     "groupPath": [
+      "sheet_import_half",
+      "import"
+     ],
+     "group": "import",
+     "outerGroup": "sheet_import_half",
+     "box": [
+      2810.87,
+      407.31,
+      5.35,
+      0.0
+     ],
+     "line": {
+      "color": "#000000",
+      "w": 0.46,
+      "dash": null
+     },
+     "kind": "line",
+     "flipH": false,
+     "flipV": false,
+     "structural": true
+    },
+    {
+     "id": "p1-Прямая соединительная линия 116",
+     "name": "Прямая соединительная линия 116",
+     "nameIndex": 1,
+     "groupPath": [
+      "sheet_import_half",
+      "import"
+     ],
+     "group": "import",
+     "outerGroup": "sheet_import_half",
+     "box": [
+      2810.87,
+      396.68,
+      5.35,
+      0.0
+     ],
+     "line": {
+      "color": "#000000",
+      "w": 0.46,
+      "dash": null
+     },
+     "kind": "line",
+     "flipH": false,
+     "flipV": false,
+     "structural": true
+    },
+    {
+     "id": "p1-Прямая соединительная линия 117",
+     "name": "Прямая соединительная линия 117",
+     "nameIndex": 1,
+     "groupPath": [
+      "sheet_import_half",
+      "import"
+     ],
+     "group": "import",
+     "outerGroup": "sheet_import_half",
+     "box": [
+      2810.87,
+      386.06,
+      5.35,
+      0.0
+     ],
+     "line": {
+      "color": "#000000",
+      "w": 0.46,
+      "dash": null
+     },
+     "kind": "line",
+     "flipH": false,
+     "flipV": false,
+     "structural": true
+    },
+    {
+     "id": "p1-Прямая соединительная линия 118",
+     "name": "Прямая соединительная линия 118",
+     "nameIndex": 1,
+     "groupPath": [
+      "sheet_import_half",
+      "import"
+     ],
+     "group": "import",
+     "outerGroup": "sheet_import_half",
+     "box": [
+      2810.87,
+      375.43,
+      5.35,
+      0.0
+     ],
+     "line": {
+      "color": "#000000",
+      "w": 0.46,
+      "dash": null
+     },
+     "kind": "line",
+     "flipH": false,
+     "flipV": false,
+     "structural": true
+    },
+    {
+     "id": "p1-Прямая соединительная линия 119",
+     "name": "Прямая соединительная линия 119",
+     "nameIndex": 1,
+     "groupPath": [
+      "sheet_import_half",
+      "import"
+     ],
+     "group": "import",
+     "outerGroup": "sheet_import_half",
+     "box": [
+      2810.87,
+      439.19,
+      5.35,
+      0.0
+     ],
+     "line": {
+      "color": "#000000",
+      "w": 0.46,
+      "dash": null
+     },
+     "kind": "line",
+     "flipH": false,
+     "flipV": false,
+     "structural": true
+    },
+    {
+     "id": "p1-Прямая соединительная линия 115#2",
+     "name": "Прямая соединительная линия 115",
+     "nameIndex": 2,
+     "groupPath": [
+      "sheet_import_half",
+      "import"
+     ],
+     "group": "import",
+     "outerGroup": "sheet_import_half",
+     "box": [
+      2810.87,
+      417.94,
+      5.35,
+      0.0
+     ],
+     "line": {
+      "color": "#000000",
+      "w": 0.46,
+      "dash": null
+     },
+     "kind": "line",
+     "flipH": false,
+     "flipV": false,
+     "structural": true
+    },
+    {
+     "id": "p1-Прямая соединительная линия 115#3",
+     "name": "Прямая соединительная линия 115",
+     "nameIndex": 3,
+     "groupPath": [
+      "sheet_import_half",
+      "import"
+     ],
+     "group": "import",
+     "outerGroup": "sheet_import_half",
+     "box": [
+      2810.87,
+      428.56,
+      5.35,
+      0.0
+     ],
+     "line": {
+      "color": "#000000",
+      "w": 0.46,
+      "dash": null
+     },
+     "kind": "line",
+     "flipH": false,
+     "flipV": false,
+     "structural": true
+    },
+    {
+     "id": "p1-investors_chart",
+     "name": "investors_chart",
+     "nameIndex": 1,
+     "groupPath": [
+      "sheet_investors",
+      "investors"
+     ],
+     "group": "investors",
+     "outerGroup": "sheet_investors",
+     "box": [
+      2575.94,
+      536.11,
+      251.87,
+      123.91
+     ],
+     "kind": "chart",
+     "chart": {
+      "kind": "doughnut",
+      "plot": {
+       "x": 0.08499688616863875,
+       "y": 0.10469879168170618,
+       "w": 0.4737712266115564,
+       "h": 0.7078989652215091
+      },
+      "barDir": null,
+      "grouping": null,
+      "holeSize": 60,
+      "gapWidth": null,
+      "overlap": null,
+      "categories": [
+       "ЮАР",
+       "Mauritius",
+       "China",
+       "Germany",
+       "US",
+       "Other countries"
+      ],
+      "categoriesOuter": null,
+      "series": [
+       {
+        "name": "Share of total FDI, %",
+        "format": "0.00%",
+        "values": [
+         0.3158,
+         0.27515,
+         0.13201,
+         0.10293,
+         0.05232,
+         0.12179
+        ],
+        "color": null,
+        "points": {
+         "0": "#112C3F",
+         "1": "#4190CB",
+         "2": "#80B5DC",
+         "3": "#C0DAEE",
+         "4": "#B3C5CE",
+         "5": "#D9D9D9B8"
+        },
+        "labels": {
+         "showVal": true,
+         "showCat": false,
+         "showPercent": false,
+         "showSer": false,
+         "position": null,
+         "numFmt": "0%",
+         "font": {
+          "sz": 7.31,
+          "b": true,
+          "color": "#000000"
+         },
+         "points": {
+          "0": {
+           "dx": 0.074458,
+           "dy": -0.072678
+          },
+          "1": {
+           "dx": 0.025684,
+           "dy": 0.127224
+          },
+          "2": {
+           "dx": -0.074168,
+           "dy": 0.073337
+          },
+          "3": {
+           "dx": -0.087893,
+           "dy": -0.020314
+          },
+          "4": {
+           "dx": -0.071273,
+           "dy": -0.079486
+          },
+          "5": {
+           "dx": -0.033205,
+           "dy": -0.123277
+          }
+         }
+        },
+        "kind": "doughnut"
+       }
+      ],
+      "legend": {
+       "pos": "r",
+       "font": {
+        "sz": 6.25,
+        "b": false,
+        "color": "#595959"
+       },
+       "box": {
+        "x": 0.6687888796816097,
+        "y": 0.05569150261227352,
+        "w": 0.3223280874072765,
+        "h": 0.6568253801480769
+       }
+      },
+      "shapes": null,
+      "labels": {
+       "showVal": false,
+       "showCat": false,
+       "showPercent": false,
+       "showSer": false,
+       "position": null,
+       "numFmt": null,
+       "font": null,
+       "points": {}
+      },
+      "axis": {},
+      "axis2": null,
+      "font": {
+       "sz": null,
+       "b": false,
+       "color": null
+      }
+     }
+    },
+    {
+     "id": "p1-investors_title",
+     "name": "investors_title",
+     "nameIndex": 1,
+     "groupPath": [
+      "sheet_investors",
+      "investors"
+     ],
+     "group": "investors",
+     "outerGroup": "sheet_investors",
+     "box": [
+      2564.82,
+      491.19,
+      278.45,
+      19.71
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Ключевые инвесторы - ЮАР и Маврикий",
+          "sz": 10.67,
+          "b": true,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       6.7,
+       3.4,
+       6.7,
+       3.4
+      ],
+      "wrap": true
+     },
+     "structural": true
+    },
+    {
+     "id": "p1-investors_info",
+     "name": "investors_info",
+     "nameIndex": 1,
+     "groupPath": [
+      "sheet_investors",
+      "investors"
+     ],
+     "group": "investors",
+     "outerGroup": "sheet_investors",
+     "box": [
+      2563.52,
+      509.54,
+      172.61,
+      14.69
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Top investors in 2024, % share",
+          "sz": 6.39,
+          "b": false,
+          "i": false,
+          "u": false,
+          "color": "#000000",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       6.7,
+       3.4,
+       6.7,
+       3.4
+      ],
+      "wrap": true
+     }
+    },
+    {
+     "id": "p1-investors_source",
+     "name": "investors_source",
+     "nameIndex": 1,
+     "groupPath": [
+      "sheet_investors",
+      "investors"
+     ],
+     "group": "investors",
+     "outerGroup": "sheet_investors",
+     "box": [
+      2564.82,
+      660.81,
+      101.28,
+      13.56
+     ],
+     "kind": "text",
+     "geom": "rect",
+     "text": {
+      "paragraphs": [
+       {
+        "align": "left",
+        "runs": [
+         {
+          "t": "Source: IMF",
+          "sz": 5.48,
+          "b": false,
+          "i": true,
+          "u": false,
+          "color": "#595959",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "",
+          "sz": 5.48,
+          "b": false,
+          "i": true,
+          "u": false,
+          "color": "#595959",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "",
+          "sz": 5.48,
+          "b": false,
+          "i": true,
+          "u": false,
+          "color": "#595959",
+          "font": "Arial",
+          "spc": null
+         },
+         {
+          "t": "",
+          "sz": 5.48,
+          "b": false,
+          "i": true,
+          "u": false,
+          "color": "#595959",
+          "font": "Arial",
+          "spc": null
+         }
+        ],
+        "lineSpacing": null,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "bullet": null,
+        "marginLeft": 0
+       }
+      ],
+      "anchor": "flex-start",
+      "pad": [
+       6.7,
+       3.4,
+       6.7,
+       3.4
+      ],
+      "wrap": false
+     },
+     "structural": true
     }
    ],
    "groupParents": {
@@ -15279,8 +18173,6 @@
     "infra_legend_rails_prop": "infra_legend_rails_prop_icon",
     "infra_legend_avia_icon": "infra_legend_avia",
     "infra_legend_ports_icon": "infra_legend_ports",
-    "metrics_12": "digit",
-    "infra_legend_auto": "digit",
     "metrics_28": "health",
     "metrics_31": "health",
     "metrics_30": "health",
@@ -15288,7 +18180,14 @@
     "metrics_32": "health",
     "metrics_33": "health",
     "agro_names": "agro",
-    "top_com_list": "top_com_chart_half"
+    "top_com_list": "top_com_chart_half",
+    "metrics_12": "digit",
+    "infra_legend_auto": "digit",
+    "metrics_ips": "digit",
+    "metrics_id": "digit",
+    "metrics_cod": "digit",
+    "import": "sheet_import_half",
+    "investors": "sheet_investors"
    }
   }
  ],

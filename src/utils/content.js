@@ -139,7 +139,14 @@ const applyChart = (chart, replacement) => {
     valAuto: replacement.valAuto ?? chart.valAuto,
     // записи легенды, удалённые в шаблоне, привязаны к номерам его рядов;
     // у страны на этих местах стоят свои ряды — легенда показывает все
-    legend: chart.legend ? { ...chart.legend, deleted: [] } : chart.legend,
+    // рамка и кегль легенды тоже могут прийти из данных (половинное
+    // сельское хозяйство на слайде: агро-легенда в одну строку, 5 pt)
+    legend: chart.legend ? {
+      ...chart.legend,
+      deleted: [],
+      ...(replacement.legendBox ? { box: replacement.legendBox } : {}),
+      ...(replacement.legendSize ? { font: { ...chart.legend.font, sz: replacement.legendSize } } : {}),
+    } : chart.legend,
     valNumFmt: replacement.valNumFmt ?? chart.valNumFmt,
     // шаг оси страна задаёт вместе с данными: суммы у стран разного порядка
     valUnit: replacement.valUnit ?? chart.valUnit,
@@ -155,6 +162,9 @@ const applyChart = (chart, replacement) => {
     labelNumFmt: replacement.labelNumFmt ?? chart.labelNumFmt,
     rankChars: replacement.rankChars ?? chart.rankChars,
     categories: replacement.categories || chart.categories,
+    // одноуровневые категории вместо пар шаблона (сельское хозяйство
+    // в половинном блоке слайда): внешних групп и их разделителей нет
+    ...(replacement.flatCategories ? { categoriesOuter: null } : {}),
     // Рамка области построения из данных — только у графиков альтернатив,
     // у которых в шаблоне её нет (PowerPoint раскладывает их сам, а вебу
     // нужна рамка). У остальных графиков в данных её нет — берётся шаблон.

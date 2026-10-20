@@ -3,7 +3,7 @@ import React, {
 } from 'react';
 import SheetElement from '../SheetElement/SheetElement';
 import { applyContent } from '../../utils/content';
-import { alignColumnTotals } from '../Sheet/Sheet';
+import { alignColumnTotals, alignTradeTotals } from '../Sheet/Sheet';
 import {
   slideContent, slideSheet, slideSize, directionLayout, slideChart, missingBlocks, DIRECTION_IDS,
 } from '../../utils/slideContent';
@@ -114,12 +114,13 @@ const Slide = ({
     // значение длиннее образца — в одну строку по своей рамке (pushValues)
     const noWrap = new Set(content.noWrap || []);
     // подписи «… ккал» — над вершинами своих столбцов, как на листе
-    return alignColumnTotals((slideSheet().elements || [])
+    // колонка объёмов импорта — строками напротив полос, как на дашборде
+    return alignTradeTotals(alignColumnTotals((slideSheet().elements || [])
       .filter((element) => !hidden.has(element.id))
       .map((element) => ({ ...slideChart(applyContent(element, content)) }))
       .map((element) => (noWrap.has(element.id) && element.text
         ? { ...element, text: { ...element.text, wrap: false } }
-        : element)))
+        : element))))
       // Рамка направления уже обнимает свой текст. Якорь шаблона «снизу»
       // при лишней строке (браузер перенёс иначе, чем замер) поднял бы
       // текст на блок выше; от верха рамки строка уходит в зазор под ней.
@@ -145,7 +146,7 @@ const Slide = ({
     return (rows || []).map((row) => ({
       row,
       header: rowHeader(row),
-      places: rowPlaces(row).map((place) => ({
+      places: rowPlaces(row, left).map((place) => ({
         place,
         view: place.key
           ? placeView({
@@ -154,13 +155,13 @@ const Slide = ({
           : null,
       })),
     }));
-  }, [rows, elements, country, missing]);
+  }, [rows, left, elements, country, missing]);
 
   // места слева (графики вместо карты): тот же блок, что в половине ряда
   const leftViews = useMemo(() => {
     if (!left) return [];
     const sheetCache = new Map();
-    return leftPlaces(left).map((place) => ({
+    return leftPlaces(left, rows).map((place) => ({
       place,
       view: place.key
         ? placeView({
@@ -168,7 +169,7 @@ const Slide = ({
         })
         : null,
     }));
-  }, [left, elements, country, missing]);
+  }, [left, rows, elements, country, missing]);
 
   // зоны клика направлений — по фактическим рамкам и месту под следующее
   const directionSlots = useMemo(() => {
@@ -181,7 +182,7 @@ const Slide = ({
     if (!menu || !active) return null;
     if (active.kind === 'dir') return directionSlots[active.slot] || null;
     if (active.kind === 'left') {
-      const spot = leftViews[active.slot];
+      const spot = leftViews.find((item) => item.place.left === active.slot);
       return spot ? spot.place.box : null;
     }
     const view = rowViews.find((item) => item.row.index === active.row);

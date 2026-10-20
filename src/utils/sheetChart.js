@@ -572,8 +572,13 @@ export const niceScale = (values, axis = {}) => {
   // до 20%). Правило зависит только от данных: сколько пикселей займут
   // подписи, шкале знать не нужно. Выше потолка шкала не растёт — доля
   // мировой добычи не бывает больше 100%.
+  // Деление здесь берётся не крупнее четверти оси: у оси в одно-два деления
+  // половина деления — это половина графика, и лишнее деление сжимало
+  // полосы вдвое (Бурунди, 0,057% при оси до 0,2% вместо 0,1% — решение
+  // автора, 2026-10-20).
   const headroom = axis.valHeadroom || 0;
-  if (pinnedMax === null && headroom && max - dataMax < step * headroom
+  if (pinnedMax === null && headroom
+    && max - dataMax < Math.min(step, (max - min) / 4) * headroom
     && (axis.valCeiling === undefined || max + step <= axis.valCeiling)) {
     max += step;
   }

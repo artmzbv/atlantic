@@ -95,6 +95,7 @@ const NO_WRAP_HEADER_IDS = new Set([
 const MIME = 'application/vnd.openxmlformats-officedocument.presentationml.presentation';
 const PACKAGE_REL = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships/package';
 const HYPERLINK_REL = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink';
+const HYPERLINK_COLOR_NS = 'http://schemas.microsoft.com/office/drawing/2018/hyperlinkcolor';
 const PACKAGE_REL_NS = 'http://schemas.openxmlformats.org/package/2006/relationships';
 const BASE_WORKBOOK = 'ppt/embeddings/Microsoft_Excel_Worksheet.xlsx';
 const EMU_PER_PX = 9525;
@@ -583,6 +584,23 @@ const setHyperlink = (run, href, onHyperlink) => {
   }
   const rId = onHyperlink(hyperlink.getAttributeNS(NS.r, 'id'), href);
   if (rId) hyperlink.setAttributeNS(NS.r, 'r:id', rId);
+  // Цвет ссылки — цвет текста прогона (#AD1B66), а не синий цвет ссылки
+  // темы: без пометки hlinkClr="tx" PowerPoint красил новые ссылки
+  // (карточки портов) синим, а шаблонные — розовым
+  if (!hyperlink.getElementsByTagNameNS(HYPERLINK_COLOR_NS, 'hlinkClr').length) {
+    const doc = props.ownerDocument;
+    let list = child(hyperlink, NS.a, 'extLst');
+    if (!list) {
+      list = doc.createElementNS(NS.a, 'a:extLst');
+      hyperlink.appendChild(list);
+    }
+    const ext = doc.createElementNS(NS.a, 'a:ext');
+    ext.setAttribute('uri', '{A12FA001-AC4F-418D-AE19-62706E023703}');
+    const color = doc.createElementNS(HYPERLINK_COLOR_NS, 'ahyp:hlinkClr');
+    color.setAttribute('val', 'tx');
+    ext.appendChild(color);
+    list.appendChild(ext);
+  }
 };
 
 const setParagraphs = (txBody, paragraphs, onHyperlink) => {
@@ -777,6 +795,22 @@ const textCategoryCache = (cat, categories) => {
   return cache;
 };
 
+// Одноуровневые категории вместо пар шаблона (flatCategories: сельское
+// хозяйство в половинном блоке слайда — одна полоса на культуру, без
+// «Ресурсы / Использование»): multiLvlStrRef меняется на strRef со strCache.
+const flatCategoryCache = (cat) => {
+  const reference = child(cat, NS.c, 'multiLvlStrRef');
+  if (!reference) return null;
+  const doc = cat.ownerDocument;
+  const text = doc.createElementNS(NS.c, 'c:strRef');
+  const formula = child(reference, NS.c, 'f');
+  if (formula) text.appendChild(formula.cloneNode(true));
+  const cache = doc.createElementNS(NS.c, 'c:strCache');
+  text.appendChild(cache);
+  cat.replaceChild(text, reference);
+  return cache;
+};
+
 // Подпись категории с ручным переносом («Африка» / «южнее Сахары»): строки
 // задал автор, и веб рисует ровно их (WrappedTick). PowerPoint же вдобавок
 // переносит строку по ширине столбца — у воды «южнее Сахары» на грани и
@@ -931,6 +965,31 @@ const setResourcePlotArea = (doc, box) => {
   append('y', (RESOURCE_PLOT.top / height).toFixed(6));
   append('w', ((width * (1 - RESOURCE_PLOT_LEFT) - RESOURCE_PLOT.right) / width).toFixed(6));
   append('h', ((height - RESOURCE_PLOT.top - RESOURCE_PLOT.bottom) / height).toFixed(6));
+};
+
+// Рамка области построения из данных (доли рамки диаграммы): сельское
+// хозяйство в половинном блоке слайда — область сразу за плашками
+// названий (flatCategories, slideContent.js agroHalfChart).
+const setPlotLayout = (doc, plotBox) => {
+  const plot = doc.getElementsByTagNameNS(NS.c, 'plotArea')[0];
+  if (!plot || !plotBox) return;
+  let layout = child(plot, NS.c, 'layout');
+  if (!layout) {
+    layout = doc.createElementNS(NS.c, 'c:layout');
+    plot.insertBefore(layout, plot.firstChild);
+  }
+  while (layout.firstChild) layout.removeChild(layout.firstChild);
+  const manual = doc.createElementNS(NS.c, 'c:manualLayout');
+  layout.appendChild(manual);
+  const append = (name, value) => {
+    const node = doc.createElementNS(NS.c, `c:${name}`);
+    node.setAttribute('val', value);
+    manual.appendChild(node);
+  };
+  append('layoutTarget', 'inner');
+  append('xMode', 'edge');
+  append('yMode', 'edge');
+  ['x', 'y', 'w', 'h'].forEach((name) => append(name, Number(plotBox[name]).toFixed(6)));
 };
 
 // Оси первой диаграммы области построения: у комбинированной диаграммы
@@ -1358,6 +1417,41 @@ const setCategoryFont = (doc, sizePx) => {
   const units = String(Math.round(sizePx * PX_PER_FONT_UNIT));
   Array.from(axis.getElementsByTagNameNS(NS.a, 'defRPr'))
     .forEach((node) => node.setAttribute('sz', units));
+};
+
+// Кегль легенды из данных (px макета): у половинного сельского хозяйства
+// на слайде — 5 pt. Правило то же в вебе (slideContent.js, slideChart).
+const setLegendFont = (doc, sizePx) => {
+  const legend = doc.getElementsByTagNameNS(NS.c, 'legend')[0];
+  if (!legend) return;
+  const units = String(Math.round(sizePx * PX_PER_FONT_UNIT));
+  Array.from(legend.getElementsByTagNameNS(NS.a, 'defRPr'))
+    .forEach((node) => node.setAttribute('sz', units));
+};
+
+// Рамка легенды из данных (доли рамки диаграммы): у половинного сельского
+// хозяйства легенда шире шаблонной, чтобы пункты шли в одну строку.
+const setLegendLayout = (doc, box) => {
+  const legend = doc.getElementsByTagNameNS(NS.c, 'legend')[0];
+  if (!legend || !box) return;
+  let layout = child(legend, NS.c, 'layout');
+  if (!layout) {
+    // по схеме layout идёт после legendPos и legendEntry, перед overlay
+    layout = doc.createElementNS(NS.c, 'c:layout');
+    const next = ['overlay', 'spPr', 'txPr', 'extLst'].map((name) => child(legend, NS.c, name)).find(Boolean);
+    legend.insertBefore(layout, next || null);
+  }
+  while (layout.firstChild) layout.removeChild(layout.firstChild);
+  const manual = doc.createElementNS(NS.c, 'c:manualLayout');
+  layout.appendChild(manual);
+  const append = (name, value) => {
+    const node = doc.createElementNS(NS.c, `c:${name}`);
+    node.setAttribute('val', value);
+    manual.appendChild(node);
+  };
+  append('xMode', 'edge');
+  append('yMode', 'edge');
+  ['x', 'y', 'w', 'h'].forEach((name) => append(name, Number(box[name]).toFixed(6)));
 };
 
 // Полоса генерации на слайде («Электроэнергетика»): доли 3% и меньше без
@@ -1939,6 +2033,10 @@ const setChart = (doc, data, box, id) => {
   // в fill_template.py
   if (!templateCount) return;
 
+  if (data.flatCategories && data.plot) setPlotLayout(doc, data.plot);
+  if (data.legendSize) setLegendFont(doc, data.legendSize);
+  if (data.legendBox) setLegendLayout(doc, data.legendBox);
+
   if (FOOD_COLUMN_GAPS[id] !== undefined) {
     Array.from(doc.getElementsByTagNameNS(NS.c, 'barChart')).forEach((bar) => {
       setNumericAttribute(bar, 'gapWidth', FOOD_COLUMN_GAPS[id]);
@@ -1979,7 +2077,8 @@ const setChart = (doc, data, box, id) => {
     if (categories !== undefined) {
       const cat = child(ser, NS.c, 'cat');
       const cache = cat && (
-        textCategoryCache(cat, categories)
+        (data.flatCategories && flatCategoryCache(cat))
+        || textCategoryCache(cat, categories)
         || cat.getElementsByTagNameNS(NS.c, 'strCache')[0]
         || cat.getElementsByTagNameNS(NS.c, 'numCache')[0]
       );
@@ -2572,7 +2671,10 @@ const walk = (nodes, prefix, seen, content, onChart, onImage, onHyperlink,
         content.boxes?.[RESOURCE_CHART_ID]);
     }
 
-    const alignTo = ALIGN_TOP_TO.find((item) => item.id === id);
+    // правило листа дашборда: на слайде место фигуры задаёт раскладка ряда,
+    // а «Добывающий сектор» с его источником — в другом месте (или нет вовсе)
+    const alignTo = !layoutOverride && !content.boxes?.[id]
+      && ALIGN_TOP_TO.find((item) => item.id === id);
     if (alignTo) {
       const anchorBox = elementBox(alignTo.target);
       const spPrAlign = child(node, NS.p, 'spPr');
@@ -2600,7 +2702,8 @@ const walk = (nodes, prefix, seen, content, onChart, onImage, onHyperlink,
         const totals = TRADE_TOTALS.find((item) => item.totals === id);
         if (totals) {
           alignTradeTotals(
-            node, totals.chart, content.charts?.[totals.chart]?.categories?.length || 0
+            node, totals.chart, content.charts?.[totals.chart]?.categories?.length || 0,
+            content.boxes?.[id]
           );
         }
         const below = TEXT_BELOW.find((item) => item.id === id);
@@ -2891,21 +2994,28 @@ const alignColumnTotal = (node, chartId, index, content,
 // Строки колонки объёмов ставим по полосам графика торговли: высота блока
 // в шаблоне под число групп не подогнана, и к нижним полосам числа уезжают
 // на пол-строки. Область построения задана в шаблоне ручной рамкой.
-const alignTradeTotals = (node, chartId, rows) => {
+// placed — рамка колонки из контента (слайд, slideContent.js tradeTotals):
+// её ставит общий путь рамок с пересчётом в координаты группы, здесь —
+// только шаг строки. Без неё (дашборд) рамка считается по графику листа.
+const alignTradeTotals = (node, chartId, rows, placed) => {
   const box = elementBox(chartId);
   const plot = chartPlot(chartId);
-  if (!box || !plot || !rows) return;
+  if (!rows || (!placed && (!box || !plot))) return;
 
-  const spPr = child(node, NS.p, 'spPr');
-  const xfrm = spPr && child(spPr, NS.a, 'xfrm');
-  const off = xfrm && child(xfrm, NS.a, 'off');
-  const ext = xfrm && child(xfrm, NS.a, 'ext');
-  if (!off || !ext) return;
-
-  const [, chartY, , chartH] = box;
-  const band = ((plot.h || 1) * chartH) / rows;
-  off.setAttribute('y', String(Math.round((chartY + (plot.y || 0) * chartH) * EMU_PER_PX)));
-  ext.setAttribute('cy', String(Math.round(band * rows * EMU_PER_PX)));
+  let band;
+  if (placed) {
+    band = placed[3] / rows;
+  } else {
+    const spPr = child(node, NS.p, 'spPr');
+    const xfrm = spPr && child(spPr, NS.a, 'xfrm');
+    const off = xfrm && child(xfrm, NS.a, 'off');
+    const ext = xfrm && child(xfrm, NS.a, 'ext');
+    if (!off || !ext) return;
+    const [, chartY, , chartH] = box;
+    band = ((plot.h || 1) * chartH) / rows;
+    off.setAttribute('y', String(Math.round((chartY + (plot.y || 0) * chartH) * EMU_PER_PX)));
+    ext.setAttribute('cy', String(Math.round(band * rows * EMU_PER_PX)));
+  }
 
   const txBody = child(node, NS.p, 'txBody');
   if (!txBody) return;

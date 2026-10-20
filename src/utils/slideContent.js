@@ -10,13 +10,14 @@ import sheetLayout from '../data/sheet/layout.json';
 import slideLayout from '../data/slide/layout.json';
 import reference from '../data/slide/directions.json';
 import { applyContent } from './content';
+import { TRADE_TOTALS } from './constants/constants';
 import {
   fitScale, legendPlan, measure, paragraphsHeight, scaleParagraphs,
 } from './slideFit';
 import {
   directionLabel, itemLabel, slideLanguage, slideText,
 } from './slideLang';
-import { GENERATION_HIDDEN_PERCENT, slidePieNeedsGrid } from './sheetChart';
+import { GENERATION_HIDDEN_PERCENT, slidePieNeedsGrid, textWidth } from './sheetChart';
 
 const nameOf = (id) => id.slice(id.indexOf('-') + 1);
 
@@ -222,6 +223,10 @@ const BLOCKS = [
   { id: 'food_alt_gnq', key: 'rem_chart_alt_equatorial_guinea' },
   { id: 'gdp', key: 'gdp_chart' },
   { id: 'health', key: 'h_spend_sh_gdp' },
+  // у стран без моря портов нет
+  { id: 'ports', key: 'port_1_card' },
+  { id: 'import', key: 'import_chart' },
+  { id: 'investors', key: 'investors_chart' },
 ]
 
 
@@ -315,6 +320,122 @@ const agroSlideChart = (country, element) => {
           .map((value, at) => [value, at])
           .filter(([value]) => value !== null && !fitsIn(value, decimals))
           .map(([, at]) => [String(at), { delete: true }])),
+      },
+    })),
+  };
+};
+
+// Половинный блок «Сельское хозяйство» (agro_half) — без ресурсов: на
+// культуру одна полоса использования, как в широком блоке (решение автора,
+// 2026-10-20). Названия культур стоят в плашках шаблона слева от графика,
+// поэтому подписи категорий пустые: пять полос встают напротив плашек.
+// Выгрузка меняет двухуровневые категории шаблона на одноуровневые
+// (flatCategories, exportPptx.js).
+const AGRO_USE = new Set(['Потребление и др.', 'Переработка', 'Экспорт']);
+const AGRO_NAME_GAP = 6;   // от плашек названий до оси, px слайда
+const AGRO_LEGEND_SIZE = 6.67;   // легенда — 5 pt (решение автора, 2026-10-20)
+
+// Легенда половинного блока — пункт в одну строку («Потребление и др.» без
+// переноса, решение автора 2026-10-20): рамка шаблона (68 px) уже самого
+// длинного названия в 5 pt. Рамка — по названию плюс маркер и поля
+// PowerPoint, правым краем у края диаграммы; область графика кончается
+// перед ней, чтобы верхние полосы не заходили под легенду. Доли рамки
+// диаграммы; общее для веба (slideChart) и выгрузки (agroHalfChart).
+const AGRO_LEGEND_ROOM = 12;   // поля рамки легенды и зазор маркера, px
+const AGRO_LEGEND_GAP = 0.01;  // от конца области графика до легенды
+// По высоте рамка — под сами пункты: в высокой рамке шаблона PowerPoint
+// разносил три пункта на всю её высоту, а веб ставит их плотно.
+const agroLegend = (legend, names, width, height) => {
+  if (!legend || !legend.box || !width) return null;
+  const text = Math.max(0, ...names.map((name) => textWidth(String(name || '').trim(), AGRO_LEGEND_SIZE)));
+  const need = (text + AGRO_LEGEND_SIZE * 1.6 + AGRO_LEGEND_ROOM) / width;
+  const w = need <= legend.box.w ? legend.box.w : Math.min(need, 0.5);
+  const x = Math.min(legend.box.x, 1 - w - 0.003);
+  const h = height
+    ? Math.min(legend.box.h, (names.length * AGRO_LEGEND_SIZE * 1.4 + 4) / height)
+    : legend.box.h;
+  return { box: { ...legend.box, x, w, h } };
+};
+
+const agroHalfChart = (country, element, mapOff) => {
+  const dash = ((country && country.charts) || {})['p1-agro_chart'];
+  const template = element && element.chart;
+  if (!dash || !dash.series || !template || !template.series) return null;
+  // Без карты рамка графика — по колонке (как карточки портов): блок
+  // шириной 358 px ужимался в колонке 303 px целиком, и легенда 5 pt
+  // выходила 4,2 pt. Доли области построения и легенды ниже считаются
+  // от новой ширины; легенда — от своего места в шаблоне, в пикселях.
+  const group = (element.groupPath || [])[0];
+  const blockLeft = Math.min(...slideSheet().elements
+    .filter((other) => (other.groupPath || [])[0] === group).map((other) => other.box[0]));
+  const oldWidth = element.box[2];
+  const width = mapOff ? Math.min(oldWidth, blockLeft + EVEN_COLUMN_WIDTH - element.box[0]) : oldWidth;
+  const frame = [element.box[0], element.box[1], width, element.box[3]];
+  const pairs = Math.floor((dash.categories || []).length / 2);
+  if (!pairs) return null;
+  // ряды использования — по русским именам в данных, в переведённом
+  // контенте — первые три (порядок рядов у импорта один); имя ряда —
+  // шаблона на языке слайда, ряды шаблона идут в том же порядке
+  const all = dash.series.map((series, index) => ({ series, index }));
+  const named = all.filter(({ series }) => AGRO_USE.has(String(series.name || '').trim()));
+  const use = named.length ? named : all.slice(0, AGRO_USE.size);
+  if (!use.length) return null;
+  const rows = use.map(({ series }) => Array.from({ length: pairs }, (_, pair) => {
+    const value = series.values ? series.values[2 * pair + 1] : null;
+    return value === undefined ? null : value;
+  }));
+  const top = Math.max(...rows[0].map((_, index) => rows
+    .reduce((sum, row) => sum + (row[index] || 0), 0)));
+  if (!(top > 0)) return null;
+  const rough = top / AGRO_TICKS;
+  const power = 10 ** Math.floor(Math.log10(rough));
+  const valUnit = [1, 2, 5, 10].map((factor) => factor * power)
+    .find((step) => step >= rough - 1e-12);
+  const valMax = Math.ceil(top / valUnit - 1e-9) * valUnit;
+  // подписи — из данных, по правилу широкого блока: снимается та, что не
+  // влезает в свой отрезок (точечные правки шаблона расставлены под пары
+  // и гасили бы подписи не тех культур)
+  const plotWidth = ((template.plot || {}).w || 1) * oldWidth;
+  const labelFont = (template.series.find((series) => series.labels && series.labels.font) || {}).labels;
+  const labelSize = (labelFont && labelFont.font && labelFont.font.sz) || 6.49;
+  const fitsIn = (value) => value > 0 && value * (plotWidth / valMax)
+    >= GLYPH * labelSize * formatValue(value, 0).length + 8;
+  // Область построения — сразу за плашками названий: в шаблоне между ними
+  // стояли подписи «Ресурсы / Использование», без них там пустая полоса
+  // (решение автора, 2026-10-20). Правый край — шаблонный.
+  const names = slideSheet().elements.filter((other) => /^p1-(top_\d_production_name|agro_others)/.test(other.id)
+    && (other.groupPath || [])[0] === (element.groupPath || [])[0]);
+  // доли шаблона — в доли новой ширины рамки (пиксели те же)
+  const rescale = (box) => (box && width !== oldWidth
+    ? { ...box, x: (box.x * oldWidth) / width, w: (box.w * oldWidth) / width } : box);
+  let plot = rescale(template.plot);
+  if (names.length && plot) {
+    const [x] = element.box;
+    const left = (Math.max(...names.map((other) => other.box[0] + other.box[2])) + AGRO_NAME_GAP - x) / width;
+    if (left < plot.x) plot = { ...plot, x: left, w: plot.w + plot.x - left };
+  }
+  const legend = agroLegend(template.legend && { ...template.legend, box: rescale(template.legend.box) },
+    use.map(({ series, index }) => (template.series[index] || series).name), width, element.box[3]);
+  if (legend && plot && legend.box.x - AGRO_LEGEND_GAP < plot.x + plot.w) {
+    plot = { ...plot, w: Math.max(0.1, legend.box.x - AGRO_LEGEND_GAP - plot.x) };
+  }
+  return {
+    categories: Array(pairs).fill(''),
+    flatCategories: true,
+    plot,
+    frame: width !== oldWidth ? frame : null,
+    legendSize: AGRO_LEGEND_SIZE,
+    legendBox: legend && legend.box,
+    valMax,
+    valUnit,
+    series: use.map(({ series, index }, at) => ({
+      name: (template.series[index] || series).name,
+      values: rows[at],
+      labels: {
+        points: Object.fromEntries(rows[at]
+          .map((value, point) => [value, point])
+          .filter(([value]) => value !== null && !fitsIn(value))
+          .map(([, point]) => [String(point), { delete: true }])),
       },
     })),
   };
@@ -422,17 +543,47 @@ const stripSize = (value) => (Array.isArray(value) ? value : [value]).map((parag
   });
 });
 
-const portCard = (element, value) => {
+// Рамки карточек в шаблоне шире текста (у третьей — 390 px), и блок
+// «Портов» шириной 402 px не влезал в место: ужимался целиком, заголовок
+// и текст выходили мельче шаблонных 10 и 6 pt. Карточка поэтому не шире
+// места от левого края блока: с картой — правой половины ряда (264,8 px,
+// она уже левой), без карты — колонки (EVEN_COLUMN_WIDTH). Рамка третьей
+// карточки в шаблоне ниже её текста и выводила блок за высоту ряда
+// (185,6 px при 179,6) — блок ужимался на 3%; рамка обрезается по высоте
+// ряда. Все карточки раскладываются по образцу port_2 (как данные: четыре
+// абзаца) — у port_3 в шаблоне два пустых абзаца без оформления, и строки
+// товарных групп Босасо выходили другим кеглем и шрифтом. Длинный текст
+// переносится и при нужде ужимается под рамку (fitScale).
+export const PORTS_WIDTH = 264.8;
+export const PORTS_HEIGHT = 179.6;   // самый низкий ряд слайда
+// Без карты — три колонки одной ширины с равными промежутками от левого
+// края карты до правого края полос (slideRows.js, COLUMNS)
+const EVEN_COLUMN_GAP = 24;
+const EVEN_AREA_RIGHT = 992;
+export const EVEN_COLUMN_WIDTH = (() => {
+  const frame = (slideLayout.sheets[0].elements.find((element) => element.id === 'p1-map') || {}).box
+    || [35, 98.1, 361.1, 510.6];
+  return (EVEN_AREA_RIGHT - frame[0] - 2 * EVEN_COLUMN_GAP) / 3;
+})();
+
+const portCard = (element, value, mapOff) => {
   const name = nameOf(element.id);
   const pattern = slideElement('port_2_card');
-  let paragraphs = stripSize(value);
-  if (name === 'port_3_card') paragraphs = paragraphs.slice(0, element.text.paragraphs.length);
-  const layout = name === 'port_3_card' || !pattern
-    ? element
-    : { ...element, text: { ...element.text, paragraphs: pattern.text.paragraphs } };
-  const box = name === 'port_1_card' && pattern
+  const paragraphs = stripSize(value);
+  const layout = pattern
+    ? { ...element, text: { ...element.text, paragraphs: pattern.text.paragraphs } }
+    : element;
+  const own = name === 'port_1_card' && pattern
     ? [element.box[0], element.box[1], pattern.box[2], element.box[3]]
     : element.box;
+  const title = slideElement('ports_title');
+  const block = title
+    ? slideSheet().elements.filter((other) => other.outerGroup && other.outerGroup === title.outerGroup)
+    : [];
+  const left = block.length ? Math.min(...block.map((other) => other.box[0])) : own[0];
+  const top = block.length ? Math.min(...block.map((other) => other.box[1])) : own[1];
+  const right = left + (mapOff ? EVEN_COLUMN_WIDTH : PORTS_WIDTH);
+  const box = [own[0], own[1], Math.min(own[2], right - own[0]), Math.min(own[3], top + PORTS_HEIGHT - own[1])];
   const merged = applyContent(layout, { text: { [element.id]: paragraphs } }).text.paragraphs;
   return { box, text: scaleRuns(merged, fitScale(merged, box, element.text.pad)) };
 };
@@ -706,7 +857,7 @@ const runsWidth = (runs, size) => runs.reduce((sum, run) => sum + measure(String
 // двигаются и выравниваются вместе с блоком, куда встали, и по своей
 // новой рамке — иначе место «соцсетей» у Ливии не уезжало вместе с
 // колонкой мест, сдвинутой длинным «199%» соседа.
-const ALT_HOST = { metrics_23: 'digit', metrics_el_alt: null };
+const ALT_HOST = { metrics_23: 'digit', metrics_dpi: 'digit', metrics_el_alt: null };
 const altGroupOf = (element) => {
   const group = element.outerGroup || (element.groupPath || [])[0];
   return Object.prototype.hasOwnProperty.call(ALT_HOST, group) ? group : null;
@@ -722,6 +873,7 @@ const pushBlock = (element, box = element.box) => {
   }
   const alt = altGroupOf(element);
   if (alt && ALT_HOST[alt]) return ALT_HOST[alt];
+  if (inDigitRegion({ box })) return 'digit';
   return element.outerGroup || (element.groupPath || [])[0] || element.id;
 };
 
@@ -863,6 +1015,26 @@ const energyTiles = (out) => {
   });
 };
 
+// Блок «Цифровая экономика» в шаблоне лежит за краем слайда без своей
+// группы (автор его разгруппировал, растягивая, 2026-10-20): его фигуры —
+// всё, что в прямоугольнике от заголовка digital_title: карта кабелей,
+// плитки в три колонки, источник, своя легенда. Запасные плитки
+// (metrics_23, metrics_dpi) лежат над ним и в область не входят.
+export const DIGIT_REGION = (() => {
+  const title = slideLayout.sheets[0].elements.find((element) => element.id === 'p1-digital_title');
+  if (!title) return null;
+  const [x, y] = title.box;
+  return [x - 15, y - 8, 700, 190];
+})();
+export const inDigitRegion = (element) => {
+  if (!DIGIT_REGION) return false;
+  const [x, y, w, h] = element.box;
+  const cx = x + w / 2;
+  const cy = y + h / 2;
+  const [rx, ry, rw, rh] = DIGIT_REGION;
+  return cx >= rx && cx <= rx + rw && cy >= ry && cy <= ry + rh;
+};
+
 // Плитки «Цифровой экономики»: показатель старше 2020 г. (у семи стран —
 // цифровые платежи 2014–2017 гг.) заменяет запасная metrics_23 «Активные
 // пользователи соц. сетей» (решение автора, 2026-10-19). Запасная одна —
@@ -879,6 +1051,41 @@ const DIGIT_ALT = {
   group: 'metrics_23', value: 'social_users', rank: 'social_users_rank', year: 'social_users_year',
 };
 const DIGIT_OLDEST = 2020;
+// значения третьей колонки: в замене устаревших не участвуют, но задают
+// границу колонок
+const DIGIT_EDGE_TILES = ['datacenters', 'mode_IPS_ru', 'status_id'];
+
+// Плитка-группа с запасной: значение плитки пустое (у ЦОДов — 0) — на её
+// место встаёт запасная группа, по левому верхнему углу; иначе запасная
+// снимается (решение автора, 2026-10-20: 0 ЦОДов → «Платформа госуслуг»).
+const GROUP_ALTS = [
+  { tile: 'metrics_cod', value: 'datacenters', alt: 'metrics_dpi', empty: (text) => /^0+$/.test(text) },
+];
+const groupAlts = (out) => {
+  const { elements } = slideSheet();
+  const outer = (element) => (element.groupPath || [])[0];
+  GROUP_ALTS.forEach((rule) => {
+    const tile = elements.filter((element) => outer(element) === rule.tile);
+    const alt = elements.filter((element) => outer(element) === rule.alt);
+    if (!alt.length) return;
+    const value = tile.find((element) => nameOf(element.id) === rule.value);
+    const text = value ? textOfValue(out.text[value.id] !== undefined ? out.text[value.id] : value.text)
+      .replace(/\s/g, '') : '';
+    if (!tile.length || !value || !rule.empty(text)) {
+      alt.forEach((element) => out.hidden.push(element.id));
+      return;
+    }
+    tile.forEach((element) => out.hidden.push(element.id));
+    const origin = (list) => [Math.min(...list.map((element) => element.box[0])),
+      Math.min(...list.map((element) => element.box[1]))];
+    const [tx, ty] = origin(tile);
+    const [ax, ay] = origin(alt);
+    alt.forEach((element) => {
+      const [x, y, w, h] = out.boxes[element.id] || element.box;
+      out.boxes[element.id] = [x + tx - ax, y + ty - ay, w, h];
+    });
+  });
+};
 
 // Страны, у которых подписи столбцов воды на слайде — 4 pt (см. slideContent).
 const WATER_SMALL_LABELS = new Set(['GNQ']);
@@ -900,11 +1107,16 @@ const digitTiles = (out) => {
   const alt = elements.filter((element) => outer(element) === DIGIT_ALT.group);
   if (!alt.length) return;
   const hidden = new Set(out.hidden);
-  const block = elements.filter((element) => outer(element) === 'digit' && !hidden.has(element.id));
+  const block = elements.filter((element) => inDigitRegion(element) && !hidden.has(element.id));
   const values = DIGIT_TILES
     .map((name) => block.find((element) => nameOf(element.id) === name))
     .filter(Boolean);
-  const columns = [...new Set(values.map((element) => element.box[0]))].sort((a, b) => a - b);
+  // колонки плиток — и третья (ЦОДы, ИПС, цифровые ID): иначе плитка
+  // второй колонки забирала бы в свою ячейку и соседнюю справа
+  const columns = [...new Set([...values, ...DIGIT_EDGE_TILES
+    .map((name) => block.find((element) => nameOf(element.id) === name))
+    .filter(Boolean)]
+    .map((element) => element.box[0]))].sort((a, b) => a - b);
   const textOf = (element) => textOfValue(out.text[element.id] !== undefined
     ? out.text[element.id] : element.text);
   const above = (list, value) => list
@@ -1048,7 +1260,7 @@ const legendBoxes = (hidden) => {
   // во внешней группе digit и сюда не попадает
   const members = LEGEND_ITEMS.map((item) => slideSheet().elements.filter((element) => {
     const outer = (element.groupPath || [])[0];
-    return outer && (outer === item || outer.startsWith(`${item}_`));
+    return onSlide(element) && outer && (outer === item || outer.startsWith(`${item}_`));
   }));
   if (members.some((list) => !list.length)) return {};
   const origins = members.map((list) => [
@@ -1079,30 +1291,61 @@ const legendBoxes = (hidden) => {
 // digit, её не трогаем.
 export const mapIds = () => slideSheet().elements
   .filter((element) => element.id === 'p1-map' || element.id === 'p1-map_source'
-    || ((element.groupPath || [])[0] || '').startsWith('infra_legend_'))
+    || (onSlide(element) && ((element.groupPath || [])[0] || '').startsWith('infra_legend_')))
   .map((element) => element.id);
 
-// Логотип внизу слайда — на языке слайда (шаблон автора, 2026-10-20):
-// logo_footer_ru у русского, logo_footer_eng у английского, logo_footer_fr
-// у французского. Нерусские лежат в шаблоне ниже края слайда и встают на
-// место русского: по вертикали низом к его низу, по горизонтали — как
-// расставил автор (у французского свой отступ); остальные снимаются — в
-// вебе и в выгрузке одинаково. Нет логотипа языка — остаётся русский.
-const FOOTER_LOGOS = { ru: 'p1-logo_footer_ru', en: 'p1-logo_footer_eng', fr: 'p1-logo_footer_fr' };
+// фигура на самом слайде, а не в запаркованных за краем блоках
+function onSlide(element) {
+  const { w, h } = slideLanguage().slideLayout;
+  return element.box[0] < w && element.box[1] < h;
+}
 
-const footerLogo = (out) => {
-  const { elements } = slideSheet();
-  const byId = (id) => elements.find((element) => element.id === id);
-  const ru = byId(FOOTER_LOGOS.ru);
-  if (!ru) return;
-  const own = byId(FOOTER_LOGOS[slideLanguage().lang || 'ru']) || ru;
-  Object.values(FOOTER_LOGOS).forEach((id) => {
-    if (id !== own.id && byId(id)) out.hidden.push(id);
+// Год под значением плитки «Цифровой экономики»: значение страны бывает
+// в две строки («Межсекторная и для мобильных денег»), а год в шаблоне
+// стоит под одной строкой и ложился на вторую. Год опускается под
+// фактическую высоту значения (веб и выгрузка — одна рамка).
+const DIGIT_YEARS = [['mode_IPS_ru', 'mode_IPS_ru_year'], ['status_id', 'status_id_year']];
+const digitYears = (out) => {
+  DIGIT_YEARS.forEach(([valueName, yearName]) => {
+    const value = slideElement(valueName);
+    const year = slideElement(yearName);
+    if (!value || !year || !value.text || out.hidden.includes(value.id)) return;
+    const content = out.text[value.id];
+    if (!content) return;
+    const paragraphs = applyContent(value, { text: { [value.id]: content } }).text.paragraphs;
+    const [, vy, vw] = out.boxes[value.id] || value.box;
+    const [left = 0, top = 0, right = 0] = value.text.pad || [];
+    const height = top + paragraphsHeight(paragraphs, vw - left - right);
+    const [yx, yy, yw, yh] = out.boxes[year.id] || year.box;
+    const yearTop = ((year.text && year.text.pad) || [])[1] || 0;
+    const need = vy + height - yearTop;
+    if (need > yy + 0.5) out.boxes[year.id] = [yx, need, yw, yh];
   });
-  if (own !== ru) {
-    const [, y, , h] = ru.box;
-    out.boxes[own.id] = [own.box[0], y + h - own.box[3], own.box[2], own.box[3]];
-  }
+};
+
+// Колонка объёмов импорта — строками напротив полос (как на дашборде,
+// Sheet.jsx alignTradeTotals): рамка — по высоте области построения
+// графика слайда. В выгрузке рамка идёт отсюда, как у прочих фигур (с
+// пересчётом в координаты группы), а шаг строки — по ней (exportPptx.js).
+const tradeTotals = (out) => {
+  const { elements } = slideSheet();
+  TRADE_TOTALS.forEach(({ chart: chartId, totals: totalsId }) => {
+    const chart = elements.find((element) => element.id === chartId);
+    const totals = elements.find((element) => element.id === totalsId);
+    const plot = chart && chart.chart && chart.chart.plot;
+    if (!plot || !totals || out.hidden.includes(totalsId)) return;
+    const [, chartY, , chartH] = out.boxes[chartId] || chart.box;
+    const [x, , w] = out.boxes[totalsId] || totals.box;
+    out.boxes[totalsId] = [x, chartY + (plot.y || 0) * chartH, w, (plot.h || 1) * chartH];
+  });
+};
+
+// Логотип внизу слайда (logo_footer_ru, logo_footer_eng, logo_footer_fr)
+// снят на всех языках (решение автора, 2026-10-20) — в вебе и в выгрузке.
+const footerLogo = (out) => {
+  slideSheet().elements
+    .filter((element) => nameOf(element.id).startsWith('logo_footer'))
+    .forEach((element) => out.hidden.push(element.id));
 };
 
 // Линии рядов средней колонки (те же, по которым MIDDLE_LINES) и рамка
@@ -1160,12 +1403,17 @@ export const slideContent = (country, directions, options = {}) => {
           out.hidden.push(element.id, `p1-${PORT_ICONS[name]}`);
           return;
         }
-        const card = portCard(element, value);
+        const card = portCard(element, value, options.mapOff);
         out.text[element.id] = card.text;
         if (card.box !== element.box) out.boxes[element.id] = card.box;
         return;
       }
       if (part === 'charts' && name === 'agro_chart') value = agro;
+      // половинный блок (тёзка agro_chart#2) — без ресурсов, agroHalfChart
+      if (part === 'charts' && name === 'agro_chart#2') {
+        value = agroHalfChart(country, element, options.mapOff);
+        if (value && value.frame) out.boxes[element.id] = value.frame;
+      }
       // подписи столбцов воды мельче шаблонных 5 pt — 4 pt (решение автора,
       // 2026-10-20): у Экваториальной Гвинеи «Экваториальная» не влезала в
       // столбец, и PowerPoint клал подписи наискось с многоточием
@@ -1226,6 +1474,7 @@ export const slideContent = (country, directions, options = {}) => {
   });
   energyTiles(out);
   digitTiles(out);
+  groupAlts(out);
   widerDebt(country, out);
   // без данных ФАО у страны с альтернативой продовольствия рубрика блока
   // ФАО встаёт над альтернативой (borrowedRubric)
@@ -1245,13 +1494,16 @@ export const slideContent = (country, directions, options = {}) => {
     .filter((group) => group.startsWith('infra_legend_')));
   if (legendGroups.size) {
     slideSheet().elements
-      .filter((element) => (element.groupPath || []).some((group) => legendGroups.has(group)))
+      .filter((element) => onSlide(element)
+        && (element.groupPath || []).some((group) => legendGroups.has(group)))
       .forEach((element) => out.hidden.push(element.id));
   }
   Object.assign(out.boxes, legendBoxes(new Set(out.hidden)));
 
   alignRanks(country, out);
   pushValues(out);
+  tradeTotals(out);
+  digitYears(out);
   if (options.mapOff) {
     out.hidden.push(...mapIds());
     // линии рядов — и под местами слева: от левого края колонки карты
@@ -1261,6 +1513,13 @@ export const slideContent = (country, directions, options = {}) => {
       const left = (mapFrame() || [x])[0];
       out.boxes[id] = [left, y, x + w - left, h];
     });
+  }
+  // источник одной строкой под «Автодорогами» (map_source#2) — только без
+  // карты: с картой источник стоит под ней (map_source)
+  if (!options.mapOff) {
+    slideSheet().elements
+      .filter((element) => element.id.startsWith('p1-map_source#'))
+      .forEach((element) => out.hidden.push(element.id));
   }
   footerLogo(out);
   return out;

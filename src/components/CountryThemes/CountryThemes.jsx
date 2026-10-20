@@ -203,7 +203,8 @@ const CountryThemes = () => {
     changed.forEach((row) => {
       if (row.origin === 'chosen') clearDirections(row.code);
       if (row.charts) writeCharts(row.code, {});
-      // графики вместо карты — тоже правка: по умолчанию на месте карта
+      // левая колонка, выбранная вручную (места или карта), — снова по
+      // умолчанию: графики под направления
       if (row.map) writeMap(row.code, null);
     });
     clearTimeout(undoTimer.current);
@@ -295,7 +296,7 @@ const CountryThemes = () => {
     .map((row) => ({
       ...row,
       charts: Object.keys(readCharts(row.code)).length > 0,
-      map: Boolean(readMap(row.code)),
+      map: readMap(row.code) !== null,
     }))
     .filter((row) => row.origin === 'chosen' || row.charts || row.map);
 

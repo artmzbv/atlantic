@@ -24,8 +24,8 @@ import {
   DIRECTION_IDS, slideContent, slideSheet, missingBlocks,
 } from './slideContent';
 import {
-  ROWS, RUBRIC_IDS, allSlideMembers, leftPlaces, leftRow, missingCharts, placeLayout, resolveLeft,
-  resolveRows, rowHeader, rowPlaces, titleStyle,
+  ROWS, RUBRIC_IDS, allSlideMembers, leftPlaces, leftRow, missingCharts, placeLayout, resolveSlide,
+  rowHeader, rowPlaces, titleId, titleStyle,
 } from './slideRows';
 import { readCharts, readDirections, readMap } from './slideChoice';
 import {
@@ -839,9 +839,8 @@ export const exportSlide = async (country, content) => {
   const source = { ...country, ...content };
   const directions = readDirections(country.code);
   const missing = new Set([...missingBlocks(source), ...missingCharts(source)]);
-  // графики вместо карты (места левой колонки) — главнее рядов, как в вебе
-  const left = resolveLeft(readMap(country.code), missing);
-  const rows = resolveRows(directions, readCharts(country.code), missing, left || []);
+  // ряды и левая колонка (графики вместо карты) — тем же правилом, что в вебе
+  const { rows, left } = resolveSlide(directions, readCharts(country.code), readMap(country.code), missing);
   const base = slideContent(source, directions, { mapOff: Boolean(left) });
 
   // содержимое фигур слайда — как в вебе; плюс раскладка рядов
@@ -877,20 +876,25 @@ export const exportSlide = async (country, content) => {
       sheetBlocks.push(layout);
       return;
     }
+    const title = titleId(layout);
     layout.ids.forEach((id) => {
       placed.add(id);
       if (layout.home) return;
       // рамка фигуры — с поправкой контента (среднее по Африке шире места,
       // место отодвинуто от «100%»), как в вебе: иначе вне своего ряда
       // поправка терялась
-      const [x, y, w, h] = base.boxes[id] || elementById.get(id).box;
+      // блок на три колонки — рамка после раскладки (spanLayout)
+      const own = base.boxes[id] || elementById.get(id).box;
+      const [x, y, w, h] = layout.remap ? layout.remap(id, own) : own;
+      // заголовок ужатого блока — в размере и кегле шаблона (titleId)
+      const keep = id === title;
       fill.boxes[id] = [
         layout.x + (x - layout.bbox[0]) * layout.scale,
         layout.y + (y - layout.bbox[1]) * layout.scale,
-        w * layout.scale,
-        h * layout.scale,
+        keep ? w : w * layout.scale,
+        keep ? h : h * layout.scale,
       ];
-      if (layout.scale < 0.999) fontScale.set(id, layout.scale);
+      if (layout.scale < 0.999 && !keep) fontScale.set(id, layout.scale);
     });
   };
   rows.forEach((row) => {
@@ -899,10 +903,10 @@ export const exportSlide = async (country, content) => {
       fill.text[header.id] = [[directionLabel(row.category)]];
       fill.boxes[header.id] = header.box;
     }
-    rowPlaces(row).forEach((place) => placeBlock(place, row));
+    rowPlaces(row, left).forEach((place) => placeBlock(place, row));
   });
   // места слева — вместо карты (её фигуры сняты в slideContent, mapOff)
-  if (left) leftPlaces(left).forEach((place) => placeBlock(place, leftRow(place.left, place.key)));
+  if (left) leftPlaces(left, rows).forEach((place) => placeBlock(place, leftRow(place.left, place.key)));
   allSlideMembers().forEach((id) => { if (!placed.has(id)) fill.hidden.add(id); });
   ROWS.forEach((row, index) => { if (row.header && index >= rows.length) fill.hidden.add(row.header); });
 

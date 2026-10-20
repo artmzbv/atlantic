@@ -198,15 +198,22 @@ export const writeCharts = (code, overrides) => {
   announce(code);
 };
 
-// Графики вместо карты (левая колонка слайда, решение автора 2026-10-20):
-// места по уровням рядов, [ключ|null, …] — по месту на ряд. Нет записи —
-// на месте карта. «Вернули карту» в браузере хранится как false: пустое
-// значение уступило бы файлу выбора, где страна ещё с графиками.
+// Графики вместо карты (левая колонка слайда, решения автора 2026-10-20):
+// места по уровням рядов. По умолчанию у всех стран на месте карты графики,
+// подобранные под направления рядов (slideRows.js, resolveSlide). Выбор
+// страны — одно из трёх:
+//   null  — по умолчанию (подбор под направления);
+//   false — карта (вернули карту вручную);
+//   [ключ|null, …] — места выбраны вручную, по месту на ряд.
+// В браузере «по умолчанию» хранится меткой AUTO: пустое значение уступило
+// бы файлу выбора, где у страны ещё ручной выбор.
 export const MAP_SLOTS = ROW_LINES.length;
+const AUTO = { auto: true };
 const mapOnly = (value) => (Array.isArray(value)
   ? Array.from({ length: MAP_SLOTS }, (_, index) => (
     typeof value[index] === 'string' && value[index] ? value[index] : null))
   : null);
+const mapChoice = (value) => (value === false ? false : mapOnly(value));
 
 const mapStored = (code) => {
   try {
@@ -218,15 +225,17 @@ const mapStored = (code) => {
 
 export const readMap = (code) => {
   const stored = mapStored(code);
-  if (stored === false) return null;
-  return mapOnly(stored) || mapOnly((saved.map || {})[code]);
+  if (stored && stored.auto) return null;
+  if (stored !== undefined && stored !== null) return mapChoice(stored);
+  const file = (saved.map || {})[code];
+  return file === undefined ? null : mapChoice(file);
 };
 
-// slots — места слева (графики вместо карты) или null — вернуть карту
-export const writeMap = (code, slots) => {
-  const value = mapOnly(slots);
-  toStorage(MAP, code, value || false);
-  toProject(code, { map: value });
+// value — места (массив), false — карта, null — по умолчанию
+export const writeMap = (code, value) => {
+  const choice = mapChoice(value);
+  toStorage(MAP, code, choice === null ? AUTO : choice);
+  toProject(code, { map: choice });
   announce(code);
 };
 

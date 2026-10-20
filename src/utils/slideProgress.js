@@ -2,7 +2,7 @@ import bindings from '../data/bindings';
 import { buildContent } from './content';
 import { DIRECTION_MAX, missingBlocks } from './slideContent';
 import {
-  chartItem, missingCharts, resolveLeft, resolveRows,
+  chartItem, missingCharts, resolveSlide, spanRows,
 } from './slideRows';
 import {
   directionsOrigin, readCharts, readDirections, readMap,
@@ -50,10 +50,10 @@ const rowFill = (row) => {
 export const slideStats = (countries) => countries
   .map((country) => {
     const directions = readDirections(country.code);
-    // графики на месте карты в ряды не встают — как на самом слайде
-    const missing = missingFor(country);
-    const left = resolveLeft(readMap(country.code), missing);
-    const rows = resolveRows(directions, readCharts(country.code), missing, left || []);
+    // ряды и графики на месте карты — как на самом слайде
+    const { rows, left } = resolveSlide(
+      directions, readCharts(country.code), readMap(country.code), missingFor(country)
+    );
     const origin = directionsOrigin(country.code);
     let filled = directions.length;
     const halfRows = [];
@@ -71,9 +71,13 @@ export const slideStats = (countries) => countries
     // там — пустая колонка в выгрузке
     let total = PLACES;
     if (left) {
-      total += left.length;
+      // место слева под блоком на три колонки («Цифровая экономика») —
+      // не место: его занимает сам блок
+      const spanned = spanRows(rows);
+      total += left.length - spanned.size;
       filled += left.filter(Boolean).length;
-      const emptyLeft = left.map((key, index) => (key ? null : index + 1)).filter(Boolean);
+      const emptyLeft = left.map((key, index) => (key || spanned.has(index) ? null : index + 1))
+        .filter(Boolean);
       if (emptyLeft.length) {
         gaps.push(emptyLeft.length === 1
           ? 'пустое место вместо карты'

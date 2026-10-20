@@ -24,8 +24,8 @@ const COMMENT = 'Выбор на слайде по странам — пишет
   + 'изменении на слайде. directions — код страны → суб-направления правой колонки (не больше '
   + 'трёх). charts — код страны → { суб-направление: [ключи графиков ряда из charts.json или '
   + 'slide:…] }, только правки; ряд без правки берёт графики по умолчанию. map — код страны → '
-  + 'графики вместо карты: места левой колонки по уровням рядов [ключ графика или null, …]; '
-  + 'нет записи — на месте карта.';
+  + 'левая колонка: [ключ графика или null, …] — места по уровням рядов выбраны вручную, '
+  + 'false — карта; нет записи — графики, подобранные под направления.';
 
 const readText = (file) => {
   try {
@@ -128,11 +128,13 @@ const save = (file, update) => {
     if (Object.keys(rows).length) charts[update.code] = rows;
     else delete charts[update.code];
   }
-  // графики вместо карты: места — запись страны; null — вернули карту
+  // левая колонка: места или false (карта) — запись страны; null — по
+  // умолчанию (графики под направления), запись снимается
   const map = { ...(current.map || {}) };
   const slots = slotsOf(update.map);
   if (slots) map[update.code] = slots;
-  if (update.map === null || update.map === false) delete map[update.code];
+  if (update.map === false) map[update.code] = false;
+  if (update.map === null) delete map[update.code];
   // метка сброса выбора в браузере (slideChoice.js) переживает запись
   return writeJson(file, old, {
     _comment: COMMENT,

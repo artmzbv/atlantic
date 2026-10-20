@@ -183,7 +183,7 @@ const unwrapNoWrap = (elements) => elements.map((element) => (
     : element
 ));
 
-const alignTradeTotals = (elements) => {
+export const alignTradeTotals = (elements) => {
   const byId = new Map(elements.map((element) => [element.id, element]));
 
   TRADE_TOTALS.forEach(({ chart: chartId, totals: totalsId }) => {

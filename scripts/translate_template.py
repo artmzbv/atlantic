@@ -179,6 +179,12 @@ def keep_single_words(root, translated):
         body = shape.find('{%s}txBody' % P)
         if body is None or not any(p in translated for p in body.iter('{%s}p' % A)):
             continue
+        # рамка комментария страны: в шаблоне одно слово-заглушка
+        # («Комментарий»), а у страны абзац — без переноса он уходил
+        # одной строкой за край слайда (порты Эфиопии в EN/FR)
+        props_name = shape.find('{%s}nvSpPr/{%s}cNvPr' % (P, P))
+        if props_name is not None and 'comment' in (props_name.get('name') or ''):
+            continue
         text = ''.join(t.text or '' for t in body.iter('{%s}t' % A)).strip()
         if text and not re.search(r'\s', text):
             props = body.find('{%s}bodyPr' % A)

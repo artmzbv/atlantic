@@ -24,7 +24,7 @@ import catalog from '../data/slide/charts.json';
 import { sheetOf } from './content';
 import { sheetElements } from '../components/Sheet/Sheet';
 import {
-  COLUMN_TOP, COLUMN_X, ROW_LINES, borrowedRubric, directionOf, slideSheet,
+  COLUMN_TOP, COLUMN_X, EVEN_COLUMN_WIDTH, PORTS_HEIGHT, PORTS_WIDTH, ROW_LINES, borrowedRubric, directionOf, inDigitRegion, slideSheet,
 } from './slideContent';
 import { measure, textHeight } from './slideFit';
 import {
@@ -55,7 +55,8 @@ export const SLIDE_ITEMS = [
     key: 'slide:roads',
     title: 'Автодороги',
     width: 'half',
-    side: 0,
+    // своей половины у дорог и ж/д нет: в «Связанности и логистике» слева
+    // направо ж/д, дороги, порты (решение автора, 2026-10-20; leftFirst)
     group: 'roads',
     anchor: 'roads_title',
     block: 'roads',
@@ -65,11 +66,56 @@ export const SLIDE_ITEMS = [
     key: 'slide:rails',
     title: 'Железные дороги',
     width: 'half',
-    side: 1,
+    // источник базы транспортных сетей (map_source#2 в шаблоне) — в блоке
+    // ж/д, под ним: по левому краю заголовка, первой строкой вровень с
+    // примечанием «Автодорог» (решение автора, 2026-10-20); в рамку блока
+    // не входит (extras) и переносится по ширине места (placeExtras)
+    names: ['map_source'],
+    extras: ['map_source'],
+    extrasLevel: 'slide:roads',
     group: 'rails',
     anchor: 'rail_title',
     block: 'rails',
     replaces: 'sheet:rails',
+  },
+  {
+    // Порты в слайдовом оформлении (2026-10-20): в шаблоне группа без
+    // имени — состав по группе ports_title; якоря нет, блок встаёт левым
+    // верхним углом рамки (заголовок «Порты»)
+    key: 'slide:ports',
+    title: 'Порты',
+    width: 'half',
+    outer: 'ports_title',
+    // рамки карточек — не шире половины ряда (slideContent.js, portCard):
+    // рамка блока считается по ним же, и блок встаёт в кегле шаблона
+    maxWidth: PORTS_WIDTH,
+    maxHeight: PORTS_HEIGHT,
+    block: 'ports',
+    replaces: 'sheet:ports',
+  },
+  {
+    // Импорт в слайдовом оформлении (2026-10-20): половинный блок шаблона
+    // вместо половинного блока дашборда; широкий импорт дашборда — тот же
+    // блок (same), на слайде стоит один из них
+    key: 'slide:import_half',
+    title: 'Импорт',
+    width: 'half',
+    group: 'sheet_import_half',
+    anchor: 'import_subtitle',
+    block: 'import',
+    replaces: 'sheet:import_half',
+    same: 'sheet:import',
+  },
+  {
+    // Ключевые инвесторы в слайдовом оформлении (2026-10-20): половинный
+    // блок шаблона вместо блока дашборда
+    key: 'slide:investors',
+    title: 'Ключевые инвесторы',
+    width: 'half',
+    group: 'sheet_investors',
+    anchor: 'investors_title',
+    block: 'investors',
+    replaces: 'sheet:investors',
   },
   {
     key: 'slide:food',
@@ -134,13 +180,20 @@ export const SLIDE_ITEMS = [
     key: 'slide:digit',
     title: 'Цифровая экономика',
     width: 'full',
-    group: 'digit',
-    // запасная плитка «Активные пользователи соц. сетей» лежит над блоком
-    // и встаёт на место плитки с показателем старше 2020 г. (digitTiles)
-    alt: 'metrics_23',
+    // в шаблоне без группы — состав по области (slideContent.js, DIGIT_REGION)
+    region: 'digit',
+    // запасные плитки лежат над блоком: «Активные пользователи соц. сетей»
+    // встаёт на место плитки с показателем старше 2020 г. (digitTiles),
+    // «Платформа госуслуг» — на место ЦОДов, если их 0 (groupAlts)
+    alt: ['metrics_23', 'metrics_dpi'],
     anchor: 'digital_title',
     block: 'digit',
     replaces: 'sheet:digital',
+    // при графиках вместо карты занимает все три колонки ряда, место слева
+    // тоже (решение автора, 2026-10-20): spanLayout
+    span: true,
+    // карта кабелей уже в блоке — отдельной картой на место слева не встаёт
+    covers: ['sheet:digital_map'],
   },
   {
     // Финансы и темпы роста ВВП в слайдовом оформлении (2026-10-20):
@@ -149,7 +202,9 @@ export const SLIDE_ITEMS = [
     key: 'slide:debt',
     title: 'Финансы: внешний долг',
     width: 'half',
-    side: 0,
+    // своей половины у финансов и ВВП нет: в «Финансах для развития
+    // и инвестиций» слева направо ВВП, финансы, инвесторы (решение автора,
+    // 2026-10-20; leftFirst)
     group: 'debt',
     anchor: 'debt_title',
     block: 'debt',
@@ -159,7 +214,6 @@ export const SLIDE_ITEMS = [
     key: 'slide:gdp',
     title: 'Темпы роста ВВП',
     width: 'half',
-    side: 1,
     group: 'gdp',
     anchor: 'gdp_title',
     block: 'gdp',
@@ -229,6 +283,8 @@ export const SLIDE_ITEMS = [
     block: 'agro',
     replaces: 'sheet:agro_half',
     same: 'sheet:agro',
+    // без карты рамка графика — по колонке (slideContent.js, agroHalfChart)
+    evenWidth: true,
   },
   {
     // Здравоохранение в слайдовом оформлении (шаблон автора, 2026-10-20):
@@ -287,6 +343,9 @@ const centerIn = ([x, y, w, h], [rx, ry, rw, rh]) => x + w / 2 > rx && x + w / 2
 const isRowLine = (element) => element.kind === 'line' && element.box[2] > 400;
 
 // фигуры блока шаблона слайда
+// запасные группы блока: одна (строкой) или несколько
+const altsOf = (item) => [].concat(item.alt || []);
+
 export const slideMembers = (item) => {
   const { elements } = slideSheet();
   const picked = new Map();
@@ -298,11 +357,15 @@ export const slideMembers = (item) => {
     const region = rowRegion(item.home.row);
     elements.filter((element) => !isRowLine(element) && centerIn(element.box, region)).forEach(add);
   }
-  if (item.alt) {
-    elements.filter((element) => (element.groupPath || []).includes(item.alt)).forEach(add);
-  }
-  if (item.outer && item.anchor) {
-    const anchor = elements.find((element) => baseName(element.id) === item.anchor
+  if (item.region === 'digit') elements.filter(inDigitRegion).forEach(add);
+  altsOf(item).forEach((alt) => {
+    elements.filter((element) => (element.groupPath || []).includes(alt)).forEach(add);
+  });
+  // outer: true — состав по внешней группе якоря; строка — по группе фигуры
+  // с этим именем (у «Портов» группа без имени, якорь — рамка блока)
+  const outerName = typeof item.outer === 'string' ? item.outer : item.outer && item.anchor;
+  if (outerName) {
+    const anchor = elements.find((element) => baseName(element.id) === outerName
       && element.outerGroup);
     if (anchor) {
       elements.filter((element) => element.outerGroup === anchor.outerGroup).forEach(add);
@@ -364,7 +427,6 @@ const HALVES = [
 const LEGACY_KEYS = {
   ...Object.fromEntries(SLIDE_ITEMS.filter((item) => item.replaces)
     .map((item) => [item.replaces, item.key])),
-  'slide:ports': 'sheet:ports',
 };
 
 // Блоки дашборда на слайде — не крупнее блоков шаблона: подписи в блоках
@@ -584,15 +646,32 @@ export const resolveRows = (directions, overrides, missing, reserved = []) => {
 export const MAP_FRAME = (slideSheet().elements.find((element) => element.id === 'p1-map') || {}).box
   || [35, 98.1, 361.1, 510.6];
 const LEFT_ROW_BASE = 100;
-export const leftPlaces = (keys) => ROWS.map((row, index) => ({
-  part: 0,
-  key: (keys && keys[index]) || null,
-  box: [MAP_FRAME[0], row.top, MAP_FRAME[2], row.height],
-  left: index,
-}));
-// «ряд» для места слева: один половинный график, без направления
-export const leftRow = (index, key) => ({
-  index: LEFT_ROW_BASE + index, left: index, title: null, category: null, keys: [key || null], custom: false,
+// Без карты — три колонки одной ширины с равными промежутками, от левого
+// края карты до правого края полос (решение автора, 2026-10-20): место
+// слева и две половины ряда. С картой половины — как в шаблоне (HALVES).
+const COLUMN_GAP = 24;
+const COLUMN_WIDTH = EVEN_COLUMN_WIDTH;
+const COLUMNS = [0, 1, 2].map((index) => MAP_FRAME[0] + index * (COLUMN_WIDTH + COLUMN_GAP));
+// Ряды, блок которых при графиках вместо карты занимает и место слева
+// (span: «Цифровая экономика»).
+export const spanRows = (rows) => new Set((rows || [])
+  .filter((row) => (chartItem(row.keys[0]) || {}).span)
+  .map((row) => row.index));
+// rows — ряды слайда: место слева ряда с блоком на три колонки не рисуется
+export const leftPlaces = (keys, rows) => {
+  const spanned = spanRows(rows);
+  return ROWS.map((row, index) => ({
+    part: 0,
+    key: (keys && keys[index]) || null,
+    box: [COLUMNS[0], row.top, COLUMN_WIDTH, row.height],
+    left: index,
+    even: true,
+  })).filter((place) => !spanned.has(place.left));
+};
+// «ряд» для места слева: один половинный график, без направления;
+// custom — места выбраны вручную (в списке есть «Вернуть по умолчанию»)
+export const leftRow = (index, key, custom = false) => ({
+  index: LEFT_ROW_BASE + index, left: index, title: null, category: null, keys: [key || null], custom,
 });
 
 // Места слева, как их рисовать: только половинные графики, под которые у
@@ -613,17 +692,132 @@ export const resolveLeft = (slots, missing) => {
   });
 };
 
-// Места ряда: занятые графиками и свободные под «+ добавить».
-export const rowPlaces = (row) => {
-  const { top, height } = ROWS[row.index];
-  const full = [AREA_LEFT, top, AREA_WIDTH, height];
-  const half = (part) => [HALVES[part][0], top, HALVES[part][1], height];
-  const head = chartItem(row.keys[0]);
-  if (head && head.width === 'full') {
-    return [{ part: 0, key: head.key, box: full, full: true }];
+// Половинный вариант графика: сам он, если половинный, иначе его
+// половинный двойник (тот же блок, same) — шаблонный главнее дашбордного.
+const halfOf = (key) => {
+  const item = chartItem(key);
+  if (!item) return null;
+  if (item.width === 'half') return item;
+  const own = sameKey(key);
+  return [...ITEMS.values()].find((other) => other.width === 'half' && sameKey(other.key) === own) || null;
+};
+
+// Места слева по умолчанию: месту ряда N — самый подходящий его
+// направлению половинный график (по порядку привязки к направлению), под
+// который у страны есть данные и которого ещё нет на слайде; не нашлось —
+// по другим направлениям слайда. Направлений нет — места пустые.
+// skip — ряды, место слева которых занял блок на три колонки (spanRows).
+export const defaultLeft = (rows, missing, skip = new Set()) => {
+  const keys = (rows || []).flatMap((row) => row.keys).filter(Boolean);
+  const used = new Set([
+    ...keys,
+    ...keys.flatMap((key) => (chartItem(key) || {}).covers || []),
+  ].map(sameKey));
+  const categories = (rows || []).map((row) => row.category);
+  return ROWS.map((_, index) => {
+    if (skip.has(index)) return null;
+    const order = [categories[index], ...categories.filter((_, other) => other !== index)]
+      .filter(Boolean);
+    for (const category of order) {
+      for (const key of directionCharts(category)) {
+        const item = halfOf(key);
+        if (item && itemAvailable(item, missing) && !used.has(sameKey(item.key))) {
+          used.add(sameKey(item.key));
+          return item.key;
+        }
+      }
+    }
+    return null;
+  });
+};
+
+const LOGISTICS = 'Связанность и логистика';
+
+// Направления, у которых при графиках вместо карты графики идут слева
+// направо в порядке направления: первый — на месте слева, за ним — ряд
+// («Связанность и логистика»: ж/д, дороги, порты; «Финансы для развития
+// и инвестиций»: ВВП, финансы, инвесторы — решение автора, 2026-10-20).
+// Ряд без правки из двух половин, место слева (по умолчанию или ручное) —
+// из того же направления; иначе — как есть.
+const LEFT_FIRST = new Set([LOGISTICS, 'Финансы для развития и инвестиций']);
+const leftFirst = (rows, left) => {
+  const next = [...left];
+  const shifted = rows.map((row) => {
+    const key = next[row.index];
+    const own = new Set(directionCharts(row.category).map(sameKey));
+    const halves = row.keys.length === 2
+      && row.keys.every((item) => (chartItem(item) || {}).width === 'half');
+    if (!LEFT_FIRST.has(row.category) || row.custom || !key || !halves || !own.has(sameKey(key))) {
+      return row;
+    }
+    next[row.index] = row.keys[0];
+    return { ...row, keys: [row.keys[1], key] };
+  });
+  return { rows: shifted, left: next };
+};
+
+// Ряды и места слева вместе — общее правило веба, выгрузки и готовности.
+// mapChoice (slideChoice.readMap): null — по умолчанию (графики под
+// направления: сначала ряды, места слева — из оставшегося), false — карта,
+// массив — места выбраны вручную (они главнее рядов). left — ключи мест
+// или null, если на месте карта; auto — места подобраны по умолчанию.
+export const resolveSlide = (directions, overrides, mapChoice, missing) => {
+  if (mapChoice === false) {
+    return { rows: resolveRows(directions, overrides, missing), left: null, auto: false };
   }
-  if (!row.keys.some(Boolean)) return [{ part: 0, key: null, box: full, full: true }];
-  return [0, 1].map((part) => ({ part, key: row.keys[part] || null, box: half(part) }));
+  // место слева под блоком на три колонки (span) пустое
+  const unspan = (rows, left) => {
+    const spanned = spanRows(rows);
+    return left.map((key, index) => (spanned.has(index) ? null : key));
+  };
+  if (Array.isArray(mapChoice)) {
+    let left = resolveLeft(mapChoice, missing);
+    let rows = resolveRows(directions, overrides, missing, left);
+    // место слева под блоком на три колонки пустое — его график ряды
+    // могут взять сами (иначе он пропадал со слайда и не давал рядам
+    // поставить его по умолчанию)
+    const spanned = spanRows(rows);
+    if (left.some((key, index) => key && spanned.has(index))) {
+      left = unspan(rows, left);
+      rows = resolveRows(directions, overrides, missing, left);
+    }
+    // то, что уже входит в блок ряда (карта кабелей в «Цифровой
+    // экономике», covers), отдельно на место слева не встаёт
+    const covered = new Set(rows.flatMap((row) => row.keys).filter(Boolean)
+      .flatMap((key) => (chartItem(key) || {}).covers || []).map(sameKey));
+    left = unspan(rows, left).map((key) => (key && covered.has(sameKey(key)) ? null : key));
+    // порядок направления слева направо — и при ручном выборе мест
+    return { ...leftFirst(rows, left), auto: false };
+  }
+  const rows = resolveRows(directions, overrides, missing);
+  return { ...leftFirst(rows, defaultLeft(rows, missing, spanRows(rows))), auto: true };
+};
+
+// Места ряда: занятые графиками и свободные под «+ добавить».
+// left — места слева (графики вместо карты): блок на три колонки (span)
+// тогда занимает ряд от левого края карты.
+export const rowPlaces = (row, left) => {
+  const { top, height } = ROWS[row.index];
+  // без карты (left) — равные колонки; блок тогда встаёт по месту, а не
+  // на своё место в шаблоне (even, placeLayout)
+  const even = Boolean(left);
+  const full = even
+    ? [COLUMNS[1], top, AREA_RIGHT - COLUMNS[1], height]
+    : [AREA_LEFT, top, AREA_WIDTH, height];
+  const half = (part) => (even
+    ? [COLUMNS[1 + part], top, COLUMN_WIDTH, height]
+    : [HALVES[part][0], top, HALVES[part][1], height]);
+  const head = chartItem(row.keys[0]);
+  if (head && head.span && left) {
+    return [{
+      part: 0, key: head.key, box: [MAP_FRAME[0], top, AREA_RIGHT - MAP_FRAME[0], height], full: true, span: true,
+    }];
+  }
+  if (head && head.width === 'full') {
+    return [{ part: 0, key: head.key, box: full, full: true, even }];
+  }
+  if (!row.keys.some(Boolean)) return [{ part: 0, key: null, box: full, full: true, even }];
+  return [0, 1].map((part) => ({ part, key: row.keys[part] || null, box: half(part), even }));
 };
 
 // Новый состав ряда после выбора графика на место part. Широкий занимает
@@ -785,7 +979,85 @@ export const missingCharts = (country) => {
 // У блока шаблона слайда фигуры — его собственные на слайде (home — стоит
 // на родном месте, ничего не двигается); у блока дашборда — фигуры листа
 // страны (page).
-export const placeLayout = ({
+// Блок на три колонки (span: «Цифровая экономика» при графиках вместо
+// карты, решение автора 2026-10-20). Заголовок, карта кабелей и легенда
+// стоят в левой колонке от левого края карты, в размерах шаблона; серая
+// панель плиток растягивается на две правые колонки, а колонки плиток
+// встают поровну по её ширине — каждая колонка переезжает целиком, место
+// в рейтинге остаётся рядом со значением. remap(id, рамка) — рамка фигуры
+// в координатах шаблона после раскладки (веб — placeView, выгрузка —
+// exportSlide.js); рамка блока bbox — уже по разложенным фигурам.
+const SPAN_COLUMN_GAP = 60;   // левый край дальше от начала колонки — новая колонка
+const spanLayout = (item, place, framed, bbox, ids) => {
+  const anchor = (anchorOf(item) || {}).box || bbox;
+  const x0 = place.box[0] - (anchor[0] - bbox[0]);
+  const y0 = place.box[1] - (anchor[1] - bbox[1]);
+  const area = (box) => box[2] * box[3];
+  const panel = framed.filter((element) => element.kind === 'shape')
+    .reduce((best, element) => (!best || area(element.box) > area(best.box) ? element : best), null);
+  let remap = (id, box) => box;
+  if (panel) {
+    const [px, py, , ph] = panel.box;
+    const inPanel = (box) => box[0] + box[2] / 2 > px && box[1] + box[3] / 2 > py
+      && box[1] + box[3] / 2 < py + ph;
+    const starts = [];
+    framed.filter((element) => element !== panel && inPanel(element.box))
+      .map((element) => element.box[0]).sort((a, b) => a - b)
+      .forEach((left) => {
+        if (!starts.length || left - starts[starts.length - 1] > SPAN_COLUMN_GAP) starts.push(left);
+      });
+    // края панели на слайде — края двух правых колонок, в координатах шаблона
+    const left = COLUMNS[1] - x0 + bbox[0];
+    const right = AREA_RIGHT - x0 + bbox[0];
+    const pad = starts.length ? starts[0] - px : 0;
+    const column = (right - left - 2 * pad) / Math.max(starts.length, 1);
+    remap = (id, box) => {
+      if (id === panel.id) return [left, py, right - left, ph];
+      if (!starts.length || !inPanel(box)) return box;
+      let at = 0;
+      starts.forEach((start, index) => { if (box[0] >= start - 1) at = index; });
+      return [box[0] + left + pad + at * column - starts[at], box[1], box[2], box[3]];
+    };
+  }
+  const moved = union(framed.map((element) => remap(element.id, element.box)));
+  return {
+    source: 'slide', item, ids, bbox: moved, scale: 1, home: false, remap,
+    x: x0 + (moved[0] - bbox[0]), y: y0 + (moved[1] - bbox[1]),
+  };
+};
+
+// Фигуры extras блока шаблона (источник под ж/д): по левому краю
+// заголовка, верх текста — на уровне нижнего текста блока extrasLevel
+// (примечание «Автодорог») от его заголовка, ширина — до правого края
+// места. Рамки — в координатах шаблона блока, как у remap.
+const placeExtras = (layout, item, place) => {
+  const extras = (item.extras || []);
+  if (!extras.length || !layout || layout.source !== 'slide') return layout;
+  const anchor = anchorOf(item);
+  const other = item.extrasLevel && chartItem(item.extrasLevel);
+  const otherAnchor = other && anchorOf(other);
+  const note = other && slideSheet().elements
+    .filter((element) => (SLIDE_MEMBERS.get(other.key) || []).includes(element.id) && element.kind === 'text')
+    .reduce((low, element) => (!low || element.box[1] > low.box[1] ? element : low), null);
+  if (!anchor) return layout;
+  const pad = (element, index) => (((element && element.text) || {}).pad || [])[index] || 0;
+  const level = note && otherAnchor ? note.box[1] + pad(note, 1) - otherAnchor.box[1] : null;
+  const kinds = new Map(slideSheet().elements.map((element) => [element.id, element]));
+  const base = layout.remap || ((id, box) => box);
+  const remap = (id, box) => {
+    const element = kinds.get(id);
+    if (!element || !extras.includes(baseName(id))) return base(id, box);
+    const x = anchor.box[0] + pad(anchor, 0) - pad(element, 0);
+    const y = level === null ? box[1] : anchor.box[1] + level / layout.scale - pad(element, 1);
+    const right = layout.bbox[0] + (place.box[0] + place.box[2] - layout.x) / layout.scale;
+    return [x, y, Math.min(box[2], right - x), box[3]];
+  };
+  return { ...layout, remap };
+};
+
+export const placeLayout = (args) => placeExtras(placeBlockLayout(args), placedItem(args.place.key, args.missing) || {}, args.place);
+
+const placeBlockLayout = ({
   place, row, country, sheetCache, missing,
 }) => {
   const item = placedItem(place.key, missing);
@@ -806,12 +1078,27 @@ export const placeLayout = ({
     const parked = (box) => item.home && (box[0] >= slideW || box[1] >= slideH);
     // запасная группа (alt) в рамку блока не входит, где бы ни лежала:
     // у «Цифровой экономики» она над блоком, а не за краем слайда
-    const spare = (element) => Boolean(item.alt) && (element.groupPath || []).includes(item.alt);
+    const spare = (element) => altsOf(item).some((alt) => (element.groupPath || []).includes(alt))
+      || (item.extras || []).includes(baseName(element.id));
     const framed = template.filter((element) => !parked(element.box) && !spare(element));
-    const bbox = union((framed.length ? framed : template).map((element) => element.box));
+    // рамки фигур не шире maxWidth от левого края блока (карточки портов)
+    const left = Math.min(...(framed.length ? framed : template).map((element) => element.box[0]));
+    const top = Math.min(...(framed.length ? framed : template).map((element) => element.box[1]));
+    // без карты (even) — по ширине колонки, как карточки в slideContent.js;
+    // по высоте — не ниже maxHeight от верха блока (там же)
+    const maxWidth = (item.maxWidth || item.evenWidth)
+      && (place.even ? COLUMN_WIDTH : item.maxWidth);
+    const clamp = (box) => [
+      box[0],
+      box[1],
+      maxWidth ? Math.min(box[2], left + maxWidth - box[0]) : box[2],
+      item.maxHeight ? Math.min(box[3], top + item.maxHeight - box[1]) : box[3],
+    ];
+    const bbox = union((framed.length ? framed : template).map((element) => clamp(element.box)));
     const ids = new Set(template.map((element) => element.id));
+    if (place.span && item.span) return spanLayout(item, place, framed, bbox, ids);
     // в родном ряду и на родной половине блок стоит ровно на своём месте
-    const home = Boolean(item.home) && item.home.row === row.index
+    const home = Boolean(item.home) && !place.even && item.home.row === row.index
       && (place.full || item.home.part === place.part);
     if (home) {
       return {
@@ -832,11 +1119,33 @@ export const placeLayout = ({
       const level = other && anchorOf(other, item.alignWith.name);
       if (rubric && level) offset = level.box[1] - rubric.box[1];
     }
-    const scale = Math.min(
-      1,
-      place.box[2] / (bbox[0] + bbox[2] - anchor[0]),
-      (place.box[3] - offset) / (bbox[1] + bbox[3] - anchor[1]),
-    );
+    const fitW = place.box[2] / (bbox[0] + bbox[2] - anchor[0]);
+    const fitH = (place.box[3] - offset) / (bbox[1] + bbox[3] - anchor[1]);
+    // Блок шире места ужимается целиком (кегль тоже: текст не налезает),
+    // а по высоте его фигуры разносятся до высоты шаблона — низ блока
+    // встаёт вровень с соседом по ряду (решение автора, 2026-10-20).
+    // Ужатый без этого, он выходил ниже соседа: «Здравоохранение»
+    // (361 px) в колонке 303 px — на 0,84 ниже «Образования». Рамки,
+    // графики и линии тянутся по высоте, текст и картинки только
+    // переезжают (у текста якорь сверху, картинка не сплющивается).
+    const scale = Math.min(1, fitW, fitH);
+    const stretch = Math.min(1, fitH) / scale;
+    if (stretch > 1.001) {
+      const kinds = new Map(template.map((element) => [element.id, element.kind]));
+      const ay = anchor[1];
+      const remap = (id, box) => {
+        const kind = kinds.get(id);
+        const keep = kind === 'text' || kind === 'image';
+        return [box[0], ay + (box[1] - ay) * stretch, box[2], keep ? box[3] : box[3] * stretch];
+      };
+      const tall = union((framed.length ? framed : template)
+        .map((element) => remap(element.id, clamp(element.box))));
+      return {
+        source: 'slide', item, ids, bbox: tall, scale, home, remap,
+        x: place.box[0] - (anchor[0] - tall[0]) * scale,
+        y: place.box[1] + offset - (anchor[1] - tall[1]) * scale,
+      };
+    }
     return {
       source: 'slide', item, ids, bbox, scale, home,
       x: place.box[0] - (anchor[0] - bbox[0]) * scale,
@@ -860,6 +1169,28 @@ export const placeLayout = ({
     elements, bbox, scale, home: false, x: place.box[0], y: place.box[1], moves,
   };
 };
+
+// Заголовок блока шаблона (якорь) при ужатом блоке остаётся в кегле
+// шаблона, как у соседей по ряду (решение автора, 2026-10-20): ужатый
+// вместе с блоком, «Добывающий сектор» в колонке выходил на 0,83 мельче.
+// Рамка заголовка — тоже в размере шаблона (в координатах блока — делённая
+// на масштаб). null — блок не ужат или заголовка нет.
+export const titleId = (layout) => {
+  if (!layout || layout.source !== 'slide' || layout.home || layout.scale >= 0.999) return null;
+  const anchor = layout.item && layout.item.anchor && anchorOf(layout.item);
+  return anchor && layout.ids.has(anchor.id) ? anchor.id : null;
+};
+const unscaledTitle = (element, scale) => ({
+  ...element,
+  box: [element.box[0], element.box[1], element.box[2] / scale, element.box[3] / scale],
+  text: {
+    ...element.text,
+    paragraphs: (element.text.paragraphs || []).map((paragraph) => ({
+      ...paragraph,
+      runs: (paragraph.runs || []).map((run) => ({ ...run, sz: (run.sz || 12) / scale })),
+    })),
+  },
+});
 
 // Оформление заголовка блока шаблона («Образование»): кегль, жирность, цвет.
 export const titleStyle = () => {
@@ -898,9 +1229,19 @@ export const placeView = ({
     place, row, country, sheetCache, missing,
   });
   if (!layout) return null;
-  const elements = layout.source === 'slide'
+  let elements = layout.source === 'slide'
     ? slideElements.filter((element) => layout.ids.has(element.id))
     : layout.elements.map((element) => asTitle(element, layout.scale));
+  // блок на три колонки: фигуры на местах раскладки (spanLayout)
+  if (layout.remap) {
+    elements = elements.map((element) => ({ ...element, box: layout.remap(element.id, element.box) }));
+  }
+  // заголовок ужатого блока — в кегле шаблона (titleId; то же в выгрузке)
+  const title = titleId(layout);
+  if (title) {
+    elements = elements.map((element) => (element.id === title && element.text
+      ? unscaledTitle(element, layout.scale) : element));
+  }
   return {
     elements, bbox: layout.bbox, scale: layout.scale, x: layout.x, y: layout.y,
     clip: layout.source === 'sheet',

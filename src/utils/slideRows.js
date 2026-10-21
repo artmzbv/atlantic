@@ -27,6 +27,7 @@ import {
   COLUMN_TOP, COLUMN_X, EVEN_COLUMN_WIDTH, PORTS_HEIGHT, PORTS_WIDTH, ROW_LINES, borrowedRubric, directionOf, inDigitRegion, sideLegendWidth, slideSheet,
 } from './slideContent';
 import { legendPlan, measure, textHeight } from './slideFit';
+import { slidePieNeedsGrid } from './sheetChart';
 import {
   chartLabel, directionLabel, sectionLabel, slideLanguage,
 } from './slideLang';
@@ -77,6 +78,37 @@ export const SLIDE_ITEMS = [
     anchor: 'rail_title',
     block: 'rails',
     replaces: 'sheet:rails',
+    // у стран без своих данных о ж/д — блок шаблона rails_alt, у островных —
+    // «Межостровная связанность» (alts)
+    alts: ['slide:rails_alt', 'slide:islands'],
+  },
+  {
+    // Железные дороги текстом в слайдовом оформлении (2026-10-21): группа
+    // rails_alt шаблона вместо текстовых альтернатив дашборда
+    // (rails_alt_mali и др.) — текст страны в две колонки (railsAlt в
+    // slideContent.js). В списке графиков не стоит.
+    key: 'slide:rails_alt',
+    title: 'Железные дороги',
+    width: 'half',
+    group: 'rails_alt',
+    anchor: 'rails_alt_title',
+    block: 'rails_alt',
+    // в ряду — последним, справа (решение автора, 2026-10-21; lastInRow)
+    lastInRow: true,
+  },
+  {
+    // Межостровная связанность у островных стран (шаблон автора,
+    // 2026-10-21): фигуры шаблона без группы — как группа rails_alt_islands
+    // дашборда (подпись числа островов, таблица долей населения, текст).
+    // Встаёт вместо «Железных дорог», в ряду — последним, как ж/д текстом.
+    // В списке графиков не стоит.
+    key: 'slide:islands',
+    title: 'Межостровная связанность',
+    width: 'half',
+    names: ['islands_title', 'islands_text_1', 'rails_alt_islands_pop_share', 'isl_text'],
+    anchor: 'islands_title',
+    block: 'islands',
+    lastInRow: true,
   },
   {
     // Порты в слайдовом оформлении (2026-10-20): в шаблоне группа без
@@ -92,6 +124,35 @@ export const SLIDE_ITEMS = [
     maxHeight: PORTS_HEIGHT,
     block: 'ports',
     replaces: 'sheet:ports',
+    // у страны без моря встаёт её блок «Выходы к портам» (alts)
+    alts: ['slide:ports_alt'],
+  },
+  {
+    // Выходы к портам у стран без моря в слайдовом оформлении (2026-10-21):
+    // группа sheet_ports шаблона, как ports_alt на дашборде. В списке
+    // графиков не стоит — встаёт вместо «Портов», когда у страны их нет.
+    key: 'slide:ports_alt',
+    title: 'Порты',
+    width: 'half',
+    group: 'sheet_ports',
+    anchor: 'TextBox 49',
+    block: 'ports_alt',
+    // без карты рамки — по ширине колонки (corridorWidth): блок в кегле шаблона
+    evenWidth: true,
+  },
+  {
+    // Структура экономики в слайдовом оформлении (шаблон автора,
+    // 2026-10-21): группа str_econ_group вместо блока дашборда — подпись
+    // «Услуги» над группой услуг (slideContent.js, strEconLabel), подписи
+    // ячеек по словам; в выгрузке мозаика — фигурами по раскладке веба
+    // (exportSlide.js, treemapShapes): PowerPoint рвал подписи посреди слов
+    key: 'slide:str_econ',
+    title: 'Структура экономики',
+    width: 'half',
+    group: 'str_econ_group',
+    anchor: 'str_econ_title',
+    block: 'str_econ',
+    replaces: 'sheet:str_econ',
   },
   {
     // Импорт в слайдовом оформлении (2026-10-20): половинный блок шаблона
@@ -236,6 +297,9 @@ export const SLIDE_ITEMS = [
     block: 'tourism',
     same: 'sheet:tourism',
     place: { section: 'Туризм', before: 'sheet:tourism' },
+    // без карты панель показателей — вправо, вровень с блоками колонки
+    // (placeShift)
+    shiftPanel: true,
   },
   {
     key: 'slide:top_com',
@@ -274,6 +338,22 @@ export const SLIDE_ITEMS = [
     same: 'sheet:top_com',
     // без карты уже становится график, а не весь блок (narrowCharts)
     evenWidth: true,
+    // у стран с одним видом добычи (Чад, Южный Судан, Лесото, Эсватини) —
+    // их блок шаблона top_com_alt (alts)
+    alts: ['slide:top_com_alt'],
+  },
+  {
+    // Добывающий сектор стран с одним видом добычи в слайдовом оформлении
+    // (2026-10-21): группа top_com_alt шаблона вместо альтернатив
+    // дашборда (top_com_alt_south_sudan и др.) — доля и место в мире,
+    // текст и источник (topComAlt в slideContent.js). В списке графиков не
+    // стоит — встаёт вместо «Добывающего сектора», когда у страны его нет.
+    key: 'slide:top_com_alt',
+    title: 'Добывающий сектор',
+    width: 'half',
+    group: 'top_com_alt',
+    anchor: 'top_com_subtitle',
+    block: 'top_com_alt',
   },
   {
     // Сельское хозяйство на половину ряда в слайдовом оформлении (шаблон
@@ -494,9 +574,9 @@ const moved = (element, moves) => {
   const key = (element.groupPath || []).find((group) => moves.has(group))
     || (moves.has(nameOf(element.id)) ? nameOf(element.id) : null);
   if (!key) return element;
-  const [dx, dy] = moves.get(key);
+  const [dx, dy, dw = 0, dh = 0] = moves.get(key);
   const [x, y, w, h] = element.box;
-  return { ...element, box: [x + dx, y + dy, w, h] };
+  return { ...element, box: [x + dx, y + dy, w + dw, h + dh] };
 };
 
 const ITEMS = new Map();
@@ -610,6 +690,13 @@ const homeSides = (keys) => {
   return homeOf(items[0]) === 1 ? [null, keys[0]] : keys;
 };
 
+// Блок, который у страны встаёт последним в ряду (lastInRow): ж/д
+// текстом у стран без своих данных — справа, после дорог и портов.
+const isLast = (key, missing) => Boolean(key && (placedItem(key, missing) || {}).lastInRow);
+const lastInRow = (keys, missing) => (keys.length === 2 && isLast(keys[0], missing) && keys[1]
+  ? [keys[1], keys[0]]
+  : keys);
+
 // Ряды слайда для выбранных направлений: что в каждом стоит.
 // reserved — графики, уже стоящие на месте карты (resolveLeft): в ряды
 // они не встают ни правкой, ни по умолчанию.
@@ -635,7 +722,7 @@ export const resolveRows = (directions, overrides, missing, reserved = []) => {
     const custom = customs[index];
     let keys = custom;
     if (!keys) {
-      keys = homeSides(defaults(category, used, missing));
+      keys = lastInRow(homeSides(defaults(category, used, missing)), missing);
       keys.forEach((key) => key && used.add(sameKey(key)));
     }
     return {
@@ -768,19 +855,32 @@ const LOGISTICS = 'Связанность и логистика';
 // Ряд без правки из двух половин, место слева (по умолчанию или ручное) —
 // из того же направления; иначе — как есть.
 const LEFT_FIRST = new Set([LOGISTICS, 'Финансы для развития и инвестиций', 'Человек']);
-const leftFirst = (rows, left) => {
+const leftFirst = (rows, left, missing) => {
   const next = [...left];
   const shifted = rows.map((row) => {
     const key = next[row.index];
     const own = new Set(directionCharts(row.category).map(sameKey));
     const halves = row.keys.length === 2
       && row.keys.every((item) => (chartItem(item) || {}).width === 'half');
+    // блок «последним в ряду» (ж/д текстом, острова) уходит вправо и при
+    // ручном выборе: место слева и ряд одного направления, остальные два
+    // — в своём порядке (решение автора, 2026-10-21; у Ливии ж/д стояли
+    // на месте слева по выбору)
+    const trio = [key, ...row.keys];
+    const last = trio.find((item) => isLast(item, missing));
+    const ours = (item) => own.has(sameKey(LEGACY_KEYS[item] || item));
+    if (row.custom && key && halves && last && trio[2] !== last && trio.every(ours)) {
+      const sorted = [...trio.filter((item) => item !== last), last];
+      next[row.index] = sorted[0];
+      return { ...row, keys: [sorted[1], sorted[2]] };
+    }
     if (!LEFT_FIRST.has(row.category) || row.custom || !key || !halves || !own.has(sameKey(key))) {
       return row;
     }
     // три графика — по порядку направления, а не по половинам ряда
     const order = directionCharts(row.category).map(sameKey);
     const rank = (item) => {
+      if (isLast(item, missing)) return order.length + 1;
       const at = order.indexOf(sameKey(item));
       return at < 0 ? order.length : at;
     };
@@ -822,10 +922,10 @@ export const resolveSlide = (directions, overrides, mapChoice, missing) => {
       .flatMap((key) => (chartItem(key) || {}).covers || []).map(sameKey));
     left = unspan(rows, left).map((key) => (key && covered.has(sameKey(key)) ? null : key));
     // порядок направления слева направо — и при ручном выборе мест
-    return { ...leftFirst(rows, left), auto: false };
+    return { ...leftFirst(rows, left, missing), auto: false };
   }
   const rows = resolveRows(directions, overrides, missing);
-  return { ...leftFirst(rows, defaultLeft(rows, missing, spanRows(rows))), auto: true };
+  return { ...leftFirst(rows, defaultLeft(rows, missing, spanRows(rows)), missing), auto: true };
 };
 
 // Места ряда: занятые графиками и свободные под «+ добавить».
@@ -1102,21 +1202,42 @@ const placeExtras = (layout, item, place) => {
 // Правый край фона — правый край блока под ним во второй колонке (у
 // Буркина-Фасо — голубая плашка комментария «Продовольствия и воды»), без
 // ряда снизу — блока над ним; нет и его — край места (решение автора,
-// 2026-10-21). context — ряды и места слева слайда.
-const neighbourEdge = (row, context, args) => {
+// 2026-10-21). Плашка соседа важнее края его текста: у Египта снизу
+// «Автодороги», чей край — конец строки примечания, а сверху голубая
+// плашка продовольствия — фон кончается вровень с ней; у ЮАР она через
+// ряд — ищется ближайшая по рядам (решение автора, 2026-10-21).
+// context — ряды и места слева слайда.
+const PLATE_MIN = 40;
+const plateEdge = (layout) => {
+  const remap = layout.remap || ((id, box) => box);
+  const edges = slideSheet().elements
+    .filter((element) => layout.ids.has(element.id) && element.kind === 'shape' && element.fill
+      && element.box[2] >= PLATE_MIN && element.box[3] >= PLATE_MIN)
+    .map((element) => {
+      const box = remap(element.id, element.box);
+      return layout.x + (box[0] + box[2] - layout.bbox[0]) * layout.scale;
+    });
+  return edges.length ? Math.max(...edges) : null;
+};
+const neighbourEdge = (row, context, args, column = COLUMNS[1]) => {
   if (!context || !context.rows) return null;
-  const order = [row.index + 1, row.index - 1];
-  for (const index of order) {
-    const other = context.rows.find((item) => item.index === index);
-    if (!other) continue;
+  // ряды по удалённости: сначала соседние (нижний раньше верхнего)
+  const order = context.rows.filter((item) => item.index !== row.index)
+    .sort((a, b) => Math.abs(a.index - row.index) - Math.abs(b.index - row.index) || b.index - a.index);
+  const blocks = order.map((other) => {
     const spot = rowPlaces(other, context.left)
-      .find((place) => Math.abs(place.box[0] - COLUMNS[1]) < 1 && place.key);
+      .find((place) => Math.abs(place.box[0] - column) < 1 && place.key);
     const layout = spot && placeBlockLayout({
       place: spot, row: other, country: args.country, sheetCache: args.sheetCache, missing: args.missing,
     });
-    if (layout) return layout.x + layout.bbox[2] * layout.scale;
+    return layout ? { layout, near: Math.abs(other.index - row.index) === 1 } : null;
+  }).filter(Boolean);
+  for (const { layout } of blocks) {
+    const edge = layout.source === 'slide' ? plateEdge(layout) : null;
+    if (edge !== null) return edge;
   }
-  return null;
+  const near = blocks.find((block) => block.near);
+  return near ? near.layout.x + near.layout.bbox[2] * near.layout.scale : null;
 };
 
 const placePanel = (layout, item, place, row, args) => {
@@ -1135,9 +1256,210 @@ const placePanel = (layout, item, place, row, args) => {
   return { ...layout, remap };
 };
 
+// Панель показателей блока на две колонки (туризм) — вправо, пока её
+// правый край не встанет вровень с плашкой блока той же колонки над или
+// под ней (или с краем места): у Эфиопии панель кончалась на 32 px левее
+// голубой плашки воды (решение автора, 2026-10-21). Двигаются панель и
+// всё, что на ней; кольцо слева стоит у края колонки.
+const placeShift = (layout, item, place, row, args) => {
+  if (!item.shiftPanel || !place.even || !layout || layout.source !== 'slide') return layout;
+  const members = slideSheet().elements.filter((element) => layout.ids.has(element.id));
+  const area = (element) => element.box[2] * element.box[3];
+  const panel = members.filter((element) => element.kind === 'shape' && element.fill)
+    .reduce((best, element) => (!best || area(element) > area(best) ? element : best), null);
+  if (!panel) return layout;
+  const base = layout.remap || ((id, box) => box);
+  const [px, py, pw, ph] = base(panel.id, panel.box);
+  const page = (x) => layout.x + (x - layout.bbox[0]) * layout.scale;
+  const middle = page(px + pw / 2);
+  const column = [...COLUMNS].reverse().find((x) => x <= middle) ?? COLUMNS[0];
+  const placeRight = place.box[0] + place.box[2];
+  const edge = Math.min(neighbourEdge(row, args.context, args, column) ?? placeRight, placeRight);
+  const dx = (edge - page(px + pw)) / layout.scale;
+  if (dx <= 0.5) return layout;
+  const inside = new Set(members.filter((element) => {
+    const [x, y, w, h] = base(element.id, element.box);
+    return x >= px - 1 && x + w <= px + pw + 1 && y >= py - 1 && y + h <= py + ph + 1;
+  }).map((element) => element.id));
+  const remap = (id, box) => {
+    const moved = base(id, box);
+    return inside.has(id) ? [moved[0] + dx, moved[1], moved[2], moved[3]] : moved;
+  };
+  return { ...layout, remap };
+};
+
+// Надпись ужатого блока, которой кегль поднят до 4 pt (withTextFloor), —
+// шире на столько же, на сколько вырос кегль, но не дальше соседней фигуры
+// справа в её строке и края плашки: у «Здравоохранения» подпись «среднее
+// по Африке южнее Сахары в 2024 г.» в 4 pt шла в три строки, «г.» — одна.
+const placeTextRoom = (layout) => {
+  if (!layout || layout.source !== 'slide' || layout.scale >= 0.999) return layout;
+  const members = slideSheet().elements.filter((element) => layout.ids.has(element.id));
+  const base = layout.remap || ((id, box) => box);
+  const boxes = new Map(members.map((element) => [element.id, base(element.id, element.box)]));
+  const panels = members.filter((element) => element.kind === 'shape' && element.fill);
+  const wide = new Map();
+  members.forEach((element) => {
+    if (element.kind !== 'text' || !element.text || element.id === titleId(layout)) return;
+    const sizes = element.text.paragraphs.flatMap((paragraph) => (paragraph.runs || [])
+      .filter((run) => String(run.t || '').trim()).map((run) => run.sz || 12));
+    if (!sizes.length) return;
+    // источник — в кегле шаблона (на 1 / масштаб крупнее ужатого), прочее —
+    // до порога 4 pt
+    const grow = Math.max(TEXT_MIN / (Math.min(...sizes) * layout.scale),
+      isSourceElement(element) ? 1 / layout.scale : 1);
+    if (grow <= 1.01) return;
+    const [x, y, w, h] = boxes.get(element.id);
+    const panel = panels
+      .map((other) => boxes.get(other.id))
+      .filter(([px, py, pw, ph]) => px <= x && px + pw >= x + w && py <= y && py + ph >= y + h)
+      .sort((a, b) => a[2] * a[3] - b[2] * b[3])[0];
+    // до соседа доходит текст, а не рамка: поле справа может лечь на
+    // соседнюю фигуру (у подписи средних «Здравоохранения» — на пунктир
+    // между колонками), иначе в 4 pt подпись шла в три строки вместо двух
+    const padRight = ((element.text.pad || [])[2]) || 0;
+    const limit = Math.min(
+      panel ? panel[0] + panel[2] - 2 : Infinity,
+      ...members.filter((other) => other !== element && !panels.includes(other))
+        .map((other) => boxes.get(other.id))
+        .filter(([ox, oy, ow, oh]) => ox >= x + w - 0.5 && oy < y + h && oy + oh > y)
+        .map(([ox]) => ox - 1 + padRight),
+    );
+    const width = Math.min(w * grow, Number.isFinite(limit) ? limit - x : w * grow);
+    if (width > w + 0.5) wide.set(element.id, width);
+  });
+  if (!wide.size) return layout;
+  const remap = (id, box) => {
+    const moved = base(id, box);
+    return wide.has(id) ? [moved[0], moved[1], Math.max(moved[2], wide.get(id)), moved[3]] : moved;
+  };
+  return { ...layout, remap };
+};
+
+// Блок дашборда — по строкам соседа по ряду (решение автора, 2026-10-21):
+// у Экваториальной Гвинеи «Сельское хозяйство» (импорт продовольствия,
+// производство культур) стоит рядом с её «Продовольствием»; подзаголовок,
+// график и источник встают вровень с подзаголовком, подписями графиков и
+// источником соседа, график — до источника, источник — в одну строку.
+// Сдвиги — moves блока (веб и выгрузка, applyMoves).
+const SHEET_ALIGN = {
+  agro_alt_equatorial_guinea: {
+    neighbour: 'slide:food_alt_gnq',
+    info: ['agro_alt_equatorial_guinea_info', 'food_title_alt_equatorial_guinea'],
+    chart: ['agro_alt_equatorial_guinea_graph', 'food_info_alt_equatorial_guinea'],
+    source: ['agro_alt_equatorial_guinea_source', 'food_source'],
+  },
+};
+const alignSheet = (layout, row, args) => {
+  if (!layout || layout.source !== 'sheet' || !args.context) return layout;
+  const group = Object.keys(SHEET_ALIGN)
+    .find((name) => layout.elements.some((element) => (element.groupPath || []).includes(name)));
+  if (!group) return layout;
+  const rule = SHEET_ALIGN[group];
+  // место слева (без карты) живёт в своём ряду (leftRow) — сосед в ряду
+  // того же уровня
+  const real = row && row.left !== undefined && row.left !== null
+    ? (args.context.rows || []).find((item) => item.index === row.left) : row;
+  if (!real || !ROWS[real.index]) return layout;
+  const spot = rowPlaces(real, args.context.left).find((place) => place.key
+    && placedItem(place.key, args.missing)?.key === rule.neighbour);
+  const other = spot && placeBlockLayout({
+    place: spot, row: real, country: args.country, sheetCache: args.sheetCache, missing: args.missing,
+  });
+  if (!other || other.source !== 'slide') return layout;
+  const otherRemap = other.remap || ((id, box) => box);
+  const pageOf = (name) => {
+    const element = slideSheet().elements.find((item) => other.ids.has(item.id) && baseName(item.id) === name);
+    if (!element) return null;
+    const box = otherRemap(element.id, element.box);
+    return other.y + (box[1] - other.bbox[1]) * other.scale;
+  };
+  const own = (name) => layout.elements.find((element) => nameOf(element.id) === name);
+  const ownPage = (element) => layout.y + (element.box[1] - layout.bbox[1]) * layout.scale;
+  const toBlock = (page) => (page - layout.y) / layout.scale + layout.bbox[1];
+  const moves = new Map(layout.moves || []);
+  const [infoName, infoTo] = rule.info;
+  const [chartName, chartTo] = rule.chart;
+  const [sourceName, sourceTo] = rule.source;
+  const info = own(infoName);
+  const infoTarget = pageOf(infoTo);
+  if (info && infoTarget !== null) moves.set(infoName, [0, toBlock(infoTarget) - info.box[1]]);
+  const source = own(sourceName);
+  const sourceTarget = pageOf(sourceTo);
+  let sourceTop = source ? source.box[1] : null;
+  if (source && sourceTarget !== null) {
+    sourceTop = toBlock(sourceTarget);
+    const width = Math.max(source.box[2], layout.bbox[0] + layout.bbox[2] - source.box[0]);
+    moves.set(sourceName, [0, sourceTop - source.box[1], width - source.box[2], 0]);
+  }
+  const chart = own(chartName);
+  const chartTarget = pageOf(chartTo);
+  if (chart && chartTarget !== null) {
+    const top = toBlock(chartTarget);
+    const bottom = sourceTop !== null ? Math.min(chart.box[1] + chart.box[3], sourceTop - 3) : chart.box[1] + chart.box[3];
+    const height = Math.max(chart.box[3] * 0.5, bottom - top);
+    moves.set(chartName, [0, top - chart.box[1], 0, height - chart.box[3]]);
+  }
+  if (moves.size === (layout.moves || new Map()).size) return layout;
+  const elements = layout.elements.map((element) => moved(element, new Map(
+    [...moves].filter(([name]) => name === nameOf(element.id)),
+  )));
+  return { ...layout, elements, moves, bbox: union([layout.bbox, ...elements.map(drawnBox)]) };
+};
+
+// Источник блока дашборда, поднятый до 5 pt (SOURCE_MIN), — не дальше
+// соседней фигуры справа: в шаблоне дашборда его рамка уходит под колонку
+// подписей, и крупный текст у Джибути («…, JICA Ogata Research Institute»)
+// лёг на «На базе находится 117…». Рамка — до соседа, текст переносится.
+const sheetSourceRoom = (layout) => {
+  if (!layout || layout.source !== 'sheet' || !layout.elements) return layout;
+  const moves = new Map(layout.moves || []);
+  let changed = false;
+  layout.elements.forEach((element) => {
+    if (!isSourceElement(element)) return;
+    const sizes = element.text.paragraphs.flatMap((paragraph) => (paragraph.runs || [])
+      .filter((run) => String(run.t || '').trim()).map((run) => run.sz || 12));
+    if (!sizes.length || Math.min(...sizes) * layout.scale >= SOURCE_MIN - 0.01) return;
+    const [x, y, w, h] = element.box;
+    const limit = Math.min(...layout.elements
+      // и тот, что кончается чуть выше: текст подписей у Джибути выходит
+      // за низ своей рамки на строку источника
+      .filter((other) => other !== element && other.kind !== 'shape'
+        && other.box[0] > x + 10 && other.box[0] < x + w
+        && other.box[1] < y + h && other.box[1] + other.box[3] > y - 20)
+      .map((other) => other.box[0] - 2));
+    if (!Number.isFinite(limit) || limit >= x + w) return;
+    const name = nameOf(element.id);
+    const [dx = 0, dy = 0, dw = 0, dh = 0] = moves.get(name) || [];
+    moves.set(name, [dx, dy, dw + (limit - (x + w)), dh]);
+    changed = true;
+  });
+  if (!changed) return layout;
+  const elements = layout.elements.map((element) => {
+    if (!isSourceElement(element) || !moves.has(nameOf(element.id))) return element;
+    const before = (layout.moves && layout.moves.get(nameOf(element.id))) || [];
+    const [, , dw = 0] = moves.get(nameOf(element.id));
+    const [, , dwBefore = 0] = before;
+    const [x, y, w, h] = element.box;
+    return { ...element, box: [x, y, w + dw - dwBefore, h] };
+  });
+  return { ...layout, elements, moves };
+};
+
 export const placeLayout = (args) => {
   const item = placedItem(args.place.key, args.missing) || {};
-  return placePanel(placeExtras(placeBlockLayout(args), item, args.place), item, args.place, args.row, args);
+  const layout = placeShift(
+    placeTextRoom(placePanel(placeExtras(placeBlockLayout(args), item, args.place), item, args.place, args.row, args)),
+    item, args.place, args.row, args,
+  );
+  // выравнивание по соседу — украшение: сбой в нём не должен ломать слайд
+  let aligned = layout;
+  try {
+    aligned = alignSheet(layout, args.row, args);
+  } catch (error) {
+    aligned = layout;
+  }
+  return sheetSourceRoom(aligned);
 };
 
 const placeBlockLayout = ({
@@ -1264,6 +1586,27 @@ export const titleId = (layout) => {
   const anchor = layout.item && layout.item.anchor && anchorOf(layout.item);
   return anchor && layout.ids.has(anchor.id) ? anchor.id : null;
 };
+// Источник блока — в кегле шаблона и на ужатом блоке (решение автора,
+// 2026-10-21: у «Здравоохранения» health_source выходил 4,1 pt при 5 pt в
+// шаблоне). Рамка — по месту (ширину по тексту даёт placeTextRoom), кегль
+// делится на масштаб блока. То же в выгрузке (exportSlide.js, sourceScale).
+const SOURCE_TEXT = /^\s*(Источники?|Sources?)\s*:/;
+// источник в блоке дашборда на слайде — не мельче 5 pt, как источники
+// шаблона слайда (у Чада «Источник: World Mining» выходил 4,1 pt)
+export const SOURCE_MIN = 6.67;
+export const isSourceElement = (element) => Boolean(element && element.kind === 'text' && element.text
+  && (/(^|_)source$/.test(String(element.name || ''))
+    || SOURCE_TEXT.test(((element.text.paragraphs || [])[0]?.runs || []).map((run) => run.t || '').join(''))));
+const unscaledRuns = (element, scale) => ({
+  ...element,
+  text: {
+    ...element.text,
+    paragraphs: (element.text.paragraphs || []).map((paragraph) => ({
+      ...paragraph,
+      runs: (paragraph.runs || []).map((run) => ({ ...run, sz: (run.sz || 12) / scale })),
+    })),
+  },
+});
 const unscaledTitle = (element, scale) => ({
   ...element,
   box: [element.box[0], element.box[1], element.box[2] / scale, element.box[3] / scale],
@@ -1303,7 +1646,13 @@ export const withLegendFloor = (view, floor) => {
           .map((series) => series.name);
       const line = element.chart.kind === 'line'
         || (element.chart.series || []).some((series) => series.kind === 'line');
-      const box = legend.box && legend.pos === 'r' && element.box
+      // легенда круговой колонками по три (в рамку не влезает столбиком,
+      // туризм у Эфиопии) — по ширине шаблона: суженная до одного пункта,
+      // она теряла пункты в PowerPoint, а в вебе колонки слипались
+      const pieGrid = (element.chart.kind === 'pie' || element.chart.kind === 'doughnut')
+        && legend.box && element.box
+        && slidePieNeedsGrid(sideNames.length, legend.box.h * element.box[3], sz);
+      const box = legend.box && legend.pos === 'r' && element.box && !pieGrid
         ? {
           ...legend.box,
           w: Math.min(1 - legend.box.x - LEGEND_EDGE,
@@ -1338,6 +1687,70 @@ export const withLegendFloor = (view, floor) => {
       };
     }),
   };
+};
+
+// Текст слайда — не мельче 4 pt (решение автора, 2026-10-21: «меньше 4
+// вообще нигде не должно быть»). Блок уменьшается целиком (scale), поэтому
+// порог в координатах блока — 4 pt, делённые на масштаб: у ужатого
+// «Здравоохранения» подписи средних шаблонных 4 pt выходили 3,3 pt. То же
+// в выгрузке (floorText, exportSlide.js).
+export const TEXT_MIN = 5.33;   // 4 pt, px
+export const withTextFloor = (view) => {
+  if (!view) return view;
+  const min = TEXT_MIN / (view.scale || 1);
+  let touched = false;
+  const elements = view.elements.map((element) => {
+    if (!element.text || !element.text.paragraphs) return element;
+    let changed = false;
+    const paragraphs = element.text.paragraphs.map((paragraph) => {
+      const runs = (paragraph.runs || []).map((run) => {
+        if (!String(run.t || '').trim() || (run.sz || 12) >= min - 0.005) return run;
+        changed = true;
+        return { ...run, sz: Number(min.toFixed(3)) };
+      });
+      return changed ? { ...paragraph, runs } : paragraph;
+    });
+    if (!changed) return element;
+    touched = true;
+    return { ...element, text: { ...element.text, paragraphs } };
+  });
+  return touched ? { ...view, elements } : view;
+};
+
+// Ссылки на слайде — обычным текстом (решение автора, 2026-10-21): у
+// прогона-ссылки (адрес из данных или розовый подчёркнутый текст шаблона
+// дашборда, #AD1B66) снимаются адрес, подчёркивание и цвет — цвет как у
+// соседнего текста абзаца. Подчёркнутые подписи шаблона («Топ-3 порта»)
+// ссылками не считаются. То же в выгрузке (plainLinks, exportSlide.js).
+export const LINK_COLOR = '#AD1B66';
+const isLinkRun = (run) => Boolean(run && typeof run === 'object'
+  && (run.href || (run.u && String(run.color || '').toUpperCase() === LINK_COLOR)));
+export const withPlainLinks = (view) => {
+  if (!view) return view;
+  let touched = false;
+  const elements = view.elements.map((element) => {
+    if (!element.text || !element.text.paragraphs) return element;
+    let changed = false;
+    const paragraphs = element.text.paragraphs.map((paragraph) => {
+      const runs = paragraph.runs || [];
+      if (!runs.some(isLinkRun)) return paragraph;
+      changed = true;
+      const plain = runs.find((run) => !isLinkRun(run) && run && run.color);
+      const color = plain ? plain.color : '#000000';
+      return {
+        ...paragraph,
+        runs: runs.map((run) => {
+          if (!isLinkRun(run)) return run;
+          const { href, ...rest } = run;
+          return { ...rest, u: false, color };
+        }),
+      };
+    });
+    if (!changed) return element;
+    touched = true;
+    return { ...element, text: { ...element.text, paragraphs } };
+  });
+  return touched ? { ...view, elements } : view;
 };
 
 // Оформление заголовка блока шаблона («Образование»): кегль, жирность, цвет.
@@ -1376,7 +1789,7 @@ const asTitle = (element, scale, titleIdOfBlock) => {
       paragraphs: element.text.paragraphs.map((paragraph) => ({
         ...paragraph,
         runs: (paragraph.runs || []).map((run) => ({
-          ...run, sz: style.sz / scale, b: style.b, color: style.color,
+          ...run, sz: style.sz / scale, b: style.b, color: style.color, u: false,
         })),
       })),
     },
@@ -1384,6 +1797,11 @@ const asTitle = (element, scale, titleIdOfBlock) => {
 };
 
 // Что рисуется на месте ряда в вебе: раскладка плюс готовые фигуры.
+// Группы запасных плиток (госуслуги вместо 0 ЦОДов, соцсети вместо
+// устаревших или пустых платежей, «Готовят на загрязняющем топливе») — те
+// же, что ALT_GROUPS в exportSlide.js.
+const ALT_TILE_GROUPS = new Set(['metrics_dpi', 'metrics_23', 'metrics_el_alt']);
+
 export const placeView = ({
   place, row, slideElements, country, sheetCache, missing, context,
 }) => {
@@ -1394,6 +1812,13 @@ export const placeView = ({
   let elements = layout.source === 'slide'
     ? slideElements.filter((element) => layout.ids.has(element.id))
     : layout.elements.map((element) => asTitle(element, layout.scale, layout.titleId));
+  // запасные плитки — поверх плашки блока, как в выгрузке (altsToFront в
+  // exportSlide.js): в шаблоне их группы лежат раньше плашки, и у Сейшел
+  // «Активные пользователи соц. сетей» на месте платежей были ею закрыты
+  if (layout.source === 'slide') {
+    const spare = (element) => (element.groupPath || []).some((group) => ALT_TILE_GROUPS.has(group));
+    elements = [...elements.filter((element) => !spare(element)), ...elements.filter(spare)];
+  }
   // блок на три колонки: фигуры на местах раскладки (spanLayout)
   if (layout.remap) {
     elements = elements.map((element) => ({ ...element, box: layout.remap(element.id, element.box) }));
@@ -1403,6 +1828,26 @@ export const placeView = ({
   if (title) {
     elements = elements.map((element) => (element.id === title && element.text
       ? unscaledTitle(element, layout.scale) : element));
+  }
+  // источник — в кегле шаблона (isSourceElement); в блоке дашборда — не
+  // мельче 5 pt
+  if (layout.source === 'slide' && layout.scale < 0.999) {
+    elements = elements.map((element) => (element.id !== title && isSourceElement(element)
+      ? unscaledRuns(element, layout.scale) : element));
+  }
+  if (layout.source === 'sheet') {
+    const min = SOURCE_MIN / layout.scale;
+    elements = elements.map((element) => (isSourceElement(element) ? {
+      ...element,
+      text: {
+        ...element.text,
+        paragraphs: element.text.paragraphs.map((paragraph) => ({
+          ...paragraph,
+          runs: (paragraph.runs || []).map((run) => (String(run.t || '').trim() && (run.sz || 12) < min
+            ? { ...run, sz: min } : run)),
+        })),
+      },
+    } : element));
   }
   return {
     elements, bbox: layout.bbox, scale: layout.scale, x: layout.x, y: layout.y,

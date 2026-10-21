@@ -30,6 +30,7 @@ from pptx.opc.constants import RELATIONSHIP_TYPE as RT
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from extract_layout import A, C, CX, MC, P, R, ROOT, make_id, xfrm_of  # noqa: E402
+import template_fixes  # noqa: E402
 
 TEMPLATE = os.path.join(ROOT, 'template_ru.pptx')
 
@@ -57,6 +58,13 @@ DIGIT_DIR = os.path.join(ROOT, 'public', 'africa_digit')
 INFRA_CANVAS_RATIO = 2468 / 2952
 # Цифровая экономика: альбомный холст 3507×2480.
 DIGIT_CANVAS_RATIO = 3507 / 2480
+# у своей карты страны — её пропорции (src/data/digit_maps.json,
+# scripts/import_digit.py: у Сейшел 711×514)
+try:
+    with open(os.path.join(ROOT, 'src', 'data', 'digit_maps.json'), encoding='utf-8') as _stream:
+        DIGIT_ASPECTS = json.load(_stream).get('aspect', {}).get('ru', {})
+except FileNotFoundError:
+    DIGIT_ASPECTS = {}
 
 # Листы страны. Совпадает с PAGES в src/utils/constants/constants.js:
 # третий лист — «Сотрудничество с Россией».
@@ -1306,7 +1314,7 @@ def load_country(code):
     if os.path.isfile(digit_path):
         content['images'].setdefault(
             DIGITAL_MAP_ID,
-            {'path': digit_path, 'aspect': DIGIT_CANVAS_RATIO},
+            {'path': digit_path, 'aspect': DIGIT_ASPECTS.get(code, DIGIT_CANVAS_RATIO)},
         )
 
     return content
@@ -3707,7 +3715,9 @@ def main():
         )
     out_path = args.out or os.path.join(ROOT, f'{content["name"]}_лист.pptx')
 
-    shutil.copyfile(args.template, out_path)
+    # подписи, исправленные без правки шаблона (template_fixes.py)
+    if not template_fixes.write_fixed(args.template, out_path):
+        shutil.copyfile(args.template, out_path)
     # слайды страниц в этом порядке: свой лист 1 страны (если он есть),
     # лист 2 и вариант листа 3 с числом карточек страны; остальные
     # слайды шаблона вычёркиваются

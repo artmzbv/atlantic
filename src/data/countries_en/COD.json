@@ -1163,7 +1163,7 @@
   ],
   "p1-generation_title": [
    [
-    "Main energy sources – hydropower and solar"
+    "Main energy source – hydropower"
    ]
   ],
   "p1-gdp_note": [
@@ -1999,11 +1999,18 @@
    ],
    "series": [
     {
+     "name": "Oil products and other fossil fuels",
+     "values": [
+      0.011022
+     ],
+     "color": "#0C1D2A"
+    },
+    {
      "name": "Bioenergy",
      "values": [
-      0.00063
+      0.002004
      ],
-     "color": "#0C1D2A",
+     "color": "#4190CB",
      "labels": {
       "points": {
        "0": {
@@ -2013,16 +2020,9 @@
      }
     },
     {
-     "name": "Solar power",
-     "values": [
-      0.15766
-     ],
-     "color": "#4190CB"
-    },
-    {
      "name": "Hydropower",
      "values": [
-      0.84171
+      0.986974
      ],
      "color": "#C0DAEE"
     }

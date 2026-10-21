@@ -1046,6 +1046,10 @@ GENERATION_TITLE_NAMES = {
     'Атомная энергетика': 'атомная энергетика',
     'Прочие возобновляемые источники': 'прочие возобновляемые источники',
 }
+# Второй источник с долей меньше этой доли всей генерации в заголовке не
+# называется «основным» (решение автора, 2026-10-21): у ДР Конго
+# нефтепродукты 1,1% при гидроэнергетике 98,5%.
+GENERATION_TITLE_MIN_SHARE = 0.05
 
 
 ENERGY_YEARS = {
@@ -1412,6 +1416,12 @@ PORTS_TOP_ID = 'p2-ports_caption'
 PORT_CARD_IDS = ['p2-port_1_card', 'p2-port_2_card', 'p2-port_3_card']
 PORT_BULLET_SIZE = 10.67   # кегль маркера «●» в шаблоне
 PORT_TEXT_SIZE = 9.33      # кегль текста карточки в шаблоне
+# Слово перед «портами» в интро у отдельных стран (решение автора,
+# 2026-10-21): у Либерии «В стране действует 2 крупных порта». Формы —
+# при 1, 2–4 и 5+ портах; перевод – в памяти перевода (memory.json).
+PORTS_INTRO_ADJECTIVE = {
+    'LBR': ('крупный', 'крупных', 'крупных'),
+}
 
 # Блок «Железные дороги» (лист 2). Длина сети лежит в data.xlsx тысячами
 # километров, доли статусов путей и видов перевозок — долями единицы.
@@ -1916,6 +1926,13 @@ BLOCK_ALT_WHEN_EMPTY = {
     # встаёт «Рыболовство»
     'top_com': ('com_1', 'text'),
 }
+# Блок → (колонка года, самый ранний год): показатель старше считается
+# пропуском и тоже включает альтернативу (решение автора, 2026-10-21) —
+# у Судана перебои у компаний за 2014 г. У доступа к э/э колонки года нет.
+BLOCK_ALT_OLDEST = {
+    'metrics_11': ('el_firms_year', 2019),
+    'metrics_12': ('el_losses_year', 2019),
+}
 # Страны, которым альтернатива по данным ставится вопреки таблице:
 # у Кабо-Верде и Маврикия добыча есть (соль), но на листе нужнее
 # рыболовство.
@@ -2000,8 +2017,9 @@ BLOCK_ALTERNATIVES = {
     'metrics_20': {
         BLOCK_ALT_NO_DATA: 'metrics_20_alt',
     },
-    # три плитки «Энергетики»: у плитки без значения (нет числа или ноль)
-    # на её месте встаёт «Готовят на загрязняющем топливе». Запасная
+    # три плитки «Энергетики»: у плитки без значения (нет числа или ноль,
+    # или год старше 2019 – BLOCK_ALT_OLDEST) на её месте встаёт «Готовят
+    # на загрязняющем топливе». Запасная
     # плитка одна на три — её берёт первая пустая (BLOCK_ALT_ROWS)
     'metrics_10': {
         BLOCK_ALT_NO_DATA: 'metrics_el_alt',
@@ -3064,8 +3082,9 @@ def build_generation_title(record):
     """Заголовок блока: два главных источника генерации из данных.
 
     Берутся два источника с наибольшими долями (при равенстве — в порядке
-    GENERATION_SOURCES, как в стеке генерации). У страны с единственным
-    источником глагол в единственном числе.
+    GENERATION_SOURCES, как в стеке генерации); второй — только если его
+    доля не меньше GENERATION_TITLE_MIN_SHARE всей генерации. При одном
+    названном источнике глагол в единственном числе.
     """
     shares = []
     for column in GENERATION_SOURCES:
@@ -3082,6 +3101,9 @@ def build_generation_title(record):
         return {}
 
     top = sorted(shares, key=lambda item: -item[1])[:2]
+    total = sum(value for _, value in shares)
+    top = [item for index, item in enumerate(top)
+           if index == 0 or item[1] >= GENERATION_TITLE_MIN_SHARE * total]
     names = [GENERATION_TITLE_NAMES.get(name, name.lower()) for name, _ in top]
     if len(names) == 1:
         title = f'Основной источник энергии - {names[0]}'
@@ -4813,7 +4835,7 @@ def inline_linked(text):
     return [часть for часть in прогоны if часть != '']
 
 
-def build_ports(record):
+def build_ports(record, code=None):
     """Блок «Порты»: интро, заголовок «Топ-3 порта» и карточки из data.xlsx."""
     empty_card = [[''], [''], [''], ['']]
     text = {}
@@ -4856,9 +4878,11 @@ def build_ports(record):
         total = max(total - idle, counted)
 
     # прогоны как в шаблоне: «В стране действует », «7 », «портов»
+    прилагательное = PORTS_INTRO_ADJECTIVE.get(code)
     text[PORTS_INTRO_ID] = [[
         'В стране действует ', f'{total} ',
-        _plural(total, 'порт', 'порта', 'портов'),
+        (_plural(total, *прилагательное) + ' ' if прилагательное else '')
+        + _plural(total, 'порт', 'порта', 'портов'),
     ]]
     text[PORTS_TOP_ID] = [['Топ-3 порта' if total > 3 else '']]
 
@@ -6958,8 +6982,12 @@ def translate_countries(wanted=None):
                             or (index < len(template) and plain == template[index]
                                 and not _is_value(plain)):
                         # числа из таблицы в английском — с десятичной точкой
-                        # и без пробела перед % («0,6» → «0.6», «84 %» → «84%»)
-                        local = _en_numbers_paragraph(paragraph) if lang == 'en' else paragraph
+                        # и без пробела перед % («0,6» → «0.6», «84 %» → «84%»);
+                        # русский повтор шаблона — как есть: веб переводит его по
+                        # тексту шаблона, и «5.2» вместо «5,2» не находилось
+                        # (абзац ж/д у Бурунди оставался русским)
+                        local = _en_numbers_paragraph(paragraph) \
+                            if lang == 'en' and not CYRILLIC.search(plain) else paragraph
                         result.append(local)
                         changed = changed or local is not paragraph
                         continue
@@ -7199,7 +7227,7 @@ def main():
         # значение перекрыло бы «2026 г.» из шаблона
         text.pop('p2-TextBox 3705', None)
         text.update(build_airports(record or {}, country['code']))
-        text.update(build_ports(record or {}))
+        text.update(build_ports(record or {}, country['code']))
         text.update(build_education(record or {}))
         text.update(build_health(record or {}, runs))
         rail_text, rail_charts, rail_boxes, rail_hidden = build_rail(
@@ -7396,6 +7424,11 @@ def main():
                 число = _number_or_none(сырое)
                 пусто = (is_missing(сырое) if вид == 'text'
                          else число is None or (вид == 'nonzero' and число == 0))
+                год_колонка, самый_ранний = BLOCK_ALT_OLDEST.get(block, (None, None))
+                год = _edu_year(column_value(record or {}, (год_колонка,))) \
+                    if год_колонка else None
+                if год is not None and год < самый_ранний:
+                    пусто = True
                 if пусто or block_code in BLOCK_ALT_FORCED.get(block, ()):
                     block_code = BLOCK_ALT_NO_DATA
             # одна альтернатива — одно место: запасную плитку энергетики

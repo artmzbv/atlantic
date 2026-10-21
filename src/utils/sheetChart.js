@@ -203,6 +203,21 @@ const SLIDE_LEGEND_MIN = 5.33;   // 4 pt
 export const slidePieNeedsGrid = (count, boxHeight, fontSize) =>
   count * (fontSize || 8) * 1.2 > boxHeight;
 
+// Сетка легенды круговой на слайде так, как её кладёт PowerPoint (legendPlan,
+// slideFit.js): колонок столько, сколько влезает пунктов шириной 1,049
+// текста + 4,6 px, пункт — по центру своей колонки, маркер в 3,5 px от его
+// края. Рамка сужается до ширины, при которой колонок ровно columns: в
+// широкой рамке PowerPoint ставил короткие названия (туризм у Эфиопии) в
+// три колонки по два, а веб — в две по три (решение автора, 2026-10-21:
+// как в вебе). indent — отступ маркера от края колонки.
+export const slidePieGridBox = (names, boxWidth, fontSize, columns) => {
+  const longest = Math.max(0, ...names.map((name) => textWidth(String(name), fontSize)));
+  const entry = 1.049 * longest + 4.6;
+  const width = Math.min(boxWidth, (columns + 1) * entry - 1);
+  if (width < columns * entry) return { width: boxWidth, indent: 0 };
+  return { width, indent: Number((Math.max(0, (width / columns - entry) / 2) + 3.5).toFixed(2)) };
+};
+
 export const slidePieLegend = (names, boxWidth, fontSize) => {
   const columns = Math.max(1, Math.ceil(names.length / SLIDE_LEGEND_ROWS));
   const longest = Math.max(1, ...names.map((name) => String(name).length));
@@ -833,6 +848,86 @@ export const treemapGroupFontSize = (group) => Math.max(
   TREEMAP_MIN_FONT_SIZE,
   Math.min(9.3, group.headerHeight * 0.62, group.rect.w / 18)
 );
+
+// Подпись ячейки treemap «Структуры экономики» на слайде: «Название,
+// NN%», перенос только по словам — PowerPoint в узких ячейках рвал слова
+// («Про|мыш|ленн|ость»). Не влезает полное название — короткое
+// (TREEMAP_SHORT), не влезает и оно — короткое мельче, до minSize; иначе
+// ячейка без подписи (одной доли без названия не ставим; пустых ячеек
+// у Сейшел быть не должно — решение автора, 2026-10-21). Одна и та же у
+// веба и выгрузки (там мозаика — фигурами, exportSlide.js). Размеры — в
+// единицах ячейки; ответ — строки и их кегль с шагом или null.
+const TREEMAP_SHORT = {
+  'Сельское хозяйство': 'С/х',
+  Добыча: 'Доб.',
+  Промышленность: 'Пром.',
+  Строительство: 'Строит.',
+  'Торговля, гостиницы и рестораны': 'Торговля',
+  'Транспорт, склады и коммуникации': 'Транспорт',
+  'Финансы, страхование, бизнес и недвижимость': 'Финансы',
+  'Гос. услуги и безопасность': 'Гос. услуги',
+  Образование: 'Образ.',
+  Здравоохранение: 'Здрав.',
+  'Искусство, развлечения и отдых': 'Досуг',
+  'Фин. посредничество': 'Фин. посред.',
+  Agriculture: 'Agric.',
+  Mining: 'Min.',
+  Industry: 'Ind.',
+  Utilities: 'Util.',
+  Construction: 'Constr.',
+  'Trade, hotels and restaurants': 'Trade',
+  'Transport, storage and telecom': 'Transport',
+  'Finance, insurance, business and real estate': 'Finance',
+  'Public administration and security': 'Public adm.',
+  Education: 'Educ.',
+  'Arts, entertainment and recreation': 'Arts',
+  'Financial intermediation': 'Fin. interm.',
+  Extraction: 'Extract.',
+  Industrie: 'Ind.',
+  'Énergie, eau': 'Énergie',
+  'Commerce, hôtels et restaurants': 'Commerce',
+  'Transports, stockage et télécoms': 'Transports',
+  'Finance, assurance, immobilier et services aux entreprises': 'Finance',
+  'Adm. publique et sécurité': 'Adm. publique',
+  Éducation: 'Éduc.',
+  'Arts, spectacles et loisirs': 'Arts',
+  'Intermédiation financière': 'Interm. fin.',
+};
+export const treemapWordLabel = (cell, {
+  fontSize, padX, padY, step, minSize = fontSize,
+}) => {
+  const percent = `${Math.round(cell.value * 100)}%`;
+  const room = cell.rect.w - padX * 2;
+  const height = cell.rect.h - padY * 2;
+  const name = String(cell.name).trim();
+  // vertical — подпись снизу вверх в узкой высокой ячейке: длина строки
+  // по высоте ячейки, строки — по ширине
+  const attempt = (label, size, vertical = false) => {
+    const lineStep = step * (size / fontSize);
+    const width = (line) => textWidth(line, size);
+    const [along, across] = vertical ? [cell.rect.h - padY * 2, cell.rect.w - padX * 2] : [room, height];
+    const lines = [];
+    `${label}, ${percent}`.split(/\s+/).forEach((word) => {
+      const last = lines.length ? lines[lines.length - 1] : null;
+      if (last !== null && width(`${last} ${word}`) <= along) lines[lines.length - 1] = `${last} ${word}`;
+      else lines.push(word);
+    });
+    const fits = lines.length * lineStep <= across + 0.01 && lines.every((line) => width(line) <= along + 0.01);
+    return fits ? {
+      lines, fontSize: size, step: lineStep, vertical,
+    } : null;
+  };
+  const short = TREEMAP_SHORT[name];
+  const small = minSize < fontSize ? minSize : null;
+  return attempt(name, fontSize)
+    || (short ? attempt(short, fontSize) : null)
+    || (small ? attempt(short || name, small) : null)
+    // узкая высокая ячейка (у Комор транспорт, у Сейшел мелкие услуги) —
+    // подпись вертикально, чтобы ячейка не осталась пустой
+    || (cell.rect.h > cell.rect.w ? (attempt(name, fontSize, true)
+      || (short ? attempt(short, fontSize, true) : null)
+      || (small ? attempt(short || name, small, true) : null)) : null);
+};
 
 export const treemapCellPresentation = (cell) => {
   const cellWidth = Math.max(cell.rect.w, 0);

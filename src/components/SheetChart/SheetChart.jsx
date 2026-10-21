@@ -26,6 +26,7 @@ import {
   barSize,
   layoutTreemap,
   treemapCellPresentation,
+  treemapWordLabel,
   textWidth,
   treemapGroupFontSize,
   labelText,
@@ -35,6 +36,7 @@ import {
   fitsInsideSegment,
   hiddenShareLabel,
   fitLegendBox,
+  slidePieGridBox,
   slidePieLegend,
   SLIDE_LEGEND_ROWS,
   hasLabels,
@@ -236,8 +238,14 @@ const ClippedTick = ({ x, y, payload, font, width }) => (
 );
 
 // Подпись категории по раскладке PowerPoint (categoryAxisPlan): целиком,
-// длинная — в несколько строк, центр строк на середине полосы.
-const PlannedTick = ({ x, y, payload, font, plan, categories }) => {
+// длинная — в несколько строк, центр строк на середине полосы. bold —
+// номера категорий, выделенных жирным (boldCats, slideContent.js).
+// белая линия между ячейками treemap «Структуры экономики», px
+const TREEMAP_CELL_LINE = 0.75;
+
+const PlannedTick = ({
+  x, y, payload, font, plan, categories, bold,
+}) => {
   const index = (categories || []).indexOf(payload.value);
   const lines = plan.lines[index] || [String(payload.value ?? '')];
   const size = font.fontSize || 8;
@@ -250,6 +258,7 @@ const PlannedTick = ({ x, y, payload, font, plan, categories }) => {
       fontSize={font.fontSize}
       fill={font.fill}
       fontFamily={font.fontFamily}
+      fontWeight={(bold || []).includes(index) ? 700 : undefined}
     >
       {lines.map((line, i) => (
         <tspan key={i} x={x} dy={i === 0 ? first : size * 1.2}>{line}</tspan>
@@ -391,6 +400,10 @@ const SheetChart = ({
   const pieGrid = isPie && chart.legend?.box && chart.legend.grid
     ? slidePieLegend(pieLegendNames, chart.legend.box.w * width, legendFont?.sz || 8)
     : null;
+  // рамка сетки — под ровно столько колонок, как у PowerPoint в выгрузке
+  const pieGridBox = pieGrid
+    ? slidePieGridBox(pieLegendNames, chart.legend.box.w * width, pieGrid.fontSize, pieGrid.columns)
+    : null;
   // на слайде в высокой рамке — одна колонка в кегле шаблона с переносом
   // длинных названий по ширине рамки (пометку wrap ставит slideChart)
   const pieWrap = isPie && Boolean(chart.legend?.box) && Boolean(chart.legend.wrap);
@@ -512,10 +525,17 @@ const SheetChart = ({
         height: columnLegendBox.height,
         fontSize: clampLegend(columnLegendFont),
         color: legendFont?.color || '#595959',
+        // на слайде пункты — равными долями рамки, по середине своей доли,
+        // как у PowerPoint (пункт в две строки выходит за долю)
+        ...(slideSide ? {
+          gridTemplateRows: `repeat(${legendPayload(chart, isStacked).length}, 1fr)`,
+          alignContent: 'stretch',
+        } : {}),
       }}
     >
       {legendPayload(chart, isStacked).map((entry) => (
         <span
+          style={slideSide ? { alignSelf: 'center' } : undefined}
           key={entry.id || entry.value}
           className={`sheet-chart__pie-legend-item sheet-chart__pie-legend-item_wrap${
             wideKeys ? ' sheet-chart__pie-legend-item_wide' : ''}${
@@ -596,7 +616,7 @@ const SheetChart = ({
       style={{
         left: pieLegendBox.x * width,
         top: pieLegendBox.y * height,
-        width: pieLegendBox.w * width,
+        width: pieGridBox ? pieGridBox.width : pieLegendBox.w * width,
         height: pieLegendBox.h * height,
         fontSize: clampLegend(pieLegendFont),
         color: legendFont?.color || '#595959',
@@ -610,7 +630,11 @@ const SheetChart = ({
       }}
     >
       {legendPayload(chart, isStacked).map((entry) => (
-        <span key={entry.id || entry.value} className="sheet-chart__pie-legend-item">
+        <span
+          key={entry.id || entry.value}
+          className="sheet-chart__pie-legend-item"
+          style={pieGridBox && pieGridBox.indent ? { paddingLeft: pieGridBox.indent } : undefined}
+        >
           <i style={{ background: entry.color }} />
           <span>{entry.value}</span>
         </span>
@@ -676,6 +700,58 @@ const SheetChart = ({
     const slideCellLabel = (cell, index) => {
       const slideLabels = chart.cellLabels;
       const color = cell.color || '#80B5DC';
+      // структура экономики: «Название, NN%» по словам, по центру ячейки
+      // внизу (treemapWordLabel; та же подпись в выгрузке)
+      if (slideLabels.words) {
+        const label = treemapWordLabel(cell, slideLabels);
+        if (!label) return null;
+        // вертикальная — по центру ячейки, снизу вверх (поворот на −90°)
+        if (label.vertical) {
+          const cx = cell.rect.x + cell.rect.w / 2;
+          const cy = cell.rect.y + cell.rect.h / 2;
+          const first = cy - (label.lines.length * label.step) / 2;
+          return (
+            <text
+              key={`label-${index}`}
+              className="sheet-chart__treemap-label"
+              fill={readableTextColor(color)}
+              fontFamily="Arial"
+              fontSize={label.fontSize}
+              fontWeight={400}
+              textAnchor="middle"
+              transform={`rotate(-90 ${cx} ${cy})`}
+            >
+              {label.lines.map((line, lineIndex) => (
+                <tspan key={lineIndex} x={cx} y={first + lineIndex * label.step + label.step * 0.8}>
+                  {line}
+                </tspan>
+              ))}
+            </text>
+          );
+        }
+        const top = cell.rect.y + cell.rect.h - slideLabels.padY - label.lines.length * label.step;
+        return (
+          <text
+            key={`label-${index}`}
+            className="sheet-chart__treemap-label"
+            fill={readableTextColor(color)}
+            fontFamily="Arial"
+            fontSize={label.fontSize}
+            fontWeight={400}
+            textAnchor="middle"
+          >
+            {label.lines.map((line, lineIndex) => (
+              <tspan
+                key={lineIndex}
+                x={cell.rect.x + cell.rect.w / 2}
+                y={top + lineIndex * label.step + label.step * 0.8}
+              >
+                {line}
+              </tspan>
+            ))}
+          </text>
+        );
+      }
       const cellHeight = Math.max(cell.rect.h, 0);
       const fontSize = slideLabels.fontSize;
       const lines = [...String(cell.name).trim().split(/\s+/), `${Math.round(cell.value * 100)}%`];
@@ -793,13 +869,16 @@ const SheetChart = ({
                     />
                   </clipPath>
                 </defs>
+                {/* у «Структуры экономики» ячейки разделены белой линией,
+                    как у PowerPoint (и в выгрузке, exportSlide.js) */}
                 <rect
                   x={cell.rect.x}
                   y={cell.rect.y}
                   width={cellWidth}
                   height={cellHeight}
                   fill={color}
-                  stroke="none"
+                  stroke={slideLabels && slideLabels.words ? '#FFFFFF' : 'none'}
+                  strokeWidth={slideLabels && slideLabels.words ? TREEMAP_CELL_LINE : undefined}
                 />
                 {!slideLabels && lines.length > 0 && (
                   <text
@@ -1451,7 +1530,7 @@ const SheetChart = ({
             tick={chart.axis?.catVisible === false
               ? false
               : categoryPlan
-                ? <PlannedTick font={catTick} plan={categoryPlan} categories={chart.categories} />
+                ? <PlannedTick font={catTick} plan={categoryPlan} categories={chart.categories} bold={chart.boldCats} />
                 : <ClippedTick font={catTick} width={categoryWidth - 12} />}
             tickLine={tickLineProps(chart.axis?.catLine, chart.axis?.catTick)}
             axisLine={axisLineProps(chart.axis?.catLine)}

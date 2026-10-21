@@ -29,9 +29,14 @@ const applyParagraph = (paragraph, replacement) => {
 
   // Абзац приходит массивом прогонов, а если контенту нужно поменять и его
   // оформление — объектом {runs, bullet, marginLeft}. Так описание
-  // энергосектора получает маркеры, которых в шаблоне нет.
+  // энергосектора получает маркеры, которых в шаблоне нет. spaceAfter —
+  // отбивка после абзаца (ж/д у стран без своих данных, slideContent.js).
   const properties = !Array.isArray(replacement) && replacement.runs
-    ? { bullet: replacement.bullet, marginLeft: replacement.marginLeft ?? paragraph.marginLeft }
+    ? {
+      bullet: replacement.bullet,
+      marginLeft: replacement.marginLeft ?? paragraph.marginLeft,
+      ...(replacement.spaceAfter !== undefined ? { spaceAfter: replacement.spaceAfter } : {}),
+    }
     : null;
   const source = properties ? replacement.runs : replacement;
 
@@ -169,6 +174,8 @@ const applyChart = (chart, replacement) => {
     // у которых в шаблоне её нет (PowerPoint раскладывает их сам, а вебу
     // нужна рамка). У остальных графиков в данных её нет — берётся шаблон.
     plot: replacement.plot ?? chart.plot,
+    // подписи категорий жирным (номера; импорт Сан-Томе, slideContent.js)
+    ...(replacement.boldCats ? { boldCats: replacement.boldCats } : {}),
     series: replacement.series.map((next, index) => {
       const base = chart.series[index] || chart.series[0] || {};
       const color = next.color ?? base.color;

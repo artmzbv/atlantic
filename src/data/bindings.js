@@ -11,6 +11,7 @@
 //   'p1-40': { series: [{ values: gdpGrowth(data) }] },
 
 import { formatNumber } from '../utils/format';
+import digitMaps from './digit_maps.json';
 import infraMaps from './infra_maps.json';
 import {
   DIGITAL_MAP_ID,
@@ -54,8 +55,9 @@ const bindings = (data) => {
     // Пропорции своей карты — из списка карт (import_infra.py), иначе холст
     // атласа по умолчанию.
     const infraAspect = (infraMaps.aspect?.ru || {})[data.code] || 2468 / 2952;
-    // Цифровая экономика: альбомный холст 3507×2480.
-    const digitAspect = 3507 / 2480;
+    // Цифровая экономика: альбомный холст 3507×2480; у своей карты — её
+    // пропорции (digit_maps.json, import_digit.py: у Сейшел 711×514).
+    const digitAspect = (digitMaps.aspect?.ru || {})[data.code] || 3507 / 2480;
     // обрезку шаблона снимаем: она была подогнана под картинку Мадагаскара
     images[INFRA_MAP_ID] = {
       url: `${publicUrl}/africa_infra/${data.code}.png`,

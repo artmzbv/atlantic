@@ -21,11 +21,16 @@ import {
   NS, MIME, EMU_PER_PX, parse, serialize,
 } from './exportPptx';
 import {
-  DIRECTION_IDS, legendFloor, sideLegendWidth, slideContent, slideSheet, missingBlocks,
+  layoutTreemap, slidePieLegend, slidePieNeedsGrid, textWidth, treemapWordLabel,
+} from './sheetChart';
+import {
+  DIRECTION_IDS, STR_ECON_TREEMAP, legendFloor, sideLegendWidth, slideChart, slideContent, slideSheet,
+  missingBlocks,
 } from './slideContent';
+import { applyContent } from './content';
 import {
   ROWS, RUBRIC_IDS, allSlideMembers, leftPlaces, leftRow, missingCharts, placeLayout, resolveSlide,
-  rowHeader, rowPlaces, titleId, titleStyle,
+  rowHeader, rowPlaces, titleId, titleStyle, isSourceElement, SOURCE_MIN, LINK_COLOR,
 } from './slideRows';
 import { readCharts, readDirections, readMap } from './slideChoice';
 import {
@@ -541,7 +546,7 @@ const applyMoves = (root, moves) => {
     }
     if (name && moves.has(name)) targets.push([node, moves.get(name)]);
   });
-  targets.forEach(([node, [dx, dy]]) => {
+  targets.forEach(([node, [dx, dy, dw, dh]]) => {
     let sx = 1;
     let sy = 1;
     for (let parent = node.parentNode; parent && parent.localName === 'grpSp'; parent = parent.parentNode) {
@@ -558,6 +563,12 @@ const applyMoves = (root, moves) => {
     if (!off) return;
     off.setAttribute('x', String(Math.round(Number(off.getAttribute('x')) + (dx * EMU_PER_PX) / sx)));
     off.setAttribute('y', String(Math.round(Number(off.getAttribute('y')) + (dy * EMU_PER_PX) / sy)));
+    // сдвиг с размером ([dx, dy, dw, dh]): рамка тоже (alignSheet в slideRows.js)
+    const ext = ownChild(xfrm, NS.a, 'ext');
+    if (ext && (dw || dh)) {
+      ext.setAttribute('cx', String(Math.max(1, Math.round(Number(ext.getAttribute('cx')) + ((dw || 0) * EMU_PER_PX) / sx))));
+      ext.setAttribute('cy', String(Math.max(1, Math.round(Number(ext.getAttribute('cy')) + ((dh || 0) * EMU_PER_PX) / sy))));
+    }
   });
 };
 
@@ -575,6 +586,8 @@ const restyleRubrics = (root, scale, titleIdOfBlock) => {
       Array.from(shape.getElementsByTagNameNS(NS.a, 'rPr')).forEach((props) => {
         props.setAttribute('sz', String(Math.round((style.sz / scale) * 75)));
         props.setAttribute('b', style.b ? '1' : '0');
+        // бывшая ссылка в заголовке («Страна импортирует…») — без черты
+        props.setAttribute('u', 'none');
         Array.from(props.childNodes)
           .filter((item) => item.nodeType === 1 && item.localName === 'solidFill')
           .forEach((item) => props.removeChild(item));
@@ -583,6 +596,52 @@ const restyleRubrics = (root, scale, titleIdOfBlock) => {
         color.setAttribute('val', String(style.color).replace('#', '').toUpperCase());
         fill.appendChild(color);
         props.insertBefore(fill, props.firstChild);
+      });
+    });
+};
+
+// Источник в блоке дашборда — не мельче 5 pt, как источники шаблона слайда
+// (так же в вебе: placeView, SOURCE_MIN).
+const SOURCE_TEXT = /^\s*(Источники?|Sources?)\s*:/;
+// Итоговый кегль прогона (1/100 pt): свой, абзаца или стиля рамки по
+// уровню абзаца (lstStyle) — у источников и подписей годов блоков дашборда
+// кегль часто только в стиле рамки, и порог их не видел (4,0–4,2 pt).
+const ownNode = (node, name) => node && Array.from(node.childNodes).find((item) => item.localName === name);
+const runSize = (run) => {
+  const own = Number(ownNode(run, 'rPr') && ownNode(run, 'rPr').getAttribute('sz')) || 0;
+  if (own) return own;
+  const paragraph = run.parentNode;
+  const pPr = ownNode(paragraph, 'pPr');
+  const def = Number(ownNode(pPr, 'defRPr') && ownNode(pPr, 'defRPr').getAttribute('sz')) || 0;
+  if (def) return def;
+  const body = paragraph && paragraph.parentNode;
+  const level = Number(pPr && pPr.getAttribute('lvl')) || 0;
+  const style = ownNode(ownNode(body, 'lstStyle'), `lvl${level + 1}pPr`);
+  return Number(ownNode(style, 'defRPr') && ownNode(style, 'defRPr').getAttribute('sz')) || 0;
+};
+const setRunSize = (run, size) => {
+  let props = ownNode(run, 'rPr');
+  if (!props) {
+    props = run.ownerDocument.createElementNS(NS.a, 'a:rPr');
+    run.insertBefore(props, run.firstChild);
+  }
+  props.setAttribute('sz', String(size));
+};
+
+const floorSources = (root) => {
+  [root, ...Array.from(root.getElementsByTagName('*'))]
+    .filter((node) => node.localName === 'sp')
+    .forEach((shape) => {
+      const first = Array.from(shape.getElementsByTagNameNS(NS.a, 'p'))
+        .map((paragraph) => Array.from(paragraph.getElementsByTagNameNS(NS.a, 't')).map((t) => t.textContent).join(''))
+        .find((text) => text.trim());
+      if (!first || !SOURCE_TEXT.test(first)) return;
+      const min = Math.round(SOURCE_MIN * 75);
+      Array.from(shape.getElementsByTagNameNS(NS.a, 'r')).forEach((run) => {
+        const t = run.getElementsByTagNameNS(NS.a, 't')[0];
+        if (!t || !t.textContent.trim()) return;
+        const size = runSize(run);
+        if (size && size < min) setRunSize(run, min);
       });
     });
 };
@@ -696,6 +755,7 @@ const copySheetBlock = async ({
     }
     retheme(node, copier.theme);
     scaleAll(node, layout.scale);
+    floorSources(node);
     group.appendChild(node);
   }
   slideDoc.getElementsByTagNameNS(NS.p, 'spTree')[0].appendChild(group);
@@ -816,6 +876,25 @@ const prune = (group, toSlide, isOutside) => {
     if (frame && isOutside(map(frame))) group.removeChild(child);
   });
 };
+// Запасные плитки (госуслуги вместо 0 ЦОДов, соцсети вместо устаревшей
+// плитки, «Готовят на загрязняющем топливе») встают на место чужой плитки
+// поверх плашки блока. В шаблоне их группы лежат раньше плашки, и PowerPoint
+// рисовал их под ней — у Бурунди на месте ЦОДов было пусто (в вебе они
+// поверх). Группа запасной переносится в конец дерева фигур.
+const ALT_GROUPS = new Set(['metrics_dpi', 'metrics_23', 'metrics_el_alt']);
+const altsToFront = async (zip, slidePath) => {
+  const doc = parse(await zip.file(slidePath).async('string'));
+  const tree = doc.getElementsByTagNameNS(NS.p, 'spTree')[0];
+  if (!tree) return;
+  const groups = Array.from(tree.childNodes).filter((node) => node.localName === 'grpSp' && (() => {
+    const props = node.getElementsByTagNameNS(NS.p, 'cNvPr')[0];
+    return props && ALT_GROUPS.has(props.getAttribute('name'));
+  })());
+  if (!groups.length) return;
+  groups.forEach((group) => tree.appendChild(group));
+  zip.file(slidePath, serialize(doc));
+};
+
 const dropOffSlide = async (zip, slidePath) => {
   const presentation = parse(await zip.file('ppt/presentation.xml').async('string'));
   const size = presentation.getElementsByTagNameNS(NS.p, 'sldSz')[0];
@@ -863,6 +942,8 @@ export const exportSlide = async (country, content) => {
   };
   const placed = new Set();
   const fontScale = new Map();
+  // источник ужатого блока: поля — с блоком, кегль — шаблона (isSourceElement)
+  const sourceScale = new Map();
   const sheetBlocks = [];
   const cache = new Map();
   // блок на место: шаблонный — его фигуры переезжают, дашбордный — копией
@@ -895,7 +976,10 @@ export const exportSlide = async (country, content) => {
         keep ? w : w * layout.scale,
         keep ? h : h * layout.scale,
       ];
-      if (layout.scale < 0.999 && !keep) fontScale.set(id, layout.scale);
+      if (layout.scale < 0.999 && !keep) {
+        (layout.source === 'slide' && isSourceElement(elementById.get(id)) ? sourceScale : fontScale)
+          .set(id, layout.scale);
+      }
     });
   };
   rows.forEach((row) => {
@@ -954,6 +1038,7 @@ export const exportSlide = async (country, content) => {
       .map((node) => [node.getAttribute(ID_MARK), node]));
     marked.forEach((node, id) => {
       if (FULL_LEGEND_CHARTS.has(id)) chartPartsOf(node).forEach((path) => fullLegends.add(path));
+      if (sourceScale.has(id)) scaleLengths(node, sourceScale.get(id));
       if (fontScale.has(id)) {
         const scale = fontScale.get(id);
         scaleAll(node, scale);
@@ -1068,8 +1153,347 @@ export const exportSlide = async (country, content) => {
   }
 
   await dropOffSlide(zip, slidePath);
+  await altsToFront(zip, slidePath);
+  const strEcon = slideSheet().elements.find((element) => element.id === `p1-${STR_ECON_TREEMAP}`);
+  if (strEcon && strEcon.chart && fill.charts[strEcon.id]) {
+    const merged = applyContent(strEcon, { charts: { [strEcon.id]: fill.charts[strEcon.id] } }).chart;
+    await treemapShapes(zip, slidePath, slideChart({ ...strEcon, chart: merged }).chart,
+      fill.boxes[strEcon.id] || strEcon.box);
+  }
+  await boldCategories(zip, slidePath, Object.entries(fill.charts || {})
+    .filter(([, value]) => value && Array.isArray(value.boldCats) && value.boldCats.length)
+    .map(([id, value]) => ({ name: id.slice(id.indexOf('-') + 1), indices: value.boldCats })));
   await floorLegends(zip, slidePath, country && country.code);
+  await floorText(zip, slidePath);
+  await plainLinks(zip, slidePath);
   return zip.generateAsync({ type: 'blob', mimeType: MIME, compression: 'DEFLATE' });
+};
+
+// «Структура экономики» на слайде — фигурами (решение автора, 2026-10-21):
+// нативный treemap PowerPoint раскладывает ячейки по-своему и рвёт
+// подписи посреди слов («Про|мыш|ленн|ость»). Ячейки и подписи — по
+// раскладке веба (layoutTreemap, treemapWordLabel), в абсолютных
+// координатах слайда; фигуры встают в дерево на место блока — под
+// подписью «Услуги» и заголовком.
+const treemapShapes = async (zip, slidePath, chart, templateBox) => {
+  if (!chart || !chart.cellLabels || !templateBox) return;
+  const doc = parse(await zip.file(slidePath).async('string'));
+  const props = Array.from(doc.getElementsByTagNameNS(NS.p, 'cNvPr'))
+    .find((node) => node.getAttribute('name') === STR_ECON_TREEMAP);
+  let frame = props;
+  while (frame && frame.localName !== 'graphicFrame') frame = frame.parentNode;
+  if (!frame) return;
+  const kid = (node, name) => node && Array.from(node.childNodes).find((item) => item.localName === name);
+  const num = (node, name) => Number(node && node.getAttribute(name)) || 0;
+  const xfrm = kid(frame, 'xfrm');
+  let [x, y, w, h] = [num(kid(xfrm, 'off'), 'x'), num(kid(xfrm, 'off'), 'y'),
+    num(kid(xfrm, 'ext'), 'cx'), num(kid(xfrm, 'ext'), 'cy')];
+  for (let node = frame.parentNode; node && node.localName !== 'spTree'; node = node.parentNode) {
+    if (node.localName !== 'grpSp') continue;
+    const gx = kid(kid(node, 'grpSpPr'), 'xfrm');
+    const [off, ext, chOff, chExt] = ['off', 'ext', 'chOff', 'chExt'].map((name) => kid(gx, name));
+    if (!off || !ext || !chOff || !chExt || !num(chExt, 'cx') || !num(chExt, 'cy')) continue;
+    const sx = num(ext, 'cx') / num(chExt, 'cx');
+    const sy = num(ext, 'cy') / num(chExt, 'cy');
+    x = num(off, 'x') + (x - num(chOff, 'x')) * sx;
+    y = num(off, 'y') + (y - num(chOff, 'y')) * sy;
+    w *= sx;
+    h *= sy;
+  }
+  let target = frame;
+  while (target.parentNode && !['spTree', 'grpSp'].includes(target.parentNode.localName)) target = target.parentNode;
+  let top = target;
+  while (top.parentNode && top.parentNode.localName !== 'spTree') top = top.parentNode;
+  const tree = top.parentNode;
+  if (!tree) return;
+
+  const scale = w / EMU_PER_PX / templateBox[2];
+  const scaleY = h / EMU_PER_PX / templateBox[3];
+  const labels = chart.cellLabels;
+  const { inset } = labels;
+  const { cells } = layoutTreemap(chart.nodes || [], templateBox[2] - inset * 2,
+    templateBox[3] - inset * 2, chart.parentLabel);
+  const make = (tag, attrs = {}, parent = null) => {
+    const node = doc.createElementNS(NS[tag.split(':')[0]], tag);
+    Object.entries(attrs).forEach(([key, value]) => node.setAttribute(key, String(value)));
+    if (parent) parent.appendChild(node);
+    return node;
+  };
+  let nextId = Math.max(0, ...Array.from(doc.getElementsByTagNameNS(NS.p, 'cNvPr'))
+    .map((node) => Number(node.getAttribute('id')) || 0)) + 1;
+  const shape = (name, rect) => {
+    const sp = make('p:sp');
+    const nv = make('p:nvSpPr', {}, sp);
+    make('p:cNvPr', { id: nextId, name }, nv);
+    nextId += 1;
+    make('p:cNvSpPr', {}, nv);
+    make('p:nvPr', {}, nv);
+    const spPr = make('p:spPr', {}, sp);
+    const box = make('a:xfrm', {}, spPr);
+    make('a:off', { x: Math.round(rect.x), y: Math.round(rect.y) }, box);
+    make('a:ext', { cx: Math.max(1, Math.round(rect.w)), cy: Math.max(1, Math.round(rect.h)) }, box);
+    make('a:avLst', {}, make('a:prstGeom', { prst: 'rect' }, spPr));
+    return { sp, spPr };
+  };
+  const shapes = [];
+  cells.forEach((cell, index) => {
+    if (!(cell.rect.w > 0 && cell.rect.h > 0)) return;
+    const rect = {
+      x: x + (inset + cell.rect.x) * scale * EMU_PER_PX,
+      y: y + (inset + cell.rect.y) * scaleY * EMU_PER_PX,
+      w: cell.rect.w * scale * EMU_PER_PX,
+      h: cell.rect.h * scaleY * EMU_PER_PX,
+    };
+    const color = /^#[0-9A-F]{6}$/i.test(cell.color || '') ? cell.color.slice(1).toUpperCase() : '80B5DC';
+    const fillShape = shape(`${STR_ECON_TREEMAP} cell ${index + 1}`, rect);
+    make('a:srgbClr', { val: color }, make('a:solidFill', {}, fillShape.spPr));
+    // белая линия между ячейками — как в вебе (0,75 px)
+    const line = make('a:ln', { w: Math.round(0.75 * scale * EMU_PER_PX) }, fillShape.spPr);
+    make('a:srgbClr', { val: 'FFFFFF' }, make('a:solidFill', {}, line));
+    shapes.push(fillShape.sp);
+    const label = treemapWordLabel(cell, labels);
+    if (!label) return;
+    const text = shape(`${STR_ECON_TREEMAP} label ${index + 1}`, rect);
+    make('a:noFill', {}, text.spPr);
+    const body = make('p:txBody', {}, text.sp);
+    // вертикальная подпись (узкая высокая ячейка) — снизу вверх, по центру
+    make('a:noAutofit', {}, make('a:bodyPr', label.vertical ? {
+      wrap: 'none', lIns: 0, tIns: 0, rIns: 0, bIns: 0, anchor: 'ctr', anchorCtr: 0, rtlCol: 0, vert: 'vert270',
+    } : {
+      wrap: 'none', lIns: 0, tIns: 0, rIns: 0,
+      bIns: Math.round(labels.padY * scaleY * EMU_PER_PX), anchor: 'b', anchorCtr: 0, rtlCol: 0,
+    }, body));
+    make('a:lstStyle', {}, body);
+    label.lines.forEach((line) => {
+      const paragraph = make('a:p', {}, body);
+      const pPr = make('a:pPr', { algn: 'ctr' }, paragraph);
+      make('a:spcPts', { val: Math.round(label.step * scale * 75) }, make('a:lnSpc', {}, pPr));
+      const run = make('a:r', {}, paragraph);
+      const rPr = make('a:rPr', { lang: 'ru-RU', sz: Math.round(label.fontSize * scale * 75), dirty: 0 }, run);
+      make('a:srgbClr', { val: 'FFFFFF' }, make('a:solidFill', {}, rPr));
+      make('a:latin', { typeface: 'Arial' }, rPr);
+      make('a:t', {}, run).textContent = line;
+    });
+    shapes.push(text.sp);
+  });
+  shapes.forEach((node) => tree.insertBefore(node, top));
+  target.parentNode.removeChild(target);
+  zip.file(slidePath, serialize(doc));
+};
+
+// Подписи категорий жирным (boldCats, slideContent.js; импорт Сан-Томе).
+// У оси диаграммы оформление одно на все подписи, поэтому подпись в кэше
+// категорий снимается, а на её место встаёт надпись тем же шрифтом,
+// жирная: по правому краю — в BOLD_LABEL_GAP кегля левее области
+// построения (замерено по рендеру PowerPoint: 5,8 px при 4,69 pt), по
+// центру своей полосы. Надпись — в той же группе, что диаграмма, в её
+// координатах. Только горизонтальные полосы с заданной областью.
+const BOLD_LABEL_GAP = 0.93;
+const boldCategories = async (zip, slidePath, rules) => {
+  if (!rules.length) return;
+  const doc = parse(await zip.file(slidePath).async('string'));
+  const relsFile = zip.file(relsPathOf(slidePath));
+  if (!relsFile) return;
+  const rels = parse(await relsFile.async('string'));
+  const targetOf = new Map(Array.from(rels.getElementsByTagName('Relationship'))
+    .map((rel) => [rel.getAttribute('Id'), rel.getAttribute('Target')]));
+  const kid = (node, name) => node && Array.from(node.childNodes).find((item) => item.localName === name);
+  const val = (node, name) => {
+    const found = node && node.getElementsByTagNameNS(NS.c, name)[0];
+    return found ? found.getAttribute('val') : null;
+  };
+  const make = (tag, attrs = {}, parent = null) => {
+    const node = doc.createElementNS(NS[tag.split(':')[0]], tag);
+    Object.entries(attrs).forEach(([key, value]) => node.setAttribute(key, String(value)));
+    if (parent) parent.appendChild(node);
+    return node;
+  };
+  let nextId = Math.max(0, ...Array.from(doc.getElementsByTagNameNS(NS.p, 'cNvPr'))
+    .map((node) => Number(node.getAttribute('id')) || 0)) + 1;
+  let changed = false;
+  for (const { name, indices } of rules) {
+    const frame = Array.from(doc.getElementsByTagNameNS(NS.p, 'graphicFrame')).find((node) => {
+      const props = node.getElementsByTagNameNS(NS.p, 'cNvPr')[0];
+      return props && props.getAttribute('name') === name;
+    });
+    const ref = frame && frame.getElementsByTagNameNS(NS.c, 'chart')[0];
+    const target = ref && targetOf.get(ref.getAttributeNS(NS.r, 'id'));
+    const path = target && resolvePart(dirOf(slidePath), target);
+    if (!path || !zip.file(path)) continue;
+    // eslint-disable-next-line no-await-in-loop
+    const chart = parse(await zip.file(path).async('string'));
+    const plotArea = chart.getElementsByTagNameNS(NS.c, 'plotArea')[0];
+    const manual = plotArea && kid(kid(plotArea, 'layout'), 'manualLayout');
+    const catAx = chart.getElementsByTagNameNS(NS.c, 'catAx')[0];
+    if (!manual || !catAx || val(chart, 'barDir') !== 'bar') continue;
+    const [px, py, pw, ph] = ['x', 'y', 'w', 'h'].map((key) => Number(val(manual, key)) || 0);
+    const xfrm = kid(frame, 'xfrm');
+    const off = kid(xfrm, 'off');
+    const ext = kid(xfrm, 'ext');
+    const [fx, fy] = [Number(off.getAttribute('x')), Number(off.getAttribute('y'))];
+    const [fw, fh] = [Number(ext.getAttribute('cx')), Number(ext.getAttribute('cy'))];
+    // масштаб групп по горизонтали: зазор задан в px слайда
+    let sx = 1;
+    for (let group = frame.parentNode; group && group.localName === 'grpSp'; group = group.parentNode) {
+      const gx = kid(kid(group, 'grpSpPr'), 'xfrm');
+      const [own, child] = [kid(gx, 'ext'), kid(gx, 'chExt')];
+      if (own && child && Number(child.getAttribute('cx'))) {
+        sx *= Number(own.getAttribute('cx')) / Number(child.getAttribute('cx'));
+      }
+    }
+    const font = catAx.getElementsByTagNameNS(NS.a, 'defRPr')[0];
+    const size = Number(font && font.getAttribute('sz')) || 800;
+    const srgb = font && font.getElementsByTagNameNS(NS.a, 'srgbClr')[0];
+    const color = srgb ? srgb.getAttribute('val') : '000000';
+    const latin = font && font.getElementsByTagNameNS(NS.a, 'latin')[0];
+    const typeface = latin ? latin.getAttribute('typeface') : 'Arial';
+    const caches = Array.from(chart.getElementsByTagNameNS(NS.c, 'cat'));
+    const count = Number(val(caches[0], 'ptCount')) || 0;
+    if (!count) continue;
+    // первая категория у PowerPoint внизу (minMax)
+    const reversed = val(catAx, 'orientation') !== 'maxMin';
+    const gap = (BOLD_LABEL_GAP * (size / 100) * (4 / 3) * EMU_PER_PX) / sx;
+    const band = (ph * fh) / count;
+    const right = fx + px * fw - gap;
+    indices.forEach((index) => {
+      const points = (cache) => Array.from(cache.getElementsByTagNameNS(NS.c, 'pt'))
+        .filter((pt) => Number(pt.getAttribute('idx')) === index);
+      const point = points(caches[0])[0];
+      const value = point && point.getElementsByTagNameNS(NS.c, 'v')[0];
+      const label = value ? value.textContent : '';
+      if (!label || pw <= 0) return;
+      caches.forEach((cache) => points(cache).forEach((pt) => {
+        const v = pt.getElementsByTagNameNS(NS.c, 'v')[0];
+        if (v) v.textContent = '';
+      }));
+      const row = reversed ? count - 1 - index : index;
+      const top = fy + py * fh + row * band;
+      const shape = make('p:sp');
+      const nv = make('p:nvSpPr', {}, shape);
+      make('p:cNvPr', { id: nextId, name: name + '_bold_' + index }, nv);
+      nextId += 1;
+      make('p:cNvSpPr', { txBox: '1' }, nv);
+      make('p:nvPr', {}, nv);
+      const props = make('p:spPr', {}, shape);
+      const box = make('a:xfrm', {}, props);
+      make('a:off', { x: Math.round(fx), y: Math.round(top) }, box);
+      make('a:ext', { cx: Math.max(1, Math.round(right - fx)), cy: Math.max(1, Math.round(band)) }, box);
+      make('a:avLst', {}, make('a:prstGeom', { prst: 'rect' }, props));
+      make('a:noFill', {}, props);
+      const body = make('p:txBody', {}, shape);
+      const bodyPr = make('a:bodyPr', {
+        wrap: 'square', lIns: 0, tIns: 0, rIns: 0, bIns: 0, anchor: 'ctr', rtlCol: 0,
+      }, body);
+      make('a:noAutofit', {}, bodyPr);
+      make('a:lstStyle', {}, body);
+      const paragraph = make('a:p', {}, body);
+      make('a:pPr', { algn: 'r' }, paragraph);
+      const run = make('a:r', {}, paragraph);
+      const rPr = make('a:rPr', {
+        lang: 'ru-RU', sz: size, b: 1, dirty: 0,
+      }, run);
+      make('a:srgbClr', { val: color }, make('a:solidFill', {}, rPr));
+      make('a:latin', { typeface }, rPr);
+      make('a:t', {}, run).textContent = label;
+      frame.parentNode.insertBefore(shape, frame.nextSibling);
+      changed = true;
+    });
+    if (changed) zip.file(path, serialize(chart));
+  }
+  if (changed) zip.file(slidePath, serialize(doc));
+};
+
+// Ссылки на слайде — обычным текстом (правило веба: withPlainLinks,
+// slideRows.js): у прогона со ссылкой или розовым подчёркнутым текстом
+// снимаются ссылка и подчёркивание, цвет — как у соседнего прогона абзаца.
+const plainLinks = async (zip, slidePath) => {
+  const doc = parse(await zip.file(slidePath).async('string'));
+  const own = (node, name) => Array.from(node.childNodes).find((item) => item.localName === name);
+  const colorOf = (props) => {
+    const fill = props && own(props, 'solidFill');
+    const srgb = fill && own(fill, 'srgbClr');
+    return srgb ? String(srgb.getAttribute('val') || '').toUpperCase() : null;
+  };
+  const pink = LINK_COLOR.replace('#', '');
+  const isLink = (props) => Boolean(props && (own(props, 'hlinkClick')
+    || (props.getAttribute('u') && props.getAttribute('u') !== 'none' && colorOf(props) === pink)));
+  let changed = false;
+  Array.from(doc.getElementsByTagNameNS(NS.a, 'p')).forEach((paragraph) => {
+    const runs = Array.from(paragraph.childNodes).filter((node) => node.localName === 'r');
+    const links = runs.filter((run) => isLink(own(run, 'rPr')));
+    if (!links.length) return;
+    const plain = runs.map((run) => own(run, 'rPr')).find((props) => props && !isLink(props) && own(props, 'solidFill'));
+    links.forEach((run) => {
+      const props = own(run, 'rPr');
+      Array.from(props.childNodes)
+        .filter((node) => node.localName === 'hlinkClick' || node.localName === 'hlinkMouseOver' || node.localName === 'solidFill')
+        .forEach((node) => props.removeChild(node));
+      props.setAttribute('u', 'none');
+      const fill = plain ? own(plain, 'solidFill').cloneNode(true) : doc.createElementNS(NS.a, 'a:solidFill');
+      if (!plain) {
+        const srgb = doc.createElementNS(NS.a, 'a:srgbClr');
+        srgb.setAttribute('val', '000000');
+        fill.appendChild(srgb);
+      }
+      props.insertBefore(fill, props.firstChild);
+      changed = true;
+    });
+  });
+  // ссылки на фигурах (щелчок по надписи открывал адрес) — тоже
+  Array.from(doc.getElementsByTagNameNS(NS.a, 'hlinkClick'))
+    .concat(Array.from(doc.getElementsByTagNameNS(NS.a, 'hlinkMouseOver')))
+    .forEach((node) => {
+      node.parentNode.removeChild(node);
+      changed = true;
+    });
+  if (changed) zip.file(slidePath, serialize(doc));
+};
+
+// Текст слайда — не мельче 4 pt (правило веба: withTextFloor, slideRows.js).
+// Кегли уже итоговые (ужатие блока — scaleSizes), поэтому порог ставится
+// последним: прогоны с текстом в фигурах и подписи в диаграммах слайда.
+const TEXT_MIN_UNITS = 400;
+const floorText = async (zip, slidePath) => {
+  const slideDoc = parse(await zip.file(slidePath).async('string'));
+  let changed = false;
+  Array.from(slideDoc.getElementsByTagNameNS(NS.a, 'p')).forEach((paragraph) => {
+    Array.from(paragraph.childNodes)
+      .filter((node) => node.localName === 'r' || node.localName === 'fld')
+      .forEach((run) => {
+        const t = Array.from(run.childNodes).find((node) => node.localName === 't');
+        if (!t || !t.textContent.trim()) return;
+        const size = runSize(run);
+        if (!size || size >= TEXT_MIN_UNITS) return;
+        setRunSize(run, TEXT_MIN_UNITS);
+        changed = true;
+      });
+  });
+  if (changed) zip.file(slidePath, serialize(slideDoc));
+  const relsFile = zip.file(relsPathOf(slidePath));
+  if (!relsFile) return;
+  const rels = parse(await relsFile.async('string'));
+  const targetOf = new Map(Array.from(rels.getElementsByTagName('Relationship'))
+    .map((rel) => [rel.getAttribute('Id'), rel.getAttribute('Target')]));
+  const paths = [...new Set(Array.from(slideDoc.getElementsByTagNameNS(NS.c, 'chart'))
+    .map((chart) => targetOf.get(chart.getAttributeNS(NS.r, 'id')))
+    .filter(Boolean)
+    .map((target) => resolvePart(dirOf(slidePath), target)))]
+    .filter((path) => zip.file(path));
+  for (const path of paths) {
+    // eslint-disable-next-line no-await-in-loop
+    const doc = parse(await zip.file(path).async('string'));
+    let touched = false;
+    Array.from(doc.getElementsByTagNameNS(NS.a, '*'))
+      .filter((node) => node.localName === 'defRPr' || node.localName === 'rPr')
+      .forEach((node) => {
+        const size = Number(node.getAttribute('sz')) || 0;
+        if (size && size < TEXT_MIN_UNITS) {
+          node.setAttribute('sz', String(TEXT_MIN_UNITS));
+          touched = true;
+        }
+      });
+    if (touched) zip.file(path, serialize(doc));
+  }
 };
 
 // Легенды на слайде — не мельче 5 pt (у Буркина-Фасо и Экв. Гвинеи с
@@ -1091,6 +1515,9 @@ const floorLegends = async (zip, slidePath, code) => {
     .filter((path) => zip.file(path));
   // ширина рамки каждой диаграммы на слайде, px (для боковой легенды)
   const frameWidth = new Map();
+  const frameHeight = new Map();
+  // ширина рамки на слайде — с масштабом групп (у круговой легенды-сетки)
+  const frameSlideWidth = new Map();
   Array.from(slideDoc.getElementsByTagNameNS(NS.c, 'chart')).forEach((chart) => {
     const target = targetOf.get(chart.getAttributeNS(NS.r, 'id'));
     let frame = chart;
@@ -1099,7 +1526,25 @@ const floorLegends = async (zip, slidePath, code) => {
     const xfrm = frame && Array.from(frame.childNodes).find((node) => node.localName === 'xfrm');
     const ext = xfrm && Array.from(xfrm.childNodes).find((node) => node.localName === 'ext');
     if (target && ext && Number(ext.getAttribute('cx'))) {
+      // рамка в группе — в координатах группы: на слайде её высота с
+      // масштабом групп (ext / chExt каждой)
+      let sy = 1;
+      let sx = 1;
+      for (let group = frame.parentNode; group && group.localName === 'grpSp'; group = group.parentNode) {
+        const props = Array.from(group.childNodes).find((node) => node.localName === 'grpSpPr');
+        const gx = props && Array.from(props.childNodes).find((node) => node.localName === 'xfrm');
+        const part = (name) => gx && Array.from(gx.childNodes).find((node) => node.localName === name);
+        const [own, child] = [part('ext'), part('chExt')];
+        if (own && child && Number(child.getAttribute('cy'))) {
+          sy *= Number(own.getAttribute('cy')) / Number(child.getAttribute('cy'));
+        }
+        if (own && child && Number(child.getAttribute('cx'))) {
+          sx *= Number(own.getAttribute('cx')) / Number(child.getAttribute('cx'));
+        }
+      }
+      frameSlideWidth.set(resolvePart(dirOf(slidePath), target), (Number(ext.getAttribute('cx')) * sx) / EMU_PER_PX);
       frameWidth.set(resolvePart(dirOf(slidePath), target), Number(ext.getAttribute('cx')) / EMU_PER_PX);
+      frameHeight.set(resolvePart(dirOf(slidePath), target), (Number(ext.getAttribute('cy')) * sy) / EMU_PER_PX);
     }
   });
   const charts = [];
@@ -1148,9 +1593,30 @@ const floorLegends = async (zip, slidePath, code) => {
       const own_ = sizes.length ? Math.max(...sizes) / LEGEND_UNITS_PER_PX : floor.size;
       const size = floor.exact ? floor.size : Math.max(own_, floor.size);
       const fitted = Math.min(1 - x - 0.003, sideLegendWidth(own, size, line) / frame);
-      if (Math.abs(fitted - w) > 1e-4) {
+      // круговая колонками по три — по ширине шаблона (так же в вебе)
+      const height = (Number(value('h') && value('h').getAttribute('val')) || 0) * (frameHeight.get(path) || 0);
+      const grid = pie && slidePieNeedsGrid(own.length, height, size);
+      if (!grid && Math.abs(fitted - w) > 1e-4) {
         value('w').setAttribute('val', fitted.toFixed(6));
         changed = true;
+      }
+      // Сетка круговой: колонки должны влезть в рамку на слайде итоговым
+      // кеглем (пункт PowerPoint — 1,049 текста + 4,6 px). Блок бывает ужат
+      // по ширине (туризм у Комор — 0,90), а кегль поднят до порога: рамка
+      // выходила на 0,6 px уже двух колонок, и PowerPoint ставил одну, а два
+      // пункта из шести выбрасывал. Рамка расширяется вправо, не за край.
+      const slideWidth = frameSlideWidth.get(path);
+      if (grid && slideWidth) {
+        const { columns } = slidePieLegend(own, w * slideWidth, size);
+        const longest = Math.max(0, ...own.map((name) => textWidth(String(name), size)));
+        // поля рамки легенды PowerPoint — ещё около 12 px (замерено: у Комор
+        // две колонки встали при 128 px, при 123 — нет)
+        const need = (columns * (1.049 * longest + 4.6) + 2) / slideWidth;
+        const room = Math.min(1 - x - 0.003, need + 12 / slideWidth);
+        if (need > w && room > w) {
+          value('w').setAttribute('val', room.toFixed(6));
+          changed = true;
+        }
       }
     }
     const props = Array.from(legend.getElementsByTagNameNS(NS.a, '*'))

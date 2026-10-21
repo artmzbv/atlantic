@@ -30,6 +30,9 @@ import zipfile
 
 from lxml import etree
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import template_fixes  # noqa: E402
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SOURCE = os.path.join(ROOT, 'template_ru.pptx')
 TARGET = os.path.join(ROOT, 'template_eng.pptx')
@@ -272,10 +275,13 @@ def main(source=SOURCE, target=TARGET, translation=TRANSLATION):
     LANG = table.get('_lang', 'en-US')
     ONE_LINE = 'slide' in os.path.basename(source).lower()
     report = {'missing': [], 'mismatch': [], 'workbook': []}
+    # подписи, исправленные без правки шаблона, переводятся уже новыми
+    fixes = template_fixes.fixes_for(source)
     parts = 0
     with zipfile.ZipFile(source) as src, zipfile.ZipFile(target, 'w', zipfile.ZIP_DEFLATED) as out:
         for item in src.infolist():
             data = src.read(item.filename)
+            data = template_fixes.fix_part(fixes, item.filename, data) or data
             new = None
             if PARTS.match(item.filename):
                 new = translate_part(data, table, report, '/charts/' in item.filename)

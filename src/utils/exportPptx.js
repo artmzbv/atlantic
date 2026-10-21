@@ -31,6 +31,7 @@ import {
 import {
   GLYPH_WIDTH,
   fitLegendBox,
+  slidePieGridBox,
   slidePieLegend,
   slidePieNeedsGrid,
   labelColorOn,
@@ -497,6 +498,12 @@ const setBullet = (paragraph, bullet, marginLeft) => {
 
   if (!bullet) {
     props.appendChild(doc.createElementNS(NS.a, 'a:buNone'));
+    // отступ без маркера — второй уровень списка (варианты трасс у Чада):
+    // сдвинуты все строки абзаца, как paddingLeft в вебе
+    if (marginLeft !== undefined && marginLeft !== null) {
+      props.setAttribute('marL', String(Math.round(Number(marginLeft) * EMU_PER_PX)));
+      props.setAttribute('indent', '0');
+    }
     return;
   }
 
@@ -528,8 +535,27 @@ const cloneRun = (run) => {
 // нет, а на листе ссылки подчёркнуты и выделены цветом. Шрифт — тоже: у мест
 // половинного «Добывающего сектора» в шаблоне Calibri, а должен быть Arial,
 // как у широкого (slideContent.js, alignRanks); так же рисует веб.
+// Отбивка после абзаца, px (как spaceAfter в content.js). В pPr она идёт
+// после межстрочного и отбивки до — и перед маркерами.
+const setSpaceAfter = (paragraph, value) => {
+  const doc = paragraph.ownerDocument;
+  let props = child(paragraph, NS.a, 'pPr');
+  if (!props) {
+    props = doc.createElementNS(NS.a, 'a:pPr');
+    paragraph.insertBefore(props, paragraph.firstChild);
+  }
+  children(props, NS.a, 'spcAft').forEach((node) => props.removeChild(node));
+  const spacing = doc.createElementNS(NS.a, 'a:spcAft');
+  const points = doc.createElementNS(NS.a, 'a:spcPts');
+  points.setAttribute('val', String(Math.round(Number(value || 0) * 75)));
+  spacing.appendChild(points);
+  const next = Array.from(props.childNodes)
+    .find((node) => node.nodeType === 1 && !['lnSpc', 'spcBef'].includes(node.localName));
+  props.insertBefore(spacing, next || null);
+};
+
 const setRunStyle = (run, value) => {
-  if (value.u === undefined && value.color === undefined && !value.font) return;
+  if (value.u === undefined && value.color === undefined && !value.font && value.b === undefined) return;
   let props = child(run, NS.a, 'rPr');
   if (!props) {
     props = run.ownerDocument.createElementNS(NS.a, 'a:rPr');
@@ -537,6 +563,8 @@ const setRunStyle = (run, value) => {
     props.setAttribute('dirty', '0');
     run.insertBefore(props, run.firstChild);
   }
+  // жирный из контента — как в вебе (applyRun): заголовки маршрутов ж/д
+  if (value.b !== undefined) props.setAttribute('b', value.b ? '1' : '0');
   if (value.u !== undefined) {
     props.setAttribute('u', value.u ? 'sng' : 'none');
     if (!value.u) {
@@ -630,6 +658,7 @@ const setParagraphs = (txBody, paragraphs, onHyperlink) => {
     if (texts === null || texts === undefined) return;
     if (texts && !Array.isArray(texts) && texts.runs) {
       setBullet(paragraph, texts.bullet, texts.marginLeft);
+      if (texts.spaceAfter !== undefined) setSpaceAfter(paragraph, texts.spaceAfter);
       texts = texts.runs;
     }
 
@@ -1727,6 +1756,10 @@ const fitLegend = (doc, data, box) => {
       if (plan.fontSize < sizePx - 0.01) {
         nodes.forEach((node) => node.setAttribute('sz', String(Math.round(plan.fontSize * PX_PER_FONT_UNIT))));
       }
+      // рамка — под ровно столько колонок, сколько в вебе (slidePieGridBox)
+      const grid = slidePieGridBox(names, manualValue(manual, 'w') * box[2], plan.fontSize, plan.columns);
+      const widthNode = child(manual, NS.c, 'w');
+      if (widthNode) widthNode.setAttribute('val', (grid.width / box[2]).toFixed(6));
     }
     return;
   }
@@ -2763,7 +2796,10 @@ const walk = (nodes, prefix, seen, content, onChart, onImage, onHyperlink,
         if (column) {
           alignColumnTotal(
             node, column.chart, column.index, content,
-            groupShift, content.boxes?.[column.chart]
+            groupShift, content.boxes?.[column.chart],
+            // слайд: рамку итога уже поставила раскладка (slideContent.js
+            // columnTotals), здесь — только текст
+            Boolean(layoutOverride && content.boxes?.[id])
           );
         }
       }
@@ -2980,7 +3016,7 @@ const pushBelow = (node, anchorId, content, limitId) => {
 // groupShift — перевод координат группы (подпись блока слайда живёт в
 // группе блока); chartBox — рамка графика из данных, если блок переставлен.
 const alignColumnTotal = (node, chartId, index, content,
-  groupShift = { x: 0, y: 0, sx: 1, sy: 1 }, chartBox = null) => {
+  groupShift = { x: 0, y: 0, sx: 1, sy: 1 }, chartBox = null, placed = false) => {
   const box = chartBox || elementBox(chartId);
   const chartData = content.charts?.[chartId];
   if (!box || !chartData) return;
@@ -3014,13 +3050,15 @@ const alignColumnTotal = (node, chartId, index, content,
   const ext = xfrm && child(xfrm, NS.a, 'ext');
   if (!off || !ext) return;
 
-  const [left, top, width, height] = position;
-  const x = left * EMU_PER_PX;
-  const y = top * EMU_PER_PX;
-  off.setAttribute('x', String(Math.round((x - groupShift.x) / groupShift.sx)));
-  off.setAttribute('y', String(Math.round((y - groupShift.y) / groupShift.sy)));
-  ext.setAttribute('cx', String(Math.round(width * EMU_PER_PX / groupShift.sx)));
-  ext.setAttribute('cy', String(Math.round(height * EMU_PER_PX / groupShift.sy)));
+  if (!placed) {
+    const [left, top, width, height] = position;
+    const x = left * EMU_PER_PX;
+    const y = top * EMU_PER_PX;
+    off.setAttribute('x', String(Math.round((x - groupShift.x) / groupShift.sx)));
+    off.setAttribute('y', String(Math.round((y - groupShift.y) / groupShift.sy)));
+    ext.setAttribute('cx', String(Math.round(width * EMU_PER_PX / groupShift.sx)));
+    ext.setAttribute('cy', String(Math.round(height * EMU_PER_PX / groupShift.sy)));
+  }
 
   // текст в шаблоне прижат влево, и подпись вставала не по центру столбца
   const txBody = child(node, NS.p, 'txBody');

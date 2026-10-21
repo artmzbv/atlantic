@@ -10,14 +10,17 @@ import sheetLayout from '../data/sheet/layout.json';
 import slideLayout from '../data/slide/layout.json';
 import reference from '../data/slide/directions.json';
 import { applyContent } from './content';
-import { TRADE_TOTALS } from './constants/constants';
+import { COLUMN_TOTALS, COLUMN_TOTAL_GAP, TRADE_TOTALS } from './constants/constants';
 import {
   fitScale, legendPlan, measure, paragraphsHeight, scaleParagraphs,
 } from './slideFit';
 import {
   directionLabel, itemLabel, slideLanguage, slideText,
 } from './slideLang';
-import { GENERATION_HIDDEN_PERCENT, slidePieNeedsGrid, textWidth } from './sheetChart';
+import {
+  GENERATION_HIDDEN_PERCENT, columnTotalPositions, columnTotalText, layoutTreemap, slidePieNeedsGrid,
+  textWidth, webPlot,
+} from './sheetChart';
 
 const nameOf = (id) => id.slice(id.indexOf('-') + 1);
 
@@ -63,8 +66,21 @@ const MANUAL = {
   // год запасной плитки энергетики: в шаблоне дашборда имя poll_fuels_hh_year
   // носит подпись плитки, а год — её тёзка #2
   poll_fuels_hh_year: 'p1-poll_fuels_hh_year#2',
+  // год цифровых платежей — под их значением тёзка #2; имя без номера носит
+  // место года запасной плитки metrics_23 (его заполняет digitTiles). Без
+  // этого год платежей брала запасная, а под платежами оставался «2024 г.»
+  // шаблона: у Судана платежи 2014 г. не считались устаревшими
+  'made_rec_paym_year#2': 'p2-made_rec_paym_year',
+  made_rec_paym_year: null,
   food_comment_brief: 'p2-food_comment_brief',
   water_comment_brief: 'p2-water_comment_brief',
+  // «Выходы к портам» (sheet_ports): грузовики у строк коридоров —
+  // безымянные, вторая подпись — тёзка первой; на дашборде строка без
+  // данных снимается вместе с ними (build_ports_alt в import_gdp.py)
+  'Рисунок 92': 'p2-Рисунок 92',
+  'Рисунок 134': 'p2-Рисунок 134',
+  'Рисунок 140': 'p2-Рисунок 140',
+  'ports_alt_caption#2': 'p2-ports_alt_caption#2',
 };
 
 const GENERIC = /^(TextBox|Rectangle|Прямоугольник|Скругленный прямоугольник|Группа|Group|Диаграмма|Chart|Таблица|Рисунок|Picture|Овал|Freeform|Полилиния|Прямая соединительная линия|Заголовок)\s*\d/;
@@ -121,11 +137,23 @@ const RENAMED = [
 // (у Буркина-Фасо длинный заголовок ужимался мельче соседних подписей) —
 // длинный переносится на вторую строку.
 const FIXED_SIZE = new Set(['generation_title']);
+// Заголовки блоков слайда: снятые на дашборде тёзки их не снимают.
+const SLIDE_TITLES = new Set(['energy_title']);
+
+// Охват образованием — всегда в кегле шаблона, 10 pt (решение автора,
+// 2026-10-21): трёхзначное значение («162 %» у Сьерра-Леоне) не ужимается
+// до 9 pt, а растёт влево — правая граница рамки шаблона на месте, год и
+// среднее по Африке справа не сдвигаются (growLeft).
+const LEFT_GROW = new Set([
+  'school_enrollment_primary', 'school_enrollment_secondary', 'school_enrollment_tertiary',
+]);
 
 // Фигуры, чей текст у страны — цельный комментарий (а не число под
 // подписью шаблона): абзацы образца сверх текста страны снимаются.
 const WHOLE_TEXT = new Set([
   'food_comment', 'water_comment', 'food_comment_brief', 'water_comment_brief',
+  // текст о межостровном сообщении: в образце Кабо-Верде три абзаца
+  'isl_text',
 ]);
 
 // Примечание туризма на слайде — как в шаблоне: заголовок «Примечание:»
@@ -205,6 +233,7 @@ export const slideSize = () => ({ w: slideLanguage().slideLayout.w, h: slideLang
 // блок не ставится в ряд, а не стоит пустой рамкой под рубрикой. Состав
 // блоков (какие фигуры переносятся) — SLIDE_ITEMS в slideRows.js.
 const BLOCKS = [
+  { id: 'str_econ', key: 'gdp_structure_treemap' },
   { id: 'roads', key: 'roads_chart' },
   { id: 'rails', key: 'rail_km' },
   { id: 'food', key: 'food_chart' },
@@ -226,8 +255,9 @@ const BLOCKS = [
   { id: 'food_alt_gnq', key: 'rem_chart_alt_equatorial_guinea' },
   { id: 'gdp', key: 'gdp_chart' },
   { id: 'health', key: 'h_spend_sh_gdp' },
-  // у стран без моря портов нет
+  // у стран без моря портов нет — у них «Выходы к портам», у прочих нет их
   { id: 'ports', key: 'port_1_card' },
+  { id: 'ports_alt', key: 'landlocked_ports_general' },
   { id: 'import', key: 'import_chart' },
   { id: 'investors', key: 'investors_chart' },
 ]
@@ -496,7 +526,219 @@ export const missingBlocks = (country, agro) => {
   BLOCKS.forEach((block) => {
     if (!hasData(country, block.key, crops)) missing.add(block.id);
   });
+  if (!topComAltOf(country)) missing.add('top_com_alt');
+  if (!railsAltOf(country)) missing.add('rails_alt');
+  if (!islandsOf(country)) missing.add('islands');
   return missing;
+};
+
+// Островные страны (areIslands в data.xlsx): у них на дашборде вместо
+// «Железных дорог» группа rails_alt_islands, на слайде — блок шаблона
+// «Межостровная связанность» (slide:islands). Признак — подпись числа
+// островов, которую import_gdp.py пишет только островным.
+const islandsOf = (country) => {
+  const id = 'p2-islands_text_1';
+  return Boolean(country && !(country.hidden || []).includes(id)
+    && plainText(((country.text || {})[id]) ?? ''));
+};
+
+// Железные дороги стран без своих данных о ж/д (блок rails_alt шаблона
+// слайда): текст альтернативы дашборда (rails_alt_mali и др., группы из
+// BLOCK_ALTERNATIVES в import_gdp.py) — в две колонки шаблона, поровну по
+// высоте, абзацами целиком (решение автора, 2026-10-21).
+const RAILS_ALTS = {
+  SSD: 'south_sudan', BDI: 'burundi', RWA: 'rwanda', NER: 'niger', MLI: 'mali', GMB: 'gambia',
+  CAF: 'car', TCD: 'chad', LBY: 'lybia', SOM: 'somalia', GNB: 'guinea_bissau', GNQ: 'eq_guinea',
+};
+const railsAltOf = (country) => {
+  const suffix = country && RAILS_ALTS[country.code];
+  if (!suffix) return null;
+  const id = `p2-rails_alt_${suffix}_text`;
+  if ((country.hidden || []).includes(id) || !plainText(((country.text || {})[id]) ?? '')) return null;
+  return { id };
+};
+const railsAlt = (country, out) => {
+  const rule = railsAltOf(country);
+  const members = slideSheet().elements.filter((element) => (element.groupPath || [])[0] === 'rails_alt');
+  if (!rule || !members.length) return;
+  const byName = (name) => members.find((element) => nameOf(element.id) === name);
+  const first = byName('rails_alt_mali_text');
+  const second = byName('rails_alt_text');
+  if (!first || !second) return;
+  // Оформление абзацев — как на дашборде: заголовки маршрутов (у Чада
+  // «ж/д Камерун-Чад») жирным без маркера, варианты трасс — без маркера
+  // со сдвигом второго уровня; маркер, отступ, кегль и цвет — шаблона
+  // слайда. Ссылки на слайде — обычным текстом.
+  const sample = first.text.paragraphs[0];
+  const color = (sample.runs[0] || {}).color || '#000000';
+  const own = (sheetLayout.sheets.flatMap((sheet) => sheet.elements)
+    .find((element) => element.id === rule.id) || {}).text || { paragraphs: [] };
+  const bulletMargin = (own.paragraphs.find((paragraph) => paragraph.bullet) || {}).marginLeft || 18;
+  const textOf = (run) => (run && typeof run === 'object' ? run.t ?? '' : String(run ?? ''));
+  const paragraphs = (country.text[rule.id] || []).map((paragraph, index) => {
+    if (!plainText(paragraph)) return null;
+    const style = own.paragraphs[index] || { bullet: sample.bullet, marginLeft: bulletMargin, runs: [] };
+    const runs = Array.isArray(paragraph) ? paragraph : (paragraph.runs || [paragraph]);
+    // заголовок — абзац без маркера и сдвига, весь жирный; вариант трассы —
+    // без маркера со сдвигом; остальное — пункт с маркером шаблона (у Ливии,
+    // Экв. Гвинеи, Сомали и Гвинеи-Бисау на дашборде абзацы без маркеров)
+    const bold = (style.runs || []).filter((run) => String(run.t || '').trim());
+    const sub = !style.bullet && (style.marginLeft || 0) > 0;
+    const heading = !style.bullet && !sub && bold.length > 0 && bold.every((run) => run.b);
+    const kind = heading ? 'heading' : (sub ? 'sub' : 'item');
+    const margin = { heading: 0, sub: sample.marginLeft * style.marginLeft / bulletMargin, item: sample.marginLeft }[kind];
+    return {
+      kind,
+      runs: runs.map((run, runIndex) => ({
+        t: textOf(run), b: Boolean((style.runs[runIndex] || {}).b), u: false, color,
+      })),
+      bullet: kind === 'item' ? sample.bullet : null,
+      marginLeft: Number(margin.toFixed(2)),
+    };
+  }).filter(Boolean);
+  if (!paragraphs.length) return;
+
+  // Две колонки поровну по высоте. Колонка не начинается с варианта трассы
+  // и не кончается заголовком. Отбивка между пунктами — шаблонная (8 px);
+  // не влезает текст — отбивка меньше, потом кегль (общий для колонок).
+  // Место — до низа серой подложки: и образец Мали в шаблоне с отбивками
+  // выходит за рамку текста, но не за подложку.
+  const [left = 0, top = 0, right = 0, bottom = 0] = first.text.pad || [];
+  const panel = members.find((element) => !plainText((element.text || { paragraphs: [] })
+    .paragraphs.map((paragraph) => paragraph.runs || []))
+    && element.box[1] + element.box[3] > first.box[1] + first.box[3]);
+  const frame = panel
+    ? [first.box[0], first.box[1], first.box[2], panel.box[1] + panel.box[3] - first.box[1]]
+    : first.box;
+  const room = frame[3] - top - bottom;
+  const heights = paragraphs.map((paragraph) => paragraphsHeight(
+    applyContent(first, { text: { [first.id]: [paragraph] } }).text.paragraphs.slice(0, 1),
+    first.box[2] - left - right - paragraph.marginLeft
+  ));
+  const gapAfter = (index, spacing) => (paragraphs[index].kind === 'heading'
+    || (paragraphs[index + 1] || {}).kind === 'sub' ? 0 : spacing);
+  const columnHeight = (from, to, spacing) => heights.slice(from, to)
+    .reduce((sum, value, offset) => sum + value + (from + offset < to - 1 ? gapAfter(from + offset, spacing) : 0), 0);
+  const splitAt = (spacing) => {
+    let best = { split: paragraphs.length, height: columnHeight(0, paragraphs.length, spacing) };
+    for (let split = 1; split < paragraphs.length; split += 1) {
+      if (paragraphs[split].kind === 'sub' || paragraphs[split - 1].kind === 'heading') continue;
+      const height = Math.max(columnHeight(0, split, spacing), columnHeight(split, paragraphs.length, spacing));
+      if (height < best.height) best = { split, height };
+    }
+    return best;
+  };
+  const base = sample.spaceAfter || 0;
+  const spacing = [base, base / 2, 0].find((value) => splitAt(value).height <= room + 0.5) ?? 0;
+  const { split } = splitAt(spacing);
+  const columns = [[first, paragraphs.slice(0, split)], [second, paragraphs.slice(split)]];
+  const listed = (list) => list.map(({ kind, ...paragraph }, index) => ({
+    ...paragraph,
+    spaceAfter: index < list.length - 1 ? gapAfter(paragraphs.indexOf(list[index]), spacing) : 0,
+  }));
+  const scale = Math.min(...columns.map(([element, list]) => (list.length
+    ? fitScale(applyContent(element, { text: { [element.id]: listed(list) } }).text.paragraphs
+      .slice(0, list.length),
+      [element.box[0], element.box[1], element.box[2], frame[3]], element.text.pad)
+    : 1)));
+  const ids = new Set(members.map((element) => element.id));
+  out.hidden = out.hidden.filter((id) => !ids.has(id));
+  columns.forEach(([element, list]) => {
+    if (!list.length) {
+      out.hidden.push(element.id);
+      return;
+    }
+    const size = (element.text.paragraphs[0].runs[0] || {}).sz || 12;
+    const fitted = listed(list).map((paragraph) => (scale < 1
+      ? { ...paragraph, runs: paragraph.runs.map((run) => ({ ...run, sz: Number((size * scale).toFixed(2)) })) }
+      : paragraph));
+    // абзацы образца сверх текста страны снимаются
+    const extra = Math.max(0, element.text.paragraphs.length - fitted.length);
+    out.text[element.id] = [...fitted, ...Array(extra).fill(false)];
+  });
+};
+
+// Добывающий сектор стран с одним видом добычи (блок top_com_alt шаблона
+// слайда): текст и источник — из альтернативы дашборда, доля и место —
+// первого вида добычи, подпись доли — с видом добычи на языке слайда
+// (решение автора, 2026-10-21). Вид добычи сверяется с данными: сменится
+// в data.xlsx — подпись останется общей, как на дашборде.
+const TOP_COM_ALTS = {
+  TCD: { suffix: 'chad', kind: 'oil' },
+  SSD: { suffix: 'south_sudan', kind: 'oil' },
+  LSO: { suffix: 'lesotho', kind: 'diamonds' },
+  SWZ: { suffix: 'eswatini', kind: 'coal' },
+};
+const TOP_COM_KINDS = {
+  oil: {
+    names: ['Нефть', 'Oil', 'Pétrole'],
+    ru: 'доля мировой добычи нефти', en: 'share of world oil production', fr: 'part mondiale du pétrole',
+  },
+  diamonds: {
+    names: ['Ювелирные алмазы', 'Gem diamonds', 'Diamants de joaillerie'],
+    ru: 'доля мировой добычи ювелирных алмазов',
+    en: 'share of world gem diamond production',
+    fr: 'part mondiale des diamants de joaillerie',
+  },
+  coal: {
+    names: ['Уголь (энерг.)', 'Thermal coal', 'Charbon vapeur'],
+    ru: 'доля мировой добычи энерг. угля',
+    en: 'share of world thermal coal production',
+    fr: 'part mondiale du charbon vapeur',
+  },
+};
+const topComAltOf = (country) => {
+  const rule = country && TOP_COM_ALTS[country.code];
+  if (!rule) return null;
+  const id = `p1-top_com_alt_${rule.suffix}_text`;
+  if ((country.hidden || []).includes(id) || !plainText(((country.text || {})[id]) ?? '')) return null;
+  return { ...rule, id };
+};
+const topComAlt = (country, out) => {
+  const rule = topComAltOf(country);
+  const members = slideSheet().elements.filter((element) => (element.groupPath || [])[0] === 'top_com_alt');
+  if (!rule || !members.length) return;
+  const byName = (name) => members.find((element) => nameOf(element.id) === name);
+  const text = country.text || {};
+  const lang = slideLanguage().lang;
+  const set = (element, value) => {
+    if (!element || value === undefined || value === null) return;
+    out.text[element.id] = value;
+  };
+  set(byName('top_com_alt_text'), text[rule.id]);
+  const sourceKey = Object.keys(text).find((key) => /^p1-top_com_alt_source(#\d+)?$/.test(key));
+  const source = members.find((element) => baseOf(nameOf(element.id)) === 'top_com_source');
+  if (sourceKey) set(source, text[sourceKey]);
+  const rank = members.find((element) => baseOf(nameOf(element.id)) === 'top_com_1_rank');
+  if (text['p1-top_com_1_rank'] && plainText(text['p1-top_com_1_rank'])) set(rank, text['p1-top_com_1_rank']);
+  const chart = (country.charts || {})['p1-top_com_chart'] || {};
+  const share = (((chart.series || [])[0] || {}).values || [])[0];
+  if (typeof share === 'number') {
+    const pct = share * 100;
+    const digits = pct > 0 && pct < 0.05 ? '<0,1' : pct.toFixed(1).replace('.', ',');
+    set(byName('top_com_1_share'), [[`${lang === 'en' ? digits.replace(',', '.') : digits}%`]]);
+  }
+  const kind = TOP_COM_KINDS[rule.kind];
+  const year = (plainText(text['p1-top_com_info'] ?? '').match(/(19|20)\d{2}/) || [])[0];
+  if (kind && year && (chart.categories || []).some((name) => kind.names.includes(name))) {
+    set(byName('top_com_info_com_1'), [[`${kind[lang] || kind.ru}, ${year}${lang === 'ru' ? '\u00a0г.' : ''}`]]);
+  }
+  // доля и подпись к ней — до колонки текста справа (подпись в три строки
+  // над местом в мире, «<0,1%» у Эсватини — одной строкой)
+  const column = byName('top_com_alt_text');
+  if (column) {
+    ['top_com_1_share', 'top_com_info_com_1'].map(byName).filter(Boolean).forEach((element) => {
+      const [x, y, w, h] = out.boxes[element.id] || element.box;
+      const room = column.box[0] - 4 - x;
+      if (room > w) out.boxes[element.id] = [x, y, room, h];
+    });
+    const shareElement = byName('top_com_1_share');
+    if (shareElement) out.noWrap.push(shareElement.id);
+  }
+  // фигуры блока не снимаются вслед за спрятанными тёзками дашборда
+  // (у этих стран обычный «Добывающий сектор» на дашборде скрыт)
+  const ids = new Set(members.map((element) => element.id));
+  out.hidden = out.hidden.filter((id) => !ids.has(id));
 };
 
 // Подгонка текста по тому, что реально нарисуется: прогоны страны,
@@ -866,8 +1108,10 @@ const VALUE_MAX_CHARS = 10;
 // крупнее — уже заголовки (название страны), их соседи — чужие блоки
 const VALUE_MAX_SIZE = 24;
 const VALUE_REACH = 120;   // дальше соседа справа не ищем, px
+// курсив Arial шире прямого (у источника «…, расчеты ТРИМ» на 5 px — рамка
+// по прямому начертанию переносила последнее слово)
 const runsWidth = (runs, size) => runs.reduce((sum, run) => sum + measure(String(run.t || ''),
-  `${run.b ? 'bold ' : ''}${run.sz || size}px ${run.font || 'Arial'}`), 0);
+  `${run.i ? 'italic ' : ''}${run.b ? 'bold ' : ''}${run.sz || size}px ${run.font || 'Arial'}`), 0);
 
 // Блок фигуры для pushValues: значение двигает только фигуры своего блока.
 // На слайде — ряд средней колонки, за краем — внешняя группа образца:
@@ -913,6 +1157,7 @@ const pushValues = (out) => {
   // 1. Прирост ширины значений; рамка — по тексту, без переноса.
   const grow = new Map();
   elements.forEach((element) => {
+    if (LEFT_GROW.has(baseOf(nameOf(element.id)))) return;
     const value = out.text[element.id];
     if (value === undefined || !element.text || element.text.paragraphs.length !== 1) return;
     const sample = element.text.paragraphs[0].runs || [];
@@ -952,6 +1197,19 @@ const pushValues = (out) => {
     return true;
   };
   const sorted = [...elements].sort((a, b) => a.box[0] - b.box[0]);
+  // конец текста фигуры и начало текста соседа: подпись среднего («среднее
+  // по Африке…») стоит рамкой внахлёст на рамке «47», но её текст — после
+  // текста числа; сдвинутое число толкает и её (у ЦАР и Лесото «47»
+  // слипалось с подписью)
+  const textEdges = (element) => {
+    const value = out.text[element.id];
+    const runs = value !== undefined && element.text
+      ? ((applyContent(element, { text: { [element.id]: value } }).text.paragraphs[0] || {}).runs || [])
+      : (((element.text || {}).paragraphs || [])[0] || {}).runs || [];
+    const size = Math.max(0, ...runs.map((run) => run.sz || 0)) || 12;
+    const [left = 0] = (element.text && element.text.pad) || [];
+    return { start: element.box[0] + left, end: element.box[0] + left + runsWidth(runs, size) };
+  };
   // строка: фигура толкает соседей справа
   const rowPass = () => {
     let moved = false;
@@ -963,7 +1221,9 @@ const pushValues = (out) => {
         if (other.id === element.id || !sameBlock(element, other)) return;
         const [ox, oy, , oh] = other.box;
         const middle = oy + oh / 2;
-        if (middle < y || middle > y + h || ox <= x + w / 2
+        const before = ox <= x + w / 2
+          && !(element.text && other.text && textEdges(other).start > textEdges(element).end);
+        if (middle < y || middle > y + h || before
           || ox > x + w + Math.min(2 * w, VALUE_REACH)) return;
         if (raise(other.id, push)) moved = true;
       });
@@ -1071,6 +1331,7 @@ const DIGIT_ALT = {
   group: 'metrics_23', value: 'social_users', rank: 'social_users_rank', year: 'social_users_year',
 };
 const DIGIT_OLDEST = 2020;
+const DIGIT_PAYMENTS = 'made_rec_paym';
 // значения третьей колонки: в замене устаревших не участвуют, но задают
 // границу колонок
 const DIGIT_EDGE_TILES = ['datacenters', 'mode_IPS_ru', 'status_id'];
@@ -1083,10 +1344,12 @@ const GROUP_ALTS = [
 ];
 const groupAlts = (out) => {
   const { elements } = slideSheet();
-  const outer = (element) => (element.groupPath || [])[0];
+  // группа плитки — на любом уровне: в шаблоне metrics_cod лежит внутри
+  // группы digit, и правило «0 ЦОДов → госуслуги» молча не срабатывало
+  const inGroup = (element, group) => (element.groupPath || []).includes(group);
   GROUP_ALTS.forEach((rule) => {
-    const tile = elements.filter((element) => outer(element) === rule.tile);
-    const alt = elements.filter((element) => outer(element) === rule.alt);
+    const tile = elements.filter((element) => inGroup(element, rule.tile));
+    const alt = elements.filter((element) => inGroup(element, rule.alt));
     if (!alt.length) return;
     const value = tile.find((element) => nameOf(element.id) === rule.value);
     const text = value ? textOfValue(out.text[value.id] !== undefined ? out.text[value.id] : value.text)
@@ -1159,15 +1422,23 @@ const digitTiles = (out) => {
     const found = slot && textOf(slot).replace(/\s/g, '').match(/(19|20)\d{2}/);
     return found ? Number(found[0]) : null;
   };
+  // Платежей у страны нет (у Сейшел «—», значение снято): запасная встаёт
+  // и на их место — раньше устаревших; запасной нет — плитка снимается
+  // целиком, без подписи и года (решение автора, 2026-10-21)
+  const payments = elements.find((element) => inDigitRegion(element)
+    && nameOf(element.id) === DIGIT_PAYMENTS);
+  const noPayments = payments && (hidden.has(payments.id)
+    || !textOf(payments).replace(/[\s—–-]/g, ''));
   // устаревших бывает две (у Судана интернет 2017 г. и платежи 2014 г.):
   // запасная встаёт на место самой старой, при равных — первой по порядку
-  const stale = values
+  const stale = noPayments ? payments : values
     .map((value) => ({ value, year: yearOf(value) }))
     .filter(({ year }) => year !== null && year < DIGIT_OLDEST)
     .sort((a, b) => a.year - b.year)[0]?.value;
   const altValue = alt.find((element) => nameOf(element.id) === DIGIT_ALT.value);
   if (!stale || !altValue || hidden.has(altValue.id) || !textOf(altValue).trim()) {
     alt.forEach((element) => out.hidden.push(element.id));
+    if (noPayments) tileOf(payments).forEach((element) => out.hidden.push(element.id));
     return;
   }
 
@@ -1468,6 +1739,317 @@ const fitLineLegends = (out) => {
   });
 };
 
+// Источник блока — одной строкой (решение автора, 2026-10-21): у Джибути
+// и Экв. Гвинеи источник образования («…, нац. источники, расчеты ТРИМ»)
+// длиннее рамки шаблона и переносился. Рамка растёт вправо по тексту, если
+// так он влезает в строку: не дальше плашки блока (поле справа — как
+// слева), без плашки — не дальше правого края блока.
+const oneLineSources = (out) => {
+  const hidden = new Set(out.hidden);
+  const { elements } = slideSheet();
+  const groupOf = (element) => element.outerGroup || (element.groupPath || [])[0];
+  elements.forEach((element) => {
+    if (element.kind !== 'text' || !element.text || hidden.has(element.id)
+      || !/_source$/.test(nameOf(element.id).split('#')[0])
+      || element.text.paragraphs.length !== 1 || out.text[element.id] === undefined) return;
+    const merged = applyContent(element, out).text;
+    if (!merged || merged.paragraphs.length !== 1) return;
+    const runs = merged.paragraphs[0].runs || [];
+    const size = Math.max(0, ...(element.text.paragraphs[0].runs || []).map((run) => run.sz || 0)) || 8;
+    const [left = 0, , right = 0] = element.text.pad || [];
+    const box = out.boxes[element.id] || element.box;
+    const need = left + runsWidth(runs, size) + right + 1;
+    if (need <= box[2] + 0.5) return;
+    const group = groupOf(element);
+    if (!group) return;
+    const members = elements.filter((other) => other !== element && groupOf(other) === group);
+    const panel = members
+      .filter((other) => other.kind === 'shape' && other.fill
+        && other.box[0] <= box[0] && other.box[0] + other.box[2] > box[0] + box[2])
+      .reduce((best, other) => (!best || other.box[2] * other.box[3] > best.box[2] * best.box[3] ? other : best), null);
+    const limit = panel
+      ? panel.box[0] + panel.box[2] - (box[0] - panel.box[0])
+      : Math.max(box[0] + box[2], ...members.map((other) => other.box[0] + other.box[2]));
+    // не влезет в строку и так (длинный источник ж/д в две строки) — как был
+    if (need > limit - box[0]) return;
+    out.boxes[element.id] = [box[0], box[1], need, box[3]];
+  });
+};
+
+// «Образование» без показателей, по которым у страны прочерки (решение
+// автора, 2026-10-21 — исключения для стран): у Сомали нет высшего и
+// госрасходов, у Эритреи — госрасходов. Снятая колонка расходов (с
+// вертикальной линией) освобождает ширину: места фигур строк раздвигаются
+// от левого края подписей до правого края плашки, линии между строками —
+// во всю эту ширину. У Сомали две оставшиеся строки ещё и разносятся по
+// высоте блока до источника.
+const EDU_COMPACT = {
+  SOM: { drop: ['tertiary', 'gov'], spreadY: true },
+  ERI: { drop: ['gov'] },
+};
+const EDU_DROP = {
+  tertiary: ['TextBox 97', 'school_enrollment_tertiary', 'school_enrollment_tertiary_year',
+    'tertiary_sub_saharan_africa', 'tertiary_sub_saharan_africa_caption', 'Прямая соединительная линия 197'],
+  gov: ['TextBox 138', 'gov_exp_on_edu_%_gdp', 'gov_exp_on_edu_%_gdp_year', 'gov_sub_saharan_africa',
+    'gov_sub_saharan_africa_caption', 'Прямая соединительная линия 4'],
+};
+const EDU_ROWS = [
+  ['TextBox 132#2', 'school_enrollment_primary', 'school_enrollment_primary_year',
+    'primary_sub_saharan_africa', 'TextBox 63'],
+  ['TextBox 132', 'school_enrollment_secondary', 'school_enrollment_secondary_year',
+    'secondary_sub_saharan_africa', 'TextBox 69'],
+  ['TextBox 97', 'school_enrollment_tertiary', 'school_enrollment_tertiary_year',
+    'tertiary_sub_saharan_africa', 'tertiary_sub_saharan_africa_caption'],
+];
+// линии под строками: после начального и после среднего
+const EDU_DIVIDERS = ['Прямая соединительная линия 125', 'Прямая соединительная линия 197'];
+const eduCompact = (country, out) => {
+  const rule = EDU_COMPACT[country.code];
+  const title = slideElement('edu_title');
+  if (!rule || !title) return;
+  const block = slideSheet().elements.filter((element) => element.outerGroup
+    && element.outerGroup === title.outerGroup);
+  const byName = (name) => block.find((element) => nameOf(element.id) === name);
+  const boxOf = (element) => out.boxes[element.id] || element.box;
+  const dropped = new Set(rule.drop.flatMap((key) => EDU_DROP[key]));
+  dropped.forEach((name) => {
+    const element = byName(name);
+    if (element) out.hidden.push(element.id);
+  });
+  const rows = EDU_ROWS.filter((names) => !dropped.has(names[1]))
+    .map((names) => names.map(byName).filter(Boolean));
+  const dividers = EDU_DIVIDERS.slice(0, rows.length - 1).map(byName);
+  const header = byName('TextBox 3587');
+  const source = byName('edu_source');
+  const panel = block.find((element) => element.kind === 'shape' && element.box[2] > 200);
+  if (rows.some((row) => !row.length) || !header || !source || !panel) return;
+  const left = Math.min(...rows.flat().map((element) => boxOf(element)[0]));
+  const right = Math.max(...rows.flat().map((element) => boxOf(element)[0] + boxOf(element)[2]));
+  const newRight = panel.box[0] + panel.box[2] - 6;
+  const k = (newRight - left) / (right - left);
+  const spans = rows.map((row) => {
+    const top = Math.min(...row.map((element) => boxOf(element)[1]));
+    const bottom = Math.max(...row.map((element) => boxOf(element)[1] + boxOf(element)[3]));
+    return { top, bottom, height: bottom - top };
+  });
+  // по высоте: промежутки поровну — заголовок, строки, источник
+  let tops = spans.map((span) => span.top);
+  if (rule.spreadY) {
+    const from = header.box[1] + header.box[3];
+    const free = source.box[1] - from - spans.reduce((sum, span) => sum + span.height, 0);
+    const gap = Math.max(0, free / (rows.length + 1));
+    tops = [];
+    spans.reduce((y, span) => {
+      tops.push(y + gap);
+      return y + gap + span.height;
+    }, from);
+  }
+  // подпись среднего по Африке (последняя в строке) — в две строки, как в
+  // шаблоне («среднее по Африке / южнее Сахары»), у всех строк одной ширины
+  // — по самой широкой: у французской второй строки было три строки
+  const captionWidth = Math.max(...rows.map((row) => boxOf(row[row.length - 1])[2]));
+  rows.forEach((row, index) => {
+    const dy = tops[index] - spans[index].top;
+    row.forEach((element, at) => {
+      const [x, y, w, h] = boxOf(element);
+      out.boxes[element.id] = [left + (x - left) * k, y + dy, at === row.length - 1 ? captionWidth : w, h];
+    });
+  });
+  dividers.forEach((divider, index) => {
+    if (!divider) return;
+    const [, dy0, , h] = boxOf(divider);
+    const y = rule.spreadY ? (tops[index] + spans[index].height + tops[index + 1]) / 2 : dy0;
+    out.boxes[divider.id] = [left + 7, y, newRight - left - 7, h];
+  });
+};
+
+const growLeft = (out) => {
+  const hidden = new Set(out.hidden);
+  const { elements } = slideSheet();
+  const values = elements.filter((element) => LEFT_GROW.has(baseOf(nameOf(element.id))) && element.text);
+  values.forEach((element) => {
+    if (hidden.has(element.id) || out.text[element.id] === undefined) return;
+    const merged = applyContent(element, out).text;
+    if (!merged || merged.paragraphs.length !== 1) return;
+    const runs = merged.paragraphs[0].runs || [];
+    const size = Math.max(0, ...(element.text.paragraphs[0].runs || []).map((run) => run.sz || 0)) || 13.33;
+    const [left = 0, , right = 0] = element.text.pad || [];
+    const [x, y, w, h] = out.boxes[element.id] || element.box;
+    const width = runsWidth(runs, size);
+    // конец числа — перед подписью года (в шаблоне «133%» кончается в 1 px
+    // от «2024 г.»), без года — у правой границы рамки шаблона
+    const year = elements.find((other) => other.id === `${element.id}_year`);
+    const end = year && year.text
+      ? (out.boxes[year.id] || year.box)[0] + ((year.text.pad || [])[0] || 0) - 1
+      : x + w - right - 1;
+    // левый край значений колонки: короткое значение стоит вровень с
+    // соседями (в шаблоне рамка охвата начальным уже раздвинута под «133%»)
+    const aligned = Math.max(element.box[0], ...values
+      .filter((other) => other !== element && Math.abs(other.box[0] - element.box[0]) < 12)
+      .map((other) => other.box[0]));
+    const begin = Math.min(aligned, end - width - left);
+    const need = left + width + right + 1;
+    if (Math.abs(begin - x) < 0.05 && need <= w) return;
+    out.boxes[element.id] = [begin, y, Math.max(need, end - begin + right + 1), h];
+    out.noWrap.push(element.id);
+  });
+};
+
+// «Выходы к портам»: рамка главного коридора в шаблоне заходит под
+// грузовик колонки альтернатив, и длинный коридор (у Бурунди по-английски
+// «Burundi → Tanzania (Dar es Salaam)») лежал под ним. Пока альтернативы
+// есть, рамка — до грузовика, коридор переносится на вторую строку.
+const corridorWidth = (out, mapOff) => {
+  const hidden = new Set(out.hidden);
+  // без карты рамки блока — не шире колонки от его левого края: рамки
+  // альтернативных коридоров в шаблоне шире, и весь блок ужимался до 0,9
+  // (текст 4,4 pt вместо 5)
+  const group = slideSheet().elements.filter((element) => (element.groupPath || [])[0] === 'sheet_ports');
+  if (mapOff && group.length) {
+    const left = Math.min(...group.map((element) => element.box[0]));
+    group.filter((element) => element.kind === 'text').forEach((element) => {
+      const [x, y, w, h] = out.boxes[element.id] || element.box;
+      const room = left + EVEN_COLUMN_WIDTH - x;
+      if (room > 10 && room < w) out.boxes[element.id] = [x, y, room, h];
+    });
+  }
+  const general = slideSheet().elements.find((element) => element.id === 'p1-landlocked_ports_general');
+  const truck = slideSheet().elements.find((element) => element.id === 'p1-Рисунок 134');
+  if (!general || !truck || hidden.has(general.id) || hidden.has(truck.id)) return;
+  const [x, y, w, h] = out.boxes[general.id] || general.box;
+  const room = truck.box[0] - 1 - x;
+  if (room > 10 && room < w) out.boxes[general.id] = [x, y, room, h];
+};
+
+// Год и «г.» — неразрывным пробелом (решение автора, 2026-10-21): у
+// подписи «среднее по Африке южнее Сахары в 2024 г.» в 4 pt «г.» уходило
+// одно на третью строку. Текст шаблона без данных страны идёт копией
+// прогонов шаблона (веб и выгрузка берут его одинаково); прогоны с
+// переносом строки внутри не трогаются.
+const YEAR_SPACE = /(\d{4}) (г\.)/g;
+const YEAR_TEST = /\d{4} г\./;
+const yearNbsp = (out) => {
+  const hidden = new Set(out.hidden);
+  const fix = (text) => String(text).replace(YEAR_SPACE, '$1\u00a0$2');
+  const fixRun = (run) => (run && typeof run === 'object' ? { ...run, t: fix(run.t || '') } : fix(run ?? ''));
+  // абзац бывает прогонами, объектом с маркером ({ runs, bullet }), строкой,
+  // false (абзац снять) или null (как в шаблоне) — меняется только текст
+  const fixParagraph = (paragraph) => {
+    if (Array.isArray(paragraph)) return paragraph.map(fixRun);
+    if (paragraph && typeof paragraph === 'object' && Array.isArray(paragraph.runs)) {
+      return { ...paragraph, runs: paragraph.runs.map(fixRun) };
+    }
+    return typeof paragraph === 'string' ? fix(paragraph) : paragraph;
+  };
+  slideSheet().elements.forEach((element) => {
+    // и текст на плашке (голубые комментарии еды и воды: «2025 / г.»)
+    if (!['text', 'shape'].includes(element.kind) || !element.text || hidden.has(element.id)) return;
+    const own = out.text[element.id];
+    if (own !== undefined) {
+      if (!YEAR_TEST.test(JSON.stringify(own))) return;
+      out.text[element.id] = (Array.isArray(own) ? own : [own])
+        .map(fixParagraph);
+      return;
+    }
+    const runs = element.text.paragraphs.flatMap((paragraph) => paragraph.runs || []);
+    const text = runs.map((run) => run.t || '').join('');
+    if (!YEAR_TEST.test(text) || text.includes('\n')) return;
+    out.text[element.id] = element.text.paragraphs
+      .map((paragraph) => (paragraph.runs || []).map((run) => ({ ...run, t: fix(run.t || '') })));
+  });
+};
+
+// Легенда над графиком (ж/д по статусу, генерация, торговля, дороги):
+// пунктов у страны больше, чем в шаблоне (у ЮАР семь статусов ж/д вместо
+// трёх и семь источников энергии вместо пяти), или заголовок над графиком
+// переносится на вторую строку — легенда получает столько строк, сколько
+// ей нужно, а полоса сдвигается под неё: вниз — до места под подписями
+// оси, дальше — становится ниже (решение автора, 2026-10-21). Иначе
+// PowerPoint терял последний пункт (у ЮАР «неизвестно»), а веб клал
+// строку легенды на полосу. Шаг строки — как у PowerPoint: у верхней
+// легенды 1,35 кегля (пункты по середине рамки), у боковой — 1,1 (пункты
+// делят рамку поровну).
+const LEGEND_ROW = { t: 1.35, r: 1.1 };
+const legendEntries = (chart) => {
+  const deleted = new Set((chart.legend && chart.legend.deleted) || []);
+  return (chart.series || [])
+    .map((series, index) => (deleted.has(index) ? '' : String(series.name || '').trim()))
+    .filter(Boolean);
+};
+const legendRows = (names, pos, size, width) => {
+  if (pos === 'r') return names.length;
+  const plan = legendPlan(names, size, width);
+  if (!plan) return 0;
+  const lines = Math.max(1, ...names.map((name) => name.split('\n').length));
+  return (plan.mode === 'row' ? 1 : Math.ceil(names.length / plan.columns)) * lines;
+};
+// Насколько ниже шаблона кончается заголовок над графиком: заголовок без
+// ужатия (FIXED_SIZE) у длинного текста переносится на вторую строку.
+const titleLift = (chartElement, out, box) => slideSheet().elements
+  .filter((element) => element.kind === 'text' && element.text
+    && FIXED_SIZE.has(nameOf(element.id).split('#')[0]) && !out.hidden.includes(element.id)
+    && (element.outerGroup || '') === (chartElement.outerGroup || '')
+    && element.box[1] < box[1] && element.box[1] + element.box[3] > box[1] - 6)
+  .reduce((lift, element) => {
+    const pad = element.text.pad || [];
+    const width = element.box[2] - (pad[0] || 0) - (pad[2] || 0);
+    const own = applyContent(element, out).text;
+    const extra = paragraphsHeight((own || element.text).paragraphs, width)
+      - paragraphsHeight(element.text.paragraphs, width);
+    return Math.max(lift, extra);
+  }, 0);
+const legendRoom = (out, code) => {
+  slideSheet().elements.forEach((element) => {
+    const template = element.chart;
+    if (!template || !template.legend || !template.legend.box || !template.plot
+      || !template.legend.font || !['t', 'r'].includes(template.legend.pos)
+      || template.legend.box.y + template.legend.box.h / 2 >= template.plot.y
+      || out.hidden.includes(element.id) || !out.charts[element.id]) return;
+    const { legend } = template;
+    const value = out.charts[element.id];
+    const chart = applyContent(element, out).chart || template;
+    const box = out.boxes[element.id] || element.box;
+    const [, , width, height] = box;
+    const own = legendEntries(chart);
+    const floor = legendFloor(code, own);
+    const size = floor.exact ? floor.size : Math.max(legend.font.sz, floor.size);
+    const frame = value.legendBox || legend.box;
+    const rows = legendRows(own, legend.pos, size, frame.w * width);
+    const rowsT = legendRows(legendEntries(template), legend.pos, legend.font.sz, legend.box.w * element.box[2]);
+    const lift = titleLift(element, out, box);
+    const roomT = frame.h * height;
+    // строк столько же, сколько в шаблоне, — рамка шаблона им годится
+    const room = rows > rowsT ? Math.max(roomT, rows * size * LEGEND_ROW[legend.pos]) : roomT;
+    const grown = rows <= rowsT ? 0 : legend.pos === 'r'
+      ? room - roomT
+      : (room + rows * size * LEGEND_ROW.t) / 2 - (roomT + rowsT * legend.font.sz * LEGEND_ROW.t) / 2;
+    const shift = lift + Math.max(0, grown);
+    if (shift <= 0.5) return;
+    // полоса — вниз до подписей оси под ней, остальное — за счёт высоты;
+    // текст под графиком (источник генерации, примечание дорог) стоит
+    // вплотную к подписям оси — тогда низ полосы на месте
+    const plot = value.plot || template.plot;
+    const axis = template.axis || {};
+    const below = template.barDir === 'bar'
+      ? (axis.valVisible && axis.valFont) : (axis.catVisible && axis.catFont);
+    const under = slideSheet().elements.some((other) => other.kind === 'text'
+      && (other.outerGroup || '') === (element.outerGroup || '')
+      && other.box[1] > element.box[1] + element.box[3] / 2
+      && other.box[1] < element.box[1] + element.box[3] + 4
+      && other.box[0] < element.box[0] + element.box[2] && other.box[0] + other.box[2] > element.box[0]);
+    const floorY = under ? 0 : height - (below ? below.sz * 1.2 + 4 : 0);
+    const top = plot.y * height + shift;
+    const bottom = Math.max(plot.y * height + plot.h * height,
+      Math.min(plot.y * height + plot.h * height + shift, floorY));
+    out.charts[element.id] = {
+      ...value,
+      legendBox: { ...frame, y: frame.y + lift / height, h: room / height },
+      plot: { ...plot, y: top / height, h: Math.max(bottom - top, plot.h * height * 0.5) / height },
+      plotLayout: true,
+    };
+  });
+};
+
 // Плитки «Здравоохранения»: показатель старше 2019 г. снимается вместе
 // со своей плиткой (решение автора, 2026-10-20; у Эритреи доступ
 // к санитарии — 2016 г.). Плитка — фигуры её ячейки: колонка — по
@@ -1515,18 +2097,251 @@ const healthTiles = (out) => {
       if (side(element) === side(tile.value) && cy >= tile.top - 1 && cy < bottom) out.hidden.push(element.id);
     });
   });
+  // Средняя плитка колонки снята, нижняя есть — нижняя встаёт на место
+  // средней, в середину колонки (у Эритреи «Младенческая смертность» под
+  // снятым доступом к санитарии; решение автора, 2026-10-21)
+  const hidden = new Set(out.hidden);
+  [0, 1].forEach((column) => {
+    const own = tiles.filter((tile) => side(tile.value) === column).sort((a, b) => a.top - b.top);
+    if (own.length !== 3 || !hidden.has(own[1].value.id) || hidden.has(own[2].value.id)) return;
+    const dy = own[1].top - own[2].top;
+    const bottom = source ? source.box[1] : Infinity;
+    cells.forEach((element) => {
+      const cy = element.box[1] + element.box[3] / 2;
+      if (side(element) !== column || cy < own[2].top - 1 || cy >= bottom || hidden.has(element.id)) return;
+      const [x, y, w, h] = out.boxes[element.id] || element.box;
+      out.boxes[element.id] = [x, y + dy, w, h];
+    });
+  });
+};
+
+// Итоги над столбцами калорийности (food_africa_total, food_country_total)
+// — по центру своих столбцов страны (как на листе, Sheet.jsx
+// alignColumnTotals). Рамки считаются здесь, в координатах шаблона, и
+// выгрузка ставит их вместе с блоком: иначе в PPTX оставались рамки образца
+// шаблона, и «3094» вставало правее своего столбца (решение автора,
+// 2026-10-21).
+const columnTotals = (out) => {
+  const { elements } = slideSheet();
+  const byId = new Map(elements.map((element) => [element.id, element]));
+  const charts = [...new Set(COLUMN_TOTALS.filter((item) => item.id.startsWith('p1-'))
+    .map((item) => item.chart))];
+  charts.forEach((chartId) => {
+    const element = byId.get(chartId);
+    if (!element || !element.chart || !out.charts[chartId] || out.hidden.includes(chartId)) return;
+    const applied = applyContent({ ...element, box: out.boxes[chartId] || element.box }, out);
+    const items = COLUMN_TOTALS.filter((item) => item.chart === chartId)
+      .sort((a, b) => a.index - b.index);
+    const labels = items.map((item) => {
+      const own = byId.get(item.id);
+      if (!own) return null;
+      const label = applyContent({ ...own, box: out.boxes[item.id] || own.box }, out);
+      return { ...label, text: columnTotalText(label.text) };
+    });
+    const chart = applied.chart;
+    const drawn = chart.plot && chart.categories ? { ...chart, plot: webPlot(chart, applied.box) } : chart;
+    const positions = columnTotalPositions(drawn, applied.box, labels, COLUMN_TOTAL_GAP);
+    items.forEach((item, index) => {
+      if (positions[index] && !out.hidden.includes(item.id)) out.boxes[item.id] = positions[index];
+    });
+  });
 };
 
 // Колонка объёмов импорта — строками напротив полос (как на дашборде,
 // Sheet.jsx alignTradeTotals): рамка — по высоте области построения
 // графика слайда. В выгрузке рамка идёт отсюда, как у прочих фигур (с
 // пересчётом в координаты группы), а шаг строки — по ней (exportPptx.js).
+// Источник под импортом (в шаблоне с 2026-10-21 — 5 pt) заходил на
+// подписи оси («0%»): область построения кончается выше на
+// IMPORT_SOURCE_ROOM px (решение автора, 2026-10-21). Верх и легенда — на
+// месте, полосы чуть уже; колонка объёмов встаёт по области (tradeTotals),
+// выноски у неё (линии блока) — тоже.
+const IMPORT_CHART_ID = 'p1-import_chart';
+const IMPORT_SOURCE_ROOM = 6;
+const importSourceRoom = (out) => {
+  const { elements } = slideSheet();
+  const chart = elements.find((element) => element.id === IMPORT_CHART_ID);
+  const value = out.charts[IMPORT_CHART_ID];
+  if (!chart || !chart.chart || !value || out.hidden.includes(chart.id)) return;
+  const plot = value.plot || chart.chart.plot;
+  if (!plot) return;
+  const [, y, , h] = out.boxes[chart.id] || chart.box;
+  const top = y + (plot.y || 0) * h;
+  const height = (plot.h || 1) * h;
+  const room = Math.min(IMPORT_SOURCE_ROOM, height * 0.2);
+  out.charts[chart.id] = { ...value, plot: { ...plot, h: (height - room) / h }, plotLayout: true };
+  const k = (height - room) / height;
+  elements
+    .filter((element) => element.kind === 'line' && groupOf(element) && groupOf(element) === groupOf(chart))
+    .forEach((element) => {
+      const [lx, ly, lw, lh] = out.boxes[element.id] || element.box;
+      out.boxes[element.id] = [lx, top + (ly - top) * k, lw, lh * k];
+    });
+};
+
+// Импорт с выделенной группой (решение автора, 2026-10-21): у Сан-Томе и
+// Принсипе и Лесото подзаголовок — о зависимости от нефтепродуктов (у
+// Джибути — от топлива), их строка —
+// подпись (boldCats: в вебе SheetChart, в выгрузке — надпись поверх оси,
+// exportSlide.js) и объём справа — жирным, остальные объёмы — обычным
+// (в шаблоне они жирные). Группа — по подписи на языке слайда.
+const OIL_IMPORT = {
+  subtitle: {
+    ru: 'Страна зависит от импорта нефтепродуктов',
+    en: 'The country depends on imports of petroleum products',
+    fr: 'Le pays dépend des importations de produits pétroliers',
+  },
+  category: ['Нефтепродукты, газ', 'Oil products, gas', 'Produits pétroliers, gaz'],
+};
+// у Джибути — топливо (там группа «Топливо и энергия»)
+const FUEL_IMPORT = {
+  subtitle: {
+    ru: 'Страна зависит от импорта топлива',
+    en: 'The country depends on fuel imports',
+    fr: 'Le pays dépend des importations de combustibles',
+  },
+  category: ['Топливо и энергия', 'Fuel and energy', 'Combustibles, énergie'],
+};
+// у Лесото, Кабо-Верде и Коморских Островов — та же логика (решение
+// автора, 2026-10-21)
+const IMPORT_FOCUS = {
+  STP: OIL_IMPORT, LSO: OIL_IMPORT, CPV: OIL_IMPORT, COM: OIL_IMPORT, DJI: FUEL_IMPORT,
+};
+const boldParagraph = (paragraph, value = true) => {
+  const bold = (run) => (run && typeof run === 'object' ? { ...run, b: value } : { t: String(run ?? ''), b: value });
+  if (Array.isArray(paragraph)) return paragraph.map(bold);
+  if (paragraph && typeof paragraph === 'object' && Array.isArray(paragraph.runs)) {
+    return { ...paragraph, runs: paragraph.runs.map(bold) };
+  }
+  return [bold(paragraph)];
+};
+const importFocus = (country, out) => {
+  const rule = IMPORT_FOCUS[country.code];
+  if (!rule) return;
+  const { elements } = slideSheet();
+  const subtitle = elements.find((element) => element.id === 'p1-import_subtitle');
+  if (subtitle && out.text[subtitle.id] !== undefined) {
+    const lang = slideLanguage().lang;
+    out.text[subtitle.id] = fitText(subtitle, [[rule.subtitle[lang] || rule.subtitle.ru]]);
+  }
+  const categories = (((country.charts || {})[IMPORT_CHART_ID]) || {}).categories || [];
+  const index = categories.findIndex((name) => rule.category.includes(String(name).trim()));
+  if (index < 0 || !out.charts[IMPORT_CHART_ID]) return;
+  out.charts[IMPORT_CHART_ID] = { ...out.charts[IMPORT_CHART_ID], boldCats: [index] };
+  // объёмы — сверху вниз, как полосы: первая категория внизу
+  const totals = out.text['p1-import_total'];
+  if (Array.isArray(totals) && totals.length === categories.length) {
+    const line = categories.length - 1 - index;
+    out.text['p1-import_total'] = totals.map((paragraph, at) => boldParagraph(paragraph, at === line));
+  }
+};
+
+// «Структура экономики» (группа str_econ_group шаблона слайда): подпись
+// «Услуги» (TextBox 612) стоит над группой услуг мозаики, по её левому
+// краю — как в образце (решение автора, 2026-10-21); группы нет — подпись
+// снимается. Мозаика раскладывается так же, как в вебе и выгрузке.
+export const STR_ECON_TREEMAP = 'gdp_structure_treemap';
+const STR_ECON_LABEL = 'TextBox 612';
+const STR_ECON_INSET = 7.67;
+// Заголовок «Структуры экономики» у отдельных стран (решение автора,
+// 2026-10-21): у Сомали — что промышленной добычи нет и страна зависит от
+// импорта нефтепродуктов. Длинный — в строки по ширине мозаики; подзаголовок
+// и мозаика опускаются на лишние строки, мозаика короче — низ блока на
+// месте («Услуги» встаёт по мозаике, strEconLabel).
+const STR_ECON_TITLES = {
+  SOM: {
+    ru: 'Промышленной добычи нет. Страна зависит от импорта нефтепродуктов',
+    en: 'No industrial mining. The country depends on imports of petroleum products',
+    fr: "Pas d'extraction industrielle. Le pays dépend des importations de produits pétroliers",
+  },
+};
+const strEconTitle = (country, out) => {
+  const rule = STR_ECON_TITLES[country.code];
+  const { elements } = slideSheet();
+  const title = elements.find((element) => element.id === 'p1-str_econ_title');
+  const frame = elements.find((element) => element.id === `p1-${STR_ECON_TREEMAP}`);
+  if (!rule || !title || !title.text || !frame) return;
+  const run = title.text.paragraphs[0].runs[0] || {};
+  const size = run.sz || 12;
+  const font = `${run.b ? 'bold ' : ''}${size}px ${run.font || 'Arial'}`;
+  const [left = 0, , right = 0] = title.text.pad || [];
+  const width = frame.box[0] + frame.box[2] - title.box[0];
+  const room = width - left - right;
+  const lines = [];
+  (rule[slideLanguage().lang] || rule.ru).split(/\s+/).forEach((word) => {
+    const last = lines.length ? lines[lines.length - 1] : null;
+    if (last !== null && measure(`${last} ${word}`, font) <= room) lines[lines.length - 1] = `${last} ${word}`;
+    else lines.push(word);
+  });
+  const extra = (lines.length - 1) * size * 1.2;
+  out.text[title.id] = lines.map((line) => [line]);
+  out.boxes[title.id] = [title.box[0], title.box[1], width, title.box[3] + extra];
+  const year = elements.find((element) => element.id === 'p1-gdp_str_year');
+  if (year) {
+    const [x, y, w, h] = out.boxes[year.id] || year.box;
+    out.boxes[year.id] = [x, y + extra, w, h];
+  }
+  const [x, y, w, h] = out.boxes[frame.id] || frame.box;
+  out.boxes[frame.id] = [x, y + extra, w, Math.max(h - extra, h * 0.5)];
+};
+
+// Заголовки блоков у отдельных стран (решение автора, 2026-10-21): у
+// Эритреи вместо «Добывающий сектор» — «Промышленной добычи углеводородов
+// нет» (у всех тёзок заголовка). Рамка — по ширине текста, если он длиннее
+// шаблонного.
+const TITLE_OVERRIDES = {
+  ERI: {
+    top_com_subtitle: {
+      ru: 'Промышленной добычи углеводородов нет',
+      en: 'No industrial hydrocarbon production',
+      fr: "Pas de production industrielle d'hydrocarbures",
+    },
+  },
+};
+const titleOverrides = (country, out) => {
+  const rules = TITLE_OVERRIDES[country.code];
+  if (!rules) return;
+  const lang = slideLanguage().lang;
+  slideSheet().elements.forEach((element) => {
+    const rule = rules[baseOf(nameOf(element.id))];
+    if (!rule || !element.text) return;
+    const text = rule[lang] || rule.ru;
+    const run = element.text.paragraphs[0].runs[0] || {};
+    const [left = 0, , right = 0] = element.text.pad || [];
+    const width = measure(text, `${run.b ? 'bold ' : ''}${run.sz || 12}px ${run.font || 'Arial'}`) + left + right + 2;
+    out.text[element.id] = [[text]];
+    const [x, y, w, h] = out.boxes[element.id] || element.box;
+    if (width > w) out.boxes[element.id] = [x, y, width, h];
+  });
+};
+
+const strEconLabel = (out) => {
+  const { elements } = slideSheet();
+  const frame = elements.find((element) => element.id === `p1-${STR_ECON_TREEMAP}`);
+  const label = frame && elements.find((element) => baseOf(nameOf(element.id)) === STR_ECON_LABEL
+    && groupOf(element) && groupOf(element) === groupOf(frame));
+  if (!frame || !label || !frame.chart) return;
+  const services = (nodes, box) => layoutTreemap(nodes, box[2] - STR_ECON_INSET * 2,
+    box[3] - STR_ECON_INSET * 2, 'none').groups[0] || null;
+  const box = out.boxes[frame.id] || frame.box;
+  const own = services(((out.charts[frame.id] || {}).nodes) || frame.chart.nodes, box);
+  const sample = services(frame.chart.nodes, frame.box);
+  if (!own || !sample || out.hidden.includes(frame.id)) {
+    out.hidden.push(label.id);
+    return;
+  }
+  const dx = label.box[0] - (frame.box[0] + STR_ECON_INSET + sample.rect.x);
+  const [, y, w, h] = out.boxes[label.id] || label.box;
+  out.boxes[label.id] = [box[0] + STR_ECON_INSET + own.rect.x + dx, y + (box[1] - frame.box[1]), w, h];
+};
+
 const tradeTotals = (out) => {
   const { elements } = slideSheet();
   TRADE_TOTALS.forEach(({ chart: chartId, totals: totalsId }) => {
     const chart = elements.find((element) => element.id === chartId);
     const totals = elements.find((element) => element.id === totalsId);
-    const plot = chart && chart.chart && chart.chart.plot;
+    // область — итоговая: легенда над графиком могла сдвинуть её вниз (legendRoom)
+    const plot = chart && chart.chart && ((out.charts[chartId] || {}).plot || chart.chart.plot);
     if (!plot || !totals || out.hidden.includes(totalsId)) return;
     const [, chartY, , chartH] = out.boxes[chartId] || chart.box;
     const [x, , w] = out.boxes[totalsId] || totals.box;
@@ -1624,6 +2439,35 @@ export const slideContent = (country, directions, options = {}) => {
       if (part === 'charts' && (name === 'food_chart' || name === 'water_chart') && value) {
         value = horizontalCategories(element, value);
         if (name === 'water_chart') value = { ...value, labelsOutEnd: true };
+        // Область построения — та, что рисует веб (webPlot: поле под метки
+        // оси не уже, чем им нужно), и в выгрузке тоже: иначе столбцы
+        // PowerPoint стояли левее веба, а итоги над ними («3094»), посчитанные
+        // по столбцам веба, — правее своих столбцов (решение автора, 2026-10-21)
+        const merged = applyContent(element, { charts: { [element.id]: value } }).chart;
+        if (merged && merged.plot && merged.categories && merged.series) {
+          const plot = webPlot(merged, element.box);
+          // под областью — место на все строки подписей: при заданной области
+          // PowerPoint её не ужимает и вторую строку («южнее Сахары»,
+          // «Faso») обрезал многоточием
+          const lines = Math.max(...merged.categories.map((label) => String(label).split('\n').length));
+          if (lines > 1) {
+            const size = value.catSize || ((merged.axis || {}).catFont || {}).sz || 6.67;
+            const bottom = 1 - (lines * size * 1.2 + size * 0.6 + 2) / element.box[3];
+            if (plot.y + plot.h > bottom) plot.h = Math.max(bottom - plot.y, 0.3);
+          }
+          value = { ...value, plot, plotLayout: true };
+          // легенда с пунктом в две строки («Пальмовое / масло») — на всю
+          // высоту диаграммы: PowerPoint делит рамку на равные доли, и вторая
+          // строка ложилась вплотную к следующему пункту
+          const legend = merged.legend;
+          if (legend && legend.box && legend.pos === 'r') {
+            const size = (legend.font && legend.font.sz) || 6.67;
+            const room = (1 - legend.box.x - 0.003) * element.box[2] - 14;
+            const long = (merged.series || []).some((series) => series.name
+              && measure(String(series.name), `${Math.max(size, LEGEND_MIN)}px Arial`) > room);
+            if (long) value = { ...value, legendBox: { ...legend.box, y: 0.005, h: 0.99 } };
+          }
+        }
       }
       // Шкала графика из дашборда — по правилу дашборда: в шаблоне слайда
       // граница оси прибита под страну-образец (население — до 25 млн), а в
@@ -1668,13 +2512,21 @@ export const slideContent = (country, directions, options = {}) => {
       const whole = part === 'text' && WHOLE_TEXT.has(baseOf(name));
       if (whole) value = wholeText(element, value);
       const total = name === 'food_africa_total' || name === 'food_country_total';
-      const fixed = total || FIXED_SIZE.has(baseOf(name));
+      // источник — в кегле шаблона: не ужимается под рамку, а растёт по
+      // тексту (oneLineSources); у fr_GNQ ужатый выходил 4,6 pt
+      const fixed = total || FIXED_SIZE.has(baseOf(name)) || LEFT_GROW.has(baseOf(name))
+        || /(^|_)source$/.test(baseOf(name));
       let ready = value;
       if (part === 'text') ready = fixed ? withoutSizes(value) : fitText(element, withoutSizes(value));
       // ужатый кегль приходит готовыми абзацами — пометки снова дописываются
       out[part][element.id] = whole ? wholeText(element, ready) : ready;
     });
-    if ((country.hidden || []).includes(source)) out.hidden.push(element.id);
+    // заголовок блока слайда стоит при блоке: у Гамбии на дашборде
+    // «Энергетика» (тёзка energy_title) снята, а на слайде «Электроэнергия»
+    // пропадала
+    if ((country.hidden || []).includes(source) && !SLIDE_TITLES.has(baseOf(name))) {
+      out.hidden.push(element.id);
+    }
   });
   energyTiles(out);
   digitTiles(out);
@@ -1706,11 +2558,27 @@ export const slideContent = (country, directions, options = {}) => {
 
   alignRanks(country, out);
   pushValues(out);
+  // легенда над графиком сдвигает его вниз — до итогов торговли, которые
+  // встают по строкам графика (иначе в выгрузке итоги стояли по старым)
+  legendRoom(out, country.code);
+  importSourceRoom(out);
   tradeTotals(out);
+  columnTotals(out);
   digitYears(out);
   healthTiles(out);
   if (options.mapOff) narrowCharts(out);
   fitLineLegends(out);
+  topComAlt(country, out);
+  railsAlt(country, out);
+  importFocus(country, out);
+  strEconTitle(country, out);
+  titleOverrides(country, out);
+  strEconLabel(out);
+  oneLineSources(out);
+  yearNbsp(out);
+  corridorWidth(out, options.mapOff);
+  growLeft(out);
+  eduCompact(country, out);
   if (options.mapOff) {
     out.hidden.push(...mapIds());
     // линии рядов — и под местами слева: от левого края колонки карты
@@ -1736,10 +2604,13 @@ export const slideContent = (country, directions, options = {}) => {
 // дашборда, но есть в шаблоне слайда. Цвета рядов — как в дашборде.
 
 // Ручная рамка области генерации в шаблоне задана без подписей оси, а
-// PowerPoint поджимает область вместе с ними («100%» справа, строка меток
-// снизу) к краю диаграммы: на 4,05 px влево и 0,77 px вверх (замерено
-// по его рендеру; от данных не зависит — шкала всегда 0–100%).
-const GENERATION_PLOT = { x: 0.0379, y: 0.39144 };
+// PowerPoint поджимает область вместе с ними («100%» справа) к краю
+// диаграммы (замерено по его рендеру; от данных не зависит — шкала всегда
+// 0–100%). По высоте полоса стоит ровно в рамке (сверено по рендеру
+// 2026-10-21: прежний верх 0,39144 был снят со старого шаблона, и в вебе
+// полоса стояла на 8 px выше, чем в PowerPoint, — под неё уходил пункт
+// легенды), рамку двигает и legendRoom.
+const GENERATION_PLOT = { x: 0.0379 };
 
 // Деления оси у PowerPoint короче, чем у recharts по умолчанию (6 px).
 const AXIS_TICKS = {
@@ -1757,6 +2628,19 @@ export const slideChart = (element) => {
   }
   // treemap долга — подписями шаблона слайда: название и доля в две строки,
   // 5 pt, внизу ячейки слева (то же в выгрузке: кегль шаблона)
+  // treemap «Структуры экономики» — подписями по словам (treemapWordLabel):
+  // кегль шаблона 4,93 pt, по центру ячейки, внизу; поле мозаики — как у
+  // долга. В выгрузке — фигурами по той же раскладке (exportSlide.js)
+  if (name === STR_ECON_TREEMAP) {
+    chart = {
+      ...chart,
+      cellLabels: {
+        fontSize: 6.57, padX: 3, padY: 4, step: 7.88, inset: 7.67, words: true,
+        // короткое название — мельче, но не меньше 4 pt с запасом на ужатие
+        minSize: 5.6,
+      },
+    };
+  }
   if (name === 'debt_treemap') {
     // поле вокруг мозаики — как у PowerPoint на слайде (5,75 pt = 7,67 px,
     // замерено по рендеру): с дашбордными 9,5 px полоса двусторонних у

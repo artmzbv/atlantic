@@ -6,13 +6,15 @@
 // единицы, источники. Данные страны на языке переводит scripts/import_gdp.py
 // (src/data/countries_<язык>, loadCountryLanguage); абзацы и подписи,
 // которые просто повторяют шаблон, переводит словарь шаблона (localizeContent).
-// Карта инфраструктуры — своя у языка, если она есть (localizeMaps).
+// Карты инфраструктуры и «Цифровой экономики» — свои у языка, если они
+// есть (localizeMaps).
 //
 // Макет и словарь языка грузятся отдельным куском по первому переключению:
 // русскому листу они не нужны.
 
+import digitMaps from '../data/digit_maps.json';
 import infraMaps from '../data/infra_maps.json';
-import { INFRA_MAP_ID } from './constants/constants';
+import { DIGITAL_MAP_ID, INFRA_MAP_ID } from './constants/constants';
 import { sheetOf } from './content';
 
 export const LANGS = ['ru', 'en', 'fr'];
@@ -106,16 +108,22 @@ export const localizeName = (country, names) => (names && names[country.code]
 // карты на языке — остаётся русская.
 // Пропорции — у каждой карты свои (infra_maps.json, aspect): английский
 // атлас нарисован под рамку слайда, его холст уже и выше русского.
-export const localizeMaps = (content, lang, code) => {
-  const image = content?.images?.[INFRA_MAP_ID];
-  if (!image || !(infraMaps[lang] || []).includes(code)) return content;
-  const url = `${process.env.PUBLIC_URL || ''}/africa_infra_${lang}/${code}.png`;
-  const aspect = (infraMaps.aspect?.[lang] || {})[code];
+// Так же карта «Цифровой экономики»: public/africa_digit_<язык>
+// (scripts/import_digit.py, список — src/data/digit_maps.json).
+const MAP_SETS = [
+  { id: INFRA_MAP_ID, folder: 'africa_infra', list: infraMaps },
+  { id: DIGITAL_MAP_ID, folder: 'africa_digit', list: digitMaps },
+];
+export const localizeMaps = (content, lang, code) => MAP_SETS.reduce((current, { id, folder, list }) => {
+  const image = current?.images?.[id];
+  if (!image || !(list[lang] || []).includes(code)) return current;
+  const url = `${process.env.PUBLIC_URL || ''}/${folder}_${lang}/${code}.png`;
+  const aspect = (list.aspect?.[lang] || {})[code];
   return {
-    ...content,
-    images: { ...content.images, [INFRA_MAP_ID]: { ...image, url, ...(aspect ? { aspect } : {}) } },
+    ...current,
+    images: { ...current.images, [id]: { ...image, url, ...(aspect ? { aspect } : {}) } },
   };
-};
+}, content);
 
 // Надписи интерфейса вокруг листа.
 const UI = {

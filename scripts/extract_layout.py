@@ -21,6 +21,7 @@ import shutil
 
 import strip_slides
 import sys
+import template_fixes
 
 from lxml import etree
 from pptx import Presentation
@@ -1606,6 +1607,11 @@ def main(path, out_data=OUT_DATA, out_img=OUT_IMG, template_name='template.pptx'
     if os.path.isdir(out_img):
         shutil.rmtree(out_img)
     os.makedirs(out_img, exist_ok=True)
+    # подписи, исправленные без правки шаблона (template_fixes.py): макет
+    # снимается с той же исправленной копии, что идёт в выгрузку
+    template_copy = os.path.join(out_img, template_name)
+    if template_fixes.write_fixed(path, template_copy):
+        path = template_copy
 
     global KEEP_BREAKS
     KEEP_BREAKS = template_name == 'slide_1.pptx'
@@ -1714,7 +1720,8 @@ def main(path, out_data=OUT_DATA, out_img=OUT_IMG, template_name='template.pptx'
 
     # шаблон кладём рядом с сайтом: из него браузер собирает выгрузку PPTX,
     # поэтому он обязан быть тем же файлом, из которого снят макет
-    shutil.copyfile(path, os.path.join(OUT['img'], OUT['template']))
+    if os.path.abspath(path) != os.path.abspath(template_copy):
+        shutil.copyfile(path, template_copy)
     # копия для браузерной выгрузки хранит ВСЕ слайды: выгрузка сама
     # выбирает вариант листа 3 и вычёркивает остальные из презентации
 

@@ -10,7 +10,7 @@ import {
 } from '../../utils/slideContent';
 import {
   MAP_FRAME, ROWS, allSlideMembers, leftPlaces, leftRow, missingCharts, placeView, rowHeader,
-  rowPlaces, withLegendFloor,
+  rowPlaces, withLegendFloor, withPlainLinks, withTextFloor,
 } from '../../utils/slideRows';
 import { slideText as t } from '../../utils/slideLang';
 import './Slide.css';
@@ -167,6 +167,7 @@ const Slide = ({
       view: place.key
         ? placeView({
           place, row: leftRow(place.left, place.key), slideElements: elements, country, sheetCache, missing,
+          context: { rows, left },
         })
         : null,
     }));
@@ -252,13 +253,13 @@ const Slide = ({
             <React.Fragment key={`row-${row.index}`}>
               {header && <SheetElement element={header} />}
               {places.map(({ place, view }) => (view
-                ? <Placed key={`place-${row.index}-${place.part}`} view={withLegendFloor(view, floor)} />
+                ? <Placed key={`place-${row.index}-${place.part}`} view={withPlainLinks(withTextFloor(withLegendFloor(view, floor)))} />
                 : null))}
             </React.Fragment>
           ))}
 
           {leftViews.map(({ place, view }) => (view
-            ? <Placed key={`left-${place.left}`} view={withLegendFloor(view, floor)} />
+            ? <Placed key={`left-${place.left}`} view={withPlainLinks(withTextFloor(withLegendFloor(view, floor)))} />
             : null))}
 
           {/* зона левой колонки: наведение на карту (или места вместо неё)

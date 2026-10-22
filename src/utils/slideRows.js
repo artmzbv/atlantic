@@ -250,6 +250,11 @@ export const SLIDE_ITEMS = [
     // встаёт на место плитки с показателем старше 2020 г. (digitTiles),
     // «Платформа госуслуг» — на место ЦОДов, если их 0 (groupAlts)
     alt: ['metrics_23', 'metrics_dpi'],
+    // красная точка столицы в легенде карты у Сейшел (лежит за краем
+    // слайда; встаёт на место «Овал 110» — countryTweaks в slideContent.js):
+    // в состав блока входит, в рамку — нет (spares)
+    names: ['Овал 110_seychelles'],
+    spares: ['Овал 110_seychelles'],
     anchor: 'digital_title',
     block: 'digit',
     replaces: 'sheet:digital',
@@ -1484,7 +1489,8 @@ const placeBlockLayout = ({
     // запасная группа (alt) в рамку блока не входит, где бы ни лежала:
     // у «Цифровой экономики» она над блоком, а не за краем слайда
     const spare = (element) => altsOf(item).some((alt) => (element.groupPath || []).includes(alt))
-      || (item.extras || []).includes(baseName(element.id));
+      || (item.extras || []).includes(baseName(element.id))
+      || (item.spares || []).includes(baseName(element.id));
     const framed = template.filter((element) => !parked(element.box) && !spare(element));
     // рамки фигур не шире maxWidth от левого края блока (карточки портов)
     const left = Math.min(...(framed.length ? framed : template).map((element) => element.box[0]));

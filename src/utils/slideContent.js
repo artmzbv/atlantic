@@ -2285,6 +2285,97 @@ const strEconTitle = (country, out) => {
   out.boxes[frame.id] = [x, y + extra, w, Math.max(h - extra, h * 0.5)];
 };
 
+// Формулировки слайда (шаблон автора, 2026-10-21): заголовок еды —
+// «Основа потребления – рис» вместо дашбордного «Основная культура – …»,
+// подписи блоков сельского хозяйства — «Крупнейшие культуры по объему
+// производства, NNNN г., млн тонн» вместо «Топ-4 культуры, …».
+// Текст приходит из данных дашборда — заменяется начало на всех языках.
+const SLIDE_WORDING = {
+  food_title: [
+    ['Основная культура', 'Основа потребления'],
+    ['Main crop', 'Staple food'],
+    ['Culture principale', 'Aliment de base'],
+  ],
+  'agro_info#2': [
+    ['Топ-4 культуры', 'Крупнейшие культуры по объему производства'],
+    ['Top 4 crops', 'Largest crops by production volume'],
+    ['4 principales cultures', 'Principales cultures par volume de production'],
+  ],
+};
+// и в полном блоке (решение автора, 2026-10-21)
+SLIDE_WORDING.agro_info = SLIDE_WORDING['agro_info#2'];
+// у половинного блока сельского хозяйства подпись — в две строки по рамке
+// шаблона (решение автора, 2026-10-21), её рамка не растягивается
+const WIDEN_TO_TEXT = new Set(['food_title', 'agro_info']);
+const widenToText = (element, value, out) => {
+  const run = ((element.text || {}).paragraphs || [{}])[0].runs?.[0] || {};
+  const [left = 0, , right = 0] = (element.text || {}).pad || [];
+  const width = measure(plainText(value), `${run.b ? 'bold ' : ''}${run.sz || 12}px ${run.font || 'Arial'}`)
+    + left + right + 2;
+  const [x, y, w, h] = out.boxes[element.id] || element.box;
+  if (width > w) out.boxes[element.id] = [x, y, width, h];
+};
+const reword = (value, pairs) => {
+  const swap = (text) => pairs.reduce((result, [from, to]) => result.replace(from, to), text);
+  const run = (item) => {
+    if (typeof item === 'string') return swap(item);
+    if (item && typeof item === 'object' && typeof item.t === 'string') return { ...item, t: swap(item.t) };
+    return item;
+  };
+  return (Array.isArray(value) ? value : [value]).map((paragraph) => {
+    if (Array.isArray(paragraph)) return paragraph.map(run);
+    if (paragraph && typeof paragraph === 'object' && Array.isArray(paragraph.runs)) {
+      return { ...paragraph, runs: paragraph.runs.map(run) };
+    }
+    return run(paragraph);
+  });
+};
+
+// Точечные правки стран (решение автора, 2026-10-21, только для этих
+// стран): у Сейшел на карте «Цифровой экономики» нет автодорог, а из
+// городов — одна столица: пункт легенды «главные автодороги» снимается,
+// «крупные города» (TextBox 3722) — «столица», а её точка — красная
+// («Овал 110_seychelles» из шаблона на месте «Овал 110»). swap — фигура
+// шаблона, которая встаёт на место другой; у остальных стран она снята.
+const COUNTRY_TWEAKS = {
+  SYC: {
+    hide: (element) => (element.groupPath || []).includes('digit')
+      && (element.groupPath || []).includes('infra_legend_auto'),
+    text: { 'TextBox 3722': { ru: 'столица', en: 'capital', fr: 'capitale' } },
+    swap: { 'Овал 110': 'Овал 110_seychelles' },
+    // «столица» — на 0,05 см ниже (1,89 px слайда)
+    shift: { 'TextBox 3722': [0, 0.05 / 2.54 * 96] },
+  },
+};
+const SWAP_SHAPES = new Set(Object.values(COUNTRY_TWEAKS).flatMap((rule) => Object.values(rule.swap || {})));
+const countryTweaks = (country, out) => {
+  const rule = COUNTRY_TWEAKS[country.code] || {};
+  const own = new Set(Object.values(rule.swap || {}));
+  const lang = slideLanguage().lang;
+  const { elements } = slideSheet();
+  elements.forEach((element) => {
+    const name = nameOf(element.id);
+    // фигуры на замену чужих стран — сняты
+    if (SWAP_SHAPES.has(name) && !own.has(name)) out.hidden.push(element.id);
+    if (rule.hide && rule.hide(element)) out.hidden.push(element.id);
+    const text = (rule.text || {})[name];
+    if (text && element.text) out.text[element.id] = wholeText(element, [[text[lang] || text.ru]]);
+    const shift = (rule.shift || {})[name];
+    if (shift) {
+      const [x, y, w, h] = out.boxes[element.id] || element.box;
+      out.boxes[element.id] = [x + shift[0], y + shift[1], w, h];
+    }
+    const to = (rule.swap || {})[name];
+    const target = to && elements.find((other) => nameOf(other.id) === to);
+    if (target) {
+      out.hidden.push(element.id);
+      const [x, y, w, h] = out.boxes[element.id] || element.box;
+      const [, , tw, th] = target.box;
+      out.boxes[target.id] = [x + (w - tw) / 2, y + (h - th) / 2, tw, th];
+    }
+  });
+};
+
 // Заголовки блоков у отдельных стран (решение автора, 2026-10-21): у
 // Эритреи вместо «Добывающий сектор» — «Промышленной добычи углеводородов
 // нет» (у всех тёзок заголовка). Рамка — по ширине текста, если он длиннее
@@ -2500,6 +2591,12 @@ export const slideContent = (country, directions, options = {}) => {
       // Текст о темпах роста на слайде — без прогноза АфБР (forecast_abr):
       // в шаблоне слайда два абзаца, третий у страны — прогноз (решение
       // автора, 2026-10-20); на дашборде он остаётся
+      // формулировки шаблона слайда вместо дашбордных (SLIDE_WORDING)
+      if (part === 'text' && SLIDE_WORDING[name]) value = reword(value, SLIDE_WORDING[name]);
+      // заголовок еды — в одну строку: «Основа потребления – просо» не
+      // влезала в рамку шаблона (120 px), и PowerPoint переносил её на
+      // подзаголовок; рамка — по тексту, вправо есть место
+      if (part === 'text' && WIDEN_TO_TEXT.has(name)) widenToText(element, value, out);
       if (part === 'text' && name === 'gdp_note' && Array.isArray(value)) {
         value = value.slice(0, 2);
       }
@@ -2517,7 +2614,11 @@ export const slideContent = (country, directions, options = {}) => {
       const fixed = total || FIXED_SIZE.has(baseOf(name)) || LEFT_GROW.has(baseOf(name))
         || /(^|_)source$/.test(baseOf(name));
       let ready = value;
-      if (part === 'text') ready = fixed ? withoutSizes(value) : fitText(element, withoutSizes(value));
+      // рамка, расширенная по тексту (widenToText), — и для подгонки кегля:
+      // иначе длинная подпись ужималась под узкую рамку шаблона
+      const fitted = WIDEN_TO_TEXT.has(name) && out.boxes[element.id]
+        ? { ...element, box: out.boxes[element.id] } : element;
+      if (part === 'text') ready = fixed ? withoutSizes(value) : fitText(fitted, withoutSizes(value));
       // ужатый кегль приходит готовыми абзацами — пометки снова дописываются
       out[part][element.id] = whole ? wholeText(element, ready) : ready;
     });
@@ -2573,6 +2674,7 @@ export const slideContent = (country, directions, options = {}) => {
   importFocus(country, out);
   strEconTitle(country, out);
   titleOverrides(country, out);
+  countryTweaks(country, out);
   strEconLabel(out);
   oneLineSources(out);
   yearNbsp(out);

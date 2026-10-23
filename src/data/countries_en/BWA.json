@@ -4,10 +4,7 @@
  "text": {
   "p1-TextBox 3588": [
    [
-    "202",
-    "4",
-    " ",
-    "г."
+    "2024"
    ]
   ],
   "p1-TextBox 3671": [
@@ -601,18 +598,18 @@
    [
     {
      "t": "Botswana ",
-     "sz": 11.19
+     "sz": 9.85
     },
     {
      "t": "has provided",
      "u": true,
      "color": "#AD1B66",
      "href": "https://africa-energy-portal.org/aep/country/botswana",
-     "sz": 11.19
+     "sz": 9.85
     },
     {
      "t": " electricity to 76% of the population, but supply reliability remains a problem. The country relies heavily on coal-fired generation, the largest plant, Morupule B, underperforms its design parameters, and imports from neighbors are unstable. Private power plants are still few, so the authorities are opening the market to independent producers and plan to raise the share of renewables to 15% by 2030 and 50% by 2040.",
-     "sz": 11.19
+     "sz": 9.85
     }
    ]
   ],
@@ -772,7 +769,7 @@
   ],
   "p1-agro_info": [
    [
-    "Top 4 crops, 2023",
+    "Top 4 crops by production volume, 2023",
     ",",
     " thous. t"
    ]
@@ -810,50 +807,9 @@
     "6.3%"
    ]
   ],
-  "p2-TextBox 15": [
-   [
-    "3%"
-   ]
-  ],
-  "p2-TextBox 10": [
-   [
-    "202",
-    "5",
-    " ",
-    "г."
-   ]
-  ],
-  "p2-TextBox 16": [
-   [
-    "среднее по Африке "
-   ]
-  ],
   "p2-tour_dir_empl": [
    [
     "4.1%"
-   ]
-  ],
-  "p2-TextBox 18": [
-   [
-    "2.1%"
-   ]
-  ],
-  "p2-TextBox 34": [
-   [
-    "202",
-    "5",
-    " ",
-    "г."
-   ]
-  ],
-  "p2-TextBox 38": [
-   [
-    "Прямой вклад туризма в занятость, % общей занятости"
-   ]
-  ],
-  "p2-TextBox 20": [
-   [
-    "среднее по Африке "
    ]
   ],
   "p2-rail_km": [
@@ -891,9 +847,6 @@
      "t": "No",
      "sz": 10.67
     }
-   ],
-   [
-    ""
    ]
   ],
   "p2-status_dpi": [
@@ -950,9 +903,60 @@
     }
    ]
   ],
+  "p1-TextBox 3467": [
+   [
+    "202",
+    "4",
+    " ",
+    "г."
+   ]
+  ],
+  "p2-TextBox 3992": [
+   [
+    "3%"
+   ]
+  ],
+  "p2-TextBox 3994": [
+   [
+    "202",
+    "5",
+    " ",
+    "г."
+   ]
+  ],
+  "p2-TextBox 3993": [
+   [
+    "среднее ",
+    "по Африке "
+   ]
+  ],
+  "p2-TextBox 3998": [
+   [
+    "2.1%"
+   ]
+  ],
+  "p2-TextBox 3997": [
+   [
+    "202",
+    "5",
+    " ",
+    "г."
+   ]
+  ],
+  "p2-TextBox 3996": [
+   [
+    "Прямой вклад туризма в занятость, % общей занятости"
+   ]
+  ],
+  "p2-TextBox 3999": [
+   [
+    "среднее ",
+    "по Африке "
+   ]
+  ],
   "p1-gdp_str_year": [
    [
-    "GDP by sector (value added), 2022"
+    "Структура ВВП по добавленной стоимости в 2022 г."
    ]
   ],
   "p1-gdp_str_source": [
@@ -1107,37 +1111,40 @@
   ],
   "p1-generation_title": [
    [
-    "Main energy source – coal"
+    {
+     "t": "Main energy source – coal",
+     "sz": 10.67
+    }
    ]
   ],
   "p1-gdp_note": [
    [
     {
      "t": "Average annual growth in 2021–2025 was -3.9%.",
-     "sz": 11.66
+     "sz": 11.94
     }
    ],
    [
     {
      "t": "In 2025, the economy ",
-     "sz": 11.66
+     "sz": 11.94
     },
     {
      "t": "contracted",
      "u": true,
      "color": "#AD1B66",
      "href": "https://www.afdb.org/en/countries/southern-africa/botswana/botswana-economic-outlook",
-     "sz": 11.66
+     "sz": 11.94
     },
     {
      "t": " by 0.7% y/y after growing 2.8% y/y in 2024, mainly due to lower diamond output and restrained public spending.",
-     "sz": 11.66
+     "sz": 11.94
     }
    ],
    [
     {
-     "t": "The AfDB projects a recovery of 1.2% y/y in 2026 and 3.5% y/y in 2027, driven by renewed mining investment and growth in non-mining services.",
-     "sz": 11.66
+     "t": "The AfDB projects GDP growth of 1.2% y/y in 2026 and 3.5% y/y in 2027, driven by renewed mining investment and growth in non-mining services.",
+     "sz": 11.94
     }
    ]
   ],
@@ -1192,7 +1199,10 @@
   ],
   "p2-inbound_arrivals_title": [
    [
-    "Top source markets: South Africa and Zimbabwe"
+    {
+     "t": "Top source markets: South Africa and Zimbabwe",
+     "sz": 13.33
+    }
    ]
   ],
   "p2-total_visitors_mln": [
@@ -1244,8 +1254,8 @@
   "p2-food_title": [
    [
     {
-     "t": "Main crop – maize",
-     "sz": 10.33
+     "t": "Staple food – maize",
+     "sz": 9.83
     }
    ]
   ],

@@ -125,6 +125,28 @@ export const localizeMaps = (content, lang, code) => MAP_SETS.reduce((current, {
   };
 }, content);
 
+// Карта инфраструктуры на слайде — свой атлас (africa_infra/slide, с
+// 2026-10-22): рамка карты на слайде своих пропорций, не как на дашборде.
+// Нет карты слайда на языке листа — русская карта слайда, но если у
+// дашборда карта на этом языке есть, лучше она (подписи важнее рамки:
+// обрезку под рамку всё равно делает coverCrop). Нет и русской — как было.
+export const slideMapImage = (image, lang, code) => {
+  const slide = infraMaps.slide || {};
+  if (!image) return image;
+  const localized = lang !== 'ru' && (image.url || '').includes(`/africa_infra_${lang}/`);
+  let own = null;
+  if ((slide[lang] || []).includes(code)) own = lang;
+  else if (!localized && (slide.ru || []).includes(code)) own = 'ru';
+  if (!own) return image;
+  const folder = own === 'ru' ? 'africa_infra_slide' : `africa_infra_slide_${own}`;
+  const aspect = (slide.aspect?.[own] || {})[code];
+  return {
+    ...image,
+    url: `${process.env.PUBLIC_URL || ''}/${folder}/${code}.png`,
+    ...(aspect ? { aspect } : {}),
+  };
+};
+
 // Надписи интерфейса вокруг листа.
 const UI = {
   title: { ru: 'Мини-бриф по стране', en: 'Country mini-brief', fr: 'Mini-fiche pays' },

@@ -78,7 +78,8 @@ NO_WRAP_IDS = {'p1-investors_source'}
 # бубликом должен стоять на одной линии с «Источник: World Mining data»
 # (теперь TextBox 3700; имя TextBox 7 занял подзаголовок сельского
 # хозяйства). Совпадает с ALIGN_TOP_TO в constants.js.
-ALIGN_TOP_TO = {'p1-investors_source': 'p1-top_com_source'}
+# с 22.10.2026 правило снято (см. constants.js): место задаёт шаблон
+ALIGN_TOP_TO = {}
 
 NO_WRAP_HEADER_IDS = {
     'p1-gdp_ppp',
@@ -91,6 +92,14 @@ NO_WRAP_HEADER_IDS = {
     'p1-tr_b',
     'p1-res_year',
     'p1-tr_b_year',
+    # места шапки: «37/54» (36,7 px) шире поля рамки ВВП по ППС
+    # (29,7 px) – PowerPoint рвал его на «37/5» + «4»
+    'p1-gdp_ppp_rank',
+    'p1-gdp_n_rank',
+    'p1-pop_rank',
+    'p1-fert_rank',
+    'p1-sur_rank',
+    'p1-gdp_pc_ppp_rank',
 }
 
 # Страна, с листа которой снят шаблон: только для неё содержимое шаблона —
@@ -378,57 +387,99 @@ def align_row_element(node, ident, chart_id, row, rows):
     off.set('y', str(round(int(off.get('y')) + delta * EMU_PER_PX)))
 
 
-def align_trade_totals(node, chart_id, rows):
+ALIGN_ATTR = {'left': 'l', 'right': 'r', 'center': 'ctr', 'justify': 'just'}
+
+
+def _trade_spacing(paragraph):
+    """Нулевые отбивки абзаца – по схеме a:pPr первыми (до bu*, tabLst,
+    defRPr): в конце развёрнутого pPr PowerPoint их молча отбрасывает."""
+    props = paragraph.find(f'{{{A}}}pPr')
+    if props is None:
+        props = etree.Element(f'{{{A}}}pPr')
+        paragraph.insert(0, props)
+    for tag in ('lnSpc', 'spcBef', 'spcAft'):
+        for node_to_drop in props.findall(f'{{{A}}}{tag}'):
+            props.remove(node_to_drop)
+    for index, tag in enumerate(('spcBef', 'spcAft')):
+        spacing = etree.Element(f'{{{A}}}{tag}')
+        etree.SubElement(spacing, f'{{{A}}}spcPts', val='0')
+        props.insert(index, spacing)
+    return props
+
+
+def align_trade_totals(node, totals_id, chart_id, rows, group_shift=(0, 0, 1, 1)):
     """Раскладывает строки колонки объёмов по полосам графика.
 
-    Высота блока в шаблоне под число групп не подогнана, поэтому к нижним
-    полосам числа уезжают на пол-строки. Область построения графика задана
-    ручной рамкой — по ней и считается шаг строки.
+    Строка – своя надпись высотой в полосу, число по центру полосы и
+    выровнено по абзацам макета, как в вебе (SheetText rowPitch). Одна
+    надпись с точным lnSpc в полосы не попадала: PowerPoint округляет
+    интервал до целого pt и ставит базовую линию на ~3/4 строки. Правило
+    то же в exportPptx.js (splitTradeTotals).
     """
     box = element_box(chart_id)
     plot = chart_plot(chart_id)
-    if not box or not plot or not rows:
-        return
-
-    _, chart_y, _, chart_h = box
-    band = plot.get('h', 1) * chart_h / rows
-    top = chart_y + plot.get('y', 0) * chart_h
-
     xfrm = node.find(f'{{{P}}}spPr/{{{A}}}xfrm')
-    off = xfrm.find(f'{{{A}}}off') if xfrm is not None else None
-    ext = xfrm.find(f'{{{A}}}ext') if xfrm is not None else None
-    if off is None or ext is None:
-        return
-    off.set('y', str(round(top * EMU_PER_PX)))
-    ext.set('cy', str(round(band * rows * EMU_PER_PX)))
-
     body = node.find(f'{{{P}}}txBody')
-    if body is None:
+    if (not box or not plot or not rows or xfrm is None or body is None
+            or xfrm.find(f'{{{A}}}off') is None):
         return
-    # текст прижимаем к верху: строка занимает ровно полосу
+
+    # полосы – в координатах фигуры (группа блока может быть сдвинута)
+    _, chart_y, _, chart_h = box
+    top = ((chart_y + plot.get('y', 0) * chart_h) * EMU_PER_PX
+           - group_shift[1]) / group_shift[3]
+    band = plot.get('h', 1) * chart_h * EMU_PER_PX / group_shift[3] / rows
+
     body_pr = body.find(f'{{{A}}}bodyPr')
     if body_pr is not None:
-        body_pr.set('anchor', 't')
+        body_pr.set('anchor', 'ctr')
         body_pr.set('tIns', '0')
         body_pr.set('bIns', '0')
-        # у Египта объёмы пятизначные, а правый бокс в шаблоне с переносом:
-        # «9 980» разваливалось на «998» и «0» в соседних строках
+        # у Египта объёмы пятизначные: «9 980» не рвётся
         body_pr.set('wrap', 'none')
-    for paragraph in body.findall(f'{{{A}}}p'):
-        props = paragraph.find(f'{{{A}}}pPr')
-        if props is None:
-            props = etree.Element(f'{{{A}}}pPr')
-            paragraph.insert(0, props)
-        for tag in ('lnSpc', 'spcBef', 'spcAft'):
-            node_to_drop = props.find(f'{{{A}}}{tag}')
-            if node_to_drop is not None:
-                props.remove(node_to_drop)
-        line = etree.SubElement(props, f'{{{A}}}lnSpc')
-        etree.SubElement(line, f'{{{A}}}spcPts', val=str(round(band * 75)))
-        before = etree.SubElement(props, f'{{{A}}}spcBef')
-        etree.SubElement(before, f'{{{A}}}spcPts', val='0')
-        after = etree.SubElement(props, f'{{{A}}}spcAft')
-        etree.SubElement(after, f'{{{A}}}spcPts', val='0')
+        # spAutoFit ужал бы рамку под строку – число ушло бы к верху полосы
+        for tag in ('spAutoFit', 'normAutofit'):
+            for fit in body_pr.findall(f'{{{A}}}{tag}'):
+                body_pr.replace(fit, etree.Element(f'{{{A}}}noAutofit'))
+    paragraphs = (((layout_element(totals_id) or {}).get('text') or {})
+                  .get('paragraphs') or [{}])
+    align = ALIGN_ATTR.get(paragraphs[0].get('align'))
+    own = body.findall(f'{{{A}}}p')
+    for paragraph in own:
+        props = _trade_spacing(paragraph)
+        if align:
+            props.set('algn', align)
+
+    def place(shape, row):
+        shape_xfrm = shape.find(f'{{{P}}}spPr/{{{A}}}xfrm')
+        shape_xfrm.find(f'{{{A}}}off').set('y', str(round(top + band * row)))
+        ext = shape_xfrm.find(f'{{{A}}}ext')
+        if ext is not None:
+            ext.set('cy', str(round(band)))
+        shape_body = shape.find(f'{{{P}}}txBody')
+        for index, paragraph in enumerate(shape_body.findall(f'{{{A}}}p')):
+            if index != row:
+                shape_body.remove(paragraph)
+
+    root = node.getroottree().getroot()
+    shape_id = max((int(item.get('id')) for item in root.iter(f'{{{P}}}cNvPr')
+                    if (item.get('id') or '').isdigit()), default=0)
+    props = node.find(f'{{{P}}}nvSpPr/{{{P}}}cNvPr')
+    name = props.get('name') if props is not None else 'total'
+    previous = node
+    for row in range(1, min(rows, len(own))):
+        clone = copy.deepcopy(node)
+        clone_props = clone.find(f'{{{P}}}nvSpPr/{{{P}}}cNvPr')
+        if clone_props is not None:
+            shape_id += 1
+            clone_props.set('id', str(shape_id))
+            clone_props.set('name', f'{name}_row{row + 1}')
+            for old in clone_props.findall(f'{{{A}}}extLst'):
+                clone_props.remove(old)
+        place(clone, row)
+        previous.addnext(clone)
+        previous = clone
+    place(node, 0)
 
 
 def chart_axis(ident):
@@ -3331,9 +3382,10 @@ def walk(nodes, slide, content, ctx, prefix='', chart_workbooks=None,
                     if ident != totals_id:
                         continue
                     align_trade_totals(
-                        node, chart_id,
+                        node, totals_id, chart_id,
                         len((content['charts'].get(chart_id) or {})
                             .get('categories') or []),
+                        group_shift,
                     )
                 if ident in NO_WRAP_HEADER_IDS:
                     body_pr = tx_body.find(f'{{{A}}}bodyPr')

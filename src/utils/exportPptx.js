@@ -49,7 +49,9 @@ import {
   treemapGroupFontSize,
   GENERATION_HIDDEN_PERCENT,
   hiddenShareLabel,
+  DASH_TREEMAP_LABELS,
 } from './sheetChart';
+import { treemapShapes } from './treemapShapes';
 
 // Элементы колонок, стоящих напротив строк графиков: id → график и номер
 // строки сверху. Заполняется из тех же констант, что в Sheet.jsx.
@@ -92,6 +94,14 @@ const NO_WRAP_HEADER_IDS = new Set([
   'p1-tr_b',
   'p1-res_year',
   'p1-tr_b_year',
+  // места шапки: «37/54» (36,7 px) шире поля рамки ВВП по ППС
+  // (29,7 px) – PowerPoint рвал его на «37/5» + «4»
+  'p1-gdp_ppp_rank',
+  'p1-gdp_n_rank',
+  'p1-pop_rank',
+  'p1-fert_rank',
+  'p1-sur_rank',
+  'p1-gdp_pc_ppp_rank',
 ]);
 const MIME = 'application/vnd.openxmlformats-officedocument.presentationml.presentation';
 const PACKAGE_REL = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships/package';
@@ -174,12 +184,25 @@ const layoutIds = () => {
   return nameIds;
 };
 
+// id всех фигур макета — чтобы запасной id фигуры вне макета не совпал с живой
+const knownIds = new WeakMap();
+const isLayoutId = (ids, id) => {
+  if (!knownIds.has(ids)) knownIds.set(ids, new Set(ids.values()));
+  return knownIds.get(ids).has(id);
+};
+
 const makeId = (node, seen, prefix, position) => {
   const name = shapeName(node, position);
   const key = `${prefix}${name}`;
   seen[key] = (seen[key] || 0) + 1;
+  const ids = layoutIds();
+  const id = ids.get(`${prefix}|${name}|${seen[key]}`);
+  if (id) return id;
+  // фигура вне макета (остаток прежней вёрстки в контейнере «null»): её
+  // базовый id мог отойти живой тёзке (extract_layout.py отдаёт свободный
+  // базовый id фигуре на листе) — тогда содержимое страны ложилось и сюда
   const fallback = seen[key] === 1 ? key : `${key}#${seen[key]}`;
-  return layoutIds().get(`${prefix}|${name}|${seen[key]}`) || fallback;
+  return isLayoutId(ids, fallback) ? `${fallback}~${seen[key]}` : fallback;
 };
 
 const appendElement = (parent, namespace, qualifiedName, attributes = {}) => {
@@ -2785,10 +2808,11 @@ const walk = (nodes, prefix, seen, content, onChart, onImage, onHyperlink,
         }
         const totals = TRADE_TOTALS.find((item) => item.totals === id);
         if (totals) {
-          alignTradeTotals(
-            node, totals.chart, content.charts?.[totals.chart]?.categories?.length || 0,
-            content.boxes?.[id]
-          );
+          const rows = content.charts?.[totals.chart]?.categories?.length || 0;
+          // слайд: рамку поставила раскладка (slideContent.js tradeTotals),
+          // строки там одной надписью (копии сбили бы метки exportSlide)
+          if (content.boxes?.[id]) alignTradeTotals(node, rows, content.boxes[id]);
+          else splitTradeTotals(node, id, totals.chart, rows, groupShift);
         }
         const below = TEXT_BELOW.find((item) => item.id === id);
         if (below) pushBelow(node, below.after, content, below.limit);
@@ -3080,34 +3104,40 @@ const alignColumnTotal = (node, chartId, index, content,
   });
 };
 
-// Строки колонки объёмов ставим по полосам графика торговли: высота блока
-// в шаблоне под число групп не подогнана, и к нижним полосам числа уезжают
-// на пол-строки. Область построения задана в шаблоне ручной рамкой.
-// placed — рамка колонки из контента (слайд, slideContent.js tradeTotals):
-// её ставит общий путь рамок с пересчётом в координаты группы, здесь —
-// только шаг строки. Без неё (дашборд) рамка считается по графику листа.
-const alignTradeTotals = (node, chartId, rows, placed) => {
-  const box = elementBox(chartId);
-  const plot = chartPlot(chartId);
-  if (!rows || (!placed && (!box || !plot))) return;
-
-  let band;
-  if (placed) {
-    band = placed[3] / rows;
-  } else {
-    const spPr = child(node, NS.p, 'spPr');
-    const xfrm = spPr && child(spPr, NS.a, 'xfrm');
-    const off = xfrm && child(xfrm, NS.a, 'off');
-    const ext = xfrm && child(xfrm, NS.a, 'ext');
-    if (!off || !ext) return;
-    const [, chartY, , chartH] = box;
-    band = ((plot.h || 1) * chartH) / rows;
-    off.setAttribute('y', String(Math.round((chartY + (plot.y || 0) * chartH) * EMU_PER_PX)));
-    ext.setAttribute('cy', String(Math.round(band * rows * EMU_PER_PX)));
+// Отбивки абзаца – по схеме a:pPr первыми (до bu*, tabLst, defRPr): у слайда
+// Гамбии pPr развёрнут, и в конце PowerPoint их молча отбрасывал.
+// lineSpacing – точный интервал в EMU-пунктах (null – без интервала).
+const setTradeSpacing = (paragraph, lineSpacing) => {
+  const doc = paragraph.ownerDocument;
+  let props = child(paragraph, NS.a, 'pPr');
+  if (!props) {
+    props = doc.createElementNS(NS.a, 'a:pPr');
+    paragraph.insertBefore(props, paragraph.firstChild);
   }
+  ['lnSpc', 'spcBef', 'spcAft'].forEach((name) => {
+    children(props, NS.a, name).forEach((old) => props.removeChild(old));
+  });
+  const first = props.firstChild;
+  const insert = (name, val) => {
+    const spacing = doc.createElementNS(NS.a, `a:${name}`);
+    const points = doc.createElementNS(NS.a, 'a:spcPts');
+    points.setAttribute('val', String(val));
+    spacing.appendChild(points);
+    props.insertBefore(spacing, first);
+  };
+  if (lineSpacing != null) insert('lnSpc', lineSpacing);
+  insert('spcBef', 0);
+  insert('spcAft', 0);
+  return props;
+};
 
+// Колонка объёмов на слайде: рамку из контента (slideContent.js tradeTotals)
+// ставит общий путь рамок с пересчётом в координаты группы, здесь – только
+// шаг строки по полосам графика.
+const alignTradeTotals = (node, rows, placed) => {
   const txBody = child(node, NS.p, 'txBody');
-  if (!txBody) return;
+  if (!rows || !txBody) return;
+  const band = placed[3] / rows;
   // текст прижимаем к верху: строка занимает ровно полосу
   const bodyPr = child(txBody, NS.a, 'bodyPr');
   if (bodyPr) {
@@ -3119,28 +3149,82 @@ const alignTradeTotals = (node, chartId, rows, placed) => {
     bodyPr.setAttribute('wrap', 'none');
   }
   children(txBody, NS.a, 'p').forEach((paragraph) => {
-    let props = child(paragraph, NS.a, 'pPr');
-    if (!props) {
-      props = paragraph.ownerDocument.createElementNS(NS.a, 'a:pPr');
-      paragraph.insertBefore(props, paragraph.firstChild);
-    }
-    ['lnSpc', 'spcBef', 'spcAft'].forEach((name) => {
-      children(props, NS.a, name).forEach((old) => props.removeChild(old));
-    });
-    const doc = props.ownerDocument;
-    const line = doc.createElementNS(NS.a, 'a:lnSpc');
-    const points = doc.createElementNS(NS.a, 'a:spcPts');
-    points.setAttribute('val', String(Math.round(band * 75)));
-    line.appendChild(points);
-    props.appendChild(line);
-    ['spcBef', 'spcAft'].forEach((name) => {
-      const spacing = doc.createElementNS(NS.a, `a:${name}`);
-      const zero = doc.createElementNS(NS.a, 'a:spcPts');
-      zero.setAttribute('val', '0');
-      spacing.appendChild(zero);
-      props.appendChild(spacing);
-    });
+    setTradeSpacing(paragraph, Math.round(band * 75));
   });
+};
+
+const ALIGN_ATTR = { left: 'l', right: 'r', center: 'ctr', justify: 'just' };
+
+// Колонка объёмов листа: строка – своя надпись высотой в полосу графика,
+// число по центру полосы и выровнено, как в вебе (SheetText rowPitch:
+// flex-строка, align-items: center; выравнивание – из абзацев макета).
+// Одна надпись с точным lnSpc в полосы не попадала: PowerPoint округляет
+// интервал до целого pt (12,41 → 12) и ставит базовую линию на ~3/4 строки
+// (Гвинея-Бисау: +19 px). У экспорта algn="r" задан lstStyle шаблона, веб
+// его не видит – и PowerPoint заводил выноску на четырёхзначные числа.
+const splitTradeTotals = (node, totalsId, chartId, rows, groupShift) => {
+  const box = elementBox(chartId);
+  const plot = chartPlot(chartId);
+  const spPr = child(node, NS.p, 'spPr');
+  const xfrm = spPr && child(spPr, NS.a, 'xfrm');
+  const txBody = child(node, NS.p, 'txBody');
+  if (!rows || !box || !plot || !xfrm || !child(xfrm, NS.a, 'off') || !txBody) return;
+  const doc = node.ownerDocument;
+  // полосы – в координатах фигуры (группа блока может быть сдвинута)
+  const [, chartY, , chartH] = box;
+  const top = ((chartY + (plot.y || 0) * chartH) * EMU_PER_PX - groupShift.y) / groupShift.sy;
+  const band = ((plot.h || 1) * chartH * EMU_PER_PX) / groupShift.sy / rows;
+
+  const bodyPr = child(txBody, NS.a, 'bodyPr');
+  if (bodyPr) {
+    bodyPr.setAttribute('anchor', 'ctr');
+    bodyPr.setAttribute('tIns', '0');
+    bodyPr.setAttribute('bIns', '0');
+    // у Египта объёмы пятизначные: «9 980» не рвётся
+    bodyPr.setAttribute('wrap', 'none');
+    // spAutoFit ужал бы рамку под строку – число ушло бы к верху полосы
+    ['spAutoFit', 'normAutofit'].forEach((name) => {
+      children(bodyPr, NS.a, name).forEach((fit) => {
+        bodyPr.replaceChild(doc.createElementNS(NS.a, 'a:noAutofit'), fit);
+      });
+    });
+  }
+  const align = ALIGN_ATTR[layoutElement(totalsId)?.text?.paragraphs?.[0]?.align];
+  const paragraphs = children(txBody, NS.a, 'p');
+  paragraphs.forEach((paragraph) => {
+    const props = setTradeSpacing(paragraph, null);
+    if (align) props.setAttribute('algn', align);
+  });
+
+  const place = (shape, row) => {
+    const shapeXfrm = child(child(shape, NS.p, 'spPr'), NS.a, 'xfrm');
+    child(shapeXfrm, NS.a, 'off').setAttribute('y', String(Math.round(top + band * row)));
+    const ext = child(shapeXfrm, NS.a, 'ext');
+    if (ext) ext.setAttribute('cy', String(Math.round(band)));
+    const body = child(shape, NS.p, 'txBody');
+    children(body, NS.a, 'p').forEach((paragraph, index) => {
+      if (index !== row) body.removeChild(paragraph);
+    });
+  };
+  const count = Math.min(rows, paragraphs.length);
+  const props = node.getElementsByTagNameNS(NS.p, 'cNvPr')[0];
+  const name = props?.getAttribute('name') || 'total';
+  const nextId = nextShapeId(doc);
+  let previous = node;
+  for (let row = 1; row < count; row += 1) {
+    const copy = node.cloneNode(true);
+    const copyProps = copy.getElementsByTagNameNS(NS.p, 'cNvPr')[0];
+    if (copyProps) {
+      copyProps.setAttribute('id', String(nextId()));
+      // makeId не спутает копию с колонкой
+      copyProps.setAttribute('name', `${name}_row${row + 1}`);
+      children(copyProps, NS.a, 'extLst').forEach((old) => copyProps.removeChild(old));
+    }
+    place(copy, row);
+    previous.parentNode.insertBefore(copy, previous.nextSibling);
+    previous = copy;
+  }
+  place(node, 0);
 };
 
 const parse = (xml) => new DOMParser().parseFromString(xml, 'application/xml');
@@ -3351,6 +3435,14 @@ export const exportSheet = async (country, templateUrl) => {
     for (const page of PAGES) {
       const slidePath = slideParts[pageSlides[page] - 1];
       await fillSlidePart(zip, slidePath, `p${page}-`, content);
+    }
+    // «Структура экономики» — фигурами по раскладке веба, подписи по словам
+    // (как на слайде; решение автора, 2026-10-22)
+    const treemap = layoutElement(TREEMAP_ID);
+    if (treemap && treemap.chart && content.charts?.[TREEMAP_ID]?.nodes) {
+      await treemapShapes(zip, slideParts[pageSlides[1] - 1], {
+        ...treemap.chart, nodes: content.charts[TREEMAP_ID].nodes, cellLabels: DASH_TREEMAP_LABELS,
+      }, content.boxes?.[TREEMAP_ID] || treemap.box, TREEMAP_ID.slice(TREEMAP_ID.indexOf('-') + 1));
     }
   } finally {
     variantElements = null;

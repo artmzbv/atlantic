@@ -5,7 +5,7 @@ import {
   applyContent, blankElement, hasContentFor, sheetOf,
 } from '../../utils/content';
 import {
-  columnTotalPositions, columnTotalText, rankColumnRight, textLines, webPlot,
+  DASH_TREEMAP_LABELS, columnTotalPositions, columnTotalText, rankColumnRight, textLines, webPlot,
 } from '../../utils/sheetChart';
 import {
   RESOURCE_CHART_ID,
@@ -303,9 +303,14 @@ export const sheetElements = (page, content, country, sheetLayout = layout) => {
   const sheet = sheetOf(sheetLayout, page, country);
   if (!sheet) return null;
   const hasCountryTreemap = Boolean(content?.charts?.[TREEMAP_ID]?.nodes);
-  const sourceElements = hasCountryTreemap
+  const sourceElements = (hasCountryTreemap
     ? sheet.elements.filter((element) => !TREEMAP_LEGACY_OVERLAYS.has(element.id))
-    : sheet.elements;
+    : sheet.elements)
+    // «Структура экономики» — подписи ячеек по словам, как на слайде
+    // (DASH_TREEMAP_LABELS; в выгрузке — фигурами, treemapShapes)
+    .map((element) => (hasCountryTreemap && element.id === TREEMAP_ID && element.chart
+      ? { ...element, chart: { ...element.chart, cellLabels: DASH_TREEMAP_LABELS } }
+      : element));
 
   // Блоки, снятые с листа данными страны (hidden): пустые места диаграмм
   // под примечанием о железных дорогах. Правило то же в обеих выгрузках.

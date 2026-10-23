@@ -32,6 +32,13 @@ export const seriesColor = (series, index) =>
 // Формат подписей из numFmt PowerPoint: поддерживаем проценты и разряды.
 export const makeFormatter = (formatCode) => {
   if (!formatCode) return (value) => formatNumber(value);
+  // «General» у PowerPoint — число как есть: выплаты Японии Джибути 3,5 так
+  // и подписаны «3,5», а не округлены до «4»
+  if (/^general$/i.test(formatCode)) {
+    return (value) => (value === null || value === undefined || Number.isNaN(value) ? ''
+      : new Intl.NumberFormat(numberLocale(), { maximumFractionDigits: 2, useGrouping: false })
+        .format(value));
+  }
   // Разряды разделяются, только если так задано в формате: «#,##0» и
   // «#\ ##0» — с разделителем, «0» — без. У торговли формат «0», и лишний
   // пробел («1 187» вместо «1187») расходился бы с шаблоном.
@@ -857,6 +864,14 @@ export const treemapGroupFontSize = (group) => Math.max(
 // у Сейшел быть не должно — решение автора, 2026-10-21). Одна и та же у
 // веба и выгрузки (там мозаика — фигурами, exportSlide.js). Размеры — в
 // единицах ячейки; ответ — строки и их кегль с шагом или null.
+// Подписи ячеек treemap «Структуры экономики» на дашборде — по тем же
+// правилам, что на слайде (treemapWordLabel; решение автора, 2026-10-22):
+// кегль шаблона дашборда 6 pt (8 px), короткое название — не мельче 5 pt,
+// поле мозаики — как у нативного treemap дашборда (9,5 px)
+export const DASH_TREEMAP_LABELS = {
+  fontSize: 8, padX: 3.5, padY: 5, step: 9.6, inset: 9.5, words: true, minSize: 6.67,
+};
+
 const TREEMAP_SHORT = {
   'Сельское хозяйство': 'С/х',
   Добыча: 'Доб.',

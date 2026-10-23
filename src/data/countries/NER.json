@@ -5,10 +5,7 @@
  "text": {
   "p1-TextBox 3588": [
    [
-    "202",
-    "4",
-    " ",
-    "г."
+    "2024 г."
    ]
   ],
   "p1-TextBox 3671": [
@@ -297,7 +294,7 @@
   ],
   "p2-school_enrollment_primary": [
    [
-    "65 %"
+    "65%"
    ]
   ],
   "p2-primary_sub_saharan_africa": [
@@ -312,7 +309,7 @@
   ],
   "p2-school_enrollment_secondary": [
    [
-    "20 %"
+    "20%"
    ]
   ],
   "p2-secondary_sub_saharan_africa": [
@@ -327,7 +324,7 @@
   ],
   "p2-school_enrollment_tertiary": [
    [
-    "4 %"
+    "4%"
    ]
   ],
   "p2-tertiary_sub_saharan_africa": [
@@ -347,7 +344,7 @@
   ],
   "p2-gov_exp_on_edu_%_gdp": [
    [
-    "4 % ВВП"
+    "4% ВВП"
    ]
   ],
   "p2-gov_sub_saharan_africa": [
@@ -666,18 +663,18 @@
    [
     {
      "t": "В Нигере доступ к электричеству ",
-     "sz": 11.42
+     "sz": 10.05
     },
     {
      "t": "остается",
      "u": true,
      "color": "#AD1B66",
      "href": "https://africa-energy-portal.org/aep/country/niger",
-     "sz": 11.42
+     "sz": 10.05
     },
     {
      "t": " очень низким – 20,1% населения, несмотря на рост мощности электростанций и строительство новых сетей. Главные проблемы – быстро растущий спрос, недостаточная надежность снабжения, высокая энергетическая зависимость и слабое управление сектором. Страна развивает ГЭС Kandadji, солнечную и ветровую энергетику и продолжает реформировать правила и институты отрасли.",
-     "sz": 11.42
+     "sz": 10.05
     }
    ]
   ],
@@ -837,7 +834,7 @@
   ],
   "p1-agro_info": [
    [
-    "Топ-4 культуры, 2023 г.",
+    "Топ-4 культуры по объему производства, 2023 г.",
     ",",
     " млн тонн"
    ]
@@ -875,50 +872,9 @@
     "1,8%"
    ]
   ],
-  "p2-TextBox 15": [
-   [
-    "3%"
-   ]
-  ],
-  "p2-TextBox 10": [
-   [
-    "202",
-    "5",
-    " ",
-    "г."
-   ]
-  ],
-  "p2-TextBox 16": [
-   [
-    "среднее по Африке "
-   ]
-  ],
   "p2-tour_dir_empl": [
    [
     "0,5%"
-   ]
-  ],
-  "p2-TextBox 18": [
-   [
-    "2,1%"
-   ]
-  ],
-  "p2-TextBox 34": [
-   [
-    "202",
-    "5",
-    " ",
-    "г."
-   ]
-  ],
-  "p2-TextBox 38": [
-   [
-    "Прямой вклад туризма в занятость, % общей занятости"
-   ]
-  ],
-  "p2-TextBox 20": [
-   [
-    "среднее по Африке "
    ]
   ],
   "p2-rail_km": [
@@ -942,8 +898,8 @@
   "p2-mode_IPS_ru": [
    [
     {
-     "t": "Нет",
-     "sz": 10.67
+     "t": "Частичная в рамках ЗАЭВС",
+     "sz": 7.7
     }
    ]
   ],
@@ -953,16 +909,13 @@
      "t": "План/пилот",
      "sz": 10.67
     }
-   ],
-   [
-    ""
    ]
   ],
   "p2-status_dpi": [
    [
     {
      "t": "План/пилот",
-     "sz": 10.67
+     "sz": 10.66
     }
    ]
   ],
@@ -1010,6 +963,57 @@
      "t": "Около 2,4 млн человек испытывают острую нехватку продовольствия. Деградация почв и климатические шоки ежегодно лишают страну около 100 тыс. га продуктивных земель.",
      "sz": 12.0
     }
+   ]
+  ],
+  "p1-TextBox 3467": [
+   [
+    "202",
+    "4",
+    " ",
+    "г."
+   ]
+  ],
+  "p2-TextBox 3992": [
+   [
+    "3%"
+   ]
+  ],
+  "p2-TextBox 3994": [
+   [
+    "202",
+    "5",
+    " ",
+    "г."
+   ]
+  ],
+  "p2-TextBox 3993": [
+   [
+    "среднее ",
+    "по Африке "
+   ]
+  ],
+  "p2-TextBox 3998": [
+   [
+    "2,1%"
+   ]
+  ],
+  "p2-TextBox 3997": [
+   [
+    "202",
+    "5",
+    " ",
+    "г."
+   ]
+  ],
+  "p2-TextBox 3996": [
+   [
+    "Прямой вклад туризма в занятость, % общей занятости"
+   ]
+  ],
+  "p2-TextBox 3999": [
+   [
+    "среднее ",
+    "по Африке "
    ]
   ],
   "p1-gdp_str_year": [
@@ -1184,7 +1188,10 @@
   ],
   "p1-generation_title": [
    [
-    "Основные источники энергии - нефтепродукты и уголь"
+    {
+     "t": "Основные источники энергии – нефтепродукты и уголь",
+     "sz": 10.67
+    }
    ]
   ],
   "p1-gdp_note": [
@@ -1196,24 +1203,13 @@
    ],
    [
     {
-     "t": "В 2025 г. рост ",
-     "sz": 12.0
-    },
-    {
-     "t": "составил",
-     "u": true,
-     "color": "#AD1B66",
-     "href": "https://www.afdb.org/en/countries-west-africa-niger/niger-economic-outlook",
-     "sz": 12.0
-    },
-    {
-     "t": " 7,4% г./г. после 8,3% г./г. в 2024 г. Основной вклад внесли нефтяной сектор, сельское хозяйство, экспорт и инвестиции.",
+     "t": "В 2025 г. основной вклад в рост внесли нефтяной сектор, сельское хозяйство, экспорт и инвестиции.",
      "sz": 12.0
     }
    ],
    [
     {
-     "t": "АфБР ожидает 6,6% г./г. в 2026 г. и 6,4% г./г. в 2027 г. благодаря нефти, сельскому хозяйству и экспорту.",
+     "t": "АфБР ожидает рост ВВП на 6,6% г./г. в 2026 г. и 6,4% г./г. в 2027 г. благодаря нефти, сельскому хозяйству и экспорту.",
      "sz": 12.0
     }
    ]
@@ -1306,7 +1302,10 @@
   ],
   "p2-inbound_arrivals_title": [
    [
-    "Больше всего поездок из Франции и США"
+    {
+     "t": "Больше всего поездок из Франции и США",
+     "sz": 13.33
+    }
    ]
   ],
   "p2-total_visitors_mln": [
@@ -1353,8 +1352,8 @@
   "p2-food_title": [
    [
     {
-     "t": "Основная культура – просо",
-     "sz": 11.83
+     "t": "Основа потребления – просо",
+     "sz": 11.33
     }
    ]
   ],
@@ -2411,6 +2410,78 @@
   "p2-rail_status_chart": null
  },
  "boxes": {
+  "p2-ind_internet_rank": [
+   771.9159999999999,
+   608.89,
+   72.18,
+   29.08
+  ],
+  "p2-broad_mob_conn": [
+   731.9,
+   722.75,
+   53.21600000000001,
+   29.08
+  ],
+  "p2-broad_mob_conn_rank": [
+   771.9159999999999,
+   722.75,
+   65.54,
+   29.08
+  ],
+  "p2-h_spend_sh_gdp_rank": [
+   95.06,
+   1146.86,
+   61.232000000000006,
+   29.08
+  ],
+  "p2-fert_rate": [
+   213.87,
+   1146.86,
+   43.440000000000005,
+   29.08
+  ],
+  "p2-basic_sanit_rank": [
+   94.686,
+   1205.24,
+   61.232000000000006,
+   29.08
+  ],
+  "p2-out_pocket_exp_rank": [
+   252.756,
+   1205.24,
+   61.232000000000006,
+   29.08
+  ],
+  "p2-TextBox 78": [
+   423.7,
+   1205.24,
+   45.8,
+   29.08
+  ],
+  "p2-TextBox 79": [
+   423.7,
+   1223.75,
+   88.93,
+   17.77
+  ],
+  "p2-gov_exp_on_edu_%_gdp": [
+   424.37,
+   919.6,
+   83.6,
+   29.08
+  ],
+  "p2-mode_IPS_ru": [
+   863.8,
+   784.03,
+   127.7,
+   22.62
+  ],
+  "p2-status_dpi": [
+   995.49,
+   663.47,
+   80.2,
+   22.62
+  ],
   "p2-TextBox 49": [
    471.9200000000001,
    314.31,
@@ -2530,6 +2601,66 @@
    83.14,
    146.3,
    24.23
+  ],
+  "p1-el_rank": [
+   495.00600000000003,
+   1312.09,
+   61.232000000000006,
+   29.08
+  ],
+  "p1-el_firms_rank": [
+   604.836,
+   1312.09,
+   61.232000000000006,
+   29.08
+  ],
+  "p1-el_losses": [
+   671.27,
+   1312.09,
+   53.21600000000001,
+   29.08
+  ],
+  "p1-el_losses_africa": [
+   711.286,
+   1312.09,
+   72.63,
+   29.08
+  ],
+  "p1-el_losses_africa#2": [
+   711.286,
+   1331.48,
+   94.31,
+   29.08
+  ],
+  "p2-TextBox 3992": [
+   382.424,
+   662.43,
+   58.93,
+   29.08
+  ],
+  "p2-TextBox 3993": [
+   382.424,
+   682.93,
+   67.84,
+   25.85
+  ],
+  "p2-tour_dir_empl": [
+   337.96,
+   750.65,
+   57.664,
+   29.08
+  ],
+  "p2-TextBox 3998": [
+   382.424,
+   750.65,
+   58.93,
+   29.08
+  ],
+  "p2-TextBox 3999": [
+   382.424,
+   769.54,
+   67.84,
+   25.85
   ]
  },
  "hidden": [
@@ -2538,15 +2669,21 @@
   "p1-agro_alt_equatorial_guinea_source",
   "p1-agro_alt_equatorial_guinea_title",
   "p1-fishing_catch_chart",
+  "p1-fishing_catch_chart#2",
   "p1-fishing_catch_chart_source",
+  "p1-fishing_catch_chart_source#2",
   "p1-fishing_catch_info",
+  "p1-fishing_catch_info#2",
   "p1-fishing_processed_alt_comoros",
   "p1-fishing_processed_alt_guinea_bissau",
   "p1-fishing_processed_alt_san_tome",
   "p1-fishing_processed_alt_somalia",
   "p1-fishing_processed_chart",
+  "p1-fishing_processed_chart#2",
   "p1-fishing_processed_info",
+  "p1-fishing_processed_info#2",
   "p1-fishing_title",
+  "p1-fishing_title#2",
   "p1-poll_fuels_hh",
   "p1-poll_fuels_hh_comment",
   "p1-poll_fuels_hh_rank",
@@ -2555,34 +2692,26 @@
   "p1-sources_metrics_alt_south_sudan",
   "p1-top_com_10_rank#2",
   "p1-top_com_10_rank#3",
-  "p1-top_com_10_rank#4",
   "p1-top_com_1_rank#2",
   "p1-top_com_1_rank#3",
   "p1-top_com_1_rank#4",
   "p1-top_com_1_rank#5",
   "p1-top_com_1_rank#6",
+  "p1-top_com_1_rank#7",
+  "p1-top_com_1_share",
+  "p1-top_com_1_share#2",
+  "p1-top_com_1_share#3",
+  "p1-top_com_1_share#4",
   "p1-top_com_2_rank#2",
   "p1-top_com_2_rank#3",
-  "p1-top_com_2_rank#4",
-  "p1-top_com_3_rank#2",
-  "p1-top_com_3_rank#3",
-  "p1-top_com_4_rank#2",
-  "p1-top_com_4_rank#3",
   "p1-top_com_5_rank#2",
   "p1-top_com_5_rank#3",
-  "p1-top_com_5_rank#4",
-  "p1-top_com_6_rank#2",
-  "p1-top_com_6_rank#3",
   "p1-top_com_7_rank#2",
   "p1-top_com_7_rank#3",
-  "p1-top_com_7_rank#4",
-  "p1-top_com_8_rank#2",
-  "p1-top_com_8_rank#3",
-  "p1-top_com_9_rank#2",
-  "p1-top_com_9_rank#3",
   "p1-top_com_alt_chad_prod",
   "p1-top_com_alt_chad_text",
   "p1-top_com_alt_djibouti",
+  "p1-top_com_alt_djibouti#2",
   "p1-top_com_alt_eswatini_prod",
   "p1-top_com_alt_eswatini_text",
   "p1-top_com_alt_lesotho_prod",
@@ -2592,23 +2721,21 @@
   "p1-top_com_alt_source#3",
   "p1-top_com_alt_source#4",
   "p1-top_com_alt_source_djibouti",
+  "p1-top_com_alt_source_djibouti#2",
   "p1-top_com_alt_south_sudan_prod",
   "p1-top_com_alt_south_sudan_text",
-  "p1-top_com_chart#2",
-  "p1-top_com_chart#3",
-  "p1-top_com_chart#4",
-  "p1-top_com_chart#5",
-  "p1-top_com_chart#6",
   "p1-top_com_chart_alt_djibouti",
-  "p1-top_com_info#2",
-  "p1-top_com_info#3",
-  "p1-top_com_info#4",
-  "p1-top_com_info#5",
+  "p1-top_com_chart_alt_djibouti#2",
   "p1-top_com_info_alt_chad_prod",
   "p1-top_com_info_alt_djibouti",
+  "p1-top_com_info_alt_djibouti#2",
   "p1-top_com_info_alt_eswatini_prod",
   "p1-top_com_info_alt_lesotho_prod",
   "p1-top_com_info_alt_south_sudan_prod",
+  "p1-top_com_info_com_1",
+  "p1-top_com_info_com_1#2",
+  "p1-top_com_info_com_1#3",
+  "p1-top_com_info_com_1#4",
   "p1-top_com_source#2",
   "p1-top_com_source#3",
   "p1-top_com_source#4",
@@ -2618,6 +2745,7 @@
   "p1-top_com_subtitle#4",
   "p1-top_com_subtitle#5",
   "p1-top_com_subtitle#6",
+  "p1-top_com_subtitle#7",
   "p1-top_com_text#2",
   "p1-top_com_text#3",
   "p1-top_com_text#4",

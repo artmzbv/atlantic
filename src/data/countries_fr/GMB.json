@@ -4,10 +4,7 @@
  "text": {
   "p1-TextBox 3588": [
    [
-    "202",
-    "4",
-    " ",
-    "г."
+    "2024 г."
    ]
   ],
   "p1-TextBox 3671": [
@@ -322,7 +319,7 @@
   ],
   "p2-school_enrollment_primary": [
    [
-    "99 %"
+    "99%"
    ]
   ],
   "p2-primary_sub_saharan_africa": [
@@ -337,7 +334,10 @@
   ],
   "p2-school_enrollment_secondary": [
    [
-    "107 %"
+    {
+     "t": "107%",
+     "sz": 15.0
+    }
    ]
   ],
   "p2-secondary_sub_saharan_africa": [
@@ -352,7 +352,7 @@
   ],
   "p2-school_enrollment_tertiary": [
    [
-    "13 %"
+    "13%"
    ]
   ],
   "p2-tertiary_sub_saharan_africa": [
@@ -859,50 +859,9 @@
     "7%"
    ]
   ],
-  "p2-TextBox 15": [
-   [
-    "3%"
-   ]
-  ],
-  "p2-TextBox 10": [
-   [
-    "202",
-    "5",
-    " ",
-    "г."
-   ]
-  ],
-  "p2-TextBox 16": [
-   [
-    "среднее по Африке "
-   ]
-  ],
   "p2-tour_dir_empl": [
    [
     "5,7%"
-   ]
-  ],
-  "p2-TextBox 18": [
-   [
-    "2,1%"
-   ]
-  ],
-  "p2-TextBox 34": [
-   [
-    "202",
-    "5",
-    " ",
-    "г."
-   ]
-  ],
-  "p2-TextBox 38": [
-   [
-    "Прямой вклад туризма в занятость, % общей занятости"
-   ]
-  ],
-  "p2-TextBox 20": [
-   [
-    "среднее по Африке "
    ]
   ],
   "p2-rail_km": [
@@ -937,16 +896,13 @@
      "t": "Prévu/pilote",
      "sz": 10.67
     }
-   ],
-   [
-    ""
    ]
   ],
   "p2-status_dpi": [
    [
     {
      "t": "Prévu/pilote",
-     "sz": 10.67
+     "sz": 10.66
     }
    ]
   ],
@@ -994,6 +950,57 @@
      "t": "L'agriculture locale couvre moins de la moitié des besoins alimentaires du pays. Environ 29 % des habitants manquent de nourriture.",
      "sz": 12.0
     }
+   ]
+  ],
+  "p1-TextBox 3467": [
+   [
+    "202",
+    "4",
+    " ",
+    "г."
+   ]
+  ],
+  "p2-TextBox 3992": [
+   [
+    "3%"
+   ]
+  ],
+  "p2-TextBox 3994": [
+   [
+    "202",
+    "5",
+    " ",
+    "г."
+   ]
+  ],
+  "p2-TextBox 3993": [
+   [
+    "среднее ",
+    "по Африке "
+   ]
+  ],
+  "p2-TextBox 3998": [
+   [
+    "2,1%"
+   ]
+  ],
+  "p2-TextBox 3997": [
+   [
+    "202",
+    "5",
+    " ",
+    "г."
+   ]
+  ],
+  "p2-TextBox 3996": [
+   [
+    "Прямой вклад туризма в занятость, % общей занятости"
+   ]
+  ],
+  "p2-TextBox 3999": [
+   [
+    "среднее ",
+    "по Африке "
    ]
   ],
   "p1-TextBox 11": [
@@ -1139,7 +1146,10 @@
   ],
   "p1-generation_title": [
    [
-    "Основной источник энергии - нефтепродукты"
+    {
+     "t": "Principale source d'énergie – produits pétroliers",
+     "sz": 13.33
+    }
    ]
   ],
   "p1-gdp_note": [
@@ -1168,7 +1178,7 @@
    ],
    [
     {
-     "t": "АфБР ожидает 4,9% г./г. в 2026 г. и 5,0% г./г. в 2027 г. Основными источниками роста останутся туризм, торговля и сельское хозяйство.",
+     "t": "La BAD prévoit une croissance du PIB de 4,9 % en 2026 et de 5,0 % en 2027. Le tourisme, le commerce et l'agriculture resteront les principaux moteurs de la croissance.",
      "sz": 12.0
     }
    ]
@@ -1309,7 +1319,10 @@
   ],
   "p2-inbound_arrivals_title": [
    [
-    "Principaux marchés émetteurs : le Royaume-Uni et les Pays-Bas"
+    {
+     "t": "Principaux marchés émetteurs : le Royaume-Uni et les Pays-Bas",
+     "sz": 11.75
+    }
    ]
   ],
   "p2-total_visitors_mln": [
@@ -1361,8 +1374,8 @@
   "p2-food_title": [
    [
     {
-     "t": "Culture principale – riz",
-     "sz": 12.83
+     "t": "Aliment de base – riz",
+     "sz": 12.33
     }
    ]
   ],

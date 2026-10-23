@@ -467,7 +467,17 @@ const SheetChart = ({
       const catSize = chart.axis?.catFont?.sz || 8;
       const longestCat = Math.max(0, ...(chart.categories || [])
         .map((name) => textWidth(name, catSize)));
-      columnPlot.bottom = Math.max(columnPlot.bottom, Math.ceil(longestCat + catSize * 0.5 + 2));
+      const labelBand = Math.ceil(longestCat + catSize * 0.5 + 2);
+      // У столбиков, если подписи в шаблонную полосу не влезают, PowerPoint
+      // ручную рамку не соблюдает, а раскладывает низ сам: под осью длина
+      // подписи плюс ~2 кегля (добыча Лесото: рамка 20 px, в рендере
+      // выгрузки ось на 33 px выше низа графика). Влезают – рамка как есть
+      // (Эсватини 38 px; Чад и Южный Судан – рамка import_gdp, 32 px).
+      // Линейный график ВВП на слайде – прежним правилом.
+      const relaid = chart.kind !== 'line' && columnPlot.bottom < labelBand
+        ? Math.ceil(longestCat + catSize * 2)
+        : labelBand;
+      columnPlot.bottom = Math.max(columnPlot.bottom, relaid);
     }
   }
 
@@ -1413,7 +1423,7 @@ const SheetChart = ({
           {chart.axis?.valVisible !== false && (
             <YAxis
               {...valueAxisProps}
-              tick={valTick}
+              tick={chart.axis?.valLabels !== false ? valTick : false}
               tickLine={tickLineProps(chart.axis?.valLine, chart.axis?.valTick)}
               axisLine={axisLineProps(chart.axis?.valLine)}
               tickFormatter={format}
@@ -1513,7 +1523,8 @@ const SheetChart = ({
             {...valueAxisProps}
             type="number"
             hide={chart.axis?.valVisible === false}
-            tick={valueTickRoom ? valTick : false}
+            // подписи оси скрыты в шаблоне (tickLblPos="none") — только деления
+            tick={valueTickRoom && chart.axis?.valLabels !== false ? valTick : false}
             tickLine={tickLineProps(chart.axis?.valLine, chart.axis?.valTick)}
             axisLine={axisLineProps(chart.axis?.valLine)}
             tickFormatter={format}
@@ -1548,7 +1559,11 @@ const SheetChart = ({
             <XAxis
               dataKey="label"
               interval={0}
-              tick={<MultilineTick font={catTick} />}
+              // повёрнутые подписи (catRot) — и у столбиков: у добычи Лесото
+              // девять лет в узкой рамке стоят вертикально, как в PowerPoint
+              tick={chart.axis?.catRot
+                ? <RotatedTick font={catTick} angle={chart.axis.catRot} />
+                : <MultilineTick font={catTick} />}
               tickLine={tickLineProps(chart.axis?.catLine, chart.axis?.catTick)}
               axisLine={axisLineProps(chart.axis?.catLine) || { stroke: '#D9D9D9' }}
               height={columnPlot ? Math.max(Math.round(columnPlot.bottom), 1) : undefined}
@@ -1563,7 +1578,7 @@ const SheetChart = ({
           {chart.axis?.valVisible !== false && (
             <YAxis
               {...valueAxisProps}
-              tick={valTick}
+              tick={chart.axis?.valLabels !== false ? valTick : false}
               // линия и деления оси — как в шаблоне, а не «по умолчанию»
               tickLine={tickLineProps(chart.axis?.valLine, chart.axis?.valTick)}
               axisLine={axisLineProps(chart.axis?.valLine)}

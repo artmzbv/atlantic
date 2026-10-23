@@ -4,10 +4,7 @@
  "text": {
   "p1-TextBox 3588": [
    [
-    "202",
-    "4",
-    " ",
-    "г."
+    "2024"
    ]
   ],
   "p1-TextBox 3671": [
@@ -663,18 +660,18 @@
    [
     {
      "t": "Gabon ",
-     "sz": 11.02
+     "sz": 9.7
     },
     {
      "t": "is",
      "u": true,
      "color": "#AD1B66",
      "href": "https://africa-energy-portal.org/aep/country/gabon",
-     "sz": 11.02
+     "sz": 9.7
     },
     {
      "t": " among Africa's most electrified countries, but access is highly uneven: 99.2% in cities versus 43% in rural areas. About 60% of electricity comes from costly thermal plants despite huge hydropower potential. The main problems are high generation costs, underinvestment in grid renewal and expansion, losses from poor maintenance and weak sector governance.",
-     "sz": 11.02
+     "sz": 9.7
     }
    ]
   ],
@@ -834,7 +831,7 @@
   ],
   "p1-agro_info": [
    [
-    "Top 4 crops, 2023",
+    "Top 4 crops by production volume, 2023",
     ",",
     " thous. t"
    ]
@@ -872,50 +869,9 @@
     "1%"
    ]
   ],
-  "p2-TextBox 15": [
-   [
-    "3%"
-   ]
-  ],
-  "p2-TextBox 10": [
-   [
-    "202",
-    "5",
-    " ",
-    "г."
-   ]
-  ],
-  "p2-TextBox 16": [
-   [
-    "среднее по Африке "
-   ]
-  ],
   "p2-tour_dir_empl": [
    [
     "0.9%"
-   ]
-  ],
-  "p2-TextBox 18": [
-   [
-    "2.1%"
-   ]
-  ],
-  "p2-TextBox 34": [
-   [
-    "202",
-    "5",
-    " ",
-    "г."
-   ]
-  ],
-  "p2-TextBox 38": [
-   [
-    "Прямой вклад туризма в занятость, % общей занятости"
-   ]
-  ],
-  "p2-TextBox 20": [
-   [
-    "среднее по Африке "
    ]
   ],
   "p2-rail_km": [
@@ -953,16 +909,13 @@
      "t": "Plan/pilot",
      "sz": 10.67
     }
-   ],
-   [
-    ""
    ]
   ],
   "p2-status_dpi": [
    [
     {
      "t": "Plan/pilot",
-     "sz": 10.67
+     "sz": 10.66
     }
    ]
   ],
@@ -1012,9 +965,60 @@
     }
    ]
   ],
+  "p1-TextBox 3467": [
+   [
+    "202",
+    "4",
+    " ",
+    "г."
+   ]
+  ],
+  "p2-TextBox 3992": [
+   [
+    "3%"
+   ]
+  ],
+  "p2-TextBox 3994": [
+   [
+    "202",
+    "5",
+    " ",
+    "г."
+   ]
+  ],
+  "p2-TextBox 3993": [
+   [
+    "среднее ",
+    "по Африке "
+   ]
+  ],
+  "p2-TextBox 3998": [
+   [
+    "2.1%"
+   ]
+  ],
+  "p2-TextBox 3997": [
+   [
+    "202",
+    "5",
+    " ",
+    "г."
+   ]
+  ],
+  "p2-TextBox 3996": [
+   [
+    "Прямой вклад туризма в занятость, % общей занятости"
+   ]
+  ],
+  "p2-TextBox 3999": [
+   [
+    "среднее ",
+    "по Африке "
+   ]
+  ],
   "p1-gdp_str_year": [
    [
-    "GDP by sector (value added), 2022"
+    "Структура ВВП по добавленной стоимости в 2022 г."
    ]
   ],
   "p1-gdp_str_source": [
@@ -1145,7 +1149,10 @@
   ],
   "p1-generation_title": [
    [
-    "Main energy sources – gas and hydropower"
+    {
+     "t": "Main energy sources – gas and hydropower",
+     "sz": 10.67
+    }
    ]
   ],
   "p1-gdp_note": [
@@ -1168,13 +1175,13 @@
      "sz": 12.0
     },
     {
-     "t": " from 3.4% y/y to 2.7% y/y due to declines in oil production, mining, forestry and transport.",
+     "t": " due to declines in oil, mining, forestry and transport.",
      "sz": 12.0
     }
    ],
    [
     {
-     "t": "The AfDB projects 3.0% y/y in 2026 and 3.1% y/y in 2027, driven by construction, agriculture, agro-processing, industry, services and investment.",
+     "t": "The AfDB projects GDP growth of 3.0% y/y in 2026 and 3.1% y/y in 2027, driven by construction, agriculture, agro-processing, industry, services and investment.",
      "sz": 12.0
     }
    ]
@@ -1232,7 +1239,10 @@
   ],
   "p2-inbound_arrivals_title": [
    [
-    "Top source markets: France and Cameroon"
+    {
+     "t": "Top source markets: France and Cameroon",
+     "sz": 13.33
+    }
    ]
   ],
   "p2-total_visitors_mln": [
@@ -1284,8 +1294,8 @@
   "p2-food_title": [
    [
     {
-     "t": "Main crop – wheat",
-     "sz": 10.83
+     "t": "Staple food – wheat",
+     "sz": 10.33
     }
    ]
   ],
@@ -2028,14 +2038,14 @@
    ],
    "series": [
     {
-     "name": "Gabon,\nAfDB, May 2026",
+     "name": "Gabon,\nAfDB, June 2026",
      "values": [
       null,
       null,
       null,
       null,
       3.2,
-      2.6841,
+      3.0,
       3.0906,
       null,
       null,

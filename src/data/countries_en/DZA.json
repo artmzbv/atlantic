@@ -4,10 +4,7 @@
  "text": {
   "p1-TextBox 3588": [
    [
-    "202",
-    "4",
-    " ",
-    "г."
+    "2024"
    ]
   ],
   "p1-TextBox 3671": [
@@ -395,7 +392,10 @@
   ],
   "p2-school_enrollment_secondary": [
    [
-    "105%"
+    {
+     "t": "105%",
+     "sz": 15.0
+    }
    ]
   ],
   "p2-secondary_sub_saharan_africa": [
@@ -735,18 +735,18 @@
    [
     {
      "t": "Algeria is almost fully electrified: 99.7% of the population has access. The sector's main problems relate not to access but to heavy dependence on oil and gas, aging fields, weak foreign investment in exploration, slow development of clean energy and excess generating capacity. The country ",
-     "sz": 9.91
+     "sz": 8.72
     },
     {
      "t": "is ramping up",
      "u": true,
      "color": "#AD1B66",
      "href": "https://africa-energy-portal.org/aep/country/algeria",
-     "sz": 9.91
+     "sz": 8.72
     },
     {
      "t": " hydrocarbon output while developing solar and wind power and green hydrogen – hydrogen produced using renewable energy; the renewables target is 15 GW by 2035.",
-     "sz": 9.91
+     "sz": 8.72
     }
    ]
   ],
@@ -906,7 +906,7 @@
   ],
   "p1-agro_info": [
    [
-    "Топ-4 культуры, 2023 г.",
+    "Топ-4 культуры по объему производства, 2023 г.",
     ",",
     " млн тонн"
    ]
@@ -944,50 +944,9 @@
     "2.1%"
    ]
   ],
-  "p2-TextBox 15": [
-   [
-    "3%"
-   ]
-  ],
-  "p2-TextBox 10": [
-   [
-    "202",
-    "5",
-    " ",
-    "г."
-   ]
-  ],
-  "p2-TextBox 16": [
-   [
-    "среднее по Африке "
-   ]
-  ],
   "p2-tour_dir_empl": [
    [
     "2%"
-   ]
-  ],
-  "p2-TextBox 18": [
-   [
-    "2.1%"
-   ]
-  ],
-  "p2-TextBox 34": [
-   [
-    "202",
-    "5",
-    " ",
-    "г."
-   ]
-  ],
-  "p2-TextBox 38": [
-   [
-    "Прямой вклад туризма в занятость, % общей занятости"
-   ]
-  ],
-  "p2-TextBox 20": [
-   [
-    "среднее по Африке "
    ]
   ],
   "p2-rail_km": [
@@ -1015,7 +974,7 @@
    [
     {
      "t": "Межсекторная",
-     "sz": 9.57
+     "sz": 10.66
     }
    ]
   ],
@@ -1025,9 +984,6 @@
      "t": "Launched",
      "sz": 10.67
     }
-   ],
-   [
-    ""
    ]
   ],
   "p2-status_dpi": [
@@ -1084,9 +1040,60 @@
     }
    ]
   ],
+  "p1-TextBox 3467": [
+   [
+    "202",
+    "4",
+    " ",
+    "г."
+   ]
+  ],
+  "p2-TextBox 3992": [
+   [
+    "3%"
+   ]
+  ],
+  "p2-TextBox 3994": [
+   [
+    "202",
+    "5",
+    " ",
+    "г."
+   ]
+  ],
+  "p2-TextBox 3993": [
+   [
+    "среднее ",
+    "по Африке "
+   ]
+  ],
+  "p2-TextBox 3998": [
+   [
+    "2.1%"
+   ]
+  ],
+  "p2-TextBox 3997": [
+   [
+    "202",
+    "5",
+    " ",
+    "г."
+   ]
+  ],
+  "p2-TextBox 3996": [
+   [
+    "Прямой вклад туризма в занятость, % общей занятости"
+   ]
+  ],
+  "p2-TextBox 3999": [
+   [
+    "среднее ",
+    "по Африке "
+   ]
+  ],
   "p1-gdp_str_year": [
    [
-    "GDP by sector (value added), 2022"
+    "Структура ВВП по добавленной стоимости в 2022 г."
    ]
   ],
   "p1-gdp_str_source": [
@@ -1217,7 +1224,10 @@
   ],
   "p1-generation_title": [
    [
-    "Main energy source – gas"
+    {
+     "t": "Main energy source – gas",
+     "sz": 10.67
+    }
    ]
   ],
   "p1-gdp_note": [
@@ -1229,24 +1239,24 @@
    ],
    [
     {
-     "t": "In 2025, growth ",
+     "t": "In 2025, the economy ",
      "sz": 12.0
     },
     {
-     "t": "slowed",
+     "t": "was supported",
      "u": true,
      "color": "#AD1B66",
      "href": "https://www.afdb.org/en/countries-north-africa-peoples-democratic-republic-algeria/algeria-economic-outlook",
      "sz": 12.0
     },
     {
-     "t": " from 3.6% to 3.3% y/y. The economy was supported by manufacturing, agriculture, investment and household consumption.",
+     "t": " by manufacturing, agriculture, investment and household consumption.",
      "sz": 12.0
     }
    ],
    [
     {
-     "t": "The AfDB projects 4.1% y/y in 2026 and 4.2% y/y in 2027, driven by the recovery of the hydrocarbon sector and higher oil quotas.",
+     "t": "The AfDB projects GDP growth of 4.1% y/y in 2026 and 4.2% y/y in 2027, driven by the recovery of the hydrocarbon sector and higher oil quotas.",
      "sz": 12.0
     }
    ]
@@ -1302,7 +1312,10 @@
   ],
   "p2-inbound_arrivals_title": [
    [
-    "Most arrivals from Tunisia and France"
+    {
+     "t": "Most arrivals from Tunisia and France",
+     "sz": 13.33
+    }
    ]
   ],
   "p2-total_visitors_mln": [
@@ -1349,8 +1362,8 @@
   "p2-food_title": [
    [
     {
-     "t": "Main crop – wheat",
-     "sz": 10.83
+     "t": "Staple food – wheat",
+     "sz": 10.33
     }
    ]
   ],

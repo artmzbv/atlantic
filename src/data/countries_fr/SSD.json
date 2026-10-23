@@ -4,10 +4,7 @@
  "text": {
   "p1-TextBox 3588": [
    [
-    "202",
-    "4",
-    " ",
-    "г."
+    "2024"
    ]
   ],
   "p1-TextBox 3671": [
@@ -296,7 +293,7 @@
   ],
   "p2-school_enrollment_primary": [
    [
-    "98 %"
+    "98%"
    ]
   ],
   "p2-primary_sub_saharan_africa": [
@@ -311,7 +308,10 @@
   ],
   "p2-school_enrollment_secondary": [
    [
-    "122 %"
+    {
+     "t": "122%",
+     "sz": 15.0
+    }
    ]
   ],
   "p2-secondary_sub_saharan_africa": [
@@ -326,7 +326,7 @@
   ],
   "p2-school_enrollment_tertiary": [
    [
-    "1 %"
+    "1%"
    ]
   ],
   "p2-tertiary_sub_saharan_africa": [
@@ -637,18 +637,18 @@
    [
     {
      "t": "Le Soudan du Sud possède l'un des systèmes électriques les plus fragiles d'Afrique : en 2023, seuls 5 % de la population avaient accès à l'électricité. Les conflits ",
-     "sz": 10.91
+     "sz": 9.6
     },
     {
      "t": "ont détruit",
      "u": true,
      "color": "#AD1B66",
      "href": "https://africa-energy-portal.org/aep/country/south-sudan",
-     "sz": 10.91
+     "sz": 9.6
     },
     {
      "t": " une grande partie des infrastructures ; la production d'électricité dépend surtout des combustibles fossiles et les ménages de la biomasse, la part des renouvelables étant d'environ 1 %. S'y ajoute une gestion défaillante des projets d'infrastructure ; les autorités étudient le solaire et les solutions autonomes.",
-     "sz": 10.91
+     "sz": 9.6
     }
    ]
   ],
@@ -808,7 +808,7 @@
   ],
   "p1-agro_info": [
    [
-    "4 principales cultures, 2022",
+    "4 principales cultures par volume de production, 2022",
     ",",
     " kt"
    ]
@@ -846,50 +846,9 @@
     "0%"
    ]
   ],
-  "p2-TextBox 15": [
-   [
-    "3%"
-   ]
-  ],
-  "p2-TextBox 10": [
-   [
-    "202",
-    "5",
-    " ",
-    "г."
-   ]
-  ],
-  "p2-TextBox 16": [
-   [
-    "среднее по Африке "
-   ]
-  ],
   "p2-tour_dir_empl": [
    [
     "0%"
-   ]
-  ],
-  "p2-TextBox 18": [
-   [
-    "2,1%"
-   ]
-  ],
-  "p2-TextBox 34": [
-   [
-    "202",
-    "5",
-    " ",
-    "г."
-   ]
-  ],
-  "p2-TextBox 38": [
-   [
-    "Прямой вклад туризма в занятость, % общей занятости"
-   ]
-  ],
-  "p2-TextBox 20": [
-   [
-    "среднее по Африке "
    ]
   ],
   "p2-rail_km": [
@@ -924,16 +883,13 @@
      "t": "Non",
      "sz": 10.67
     }
-   ],
-   [
-    ""
    ]
   ],
   "p2-status_dpi": [
    [
     {
      "t": "Prévu/pilote",
-     "sz": 10.67
+     "sz": 10.66
     }
    ]
   ],
@@ -988,9 +944,60 @@
     }
    ]
   ],
+  "p1-TextBox 3467": [
+   [
+    "202",
+    "4",
+    " ",
+    "г."
+   ]
+  ],
+  "p2-TextBox 3992": [
+   [
+    "3%"
+   ]
+  ],
+  "p2-TextBox 3994": [
+   [
+    "202",
+    "5",
+    " ",
+    "г."
+   ]
+  ],
+  "p2-TextBox 3993": [
+   [
+    "среднее ",
+    "по Африке "
+   ]
+  ],
+  "p2-TextBox 3998": [
+   [
+    "2,1%"
+   ]
+  ],
+  "p2-TextBox 3997": [
+   [
+    "202",
+    "5",
+    " ",
+    "г."
+   ]
+  ],
+  "p2-TextBox 3996": [
+   [
+    "Прямой вклад туризма в занятость, % общей занятости"
+   ]
+  ],
+  "p2-TextBox 3999": [
+   [
+    "среднее ",
+    "по Африке "
+   ]
+  ],
   "p1-gdp_str_year": [
    [
-    "Structure du PIB (valeur ajoutée), 2022"
+    "Структура ВВП по добавленной стоимости в 2022 г."
    ]
   ],
   "p1-gdp_str_source": [
@@ -1150,37 +1157,40 @@
   ],
   "p1-generation_title": [
    [
-    "Principale source d'énergie – produits pétroliers"
+    {
+     "t": "Principale source d'énergie – produits pétroliers",
+     "sz": 10.67
+    }
    ]
   ],
   "p1-gdp_note": [
    [
     {
      "t": "Croissance annuelle moyenne de 10,4 % sur 2021–2025.",
-     "sz": 12.0
+     "sz": 11.69
     }
    ],
    [
     {
      "t": "Au cours de l'exercice 2024/25, l'économie ",
-     "sz": 12.0
+     "sz": 11.69
     },
     {
      "t": "a progressé",
      "u": true,
      "color": "#AD1B66",
      "href": "https://www.afdb.org/en/countries/east-africa/south-sudan/south-sudan-economic-outlook",
-     "sz": 12.0
+     "sz": 11.69
     },
     {
      "t": " de 4,0 % après une contraction de 27,6 % en 2023/24. La reprise tient au redémarrage des exportations pétrolières et à l'amélioration de la production agricole.",
-     "sz": 12.0
+     "sz": 11.69
     }
    ],
    [
     {
-     "t": "La BAD prévoit 22,0 % pour l'exercice 2025/26 et 6,8 % pour 2026/27 grâce à la poursuite de la hausse des exportations pétrolières.",
-     "sz": 12.0
+     "t": "La BAD prévoit une croissance du PIB de 22,0 % pour l'exercice 2025/26 et 6,8 % pour 2026/27 grâce à la poursuite de la hausse des exportations pétrolières.",
+     "sz": 11.69
     }
    ]
   ],
@@ -1250,26 +1260,68 @@
   ],
   "p2-tourism_alt_info_south_sudan": [
    [
-    "При природном туристическом потенциале туристическая отрасль неразвита. Несколько местных компаний ",
-    "проводят",
-    " около 200 коротких туров в год"
+    {
+     "t": "При природном туристическом потенциале туристическая отрасль неразвита. Несколько местных компаний ",
+     "sz": 8.02
+    },
+    {
+     "t": "проводят",
+     "sz": 8.02
+    },
+    {
+     "t": " около 200 коротких туров в год",
+     "sz": 8.02
+    }
    ],
    [
-    "В 2024 г. ",
-    "принят",
-    " новый закон о туризме, а в 2025 г. ",
-    "запущена",
-    " система классификации гостиниц "
+    {
+     "t": "В 2024 г. ",
+     "sz": 8.02
+    },
+    {
+     "t": "принят",
+     "sz": 8.02
+    },
+    {
+     "t": " новый закон о туризме, а в 2025 г. ",
+     "sz": 8.02
+    },
+    {
+     "t": "запущена",
+     "sz": 8.02
+    },
+    {
+     "t": " система классификации гостиниц ",
+     "sz": 8.02
+    }
    ],
    [
-    "Сектор ",
-    "сдерживают",
-    " проблемы безопасности, слабая инфраструктура и дефицит кадров "
+    {
+     "t": "Сектор ",
+     "sz": 8.02
+    },
+    {
+     "t": "сдерживают",
+     "sz": 8.02
+    },
+    {
+     "t": " проблемы безопасности, слабая инфраструктура и дефицит кадров ",
+     "sz": 8.02
+    }
    ],
    [
-    "Ключевой ресурс – парк ",
-    "Бома–Бадингило",
-    ", (место миграции 6 млн антилоп). В 2026 г. Он стал первым объектом наследия ЮНЕСКО в стране и одновременно внесен в список наследия под угрозой"
+    {
+     "t": "Ключевой ресурс – парк ",
+     "sz": 8.02
+    },
+    {
+     "t": "Бома–Бадингило",
+     "sz": 8.02
+    },
+    {
+     "t": ", (место миграции 6 млн антилоп). В 2026 г. Он стал первым объектом наследия ЮНЕСКО в стране и одновременно внесен в список наследия под угрозой",
+     "sz": 8.02
+    }
    ]
   ],
   "p2-rails_alt_south_sudan_text": [
@@ -1312,6 +1364,16 @@
     "Добыча нефти, млн тонн"
    ]
   ],
+  "p1-top_com_info_com_1#3": [
+   [
+    "part mondiale du pétrole, 2024"
+   ]
+  ],
+  "p1-top_com_1_share#3": [
+   [
+    "0,1%"
+   ]
+  ],
   "p2-water_caption": [
    [
     "Доступ к улучшенным источникам воды (менее 30 мин. на поход туда-обратно), доля населения, 2024 г."
@@ -1345,8 +1407,8 @@
   "p2-food_title": [
    [
     {
-     "t": "Culture principale – sorgho",
-     "sz": 11.83
+     "t": "Aliment de base – sorgho",
+     "sz": 11.33
     }
    ]
   ],
@@ -1433,59 +1495,9 @@
     "Доля мировой добычи, 2024 г."
    ]
   ],
-  "p1-top_com_info#4": [
-   [
-    "Доля мировой добычи, 2024 г."
-   ]
-  ],
-  "p1-top_com_1_rank#4": [
+  "p1-top_com_1_rank#6": [
    [
     "44e"
-   ]
-  ],
-  "p1-top_com_2_rank#2": [
-   [
-    ""
-   ]
-  ],
-  "p1-top_com_3_rank#2": [
-   [
-    ""
-   ]
-  ],
-  "p1-top_com_4_rank#2": [
-   [
-    ""
-   ]
-  ],
-  "p1-top_com_5_rank#2": [
-   [
-    ""
-   ]
-  ],
-  "p1-top_com_6_rank#2": [
-   [
-    ""
-   ]
-  ],
-  "p1-top_com_7_rank#2": [
-   [
-    ""
-   ]
-  ],
-  "p1-top_com_8_rank#2": [
-   [
-    ""
-   ]
-  ],
-  "p1-top_com_9_rank#2": [
-   [
-    ""
-   ]
-  ],
-  "p1-top_com_10_rank#2": [
-   [
-    ""
    ]
   ]
  },
@@ -2463,25 +2475,13 @@
      "name": "Production du Soudan du Sud, milliers de t",
      "color": "#4190CB"
     }
-   ]
-  },
-  "p1-top_com_chart#5": {
-   "categories": [
-    "Pétrole"
    ],
-   "series": [
-    {
-     "name": "Share in %",
-     "values": [
-      0.000928
-     ]
-    }
-   ],
-   "valCeiling": 1,
-   "valHeadroom": 0.5,
-   "rankChars": 4,
-   "valNumFmt": "0.0%",
-   "valUnit": 0.001
+   "plot": {
+    "x": 0.1290930257170071,
+    "y": 0.11302133078637376,
+    "w": 0.791004339083501,
+    "h": 0.6339382362304998
+   }
   }
  },
  "tables": {

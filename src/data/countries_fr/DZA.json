@@ -4,10 +4,7 @@
  "text": {
   "p1-TextBox 3588": [
    [
-    "202",
-    "4",
-    " ",
-    "г."
+    "2024"
    ]
   ],
   "p1-TextBox 3671": [
@@ -380,7 +377,7 @@
   ],
   "p2-school_enrollment_primary": [
    [
-    "106 %"
+    "106%"
    ]
   ],
   "p2-primary_sub_saharan_africa": [
@@ -395,7 +392,10 @@
   ],
   "p2-school_enrollment_secondary": [
    [
-    "105 %"
+    {
+     "t": "105%",
+     "sz": 15.0
+    }
    ]
   ],
   "p2-secondary_sub_saharan_africa": [
@@ -410,7 +410,7 @@
   ],
   "p2-school_enrollment_tertiary": [
    [
-    "54 %"
+    "54%"
    ]
   ],
   "p2-tertiary_sub_saharan_africa": [
@@ -735,18 +735,18 @@
    [
     {
      "t": "L'Algérie est presque entièrement électrifiée : 99,7 % de la population a accès à l'électricité. Les principaux problèmes du secteur ne tiennent pas à l'accès, mais à la forte dépendance au pétrole et au gaz, au vieillissement des gisements, à la faiblesse des investissements étrangers dans l'exploration, à la lenteur du développement des énergies propres et aux surcapacités de production. Le pays ",
-     "sz": 9.91
+     "sz": 8.72
     },
     {
      "t": "accroît",
      "u": true,
      "color": "#AD1B66",
      "href": "https://africa-energy-portal.org/aep/country/algeria",
-     "sz": 9.91
+     "sz": 8.72
     },
     {
      "t": " sa production d'hydrocarbures tout en développant le solaire, l'éolien et l'hydrogène vert – produit à partir d'énergies renouvelables ; l'objectif en matière de renouvelables est de 15 GW d'ici 2035.",
-     "sz": 9.91
+     "sz": 8.72
     }
    ]
   ],
@@ -906,7 +906,7 @@
   ],
   "p1-agro_info": [
    [
-    "Топ-4 культуры, 2023 г.",
+    "Топ-4 культуры по объему производства, 2023 г.",
     ",",
     " млн тонн"
    ]
@@ -944,50 +944,9 @@
     "2,1%"
    ]
   ],
-  "p2-TextBox 15": [
-   [
-    "3%"
-   ]
-  ],
-  "p2-TextBox 10": [
-   [
-    "202",
-    "5",
-    " ",
-    "г."
-   ]
-  ],
-  "p2-TextBox 16": [
-   [
-    "среднее по Африке "
-   ]
-  ],
   "p2-tour_dir_empl": [
    [
     "2%"
-   ]
-  ],
-  "p2-TextBox 18": [
-   [
-    "2,1%"
-   ]
-  ],
-  "p2-TextBox 34": [
-   [
-    "202",
-    "5",
-    " ",
-    "г."
-   ]
-  ],
-  "p2-TextBox 38": [
-   [
-    "Прямой вклад туризма в занятость, % общей занятости"
-   ]
-  ],
-  "p2-TextBox 20": [
-   [
-    "среднее по Африке "
    ]
   ],
   "p2-rail_km": [
@@ -1015,7 +974,7 @@
    [
     {
      "t": "Межсекторная",
-     "sz": 9.57
+     "sz": 10.66
     }
    ]
   ],
@@ -1025,9 +984,6 @@
      "t": "En place",
      "sz": 10.67
     }
-   ],
-   [
-    ""
    ]
   ],
   "p2-status_dpi": [
@@ -1084,9 +1040,60 @@
     }
    ]
   ],
+  "p1-TextBox 3467": [
+   [
+    "202",
+    "4",
+    " ",
+    "г."
+   ]
+  ],
+  "p2-TextBox 3992": [
+   [
+    "3%"
+   ]
+  ],
+  "p2-TextBox 3994": [
+   [
+    "202",
+    "5",
+    " ",
+    "г."
+   ]
+  ],
+  "p2-TextBox 3993": [
+   [
+    "среднее ",
+    "по Африке "
+   ]
+  ],
+  "p2-TextBox 3998": [
+   [
+    "2,1%"
+   ]
+  ],
+  "p2-TextBox 3997": [
+   [
+    "202",
+    "5",
+    " ",
+    "г."
+   ]
+  ],
+  "p2-TextBox 3996": [
+   [
+    "Прямой вклад туризма в занятость, % общей занятости"
+   ]
+  ],
+  "p2-TextBox 3999": [
+   [
+    "среднее ",
+    "по Африке "
+   ]
+  ],
   "p1-gdp_str_year": [
    [
-    "Structure du PIB (valeur ajoutée), 2022"
+    "Структура ВВП по добавленной стоимости в 2022 г."
    ]
   ],
   "p1-gdp_str_source": [
@@ -1217,7 +1224,10 @@
   ],
   "p1-generation_title": [
    [
-    "Principale source d'énergie – gaz"
+    {
+     "t": "Principale source d'énergie – gaz",
+     "sz": 10.67
+    }
    ]
   ],
   "p1-gdp_note": [
@@ -1229,24 +1239,24 @@
    ],
    [
     {
-     "t": "En 2025, la croissance ",
+     "t": "En 2025, l'économie ",
      "sz": 12.0
     },
     {
-     "t": "a ralenti",
+     "t": "a été soutenue",
      "u": true,
      "color": "#AD1B66",
      "href": "https://www.afdb.org/en/countries-north-africa-peoples-democratic-republic-algeria/algeria-economic-outlook",
      "sz": 12.0
     },
     {
-     "t": " de 3,6 % à 3,3 %. L'économie a été soutenue par l'industrie manufacturière, l'agriculture, l'investissement et la consommation des ménages.",
+     "t": " par l'industrie manufacturière, l'agriculture, l'investissement et la consommation des ménages.",
      "sz": 12.0
     }
    ],
    [
     {
-     "t": "La BAD prévoit 4,1 % en 2026 et 4,2 % en 2027 grâce à la reprise du secteur des hydrocarbures et au relèvement des quotas pétroliers.",
+     "t": "La BAD prévoit une croissance du PIB de 4,1 % en 2026 et 4,2 % en 2027 grâce à la reprise du secteur des hydrocarbures et au relèvement des quotas pétroliers.",
      "sz": 12.0
     }
    ]
@@ -1302,7 +1312,10 @@
   ],
   "p2-inbound_arrivals_title": [
    [
-    "Principaux marchés émetteurs : la Tunisie et la France"
+    {
+     "t": "Principaux marchés émetteurs : la Tunisie et la France",
+     "sz": 13.33
+    }
    ]
   ],
   "p2-total_visitors_mln": [
@@ -1349,8 +1362,8 @@
   "p2-food_title": [
    [
     {
-     "t": "Culture principale – blé",
-     "sz": 10.83
+     "t": "Aliment de base – blé",
+     "sz": 10.33
     }
    ]
   ],

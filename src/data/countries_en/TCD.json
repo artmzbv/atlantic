@@ -4,10 +4,7 @@
  "text": {
   "p1-TextBox 3588": [
    [
-    "202",
-    "4",
-    " ",
-    "г."
+    "2024"
    ]
   ],
   "p1-TextBox 3671": [
@@ -643,18 +640,18 @@
    [
     {
      "t": "In Chad, electricity ",
-     "sz": 11.57
+     "sz": 10.19
     },
     {
      "t": "remains",
      "u": true,
      "color": "#AD1B66",
      "href": "https://africa-energy-portal.org/aep/country/chad",
-     "sz": 11.57
+     "sz": 10.19
     },
     {
      "t": " out of reach for most of the population: in 2023, 12.0% had access, and only 0.4% in rural areas. Generating capacity is barely growing, and output is unstable and relies mainly on fossil fuels. The main problems are limited and costly power supply, weak distribution networks and extremely low connection rates outside cities.",
-     "sz": 11.57
+     "sz": 10.19
     }
    ]
   ],
@@ -814,7 +811,7 @@
   ],
   "p1-agro_info": [
    [
-    "Top 4 crops, 2022",
+    "Top 4 crops by production volume, 2022",
     ",",
     " mn t"
    ]
@@ -852,50 +849,9 @@
     "0.8%"
    ]
   ],
-  "p2-TextBox 15": [
-   [
-    "3%"
-   ]
-  ],
-  "p2-TextBox 10": [
-   [
-    "202",
-    "5",
-    " ",
-    "г."
-   ]
-  ],
-  "p2-TextBox 16": [
-   [
-    "среднее по Африке "
-   ]
-  ],
   "p2-tour_dir_empl": [
    [
     "0.5%"
-   ]
-  ],
-  "p2-TextBox 18": [
-   [
-    "2.1%"
-   ]
-  ],
-  "p2-TextBox 34": [
-   [
-    "202",
-    "5",
-    " ",
-    "г."
-   ]
-  ],
-  "p2-TextBox 38": [
-   [
-    "Прямой вклад туризма в занятость, % общей занятости"
-   ]
-  ],
-  "p2-TextBox 20": [
-   [
-    "среднее по Африке "
    ]
   ],
   "p2-rail_km": [
@@ -930,16 +886,13 @@
      "t": "Launched",
      "sz": 10.67
     }
-   ],
-   [
-    ""
    ]
   ],
   "p2-status_dpi": [
    [
     {
      "t": "Plan/pilot",
-     "sz": 10.67
+     "sz": 10.66
     }
    ]
   ],
@@ -996,9 +949,60 @@
     }
    ]
   ],
+  "p1-TextBox 3467": [
+   [
+    "202",
+    "4",
+    " ",
+    "г."
+   ]
+  ],
+  "p2-TextBox 3992": [
+   [
+    "3%"
+   ]
+  ],
+  "p2-TextBox 3994": [
+   [
+    "202",
+    "5",
+    " ",
+    "г."
+   ]
+  ],
+  "p2-TextBox 3993": [
+   [
+    "среднее ",
+    "по Африке "
+   ]
+  ],
+  "p2-TextBox 3998": [
+   [
+    "2.1%"
+   ]
+  ],
+  "p2-TextBox 3997": [
+   [
+    "202",
+    "5",
+    " ",
+    "г."
+   ]
+  ],
+  "p2-TextBox 3996": [
+   [
+    "Прямой вклад туризма в занятость, % общей занятости"
+   ]
+  ],
+  "p2-TextBox 3999": [
+   [
+    "среднее ",
+    "по Африке "
+   ]
+  ],
   "p1-gdp_str_year": [
    [
-    "GDP by sector (value added), 2022"
+    "Структура ВВП по добавленной стоимости в 2022 г."
    ]
   ],
   "p1-gdp_str_source": [
@@ -1158,7 +1162,10 @@
   ],
   "p1-generation_title": [
    [
-    "Main energy source – petroleum products"
+    {
+     "t": "Main energy source – petroleum products",
+     "sz": 10.67
+    }
    ]
   ],
   "p1-gdp_note": [
@@ -1170,24 +1177,24 @@
    ],
    [
     {
-     "t": "In 2025, growth ",
+     "t": "The recovery of agriculture after the 2024 floods ",
      "sz": 12.0
     },
     {
-     "t": "slowed",
+     "t": "supported",
      "u": true,
      "color": "#AD1B66",
      "href": "https://www.afdb.org/en/countries/central-africa/chad/chad-economic-outlook",
      "sz": 12.0
     },
     {
-     "t": " from 5.0% y/y to 3.4% y/y. The recovery of agriculture after the 2024 floods supported the economy.",
+     "t": " the economy in 2025.",
      "sz": 12.0
     }
    ],
    [
     {
-     "t": "The AfDB projects 3.6% y/y in 2026 and 3.5% y/y in 2027, driven by agriculture and a pickup in investment under the National Development Plan.",
+     "t": "The AfDB projects GDP growth of 3.6% y/y in 2026 and 3.5% y/y in 2027, driven by agriculture and a pickup in investment under the National Development Plan.",
      "sz": 12.0
     }
    ]
@@ -1332,13 +1339,14 @@
    ],
    [
     "Добыча в 2025 г. снизилась из-за технических проблем на этих активах и истощения зрелых месторождений"
-   ]
+   ],
+   []
   ],
   "p1-top_com_alt_source#4": [
    [
     "Источник:",
-    " World Mining, ",
-    "расчеты ТРИМ"
+    " World Mining",
+    ", расчеты ТРИМ"
    ]
   ],
   "p1-top_com_info_alt_chad_prod": [
@@ -1346,9 +1354,22 @@
     "Добыча нефти, млн тонн"
    ]
   ],
+  "p1-top_com_info_com_1#4": [
+   [
+    "share of world oil production, 2024"
+   ]
+  ],
+  "p1-top_com_1_share#4": [
+   [
+    "0.2%"
+   ]
+  ],
   "p2-inbound_arrivals_title": [
    [
-    "Most arrivals from Japan and France"
+    {
+     "t": "Most arrivals from Japan and France",
+     "sz": 13.33
+    }
    ]
   ],
   "p2-total_visitors_mln": [
@@ -1395,8 +1416,8 @@
   "p2-food_title": [
    [
     {
-     "t": "Main crop – sorghum",
-     "sz": 11.83
+     "t": "Staple food – sorghum",
+     "sz": 11.33
     }
    ]
   ],
@@ -1483,59 +1504,9 @@
     "Доля мировой добычи, 2024 г."
    ]
   ],
-  "p1-top_com_info#5": [
-   [
-    "Доля мировой добычи, 2024 г."
-   ]
-  ],
-  "p1-top_com_1_rank#5": [
+  "p1-top_com_1_rank#7": [
    [
     "38th"
-   ]
-  ],
-  "p1-top_com_2_rank#3": [
-   [
-    ""
-   ]
-  ],
-  "p1-top_com_3_rank#3": [
-   [
-    ""
-   ]
-  ],
-  "p1-top_com_4_rank#3": [
-   [
-    ""
-   ]
-  ],
-  "p1-top_com_5_rank#3": [
-   [
-    ""
-   ]
-  ],
-  "p1-top_com_6_rank#3": [
-   [
-    ""
-   ]
-  ],
-  "p1-top_com_7_rank#3": [
-   [
-    ""
-   ]
-  ],
-  "p1-top_com_8_rank#3": [
-   [
-    ""
-   ]
-  ],
-  "p1-top_com_9_rank#3": [
-   [
-    ""
-   ]
-  ],
-  "p1-top_com_10_rank#3": [
-   [
-    ""
    ]
   ]
  },
@@ -2513,25 +2484,13 @@
      "name": "Chad output, mn t",
      "color": "#4190CB"
     }
-   ]
-  },
-  "p1-top_com_chart#6": {
-   "categories": [
-    "Oil"
    ],
-   "series": [
-    {
-     "name": "Share in %",
-     "values": [
-      0.001558
-     ]
-    }
-   ],
-   "valCeiling": 1,
-   "valHeadroom": 0.5,
-   "rankChars": 4,
-   "valNumFmt": "0.0%",
-   "valUnit": 0.001
+   "plot": {
+    "x": 0.11761792452830189,
+    "y": 0.11227959199810231,
+    "w": 0.7933490566037735,
+    "h": 0.6363406341424843
+   }
   }
  },
  "tables": {

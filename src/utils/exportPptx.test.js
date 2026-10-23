@@ -229,7 +229,7 @@ test('exports all country points, matching axis and an internal workbook', async
     + 'В 2025 г. рост ускорился с 4,7% г./г. до 5,0% г./г. благодаря '
     + 'восстановлению промышленности и услуг. Более слабая динамика '
     + 'сельского хозяйства сдержала результат.'
-    + 'АфБР ожидает 4,6% г./г. в 2026 г. и 4,7% г./г. в 2027 г. '
+    + 'АфБР ожидает рост ВВП на 4,6% г./г. в 2026 г. и 4,7% г./г. в 2027 г. '
     + 'Услуги и промышленность сохранят устойчивость, а сельское хозяйство '
     + 'будет восстанавливаться постепенно на фоне высоких цен на нефть '
     + 'и перебоев в поставках.'
@@ -311,7 +311,7 @@ test('exports the resources chart with country commodities and ranks', async () 
   });
 });
 
-test('exports the country treemap hierarchy, labels, colors and workbook', async () => {
+test('exports the country treemap as cells and word-wrapped labels', async () => {
   const source = fs.readFileSync(path.join(process.cwd(), 'public', 'sheet', 'template.pptx'));
   global.fetch = jest.fn(async () => ({
     ok: true,
@@ -320,75 +320,6 @@ test('exports the country treemap hierarchy, labels, colors and workbook', async
 
   const blob = await exportSheet(kenya, '/sheet/template.pptx');
   const zip = await JSZip.loadAsync(await blobToArrayBuffer(blob));
-  const chart = xml(await zip.file('ppt/charts/chartEx1.xml').async('string'));
-  const stringLevels = Array.from(chart.getElementsByTagNameNS(CX, 'strDim')[0]
-    .getElementsByTagNameNS(CX, 'lvl'));
-  const levelPoints = (level) => Array.from(level.getElementsByTagNameNS(CX, 'pt'))
-    .map((point) => ({
-      index: Number(point.getAttribute('idx')),
-      value: point.textContent,
-    }));
-
-  const treemap = kenya.charts['p1-gdp_structure_treemap'];
-  expect(levelPoints(stringLevels[0]).map((point) => point.value)).toEqual(
-    treemap.nodes.map((node) => node.path[node.path.length - 1])
-  );
-  expect(levelPoints(stringLevels[1])).toEqual([{ index: 5, value: 'Услуги' }]);
-
-  const numberLevel = chart.getElementsByTagNameNS(CX, 'numDim')[0]
-    .getElementsByTagNameNS(CX, 'lvl')[0];
-  expect(levelPoints(numberLevel).map((point) => Number(point.value))).toEqual(
-    treemap.nodes.map((node) => node.value)
-  );
-
-  const visibility = chart.getElementsByTagNameNS(CX, 'visibility')[0];
-  expect(visibility.getAttribute('categoryName')).toBe('1');
-  expect(visibility.getAttribute('value')).toBe('1');
-  // точки нумеруются обходом дерева: ветка «Услуги» занимает свой индекс
-  // перед листьями (PowerPoint сопоставляет dataPt именно так) и красится
-  // цветом первого листа
-  const dataPoints = Array.from(chart.getElementsByTagNameNS(CX, 'dataPt'))
-    .map((point) => ({
-      index: Number(point.getAttribute('idx')),
-      color: point.getElementsByTagNameNS(A, 'srgbClr')[0].getAttribute('val'),
-    }));
-  const expectedPoints = [];
-  let cxIndex = 0;
-  let previousParent = null;
-  treemap.nodes.forEach((node) => {
-    const parent = node.path.length > 1 ? node.path[0] : null;
-    const color = node.color.slice(1).toUpperCase();
-    if (parent !== null && parent !== previousParent) {
-      expectedPoints.push({ index: cxIndex, color });
-      cxIndex += 1;
-    }
-    previousParent = parent;
-    expectedPoints.push({ index: cxIndex, color });
-    cxIndex += 1;
-  });
-  expect(dataPoints).toEqual(expectedPoints);
-  expect(dataPoints).toHaveLength(14);
-
-  const rels = xml(await zip.file('ppt/charts/_rels/chartEx1.xml.rels').async('string'));
-  const relationship = Array.from(rels.getElementsByTagName('Relationship'))
-    .find((node) => node.getAttribute('Target') === '../embeddings/chartEx1_data.xlsx');
-  if (!relationship) return;
-  expect(relationship.getAttribute('Type')).toMatch(/\/package$/);
-
-  const workbook = await JSZip.loadAsync(
-    await zip.file('ppt/embeddings/chartEx1_data.xlsx').async('arraybuffer')
-  );
-  const sheet = xml(await workbook.file('xl/worksheets/sheet1.xml').async('string'));
-  const cells = Array.from(sheet.getElementsByTagNameNS(X, 'c'));
-  const valueByAddress = Object.fromEntries(cells.map((cell) => {
-    const value = cell.getElementsByTagNameNS(X, 'v')[0]
-      || cell.getElementsByTagNameNS(X, 't')[0];
-    return [cell.getAttribute('r'), value?.textContent];
-  }));
-  expect(valueByAddress.B2).toBe('Сельское хозяйство');
-  expect(valueByAddress.A7).toBe('Услуги');
-  expect(valueByAddress.C2).toBe(String(treemap.nodes[0].value));
-
   const slide = await zip.file('ppt/slides/slide1.xml').async('string');
   if (process.env.PPTX_QA_OUT) {
     fs.writeFileSync(
@@ -396,7 +327,25 @@ test('exports the country treemap hierarchy, labels, colors and workbook', async
       Buffer.from(new Uint8Array(await blobToArrayBuffer(blob)))
     );
   }
+  const slideXml = xml(slide);
+  const named = (prefix) => Array.from(slideXml.getElementsByTagNameNS(P, 'sp'))
+    .filter((shape) => shape.getElementsByTagNameNS(P, 'cNvPr')[0]
+      ?.getAttribute('name')?.startsWith(prefix));
+
+  // «Структура экономики» — фигурами по раскладке веба (treemapShapes, как
+  // на слайде): ячейка на каждую ненулевую отрасль своим цветом, подписи —
+  // отдельными надписями, нативного treemap на слайде нет
+  const treemap = kenya.charts['p1-gdp_structure_treemap'];
+  const filled = treemap.nodes.filter((node) => node.value > 0);
+  const cells = named('gdp_structure_treemap cell');
+  expect(cells).toHaveLength(filled.length);
+  const colors = new Set(cells.map((shape) => shape.getElementsByTagNameNS(A, 'srgbClr')[0]
+    .getAttribute('val')));
+  filled.forEach((node) => expect(colors.has(node.color.slice(1).toUpperCase())).toBe(true));
+  expect(named('gdp_structure_treemap label').length).toBeGreaterThan(0);
+  expect(slide).not.toContain('name="gdp_structure_treemap"');
   expect(slide).not.toContain('Банки и страхование');
+
   // подпись и источник структуры ВВП приходят из данных страны:
   // год из gdp_str_year, название после «Источник: » из gdp_str_source
   const treemapCaption = kenya.text['p1-gdp_str_year'][0].join('');
@@ -406,7 +355,6 @@ test('exports the country treemap hierarchy, labels, colors and workbook', async
   expect(slide).toContain(treemapCaption);
   expect(slide).toContain(treemapSource);
 
-  const slideXml = xml(slide);
   const explanation = 'X/54 – рейтинг среди стран Африки (без Западной Сахары)';
   expect(shapeText(slideXml, 'sources_explanation')).toBe(explanation);
   expect(shapeText(slideXml, 'gdp_str_source')).toBe(treemapSource);
@@ -416,14 +364,6 @@ test('exports the country treemap hierarchy, labels, colors and workbook', async
   );
   expect(webElement.text.paragraphs.flatMap(paragraph => paragraph.runs)
     .map(run => run.t).join('')).toBe(explanation);
-  // структура ВВП остаётся нативным treemap PowerPoint: выгрузка больше
-  // не рисует плитки фигурами, рамка диаграммы остаётся на слайде,
-  // а данные заменены в chartEx (проверено выше)
-  const generatedShapes = Array.from(slideXml.getElementsByTagNameNS(P, 'sp'))
-    .filter((shape) => shape.getElementsByTagNameNS(P, 'cNvPr')[0]
-      ?.getAttribute('name')?.startsWith('DashboardTreemap'));
-  expect(generatedShapes).toHaveLength(0);
-  expect(slide).toContain('name="gdp_structure_treemap"');
 
   const sourceRun = Array.from(slideXml.getElementsByTagNameNS(A, 'r'))
     .find((run) => run.getElementsByTagNameNS(A, 't')[0]?.textContent
@@ -524,11 +464,14 @@ test('exports energy tiles and the two-column sector note with a link', async ()
   // плитки: показатель, место среди 54 стран, год
   expect(shapeText(xml(slide), 'el_access')).toBe(kenya.text['p1-el_access'][0][0]);
   expect(shapeText(xml(slide), 'el_rank')).toContain('/54');
-  expect(shapeText(xml(slide), 'TextBox 3588')).toContain('2024');
+  // год доступа к э/э: с переделки шаблона 2026-10-22 — TextBox 3467
+  expect(shapeText(xml(slide), 'TextBox 3467')).toContain('2024');
 
   // заголовок блока собирается из двух главных источников генерации
+  // (с 2026-10-22 — прогоном с кеглем: рамка в одну строку, one_line_runs)
+  const generationRun = kenya.text['p1-generation_title'][0][0];
   expect(shapeText(xml(slide), 'generation_title'))
-    .toBe(kenya.text['p1-generation_title'][0][0]);
+    .toBe(typeof generationRun === 'string' ? generationRun : generationRun.t);
 
   // описание сектора теперь одним блоком (бывшая правая колонка);
   // бывшая средняя, сдвинутая за край листа, пустеет
@@ -628,26 +571,40 @@ test('exports both trade flows with partner shares and group volumes', async () 
       }
     });
 
-    // объёмы групп стоят справа, столько же строк, сколько полос
+    // объёмы групп стоят справа: строка – своя надпись, столько же, сколько
+    // полос; склеенный текст – итоги страны
     const totals = kenya.text[totalsId];
     expect(totals).toHaveLength(expected.categories.length);
     const slide = xml(await zip.file('ppt/slides/slide1.xml').async('string')); // eslint-disable-line no-await-in-loop
-    expect(shapeText(slide, totalsId.replace('p1-', ''))).toBe(
-      totals.map((paragraph) => paragraph[0]).join('')
-    );
+    const name = totalsId.replace('p1-', '');
+    const rowShapes = Array.from(slide.getElementsByTagNameNS(P, 'sp'))
+      .filter((node) => {
+        const own = node.getElementsByTagNameNS(P, 'cNvPr')[0]?.getAttribute('name') || '';
+        return own === name || own.startsWith(`${name}_row`);
+      });
+    expect(rowShapes).toHaveLength(expected.categories.length);
+    expect(rowShapes.map((node) => node.getElementsByTagNameNS(A, 't')[0]?.textContent || '')
+      .join('')).toBe(totals.map((paragraph) => paragraph[0]).join(''));
 
-    // строки колонки стоят по полосам: шаг строки равен полосе графика
-    const totalsShape = Array.from(slide.getElementsByTagNameNS(P, 'sp'))
-      .find((node) => node.getElementsByTagNameNS(P, 'cNvPr')[0]
-        ?.getAttribute('name') === totalsId.replace('p1-', ''));
+    // строка стоит в своей полосе графика, число по центру и выровнено,
+    // как в вебе (у экспорта – влево, у импорта – вправо)
     const chartElement = layout.sheets
       .flatMap((sheet) => sheet.elements)
       .find((element) => element.id === chartId);
-    const band = (chartElement.chart.plot.h * chartElement.box[3])
-      / expected.categories.length;
-    Array.from(totalsShape.getElementsByTagNameNS(A, 'lnSpc')).forEach((line) => {
-      expect(Number(line.getElementsByTagNameNS(A, 'spcPts')[0].getAttribute('val')))
-        .toBe(Math.round(band * 75));
+    const [, chartY, , chartH] = chartElement.box;
+    const band = (chartElement.chart.plot.h * chartH) / expected.categories.length;
+    const top = chartY + chartElement.chart.plot.y * chartH;
+    rowShapes.forEach((node, row) => {
+      const shapeXfrm = node.getElementsByTagNameNS(P, 'spPr')[0]
+        .getElementsByTagNameNS(A, 'xfrm')[0];
+      const off = shapeXfrm.getElementsByTagNameNS(A, 'off')[0];
+      const ext = shapeXfrm.getElementsByTagNameNS(A, 'ext')[0];
+      expect(Math.abs(Number(off.getAttribute('y')) / 9525 - (top + band * row))).toBeLessThan(1);
+      expect(Math.abs(Number(ext.getAttribute('cy')) / 9525 - band)).toBeLessThan(1);
+      expect(node.getElementsByTagNameNS(A, 'bodyPr')[0].getAttribute('anchor')).toBe('ctr');
+      expect(node.getElementsByTagNameNS(A, 'lnSpc')).toHaveLength(0);
+      expect(node.getElementsByTagNameNS(A, 'pPr')[0].getAttribute('algn'))
+        .toBe(totalsId === 'p1-export_total' ? 'l' : 'r');
     });
   }
 });
@@ -897,8 +854,14 @@ test('moves the parked islands block into place for an island country', async ()
         .map((pr) => pr.getElementsByTagNameNS(A, 'xfrm')[0])[0];
       const grpOff = xfrm.getElementsByTagNameNS(A, 'off')[0];
       const chOff = xfrm.getElementsByTagNameNS(A, 'chOff')[0];
-      x += Number(grpOff.getAttribute('x')) - Number(chOff.getAttribute('x'));
-      y += Number(grpOff.getAttribute('y')) - Number(chOff.getAttribute('y'));
+      // группа бывает и сжата (ext ≠ chExt): с 2026-10-22 автор сузил
+      // «Межостровную связанность» масштабом группы
+      const ext = xfrm.getElementsByTagNameNS(A, 'ext')[0];
+      const chExt = xfrm.getElementsByTagNameNS(A, 'chExt')[0];
+      const sx = Number(chExt.getAttribute('cx')) ? Number(ext.getAttribute('cx')) / Number(chExt.getAttribute('cx')) : 1;
+      const sy = Number(chExt.getAttribute('cy')) ? Number(ext.getAttribute('cy')) / Number(chExt.getAttribute('cy')) : 1;
+      x = Number(grpOff.getAttribute('x')) + (x - Number(chOff.getAttribute('x'))) * sx;
+      y = Number(grpOff.getAttribute('y')) + (y - Number(chOff.getAttribute('y'))) * sy;
     }
     return [x / EMU_PER_PX, y / EMU_PER_PX];
   };
@@ -925,7 +888,7 @@ test('moves the parked islands block into place for an island country', async ()
         .map((node) => node.textContent).join(''))
   ));
   expect(rows).toEqual([
-    ['Остров', '% населения'],
+    ['Остров', 'доля населения'],
     ['Сантьягу', '56%'],
     ['Сан-Висенти', '15%'],
     ['Сал', '7%'],
@@ -1078,13 +1041,27 @@ test('exports the own sheet 1 of a country in place of the common one', async ()
   expect(cached('cat')).toEqual(gambia.charts['p1-rem_chart'].categories);
   expect(cached('val').map(Number)).toEqual(gambia.charts['p1-rem_chart'].series[0].values);
 
-  // Источник инвесторов привязан к источнику ресурсов (ALIGN_TOP_TO), а на
-  // листе Гамбии ресурсов нет: подпись остаётся у своего блока, как в вебе,
-  // а не уезжает к ориентиру общего листа.
+  // Источник инвесторов стоит там, где его поставил шаблон (и на листе
+  // Гамбии тоже), — как в вебе.
   const [, y] = absoluteOff(shapeNamed(slide, 'investors_source'));
   const expected = layout.sheet1Variants.GMB.elements
     .find((element) => element.id === 'p1-investors_source').box[1];
   expect(Math.abs(y - expected)).toBeLessThan(1);
+
+  // Итоги торговли: у слайда Гамбии pPr абзацев развёрнут (bu*, tabLst,
+  // defRPr) – отбивки встают в его начало, иначе PowerPoint их отбрасывал.
+  // Строк столько же, сколько полос импорта.
+  const rows = Array.from(slide.getElementsByTagNameNS(P, 'sp'))
+    .filter((node) => /^import_total(_row\d+)?$/
+      .test(node.getElementsByTagNameNS(P, 'cNvPr')[0]?.getAttribute('name') || ''));
+  expect(rows).toHaveLength(gambia.charts['p1-import_chart'].categories.length);
+  rows.forEach((node) => {
+    Array.from(node.getElementsByTagNameNS(A, 'pPr')).forEach((props) => {
+      const first = Array.from(props.childNodes).find((item) => item.nodeType === 1);
+      expect(first.localName).toBe('spcBef');
+      expect(props.getAttribute('algn')).toBe('r');
+    });
+  });
 });
 
 test('keeps the common sheet 1 for a country without its own', async () => {
@@ -1279,26 +1256,24 @@ test('puts the Chad resources block in place of the common one', async () => {
     expect(Math.abs(y - box[1])).toBeLessThan(1);
   });
   // тёзка родной надписи места получает ранг страны, а не текст шаблона
+  // (с переделки блока 2026-10-22 у Чада тёзка #7)
   expect(shapeText(slide, 'top_com_1_rank'))
-    .toBe(country.text['p1-top_com_1_rank#5'][0][0]);
+    .toBe(country.text['p1-top_com_1_rank#7'][0][0]);
 
-  // у доли мировой добычи полоса под областью построения тоньше строки:
-  // подписи оси значений сняты, как и в вебе. Часть ищем по связи самой
-  // фигуры: одноимённых диаграмм в шаблоне несколько
-  const share = xml(await zip.file(
-    await chartPartOf(zip, pages[0], 'top_com_chart')
-  ).async('string'));
-  const valueAxis = share.getElementsByTagNameNS(C, 'valAx')[0];
-  expect(valueAxis.getElementsByTagNameNS(C, 'tickLblPos')[0].getAttribute('val'))
-    .toBe('none');
+  // доля мировой добычи с переделки блока 2026-10-22 — числом, как у
+  // Лесото: из данных страны, а не образец шаблона
+  expect(shapeText(slide, 'top_com_1_share')).toBe(country.text['p1-top_com_1_share#4'][0][0]);
+  expect(shapeText(slide, 'top_com_info_com_1'))
+    .toBe(country.text['p1-top_com_info_com_1#4'][0][0]);
 
-  // девять лет добычи не помещаются в рамку: шаг подписей записан в файл
+  // добыча с переделки блока 2026-10-22 — столбиками (была линия): девять
+  // лет из шаблона, по столбику на год
   const production = xml(await zip.file(
     await chartPartOf(zip, pages[0], 'top_com_alt_chad_prod')
   ).async('string'));
-  const categoryAxis = production.getElementsByTagNameNS(C, 'catAx')[0];
-  expect(categoryAxis.getElementsByTagNameNS(C, 'tickLblSkip')[0].getAttribute('val'))
-    .toBe('2');
+  expect(production.getElementsByTagNameNS(C, 'barChart')).toHaveLength(1);
+  expect(production.getElementsByTagNameNS(C, 'ser')[0]
+    .getElementsByTagNameNS(C, 'cat')[0].getElementsByTagNameNS(C, 'pt')).toHaveLength(9);
 });
 
 test('keeps the template scale on the second axis and the series format on labels', async () => {

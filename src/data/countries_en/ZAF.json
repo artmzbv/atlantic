@@ -4,10 +4,7 @@
  "text": {
   "p1-TextBox 3588": [
    [
-    "202",
-    "4",
-    " ",
-    "г."
+    "2024"
    ]
   ],
   "p1-TextBox 3671": [
@@ -397,7 +394,10 @@
   ],
   "p2-school_enrollment_secondary": [
    [
-    "104%"
+    {
+     "t": "104%",
+     "sz": 15.0
+    }
    ]
   ],
   "p2-secondary_sub_saharan_africa": [
@@ -768,18 +768,18 @@
    [
     {
      "t": "South Africa ",
-     "sz": 10.75
+     "sz": 9.46
     },
     {
      "t": "has",
      "u": true,
      "color": "#AD1B66",
      "href": "https://africa-energy-portal.org/aep/country/south-africa",
-     "sz": 10.75
+     "sz": 9.46
     },
     {
      "t": " a large power system but since 2022 has faced acute capacity shortages that led to rolling blackouts of up to 10 hours a day. The main causes are aging coal plants, the poor performance of the large Medupi and Kusile projects and the slow connection of new renewable capacity. Eskom is also in financial crisis: even after steep hikes, tariffs do not fully cover costs, and municipal debts keep growing.",
-     "sz": 10.75
+     "sz": 9.46
     }
    ]
   ],
@@ -954,7 +954,7 @@
   ],
   "p1-agro_info": [
    [
-    "Топ-4 культуры, 2023 г.",
+    "Топ-4 культуры по объему производства, 2023 г.",
     ",",
     " млн тонн"
    ]
@@ -992,50 +992,9 @@
     "3.8%"
    ]
   ],
-  "p2-TextBox 15": [
-   [
-    "3%"
-   ]
-  ],
-  "p2-TextBox 10": [
-   [
-    "202",
-    "5",
-    " ",
-    "г."
-   ]
-  ],
-  "p2-TextBox 16": [
-   [
-    "среднее по Африке "
-   ]
-  ],
   "p2-tour_dir_empl": [
    [
     "5.4%"
-   ]
-  ],
-  "p2-TextBox 18": [
-   [
-    "2.1%"
-   ]
-  ],
-  "p2-TextBox 34": [
-   [
-    "202",
-    "5",
-    " ",
-    "г."
-   ]
-  ],
-  "p2-TextBox 38": [
-   [
-    "Прямой вклад туризма в занятость, % общей занятости"
-   ]
-  ],
-  "p2-TextBox 20": [
-   [
-    "среднее по Африке "
    ]
   ],
   "p2-rail_km": [
@@ -1073,9 +1032,6 @@
      "t": "Plan/pilot",
      "sz": 10.67
     }
-   ],
-   [
-    ""
    ]
   ],
   "p2-status_dpi": [
@@ -1132,9 +1088,60 @@
     }
    ]
   ],
+  "p1-TextBox 3467": [
+   [
+    "202",
+    "4",
+    " ",
+    "г."
+   ]
+  ],
+  "p2-TextBox 3992": [
+   [
+    "3%"
+   ]
+  ],
+  "p2-TextBox 3994": [
+   [
+    "202",
+    "5",
+    " ",
+    "г."
+   ]
+  ],
+  "p2-TextBox 3993": [
+   [
+    "среднее ",
+    "по Африке "
+   ]
+  ],
+  "p2-TextBox 3998": [
+   [
+    "2.1%"
+   ]
+  ],
+  "p2-TextBox 3997": [
+   [
+    "202",
+    "5",
+    " ",
+    "г."
+   ]
+  ],
+  "p2-TextBox 3996": [
+   [
+    "Прямой вклад туризма в занятость, % общей занятости"
+   ]
+  ],
+  "p2-TextBox 3999": [
+   [
+    "среднее ",
+    "по Африке "
+   ]
+  ],
   "p1-gdp_str_year": [
    [
-    "GDP by sector (value added), 2022"
+    "Структура ВВП по добавленной стоимости в 2022 г."
    ]
   ],
   "p1-gdp_str_source": [
@@ -1265,37 +1272,40 @@
   ],
   "p1-generation_title": [
    [
-    "Main energy sources – coal and solar power"
+    {
+     "t": "Main energy sources – coal and solar power",
+     "sz": 10.0
+    }
    ]
   ],
   "p1-gdp_note": [
    [
     {
      "t": "Average annual growth in 2021–2025 was 1.5%.",
-     "sz": 10.6
+     "sz": 10.32
     }
    ],
    [
     {
      "t": "In 2025, growth ",
-     "sz": 10.6
+     "sz": 10.32
     },
     {
      "t": "accelerated",
      "u": true,
      "color": "#AD1B66",
      "href": "https://www.afdb.org/en/countries/southern-africa/south-africa/south-africa-economic-outlook",
-     "sz": 10.6
+     "sz": 10.32
     },
     {
      "t": " from 0.5% y/y to 1.1% y/y, supported by the recovery in agriculture, financial and business services, trade, catering, accommodation and household spending.",
-     "sz": 10.6
+     "sz": 10.32
     }
    ],
    [
     {
-     "t": "The AfDB expects 1.2% y/y in 2026 and 1.6% y/y in 2027 thanks to better power supply, higher mining output and reforms in energy, logistics, water supply and governance.",
-     "sz": 10.6
+     "t": "The AfDB projects GDP growth of 1.2% y/y in 2026 and 1.6% y/y in 2027 thanks to better power supply, higher mining output and reforms in energy, logistics, water supply and governance.",
+     "sz": 10.32
     }
    ]
   ],
@@ -1350,7 +1360,10 @@
   ],
   "p2-inbound_arrivals_title": [
    [
-    "Top source markets: Zimbabwe and Mozambique"
+    {
+     "t": "Top source markets: Zimbabwe and Mozambique",
+     "sz": 13.33
+    }
    ]
   ],
   "p2-total_visitors_mln": [
@@ -1397,8 +1410,8 @@
   "p2-food_title": [
    [
     {
-     "t": "Main crop – maize",
-     "sz": 10.33
+     "t": "Staple food – maize",
+     "sz": 9.83
     }
    ]
   ],

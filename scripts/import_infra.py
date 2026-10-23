@@ -1,11 +1,15 @@
-"""Карты инфраструктуры стран Африки → статические ресурсы дашборда.
+"""Карты инфраструктуры стран Африки → статические ресурсы дашборда и слайда.
 
-Исходники лежат в папке ``africa_infra``, по папке на язык подписей карты:
+Исходники лежат в папке ``africa_infra``: с 2026-10-22 два набора — для
+дашборда (``africa_infra/dashboard``) и для слайда (``africa_infra/slide``),
+у каждой рамки свои пропорции. В наборе по папке на язык подписей карты:
 ``africa_infra_ru``, ``africa_infra_eng``, ``africa_infra_fr`` — SVG,
-названные по-английски. Русские карты → ``public/africa_infra``, английские
-и французские → ``public/africa_infra_en`` и ``public/africa_infra_fr``;
-список стран, у которых карта на языке есть, — ``src/data/infra_maps.json``
-(по нему веб берёт карту языка, а без неё — русскую). Каждый файл уже снят по своей стране атласом QGIS на холст
+названные по-английски. Карты дашборда: русские → ``public/africa_infra``,
+английские и французские → ``public/africa_infra_en`` и
+``public/africa_infra_fr``; карты слайда — так же в
+``public/africa_infra_slide`` (``_en``, ``_fr``). Список стран, у которых
+карта на языке есть, — ``src/data/infra_maps.json`` (по нему веб берёт
+карту языка, а без неё — русскую; набор слайда — в ключе ``slide``). Каждый файл уже снят по своей стране атласом QGIS на холст
 2468×2952 (в именах пробелы или подчёркивания) — это и есть готовый кадр, включая архипелаги
 вроде Сейшел, где страна — точки в океане. Карта не перекраивается и не
 дополняется полями: PNG — это холст как есть, а под его пропорции
@@ -25,6 +29,7 @@ SVG, пропускается (--force — заново все). Chrome рису
     python scripts/import_infra.py KEN MDG         # только эти
     python scripts/import_infra.py --lang en KEN   # только английские
     python scripts/import_infra.py --force         # перерисовать все
+    python scripts/import_infra.py --set slide     # только карты слайда
 """
 import json
 import os
@@ -37,16 +42,25 @@ import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-# язык → (папка исходников, папка PNG); русская карта — обязательная,
-# английской и французской может не быть: тогда на листе русская
-LANGUAGES = {
-    'ru': (os.path.join(ROOT, 'africa_infra', 'africa_infra_ru'),
-           os.path.join(ROOT, 'public', 'africa_infra')),
-    'en': (os.path.join(ROOT, 'africa_infra', 'africa_infra_eng'),
-           os.path.join(ROOT, 'public', 'africa_infra_en')),
-    'fr': (os.path.join(ROOT, 'africa_infra', 'africa_infra_fr'),
-           os.path.join(ROOT, 'public', 'africa_infra_fr')),
+# набор → язык → (папка исходников, папка PNG); русская карта —
+# обязательная, английской и французской может не быть: тогда на листе
+# русская. У слайда своя рамка карты, поэтому и свой атлас (2026-10-22).
+def _languages(subset, output):
+    return {
+        'ru': (os.path.join(ROOT, 'africa_infra', subset, 'africa_infra_ru'),
+               os.path.join(ROOT, 'public', output)),
+        'en': (os.path.join(ROOT, 'africa_infra', subset, 'africa_infra_eng'),
+               os.path.join(ROOT, 'public', f'{output}_en')),
+        'fr': (os.path.join(ROOT, 'africa_infra', subset, 'africa_infra_fr'),
+               os.path.join(ROOT, 'public', f'{output}_fr')),
+    }
+
+
+SETS = {
+    'dashboard': _languages('dashboard', 'africa_infra'),
+    'slide': _languages('slide', 'africa_infra_slide'),
 }
+LANGUAGES = SETS['dashboard']
 MANIFEST = os.path.join(ROOT, 'src', 'data', 'infra_maps.json')
 COUNTRIES = os.path.join(ROOT, 'src', 'data', 'countries', 'list.json')
 LAYOUT = os.path.join(ROOT, 'src', 'data', 'sheet', 'layout.json')
@@ -152,27 +166,39 @@ def png_aspect(path):
     return round(width / height, 5) if height else None
 
 
+def _set_manifest(languages, with_ru):
+    manifest, aspect = {}, {}
+    for lang, (_, output) in languages.items():
+        codes = sorted(
+            name[:-4] for name in (os.listdir(output) if os.path.isdir(output) else [])
+            if re.fullmatch(r'[A-Z]{3}\.png', name))
+        aspect[lang] = {code: png_aspect(os.path.join(output, f'{code}.png')) for code in codes}
+        if lang != 'ru' or with_ru:
+            manifest[lang] = codes
+    return {**manifest, 'aspect': aspect}
+
+
 def write_manifest():
     """Страны, у которых есть карта на языке, — по готовым PNG, а не по
     прогону: пересборка одной страны не стирает остальные. aspect —
     пропорции каждой карты: холсты атласа у языков бывают разные
     (английские с 2026-10-19 — под рамку слайда, 2258×3191), и веб с
-    выгрузкой вписывают карту по её собственным пропорциям."""
-    manifest, aspect = {}, {}
-    for lang, (_, output) in LANGUAGES.items():
-        codes = sorted(
-            name[:-4] for name in (os.listdir(output) if os.path.isdir(output) else [])
-            if re.fullmatch(r'[A-Z]{3}\.png', name))
-        aspect[lang] = {code: png_aspect(os.path.join(output, f'{code}.png')) for code in codes}
-        if lang != 'ru':
-            manifest[lang] = codes
+    выгрузкой вписывают карту по её собственным пропорциям. Набор слайда
+    — в ключе slide, со списком и русских карт: без своей карты слайд
+    берёт карту дашборда."""
+    dashboard = _set_manifest(SETS['dashboard'], with_ru=False)
+    slide = _set_manifest(SETS['slide'], with_ru=True)
     with open(MANIFEST, 'w', encoding='utf-8') as stream:
         json.dump({'_comment': ('Карты инфраструктуры на языке (scripts/import_infra.py): коды '
                                 'стран с public/africa_infra_<язык>/<КОД>.png. Нет кода — '
                                 'на листе русская карта. aspect — ширина/высота каждой '
-                                'карты по языкам.'), **manifest, 'aspect': aspect},
+                                'карты по языкам. slide — то же для карт слайда '
+                                '(public/africa_infra_slide_<язык>), с русскими.'),
+                   **dashboard, 'slide': slide},
                   stream, ensure_ascii=False, indent=1)
-    return manifest
+    return {f'{name} {lang}': codes
+            for name, manifest in (('дашборд', dashboard), ('слайд', slide))
+            for lang, codes in manifest.items() if lang != 'aspect'}
 
 
 def render(chrome, svg, target):
@@ -204,6 +230,11 @@ def main():
         index = args.index('--lang')
         langs = [args[index + 1]]
         del args[index:index + 2]
+    sets = list(SETS)
+    if '--set' in args:
+        index = args.index('--set')
+        sets = [args[index + 1]]
+        del args[index:index + 2]
     force = '--force' in args
     args = [arg for arg in args if arg != '--force']
 
@@ -217,28 +248,30 @@ def main():
 
     # что рисовать: карта без PNG или с SVG новее PNG
     jobs, missing_ru = [], []
-    for lang in langs:
-        source, output = LANGUAGES[lang]
-        os.makedirs(output, exist_ok=True)
-        missing, fresh = [], 0
-        for country in countries:
-            filename = source_file(country, source) if os.path.isdir(source) else None
-            if filename is None:
-                missing.append(f"{country['code']} — {country['name']}")
-                continue
-            svg = os.path.join(source, filename)
-            target = os.path.join(output, f"{country['code']}.png")
-            if not force and os.path.exists(target) \
-                    and os.path.getmtime(target) >= os.path.getmtime(svg):
-                fresh += 1
-                continue
-            jobs.append((lang, country['code'], filename, svg, target))
-        print(f'{lang}: перерисовать {sum(1 for job in jobs if job[0] == lang)}, '
-              f'без изменений {fresh}', flush=True)
-        if missing and lang == 'ru':
-            missing_ru = missing
-        elif missing:
-            print(f'  без своей карты (на листе русская): {len(missing)}')
+    for subset in sets:
+        for lang in langs:
+            source, output = SETS[subset][lang]
+            os.makedirs(output, exist_ok=True)
+            missing, fresh = [], 0
+            label = f'{subset} {lang}'
+            for country in countries:
+                filename = source_file(country, source) if os.path.isdir(source) else None
+                if filename is None:
+                    missing.append(f"{subset}: {country['code']} — {country['name']}")
+                    continue
+                svg = os.path.join(source, filename)
+                target = os.path.join(output, f"{country['code']}.png")
+                if not force and os.path.exists(target) \
+                        and os.path.getmtime(target) >= os.path.getmtime(svg):
+                    fresh += 1
+                    continue
+                jobs.append((label, country['code'], filename, svg, target))
+            print(f'{label}: перерисовать {sum(1 for job in jobs if job[0] == label)}, '
+                  f'без изменений {fresh}', flush=True)
+            if missing and lang == 'ru':
+                missing_ru += missing
+            elif missing:
+                print(f'  без своей карты (на листе русская): {len(missing)}')
 
     failed = []
     if jobs:

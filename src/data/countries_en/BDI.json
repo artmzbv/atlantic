@@ -4,10 +4,7 @@
  "text": {
   "p1-TextBox 3588": [
    [
-    "202",
-    "4",
-    " ",
-    "г."
+    "2024"
    ]
   ],
   "p1-TextBox 3671": [
@@ -620,18 +617,18 @@
    [
     {
      "t": "Burundi ",
-     "sz": 11.33
+     "sz": 9.97
     },
     {
      "t": "suffers",
      "u": true,
      "color": "#AD1B66",
      "href": "https://africa-energy-portal.org/aep/country/burundi",
-     "sz": 11.33
+     "sz": 9.97
     },
     {
      "t": " from chronic power shortages: in 2023, only 11.6% of the population had access, and just 2.3% in rural areas. The main causes are outdated infrastructure and underinvestment in new power plants and grids, despite significant hydro, solar and wind potential. Renewables already provide most generation, but total capacity still falls short of demand.",
-     "sz": 11.33
+     "sz": 9.97
     }
    ]
   ],
@@ -791,7 +788,7 @@
   ],
   "p1-agro_info": [
    [
-    "Top 4 crops, 2022",
+    "Top 4 crops by production volume, 2022",
     ",",
     " mn t"
    ]
@@ -829,50 +826,9 @@
     "1.6%"
    ]
   ],
-  "p2-TextBox 15": [
-   [
-    "3%"
-   ]
-  ],
-  "p2-TextBox 10": [
-   [
-    "202",
-    "5",
-    " ",
-    "г."
-   ]
-  ],
-  "p2-TextBox 16": [
-   [
-    "среднее по Африке "
-   ]
-  ],
   "p2-tour_dir_empl": [
    [
     "0.5%"
-   ]
-  ],
-  "p2-TextBox 18": [
-   [
-    "2.1%"
-   ]
-  ],
-  "p2-TextBox 34": [
-   [
-    "202",
-    "5",
-    " ",
-    "г."
-   ]
-  ],
-  "p2-TextBox 38": [
-   [
-    "Прямой вклад туризма в занятость, % общей занятости"
-   ]
-  ],
-  "p2-TextBox 20": [
-   [
-    "среднее по Африке "
    ]
   ],
   "p2-rail_km": [
@@ -910,16 +866,13 @@
      "t": "Plan/pilot",
      "sz": 10.67
     }
-   ],
-   [
-    ""
    ]
   ],
   "p2-status_dpi": [
    [
     {
      "t": "Plan/pilot",
-     "sz": 10.67
+     "sz": 10.66
     }
    ]
   ],
@@ -969,9 +922,60 @@
     }
    ]
   ],
+  "p1-TextBox 3467": [
+   [
+    "202",
+    "4",
+    " ",
+    "г."
+   ]
+  ],
+  "p2-TextBox 3992": [
+   [
+    "3%"
+   ]
+  ],
+  "p2-TextBox 3994": [
+   [
+    "202",
+    "5",
+    " ",
+    "г."
+   ]
+  ],
+  "p2-TextBox 3993": [
+   [
+    "среднее ",
+    "по Африке "
+   ]
+  ],
+  "p2-TextBox 3998": [
+   [
+    "2.1%"
+   ]
+  ],
+  "p2-TextBox 3997": [
+   [
+    "202",
+    "5",
+    " ",
+    "г."
+   ]
+  ],
+  "p2-TextBox 3996": [
+   [
+    "Прямой вклад туризма в занятость, % общей занятости"
+   ]
+  ],
+  "p2-TextBox 3999": [
+   [
+    "среднее ",
+    "по Африке "
+   ]
+  ],
   "p1-gdp_str_year": [
    [
-    "GDP by sector (value added), 2022"
+    "Структура ВВП по добавленной стоимости в 2022 г."
    ]
   ],
   "p1-gdp_str_source": [
@@ -1136,37 +1140,40 @@
   ],
   "p1-generation_title": [
    [
-    "Main energy sources – hydropower and petroleum products"
+    {
+     "t": "Main energy sources – hydropower and petroleum products",
+     "sz": 9.25
+    }
    ]
   ],
   "p1-gdp_note": [
    [
     {
      "t": "Average annual growth in 2021–2025 was 3.1%.",
-     "sz": 11.07
+     "sz": 10.75
     }
    ],
    [
     {
      "t": "In 2025, growth ",
-     "sz": 11.07
+     "sz": 10.75
     },
     {
      "t": "accelerated",
      "u": true,
      "color": "#AD1B66",
      "href": "https://www.afdb.org/en/countries/east-africa/burundi/burundi-economic-outlook",
-     "sz": 11.07
+     "sz": 10.75
     },
     {
      "t": " from 4.1% y/y to 4.6% y/y despite fuel and foreign currency shortages. The economy was supported by mining, new hydropower plants coming on stream, services and public investment.",
-     "sz": 11.07
+     "sz": 10.75
     }
    ],
    [
     {
-     "t": "The AfDB projects 4.3% y/y in 2026 and 4.6% y/y in 2027, driven by agriculture, mining, power, construction, public investment and consumption.",
-     "sz": 11.07
+     "t": "The AfDB projects GDP growth of 4.3% y/y in 2026 and 4.6% y/y in 2027, driven by agriculture, mining, power, construction, public investment and consumption.",
+     "sz": 10.75
     }
    ]
   ],
@@ -1274,7 +1281,10 @@
   ],
   "p2-inbound_arrivals_title": [
    [
-    "Top source markets: Africa and the Middle East"
+    {
+     "t": "Top source markets: Africa and the Middle East",
+     "sz": 12.75
+    }
    ]
   ],
   "p2-total_visitors_mln": [
@@ -1321,8 +1331,8 @@
   "p2-food_title": [
    [
     {
-     "t": "Main crop – cassava",
-     "sz": 11.33
+     "t": "Staple food – cassava",
+     "sz": 10.83
     }
    ]
   ],

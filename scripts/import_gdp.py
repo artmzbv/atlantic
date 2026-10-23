@@ -342,6 +342,13 @@ GDP_TEMPLATE_COUNTRY_NAME = 'Мадагаскар'
 # апрельский («апр. 2026 г.», у страны без точки), а в data.xlsx уже
 # октябрьский. Подпись правится при импорте, шаблон остаётся как есть.
 GDP_IMF_EDITION = (re.compile(r'МВФ, апр\.? 2026 г\.'), 'МВФ, окт. 2026 г.')
+# Выпуск прогноза АБР у отдельных стран — свой (решение автора,
+# 2026-10-22): у Зимбабве и Габона июньский, у остальных майский, как в
+# шаблоне.
+GDP_ABR_EDITION = {
+    'ZWE': (re.compile(r'АБР, май 2026 г\.'), 'АБР, июнь 2026 г.'),
+    'GAB': (re.compile(r'АБР, май 2026 г\.'), 'АБР, июнь 2026 г.'),
+}
 
 
 SERIES = [
@@ -546,7 +553,8 @@ FOOD_COUNTRY_TOTAL_ID = 'p2-food_country_total'
 FOOD_NAME = 'top_{number}_food_name_ru'
 
 
-FOOD_TITLE = 'Основная культура – {names}'
+# с 2026-10-22 — как в шаблоне дашборда и на слайде («Основа потребления – рис»)
+FOOD_TITLE = 'Основа потребления – {names}'
 
 
 FOOD_TITLE_COUNT = 1
@@ -843,12 +851,14 @@ TOURISM_GENITIVE = {
 # Две плитки справа от бублика: вклад туризма в ВВП и в занятость.
 # В таблице значения долями (0,0212 → «2,1%»). Рядом стоит среднее
 # по Африке — считается по тем странам, где значение заполнено.
+# Подписи плиток — безымянные фигуры шаблона; с переделки блока
+# 2026-10-22 у них новые номера (было 15/10/16 и 18/34/20/38).
 TOURISM_KPI = {
-    'tour_dir_gdp': {'value': 'p2-tour_dir_gdp', 'average': 'p2-TextBox 15',
-                     'year': 'p2-TextBox 10', 'caption': 'p2-TextBox 16'},
-    'tour_dir_empl': {'value': 'p2-tour_dir_empl', 'average': 'p2-TextBox 18',
-                      'year': 'p2-TextBox 34', 'caption': 'p2-TextBox 20',
-                      'title': 'p2-TextBox 38'},
+    'tour_dir_gdp': {'value': 'p2-tour_dir_gdp', 'average': 'p2-TextBox 3992',
+                     'year': 'p2-TextBox 3994', 'caption': 'p2-TextBox 3993'},
+    'tour_dir_empl': {'value': 'p2-tour_dir_empl', 'average': 'p2-TextBox 3998',
+                      'year': 'p2-TextBox 3997', 'caption': 'p2-TextBox 3999',
+                      'title': 'p2-TextBox 3996'},
 }
 
 
@@ -1053,6 +1063,9 @@ GENERATION_TITLE_MIN_SHARE = 0.05
 
 
 ENERGY_YEARS = {
+    # год доступа к э/э: на общем листе с 2026-10-22 — TextBox 3467,
+    # на своём листе 1 Гамбии и в привязке слайда — прежний TextBox 3588
+    'p1-TextBox 3467': None,
     'p1-TextBox 3588': None,
     'p1-el_firms_year': 'el_firms_year',
     'p1-el_losses_year': 'el_losses_year',
@@ -1661,6 +1674,14 @@ def build_islands_table(record):
         # лишние строки шаблона снимаются целиком: у Маврикия островов
         # два, а строк четыре — пустые линейки под данными не нужны
         итог['dropRows'] = list(range(всего_строк - лишние, всего_строк))
+    # Высоты строк — шаблонные, у оставшихся строк. Без них обе выгрузки
+    # зовут оценку карточек (fixCardRows / _fix_card_rows), и та растягивает
+    # строки на рамку пятистрочной таблицы: у Комор шапка 45,6 px вместо 31,7.
+    # Веб держит row.h минимумом — те же числа.
+    оставлено = всего_строк - max(лишние, 0)
+    высоты = [строка.get('h') for строка in (таблица.get('rows') or [])[:оставлено]]
+    if высоты and all(высоты):
+        итог['rowHeights'] = высоты
     return итог
 
 
@@ -1825,12 +1846,23 @@ def build_rails_alt(record):
     строки = build_islands_table(record)
     if строки:
         tables[ISLANDS_TABLE_ID] = строки
+        # рамка таблицы — по оставшимся строкам, иначе p:xfrm/@cy в выгрузке
+        # остаётся пятистрочным (158,44)
+        if строки.get('rowHeights') and ISLANDS_TABLE_ID in boxes:
+            boxes[ISLANDS_TABLE_ID][3] = round(sum(строки['rowHeights']), 2)
         # подпись шире своей рамки у Маврикия («Всего островов – 100+»):
         # даём ей ширину заголовка блока, иначе строка переносится
         заголовок = element_box(f'p2-{ISLANDS_TITLE}')
         if заголовок and ISLANDS_TEXT_ID in boxes:
             boxes[ISLANDS_TEXT_ID][2] = max(boxes[ISLANDS_TEXT_ID][2],
                                             заголовок[2])
+        # с переделки блока 2026-10-22 колонка текста стоит справа, на той
+        # же высоте: подпись до неё не доходит, а переносится (у Маврикия
+        # «…– 4» вплотную ложилось на «Межостровное»)
+        колонка = boxes.get(ISLANDS_NOTE_ID)
+        подпись = boxes.get(ISLANDS_TEXT_ID)
+        if колонка and подпись and колонка[0] > подпись[0]                 and колонка[1] < подпись[1] + подпись[3] and подпись[1] < колонка[1] + колонка[3]:
+            подпись[2] = min(подпись[2], round(колонка[0] - подпись[0], 1))
 
     hidden = [ident for ident, _, _ in RAILS_ELEMENTS] + list(RAILS_EXTRA_IDS)
     return text, boxes, hidden, tables
@@ -2109,9 +2141,21 @@ BLOCK_ALT_ROWS = (
 # «Источник: Всемирный банк, ВОЗ», которая тянется из-под первой плитки:
 # тогда сноска отодвигается вправо, до конца строки источника.
 BLOCK_ALT_NOTE_AVOID = {
-    'p1-poll_fuels_hh_comment': ('p1-TextBox 3687',),
+    # строка источника: на общем листе с 2026-10-22 — TextBox 3451,
+    # на листе Гамбии — прежний TextBox 3687
+    'p1-poll_fuels_hh_comment': ('p1-TextBox 3451', 'p1-TextBox 3687'),
 }
 BLOCK_ALT_NOTE_GAP = 6
+# Подпись альтернативы → тексты листа рядом с ней, которые отодвигаются
+# вправо, за её конец. Запасная плитка GSMA (место в индексе цифровых
+# финуслуг) осталась в прежнем дизайне и выше новой плитки платежей: её
+# подпись «Входит в рейтинг Digital Africa Index от GSMA» (в две строки)
+# ложилась на «*Источник: Ookla» / «M-Lab» (Кабо-Верде, Гвинея-Бисау, Экв.
+# Гвинея). Вниз до линии под блоком места нет, а правее — пусто.
+BLOCK_ALT_PUSH_DOWN = {
+    'p2-metrics_18_alt_comment': ('p2-median_speed_fixed_internet_ookla_source',
+                                  'p2-average_speed_fixed_internet_ispreview_source'),
+}
 # Альтернатива → колонка её значения: без него альтернатива не встаёт —
 # пустая запасная плитка ничем не лучше родной с «—».
 BLOCK_ALT_NEEDS = {
@@ -2123,11 +2167,47 @@ BLOCK_ALT_NEEDS = {
 # Туниса, Сейшел, загрязняющее топливо у Бурунди. Число слипалось с местом
 # («100%1/54»), в запасной плитке PowerPoint переносил «%» на строку года.
 # Широкому значению рамка расширяется, место отодвигается вправо.
+# С переделки шаблона 2026-10-22 значения, места и средние во всех плитках
+# 12 pt, а место стоит впритык к образцу («3,4%»): «10,5%» уже не влезает
+# и у здравоохранения, цифровой экономики и туризма.
 TILE_VALUE_RANK = {
     'p1-el_access': 'p1-el_rank',
     'p1-el_firms': 'p1-el_firms_rank',
     'p1-el_losses': 'p1-el_losses_africa',
     'p1-poll_fuels_hh': 'p1-poll_fuels_hh_rank',
+    # цифровая экономика
+    'p2-ind_internet': 'p2-ind_internet_rank',
+    'p2-price_mob_internet': 'p2-price_mob_internet_rank',
+    'p2-made_rec_paym': 'p2-benchmark_made_rec_paym_value',
+    'p2-median_speed_fixed_internet_ookla': 'p2-TextBox 4018',
+    'p2-ind_mob': 'p2-ind_mob_rank',
+    'p2-broad_mob_conn': 'p2-broad_mob_conn_rank',
+    'p2-social_users': 'p2-social_users_rank',
+    # здравоохранение
+    'p2-h_spend_sh_gdp': 'p2-h_spend_sh_gdp_rank',
+    'p2-fert_rate': 'p2-fert_rate_rank',
+    'p2-inf_mort': 'p2-TextBox 3821',
+    'p2-basic_sanit': 'p2-basic_sanit_rank',
+    'p2-out_pocket_exp': 'p2-out_pocket_exp_rank',
+    'p2-beds_per_10000': 'p2-TextBox 78',
+    # туризм
+    'p2-tour_dir_gdp': 'p2-TextBox 3992',
+    'p2-tour_dir_empl': 'p2-TextBox 3998',
+}
+# Значения без соседа справа: рамка только расширяется под ширину текста.
+# У госрасходов на образование среднее по Африке с 2026-10-22 стоит под
+# значением, а «0,4% ВВП» шире рамки 81,5 px — PowerPoint переносил «ВВП»
+# на строку среднего (у Зимбабве).
+TILE_VALUE_ALONE = ('p2-gov_exp_on_edu_%_gdp',)
+# Подпись под средним («среднее по Африке…») едет вместе с ним
+TILE_RANK_FOLLOWERS = {
+    'p1-el_losses_africa': ('p1-el_losses_africa#2',),
+    'p2-benchmark_made_rec_paym_value': ('p2-TextBox 4024',),
+    'p2-TextBox 4018': ('p2-TextBox 4019',),
+    'p2-TextBox 3821': ('p2-TextBox 3822',),
+    'p2-TextBox 78': ('p2-TextBox 79',),
+    'p2-TextBox 3992': ('p2-TextBox 3993',),
+    'p2-TextBox 3998': ('p2-TextBox 3999',),
 }
 TILE_VALUE_GAP = 8
 
@@ -2136,6 +2216,115 @@ BLOCK_ALT_GAP = 4
 # соседи ближе этого к левому краю блока — это его же строки подписей,
 # а не соседняя колонка
 BLOCK_ALT_NEIGHBOUR_FROM = 40
+# Блоки, у альтернатив которых и текст не заходит под соседнюю колонку.
+# Запаркованные группы «Туризма» 2026-10-22 не переделаны и шире нового
+# места: строки уходили под карту «Цифровой экономики» (Мавритания, Либерия,
+# Гвинея-Бисау, Джибути, Южный Судан, Сомали). У остальных блоков рамки
+# шире текста намеренно (плитки энергетики, заголовки торговли) — не трогаем.
+BLOCK_ALT_TEXT_FIT = ('tourism',)
+BLOCK_ALT_TEXT_MIN = 5.33   # 4 pt: мельче текст нечитаем
+# запас ширины в модели переноса: у Мавритании 4 px дают две лишние строки
+BLOCK_ALT_TEXT_SLACK = 4
+
+_LANG_TEXTS = {}
+
+
+def _translated_texts(ident):
+    """Абзацы фигуры в шаблонах перевода: веб ставит их на место русских
+    с кеглем из данных страны (lang.js englishParagraph), поэтому кегль
+    подбирается и под них."""
+    if not _LANG_TEXTS:
+        for lang in TRANSLATION_LANGS:
+            path = os.path.join(ROOT, 'src', 'data', f'sheet_{lang}', 'layout.json')
+            if not os.path.exists(path):
+                continue
+            with open(path, encoding='utf-8') as f:
+                layout = json.load(f)
+            _LANG_TEXTS[lang] = {el['id']: el.get('text') for sheet in layout['sheets']
+                                 for el in sheet.get('elements') or []}
+    return [[[run.get('t', '') for run in paragraph.get('runs') or []]
+             for paragraph in text.get('paragraphs') or []]
+            for text in (texts.get(ident) for texts in _LANG_TEXTS.values()) if text]
+
+
+def _alt_text_height(text, paragraphs, width, scale=1.0, slack=0):
+    """Высота и число строк текста в рамке шириной width: перенос по ширинам
+    Arial (_card_text_lines), кегль, жирность, отступ маркера — из шаблона."""
+    pad = text.get('pad') or [0, 0, 0, 0]
+    template = text.get('paragraphs') or [{}]
+    height, lines = 0.0, 0
+    for index, runs in enumerate(paragraphs):
+        style = template[min(index, len(template) - 1)]
+        first = (style.get('runs') or [{}])[0]
+        size = (first.get('sz') or style.get('endSz') or 9.33) * scale
+        usable = max(width - pad[0] - pad[2] - (style.get('marginLeft') or 0) - slack, 10)
+        count = _card_text_lines(''.join(_run_text(run) for run in runs),
+                                 usable, size, bool(first.get('b')))
+        lines += count
+        height += (count * size * PROJECT_CARD_LINE
+                   + (style.get('spaceBefore') or 0) + (style.get('spaceAfter') or 0))
+    return height, lines
+
+
+def _block_bottom_limit(ident, pad, box, right, under, boxes, skip):
+    """Верх ближайшего текста или фигуры под колонкой [левый край, right].
+    Сосед, чей верх выше нынешнего низа текста (under), стоит сбоку: у Сомали
+    рамка диаграммы заходит под колонку на 11 px."""
+    left, right = box[0] + pad[0], right - pad[2]
+    page = int(ident.split('-')[0][1:])
+    others = [item for item in page_elements(page) if item[0] not in skip]
+    others += [item for item in boxes.items() if item[0] != ident]
+    limit = None
+    for other, other_box in others:
+        # сначала по рамке: сбоку от колонки или целиком выше текста
+        if (other_box[0] >= right or other_box[0] + other_box[2] <= left
+                or other_box[1] + other_box[3] < under - BLOCK_ALT_GAP):
+            continue
+        extent = _text_extent(other, other_box)
+        if extent:
+            o_left, o_right, o_top = extent[0], extent[1], extent[2]
+        else:
+            o_left, o_right, o_top = other_box[0], other_box[0] + other_box[2], other_box[1]
+        if min(o_right, right) - max(o_left, left) <= BLOCK_ALT_GAP:
+            continue
+        if o_top < under - BLOCK_ALT_GAP:
+            continue
+        limit = o_top if limit is None else min(limit, o_top)
+    return limit
+
+
+def _fit_alt_text(ident, box, right, paragraphs, boxes, skip):
+    """Рамка, суженная до right, и абзацы с кеглем (None — прежний кегль
+    влезает до соседа снизу или до линии под блоком)."""
+    text = (layout_element(ident) or {}).get('text') or {}
+    pad = text.get('pad') or [0, 0, 0, 0]
+    narrow = [box[0], box[1], round(right - box[0], 1), box[3]]
+    variants = [paragraphs] + _translated_texts(ident)
+    before = _alt_text_height(text, paragraphs, box[2])[0]
+    top = box[1] + pad[1]
+    bottom = _block_bottom_limit(ident, pad, box, right, top + before, boxes, skip)
+    room = max((bottom - BLOCK_ALT_GAP - top) if bottom is not None
+               else box[3] - pad[1] - pad[3], before)
+    narrow[3] = max(box[3], round(room + pad[1] + pad[3], 1))
+
+    def fits(scale):
+        return all(_alt_text_height(text, variant, narrow[2], scale,
+                                    BLOCK_ALT_TEXT_SLACK)[0] <= room
+                   for variant in variants)
+
+    if fits(1.0):
+        return narrow, None
+    template = text.get('paragraphs') or [{}]
+    sizes = []
+    for index in range(len(paragraphs)):
+        style = template[min(index, len(template) - 1)]
+        sizes.append((style.get('runs') or [{}])[0].get('sz') or style.get('endSz') or 9.33)
+    floor = BLOCK_ALT_TEXT_MIN / max(sizes)
+    scale = 1.0
+    while scale > floor and not fits(scale):
+        scale = max(round(scale - 0.02, 2), floor)
+    return narrow, [style_runs(runs, round(size * scale, 2))
+                    for runs, size in zip(paragraphs, sizes)]
 
 _PAGE_ELEMENTS = {}
 
@@ -2177,6 +2366,25 @@ def _block_right_limit(ident, box, skip):
             continue
         limit = x if limit is None else min(limit, x)
     return limit
+
+
+def _narrowed_bar_plot(ident, width, narrow):
+    """Область построения горизонтальных полос после подрезки рамки:
+    поле подписей категорий — в px шаблона, правый край области — там,
+    где его ставит подрезка (как narrowCharts в slideContent.js).
+    При долях шаблона поле переработки «Рыболовства» сжималось 102 → 85 px,
+    полосы сдвигались под длинную подпись, и у Кабо-Верде она вставала
+    вплотную к «3,5» диаграммы вылова."""
+    spec = (layout_element(ident) or {}).get('chart') or {}
+    plot = spec.get('plot')
+    if (narrow >= width - 0.5 or spec.get('barDir') != 'bar' or not plot
+            or spec.get('legend')):
+        return None
+    x, w = plot.get('x') or 0, plot.get('w') or 1
+    left, right = x * width, (x + w) * narrow
+    if right - left < 0.5 * w * narrow:
+        return None
+    return {**plot, 'x': left / narrow, 'w': (right - left) / narrow}
 
 
 def _chart_drawn_right(ident):
@@ -2253,10 +2461,54 @@ AUTO_PLOT_TOP = 14.6
 AUTO_PLOT_BOTTOM = 24.8
 AUTO_PLOT_EMPTY = 6
 
+# Вертикальные столбцы без рамки (добыча Чада и Южного Судана с переделки
+# 2026-10-22): PowerPoint опускает область построения на ~14 px от верха,
+# слева отводит полосу под самую длинную метку оси значений, снизу — под
+# повёрнутые годы, справа ~15 px. Веб без рамки ставил ось на 6 px от верха
+# (метка «8» ложилась на «Добыча нефти, млн тонн») и отводил под метки 30 px.
+# Отступы сверены с рендером PowerPoint (TCD, SSD).
+AUTO_COL_LEFT_PAD = 15.5
+AUTO_COL_RIGHT = 15.1
+AUTO_COL_TOP = 14.2
+AUTO_COL_BOTTOM_PAD = 14.0
+
+
+def _auto_col_plot(spec, chart, box):
+    axis = spec.get('axis') or {}
+    if abs(axis.get('catRot') or 0) != 90:
+        return None  # сверено только для повёрнутых подписей категорий
+    values = [v for series in chart.get('series') or spec.get('series') or []
+              for v in series.get('values') or [] if isinstance(v, (int, float))]
+    top_value = axis.get('valMax')
+    if top_value is None:
+        unit = axis.get('valUnit') or 1
+        top_value = math.ceil(max(values, default=0) / unit) * unit
+    fmt = axis.get('valFormat') or '0'
+    digits = len(fmt.split('.')[1]) if '.' in fmt else 0
+    val_size = (axis.get('valFont') or {}).get('sz') or 8
+    widest = max(ширина_текста(f'{v:.{digits}f}', val_size)
+                 for v in (top_value, axis.get('valMin') or 0))
+    left = (widest + AUTO_COL_LEFT_PAD
+            if axis.get('valVisible') is not False else AUTO_PLOT_EMPTY)
+    cat_size = (axis.get('catFont') or {}).get('sz') or 8
+    categories = chart.get('categories') or spec.get('categories') or []
+    bottom = max((ширина_текста(str(name), cat_size) for name in categories),
+                 default=0) + AUTO_COL_BOTTOM_PAD
+    top, right = AUTO_COL_TOP, AUTO_COL_RIGHT
+    w, h = box[2], box[3]
+    if w <= left + right or h <= top + bottom:
+        return None
+    return {'x': left / w, 'y': top / h,
+            'w': (w - left - right) / w, 'h': (h - top - bottom) / h}
+
 
 def _auto_plot(ident, chart, box):
     spec = ((layout_element(ident) or {}).get('chart')) or {}
-    if spec.get('plot') or spec.get('barDir') != 'bar' or not box:
+    if spec.get('plot') or not box:
+        return None
+    if spec.get('kind') == 'bar' and spec.get('barDir') == 'col':
+        return _auto_col_plot(spec, chart, box)
+    if spec.get('barDir') != 'bar':
         return None
     axis = spec.get('axis') or {}
     cat_size = (axis.get('catFont') or {}).get('sz') or 9.33
@@ -2285,7 +2537,35 @@ def _auto_plot(ident, chart, box):
     return {'x': left / w, 'y': top / h, 'w': (w - left - right) / w, 'h': (h - top - bottom) / h}
 
 
-def build_block_alt(block, code):
+# В шаблоне с 2026-10-22 две группы «fishing»: прежняя версия блока и новая
+# компактная, с диаграммами вылова и переработки рядом (её фигуры — тёзки
+# #2). Прежняя остаётся у стран, где переработку заменяет текст-врезка
+# (FISHING_PROCESSED_ALT: Сомали, Гвинея-Бисау, Коморы, Сан-Томе), у
+# остальных — новая (решение автора).
+FISHING_GROUP = 'fishing'
+
+
+def _fishing_copy(own, country):
+    """Фигуры одной версии блока «Рыболовство» и снятые фигуры другой.
+
+    Версии различаются только номером тёзки: у прежней имена без номера,
+    у новой — с номером. Фигуры без пары (одна версия в шаблоне) остаются."""
+    счёт = {}
+    for ident, _, _ in own:
+        base = ident.split('#')[0]
+        счёт[base] = счёт.get(base, 0) + 1
+    прежняя = country in FISHING_PROCESSED_ALT
+
+    def лишняя(ident):
+        base = ident.split('#')[0]
+        if счёт[base] < 2:
+            return False
+        return (ident != base) if прежняя else (ident == base)
+    return ([item for item in own if not лишняя(item[0])],
+            [item[0] for item in own if лишняя(item[0])])
+
+
+def build_block_alt(block, code, country=None):
     """Выбор блока: родной или альтернатива страны.
 
     Возвращает (тексты, диаграммы, рамки, скрытые блоки, тёзки).
@@ -2299,6 +2579,9 @@ def build_block_alt(block, code):
     hidden = [ident for other, elements in alternatives.items()
               if other != code for ident, _, _ in elements]
     own = sheet_block(block, code) if code in alternatives else None
+    if own and BLOCK_ALTERNATIVES[block].get(code) == FISHING_GROUP:
+        own, другая_версия = _fishing_copy(own, country)
+        hidden += другая_версия
     native = sheet_block(block)
     if not own or not native:
         return text, charts, boxes, hidden, clones
@@ -2370,6 +2653,15 @@ def build_block_alt(block, code):
                 # (у Сенегала на 8 px, за нижний край блока), поэтому
                 # берём строку общей подписи
                 boxes[ident][1] = common_box[1]
+    # автор оставил за краем листа старую копию группы (у Джибути две
+    # «top_com_alt_djibouti»): сдвиг ставит на место новую, старая так и
+    # остаётся за краем — снимаем её, иначе она уходит в выгрузку
+    for ident in [i for i, box in boxes.items() if box[0] + box[2] <= 0]:
+        del boxes[ident]
+        text.pop(ident, None)
+        charts.pop(ident, None)
+        clones.pop(ident, None)
+        hidden.append(ident)
     # до соседней колонки альтернатива не дотягивается: запаркованная
     # диаграмма Сенегала на 55 px шире родной и накрывала «Проекты России»
     # подрезаем только диаграммы: у них край жёсткий (легенда упиралась
@@ -2384,7 +2676,27 @@ def build_block_alt(block, code):
         if limit is not None:
             drawn = _chart_drawn_right(ident)
             room = (limit - BLOCK_ALT_GAP - box[0]) / drawn
-            box[2] = min(box[2], max(room, 1))
+            width = box[2]
+            box[2] = min(width, max(room, 1))
+            рамка = _narrowed_bar_plot(ident, width, box[2])
+            if рамка and charts.get(ident):
+                charts[ident]['plot'] = рамка
+                charts[ident]['plotLayout'] = True
+    # текст тоже не заходит под соседнюю колонку (BLOCK_ALT_TEXT_FIT)
+    if block in BLOCK_ALT_TEXT_FIT:
+        for ident, _, kind in own:
+            if kind != 'text' or ident not in boxes or ident not in text:
+                continue
+            box = boxes[ident]
+            limit = _block_right_limit(ident, box, skip)
+            extent = _text_extent(ident, box)
+            # рамка шире соседа, а текст до него не доходит — не трогаем
+            if limit is None or not extent or extent[1] <= limit - BLOCK_ALT_GAP:
+                continue
+            boxes[ident], fitted = _fit_alt_text(
+                ident, box, limit - BLOCK_ALT_GAP, text[ident], boxes, skip)
+            if fitted:
+                text[ident] = fitted
     hidden += [ident for ident, _, _ in native]
     return text, charts, boxes, hidden, clones
 
@@ -2496,11 +2808,73 @@ def alt_note_boxes(boxes, hidden):
     return out
 
 
+def _text_bottom(ident, box, left, right):
+    """Низ текста фигуры с переносами по шаблонному тексту и кеглю."""
+    element = layout_element(ident) or {}
+    text = element.get('text') or {}
+    pad = text.get('pad') or [0, 0, 0, 0]
+    runs = [run for paragraph in text.get('paragraphs') or []
+            for run in paragraph.get('runs') or []]
+    size = max((run.get('sz') or 0 for run in runs), default=0)
+    width = sum(ширина_текста(run.get('t') or '', run.get('sz') or 0, bool(run.get('b')))
+                for run in runs)
+    room = max(box[2] - pad[0] - pad[2], 1)
+    lines = max(1, math.ceil(width / room))
+    return box[1] + pad[1] + lines * size * 1.2
+
+
+def alt_push_boxes(boxes, hidden):
+    """Тексты рядом с подписью альтернативы отодвигаются вправо за её конец
+    (BLOCK_ALT_PUSH_DOWN), если ложатся на неё (с переносами подписи)."""
+    out = {}
+    for note, others in BLOCK_ALT_PUSH_DOWN.items():
+        box = boxes.get(note)
+        if not box or note in hidden:
+            continue
+        mine = _text_extent(note, box)
+        if not mine:
+            continue
+        for other in others:
+            element = layout_element(other)
+            if not element or other in hidden:
+                continue
+            their_box = out.get(other) or boxes.get(other) or element['box']
+            theirs = _text_extent(other, their_box)
+            if not theirs or theirs[1] <= mine[0] or mine[1] <= theirs[0]:
+                continue
+            bottom = _text_bottom(note, box, mine[0], mine[1])
+            if theirs[2] < bottom and mine[2] < theirs[3]:
+                shift = mine[1] + BLOCK_ALT_NOTE_GAP - theirs[0]
+                out[other] = [round(their_box[0] + shift, 1), their_box[1],
+                              their_box[2], their_box[3]]
+    return out
+
+
 def tile_value_boxes(text, boxes, hidden):
     """Рамки значения и места плитки под ширину значения страны
     (TILE_VALUE_RANK). Рамка берётся у страны (плитку могли сдвинуть или
     поставить запасную), иначе — из макета её листа."""
     out = {}
+    for value_id in TILE_VALUE_ALONE:
+        element = layout_element(value_id)
+        if value_id in hidden or not element or not text.get(value_id):
+            continue
+        box = boxes.get(value_id) or element['box']
+        template = element.get('text') or {}
+        pad = template.get('pad') or [0, 0, 0, 0]
+        first = next((run for paragraph in template.get('paragraphs') or []
+                      for run in paragraph.get('runs') or []), {})
+        width = 0
+        for paragraph in text[value_id]:
+            line = 0
+            for run in paragraph:
+                size = run.get('sz') if isinstance(run, dict) and run.get('sz') else first.get('sz') or 0
+                line += ширина_текста(run.get('t') or '' if isinstance(run, dict) else str(run),
+                                      size, bool(first.get('b')))
+            width = max(width, line)
+        room = pad[0] + width + pad[2] + 4
+        if room > box[2]:
+            out[value_id] = [box[0], box[1], round(room, 1), box[3]]
     for value_id, rank_id in TILE_VALUE_RANK.items():
         if value_id in hidden or rank_id in hidden:
             continue
@@ -2523,8 +2897,27 @@ def tile_value_boxes(text, boxes, hidden):
         if room > value_box[2]:
             out[value_id] = [value_box[0], value_box[1], room, value_box[3]]
         left = value_box[0] + pad[0] + width + TILE_VALUE_GAP - rank_pad[0]
-        if left > rank_box[0]:
-            out[rank_id] = [left, rank_box[1], rank_box[2], rank_box[3]]
+        shift = left - rank_box[0] if left > rank_box[0] else 0
+        # место «38/54» в 12 pt шире своей рамки (у запасной плитки
+        # энергетики 52,6 px) — PowerPoint переносил «/54» на вторую строку
+        rank_text = rank_el.get('text') or {}
+        rank_first = next((run for paragraph in rank_text.get('paragraphs') or []
+                           for run in paragraph.get('runs') or []), {})
+        rank_shown = ''.join(
+            run.get('t') or '' if isinstance(run, dict) else str(run)
+            for paragraph in (text.get(rank_id) or []) for run in paragraph
+        ) or ''.join(run.get('t') or '' for paragraph in rank_text.get('paragraphs') or []
+                     for run in paragraph.get('runs') or [])
+        rank_room = rank_pad[0] + ширина_текста(
+            rank_shown, rank_first.get('sz') or 0, bool(rank_first.get('b'))) + rank_pad[2] + 2
+        if shift or rank_room > rank_box[2]:
+            out[rank_id] = [rank_box[0] + shift, rank_box[1],
+                            max(rank_box[2], rank_room), rank_box[3]]
+        for follower in TILE_RANK_FOLLOWERS.get(rank_id, ()):
+            follower_el = layout_element(follower)
+            if shift and follower_el and follower not in hidden:
+                box = boxes.get(follower) or follower_el['box']
+                out[follower] = [box[0] + shift, box[1], box[2], box[3]]
     return out
 
 
@@ -2533,8 +2926,9 @@ def tile_value_boxes(text, boxes, hidden):
 HIDDEN_EVERYWHERE = []
 
 # Колонка показателей блока «Образование»: значение, его год и среднее
-# по Африке южнее Сахары. Значения лежат процентами (132,7 → «133 %»);
-# формат — как в шаблоне: у значения процент с пробелом, у среднего без.
+# по Африке южнее Сахары. Значения лежат процентами (132,7 → «133%»);
+# формат — как в шаблоне: с переделки 2026-10-22 процент без пробела
+# и у значения («133%», «3% ВВП»), и у среднего.
 # Ноль в таблице — пропуск: средних по Африке в 0% не бывает. У высшего
 # образования и гос. расходов год среднего по Африке отличается от года
 # значения и дописывается в подпись «…в NNNN г.» (caption).
@@ -2558,7 +2952,7 @@ EDU_TILES = [
     {'value': 'p2-gov_exp_on_edu_%_gdp', 'year': 'p2-gov_exp_on_edu_%_gdp_year',
      'africa': 'p2-gov_sub_saharan_africa', 'caption': 'p2-gov_sub_saharan_africa_caption',
      'column': 'gov_exp_on_edu_%_gdp',
-     'suffix': ' % ВВП',
+     'suffix': '% ВВП',
      'year_column': 'gov_exp_on_edu_%_gdp_year',
      'africa_column': 'gov_sub_saharan_africa',
      'africa_year_column': 'gov_sub_saharan_africa_year'},
@@ -2873,9 +3267,59 @@ def _fishing_scale(chart, величины):
     }
     for series in chart['series']:
         series['format'] = chart['labelNumFmt']
-        if дробные:
-            labels = series.setdefault('labels', {})
-            labels['points'] = {**(labels.get('points') or {}), **дробные}
+        # точки пишутся всегда, даже пустые: у диаграмм компактного блока
+        # (#2) в шаблоне свои форматы подписей 0.0/0.00 под цифры образца,
+        # и без labels.points выгрузка их оставляла (Маврикий: «20,2» при
+        # «20» в вебе)
+        labels = series.setdefault('labels', {})
+        labels['points'] = {**(labels.get('points') or {}), **дробные}
+
+
+# Подпись за концом полосы (outEnd) у подрезанной диаграммы: PowerPoint
+# ставит текст ~9 px от конца полосы, не влезшую до края рамки заводит на
+# полосу, веб режет краем рисунка. Сверено по рендерам: «34» Маврикия и «5»
+# Кабо-Верде при 11 px снаружи, «137» Сейшел при 1,6 px легла на полосу
+OUTEND_LABEL_ROOM = 11
+
+
+def _fit_outend_labels(ident, chart, box):
+    """Сужает область подрезанной диаграммы, чтобы подпись каждой полосы
+    встала за её концом внутри рамки (как отводит место _auto_plot)."""
+    plot = (chart or {}).get('plot')
+    spec = (layout_element(ident) or {}).get('chart') or {}
+    if not plot or not box or spec.get('barDir') != 'bar':
+        return
+    labels = ((spec.get('series') or [{}])[0].get('labels')) or {}
+    if not labels.get('showVal') or labels.get('position') != 'outEnd':
+        return
+    series = (chart.get('series') or [{}])[0]
+    values = series.get('values') or []
+    positive = [v for v in values if isinstance(v, (int, float)) and v > 0]
+    if not positive:
+        return
+    axis = spec.get('axis') or {}
+    top, step = max(positive), chart.get('valUnit') or axis.get('valUnit')
+    # шкала как niceScale: граница шаблона, если влезает, иначе +5% до деления
+    if axis.get('valMax') is not None and axis['valMax'] >= top * (1 - 1e-4):
+        top = axis['valMax']
+    elif step:
+        top = math.ceil(top * 1.05 / step) * step
+    font = labels.get('font') or {}
+    size, bold = font.get('sz') or 9.33, bool(font.get('b'))
+    points = (series.get('labels') or {}).get('points') or {}
+    width = box[2]
+    left, plot_w = plot['x'] * width, plot['w'] * width
+    for index, value in enumerate(values):
+        if not isinstance(value, (int, float)) or value <= 0:
+            continue
+        fmt = ((points.get(str(index)) or {}).get('numFmt')
+               or chart.get('labelNumFmt') or '0')
+        digits = len(fmt.split('.')[1]) if '.' in fmt else 0
+        room = (width - OUTEND_LABEL_ROOM - left
+                - ширина_текста(f'{value:.{digits}f}', size, bold))
+        plot_w = min(plot_w, room * top / value)
+    if 0 < plot_w < plot['w'] * width - 0.05:
+        chart['plot'] = {**plot, 'w': plot_w / width}
 
 
 def build_fishing_processed(record, chart):
@@ -2927,6 +3371,53 @@ def build_fishing(record, chart):
     chart['series'][0]['values'] = [величина for _, величина in reversed(пары)]
     _fishing_scale(chart, chart['series'][0]['values'])
     return chart
+
+
+# Блок «Добывающий сектор» в слайдовом виде на дашборде (группы
+# top_com_alt_lesotho, _eswatini, _south_sudan, _chad с 2026-10-22 — как
+# top_com_alt на слайде): доля первого ресурса и подпись к ней — из данных
+# страны, а не образец шаблона («0,2%», «доля мировой добычи нефти»).
+# У каждой группы свои тёзки (top_com_1_share#2…), поэтому ищутся по имени.
+TOP_COM_SHARE_ID = 'p1-top_com_1_share'
+TOP_COM_SHARE_INFO_ID = 'p1-top_com_info_com_1'
+COMMODITY_GENITIVE = {
+    'Нефть': 'нефти',
+    'Ювелирные алмазы': 'ювелирных алмазов',
+    'Уголь': 'угля',
+    # у Эсватини в шаблоне — «доля мировой добычи угля»
+    'Уголь (энерг.)': 'угля',
+    'Природный газ': 'природного газа',
+    'Золото': 'золота',
+}
+
+
+def top_com_share_text(record, caption, ids=(TOP_COM_SHARE_ID, TOP_COM_SHARE_INFO_ID)):
+    """Доля первого ресурса («1,1%») и подпись «доля мировой добычи
+    ювелирных алмазов, 2024 г.» с годом из подписи блока — во все фигуры
+    ids с этими именами (тёзки у каждой страны свои)."""
+    values = {}
+    share = _number_or_none(record.get('top_com_1_share'))
+    if share is not None:
+        pct = share * 100
+        # мельче 0,05% — двумя знаками, как в образце шаблона у Эсватини
+        # («0,01%»); совсем мелкое — «<0,01%»
+        if pct >= 0.05 or pct <= 0:
+            digits = f'{pct:.1f}'
+        elif pct >= 0.005:
+            digits = f'{pct:.2f}'
+        else:
+            digits = '<0.01'
+        values[TOP_COM_SHARE_ID] = [[f"{digits.replace('.', ',')}%"]]
+    name = record.get('com_1')
+    genitive = None if is_missing(name) else COMMODITY_GENITIVE.get(str(name).strip())
+    caption_text = ''.join(
+        part if isinstance(part, str) else part.get('t', '')
+        for paragraph in (caption or []) for part in paragraph)
+    year = re.search(r'(?:19|20)\d{2}', caption_text)
+    if genitive and year:
+        values[TOP_COM_SHARE_INFO_ID] = [[f'доля мировой добычи {genitive}, {year.group(0)} г.']]
+    return {ident: values[ident.split('#')[0]] for ident in ids
+            if ident.split('#')[0] in values}
 
 
 def build_resources(record):
@@ -3078,6 +3569,31 @@ def generation_ramp(palette, count):
     return ramp
 
 
+# Заголовки в одну строку: с переделки шаблона 2026-10-22 рамки заголовка
+# генерации «Энергетики» (334 px) и «Туризма» (372 px) — на одну строку, а
+# сразу под ними диаграмма и подзаголовок. Длинный заголовок не переносится,
+# а ужимается кеглем (у Кении генерация — до 5,4 pt). Явный кегль прогона
+# ужимает и перевод (_fit_translation), а слайд его не берёт — у слайда
+# своё оформление.
+ONE_LINE_MIN_SIZE = 6.67   # 5 pt
+
+
+def one_line_runs(ident, text):
+    """Прогоны заголовка с кеглем, при котором он встаёт в одну строку."""
+    element = layout_element(ident) or {}
+    template = element.get('text') or {}
+    runs = ((template.get('paragraphs') or [{}])[0].get('runs')) or []
+    if not element or not runs or not runs[0].get('sz'):
+        return [text]
+    base, bold = runs[0]['sz'], bool(runs[0].get('b'))
+    pad = template.get('pad') or [0, 0, 0, 0]
+    room = element['box'][2] - pad[0] - pad[2] - 2
+    width = ширина_текста(text, base, bold)
+    size = base if width <= room else max(
+        ONE_LINE_MIN_SIZE, math.floor(base * room / width * 4) / 4)
+    return style_runs([text], size)
+
+
 def build_generation_title(record):
     """Заголовок блока: два главных источника генерации из данных.
 
@@ -3106,10 +3622,10 @@ def build_generation_title(record):
            if index == 0 or item[1] >= GENERATION_TITLE_MIN_SHARE * total]
     names = [GENERATION_TITLE_NAMES.get(name, name.lower()) for name, _ in top]
     if len(names) == 1:
-        title = f'Основной источник энергии - {names[0]}'
+        title = f'Основной источник энергии – {names[0]}'
     else:
-        title = f'Основные источники энергии - {" и ".join(names)}'
-    return {GENERATION_TITLE_ID: [[title]]}
+        title = f'Основные источники энергии – {" и ".join(names)}'
+    return {GENERATION_TITLE_ID: [one_line_runs(GENERATION_TITLE_ID, title)]}
 
 
 def build_generation(record, country_name, colors):
@@ -3851,7 +4367,8 @@ def build_tourism_title(record):
 
     if not names:
         return None
-    return {TOURISM_TITLE_ID: [[TOURISM_TITLE.format(countries=' и '.join(names))]]}
+    return {TOURISM_TITLE_ID: [one_line_runs(
+        TOURISM_TITLE_ID, TOURISM_TITLE.format(countries=' и '.join(names)))]}
 
 
 def build_tourism_total(record):
@@ -4172,7 +4689,7 @@ def _percent_value(raw):
         return None
 
 
-def build_gdp_chart(record, country_name):
+def build_gdp_chart(record, country_name, code=None):
     names = template_series_names(GDP_CHART_ID)
     if len(names) < len(SERIES):
         return None
@@ -4183,8 +4700,11 @@ def build_gdp_chart(record, country_name):
         if all(value is None for value in values):
             return None  # без данных ряд не строим
         name = names[index].replace(GDP_TEMPLATE_COUNTRY_NAME, country_name)
+        name = GDP_IMF_EDITION[0].sub(GDP_IMF_EDITION[1], name)
+        if code in GDP_ABR_EDITION:
+            name = GDP_ABR_EDITION[code][0].sub(GDP_ABR_EDITION[code][1], name)
         series.append({
-            'name': GDP_IMF_EDITION[0].sub(GDP_IMF_EDITION[1], name),
+            'name': name,
             'values': values,
         })
 
@@ -4703,10 +5223,13 @@ def _edu_value_runs(ident, text, neighbour=None):
         return [text]
     room = element['box'][2] - BOX_TEXT_PADDING
     other = layout_element(neighbour) if neighbour else None
-    if other:
+    x, y, _, h = element['box']
+    # сосед отнимает место, только если стоит правее в той же строке: у гос.
+    # расходов среднее по Африке с 2026-10-22 стоит под значением
+    if other and other['box'][0] > x and other['box'][1] < y + h and y < other['box'][1] + other['box'][3]:
         # левые поля у обоих блоков одинаковые, поэтому разница рамок —
         # это и разница начал текста
-        room = min(room, other['box'][0] - element['box'][0] - EDU_VALUE_GAP)
+        room = min(room, other['box'][0] - x - EDU_VALUE_GAP)
     width = ширина_текста(text, base)
     if width <= room:
         return [text]
@@ -4722,7 +5245,7 @@ def build_education(record):
         ceiling = None if tile['column'].startswith('school_enrollment_') else EDU_PERCENT_CEILING
         value = _edu_percent(record.get(tile['column']), ceiling=ceiling)
         text[tile['value']] = (
-            [_edu_value_runs(tile['value'], f"{value}{tile.get('suffix', ' %')}", tile['africa'])]
+            [_edu_value_runs(tile['value'], f"{value}{tile.get('suffix', '%')}", tile['africa'])]
             if value else [['—']])
         africa = _edu_percent(record.get(tile['africa_column']), fine=True, ceiling=ceiling)
         text[tile['africa']] = [[f'{africa}%']] if africa else [['—']]
@@ -5036,6 +5559,35 @@ def _text_width_em(text):
     return total
 
 
+# Значение строки СМП бывает длиннее рамки («Частичная в рамках ЗАЭВС» у
+# Бенина и Кот-д'Ивуара): рамка тянется вправо до колонки цифрового ID, и
+# кегль ужимается уже по ней — иначе он падал до кегля года.
+# У платформы госуслуг рамка значения с переделки 2026-10-22 всего 66 px —
+# «План/пилот» ужимался до кегля подписи; она тянется до правого края
+# колонки (как у цифрового ID под ней). Значение: (сосед, его край).
+DIGITAL_STATUS_ROOM = {
+    'p2-mode_IPS_ru': ('p2-status_id', 'left'),
+    'p2-status_dpi': ('p2-status_id', 'right'),
+}
+DIGITAL_STATUS_ROOM_GAP = 4
+
+
+def digital_status_box(ident, value):
+    """Рамка значения строки цифровой инфраструктуры под его ширину."""
+    box = element_box(ident)
+    other, side = DIGITAL_STATUS_ROOM.get(ident, (None, None))
+    neighbour = element_box(other) if other else None
+    if not box or not neighbour or not value:
+        return box
+    width = _text_width_em(value) * DIGITAL_STATUS_SIZE * DIGITAL_STATUS_MARGIN + DIGITAL_STATUS_PAD
+    if width <= box[2]:
+        return box
+    right = (neighbour[0] - DIGITAL_STATUS_ROOM_GAP if side == 'left'
+             else neighbour[0] + neighbour[2])
+    room = right - box[0]
+    return [box[0], box[1], round(max(box[2], min(width, room)), 1), box[3]]
+
+
 def _digital_status_size(value, box):
     """Кегль значения строки цифровой инфраструктуры.
 
@@ -5149,7 +5701,7 @@ def build_digital_extra(record, runs):
         # строки идут через 12,7 px: перенос в данных встаёт поверх
         # соседней строки, поэтому значение всегда одной строкой
         value = ' '.join(str(raw).split()) if not is_missing(raw) else ''
-        size = _digital_status_size(value, element_box(ident))
+        size = _digital_status_size(value, digital_status_box(ident, value))
         # в шаблоне у значения может быть два абзаца («План/» и «Пилот»):
         # лишние гасим, иначе к значению страны прилипает хвост шаблона
         tail = [[''] for _ in (template_text(ident) or [[]])[1:]]
@@ -5399,14 +5951,16 @@ def build_energy_text(record, box):
     """
     raw = record.get('el_text')
     if is_missing(raw):
-        return {ENERGY_TEXT_ID: [['']]}
+        return {ENERGY_TEXT_ID: _pad_paragraphs(ENERGY_TEXT_ID, [['']])}
 
     parts = [part.strip() for part in str(raw).split(chr(10)) if part.strip()]
     size = energy_font_size(parts, box)
     paragraphs = [style_runs(
         linked_first_verb(parts[0], record.get('el_text_link')), size
     )] + [style_runs([part], size) for part in parts[1:]]
-    return {ENERGY_TEXT_ID: paragraphs}
+    # лишние абзацы образца шаблона гасятся: 22.10.2026 в нём был текст
+    # Мадагаскара из двух абзацев, и второй вылезал у всех стран
+    return {ENERGY_TEXT_ID: _pad_paragraphs(ENERGY_TEXT_ID, paragraphs)}
 
 
 def build_growth_bullets(record):
@@ -7171,7 +7725,7 @@ def main():
         country_invest_box = element_box(INVEST_PROJECTS_ID) \
             or invest_projects_box
 
-        gdp_chart = build_gdp_chart(record, country['name']) if record else None
+        gdp_chart = build_gdp_chart(record, country['name'], country['code']) if record else None
         # Иерархия одинакова у всех стран, даже если источнику пока нечего
         # положить в отдельные ячейки. Нули не занимают площадь на treemap.
         treemap = build_treemap(record or {})
@@ -7212,6 +7766,14 @@ def main():
         text.update(build_energy(record or {}, runs))
         text.update(build_digital(record or {}, runs))
         text.update(build_digital_extra(record or {}, runs))
+        # длинному значению СМП — рамка шире (digital_status_box)
+        for ident in DIGITAL_STATUS_ROOM:
+            content['boxes'].pop(ident, None)
+            shown = ''.join(run if isinstance(run, str) else run.get('t', '')
+                            for paragraph in (text.get(ident) or [])[:1] for run in paragraph)
+            box = digital_status_box(ident, shown)
+            if box and box != element_box(ident):
+                content['boxes'][ident] = box
         agro_thousand = agro_thousands(record or {})
         agro_text, agro_chart = build_agro(
             record or {}, 1000 if agro_thousand else 1
@@ -7444,7 +8006,7 @@ def main():
                 block_code = country['code']
                 группа = BLOCK_ALTERNATIVES[block].get(block_code)
             alt_text, alt_charts, alt_boxes, alt_hidden, alt_clones = \
-                build_block_alt(block, block_code)
+                build_block_alt(block, block_code, country['code'])
             if группа:
                 вставшие[block] = block_code
                 поставленные |= {
@@ -7464,6 +8026,14 @@ def main():
         # плитки правее запасной сдвигаются на разницу ширин заголовков,
         # её сноска не ложится на строку источника
         content['boxes'].update(alt_row_boxes(вставшие))
+        # строки, которые отодвигаются от подписи альтернативы, считаются
+        # от шаблона: рамка прошлого прогона (раньше их опускали вниз) иначе
+        # остаётся в файле страны и сдвиг считается от неё
+        for others in BLOCK_ALT_PUSH_DOWN.values():
+            for ident in others:
+                content['boxes'].pop(ident, None)
+        content['boxes'].update(alt_push_boxes(
+            content['boxes'], set(content['hidden'])))
         content['boxes'].update(alt_note_boxes(
             content['boxes'], set(content['hidden'])))
 
@@ -7474,6 +8044,10 @@ def main():
         text.update(single_text)
         content.setdefault('boxes', {}).update(single_boxes)
         content['hidden'] = sorted(set(content['hidden']) | set(single_hidden))
+        # дублёр «*Источник: M-Lab» встаёт только здесь — и он отходит вбок
+        # от подписи запасной плитки GSMA (BLOCK_ALT_PUSH_DOWN)
+        content['boxes'].update(alt_push_boxes(
+            content['boxes'], set(content['hidden'])))
 
         # Денежные переводы — только на своём листе 1 страны с этим блоком.
         # Следы прежних прогонов вычищаются: блок собирается с нуля.
@@ -7596,15 +8170,24 @@ def main():
             text.pop(ident, None)
         text.update(build_intro(record or {}, country['name']))
 
-        if FISHING_CHART_ID in charts:
+        # версия блока «Рыболовство», вставшая на место: прежняя (id без
+        # номера) или новая компактная (тёзки #2) — см. _fishing_copy
+        версия = next((ident[len(FISHING_CHART_ID):] for ident in charts
+                       if ident.split('#')[0] == FISHING_CHART_ID), None)
+        if версия is not None:
+            fishing_chart_id = FISHING_CHART_ID + версия
+            fishing_title_id = FISHING_TITLE_ID + версия
+            fishing_source_id = FISHING_SOURCE_ID + версия
+            processed_chart_id = FISHING_PROCESSED_CHART_ID + версия
+            processed_info_id = FISHING_PROCESSED_INFO_ID + версия
             # блок «Рыболовство» включён вместо «Добывающего сектора»:
             # у диаграммы из шаблона остаются цвета и оформление,
             # а ряды — страны. Без данных улова диаграмма снимается:
             # чужие цифры под названием страны недопустимы
             рамки = content.setdefault('boxes', {})
-            charts[FISHING_CHART_ID] = build_fishing(
-                record or {}, charts[FISHING_CHART_ID])
-            text[FISHING_TITLE_ID] = [[FISHING_TITLE]]
+            charts[fishing_chart_id] = build_fishing(
+                record or {}, charts[fishing_chart_id])
+            text[fishing_title_id] = [[FISHING_TITLE]]
             # переработка есть не везде: у Гвинеи-Бисау и Комор позиций
             # нет вовсе, у Сомали они названы, но стоят нулями — тогда
             # снимается и диаграмма, и подпись над ней. Подпись живёт
@@ -7612,19 +8195,22 @@ def main():
             # к тому, лежит ли диаграмма в блоке
             своя_врезка = fishing_processed_alt(country['code'])
             переработка = None if своя_врезка else build_fishing_processed(
-                record or {}, charts.get(FISHING_PROCESSED_CHART_ID)
-                or template_chart(FISHING_PROCESSED_CHART_ID))
-            if FISHING_PROCESSED_CHART_ID in charts:
-                charts[FISHING_PROCESSED_CHART_ID] = переработка
+                record or {}, charts.get(processed_chart_id)
+                or template_chart(processed_chart_id))
+            if processed_chart_id in charts:
+                charts[processed_chart_id] = переработка
+            if переработка:
+                _fit_outend_labels(processed_chart_id, переработка,
+                                   рамки.get(processed_chart_id))
             if not переработка:
                 content['hidden'] = sorted(
                     set(content.get('hidden') or [])
-                    | {FISHING_PROCESSED_CHART_ID, FISHING_PROCESSED_INFO_ID})
+                    | {processed_chart_id, processed_info_id})
             if своя_врезка:
                 # блок «Рыболовство» к этому времени уже перенесён на лист,
                 # поэтому угол берём у его перенесённых рамок, а не у макета
                 углы = [рамки[ident] for ident
-                        in (FISHING_PROCESSED_INFO_ID, FISHING_PROCESSED_CHART_ID)
+                        in (processed_info_id, processed_chart_id)
                         if ident in рамки]
                 своя = element_box(своя_врезка)
                 if углы and своя:
@@ -7642,12 +8228,12 @@ def main():
             # заголовок «Сельское хозяйство». Источник поднимаем к нижнему
             # краю родного блока, нижнюю диаграмму на столько же укорачиваем
             низ = max(box[1] + box[3] for _, box, _ in BLOCK_ELEMENTS['top_com'])
-            рамка = рамки.get(FISHING_SOURCE_ID)
+            рамка = рамки.get(fishing_source_id)
             if рамка:
                 перелёт = рамка[1] + рамка[3] - низ
                 if перелёт > 0:
                     рамка[1] = round(рамка[1] - перелёт, 1)
-            рамка = рамки.get(FISHING_CHART_ID)
+            рамка = рамки.get(fishing_chart_id)
             if рамка:
                 перелёт = рамка[1] + рамка[3] + FISHING_AXIS_PAD - низ
                 if перелёт > 0:
@@ -7661,6 +8247,12 @@ def main():
             resource_caption = template_text(RESOURCE_CAPTION_ID)
             if resource_caption:
                 text[RESOURCE_CAPTION_ID] = resource_caption
+        # доля первого ресурса и подпись к ней в слайдовом виде блока
+        # (top_com_alt_lesotho) — из данных, а не образец шаблона
+        share_ids = [ident for ident in text
+                     if ident.split('#')[0] in (TOP_COM_SHARE_ID, TOP_COM_SHARE_INFO_ID)]
+        if share_ids:
+            text.update(top_com_share_text(record or {}, text.get(RESOURCE_CAPTION_ID), share_ids))
         if gdp_chart:
             charts[GDP_CHART_ID] = gdp_chart
             gdp_written += 1

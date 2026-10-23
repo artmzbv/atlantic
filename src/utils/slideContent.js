@@ -17,6 +17,7 @@ import {
 import {
   directionLabel, itemLabel, slideLanguage, slideText,
 } from './slideLang';
+import { slideMapImage } from './lang';
 import {
   GENERATION_HIDDEN_PERCENT, columnTotalPositions, columnTotalText, layoutTreemap, slidePieNeedsGrid,
   textWidth, webPlot,
@@ -56,13 +57,14 @@ const MANUAL = {
   // water_comment_brief, на дашборде своих фигур нет — import_gdp.py
   // кладёт их отдельными id
   // плитки туризма: на дашборде годы и средние по Африке — безымянные
-  // фигуры (TOURISM_KPI в import_gdp.py), на слайде автор их назвал
-  tour_dir_gdp_year: 'p2-TextBox 10',
-  tour_dir_gdp_africa_value: 'p2-TextBox 15',
-  tour_dir_gdp_africa_text: 'p2-TextBox 16',
-  tour_dir_empl_year: 'p2-TextBox 34',
-  tour_dir_empl_africa_value: 'p2-TextBox 18',
-  tour_dir_empl_africa_text: 'p2-TextBox 20',
+  // фигуры (TOURISM_KPI в import_gdp.py), на слайде автор их назвал.
+  // Номера — с переделки шаблона дашборда 2026-10-22
+  tour_dir_gdp_year: 'p2-TextBox 3994',
+  tour_dir_gdp_africa_value: 'p2-TextBox 3992',
+  tour_dir_gdp_africa_text: 'p2-TextBox 3993',
+  tour_dir_empl_year: 'p2-TextBox 3997',
+  tour_dir_empl_africa_value: 'p2-TextBox 3998',
+  tour_dir_empl_africa_text: 'p2-TextBox 3999',
   // год запасной плитки энергетики: в шаблоне дашборда имя poll_fuels_hh_year
   // носит подпись плитки, а год — её тёзка #2
   poll_fuels_hh_year: 'p1-poll_fuels_hh_year#2',
@@ -2296,7 +2298,12 @@ const SLIDE_WORDING = {
     ['Main crop', 'Staple food'],
     ['Culture principale', 'Aliment de base'],
   ],
+  // с 2026-10-22 на дашборде уже «Топ-4 культуры по объему производства»:
+  // длинная пара первой, иначе «…по объему производства» удваивалось
   'agro_info#2': [
+    ['Топ-4 культуры по объему производства', 'Крупнейшие культуры по объему производства'],
+    ['Top 4 crops by production volume', 'Largest crops by production volume'],
+    ['4 principales cultures par volume de production', 'Principales cultures par volume de production'],
     ['Топ-4 культуры', 'Крупнейшие культуры по объему производства'],
     ['Top 4 crops', 'Largest crops by production volume'],
     ['4 principales cultures', 'Principales cultures par volume de production'],
@@ -2582,6 +2589,8 @@ export const slideContent = (country, directions, options = {}) => {
         value = { ...value, crop: null };
       }
       if (part === 'images' && nameOf(element.id) === 'map') {
+        // у слайда свой атлас карт (africa_infra/slide)
+        value = slideMapImage(value, slideLanguage().lang, country.code);
         value = { ...value, aspect: null, crop: coverCrop(value && value.aspect, element.box) };
       }
       // Кегль — слайда: явный кегль в контенте подогнан под рамку дашборда

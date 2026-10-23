@@ -5,14 +5,16 @@ import { pagesReady, pagesToPdf } from '../../utils/exportPdf';
 import { slideSize } from '../../utils/slideContent';
 import { PAGES } from '../../utils/constants/constants';
 import {
-  countryFileName, everythingFileName, exportCountry, exportEverything, saveBlob,
+  allOneFileName, countryFileName, everythingFileName, exportAllOne, exportCountry, exportEverything,
+  saveBlob,
 } from '../../utils/exportAll';
 import { useSheet } from '../../contexts/SheetContext';
 import { sheetFileName, templateUrl, ui } from '../../utils/lang';
 import './ExportButton.css';
 
 // Выгрузка — две кнопки. «Скачать PPTX ▾» с меню: эта страна, страна на
-// трёх языках и всё сразу (все страны × языки × дашборд и слайд) — zip.
+// трёх языках, все страны одной презентацией (язык экрана, раздел на
+// страну) и всё сразу (все страны × языки × дашборд и слайд) — zip.
 // «Скачать PDF» — эта страна файлом через локальный сервер. Формат — как на
 // открытой вкладке: дашборд или слайд. Подстановка идёт по тому же
 // контенту, которым нарисован экран (exportAll.js, countryContent.js).
@@ -25,7 +27,7 @@ const ExportButton = ({ view = 'sheet' }) => {
   const named = { ...country, name: countryName };
   const [open, setOpen] = useState(false);
   const [error, setError] = useState('');
-  // идущая выгрузка: { kind: 'one' | 'trio' | 'all', done, total }
+  // идущая выгрузка: { kind: 'one' | 'trio' | 'allOne' | 'all', done, total }
   const [job, setJob] = useState(null);
   const stopped = useRef(false);
   const rootRef = useRef(null);
@@ -105,6 +107,22 @@ const ExportButton = ({ view = 'sheet' }) => {
     if (result.failed.length) setError(ui(lang, 'allFailed', { count: result.failed.length }));
   });
 
+  const allOne = () => {
+    stopped.current = false;
+    return run('allOne', async () => {
+      const result = await exportAllOne({
+        view,
+        lang: sheetLang,
+        countries,
+        onProgress: (done, total) => setJob({ kind: 'allOne', done, total }),
+        isStopped: () => stopped.current,
+      });
+      if (!result) return;
+      saveBlob(result.blob, allOneFileName(view, sheetLang));
+      if (result.failed.length) setError(ui(lang, 'allOneFailed', { names: result.failed.join(', ') }));
+    });
+  };
+
   const everything = () => {
     stopped.current = false;
     return run('all', async () => {
@@ -119,8 +137,9 @@ const ExportButton = ({ view = 'sheet' }) => {
   };
 
   // большую выгрузку можно остановить повторным нажатием
+  const stoppable = Boolean(job) && (job.kind === 'all' || job.kind === 'allOne');
   const onMain = () => {
-    if (job && job.kind === 'all') {
+    if (stoppable) {
       stopped.current = true;
       return;
     }
@@ -130,12 +149,19 @@ const ExportButton = ({ view = 'sheet' }) => {
   let label = `${ui(lang, 'download')} ▾`;
   if (job && job.kind === 'one') label = ui(lang, 'busy');
   if (job && job.kind === 'trio') label = ui(lang, 'countryBusy', job);
+  if (job && job.kind === 'allOne') label = ui(lang, 'allOneBusy', job);
   if (job && job.kind === 'all') label = ui(lang, 'allBusy', job);
 
   const format = ui(lang, view).toLowerCase();
   const items = [
     { key: 'pptx', title: ui(lang, 'menuOne'), hint: `${countryName} · ${format}`, onClick: pptx },
     { key: 'trio', title: ui(lang, 'menuCountry'), hint: `${countryName} · RU · ENG · FR · ${format}`, onClick: trio },
+    {
+      key: 'allOne',
+      title: ui(lang, 'menuAllOne'),
+      hint: `${sheetLang === 'en' ? 'ENG' : sheetLang.toUpperCase()} · ${format} · ${ui(lang, 'menuAllOneHint')}`,
+      onClick: allOne,
+    },
     { key: 'all', title: ui(lang, 'menuAll'), hint: ui(lang, 'menuAllHint'), onClick: everything },
   ];
 
@@ -146,10 +172,10 @@ const ExportButton = ({ view = 'sheet' }) => {
         className="export__button"
         type="button"
         onClick={onMain}
-        disabled={Boolean(job) && job.kind !== 'all'}
+        disabled={Boolean(job) && !stoppable}
         aria-haspopup="menu"
         aria-expanded={open}
-        title={job && job.kind === 'all' ? ui(lang, 'allStop') : undefined}
+        title={stoppable ? ui(lang, 'allStop') : undefined}
       >
         {label}
       </button>

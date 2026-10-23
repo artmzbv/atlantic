@@ -4,7 +4,8 @@
 // вводка или пустые «Ключевые инвестпроекты» — это дыра в целый блок,
 // хотя элементов в них по одному-два. Каждый блок весит одинаково,
 // внутри блока — доля заполненных элементов. Лист 3 (карточки проектов) —
-// отдельный бинарный блок: есть хоть один проект — закрыт, нет — ноль.
+// отдельный бинарный блок: есть хоть один проект — закрыт, нет — ноль
+// (пока лист 3 выключен, 2026-10-23, блок не считается).
 //
 // Список блоков и их элементов — coverage_elements.json (собирается вместе
 // с картой сшивки). Квазистатики и элементы-альтернативы (например,
@@ -58,7 +59,7 @@ const filledIds = (country) => {
 
 export const fillStats = (countries) => {
   const blocks = Object.entries(coverageElements.blocks);
-  const totalBlocks = blocks.length + 1; // + бинарный блок листа 3
+  const totalBlocks = blocks.length; // + 1 — бинарный блок листа 3 (выключен)
 
   return countries
     .map((country) => {
@@ -90,10 +91,11 @@ export const fillStats = (countries) => {
       // скрытые данными элементы стране не применимы: у страны с морем
       // не требуются коридоры landlocked-альтернативы, и наоборот
       const hidden = new Set(country.hidden || []);
-      const hasRoadmap = Object.entries(country.tables || {}).some(([id, table]) => (
-        /^p3-pr_\d+_table$/.test(id) && !hidden.has(id)
-        && (String(table?.name ?? '').trim() !== '' || tableFilled(table))
-      ));
+      // «ДК: есть/нет» — по карточкам листа 3; не нужен (2026-10-23):
+      // const hasRoadmap = Object.entries(country.tables || {}).some(([id, table]) => (
+      //   /^p3-pr_\d+_table$/.test(id) && !hidden.has(id)
+      //   && (String(table?.name ?? '').trim() !== '' || tableFilled(table))
+      // ));
       // вклад блока — доля его заполненных элементов; попутно собираются
       // пробелы для второй строки дропдауна
       const gaps = [];
@@ -115,9 +117,10 @@ export const fillStats = (countries) => {
         score += filled / members.length;
         if (filled < members.length) gaps.push({ name, filled, total: members.length });
       });
-      const projects = [...ids].some((id) => id.startsWith('p3-'));
-      if (projects) score += 1;
-      else gaps.push({ name: 'Проекты (лист 3)', filled: 0, total: 1 });
+      // лист 3 выключен (2026-10-23):
+      // const projects = [...ids].some((id) => id.startsWith('p3-'));
+      // if (projects) score += 1;
+      // else gaps.push({ name: 'Проекты (лист 3)', filled: 0, total: 1 });
       // пустые блоки впереди частичных, внутри групп — по алфавиту
       gaps.sort((a, b) => (
         (a.filled === 0 ? 0 : 1) - (b.filled === 0 ? 0 : 1)
@@ -127,7 +130,7 @@ export const fillStats = (countries) => {
       return {
         code: country.code,
         name: country.name,
-        hasRoadmap,
+        // hasRoadmap,
         filled: closed,
         total: totalBlocks,
         gaps,

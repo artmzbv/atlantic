@@ -1015,7 +1015,7 @@ test('exports the own sheet 1 of a country in place of the common one', async ()
     path.join(process.cwd(), 'src', 'data', 'countries', 'GMB.json')
   ));
   const { zip, pages } = await exportPages(gambia);
-  expect(pages).toHaveLength(3);
+  expect(pages).toHaveLength(2); // лист 3 пока выключен
 
   // лист 1 — слайд Гамбии: переводы вместо графика ресурсов, метки нет
   const [{ part, slide, names }] = pages;
@@ -1066,7 +1066,7 @@ test('exports the own sheet 1 of a country in place of the common one', async ()
 
 test('keeps the common sheet 1 for a country without its own', async () => {
   const { pages } = await exportPages(kenya);
-  expect(pages).toHaveLength(3);
+  expect(pages).toHaveLength(2); // лист 3 пока выключен
   expect(pages[0].names.has('top_com_chart')).toBe(true);
   expect(pages[0].names.has('rem_chart')).toBe(false);
   expect(pages[1].names.has('tourism')).toBe(true);
@@ -1426,7 +1426,7 @@ test.each([
   const blob = await exportSheet({ ...kenya, ...content, hidden: content.hidden }, `/sheet_${lang}/template.pptx`);
   const zip = await JSZip.loadAsync(await blobToArrayBuffer(blob));
   const exported = new Set();
-  for (let page = 1; page <= 3; page += 1) {
+  for (let page = 1; page <= 2; page += 1) { // лист 3 пока выключен
     // eslint-disable-next-line no-await-in-loop
     const slide = xml(await zip.file((await pagePart(zip, page)).slide).async('string'));
     Array.from(slide.getElementsByTagNameNS(A, 'p')).forEach((paragraph) => {

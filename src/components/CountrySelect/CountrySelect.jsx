@@ -200,11 +200,13 @@ const CountrySelect = ({
                   />
                 </span>
                 <span className="country-select__percent">{`${row.percent}%`}</span>
+                {/* «ДК: есть/нет» — по карточкам листа 3; не нужен (решение
+                    автора, 2026-10-23)
                 {!slide && (
                   <span className="country-select__roadmap">
                     {`ДК: ${row.hasRoadmap ? 'есть' : 'нет'}`}
                   </span>
-                )}
+                )} */}
                 {slide && !row.complete && (
                   <span className="country-select__miss">
                     {[row.status, ...row.gaps].join(' · ')}

@@ -176,6 +176,15 @@ const UI = {
     en: 'a folder per country · RU · ENG · FR · slide · ~15 min',
     fr: 'un dossier par pays · RU · ENG · FR · diapositive · ~15 min',
   },
+  // «Все страны – один PPTX»: все страны на языке экрана в формате вкладки,
+  // одной презентацией, раздел на страну (exportAll.js, exportAllOne)
+  menuAllOne: { ru: 'Все страны – один PPTX', en: 'All countries – one PPTX', fr: 'Tous les pays – un PPTX' },
+  menuAllOneHint: { ru: 'раздел на страну', en: 'a section per country', fr: 'une section par pays' },
+  allOneBusy: { ru: 'Страны: {done} из {total}', en: 'Countries: {done} of {total}', fr: 'Pays : {done} sur {total}' },
+  allOneEmpty: { ru: 'Ни одна страна не собралась', en: 'No country could be built', fr: 'Aucun pays n’a pu être généré' },
+  tocTitle: { ru: 'Содержание', en: 'Contents', fr: 'Sommaire' },
+  tocBack: { ru: 'К содержанию ↑', en: 'Back to contents ↑', fr: 'Retour au sommaire ↑' },
+  allOneFailed: { ru: 'Не вошли: {names}', en: 'Left out: {names}', fr: 'Non inclus : {names}' },
   // «Скачать страну»: эта страна в формате вкладки на RU, ENG и FR, одним zip
   downloadCountry: { ru: 'Скачать страну', en: 'Download country', fr: 'Télécharger le pays' },
   countryTitle: {
@@ -233,7 +242,8 @@ const plainOf = (runs) => runs.map(runText).join('');
 // те, что рисует лист (sheetOf).
 const templateElements = (layout, country) => {
   const map = new Map();
-  [1, 2, 3].forEach((page) => {
+  // лист 3 пока выключен (2026-10-23)
+  [1, 2 /* , 3 */].forEach((page) => {
     (sheetOf(layout, page, country)?.elements || []).forEach((element) => {
       map.set(element.id, element);
     });

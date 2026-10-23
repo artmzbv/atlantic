@@ -82,7 +82,8 @@ const NS = {
 };
 
 // Листы страны. Совпадает с PAGES в src/utils/constants/constants.js.
-const PAGES = [1, 2, 3];
+// Лист 3 пока выключен (2026-10-23).
+const PAGES = [1, 2 /* , 3 */];
 const NO_WRAP_HEADER_IDS = new Set([
   'p1-gdp_ppp',
   'p1-gdp_n',
@@ -753,6 +754,17 @@ const setParagraphs = (txBody, paragraphs, onHyperlink) => {
         paragraph.removeChild(run);
       }
     });
+    // перенос строки в конце абзаца – остаток образца шаблона (во втором
+    // пункте «Проектов России» он стоял после текста): с текстом страны он
+    // давал пустую строку под пунктом, и список вылезал из панели; в вебе
+    // его нет
+    let tail = Array.from(paragraph.childNodes).filter((node) => node.nodeType === 1
+      && node.localName !== 'endParaRPr').pop();
+    while (tail && tail.localName === 'br') {
+      paragraph.removeChild(tail);
+      tail = Array.from(paragraph.childNodes).filter((node) => node.nodeType === 1
+        && node.localName !== 'endParaRPr').pop();
+    }
   });
   dropped.forEach((paragraph) => {
     if (children(txBody, NS.a, 'p').length > 1) paragraph.parentNode.removeChild(paragraph);
@@ -763,6 +775,7 @@ const setParagraphs = (txBody, paragraphs, onHyperlink) => {
 const ALL_ELEMENTS = [
   ...layout.sheets.flatMap((sheet) => sheet.elements),
   ...Object.values(layout.sheet1Variants || {}).flatMap((sheet) => sheet.elements),
+  ...Object.values(layout.sheet2Variants || {}).flatMap((sheet) => sheet.elements),
 ];
 
 // Каркас листа — рубрики, разделители, подвал. Размечен при разборе шаблона
@@ -2906,13 +2919,15 @@ const walk = (nodes, prefix, seen, content, onChart, onImage, onHyperlink,
 // выгрузка, объекты листа 1 берутся с её слайда — подгонка (места, выноски,
 // итоги) считает от её раскладки, а не от общего листа 1.
 let variantElements = null;
+// префиксы листов, у которых у страны свой слайд: «p1-» (Гамбия), «p2-» (Эритрея)
+let variantPrefixes = new Set();
 
 // Объект макета по id. Пока выгружается страна со своим листом 1, объекты
 // листа 1 берутся только с её слайда: фигуры общего листа, которых у неё
 // нет, не годятся в ориентиры (иначе подпись уехала бы к чужому блоку).
 const layoutElement = (id) => {
   if (layoutOverride) return layoutOverride.elements.get(id) || null;
-  if (variantElements && id.startsWith('p1-')) return variantElements.get(id) || null;
+  if (variantElements && variantPrefixes.has(id.slice(0, 3))) return variantElements.get(id) || null;
   return layout.sheets
     .flatMap((sheet) => sheet.elements)
     .find((element) => element.id === id) || null;
@@ -3418,18 +3433,23 @@ export const exportSheet = async (country, templateUrl) => {
 
   // Слайды страниц (номера в порядке показа): лист 1 — свой слайд страны,
   // если он есть в шаблоне (метка sheet1_<ISO>); лист 3 — вариант с числом
-  // карточек проектов страны (выбирает импорт). Остальные слайды удаляются.
+  // карточек проектов страны (выбирает импорт; пока выключен вместе с
+  // PAGES). Остальные слайды удаляются.
   const sheet1Variant = layout.sheet1Variants?.[country.code] || null;
+  // свой лист 2 страны (метка sheet2_<ISO>, Эритрея) – так же
+  const sheet2Variant = layout.sheet2Variants?.[country.code] || null;
   const pageSlides = {
     1: sheet1Variant?.slide ?? layout.sheets[0]?.slide ?? 1,
-    2: layout.sheets[1]?.slide ?? 2,
-    3: layout.sheet3Variants?.[String(country.sheet3 || 2)]?.slide
-      ?? layout.sheets[2]?.slide ?? 3,
+    2: sheet2Variant?.slide ?? layout.sheets[1]?.slide ?? 2,
+    // 3: layout.sheet3Variants?.[String(country.sheet3 || 2)]?.slide
+    //   ?? layout.sheets[2]?.slide ?? 3,
   };
   const slideParts = await slidePartsInOrder(zip);
-  variantElements = sheet1Variant
-    ? new Map(sheet1Variant.elements.map((element) => [element.id, element]))
+  variantElements = sheet1Variant || sheet2Variant
+    ? new Map([sheet1Variant, sheet2Variant].filter(Boolean)
+      .flatMap((variant) => variant.elements.map((element) => [element.id, element])))
     : null;
+  variantPrefixes = new Set([sheet1Variant && 'p1-', sheet2Variant && 'p2-'].filter(Boolean));
 
   try {
     for (const page of PAGES) {
@@ -3446,6 +3466,7 @@ export const exportSheet = async (country, templateUrl) => {
     }
   } finally {
     variantElements = null;
+    variantPrefixes = new Set();
   }
 
   await keepOnlyPages(zip, PAGES.map((page) => pageSlides[page]));

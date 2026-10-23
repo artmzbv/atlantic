@@ -1546,6 +1546,27 @@ const LEGEND_ITEMS = ['infra_legend_rails_exist', 'infra_legend_rails_prop',
 const LEGEND_SLOTS = {
   6: [0, 1, 2, 3, 4, 5], 5: [0, 1, 2, 3, 4], 4: [0, 1, 2, 3], 3: [0, 2, 4], 2: [0, 2], 1: [0],
 };
+// альтернатива пункта на дашборде → пункт (LEGEND_ALT_OF в import_gdp.py)
+const LEGEND_ALT_OF = { infra_legend_rails_exist_alt: 'infra_legend_rails_exist' };
+
+// Фигуры пункта легенды, снятые на дашборде ради его альтернативы (у ЮАР,
+// Марокко… «существующие ж/д» другим значком): пункт у страны есть, и на
+// слайде, где альтернативы нет, остаётся обычный – ни по группе, ни по
+// тёзке подписи он не снимается.
+const legendReplaced = (country) => {
+  const hidden = new Set(country.hidden || []);
+  const elements = sheetLayout.sheets.flatMap((sheet) => sheet.elements || []);
+  const replaced = new Set();
+  Object.entries(LEGEND_ALT_OF).forEach(([alt, item]) => {
+    const own = elements.filter((element) => (element.groupPath || []).includes(alt));
+    if (!own.length || own.some((element) => hidden.has(element.id))) return;
+    elements
+      .filter((element) => !(element.groupPath || []).includes(alt) && (element.groupPath || [])
+        .some((group) => group === item || group.startsWith(`${item}_`)))
+      .forEach((element) => replaced.add(element.id));
+  });
+  return replaced;
+};
 
 const legendBoxes = (hidden) => {
   // пункт — фигуры его внешней группы (у «проектов ж/д» она названа
@@ -2468,6 +2489,7 @@ export const slideContent = (country, directions, options = {}) => {
     text: {}, charts: {}, images: {}, tables: {}, boxes: {}, hidden: [], noWrap: [],
   };
   if (!country) return out;
+  const replaced = legendReplaced(country);
 
   // Направления: выбранные встают в слоты по порядку со своими рамками
   // (directionLayout), лишние слоты снимаются. Кегль у колонки один:
@@ -2634,7 +2656,8 @@ export const slideContent = (country, directions, options = {}) => {
     // заголовок блока слайда стоит при блоке: у Гамбии на дашборде
     // «Энергетика» (тёзка energy_title) снята, а на слайде «Электроэнергия»
     // пропадала
-    if ((country.hidden || []).includes(source) && !SLIDE_TITLES.has(baseOf(name))) {
+    if ((country.hidden || []).includes(source) && !SLIDE_TITLES.has(baseOf(name))
+      && !replaced.has(source)) {
       out.hidden.push(element.id);
     }
   });
@@ -2655,7 +2678,7 @@ export const slideContent = (country, directions, options = {}) => {
   const hidden = new Set(country.hidden || []);
   const legendGroups = new Set(sheetLayout.sheets
     .flatMap((sheet) => sheet.elements || [])
-    .filter((element) => hidden.has(element.id))
+    .filter((element) => hidden.has(element.id) && !replaced.has(element.id))
     .flatMap((element) => element.groupPath || [])
     .filter((group) => group.startsWith('infra_legend_')));
   if (legendGroups.size) {

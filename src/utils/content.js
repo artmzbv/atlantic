@@ -412,16 +412,18 @@ export const blankElement = (element) => {
   return null;
 };
 
-// Лист страницы для страны: лист 1 — свой слайд страны, если он есть
-// в шаблоне (метка sheet1_<ISO>, см. extract_layout.py); лист 3 — вариант
-// по числу карточек проектов (выбирает импорт). Лист 2 один на всех.
+// Лист страницы для страны: лист 1 и лист 2 — свой слайд страны, если он
+// есть в шаблоне (метки sheet1_<ISO> – Гамбия, sheet2_<ISO> – Эритрея, см.
+// extract_layout.py); лист 3 — вариант по числу карточек проектов
+// (выбирает импорт; лист 3 пока выключен, 2026-10-23).
 export const sheetOf = (layout, page, country) => {
-  const own = page === 1 && country?.code && layout.sheet1Variants?.[country.code];
+  const own = country?.code && (page === 1 || page === 2)
+    && layout[`sheet${page}Variants`]?.[country.code];
   if (own) return own;
-  if (page === 3 && layout.sheet3Variants) {
-    return layout.sheet3Variants[String(country?.sheet3)]
-      || layout.sheets.find((item) => item.index === 3);
-  }
+  // if (page === 3 && layout.sheet3Variants) {
+  //   return layout.sheet3Variants[String(country?.sheet3)]
+  //     || layout.sheets.find((item) => item.index === 3);
+  // }
   return layout.sheets.find((item) => item.index === page);
 };
 

@@ -1512,6 +1512,21 @@ def _are_islands(record):
 # Слайд снимает те же пункты по именам групп (slideContent.js).
 LEGEND_PORTS = 'infra_legend_ports'
 LEGEND_RAILS = ('infra_legend_rails_exist', 'infra_legend_rails_prop')
+# Пункт «существующие ж/д» другим значком (2026-10-23): группа запаркована
+# за краем листа и у этих стран встаёт на место обычного пункта, обычный
+# снимается; у остальных стран снимается она. Своим пунктом не считается –
+# по префиксу имени она попала бы в «существующие ж/д».
+LEGEND_RAILS_EXIST_ALT = 'infra_legend_rails_exist_alt'
+LEGEND_RAILS_ALT_COUNTRIES = {'ZAF', 'MAR', 'DZA', 'TUN', 'EGY', 'NGA'}
+LEGEND_ALTS = (LEGEND_RAILS_EXIST_ALT,)
+
+
+def _legend_group(group, item):
+    """Группа принадлежит пункту легенды: своё имя или его продолжение
+    (infra_legend_rails_prop_icon), но не альтернатива пункта."""
+    if group in LEGEND_ALTS and item not in LEGEND_ALTS:
+        return False
+    return group == item or group.startswith(item + '_')
 
 
 def _legend_elements(*items):
@@ -1521,15 +1536,15 @@ def _legend_elements(*items):
     for sheet in layout['sheets']:
         for el in sheet.get('elements', []):
             groups = el.get('groupPath') or []
-            if any(group == item or group.startswith(item + '_')
-                   for group in groups for item in items):
+            if any(_legend_group(group, item) for group in groups for item in items):
                 out.append(el['id'])
     return out
 
 
 LEGEND_PORTS_IDS = _legend_elements(LEGEND_PORTS)
-LEGEND_RAILS_IDS = _legend_elements(*LEGEND_RAILS)
+LEGEND_RAILS_IDS = _legend_elements(*LEGEND_RAILS, LEGEND_RAILS_EXIST_ALT)
 LEGEND_RAILS_EXIST_IDS = _legend_elements('infra_legend_rails_exist')
+LEGEND_RAILS_EXIST_ALT_IDS = _legend_elements(LEGEND_RAILS_EXIST_ALT)
 LEGEND_RAILS_PROP_IDS = _legend_elements('infra_legend_rails_prop')
 
 
@@ -1557,40 +1572,61 @@ LEGEND_SLOTS = {6: (0, 1, 2, 3, 4, 5), 5: (0, 1, 2, 3, 4), 4: (0, 1, 2, 3),
                 3: (0, 2, 4), 2: (0, 2), 1: (0,)}
 
 
-def _legend_members():
-    """Пункт легенды → [(id, box)] его фигур на листе 2."""
-    with open(LAYOUT, encoding='utf-8') as f:
-        layout = json.load(f)
-    members = {item: [] for item in LEGEND_ITEMS}
-    for sheet in layout['sheets']:
-        for el in sheet.get('elements', []):
-            outer = (el.get('groupPath') or [None])[0]
-            for item in LEGEND_ITEMS:
-                if outer and (outer == item or outer.startswith(item + '_')):
-                    members[item].append((el['id'], el['box']))
+def _legend_members(items, elements=None):
+    """Пункт легенды → [(id, box)] его фигур на листе 2 (elements – фигуры
+    своего листа 2 страны, иначе общий лист)."""
+    if elements is None:
+        with open(LAYOUT, encoding='utf-8') as f:
+            layout = json.load(f)
+        elements = [el for sheet in layout['sheets'] for el in sheet.get('elements', [])]
+    members = {item: [] for item in items}
+    for el in elements:
+        outer = (el.get('groupPath') or [None])[0]
+        for item in items:
+            if outer and _legend_group(outer, item):
+                members[item].append((el['id'], el['box']))
     return members
 
 
-LEGEND_MEMBERS = _legend_members()
+LEGEND_MEMBERS = _legend_members(LEGEND_ITEMS)
+# альтернатива пункта → пункт, чью ячейку она занимает
+LEGEND_ALT_OF = {LEGEND_RAILS_EXIST_ALT: 'infra_legend_rails_exist'}
+LEGEND_ALT_MEMBERS = _legend_members(LEGEND_ALTS)
 
 
 def legend_boxes(hidden):
-    """Рамки пунктов легенды, переложенных по правилу раскладки."""
+    """Рамки пунктов легенды, переложенных по правилу раскладки.
+
+    Пункт, снятый ради своей альтернативы (она не снята), остаётся в
+    раскладке, но его фигуры – фигуры альтернативы: она встаёт в его
+    ячейку из-за края листа."""
     hidden = set(hidden)
+    # свой лист 2 страны (Эритрея): легенда стоит иначе – по её слайду
+    own_sheet = [el for ident, el in VARIANT_ELEMENTS.items() if ident.startswith('p2-')] \
+        if 'p2-' in VARIANT_PREFIXES else None
+    base = _legend_members(LEGEND_ITEMS, own_sheet) if own_sheet else LEGEND_MEMBERS
+    alts = _legend_members(LEGEND_ALTS, own_sheet) if own_sheet else LEGEND_ALT_MEMBERS
     origin = {item: (min(box[0] for _, box in members), min(box[1] for _, box in members))
-              for item, members in LEGEND_MEMBERS.items() if members}
+              for item, members in base.items() if members}
     if len(origin) != len(LEGEND_ITEMS):
         return {}
     slots = [origin[item] for item in LEGEND_ITEMS]
+    members = dict(base)
+    for alt, item in LEGEND_ALT_OF.items():
+        own = alts.get(alt) or []
+        if own and not any(ident in hidden for ident, _ in own):
+            members[item] = own
     shown = [item for item in LEGEND_ITEMS
-             if not any(ident in hidden for ident, _ in LEGEND_MEMBERS[item])]
+             if not any(ident in hidden for ident, _ in members[item])]
     boxes = {}
     for item, slot in zip(shown, LEGEND_SLOTS.get(len(shown), ())):
-        dx = slots[slot][0] - origin[item][0]
-        dy = slots[slot][1] - origin[item][1]
+        start = (min(box[0] for _, box in members[item]),
+                 min(box[1] for _, box in members[item]))
+        dx = slots[slot][0] - start[0]
+        dy = slots[slot][1] - start[1]
         if abs(dx) < 0.01 and abs(dy) < 0.01:
             continue
-        for ident, (x, y, w, h) in LEGEND_MEMBERS[item]:
+        for ident, (x, y, w, h) in members[item]:
             boxes[ident] = [round(x + dx, 2), round(y + dy, 2), w, h]
     return boxes
 
@@ -1604,7 +1640,12 @@ def legend_hidden(record, code=None):
         hidden += LEGEND_RAILS_IDS
     else:
         if code in LEGEND_NO_RAILS_EXIST:
+            hidden += LEGEND_RAILS_EXIST_IDS + LEGEND_RAILS_EXIST_ALT_IDS
+        elif code in LEGEND_RAILS_ALT_COUNTRIES:
+            # «существующие ж/д» – значком альтернативы (legend_boxes)
             hidden += LEGEND_RAILS_EXIST_IDS
+        else:
+            hidden += LEGEND_RAILS_EXIST_ALT_IDS
         if code not in LEGEND_RAILS_PROP:
             hidden += LEGEND_RAILS_PROP_IDS
     return hidden
@@ -1623,15 +1664,19 @@ def _islands_count_text(record):
     if paragraphs is None or (is_missing(всего) and is_missing(обитаемых)):
         return None
     числа = [всего, обитаемых]
-    прогоны = []
-    for прогон in paragraphs[0]:
-        if re.search(r'\d', прогон) and числа:
-            значение = числа.pop(0)
-            прогон = re.sub(r'\d[\d\s+]*',
-                            '' if is_missing(значение) else _plain_number(значение),
-                            прогон, count=1)
-        прогоны.append(прогон)
-    return [прогоны]
+
+    def подставить(_):
+        # замена идёт по каждому числу, где бы оно ни стояло, – иначе у
+        # Комор оставалось «обитаемых – 9» из образца
+        if not числа:
+            return _.group(0)
+        значение = числа.pop(0)
+        return '' if is_missing(значение) else _plain_number(значение)
+
+    # с переделки шаблона «обитаемых – 9» – вторым абзацем: числа идут
+    # подряд по всем абзацам
+    return [[re.sub(r'\d[\d+]*(?:\s\d{3})*\+?', подставить, прогон) for прогон in абзац]
+            for абзац in paragraphs]
 
 
 def _plain_number(value):
@@ -2033,6 +2078,11 @@ BLOCK_ALTERNATIVES = {
         'SEN': 'exp_ru_senegal',
         'LBR': 'exp_ru_liberia',
     },
+    # у Ливии внешнего долга нет – вместо «Финансов» свой блок шаблона:
+    # золотовалютные резервы (решение автора, 2026-10-23)
+    'debt': {
+        'LBY': 'debt_alt_libya',
+    },
     # у Джибути один порт и свой комментарий: родной блок «Порты»
     # заменяется целиком (landlocked-альтернатива ports_alt тут ни при чём)
     'ports': {
@@ -2414,6 +2464,87 @@ def _block_anchor(elements):
                key=lambda box: (round(box[1], 1), box[0]))
 
 
+# Карта в шапке у островных стран (решение автора, 2026-10-23): на общей
+# карте Африки остров не разглядеть, поэтому у них своя группа шаблона –
+# контур Африки с кружком вокруг островов. Группа запаркована за краем
+# листа и у своей страны встаёт на место родной карты (её картинка – по
+# картинке группы), родная снимается; у остальных стран группа снята.
+HEADER_MAP_ID = 'p1-header_map'
+HEADER_MAP_ALTERNATIVES = {
+    'COM': 'header_map_alt_comoros',
+    'STP': 'header_map_alt_sao_tome',
+    'CPV': 'header_map_alt_cabo_verde',
+    'SYC': 'header_map_alt_seychelles',
+    'MUS': 'header_map_alt_mauritius',
+}
+
+
+# Блоки, снятые у страны целиком (решения автора, 2026-10-23): у Ливии
+# пока нет «Здравоохранения», у Эритреи – «Сельского хозяйства» (нет
+# данных ФАО по топ-культурам). Блок, сдвинутый на место снятого: у Эритреи
+# «Энергетика» встаёт к началу ряда, на место «Сельского хозяйства» –
+# вместе со всем, что стоит внутри неё (запасная плитка энергетики).
+BLOCKS_OFF = {
+    'LBY': ('health',),
+    'ERI': ('agro',),
+}
+BLOCKS_SHIFT = {
+    'ERI': {'energy': 'agro'},
+}
+
+
+def blocks_off(code, boxes, hidden):
+    """Снятые и сдвинутые блоки страны: (новые рамки, снятые фигуры)."""
+    out_boxes, out_hidden = {}, []
+    for block in BLOCKS_OFF.get(code, ()):
+        out_hidden += [ident for ident, _, _ in _block_elements(block)]
+    hidden = set(hidden) | set(out_hidden)
+    for block, place in BLOCKS_SHIFT.get(code, {}).items():
+        own = _block_elements(block, exclude=BLOCK_ALT_GROUPS)
+        target = _block_elements(place, exclude=BLOCK_ALT_GROUPS)
+        if not own or not target:
+            continue
+        left = min(box[0] for _, box, _ in own)
+        right = max(box[0] + box[2] for _, box, _ in own)
+        top = min(box[1] for _, box, _ in own)
+        bottom = max(box[1] + box[3] for _, box, _ in own)
+        dx = min(box[0] for _, box, _ in target) - left
+        prefix = own[0][0].split('-')[0] + '-'
+        # всё, что сейчас стоит внутри блока: его фигуры и встроенные
+        # альтернативы (их рамки уже в boxes)
+        for sheet in json.load(open(LAYOUT, encoding='utf-8'))['sheets']:
+            for el in sheet.get('elements', []):
+                ident = el['id']
+                if not ident.startswith(prefix) or ident in hidden:
+                    continue
+                box = boxes.get(ident) or el['box']
+                cx, cy = box[0] + box[2] / 2, box[1] + box[3] / 2
+                if left <= cx <= right and top <= cy <= bottom:
+                    out_boxes[ident] = [round(box[0] + dx, 2), box[1], box[2], box[3]]
+    return out_boxes, out_hidden
+
+
+def build_header_map_alt(code):
+    """Рамки и снятые фигуры для карты в шапке: (boxes, hidden)."""
+    boxes, hidden = {}, []
+    native = element_box(HEADER_MAP_ID)
+    for country, group in HEADER_MAP_ALTERNATIVES.items():
+        members = [(ident, box) for ident, box, _ in _block_elements(group) if box]
+        if country != code or not native:
+            hidden += [ident for ident, _ in members]
+            continue
+        picture = next((box for ident, box in members
+                        if ident.split('#')[0] == HEADER_MAP_ID), None)
+        if not picture:
+            hidden += [ident for ident, _ in members]
+            continue
+        dx, dy = native[0] - picture[0], native[1] - picture[1]
+        for ident, (x, y, w, h) in members:
+            boxes[ident] = [round(x + dx, 2), round(y + dy, 2), w, h]
+        hidden.append(HEADER_MAP_ID)
+    return boxes, hidden
+
+
 def build_single_alt(code, record=None):
     """Замена одиночной подписи своим вариантом.
 
@@ -2710,7 +2841,10 @@ def sheet_block(block, code=None):
     по Африке). Остальные блоки — как раньше, по общему листу.
     """
     elements = BLOCK_ALT_ELEMENTS[block][code] if code else BLOCK_ELEMENTS[block]
-    if not VARIANT_ELEMENTS or not any(block in row for row in BLOCK_ALT_ROWS):
+    # свой слайд нужен именно листу этого блока (у Эритреи свой только лист 2)
+    page = (elements[0][0][:3] if elements else 'p1-')
+    if not VARIANT_ELEMENTS or page not in VARIANT_PREFIXES \
+            or not any(block in row for row in BLOCK_ALT_ROWS):
         return elements
     group = BLOCK_ALTERNATIVES[block][code] if code else block
     exclude = () if code else BLOCK_ALT_GROUPS
@@ -2735,7 +2869,7 @@ def alt_on_sheet(block, code):
         return True
 
     def on_sheet(elements):
-        return any(not ident.startswith('p1-') or ident in VARIANT_ELEMENTS
+        return any(ident[:3] not in VARIANT_PREFIXES or ident in VARIANT_ELEMENTS
                    for ident, _, _ in elements)
 
     own = BLOCK_ALT_ELEMENTS[block].get(code) or []
@@ -4442,6 +4576,20 @@ def _sheet1_variants():
 SHEET1_VARIANTS, SHEET1_IDS = _sheet1_variants()
 
 
+def _sheet2_variants():
+    """Свои листы 2 стран (sheet2_<ISO>, с 2026-10-23 – Эритрея): код →
+    объекты слайда по id."""
+    with open(LAYOUT, encoding='utf-8') as f:
+        layout = json.load(f)
+    return {
+        code: {el['id']: el for el in sheet['elements']}
+        for code, sheet in (layout.get('sheet2Variants') or {}).items()
+    }
+
+
+SHEET2_VARIANTS = _sheet2_variants()
+
+
 # Блок «Денежные переводы» живёт только на своём листе 1 страны: круговая
 # по странам-источникам (rem_coun_N — страна, rem_value_N — доля в %),
 # заголовок из rem_value (% ВВП) и rem_year, подпись над диаграммой —
@@ -4561,13 +4709,15 @@ def template_axis_step(ident):
 # рамки и тексты шаблона для объектов листа 1 берутся с её слайда —
 # тексты подгоняются под её раскладку. Заполняет main() на время страны.
 VARIANT_ELEMENTS = {}
+# префиксы листов, у которых у страны свой слайд: «p1-» (Гамбия), «p2-» (Эритрея)
+VARIANT_PREFIXES = set()
 
 
 def layout_element(ident):
     """Элемент макета по id.
 
-    У страны со своим листом 1 объекты листа 1 берутся только с её слайда."""
-    if VARIANT_ELEMENTS and ident.startswith('p1-'):
+    У страны со своим листом объекты этого листа берутся только с её слайда."""
+    if VARIANT_ELEMENTS and ident[:3] in VARIANT_PREFIXES:
         return VARIANT_ELEMENTS.get(ident)
     with open(LAYOUT, encoding='utf-8') as f:
         layout = json.load(f)
@@ -6751,6 +6901,54 @@ def build_invest_projects(record, box):
     return {INVEST_PROJECTS_ID: _pad_paragraphs(INVEST_PROJECTS_ID, paragraphs)}
 
 
+# Место списка – серая панель «Сотрудничество с Россией» до её низа (рамка
+# в шаблоне ниже, а текст уходил за панель). Подгонка (решение автора,
+# 2026-10-23): вылезает несильно – кегль пунктов меньше, 8 → 7,5 → 7 pt;
+# сильно (не влезает и на 7 pt) – с конца снимаются наименее значимые
+# проекты (автор ставит их по значимости), кегль снова 8 pt. Высота – по
+# ширинам Arial, межстрочный 1,2: так оценка не ниже вёрстки веба.
+RU_PROJECTS_PANEL = 'p2-Скругленный прямоугольник 37'
+RU_PROJECTS_PANEL_PAD = 8
+RU_PROJECTS_SIZES = (10.67, 10.0, 9.33)
+RU_PROJECTS_LINE = 1.2
+RU_PROJECTS_INDENT = 9.0         # отступ маркера пункта
+RU_PROJECTS_TITLE_AFTER = 8.0    # отбивки абзацев шаблона
+RU_PROJECTS_ITEM_AFTER = 5.3
+
+
+def ru_projects_frame(box):
+    """Рамка списка: шаблонная, вниз – до низа серой панели блока."""
+    panel = element_box(RU_PROJECTS_PANEL)
+    if not panel or not box:
+        return box
+    bottom = panel[1] + panel[3] - RU_PROJECTS_PANEL_PAD
+    return [box[0], box[1], box[2], round(max(box[3], bottom - box[1]), 2)]
+
+
+def _ru_projects_lines(parts, size, width, bold=False):
+    """Строк у абзаца: перенос по словам по ширинам Arial."""
+    text = ''.join(part if isinstance(part, str) else part.get('t', '') for part in parts)
+    space = ширина_текста(' ', size, bold)
+    lines, current = 1, 0.0
+    for word in text.split():
+        width_word = ширина_текста(word, size, bold)
+        if current and current + space + width_word > width:
+            lines += 1
+            current = width_word
+        else:
+            current += (space if current else 0) + width_word
+    return lines
+
+
+def _ru_projects_height(title, items, size, width):
+    total = _ru_projects_lines([title], RU_PROJECTS_TITLE_FONT, width, bold=True) \
+        * RU_PROJECTS_TITLE_FONT * RU_PROJECTS_LINE + RU_PROJECTS_TITLE_AFTER
+    for parts in items:
+        total += _ru_projects_lines(parts, size, width - RU_PROJECTS_INDENT) \
+            * size * RU_PROJECTS_LINE + RU_PROJECTS_ITEM_AFTER
+    return total - (RU_PROJECTS_ITEM_AFTER if items else 0)
+
+
 def build_ru_projects(record, code, box):
     """Список «Проекты России в …» на втором листе."""
     items = []
@@ -6772,7 +6970,7 @@ def build_ru_projects(record, code, box):
     # жирность снимается явно: шаблонный прогон жирный, и весь список
     # тяжелел, хотя это перечисление, а не заголовки
     plain = {'u': False, 'b': False, 'color': '#000000'}
-    paragraphs = [style_runs([title], RU_PROJECTS_TITLE_FONT)]
+    runs = []
     for value, href in items:
         parts = linked_first_verb(value, href) \
             if href.lower().startswith(('http://', 'https://')) else [value]
@@ -6782,8 +6980,31 @@ def build_ru_projects(record, code, box):
                 + [verb, {'t': after, **plain}]
         else:
             parts = [{'t': parts[0], **plain}]
-        paragraphs.append(style_runs(parts, size))
+        runs.append(parts)
+    # подгонка под панель: сначала мельче кегль, потом – меньше пунктов
+    frame = ru_projects_frame(box)
+    pad = (((layout_element(RU_PROJECTS_ID) or {}).get('text') or {}).get('pad')
+           or [0, 4.8, 9.6, 4.8])
+    width = frame[2] - pad[0] - pad[2]
+    room = frame[3] - pad[1] - pad[3]
+    kept = runs
+    while True:
+        size = next((option for option in RU_PROJECTS_SIZES
+                     if _ru_projects_height(title, kept, option, width) <= room), None)
+        if size is not None or len(kept) <= 1:
+            break
+        kept = kept[:-1]
+    if size is None:
+        size = RU_PROJECTS_SIZES[-1]
+    if len(kept) < len(runs) or size != RU_PROJECTS_FONT:
+        RU_PROJECTS_FITTED[code] = (len(runs), len(kept), size)
+    paragraphs = [style_runs([title], RU_PROJECTS_TITLE_FONT)]
+    paragraphs += [style_runs(parts, size) for parts in kept]
     return {RU_PROJECTS_ID: _pad_paragraphs(RU_PROJECTS_ID, paragraphs)}
+
+
+# страна → (пунктов в таблице, оставлено, кегль px) – для сводки импорта
+RU_PROJECTS_FITTED = {}
 
 
 def chart_series_palette(chart_id):
@@ -6842,7 +7063,7 @@ def layout_ids():
         with open(LAYOUT, encoding='utf-8') as f:
             layout = json.load(f)
         sheets = list(layout['sheets'])
-        for group in ('sheet1Variants', 'sheet3Variants'):
+        for group in ('sheet1Variants', 'sheet2Variants', 'sheet3Variants'):
             sheets += list((layout.get(group) or {}).values())
         _LAYOUT_IDS = {
             element['id'] for sheet in sheets
@@ -6948,7 +7169,7 @@ def layout_ids_all():
             layout = json.load(f)
         известные = {el['id'] for sheet in layout['sheets']
                      for el in sheet.get('elements') or []}
-        for variants in ('sheet1Variants', 'sheet3Variants'):
+        for variants in ('sheet1Variants', 'sheet2Variants', 'sheet3Variants'):
             for sheet in (layout.get(variants) or {}).values():
                 известные |= {el['id'] for el in sheet.get('elements') or []}
         _LAYOUT_IDS_ALL = известные
@@ -7105,22 +7326,38 @@ def format_header_value(value, rule, suffix=''):
 
 def growth_font_size(*parts):
 
-    """Уместить длинные тезисы в фиксированный блок, не меняя его геометрию."""
+    """Уместить длинные тезисы в фиксированный блок, не меняя его геометрию.
+
+    Кегль — как у gdp_note в шаблоне листа страны (общий лист — 9 pt, свой
+    лист Гамбии — 8 pt, правка автора 23.10.2026), без шаблона — 9 pt."""
+
+    el = layout_element(GROWTH_BULLETS_ID) or {}
+    sizes = [run['sz'] for paragraph in (el.get('text') or {}).get('paragraphs', [])
+             for run in paragraph.get('runs', []) if run.get('sz')]
+    base = sizes[0] if sizes else 12.0
 
     length = sum(len(str(part or '')) for part in parts)
 
     if length <= 380:
 
-        return 12.0  # 9 pt — размер шаблона Мадагаскара
+        return base
 
-    return round(max(9.33, 12.0 * 380 / length), 2)  # минимум 7 pt
+    # длинные ужимаются как прежде (под 9 pt), но не крупнее шаблона и не мельче 7 pt
+    return round(min(base, max(9.33, 12.0 * 380 / length)), 2)
 
 
 def first_verb(text):
-    """Первый глагол тезиса: существительные с теми же окончаниями пропускаем."""
+    """Первый глагол тезиса: существительные с теми же окончаниями пропускаем.
+
+    Слово в верхнем регистре или с заглавной не в начале тезиса – название,
+    а не глагол: «РУСАЛ» по окончанию «-ал» забирал ссылку у «завершил»."""
     for match in VERB.finditer(text):
-        if match.group(0).lower() not in NOT_VERB:
-            return match
+        word = match.group(0)
+        if word.lower() in NOT_VERB:
+            continue
+        if word.isupper() or (word[0].isupper() and match.start() > 0):
+            continue
+        return match
     return None
 
 
@@ -7343,6 +7580,7 @@ def _translation_elements(code, content):
     variant = (layout.get('sheet3Variants') or {}).get(str(content.get('sheet3') or ''))
     elements.update({el['id']: el for el in (variant or {}).get('elements') or []})
     elements.update(SHEET1_VARIANTS.get(code) or {})
+    elements.update(SHEET2_VARIANTS.get(code) or {})
     return elements
 
 
@@ -7719,8 +7957,12 @@ def main():
         # свой лист 1 страны (слайд с меткой sheet1_<ISO>): рамки и тексты
         # шаблона для листа 1 берутся с него, тексты подгоняются под него
         variant = SHEET1_VARIANTS.get(country['code'])
+        variant2 = SHEET2_VARIANTS.get(country['code'])
         VARIANT_ELEMENTS.clear()
         VARIANT_ELEMENTS.update(variant or {})
+        VARIANT_ELEMENTS.update(variant2 or {})
+        VARIANT_PREFIXES.clear()
+        VARIANT_PREFIXES.update(({'p1-'} if variant else set()) | ({'p2-'} if variant2 else set()))
         country_energy_box = element_box(ENERGY_TEXT_ID) or energy_box
         country_invest_box = element_box(INVEST_PROJECTS_ID) \
             or invest_projects_box
@@ -7823,6 +8065,8 @@ def main():
         text.update(build_ru_projects(
             record or {}, country['code'], ru_projects_box
         ))
+        # рамка – до низа панели блока: по ней же ужимается перевод
+        content.setdefault('boxes', {})[RU_PROJECTS_ID] = ru_projects_frame(ru_projects_box)
         # лист 1: «Ключевые инвестпроекты» в блоке «Ресурсы» из inv_pr_N
         text.update(build_invest_projects(record or {}, country_invest_box))
         # лист 2: комментарии под графиками еды и воды
@@ -8044,6 +8288,15 @@ def main():
         text.update(single_text)
         content.setdefault('boxes', {}).update(single_boxes)
         content['hidden'] = sorted(set(content['hidden']) | set(single_hidden))
+        # карта в шапке у островных стран – своя группа шаблона
+        map_boxes, map_hidden = build_header_map_alt(country['code'])
+        content['boxes'].update(map_boxes)
+        content['hidden'] = sorted(set(content['hidden']) | set(map_hidden))
+        # снятые и сдвинутые блоки страны (Ливия, Эритрея)
+        off_boxes, off_hidden = blocks_off(
+            country['code'], content['boxes'], content['hidden'])
+        content['boxes'].update(off_boxes)
+        content['hidden'] = sorted(set(content['hidden']) | set(off_hidden))
         # дублёр «*Источник: M-Lab» встаёт только здесь — и он отходит вбок
         # от подписи запасной плитки GSMA (BLOCK_ALT_PUSH_DOWN)
         content['boxes'].update(alt_push_boxes(
@@ -8322,6 +8575,10 @@ def main():
         json.dump(notes, f, ensure_ascii=False, indent=1)
 
     print(f'Записано стран: {len(written)}')
+    if RU_PROJECTS_FITTED:
+        print('  «Проекты России» подогнаны под панель (пунктов было → осталось, кегль pt):')
+        for code, (total, kept, size) in sorted(RU_PROJECTS_FITTED.items()):
+            print(f'    {code}: {total} → {kept}, {round(size * 0.75, 1)} pt')
     agencies = {
         agency: sum(1 for block in notes.values() if agency in block)
         for agency in NOTES_COLUMNS

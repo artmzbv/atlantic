@@ -67,8 +67,9 @@ except FileNotFoundError:
     DIGIT_ASPECTS = {}
 
 # Листы страны. Совпадает с PAGES в src/utils/constants/constants.js:
-# третий лист — «Сотрудничество с Россией».
-PAGES = (1, 2, 3)
+# третий лист — «Сотрудничество с Россией» — пока выключен (2026-10-23).
+# PAGES = (1, 2, 3)
+PAGES = (1, 2)
 # Подписи, которым нельзя переноситься, хотя их бокс в шаблоне узкий:
 # «Источник: МВФ» под бубликом инвесторов рвался на две строки. Правило
 # работает и без подстановки текста — блок структурный.
@@ -147,6 +148,8 @@ RESOURCE_RANK_TITLE_ID = 'p1-top_com_text'   # шапка «место в мир
 # берутся с её слайда — подгонка (места, выноски, итоги) считает от её
 # раскладки, а не от общего листа 1. Заполняет main().
 VARIANT_ELEMENTS = {}
+# префиксы листов, у которых у страны свой слайд: «p1-» (Гамбия), «p2-» (Эритрея)
+VARIANT_PREFIXES = set()
 
 
 def load_layout():
@@ -170,7 +173,7 @@ def name_ids():
         with open(LAYOUT, encoding='utf-8') as f:
             layout = json.load(f)
         sheets = list(layout['sheets'])
-        for group in ('sheet1Variants', 'sheet3Variants'):
+        for group in ('sheet1Variants', 'sheet2Variants', 'sheet3Variants'):
             sheets += list((layout.get(group) or {}).values())
         _NAME_IDS = {}
         for sheet in sheets:
@@ -195,7 +198,7 @@ def layout_element(ident):
     Пока выгружается страна со своим листом 1, объекты листа 1 берутся
     только с её слайда: фигуры общего листа, которых у неё нет, не годятся
     в ориентиры (иначе подпись уехала бы к чужому блоку)."""
-    if VARIANT_ELEMENTS and ident.startswith('p1-'):
+    if VARIANT_ELEMENTS and ident[:3] in VARIANT_PREFIXES:
         return VARIANT_ELEMENTS.get(ident)
     for sheet in load_layout()['sheets']:
         for el in sheet['elements']:
@@ -1168,7 +1171,8 @@ def layout_ids():
     """
     layout = load_layout()
     # общие листы и свои листы 1 стран: у своего листа бывают свои фигуры
-    sheets = layout['sheets'] + list((layout.get('sheet1Variants') or {}).values())
+    sheets = layout['sheets'] + list((layout.get('sheet1Variants') or {}).values()) \
+        + list((layout.get('sheet2Variants') or {}).values())
 
     structural, decoration = set(), set()
     for sheet in sheets:
@@ -1323,6 +1327,11 @@ def _sheet3_slide(variant):
 def _sheet1_variant(code):
     """Свой лист 1 страны (слайд с меткой sheet1_<ISO>) или None."""
     return (load_layout().get('sheet1Variants') or {}).get(code)
+
+
+def _sheet2_variant(code):
+    """Свой лист 2 страны (слайд с меткой sheet2_<ISO>, Эритрея) или None."""
+    return (load_layout().get('sheet2Variants') or {}).get(code)
 
 
 def load_country(code):
@@ -1531,6 +1540,12 @@ def set_paragraphs(tx_body, paragraphs, slide):
                     node.text = str(replacement)
             else:
                 paragraph.remove(run)
+        # перенос строки в конце абзаца – остаток образца шаблона: с текстом
+        # страны он давал пустую строку под пунктом (правило то же
+        # в exportPptx.js)
+        tail = [node for node in paragraph if etree.QName(node).localname != 'endParaRPr']
+        while tail and etree.QName(tail[-1]).localname == 'br':
+            paragraph.remove(tail.pop())
 
 
 def _column_name(number):
@@ -3744,9 +3759,15 @@ def main():
     content = load_country(args.code)
     # свой лист 1 страны: подгонка считает от его раскладки
     sheet1_variant = _sheet1_variant(args.code)
+    sheet2_variant = _sheet2_variant(args.code)
     VARIANT_ELEMENTS.clear()
+    VARIANT_PREFIXES.clear()
     if sheet1_variant:
         VARIANT_ELEMENTS.update({el['id']: el for el in sheet1_variant['elements']})
+        VARIANT_PREFIXES.add('p1-')
+    if sheet2_variant:
+        VARIANT_ELEMENTS.update({el['id']: el for el in sheet2_variant['elements']})
+        VARIANT_PREFIXES.add('p2-')
     # содержимое шаблона принадлежит только своей стране
     content['blank_empty'] = args.code != TEMPLATE_COUNTRY
     content['structural'], content['decoration'] = layout_ids()
@@ -3771,12 +3792,12 @@ def main():
     if not template_fixes.write_fixed(args.template, out_path):
         shutil.copyfile(args.template, out_path)
     # слайды страниц в этом порядке: свой лист 1 страны (если он есть),
-    # лист 2 и вариант листа 3 с числом карточек страны; остальные
-    # слайды шаблона вычёркиваются
+    # лист 2 и вариант листа 3 с числом карточек страны (лист 3 пока
+    # выключен); остальные слайды шаблона вычёркиваются
     page_slides = [
         sheet1_variant['slide'] if sheet1_variant else _sheet_slide(1),
-        _sheet_slide(2),
-        _sheet3_slide(content.get('sheet3')),
+        sheet2_variant['slide'] if sheet2_variant else _sheet_slide(2),
+        # _sheet3_slide(content.get('sheet3')),
     ]
     strip_slides.strip_extra_slides(out_path, keep_slides=page_slides)
     prs = Presentation(out_path)

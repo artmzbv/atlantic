@@ -12,6 +12,7 @@ import { screenContent } from './countryContent';
 import { loadEdits } from './edits';
 import { exportSheet } from './exportPptx';
 import { exportSlide, slideFileName } from './exportSlide';
+import { createMerger } from './mergePptx';
 import {
   LANGS, loadCountryLanguage, loadLanguage, localizeName, sheetFileName, templateUrl, ui,
 } from './lang';
@@ -25,6 +26,32 @@ export const allFileName = (view, lang) => {
 
 // Страны, которые попадут в архив: у страны без контента был бы только каркас.
 export const exportableCountries = (countries) => countries.filter((country) => country.hasContent);
+
+// Файл одной страны на языке экрана — тот же, что дала бы её кнопка
+// «Скачать PPTX». bundle — словарь языка (loadLanguage) или null для RU.
+const countryFile = async ({
+  view, lang, bundle, country, countries,
+}) => {
+  // язык слайда — модульный: переключили язык посреди выгрузки —
+  // дальше файлы были бы на другом языке
+  if (view === 'slide' && slideLanguage().lang !== lang) throw new Error(`язык сменился на ${slideLanguage().lang}`);
+  const translated = lang === 'ru' ? null : await loadCountryLanguage(lang, country.code);
+  const content = screenContent({
+    country,
+    edits: loadEdits(country.code),
+    lang,
+    bundle,
+    translated,
+    countries,
+    explicit: view === 'slide',
+  });
+  if (view !== 'slide') return exportSheet({ ...country, ...content }, templateUrl(lang));
+  const file = await exportSlide(country, content);
+  // exportSlide берёт шаблоны языка между await: сменили язык посреди
+  // страны — слайд вышел бы наполовину на другом языке
+  if (slideLanguage().lang !== lang) throw new Error(`язык сменился на ${slideLanguage().lang}`);
+  return file;
+};
 
 // view — 'sheet' или 'slide'; lang — язык, которым нарисован экран (на нём
 // же стоят шаблоны слайда, slideLang.js); onProgress(done, total);
@@ -41,24 +68,10 @@ export const exportAll = async ({
     onProgress(index, list.length);
     const country = list[index];
     try {
-      // язык слайда — модульный: переключили язык посреди выгрузки —
-      // дальше файлы были бы на другом языке
-      if (view === 'slide' && slideLanguage().lang !== lang) throw new Error(`язык сменился на ${slideLanguage().lang}`);
-      const translated = lang === 'ru' ? null : await loadCountryLanguage(lang, country.code);
-      const content = screenContent({
-        country,
-        edits: loadEdits(country.code),
-        lang,
-        bundle,
-        translated,
-        countries,
-        explicit: view === 'slide',
-      });
-      if (view === 'slide') {
-        zip.file(slideFileName(country), await exportSlide(country, content));
-      } else {
-        zip.file(sheetFileName(country, lang), await exportSheet({ ...country, ...content }, templateUrl(lang)));
-      }
+      const name = view === 'slide' ? slideFileName(country) : sheetFileName(country, lang);
+      zip.file(name, await countryFile({
+        view, lang, bundle, country, countries,
+      }));
     } catch (error) {
       failed.push(`${country.name}: ${error.message}`);
     }
@@ -68,6 +81,64 @@ export const exportAll = async ({
   // PPTX уже сжат: архив только складывает файлы
   const blob = await zip.generateAsync({ type: 'blob', compression: 'STORE' });
   return { blob, failed };
+};
+
+// Имя общего файла: «Все_страны_лист.pptx», «All_countries_slide_EN.pptx».
+export const allOneFileName = (view, lang) => allFileName(view, lang).replace(/\.zip$/, '.pptx');
+
+// «Все страны – один PPTX»: тот же обход, что у exportAll, но файл страны
+// не кладётся в zip, а сразу дописывается в общую презентацию
+// (mergePptx.js) — раздел PowerPoint на страну, название на языке экрана.
+// Фигур за краем листа (запаркованных альтернатив шаблона) в общем файле
+// нет; первый слайд — оглавление со ссылками на страны (решения автора,
+// 2026-10-23).
+// Лист и слайд в одном файле не сходятся (размер слайда у презентации
+// один), поэтому формат — как на открытой вкладке. Страна, которая не
+// собралась, пропускается: её название уходит в failed.
+export const exportAllOne = async ({
+  view, lang, countries, onProgress, isStopped,
+}) => {
+  const bundle = lang === 'ru' ? null : await loadLanguage(lang);
+  // по алфавиту языка файла: оглавление французского файла не должно идти
+  // в русском порядке («Afrique du Sud» в конце)
+  const list = [...exportableCountries(countries)]
+    .sort((a, b) => a.name.localeCompare(b.name, lang));
+  const failed = [];
+  let reason = '';
+  let merger = null;
+  for (let index = 0; index < list.length; index += 1) {
+    if (isStopped()) return null;
+    onProgress(index, list.length);
+    const country = list[index];
+    try {
+      const file = await countryFile({
+        view, lang, bundle, country, countries,
+      });
+      if (merger) await merger.append(file, { sectionName: country.name });
+      else merger = await createMerger(file, { sectionName: country.name, offSlide: true });
+    } catch (error) {
+      console.error(country.name, error);
+      failed.push(country.name);
+      reason = reason || error.message;
+    }
+  }
+  onProgress(list.length, list.length);
+  if (!merger) throw new Error(`${ui(lang, 'allOneEmpty')} (${reason})`);
+  if (isStopped()) return null;
+  const tag = { ru: 'ru-RU', en: 'en-US', fr: 'fr-FR' }[lang] || 'ru-RU';
+  // «К содержанию ↑» в шапке страницы (решение автора, 2026-10-23): у листа
+  // — на верхнем поле над картой, у слайда — в тёмной панели
+  const back = view === 'slide'
+    ? { color: 'FFFFFF', right: 0.9625, top: 0.035 }
+    : { color: '595959', right: 0.9525, top: 0.016 };
+  const { file } = await merger.finish({
+    sections: true,
+    toc: { title: ui(lang, 'tocTitle'), lang: tag },
+    back: { ...back, text: ui(lang, 'tocBack'), size: 10, lang: tag },
+  });
+  // сборку zip тоже можно остановить: файл тогда не скачивается
+  if (isStopped()) return null;
+  return { blob: file, failed };
 };
 
 // Имя архива страны: «Мадагаскар_лист_RU_EN_FR.zip» — на языке экрана.

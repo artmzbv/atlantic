@@ -491,6 +491,29 @@
    ],
    [
     {
+     "t": "Россия ",
+     "u": false,
+     "b": false,
+     "color": "#000000",
+     "sz": 10.67
+    },
+    {
+     "t": "поставляет",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://www.maravipost.com/russia-and-malawi-time-to-turn-good-relations-into-major-projects/",
+     "sz": 10.67
+    },
+    {
+     "t": " в Малави удобрения – около половины всех поставок: в 2024 г. импорт Малави из России оценивался примерно в 51,2 млн долл. США, из них около 25 млн долл. США – минеральные и химические удобрения; в 2025 г. поставки, включая карбамид, продолжились.",
+     "u": false,
+     "b": false,
+     "color": "#000000",
+     "sz": 10.67
+    }
+   ],
+   [
+    {
      "t": "«Уралхим» и «Уралкалий» безвозмездно ",
      "u": false,
      "b": false,
@@ -506,29 +529,6 @@
     },
     {
      "t": " Малави 20 тыс. т комплексных NPK-удобрений: ВПП ООН доставила груз морем из Нидерландов в Мозамбик и далее по суше, церемония передачи прошла под Лилонгве в марте 2023 г.",
-     "u": false,
-     "b": false,
-     "color": "#000000",
-     "sz": 10.67
-    }
-   ],
-   [
-    {
-     "t": "Удобрения ",
-     "u": false,
-     "b": false,
-     "color": "#000000",
-     "sz": 10.67
-    },
-    {
-     "t": "составляют",
-     "u": true,
-     "color": "#AD1B66",
-     "href": "https://www.maravipost.com/russia-and-malawi-time-to-turn-good-relations-into-major-projects/",
-     "sz": 10.67
-    },
-    {
-     "t": " около половины поставок России в Малави: в 2024 г. импорт Малави из России оценивался примерно в 51,2 млн долл. США, из них около 25 млн долл. США – минеральные и химические удобрения; в 2025 г. поставки, включая карбамид, продолжились.",
      "u": false,
      "b": false,
      "color": "#000000",
@@ -1005,7 +1005,7 @@
   ],
   "p1-gdp_pc_ppp_rank": [
    [
-    "48/54"
+    "49/54"
    ]
   ],
   "p1-sov_r": [
@@ -1092,30 +1092,30 @@
    [
     {
      "t": "Среднегодовой темп роста в 2021 -2025 гг. составил 2,1%.",
-     "sz": 11.97
+     "sz": 10.67
     }
    ],
    [
     {
      "t": "В 2025 г. рост ",
-     "sz": 11.97
+     "sz": 10.67
     },
     {
      "t": "ускорился",
      "u": true,
      "color": "#AD1B66",
      "href": "https://www.afdb.org/en/countries/southern-africa/malawi/malawi-economic-outlook",
-     "sz": 11.97
+     "sz": 10.67
     },
     {
      "t": " с 1,8% г./г. до 2,7% г./г. Его поддержали услуги, сельское хозяйство, обрабатывающая промышленность, потребление, капитальные расходы и экспорт.",
-     "sz": 11.97
+     "sz": 10.67
     }
    ],
    [
     {
      "t": "АфБР ожидает рост ВВП на 2,3% г./г. в 2026 г. и 3,3% г./г. в 2027 г. благодаря улучшению ситуации в сельском хозяйстве, услугах и добывающей промышленности.",
-     "sz": 11.97
+     "sz": 10.67
     }
    ]
   ],
@@ -2402,6 +2402,12 @@
    83.6,
    29.08
   ],
+  "p2-pr_ru_list": [
+   712.0,
+   1299.31,
+   355.83,
+   220.23
+  ],
   "p2-mode_IPS_ru": [
    863.8,
    784.03,
@@ -2602,11 +2608,21 @@
   ]
  },
  "hidden": [
+  "p1-Chart 3596",
+  "p1-Oval 15",
+  "p1-Oval 3588",
+  "p1-Oval 3594",
+  "p1-Oval 38",
+  "p1-Oval 43",
   "p1-TextBox 3454",
+  "p1-TextBox 3598",
+  "p1-TextBox 3599",
+  "p1-TextBox 3600",
   "p1-agro_alt_equatorial_guinea_graph",
   "p1-agro_alt_equatorial_guinea_info",
   "p1-agro_alt_equatorial_guinea_source",
   "p1-agro_alt_equatorial_guinea_title",
+  "p1-debt_title#3",
   "p1-el_losses",
   "p1-el_losses_africa",
   "p1-el_losses_africa#2",
@@ -2627,6 +2643,11 @@
   "p1-fishing_processed_info#2",
   "p1-fishing_title",
   "p1-fishing_title#2",
+  "p1-header_map#2",
+  "p1-header_map#3",
+  "p1-header_map#4",
+  "p1-header_map#5",
+  "p1-header_map#6",
   "p1-res_comment",
   "p1-res_star",
   "p1-sources_metrics_alt_south_sudan",
@@ -2738,6 +2759,7 @@
   "p2-inbound_arrivals_title_alt_somalia",
   "p2-inbound_arrivals_title_alt_south_sudan",
   "p2-infra_legend_ports_text",
+  "p2-infra_legend_rails_exist_text#2",
   "p2-infra_legend_rails_prop_text",
   "p2-isExportTitle",
   "p2-isImportTitle",
@@ -2823,6 +2845,7 @@
   "p2-tr_ru_source#3",
   "p2-tr_ru_source#4",
   "p2-tr_ru_source#5",
+  "p2-Прямая соединительная линия 3632#2",
   "p2-Прямая соединительная линия 3644",
   "p2-Прямая соединительная линия 3646",
   "p2-Рисунок 140",

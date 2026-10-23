@@ -1576,21 +1576,28 @@ def is_structural(el, ctx):
     return False
 
 
-# Метка своего листа 1 страны: фигура sheet1_<ISO> (например, sheet1_GMB)
-# за краем слайда-копии листа 1.
+# Метка своего листа страны: фигура sheet1_<ISO> (например, sheet1_GMB) за
+# краем слайда-копии листа 1, sheet2_<ISO> (sheet2_ERI) – копии листа 2.
 SHEET1_MARKER = re.compile(r'^sheet1_([A-Z]{3})$')
+SHEET_MARKER = re.compile(r'^sheet([12])_([A-Z]{3})$')
+
+
+def sheet_marker(slide):
+    """(номер листа, код страны) из метки своего листа или None."""
+    for nv in slide.shapes._spTree.iter(f'{{{P}}}cNvPr'):
+        match = SHEET_MARKER.match(nv.get('name') or '')
+        if match:
+            return int(match.group(1)), match.group(2)
+    return None
 
 
 def sheet1_marker(slide):
     """Код страны из метки своего листа 1 или None."""
-    for nv in slide.shapes._spTree.iter(f'{{{P}}}cNvPr'):
-        match = SHEET1_MARKER.match(nv.get('name') or '')
-        if match:
-            return match.group(1)
-    return None
+    marker = sheet_marker(slide)
+    return marker[1] if marker and marker[0] == 1 else None
 
 
-def report_sheet1_variant(code, number, base, variant):
+def report_sheet1_variant(code, number, base, variant, page=1):
     """Расхождения своего листа 1 страны с общим листом 1.
 
     Правки листа 1 в шаблоне приходится повторять на копии страны: отчёт
@@ -1608,9 +1615,9 @@ def report_sheet1_variant(code, number, base, variant):
     ]
 
     def names(ids):
-        return ', '.join(ident.replace('p1-', '', 1) for ident in ids)
+        return ', '.join(ident.replace(f'p{page}-', '', 1) for ident in ids)
 
-    print(f'  лист 1 для {code}: слайд {number}, {len(variant)} объектов')
+    print(f'  лист {page} для {code}: слайд {number}, {len(variant)} объектов')
     if missing:
         print(f'    нет фигур общего листа ({len(missing)}): {names(missing)}')
     if added:
@@ -1633,7 +1640,7 @@ def copy_structural(sheet, like_path):
 
     def lists(layout):
         yield 'sheets', [el for page in layout['sheets'] for el in page['elements']]
-        for key in ('sheet3Variants', 'sheet1Variants'):
+        for key in ('sheet3Variants', 'sheet1Variants', 'sheet2Variants'):
             for name, variant in (layout.get(key) or {}).items():
                 yield f'{key}/{name}', variant['elements']
 
@@ -1702,8 +1709,8 @@ def main(path, out_data=OUT_DATA, out_img=OUT_IMG, template_name='template.pptx'
     # стоят в шаблоне где угодно и в основную последовательность не входят:
     # листы страны и варианты листа 3 — остальные слайды по порядку.
     slides = list(prs.slides)
-    markers = {number: sheet1_marker(slide) for number, slide in enumerate(slides, 1)}
-    main_numbers = [number for number, code in markers.items() if not code]
+    markers = {number: sheet_marker(slide) for number, slide in enumerate(slides, 1)}
+    main_numbers = [number for number, marker in markers.items() if not marker]
 
     # Листы страны — первые три основных слайда; с третьего и далее живут
     # варианты листа 3 (по слайду на каждое число карточек проектов).
@@ -1756,30 +1763,35 @@ def main(path, out_data=OUT_DATA, out_img=OUT_IMG, template_name='template.pptx'
     # Свои листы 1 стран: префикс p1- и свой счётчик имён, как у вариантов
     # листа 3 — одноимённые фигуры получают те же id, что на общем листе 1,
     # и контент страны ложится на них без изменений. Метка в макет не идёт.
+    # Свои листы 2 стран (sheet2_<ISO>, 2026-10-23: Эритрея) – так же, с
+    # префиксом p2-: контент страны ложится на одноимённые фигуры.
     sheet['sheet1Variants'] = {}
-    for number, code in markers.items():
-        if not code:
+    sheet['sheet2Variants'] = {}
+    for number, marker in markers.items():
+        if not marker:
             continue
-        if code in sheet['sheet1Variants']:
-            print(f'  ВНИМАНИЕ: два листа 1 для {code} — слайды '
-                  f'{sheet["sheet1Variants"][code]["slide"]} и {number}')
+        page, code = marker
+        key = f'sheet{page}Variants'
+        if code in sheet[key]:
+            print(f'  ВНИМАНИЕ: два листа {page} для {code} — слайды '
+                  f'{sheet[key][code]["slide"]} и {number}')
         slide = slides[number - 1]
         variant_ctx = dict(ctx, ids={}, group_parents={})
         sp_tree = slide.shapes._spTree
         children = [c for c in sp_tree if c.tag.split('}')[1] not in ('nvGrpSpPr', 'grpSpPr')]
         elements = [el for el in prefer_on_sheet_ids(
-            walk(children, slide, variant_ctx, prefix='p1-'),
+            walk(children, slide, variant_ctx, prefix=f'p{page}-'),
             (sheet['w'], sheet['h']),
         )
-                    if not SHEET1_MARKER.match(el['name'] or '')]
-        sheet['sheet1Variants'][code] = {
+                    if not SHEET_MARKER.match(el['name'] or '')]
+        sheet[key][code] = {
             'slide': number,
             'bg': background_of(slide, ctx['colors']),
             'elements': elements,
             **({'groupParents': variant_ctx['group_parents']}
                if variant_ctx['group_parents'] else {}),
         }
-        report_sheet1_variant(code, number, sheet['sheets'][0]['elements'], elements)
+        report_sheet1_variant(code, number, sheet['sheets'][page - 1]['elements'], elements, page)
 
     # шаблон кладём рядом с сайтом: из него браузер собирает выгрузку PPTX,
     # поэтому он обязан быть тем же файлом, из которого снят макет

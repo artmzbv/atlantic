@@ -10,7 +10,7 @@ import JSZip from 'jszip';
 import { COUNTRIES } from '../data/countries';
 import { screenContent } from './countryContent';
 import { loadEdits } from './edits';
-import { exportSheet } from './exportPptx';
+import { SHEET3_PAGES, exportSheet } from './exportPptx';
 import { exportSlide, slideFileName } from './exportSlide';
 import { createMerger } from './mergePptx';
 import {
@@ -27,10 +27,18 @@ export const allFileName = (view, lang) => {
 // Страны, которые попадут в архив: у страны без контента был бы только каркас.
 export const exportableCountries = (countries) => countries.filter((country) => country.hasContent);
 
+// Есть ли у страны карточки проектов листа 3: без них импорт ставит две
+// пустые карточки «Проект N.», и такой лист в выгрузку не идёт.
+const hasProjectCards = (content) => Object.entries(content.tables || {})
+  .some(([id, table]) => /^p3-pr_\d+_table$/.test(id)
+    && ((table?.name || '').trim() || (table?.values || []).some((value) => String(value ?? '').trim())));
+
 // Файл одной страны на языке экрана — тот же, что дала бы её кнопка
 // «Скачать PPTX». bundle — словарь языка (loadLanguage) или null для RU.
+// pages — листы дашборда, если нужны не обычные (с листом 3; страна без
+// карточек проектов выходит без него).
 const countryFile = async ({
-  view, lang, bundle, country, countries,
+  view, lang, bundle, country, countries, pages,
 }) => {
   // язык слайда — модульный: переключили язык посреди выгрузки —
   // дальше файлы были бы на другом языке
@@ -45,7 +53,10 @@ const countryFile = async ({
     countries,
     explicit: view === 'slide',
   });
-  if (view !== 'slide') return exportSheet({ ...country, ...content }, templateUrl(lang));
+  if (view !== 'slide') {
+    return exportSheet({ ...country, ...content }, templateUrl(lang),
+      pages && hasProjectCards(content) ? { pages } : {});
+  }
   const file = await exportSlide(country, content);
   // exportSlide берёт шаблоны языка между await: сменили язык посреди
   // страны — слайд вышел бы наполовину на другом языке
@@ -83,8 +94,10 @@ export const exportAll = async ({
   return { blob, failed };
 };
 
-// Имя общего файла: «Все_страны_лист.pptx», «All_countries_slide_EN.pptx».
-export const allOneFileName = (view, lang) => allFileName(view, lang).replace(/\.zip$/, '.pptx');
+// Имя общего файла: «Все_страны_лист.pptx», «All_countries_slide_EN.pptx»;
+// с листом 3 – «Все_страны_лист_с_листом_3.pptx».
+export const allOneFileName = (view, lang, withSheet3 = false) => allFileName(view, lang)
+  .replace(/\.zip$/, `${withSheet3 ? `_${ui(lang, 'allOneSheet3Suffix')}` : ''}.pptx`);
 
 // «Все страны – один PPTX»: тот же обход, что у exportAll, но файл страны
 // не кладётся в zip, а сразу дописывается в общую презентацию
@@ -95,9 +108,12 @@ export const allOneFileName = (view, lang) => allFileName(view, lang).replace(/\
 // Лист и слайд в одном файле не сходятся (размер слайда у презентации
 // один), поэтому формат — как на открытой вкладке. Страна, которая не
 // собралась, пропускается: её название уходит в failed.
+// withSheet3 — дашборд с листом 3 (карточки проектов): на экране лист 3
+// выключен, а в общий файл его можно взять (просьба автора, 2026-10-26).
 export const exportAllOne = async ({
-  view, lang, countries, onProgress, isStopped,
+  view, lang, countries, onProgress, isStopped, withSheet3 = false,
 }) => {
+  const pages = withSheet3 && view !== 'slide' ? SHEET3_PAGES : null;
   const bundle = lang === 'ru' ? null : await loadLanguage(lang);
   // по алфавиту языка файла: оглавление французского файла не должно идти
   // в русском порядке («Afrique du Sud» в конце)
@@ -112,7 +128,7 @@ export const exportAllOne = async ({
     const country = list[index];
     try {
       const file = await countryFile({
-        view, lang, bundle, country, countries,
+        view, lang, bundle, country, countries, pages,
       });
       if (merger) await merger.append(file, { sectionName: country.name });
       else merger = await createMerger(file, { sectionName: country.name, offSlide: true });

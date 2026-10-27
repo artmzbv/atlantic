@@ -717,7 +717,7 @@
    ],
    [
     {
-     "t": "In office since 15.09.2022 (3 years)",
+     "t": "На посту с 15.09.2022 г. (4 года)",
      "sz": 10.67
     }
    ],
@@ -1185,7 +1185,7 @@
   "p1-gdp_note": [
    [
     {
-     "t": "Average annual growth in 2021–2025 was 5.4%.",
+     "t": "Average annual growth in 2021–2025 was 5.5%.",
      "sz": 10.32
     }
    ],
@@ -2024,7 +2024,14 @@
      "values": [
       0.01508
      ],
-     "color": "#2E6893"
+     "color": "#2E6893",
+     "labels": {
+      "points": {
+       "0": {
+        "delete": true
+       }
+      }
+     }
     },
     {
      "name": "Solar power",

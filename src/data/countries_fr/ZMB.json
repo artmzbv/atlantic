@@ -686,10 +686,16 @@
   ],
   "p1-import_total": [
    [
+    "2565"
+   ],
+   [
     "2542"
    ],
    [
     "1780"
+   ],
+   [
+    "1191"
    ],
    [
     "907"
@@ -698,22 +704,16 @@
     "675"
    ],
    [
+    "626"
+   ],
+   [
     "414"
    ],
    [
     "168"
    ],
    [
-    ""
-   ],
-   [
-    ""
-   ],
-   [
-    ""
-   ],
-   [
-    ""
+    "380"
    ]
   ],
   "p1-export_total": [
@@ -1143,7 +1143,7 @@
   "p1-gdp_note": [
    [
     {
-     "t": "Croissance annuelle moyenne de 4,8 % sur 2021–2025.",
+     "t": "Среднегодовой темп роста в 2021 -2025 гг. составил 4,9%.",
      "sz": 10.67
     }
    ],
@@ -1193,7 +1193,7 @@
   "p1-import_subtitle": [
    [
     {
-     "t": "Principal groupe d'importation – produits chimiques",
+     "t": "Principal groupe d'importation – produits pétroliers et gaz naturel",
      "sz": 13.33
     }
    ]
@@ -1567,71 +1567,111 @@
   },
   "p1-import_chart": {
    "categories": [
+    "Autres",
     "Bois",
     "Produits minéraux*",
+    "Machines et équip.",
     "Métaux",
     "Produits végétaux",
+    "Véhicules",
     "Équip. mécaniques",
-    "Produits chimiques"
+    "Produits chimiques",
+    "Produits pétroliers, gaz"
    ],
    "series": [
     {
-     "name": "Chine",
+     "name": "Suisse",
      "values": [
+      0.0123,
       0.0058,
       0.0011,
+      0.0019,
       0.0003,
       0.0001,
+      0.0002,
       0.0033,
-      0.0059
+      0.0059,
+      0.0095
      ],
      "color": "#173A54"
     },
     {
-     "name": "Afrique du Sud",
+     "name": "Chine",
      "values": [
+      0.3295,
       0.1063,
       0.0158,
+      0.3073,
       0.3658,
       0.0096,
+      0.2269,
       0.3498,
-      0.1665
+      0.1665,
+      0.0021
      ],
      "color": "#4190CB"
     },
     {
-     "name": "RD Congo",
+     "name": "Afrique du Sud",
      "values": [
+      0.3091,
       0.5042,
       0.1375,
+      0.2634,
       0.4435,
       0.4276,
+      0.2797,
       0.1966,
-      0.3214
+      0.3214,
+      0.11
      ],
      "color": "#80B5DC"
     },
     {
-     "name": "EAU",
+     "name": "RD Congo",
      "values": [
+      0.0001,
       0.0,
       0.5941,
+      0.0,
       0.005,
       0.0,
+      0.0002,
       0.0004,
-      0.0275
+      0.0275,
+      0.0
      ],
      "color": "#C0DAEE"
     },
     {
+     "name": "EAU",
+     "values": [
+      0.0328,
+      0.0047,
+      0.0505,
+      0.0236,
+      0.0077,
+      0.0057,
+      0.0086,
+      0.0402,
+      0.0432,
+      0.14
+     ],
+     "color": "#C0DAEECC"
+    },
+    {
      "name": "Autres",
      "values": [
-      0.3837,
-      0.2515,
-      0.1854,
-      0.5627,
-      0.4499,
-      0.4787
+      0.3162,
+      0.379,
+      0.201,
+      0.4038,
+      0.1777,
+      0.557,
+      0.4844,
+      0.4097,
+      0.4355,
+      0.7384
      ],
      "color": "#D9D9D9B8"
     }
@@ -1665,7 +1705,7 @@
       0.0582,
       0.6143
      ],
-     "color": "#C0DAEECC"
+     "color": "#173A54"
     },
     {
      "name": "Chine",
@@ -1681,7 +1721,7 @@
       0.0,
       0.2988
      ],
-     "color": "#173A54"
+     "color": "#4190CB"
     },
     {
      "name": "Afrique du Sud",
@@ -1697,7 +1737,7 @@
       0.1223,
       0.004
      ],
-     "color": "#4190CB"
+     "color": "#80B5DC"
     },
     {
      "name": "RD Congo",
@@ -1713,7 +1753,7 @@
       0.431,
       0.0
      ],
-     "color": "#80B5DC"
+     "color": "#C0DAEE"
     },
     {
      "name": "Autres",
@@ -1918,7 +1958,14 @@
      "values": [
       0.01724
      ],
-     "color": "#112C3F"
+     "color": "#112C3F",
+     "labels": {
+      "points": {
+       "0": {
+        "delete": true
+       }
+      }
+     }
     },
     {
      "name": "Bioénergie",
@@ -1939,7 +1986,14 @@
      "values": [
       0.00862
      ],
-     "color": "#80B5DC"
+     "color": "#80B5DC",
+     "labels": {
+      "points": {
+       "0": {
+        "delete": true
+       }
+      }
+     }
     },
     {
      "name": "Hydroélectricité",
@@ -2248,7 +2302,7 @@
    "series": [
     {
      "values": [
-      460.0
+      456.63
      ],
      "name": "2024",
      "labels": {

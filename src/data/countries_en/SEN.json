@@ -1149,7 +1149,7 @@
   "p1-gdp_note": [
    [
     {
-     "t": "Average annual growth in 2021–2025 was 5.5%.",
+     "t": "Average annual growth in 2021–2025 was 5.6%.",
      "sz": 10.67
     }
    ],
@@ -2009,7 +2009,14 @@
      "values": [
       0.01311
      ],
-     "color": "#0F2738"
+     "color": "#0F2738",
+     "labels": {
+      "points": {
+       "0": {
+        "delete": true
+       }
+      }
+     }
     },
     {
      "name": "Oil products and other fossil fuels",
@@ -2030,7 +2037,14 @@
      "values": [
       0.01442
      ],
-     "color": "#6BA9D6"
+     "color": "#6BA9D6",
+     "labels": {
+      "points": {
+       "0": {
+        "delete": true
+       }
+      }
+     }
     },
     {
      "name": "Solar power",

@@ -44,7 +44,10 @@ import {
   makeFormatter,
   niceScale,
   rankColumnRight,
-  pieLabelOffsets,
+  labelText,
+  layoutPieLabels,
+  pieAvoidRects,
+  toSlices,
   treemapCellPresentation,
   treemapGroupFontSize,
   GENERATION_HIDDEN_PERCENT,
@@ -82,8 +85,10 @@ const NS = {
 };
 
 // Листы страны. Совпадает с PAGES в src/utils/constants/constants.js.
-// Лист 3 пока выключен (2026-10-23).
+// Лист 3 пока выключен (2026-10-23): на экране и в обычных выгрузках его
+// нет, но общий файл всех стран можно скачать и с ним (SHEET3_PAGES).
 const PAGES = [1, 2 /* , 3 */];
+export const SHEET3_PAGES = [1, 2, 3];
 const NO_WRAP_HEADER_IDS = new Set([
   'p1-gdp_ppp',
   'p1-gdp_n',
@@ -1610,18 +1615,62 @@ const hideSmallPieLabels = (doc, data) => {
 // в чужой сектор.
 // У диаграмм запаркованных блоков доли шаблонные, а подписи автор
 // расставил руками (keepLabelOffsets) — там сдвиги не трогаем.
-const setPieLabelOffsets = (doc, data, box, plot) => {
-  if (data.keepLabelOffsets) return;
+// Позиции – общей раскладкой веба (sheetChart.js, layoutPieLabels): подпись
+// не ложится на кольцо, соседей, легенду и тексты листа рядом (avoid).
+// PowerPoint хранит сдвиг подписи от середины кольца на её биссектрисе.
+const setPieLabelOffsets = (doc, data, box, plot, id, avoid = []) => {
+  if (data.keepLabelOffsets || !box) return;
   if (!doc.getElementsByTagNameNS(NS.c, 'doughnutChart').length
     && !doc.getElementsByTagNameNS(NS.c, 'pieChart').length) return;
   const holeNode = doc.getElementsByTagNameNS(NS.c, 'holeSize')[0];
   const hole = Number(holeNode?.getAttribute('val') || 50);
+  const chart = (id && applyContent(layoutElement(id), { charts: { [id]: data } })?.chart) || data;
+  const [, , width, height] = box;
+  const cx = plot ? (plot.x + plot.w / 2) * width : width / 2;
+  const cy = plot ? (plot.y + plot.h / 2) * height : height / 2;
+  const outer = plot ? Math.min(plot.w * width, plot.h * height) / 2 : Math.min(width, height) / 2 - 16;
+  const middle = (outer + (outer * hole) / 100) / 2;
   Array.from(doc.getElementsByTagNameNS(NS.c, 'ser')).forEach((ser, seriesIndex) => {
     const labels = child(ser, NS.c, 'dLbls');
     if (!labels || !labelsEnabled(labels)) return;
-    const offsets = pieLabelOffsets(
-      data.series?.[seriesIndex]?.values || [], box, plot, hole
-    );
+    const own = { ...chart, series: [chart.series?.[seriesIndex] || chart.series?.[0]] };
+    const slices = toSlices(own);
+    const total = slices.reduce((sum, slice) => sum + (slice.value || 0), 0);
+    const spec = own.series[0]?.labels || chart.labels;
+    const lines = slices.map((slice, index) => {
+      const share = total ? slice.value / total : 0;
+      if (share <= PIE_LABEL_MIN_SHARE + 1e-9) return null;
+      return labelText({
+        labels: { ...spec, numFmt: spec?.numFmt || own.series[0]?.format || chart.axis?.valFormat },
+        category: slice.name,
+        value: slice.value,
+        percent: share,
+        index,
+      }) || null;
+    });
+    const positions = layoutPieLabels({
+      values: slices.map((slice) => slice.value),
+      lines,
+      font: spec?.font || {},
+      width,
+      height,
+      cx,
+      cy,
+      outer,
+      avoid,
+    });
+    let passed = 0;
+    const offsets = slices.map((slice, index) => {
+      const share = total ? (slice.value || 0) / total : 0;
+      const angle = (passed + share / 2) * 2 * Math.PI;
+      passed += share;
+      const position = positions[index];
+      if (!position) return null;
+      return {
+        x: (position.x - (cx + Math.sin(angle) * middle)) / width,
+        y: (position.y - (cy - Math.cos(angle) * middle)) / height,
+      };
+    });
     children(labels, NS.c, 'dLbl').forEach((label) => {
       const index = Number(child(label, NS.c, 'idx')?.getAttribute('val'));
       const offset = offsets[index];
@@ -2136,7 +2185,7 @@ const setSeriesFill = (ser, color) => {
   fill.appendChild(clr);
 };
 
-const setChart = (doc, data, box, id) => {
+const setChart = (doc, data, box, id, avoid = []) => {
   if (data.nodes) {
     setTreemap(doc, data, box);
     return;
@@ -2246,7 +2295,7 @@ const setChart = (doc, data, box, id) => {
   }
   hideThinValueLabels(doc, box, id);
   setCategoryLabelSkip(doc, lineCategoryStep(doc, data, box, id));
-  setPieLabelOffsets(doc, data, box, id ? chartPlot(id) : null);
+  setPieLabelOffsets(doc, data, box, id ? chartPlot(id) : null, id, avoid);
   hideSmallPieLabels(doc, data);
   showLegendEntries(doc, seriesData.length, data);
   fitLegend(doc, data, box);
@@ -3336,6 +3385,39 @@ const relsMap = (doc) => {
   return map;
 };
 
+// Тексты листа рядом с кольцом, на которые не ложатся его подписи (как
+// pieAvoid в Sheet.jsx): непустые текстовые фигуры страницы диаграммы с
+// рамками страны.
+const pieAvoid = (id, box, content) => {
+  if (!id || !box) return [];
+  const prefix = id.slice(0, id.indexOf('-') + 1);
+  const hidden = content.hidden instanceof Set ? content.hidden : new Set(content.hidden || []);
+  let elements;
+  if (layoutOverride) elements = Array.from(layoutOverride.elements.values());
+  else if (variantElements && variantPrefixes.has(prefix)) elements = Array.from(variantElements.values());
+  else elements = layout.sheets.flatMap((sheet) => sheet.elements);
+  const runsText = (paragraphs) => (Array.isArray(paragraphs) ? paragraphs : [])
+    .map((paragraph) => {
+      const runs = Array.isArray(paragraph) ? paragraph : (paragraph?.runs || []);
+      return runs.map((run) => (run && typeof run === 'object' ? run.t || '' : String(run ?? ''))).join('');
+    })
+    .join(' ');
+  const others = elements
+    .filter((element) => element.id.startsWith(prefix) && element.id !== id
+      && element.kind === 'text' && !hidden.has(element.id))
+    .map((element) => {
+      const own = content.text?.[element.id];
+      let text = '';
+      if (own !== undefined && own !== null) text = runsText(own);
+      else if (element.structural) {
+        text = (element.text?.paragraphs || [])
+          .map((paragraph) => (paragraph.runs || []).map((run) => run.t || '').join('')).join(' ');
+      }
+      return { box: content.boxes?.[element.id] || element.box, text };
+    });
+  return pieAvoidRects(box, others);
+};
+
 // Подстановка контента в один слайд пакета: тексты, рамки, скрытие по id,
 // диаграммы и картинки. Так заполняются листы дашборда и слайд.
 const fillSlidePart = async (zip, slidePath, prefix, content) => {
@@ -3388,7 +3470,7 @@ const fillSlidePart = async (zip, slidePath, prefix, content) => {
     if (!chartFile) continue;
     const chartDoc = parse(await chartFile.async('string'));
     if (edit.data) {
-      setChart(chartDoc, edit.data, edit.box, edit.id);
+      setChart(chartDoc, edit.data, edit.box, edit.id, pieAvoid(edit.id, edit.box, content));
       await attachChartWorkbook(zip, edit.target, chartDoc, edit.data);
     } else {
       blankChart(chartDoc);
@@ -3408,7 +3490,9 @@ const fillSlidePart = async (zip, slidePath, prefix, content) => {
   zip.file(relsPath, serialize(relsDoc));
 };
 
-export const exportSheet = async (country, templateUrl) => {
+// pages – какие листы страны выгружать (по умолчанию PAGES; с листом 3 –
+// SHEET3_PAGES).
+export const exportSheet = async (country, templateUrl, { pages = PAGES } = {}) => {
   const response = await fetch(templateUrl);
   if (!response.ok) {
     throw new Error(`шаблон не найден (${response.status})`);
@@ -3433,26 +3517,31 @@ export const exportSheet = async (country, templateUrl) => {
 
   // Слайды страниц (номера в порядке показа): лист 1 — свой слайд страны,
   // если он есть в шаблоне (метка sheet1_<ISO>); лист 3 — вариант с числом
-  // карточек проектов страны (выбирает импорт; пока выключен вместе с
-  // PAGES). Остальные слайды удаляются.
+  // карточек проектов страны (выбирает импорт; выгружается, только если
+  // попросили pages). Остальные слайды удаляются.
   const sheet1Variant = layout.sheet1Variants?.[country.code] || null;
   // свой лист 2 страны (метка sheet2_<ISO>, Эритрея) – так же
   const sheet2Variant = layout.sheet2Variants?.[country.code] || null;
   const pageSlides = {
     1: sheet1Variant?.slide ?? layout.sheets[0]?.slide ?? 1,
     2: sheet2Variant?.slide ?? layout.sheets[1]?.slide ?? 2,
-    // 3: layout.sheet3Variants?.[String(country.sheet3 || 2)]?.slide
-    //   ?? layout.sheets[2]?.slide ?? 3,
   };
-  const slideParts = await slidePartsInOrder(zip);
-  variantElements = sheet1Variant || sheet2Variant
-    ? new Map([sheet1Variant, sheet2Variant].filter(Boolean)
-      .flatMap((variant) => variant.elements.map((element) => [element.id, element])))
+  const sheet3Variant = pages.includes(3)
+    ? layout.sheet3Variants?.[String(country.sheet3 || 2)] || null
     : null;
-  variantPrefixes = new Set([sheet1Variant && 'p1-', sheet2Variant && 'p2-'].filter(Boolean));
+  if (pages.includes(3)) pageSlides[3] = sheet3Variant?.slide ?? layout.sheets[2]?.slide ?? 3;
+  const slideParts = await slidePartsInOrder(zip);
+  // у варианта листа 3 свои карточки (p3-pr_3_table и дальше есть только
+  // в вариантах на 3+ проекта) – объекты листа 3 берутся с его слайда
+  const variants = [sheet1Variant, sheet2Variant, sheet3Variant].filter(Boolean);
+  variantElements = variants.length
+    ? new Map(variants.flatMap((variant) => variant.elements.map((element) => [element.id, element])))
+    : null;
+  variantPrefixes = new Set([sheet1Variant && 'p1-', sheet2Variant && 'p2-', sheet3Variant && 'p3-']
+    .filter(Boolean));
 
   try {
-    for (const page of PAGES) {
+    for (const page of pages) {
       const slidePath = slideParts[pageSlides[page] - 1];
       await fillSlidePart(zip, slidePath, `p${page}-`, content);
     }
@@ -3469,7 +3558,7 @@ export const exportSheet = async (country, templateUrl) => {
     variantPrefixes = new Set();
   }
 
-  await keepOnlyPages(zip, PAGES.map((page) => pageSlides[page]));
+  await keepOnlyPages(zip, pages.map((page) => pageSlides[page]));
 
   return zip.generateAsync({ type: 'blob', mimeType: MIME, compression: 'DEFLATE' });
 };

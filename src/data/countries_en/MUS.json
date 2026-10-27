@@ -1198,7 +1198,7 @@
   "p1-gdp_note": [
    [
     {
-     "t": "Average annual growth in 2021–2025 was 4.6%.",
+     "t": "Среднегодовой темп роста в 2021 -2025 гг. составил 4,9%.",
      "sz": 10.67
     }
    ],
@@ -2126,7 +2126,14 @@
      "values": [
       0.03226
      ],
-     "color": "#C0DAEE"
+     "color": "#C0DAEE",
+     "labels": {
+      "points": {
+       "0": {
+        "delete": true
+       }
+      }
+     }
     }
    ]
   },

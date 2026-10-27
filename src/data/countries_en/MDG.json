@@ -675,7 +675,7 @@
      "t": "In April 2026, the World Bank provided USD 200 mn for transport. The funds will go to repairing 371 km of railway from the capital to the east coast and clearing 200 km of the navigable Pangalanes Canal",
      "u": false,
      "color": "#000000",
-     "sz": 7.8
+     "sz": 8.03
     }
    ],
    [
@@ -683,7 +683,7 @@
      "t": "The country's first major expressway, 260 km from Antananarivo to the port of Toamasina, is being built by Egypt's Samcrete with funding from the government and Arab development banks. By August 2025, 8 km were complete; completion is promised for December 2027.",
      "u": false,
      "color": "#000000",
-     "sz": 7.8
+     "sz": 8.03
     }
    ],
    [
@@ -691,7 +691,7 @@
      "t": "In May 2026, the World Bank provided another USD 250 mn for electricity. The program will restructure state utility JIRAMA, bring power to about 1 million people and convert 30 isolated power plants to solar-diesel hybrids",
      "u": false,
      "color": "#000000",
-     "sz": 7.8
+     "sz": 8.03
     }
    ],
    [
@@ -699,15 +699,15 @@
      "t": "On the Ivondro River, France's EDF and Madagascar's Axian are building the 127 MW Volobe hydropower plant, due online in 2031. On the Onive River, the government and a French consortium are building the 192 MW Sahofika plant",
      "u": false,
      "color": "#000000",
-     "sz": 7.8
+     "sz": 8.03
     }
    ],
    [
     {
-     "t": "Japan's Sumitomo sold a 54.17% stake in the Ambatovy nickel-cobalt complex to a UK–South African consortium for USD 418 mn. US-based Energy Fuels is preparing the Vara Mada open-pit mine near Toliara for ilmenite and rare earths",
+     "t": "Японская Sumitomo отдала свою долю (54,17%) в убыточном никель-кобальтовом комбинате Ambatovy консорциуму AMRI и доплатила ему около 418 млн долл.",
      "u": false,
      "color": "#000000",
-     "sz": 7.8
+     "sz": 8.03
     }
    ]
   ],
@@ -2026,7 +2026,14 @@
      "values": [
       0.01235
      ],
-     "color": "#4190CB"
+     "color": "#4190CB",
+     "labels": {
+      "points": {
+       "0": {
+        "delete": true
+       }
+      }
+     }
     },
     {
      "name": "Solar power",

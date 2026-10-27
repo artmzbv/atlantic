@@ -1177,7 +1177,7 @@
   "p1-gdp_note": [
    [
     {
-     "t": "Среднегодовой темп роста в 2021 -2025 гг. составил -4,9%.",
+     "t": "Среднегодовой темп роста в 2021 -2025 гг. составил -9,6%.",
      "sz": 10.67
     }
    ],
@@ -2028,14 +2028,28 @@
      "values": [
       0.00745
      ],
-     "color": "#214D6E"
+     "color": "#214D6E",
+     "labels": {
+      "points": {
+       "0": {
+        "delete": true
+       }
+      }
+     }
     },
     {
      "name": "Солнечная энергетика",
      "values": [
       0.01083
      ],
-     "color": "#6BA9D6"
+     "color": "#6BA9D6",
+     "labels": {
+      "points": {
+       "0": {
+        "delete": true
+       }
+      }
+     }
     },
     {
      "name": "Гидроэнергетика",
@@ -2483,72 +2497,6 @@
    131.34,
    32.31
   ],
-  "p2-ind_internet_rank": [
-   771.9159999999999,
-   608.89,
-   72.18,
-   29.08
-  ],
-  "p2-broad_mob_conn": [
-   731.9,
-   722.75,
-   53.21600000000001,
-   29.08
-  ],
-  "p2-broad_mob_conn_rank": [
-   771.9159999999999,
-   722.75,
-   65.54,
-   29.08
-  ],
-  "p2-h_spend_sh_gdp_rank": [
-   99.134,
-   1146.86,
-   61.232000000000006,
-   29.08
-  ],
-  "p2-fert_rate": [
-   213.87,
-   1146.86,
-   43.440000000000005,
-   29.08
-  ],
-  "p2-fert_rate_rank": [
-   248.81,
-   1146.86,
-   61.232000000000006,
-   29.08
-  ],
-  "p2-basic_sanit_rank": [
-   94.686,
-   1205.24,
-   61.232000000000006,
-   29.08
-  ],
-  "p2-out_pocket_exp_rank": [
-   252.756,
-   1205.24,
-   59.32,
-   29.08
-  ],
-  "p2-TextBox 78": [
-   423.7,
-   1205.24,
-   45.8,
-   29.08
-  ],
-  "p2-TextBox 79": [
-   423.7,
-   1223.75,
-   88.93,
-   17.77
-  ],
-  "p2-gov_exp_on_edu_%_gdp": [
-   424.37,
-   919.6,
-   83.6,
-   29.08
-  ],
   "p2-pr_ru_list": [
    712.0,
    1299.31,
@@ -2675,11 +2623,77 @@
    94.31,
    29.08
   ],
+  "p2-gov_exp_on_edu_%_gdp": [
+   424.37,
+   919.6,
+   83.6,
+   29.08
+  ],
   "p1-el_rank": [
    495.00600000000003,
    1312.09,
    61.232000000000006,
    29.08
+  ],
+  "p2-ind_internet_rank": [
+   771.9159999999999,
+   608.89,
+   72.18,
+   29.08
+  ],
+  "p2-broad_mob_conn": [
+   731.9,
+   722.75,
+   53.21600000000001,
+   29.08
+  ],
+  "p2-broad_mob_conn_rank": [
+   771.9159999999999,
+   722.75,
+   65.54,
+   29.08
+  ],
+  "p2-h_spend_sh_gdp_rank": [
+   99.134,
+   1160.2,
+   61.232000000000006,
+   29.08
+  ],
+  "p2-fert_rate": [
+   213.87,
+   1160.2,
+   43.440000000000005,
+   29.08
+  ],
+  "p2-fert_rate_rank": [
+   248.81,
+   1160.2,
+   61.232000000000006,
+   29.08
+  ],
+  "p2-basic_sanit_rank": [
+   94.686,
+   1218.59,
+   61.232000000000006,
+   29.08
+  ],
+  "p2-out_pocket_exp_rank": [
+   252.756,
+   1218.59,
+   59.32,
+   29.08
+  ],
+  "p2-TextBox 78": [
+   423.7,
+   1218.59,
+   45.8,
+   29.08
+  ],
+  "p2-TextBox 79": [
+   423.7,
+   1237.1,
+   88.93,
+   17.77
   ],
   "p2-TextBox 3992": [
    382.424,
@@ -2840,6 +2854,7 @@
   "p2-average_speed_fixed_internet_ispreview",
   "p2-average_speed_fixed_internet_ispreview_rankaverage_speed_fixed_internet_ispreview_rank",
   "p2-average_speed_fixed_internet_ispreview_source",
+  "p2-edu_explanation_south_sudan",
   "p2-exp_ru_chart_alt",
   "p2-exp_ru_chart_alt_liberia",
   "p2-exp_ru_chart_alt_senegal",
@@ -2910,6 +2925,7 @@
   "p2-rails_alt_south_sudan_title",
   "p2-rem_chart_alt_equatorial_guinea",
   "p2-rem_chart_alt_equatorial_guinea#2",
+  "p2-toc_back",
   "p2-total_visitors_mln_alt_djibouti",
   "p2-total_visitors_mln_alt_somalia",
   "p2-tour_dir_empl_alt_djibouti",

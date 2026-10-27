@@ -1124,21 +1124,43 @@
   ],
   "p2-isl_text": [
    [
-    "Seychelles has a well-developed inter-island sea network. All 3 main islands ",
     {
-     "t": "are included",
+     "t": "На Сейшелах развитое межостровное морское сообщение. Все 3 крупных острова ",
+     "sz": 7.2
+    },
+    {
+     "t": "включены",
      "u": true,
      "color": "#AD1B66",
-     "href": "https://www.seyferry.com/ferry-connections/cat-cocos"
+     "href": "https://www.seyferry.com/ferry-connections/cat-cocos",
+     "sz": 7.2
     },
-    " in the route network. Sea services ",
     {
-     "t": "are provided",
+     "t": " в маршрутную сеть. Морское сообщение ",
+     "sz": 7.2
+    },
+    {
+     "t": "обеспечивают",
      "u": true,
      "color": "#AD1B66",
-     "href": "https://catcocos.com/"
+     "href": "https://catcocos.com/",
+     "sz": 7.2
     },
-    " by two operators, Cat Cocos and Cat Rose. The first links all three islands, the second serves the Praslin – La Digue route.\n(journey times: Mahé – Praslin 1 h 15 min, 2–3 sailings daily; Praslin – La Digue 15 min, 6–9 sailings daily; Mahé – La Digue 1 h 45 min via Praslin, usually 2–3 departures a day, direct sailings 1 h 10 min)"
+    {
+     "t": " два оператора, Cat Cocos и Cat Rose. Первый соединяет все три острова, второй обслуживает маршрут Праслин - Ла-Диг.\n(время в пути: Маэ - Праслин – 1 ч 15 мин, 2–3 рейса ежедневно, Праслин - Ла-Диг – 15 мин, 6–9 рейсов ежедневно, Маэ - Ла-Диг – 1 ч 45 мин через Праслин, обычно 2–3 отправления в день, прямые рейсы  – 1 ч 10 мин)\nНа ряде внешних островов оборудованы взлетно-посадочные полосы для малой авиации (на 2019 г. полосы ",
+     "sz": 7.2
+    },
+    {
+     "t": "были",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://statehouse.gov.sc/news/4440/president-faure-visits-providence-island",
+     "sz": 7.2
+    },
+    {
+     "t": " на 11 внешних островах).",
+     "sz": 7.2
+    }
    ],
    [
     ""
@@ -1158,7 +1180,7 @@
   "p1-gdp_note": [
    [
     {
-     "t": "Average annual growth in 2021–2025 was 4.0%.",
+     "t": "Среднегодовой темп роста в 2021 -2025 гг. составил 4,9%.",
      "sz": 10.67
     }
    ],
@@ -2057,7 +2079,14 @@
      "values": [
       0.01587
      ],
-     "color": "#4190CB"
+     "color": "#4190CB",
+     "labels": {
+      "points": {
+       "0": {
+        "delete": true
+       }
+      }
+     }
     },
     {
      "name": "Solar power",

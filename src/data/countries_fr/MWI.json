@@ -598,7 +598,7 @@
    ],
    [
     {
-     "t": "En fonction depuis le 04.10.2025 (6 ans)",
+     "t": "На посту с 04.10.2025 г. (1 год)",
      "sz": 10.67
     }
    ],
@@ -1090,7 +1090,7 @@
   "p1-gdp_note": [
    [
     {
-     "t": "Croissance annuelle moyenne de 2,1 % sur 2021–2025.",
+     "t": "Среднегодовой темп роста в 2021 -2025 гг. составил 2,3%.",
      "sz": 10.67
     }
    ],
@@ -1925,14 +1925,28 @@
      "values": [
       0.02732
      ],
-     "color": "#214D6E"
+     "color": "#214D6E",
+     "labels": {
+      "points": {
+       "0": {
+        "delete": true
+       }
+      }
+     }
     },
     {
      "name": "Énergie solaire",
      "values": [
       0.00546
      ],
-     "color": "#6BA9D6"
+     "color": "#6BA9D6",
+     "labels": {
+      "points": {
+       "0": {
+        "delete": true
+       }
+      }
+     }
     },
     {
      "name": "Hydroélectricité",

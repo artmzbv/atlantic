@@ -107,7 +107,8 @@ const ExportButton = ({ view = 'sheet' }) => {
     if (result.failed.length) setError(ui(lang, 'allFailed', { count: result.failed.length }));
   });
 
-  const allOne = () => {
+  // withSheet3 — дашборд вместе с листом 3 (карточки проектов)
+  const allOne = (withSheet3 = false) => {
     stopped.current = false;
     return run('allOne', async () => {
       const result = await exportAllOne({
@@ -116,9 +117,10 @@ const ExportButton = ({ view = 'sheet' }) => {
         countries,
         onProgress: (done, total) => setJob({ kind: 'allOne', done, total }),
         isStopped: () => stopped.current,
+        withSheet3,
       });
       if (!result) return;
-      saveBlob(result.blob, allOneFileName(view, sheetLang));
+      saveBlob(result.blob, allOneFileName(view, sheetLang, withSheet3));
       if (result.failed.length) setError(ui(lang, 'allOneFailed', { names: result.failed.join(', ') }));
     });
   };
@@ -160,8 +162,15 @@ const ExportButton = ({ view = 'sheet' }) => {
       key: 'allOne',
       title: ui(lang, 'menuAllOne'),
       hint: `${sheetLang === 'en' ? 'ENG' : sheetLang.toUpperCase()} · ${format} · ${ui(lang, 'menuAllOneHint')}`,
-      onClick: allOne,
+      onClick: () => allOne(),
     },
+    // лист 3 есть только у дашборда
+    ...(view === 'slide' ? [] : [{
+      key: 'allOne3',
+      title: ui(lang, 'menuAllOne3'),
+      hint: `${sheetLang === 'en' ? 'ENG' : sheetLang.toUpperCase()} · ${format} · ${ui(lang, 'menuAllOneHint')}`,
+      onClick: () => allOne(true),
+    }]),
     { key: 'all', title: ui(lang, 'menuAll'), hint: ui(lang, 'menuAllHint'), onClick: everything },
   ];
 

@@ -1231,7 +1231,7 @@
   "p1-gdp_note": [
    [
     {
-     "t": "Croissance annuelle moyenne de 1,5 % sur 2021–2025.",
+     "t": "Среднегодовой темп роста в 2021 -2025 гг. составил 1,9%.",
      "sz": 10.32
     }
    ],
@@ -2071,7 +2071,14 @@
      "values": [
       0.00784
      ],
-     "color": "#0F2738"
+     "color": "#0F2738",
+     "labels": {
+      "points": {
+       "0": {
+        "delete": true
+       }
+      }
+     }
     },
     {
      "name": "Éolien",
@@ -2120,7 +2127,14 @@
      "values": [
       0.03151
      ],
-     "color": "#C0DAEE"
+     "color": "#C0DAEE",
+     "labels": {
+      "points": {
+       "0": {
+        "delete": true
+       }
+      }
+     }
     }
    ]
   },

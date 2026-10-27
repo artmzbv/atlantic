@@ -1159,7 +1159,7 @@
   "p1-gdp_note": [
    [
     {
-     "t": "Croissance annuelle moyenne de 5,2 % sur 2021–2025.",
+     "t": "Среднегодовой темп роста в 2021 -2025 гг. составил 5,8%.",
      "sz": 10.67
     }
    ],
@@ -1909,6 +1909,7 @@
   },
   "p2-imp_ru_chart": {
    "categories": [
+    "Autres",
     "Métaux",
     "Produits végétaux",
     "Machines et équip.",
@@ -1921,6 +1922,7 @@
    "series": [
     {
      "values": [
+      1.73,
       0.05,
       0.68,
       2.54,
@@ -1940,9 +1942,12 @@
         "numFmt": "#,##0.0"
        },
        "3": {
-        "numFmt": "#,##0"
+        "numFmt": "#,##0.0"
        },
        "4": {
+        "numFmt": "#,##0"
+       },
+       "5": {
         "numFmt": "#,##0"
        }
       }
@@ -1967,7 +1972,14 @@
      "values": [
       0.0117
      ],
-     "color": "#214D6E"
+     "color": "#214D6E",
+     "labels": {
+      "points": {
+       "0": {
+        "delete": true
+       }
+      }
+     }
     },
     {
      "name": "Énergie solaire",
@@ -2287,13 +2299,13 @@
     "Tabac"
    ],
    "valNumFmt": "#,##0",
-   "valUnit": 10,
+   "valUnit": 500,
    "labelNumFmt": "#,##0",
    "series": [
     {
      "values": [
-      30.0,
-      0.0
+      26.85,
+      1283.15
      ],
      "name": "2024",
      "labels": {
@@ -2302,7 +2314,7 @@
         "numFmt": "#,##0"
        },
        "1": {
-        "delete": true
+        "numFmt": "#,##0"
        }
       }
      }

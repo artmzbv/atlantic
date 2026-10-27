@@ -699,7 +699,7 @@
      "t": "En avril 2026, la Banque mondiale a accordé au pays 200 M USD pour les transports. Les fonds serviront à réhabiliter 371 km de voie ferrée entre la capitale et la côte est et à désensabler 200 km du canal navigable des Pangalanes",
      "u": false,
      "color": "#000000",
-     "sz": 7.8
+     "sz": 8.03
     }
    ],
    [
@@ -707,7 +707,7 @@
      "t": "La première grande autoroute du pays, 260 km entre Antananarivo et le port de Toamasina, est construite par l'égyptien Samcrete avec des fonds publics et de banques arabes de développement. En août 2025, 8 km étaient achevés ; la fin des travaux est annoncée pour décembre 2027.",
      "u": false,
      "color": "#000000",
-     "sz": 7.8
+     "sz": 8.03
     }
    ],
    [
@@ -715,7 +715,7 @@
      "t": "En mai 2026, la Banque mondiale a accordé 250 M USD de plus pour l'électricité. Le programme restructurera la compagnie publique JIRAMA, électrifiera environ 1 million de personnes et convertira 30 centrales isolées à l'hybride solaire-diesel",
      "u": false,
      "color": "#000000",
-     "sz": 7.8
+     "sz": 8.03
     }
    ],
    [
@@ -723,15 +723,15 @@
      "t": "Sur l'Ivondro, le français EDF et le malgache Axian construisent la centrale hydroélectrique de Volobe (127 MW), mise en service prévue en 2031. Sur l'Onive, le gouvernement et un consortium français construisent la centrale de Sahofika (192 MW)",
      "u": false,
      "color": "#000000",
-     "sz": 7.8
+     "sz": 8.03
     }
    ],
    [
     {
-     "t": "Le japonais Sumitomo a cédé 54,17 % du complexe nickel-cobalt d'Ambatovy à un consortium britannique et sud-africain pour 418 M USD. L'américain Energy Fuels prépare près de Toliara la mine à ciel ouvert de Vara Mada : ilménite et terres rares",
+     "t": "Японская Sumitomo отдала свою долю (54,17%) в убыточном никель-кобальтовом комбинате Ambatovy консорциуму AMRI и доплатила ему около 418 млн долл.",
      "u": false,
      "color": "#000000",
-     "sz": 7.8
+     "sz": 8.03
     }
    ]
   ],
@@ -2050,7 +2050,14 @@
      "values": [
       0.01235
      ],
-     "color": "#4190CB"
+     "color": "#4190CB",
+     "labels": {
+      "points": {
+       "0": {
+        "delete": true
+       }
+      }
+     }
     },
     {
      "name": "Énergie solaire",

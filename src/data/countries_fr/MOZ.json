@@ -1205,7 +1205,7 @@
   "p1-gdp_note": [
    [
     {
-     "t": "Croissance annuelle moyenne de 2,1 % sur 2021–2025.",
+     "t": "Croissance annuelle moyenne de 2,8 % sur 2021–2025.",
      "sz": 10.67
     }
    ],
@@ -2013,14 +2013,28 @@
      "values": [
       0.00758
      ],
-     "color": "#112C3F"
+     "color": "#112C3F",
+     "labels": {
+      "points": {
+       "0": {
+        "delete": true
+       }
+      }
+     }
     },
     {
      "name": "Bioénergie",
      "values": [
       0.00657
      ],
-     "color": "#4190CB"
+     "color": "#4190CB",
+     "labels": {
+      "points": {
+       "0": {
+        "delete": true
+       }
+      }
+     }
     },
     {
      "name": "Énergie solaire",

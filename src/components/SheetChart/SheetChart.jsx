@@ -16,8 +16,8 @@ import {
 } from 'recharts';
 import {
   GLYPH_WIDTH,
-  PIE_LABEL_MARGIN,
   LEGEND_MARKER,
+  layoutPieLabels,
   toRows,
   toSlices,
   seriesKey,
@@ -345,7 +345,7 @@ const NO_MARGIN = {
 };
 
 const SheetChart = ({
-  chart, width, height, inset: frameInset = 0,
+  chart, width, height, inset: frameInset = 0, avoid = [],
 }) => {
   // у treemap на слайде поле своё, как у PowerPoint (slideChart → cellLabels)
   const inset = chart?.cellLabels?.inset ?? frameInset;
@@ -960,11 +960,10 @@ const SheetChart = ({
     // а не на окружность. Так же поступают обе выгрузки.
     const manualOffset = (index) => (chart.keepLabelOffsets
       ? labels?.points?.[index] : null);
-    const renderLabel = ({ cx, cy, midAngle, outerRadius, index }) => {
-      const slice = slices[index];
+    const sliceLines = slices.map((slice, index) => {
       const share = total ? slice.value / total : 0;
       if (share <= PIE_LABEL_MIN_SHARE + 1e-9) return null;
-      const lines = labelText({
+      return labelText({
         labels: {
           ...labels,
           numFmt: labels?.numFmt || chart.series[0]?.format || chart.axis?.valFormat,
@@ -973,13 +972,26 @@ const SheetChart = ({
         value: slice.value,
         percent: share,
         index,
-      });
+      }) || null;
+    });
+    // общая раскладка подписей кольца (sheetChart.js, layoutPieLabels): та же
+    // и в выгрузке; авторские ручные сдвиги (keepLabelOffsets) — как были
+    const positions = hasLabels(labels) ? layoutPieLabels({
+      values: slices.map((slice) => slice.value),
+      lines: sliceLines.map((list, index) => (manualOffset(index) ? null : list)),
+      font: labels?.font || {},
+      width,
+      height,
+      cx: pieBox ? pieBox.cx : width / 2,
+      cy: pieBox ? pieBox.cy : height / 2,
+      outer,
+      avoid: [...placedLabels, ...avoid],
+    }) : [];
+    const renderLabel = ({ cx, cy, midAngle, outerRadius, index }) => {
+      const lines = sliceLines[index];
       if (!lines) return null;
 
       const radian = -midAngle * (Math.PI / 180);
-      const radius = outerRadius + PIE_LABEL_MARGIN;
-      let x = cx + Math.cos(radian) * radius;
-      let y = cy + Math.sin(radian) * radius;
 
       // ручной сдвиг автора: отсчитывается от середины кольца, как в PowerPoint
       const manual = manualOffset(index);
@@ -997,49 +1009,9 @@ const SheetChart = ({
         );
       }
 
-      const fontSize = labels?.font?.sz || DEFAULT_LABEL_SIZE;
-      // жирный Arial шире обычного примерно на пятую часть
-      const glyph = labels?.font?.b ? 0.64 : GLYPH_WIDTH;
-      const textWidth = glyph * fontSize * Math.max(...lines.map(line => line.length)) + 2;
-      const textHeight = fontSize * 1.15 * lines.length;
-      const box = () => ({
-        left: x - textWidth / 2,
-        right: x + textWidth / 2,
-        top: y - textHeight / 2,
-        bottom: y + textHeight / 2,
-      });
-      const overlaps = (a, b) => a.left < b.right && b.left < a.right
-        && a.top < b.bottom && b.top < a.bottom;
-
-      // Центр надписи стоит на биссектрисе сектора. При тесноте меняем
-      // только угол в пределах своей дуги: радиус у всех подписей один.
-      const fits = () => {
-        const bounds = box();
-        return bounds.left >= 0 && bounds.right <= width
-          && bounds.top >= 0 && bounds.bottom <= height
-          && !placedLabels.some(prev => overlaps(prev, bounds));
-      };
-      const maxShift = Math.min(30, share * 180 * 0.8);
-      let found = fits();
-      for (let degrees = 1; !found && degrees <= maxShift; degrees += 1) {
-        for (const direction of [1, -1]) {
-          const angle = radian + direction * degrees * Math.PI / 180;
-          x = cx + Math.cos(angle) * radius;
-          y = cy + Math.sin(angle) * radius;
-          if (fits()) { found = true; break; }
-        }
-      }
-      if (!found) {
-        // У кольца почти у верхнего края (например, Камерун, туризм)
-        // вся дуга подписи может лежать за контейнером. В таком случае
-        // сохранение радиуса уступает видимости: вмещаем всю надпись,
-        // а не только её центр. Обычные подписи остаются на окружности.
-        x = Math.min(width - textWidth / 2 - 1,
-          Math.max(textWidth / 2 + 1, cx + Math.cos(radian) * radius));
-        y = Math.min(height - textHeight / 2 - 1,
-          Math.max(textHeight / 2 + 1, cy + Math.sin(radian) * radius));
-      }
-      placedLabels.push(box());
+      const position = positions[index];
+      if (!position) return null;
+      const { x, y } = position;
 
       return (
         <LabelLines

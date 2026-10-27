@@ -180,6 +180,12 @@ const UI = {
   // одной презентацией, раздел на страну (exportAll.js, exportAllOne)
   menuAllOne: { ru: 'Все страны – один PPTX', en: 'All countries – one PPTX', fr: 'Tous les pays – un PPTX' },
   menuAllOneHint: { ru: 'раздел на страну', en: 'a section per country', fr: 'une section par pays' },
+  menuAllOne3: {
+    ru: 'Все страны – один PPTX с листом 3',
+    en: 'All countries – one PPTX with sheet 3',
+    fr: 'Tous les pays – un PPTX avec la feuille 3',
+  },
+  allOneSheet3Suffix: { ru: 'с_листом_3', en: 'with_sheet_3', fr: 'avec_feuille_3' },
   allOneBusy: { ru: 'Страны: {done} из {total}', en: 'Countries: {done} of {total}', fr: 'Pays : {done} sur {total}' },
   allOneEmpty: { ru: 'Ни одна страна не собралась', en: 'No country could be built', fr: 'Aucun pays n’a pu être généré' },
   tocTitle: { ru: 'Содержание', en: 'Contents', fr: 'Sommaire' },

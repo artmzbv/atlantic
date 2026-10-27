@@ -425,6 +425,125 @@ export const pieLabelOffsets = (values, box, plot, hole) => {
   });
 };
 
+// Раскладка подписей кольца (решение автора, 2026-10-24): подпись — за краем
+// кольца у своего сектора и не ложится ни на кольцо, ни на соседние
+// подписи, ни на легенду и тексты листа рядом с диаграммой (avoid —
+// примечание под кольцом, плитки справа). Место ищется отдалением от кольца
+// и сдвигом по своей дуге, крупные доли раскладываются первыми; места нет —
+// подпись остаётся на биссектрисе у кольца, как раньше. Одна раскладка для
+// веба (SheetChart.jsx) и выгрузки (exportPptx.js, setPieLabelOffsets).
+// values — значения секторов, lines — строки подписи сектора (null — без
+// подписи), cx/cy/outer — центр и внешний радиус кольца в px рамки,
+// avoid — занятые места {left, right, top, bottom} в px рамки. Результат —
+// центры подписей {x, y} (null у сектора без подписи).
+export const PIE_LABEL_RING_GAP = 3;  // px от кольца до края подписи
+const PIE_LABEL_FRAME_PAD = 1;
+const PIE_LABEL_MAX_GAP = 24;         // насколько ещё можно отойти от кольца
+
+export const layoutPieLabels = ({
+  values, lines, font = {}, width, height, cx, cy, outer, avoid = [],
+}) => {
+  const total = values.reduce((sum, value) => sum + (Number(value) || 0), 0);
+  if (!total) return values.map(() => null);
+  const size = font.sz || 9.33;
+  const bold = Boolean(font.b);
+  const sizes = lines.map((list) => (list ? {
+    w: Math.max(...list.map((line) => textWidth(line, size) * (bold ? 1.08 : 1))) + 2,
+    h: size * 1.15 * list.length,
+  } : null));
+  let passed = 0;
+  const angles = values.map((value) => {
+    const share = (Number(value) || 0) / total;
+    const middle = (passed + share / 2) * 2 * Math.PI; // от 12 часов по часовой
+    passed += share;
+    return { middle, share };
+  });
+  const rect = (x, y, { w, h }) => ({
+    left: x - w / 2, right: x + w / 2, top: y - h / 2, bottom: y + h / 2,
+  });
+  // ближняя к центру точка рамки подписи должна лежать за кольцом
+  const clearOfRing = (box) => {
+    const nx = Math.min(Math.max(cx, box.left), box.right);
+    const ny = Math.min(Math.max(cy, box.top), box.bottom);
+    return Math.hypot(nx - cx, ny - cy) >= outer + PIE_LABEL_RING_GAP;
+  };
+  const at = (angle, radius) => ({
+    x: cx + Math.sin(angle) * radius, y: cy - Math.cos(angle) * radius,
+  });
+  // радиус, на котором подпись впервые не задевает кольцо
+  const nearest = (angle, box) => {
+    for (let radius = outer; radius < outer + 200; radius += 0.5) {
+      const { x, y } = at(angle, radius);
+      if (clearOfRing(rect(x, y, box))) return radius;
+    }
+    return outer + 200;
+  };
+  const overlaps = (a, b) => a.left < b.right && b.left < a.right
+    && a.top < b.bottom && b.top < a.bottom;
+  const placed = [];
+  const free = (box) => box.left >= PIE_LABEL_FRAME_PAD && box.right <= width - PIE_LABEL_FRAME_PAD
+    && box.top >= PIE_LABEL_FRAME_PAD && box.bottom <= height - PIE_LABEL_FRAME_PAD
+    && !avoid.some((other) => overlaps(other, box))
+    && !placed.some((other) => overlaps(other, box));
+
+  const result = values.map(() => null);
+  const order = values.map((_, index) => index)
+    .filter((index) => sizes[index])
+    .sort((a, b) => angles[b].share - angles[a].share);
+  order.forEach((index) => {
+    const box = sizes[index];
+    const { middle, share } = angles[index];
+    // сдвиг – по всей своей дуге, почти до края сектора: у «Прочих» (49%
+    // у Ганы) середина слева у края рамки, а свободно в левом верхнем углу
+    const maxShift = share * 180 * 0.85 * (Math.PI / 180);
+    let found = null;
+    for (let gap = 0; !found && gap <= PIE_LABEL_MAX_GAP; gap += 2) {
+      for (let step = 0; !found && step * (Math.PI / 180) <= maxShift; step += 1) {
+        for (const direction of step ? [1, -1] : [1]) {
+          const angle = middle + direction * step * (Math.PI / 180);
+          const { x, y } = at(angle, nearest(angle, box) + gap);
+          if (free(rect(x, y, box))) {
+            found = { x, y };
+            break;
+          }
+        }
+      }
+    }
+    // места нет — на биссектрисе у кольца, как раньше, но целиком в рамке:
+    // у «Прочих» слева (Гана, Алжир) кольцо почти касается края, и веб
+    // обрезал подпись до «%», а PowerPoint сам вталкивает её внутрь
+    if (!found) {
+      const { x, y } = at(middle, nearest(middle, box));
+      found = {
+        x: Math.min(width - box.w / 2 - PIE_LABEL_FRAME_PAD, Math.max(box.w / 2 + PIE_LABEL_FRAME_PAD, x)),
+        y: Math.min(height - box.h / 2 - PIE_LABEL_FRAME_PAD, Math.max(box.h / 2 + PIE_LABEL_FRAME_PAD, y)),
+      };
+    }
+    placed.push(rect(found.x, found.y, box));
+    result[index] = found;
+  });
+  return result;
+};
+
+// Тексты листа, на которые не должны ложиться подписи кольца: непустые
+// текстовые фигуры, пересекающие рамку диаграммы (примечание под кольцом,
+// плитки КПЭ справа). others — [{box, text}] в px листа; результат — в px
+// рамки диаграммы.
+export const pieAvoidRects = (chartBox, others) => {
+  if (!chartBox) return [];
+  const [left, top, width, height] = chartBox;
+  return others
+    .filter(({ box, text }) => box && String(text || '').trim()
+      && box[0] < left + width && box[0] + box[2] > left
+      && box[1] < top + height && box[1] + box[3] > top)
+    .map(({ box }) => ({
+      left: box[0] - left,
+      right: box[0] + box[2] - left,
+      top: box[1] - top,
+      bottom: box[1] + box[3] - top,
+    }));
+};
+
 // Ширина текста настоящим шрифтом (canvas). Без canvas (тесты) — null,
 // и считается по средней ширине знака.
 let measureContext;

@@ -223,6 +223,7 @@ const SheetElement = ({ element }) => {
               width={w}
               height={h - overlayTop}
               inset={TREEMAP_INSETS[element.id] || 0}
+              avoid={element.pieAvoid}
             />
           </div>
 

@@ -1187,7 +1187,7 @@
   "p1-gdp_note": [
    [
     {
-     "t": "Croissance annuelle moyenne de 4,6 % sur 2021–2025.",
+     "t": "Croissance annuelle moyenne de 4,8 % sur 2021–2025.",
      "sz": 10.67
     }
    ],
@@ -2019,7 +2019,14 @@
      "values": [
       0.02349
      ],
-     "color": "#112C3F"
+     "color": "#112C3F",
+     "labels": {
+      "points": {
+       "0": {
+        "delete": true
+       }
+      }
+     }
     },
     {
      "name": "Bioénergie",
@@ -2040,7 +2047,14 @@
      "values": [
       0.007
      ],
-     "color": "#80B5DC"
+     "color": "#80B5DC",
+     "labels": {
+      "points": {
+       "0": {
+        "delete": true
+       }
+      }
+     }
     },
     {
      "name": "Hydroélectricité",

@@ -182,8 +182,8 @@
   "p2-airports_title": [
    [
     "Le pays compte ",
-    "7 ",
-    "grands aéroports commerciaux, dont 3 internationaux : "
+    "8 ",
+    "grands aéroports commerciaux, dont 4 internationaux : "
    ]
   ],
   "p2-airports_caption": [
@@ -193,15 +193,15 @@
   ],
   "p2-airport_1_card": [
    [
-    "Hargeisa"
+    "г. Могадишо"
    ],
    [
     "Statut : international*"
    ],
    [
-    "Capacité en sièges** ",
-    "– 164 ",
-    "milliers de sièges"
+    "Провозная емкость** ",
+    "- 254 ",
+    "тыс. чел."
    ],
    [
     ""
@@ -209,15 +209,15 @@
   ],
   "p2-airport_2_card": [
    [
-    "Garowe"
+    "Hargeisa"
    ],
    [
     "Statut : international"
    ],
    [
-    "Capacité en sièges ",
-    "– 12 ",
-    "milliers de sièges"
+    "Провозная емкость ",
+    "- 164 ",
+    "тыс. чел."
    ],
    [
     ""
@@ -225,10 +225,10 @@
   ],
   "p2-airport_3_card": [
    [
-    "Berbera"
+    "Garowe"
    ],
    [
-    "Statut : national"
+    "Statut : international"
    ],
    [
     "Capacité en sièges ",
@@ -934,11 +934,6 @@
   "p1-res_comment": [
    [
     "https://www.imf.org/-/media/files/publications/cr/2025/english/1somea2025002-source-pdf.pdf"
-   ]
-  ],
-  "p1-res_star": [
-   [
-    "*"
    ]
   ],
   "p2-tr_ru_source": [
@@ -2146,7 +2141,14 @@
      "values": [
       0.02326
      ],
-     "color": "#4190CB"
+     "color": "#4190CB",
+     "labels": {
+      "points": {
+       "0": {
+        "delete": true
+       }
+      }
+     }
     },
     {
      "name": "Énergie solaire",

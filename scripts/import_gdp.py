@@ -201,6 +201,10 @@ def build_trade_subtitles(record):
                 continue
             # в данных попадается неразрывный ноль-ширины (Живые животные)
             name = str(name).replace('​', '').strip()
+            # «Прочее» – не товарная группа: у Либерии (2026-10-26) суда под
+            # её флагом раздули его до половины импорта
+            if name.lower() in ('прочее', 'прочие'):
+                continue
             try:
                 value = float(record.get(f'{side}_c{number}_total'))
             except (TypeError, ValueError):
@@ -883,6 +887,16 @@ TOURISM_NOTE_ID = 'p2-tourism_note'
 TOURISM_NOTE_ALTERNATIVES = {
     'GAB': 'p2-tourism_note_gabon',
     'BDI': 'p2-tourism_note_burundi',
+}
+
+
+# Сноска «Образования» к валовому охвату (p2-edu_explanation): у Южного
+# Судана своя – значение ЮНЕСКО за 2024 г. несопоставимо с прошлыми годами
+# (решение автора, 2026-10-26). Устроено как альтернативы примечания
+# туризма: своя сноска встаёт вместо общей, у остальных стран снимается.
+EDU_NOTE_ID = 'p2-edu_explanation'
+EDU_NOTE_ALTERNATIVES = {
+    'SSD': 'p2-edu_explanation_south_sudan',
 }
 
 
@@ -2260,6 +2274,11 @@ TILE_RANK_FOLLOWERS = {
     'p2-TextBox 3998': ('p2-TextBox 3999',),
 }
 TILE_VALUE_GAP = 8
+# все фигуры, чьи рамки подгоняет tile_value_boxes
+TILE_FITTED_IDS = (
+    *TILE_VALUE_ALONE, *TILE_VALUE_RANK, *TILE_VALUE_RANK.values(),
+    *(follower for followers in TILE_RANK_FOLLOWERS.values() for follower in followers),
+)
 
 # насколько альтернатива обязана не доходить до соседней фигуры
 BLOCK_ALT_GAP = 4
@@ -3765,6 +3784,9 @@ def build_generation_title(record):
     return {GENERATION_TITLE_ID: [one_line_runs(GENERATION_TITLE_ID, title)]}
 
 
+GENERATION_LABEL_MIN = 0.04   # доля, ниже которой подпись сегмента снимается
+
+
 def build_generation(record, country_name, colors):
     """Структура генерации электроэнергии: доли источников в сумме 100%.
 
@@ -3800,9 +3822,9 @@ def build_generation(record, country_name, colors):
             'values': values,
             'color': ramp[index] if index < len(ramp) else None,
         }
-        # подписи в шаблоне целыми процентами: доля мельче половины
-        # процента осталась бы «0%» на сегменте
-        deletes = percent_label_deletes(values, 0)
+        # подпись доли меньше 4% снимается (решение автора, 2026-10-24):
+        # на узком сегменте цифра налезала на соседей; сам сегмент остаётся
+        deletes = {'0': {'delete': True}} if values[0] < GENERATION_LABEL_MIN else {}
         if deletes:
             item['labels'] = {'points': deletes}
         series.append(item)
@@ -4535,6 +4557,30 @@ def build_tourism_total(record):
         )
         number, unit = f'{amount}'.replace('.', ','), 'млн чел.'
     return {TOURISM_TOTAL_ID: [['Всего'], [number], [unit]]}
+
+
+def build_edu_note(code):
+    """Сноска «Образования»: общая или своя сноска страны.
+
+    Возвращает (тексты, рамки, скрытые блоки). Своя сноска берёт авторский
+    текст из шаблона; запаркованная за краем листа встаёт на место общей (по
+    верхне-левому углу), нарисованная на листе остаётся, где её поставил
+    автор. Чужие сноски снимаются всегда."""
+    own = EDU_NOTE_ALTERNATIVES.get(code)
+    own_box = element_box(own) if own else None
+    note_box = element_box(EDU_NOTE_ID)
+    if own_box is None or note_box is None:
+        # своей сноски нет в шаблоне — у страны общая
+        own = None
+    hidden = [ident for ident in EDU_NOTE_ALTERNATIVES.values() if ident != own]
+    if own is None:
+        return {}, {}, hidden
+    with open(LAYOUT, encoding='utf-8') as f:
+        width = json.load(f)['w']
+    box = own_box
+    if own_box[0] >= width or own_box[0] + own_box[2] <= 0:
+        box = [note_box[0], note_box[1], own_box[2], own_box[3]]
+    return {own: template_text(own)}, {own: box}, hidden + [EDU_NOTE_ID]
 
 
 def build_tourism_note(code, has_tourism):
@@ -6231,7 +6277,9 @@ def build_politics(record):
         if not is_missing(years):
             try:
                 count = int(float(years))
-                tenure += f' ({count} {_years_word(count)})'
+                # меньше полного года – «(менее года)», а не «(0 лет)»
+                # (решение автора, 2026-10-26)
+                tenure += f' ({count} {_years_word(count)})' if count > 0 else ' (менее года)'
             except (TypeError, ValueError):
                 pass
 
@@ -7969,6 +8017,12 @@ def main():
         country_energy_box = element_box(ENERGY_TEXT_ID) or energy_box
         country_invest_box = element_box(INVEST_PROJECTS_ID) \
             or invest_projects_box
+        # и рамки листа 2 – с её слайда, если он свой (Эритрея): список
+        # «Проектов России» там выше и выходил за панель, комментарии
+        # к еде и воде – уже
+        country_ru_projects_box = element_box(RU_PROJECTS_ID) or ru_projects_box
+        country_food_comment_box = element_box(FOOD_COMMENT_ID) or food_comment_box
+        country_water_comment_box = element_box(WATER_COMMENT_ID) or water_comment_box
 
         gdp_chart = build_gdp_chart(record, country['name'], country['code']) if record else None
         # Иерархия одинакова у всех стран, даже если источнику пока нечего
@@ -7998,6 +8052,12 @@ def main():
         if country['code'] in BLOCKS_SHIFT or country['code'] in SHEET2_VARIANTS                 or country['code'] in BLOCKS_OFF:
             content['boxes'] = {}
             content['hidden'] = []
+        # рамки значений и мест плиток подгоняет tile_value_boxes в конце
+        # импорта; оставшиеся от прошлого прогона держали бы плитку на
+        # старом месте после сдвига блока в шаблоне (у «Здравоохранения»
+        # 2026-10-26 цифры легли на подписи)
+        for ident in TILE_FITTED_IDS:
+            content.setdefault('boxes', {}).pop(ident, None)
 
         charts = content.setdefault('charts', {})
         text = content.setdefault('text', {})
@@ -8073,15 +8133,15 @@ def main():
         content['boxes'].update(project_boxes)
         # лист 2: список «Проекты России в …» из pr_ru_N со ссылками
         text.update(build_ru_projects(
-            record or {}, country['code'], ru_projects_box
+            record or {}, country['code'], country_ru_projects_box
         ))
         # рамка – до низа панели блока: по ней же ужимается перевод
-        content.setdefault('boxes', {})[RU_PROJECTS_ID] = ru_projects_frame(ru_projects_box)
+        content.setdefault('boxes', {})[RU_PROJECTS_ID] = ru_projects_frame(country_ru_projects_box)
         # лист 1: «Ключевые инвестпроекты» в блоке «Ресурсы» из inv_pr_N
         text.update(build_invest_projects(record or {}, country_invest_box))
         # лист 2: комментарии под графиками еды и воды
         text.update(build_food_comments(
-            record or {}, food_comment_box, water_comment_box
+            record or {}, country_food_comment_box, country_water_comment_box
         ))
         # следы старых имён комментариев (до переименования фигур автором)
         text.pop('p2-TextBox 111', None)
@@ -8206,6 +8266,16 @@ def main():
         content['boxes'].update(note_boxes)
         # список скрытых блоков уже собран выше с нуля — дополняется
         content['hidden'] = sorted(set(content['hidden']) | set(note_hidden))
+
+        # сноска «Образования»: своя у Южного Судана, следы прошлых
+        # прогонов вычищаются так же
+        for ident in EDU_NOTE_ALTERNATIVES.values():
+            text.pop(ident, None)
+            content['boxes'].pop(ident, None)
+        edu_text, edu_boxes, edu_hidden = build_edu_note(country['code'])
+        text.update(edu_text)
+        content['boxes'].update(edu_boxes)
+        content['hidden'] = sorted(set(content['hidden']) | set(edu_hidden))
 
         клоны = {}
         # Блоки целиком: родной или свой блок страны (у Либерии — текст вместо

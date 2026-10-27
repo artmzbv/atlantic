@@ -1141,7 +1141,7 @@
   "p1-gdp_note": [
    [
     {
-     "t": "Croissance annuelle moyenne de 2,8 % sur 2021–2025.",
+     "t": "Среднегодовой темп роста в 2021 -2025 гг. составил 3,2%.",
      "sz": 10.67
     }
    ],
@@ -1998,7 +1998,14 @@
      "values": [
       0.03279
      ],
-     "color": "#0C1D2A"
+     "color": "#0C1D2A",
+     "labels": {
+      "points": {
+       "0": {
+        "delete": true
+       }
+      }
+     }
     },
     {
      "name": "Bioénergie",

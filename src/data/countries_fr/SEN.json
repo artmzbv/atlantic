@@ -1149,7 +1149,7 @@
   "p1-gdp_note": [
    [
     {
-     "t": "Croissance annuelle moyenne de 5,5 % sur 2021–2025.",
+     "t": "Croissance annuelle moyenne de 5,6 % sur 2021–2025.",
      "sz": 10.67
     }
    ],
@@ -2009,7 +2009,14 @@
      "values": [
       0.01311
      ],
-     "color": "#0F2738"
+     "color": "#0F2738",
+     "labels": {
+      "points": {
+       "0": {
+        "delete": true
+       }
+      }
+     }
     },
     {
      "name": "Produits pétroliers et autres combustibles fossiles",
@@ -2030,7 +2037,14 @@
      "values": [
       0.01442
      ],
-     "color": "#6BA9D6"
+     "color": "#6BA9D6",
+     "labels": {
+      "points": {
+       "0": {
+        "delete": true
+       }
+      }
+     }
     },
     {
      "name": "Énergie solaire",

@@ -696,57 +696,54 @@
   ],
   "p1-import_total": [
    [
-    "691"
+    "536"
    ],
    [
-    "289"
+    "510"
    ],
    [
-    "268"
+    "470"
    ],
    [
-    "242"
+    "155"
    ],
    [
-    "235"
+    "123"
    ],
    [
-    "162"
+    "114"
    ],
    [
-    "110"
-   ],
-   [
-    "42"
+    "44"
    ],
    [
     "38"
    ],
    [
-    "86"
+    "27"
+   ],
+   [
+    "99"
    ]
   ],
   "p1-export_total": [
    [
-    "97"
+    "1028"
    ],
    [
-    "32"
+    "301"
    ],
    [
-    "7"
+    "221"
    ],
    [
-    "5"
+    "150"
    ],
    [
-    "3"
+    "133"
    ],
    [
-    "3"
-   ],
-   [
-    "2"
+    "8"
    ],
    [
     "2"
@@ -755,7 +752,10 @@
     "1"
    ],
    [
-    "2"
+    "1"
+   ],
+   [
+    "1"
    ]
   ],
   "p2-roads_km_1": [
@@ -808,11 +808,6 @@
    ]
   ],
   "p1-res_comment": [
-   [
-    ""
-   ]
-  ],
-  "p1-res_star": [
    [
     ""
    ]
@@ -1163,12 +1158,12 @@
   ],
   "p1-import_info": [
    [
-    "Imports, 2023"
+    "Импорт, 2024 г."
    ]
   ],
   "p1-export_title": [
    [
-    "Exports, 2023"
+    "Экспорт, 2024 г."
    ]
   ],
   "p1-import_subtitle": [
@@ -1182,7 +1177,7 @@
   "p1-TextBox 3613": [
    [
     {
-     "t": "Main export group – rubber and rubber goods",
+     "t": "Main export group – precious metals",
      "sz": 13.33
     }
    ]
@@ -1372,7 +1367,7 @@
    [
     {
      "t": "Liberia's exports rely on gold, iron ore and rubber, and recent growth has been supported by the recovery in mining and services. Yet the country imports most of its fuel, food and equipment, and foreign exchange reserves remain limited. Poor roads and power supply, little local processing of raw materials and costly credit hinder the formation of a broader production base.",
-     "sz": 13.5
+     "sz": 13.0
     }
    ]
   ],
@@ -1640,110 +1635,110 @@
   "p1-import_chart": {
    "categories": [
     "Other",
+    "Wood",
     "Minerals*",
     "Textiles",
     "Metals",
+    "Rubber",
     "Chemicals",
-    "Vehicles",
-    "Cereals",
-    "Vegetable products",
     "Machinery & equip.",
+    "Vegetable products",
     "Oil products, gas"
    ],
    "series": [
     {
-     "name": "Côte d'Ivoire",
+     "name": "Switzerland",
      "values": [
-      0.0008,
+      0.0,
+      0.0,
+      0.01,
       0.0,
       0.0,
       0.0,
-      0.0003,
-      0.0004,
       0.0,
-      0.0017,
-      0.0008,
-      0.948995
+      0.0,
+      0.01,
+      0.0
      ],
      "color": "#173A54"
     },
     {
-     "name": "China",
+     "name": "Côte d'Ivoire",
      "values": [
-      0.423942,
-      0.0003,
-      0.329867,
-      0.483,
-      0.218222,
-      0.29887,
       0.0,
-      0.0887,
-      0.4434,
-      0.0007
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.93
      ],
      "color": "#4190CB"
     },
     {
-     "name": "India",
+     "name": "China",
      "values": [
-      0.224222,
-      0.050005,
-      0.034397,
-      0.0575,
-      0.182218,
-      0.106689,
-      0.9102,
-      0.0497,
-      0.0718,
-      0.0041
+      0.39,
+      0.2,
+      0.0,
+      0.46,
+      0.47,
+      0.06,
+      0.18,
+      0.39,
+      0.05,
+      0.0
      ],
      "color": "#80B5DC"
     },
     {
-     "name": "US",
+     "name": "India",
      "values": [
-      0.051305,
-      0.0012,
-      0.279972,
-      0.0203,
-      0.061406,
-      0.077292,
-      0.0087,
-      0.028,
-      0.084,
-      0.0001
+      0.15,
+      0.2,
+      0.03,
+      0.04,
+      0.1,
+      0.01,
+      0.2,
+      0.13,
+      0.41,
+      0.01
      ],
      "color": "#C0DAEE"
     },
     {
-     "name": "Japan",
+     "name": "US",
      "values": [
-      0.001,
+      0.24,
+      0.05,
+      0.05,
+      0.27,
+      0.03,
       0.0,
-      0.0003,
-      0.0002,
-      0.0015,
-      0.232977,
-      0.0076,
-      0.0,
-      0.0056,
-      0.0
+      0.07,
+      0.07,
+      0.02,
+      0.01
      ],
      "color": "#C0DAEECC"
     },
     {
      "name": "Other",
      "values": [
-      0.29873,
-      0.948495,
-      0.355464,
-      0.439,
-      0.536354,
-      0.283772,
-      0.0735,
-      0.8319,
-      0.3944,
-      0.046105
+      0.22,
+      0.55,
+      0.91,
+      0.23,
+      0.4,
+      0.93,
+      0.55,
+      0.41,
+      0.51,
+      0.05
      ],
      "color": "#D9D9D9B8"
     }
@@ -1752,17 +1747,33 @@
   "p1-export_chart": {
    "categories": [
     "Other",
-    "Textiles",
-    "Wood",
-    "Metals",
-    "Chemicals",
-    "Fuel and energy",
-    "Vegetable products",
+    "Minerals*",
     "Machinery & equip.",
-    "Fats and oils",
-    "Rubber"
+    "Metals",
+    "Wood",
+    "Rubber",
+    "Oil products, gas",
+    "Vegetable products",
+    "Ores",
+    "Precious metals"
    ],
    "series": [
+    {
+     "name": "Switzerland",
+     "values": [
+      0.01,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.86
+     ],
+     "color": "#173A54"
+    },
     {
      "name": "Côte d'Ivoire",
      "values": [
@@ -1773,73 +1784,57 @@
       0.0,
       0.0,
       0.0,
-      0.109711,
-      0.055006,
-      0.0
-     ],
-     "color": "#173A54"
-    },
-    {
-     "name": "China",
-     "values": [
-      0.0313,
       0.0,
-      0.0044,
-      0.0,
-      0.0,
-      0.0,
-      0.0275,
-      0.0008,
       0.0,
       0.0
      ],
      "color": "#4190CB"
     },
     {
-     "name": "India",
+     "name": "China",
      "values": [
-      0.0031,
-      0.0007,
-      0.030397,
-      0.007899,
       0.0,
-      0.137,
+      0.99,
+      0.33,
+      0.07,
+      0.95,
+      0.07,
       0.0,
       0.0,
-      0.038004,
+      0.29,
       0.0
      ],
      "color": "#80B5DC"
     },
     {
-     "name": "US",
+     "name": "India",
      "values": [
-      0.0428,
-      0.074,
-      0.042496,
-      0.0001,
-      0.0028,
       0.0,
-      0.0229,
-      0.033703,
-      0.007101,
-      0.5841
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
      ],
      "color": "#C0DAEE"
     },
     {
      "name": "Other",
      "values": [
-      0.9228,
-      0.9253,
-      0.922708,
-      0.992001,
-      0.9972,
-      0.863,
-      0.9496,
-      0.855786,
-      0.89989,
-      0.4159
+      0.99,
+      0.01,
+      0.67,
+      0.93,
+      0.05,
+      0.93,
+      1.0,
+      1.0,
+      0.71,
+      0.14
      ],
      "color": "#D9D9D9B8"
     }
@@ -2020,7 +2015,14 @@
      "values": [
       0.01754
      ],
-     "color": "#4190CB"
+     "color": "#4190CB",
+     "labels": {
+      "points": {
+       "0": {
+        "delete": true
+       }
+      }
+     }
     },
     {
      "name": "Hydropower",

@@ -183,8 +183,8 @@
   "p2-airports_title": [
    [
     "В стране действует ",
-    "7 ",
-    "крупных коммерческих аэропортов, среди которых 3 международных: "
+    "8 ",
+    "крупных коммерческих аэропортов, среди которых 4 международных: "
    ]
   ],
   "p2-airports_caption": [
@@ -194,14 +194,14 @@
   ],
   "p2-airport_1_card": [
    [
-    "г. Харгейса"
+    "г. Могадишо"
    ],
    [
     "Статус: международный*"
    ],
    [
     "Провозная емкость** ",
-    "- 164 ",
+    "- 254 ",
     "тыс. чел."
    ],
    [
@@ -210,14 +210,14 @@
   ],
   "p2-airport_2_card": [
    [
-    "г. Гароуэ"
+    "г. Харгейса"
    ],
    [
     "Статус: международный"
    ],
    [
     "Провозная емкость ",
-    "- 12 ",
+    "- 164 ",
     "тыс. чел."
    ],
    [
@@ -226,10 +226,10 @@
   ],
   "p2-airport_3_card": [
    [
-    "г. Бербера"
+    "г. Гароуэ"
    ],
    [
-    "Статус: национальный"
+    "Статус: международный"
    ],
    [
     "Провозная емкость ",
@@ -887,11 +887,6 @@
   "p1-res_comment": [
    [
     "https://www.imf.org/-/media/files/publications/cr/2025/english/1somea2025002-source-pdf.pdf"
-   ]
-  ],
-  "p1-res_star": [
-   [
-    "*"
    ]
   ],
   "p2-tr_ru_source": [
@@ -2099,7 +2094,14 @@
      "values": [
       0.02326
      ],
-     "color": "#4190CB"
+     "color": "#4190CB",
+     "labels": {
+      "points": {
+       "0": {
+        "delete": true
+       }
+      }
+     }
     },
     {
      "name": "Солнечная энергетика",
@@ -2555,54 +2557,6 @@
    313.7,
    100.17
   ],
-  "p2-ind_internet_rank": [
-   771.9159999999999,
-   608.89,
-   72.18,
-   29.08
-  ],
-  "p2-broad_mob_conn": [
-   731.9,
-   722.75,
-   53.21600000000001,
-   29.08
-  ],
-  "p2-broad_mob_conn_rank": [
-   771.9159999999999,
-   722.75,
-   65.54,
-   29.08
-  ],
-  "p2-h_spend_sh_gdp_rank": [
-   99.134,
-   1146.86,
-   61.232000000000006,
-   29.08
-  ],
-  "p2-basic_sanit_rank": [
-   94.686,
-   1205.24,
-   61.232000000000006,
-   29.08
-  ],
-  "p2-out_pocket_exp_rank": [
-   252.756,
-   1205.24,
-   61.232000000000006,
-   29.08
-  ],
-  "p2-TextBox 78": [
-   423.7,
-   1205.24,
-   45.8,
-   29.08
-  ],
-  "p2-TextBox 79": [
-   423.7,
-   1223.75,
-   88.93,
-   17.77
-  ],
   "p2-pr_ru_list": [
    712.0,
    1299.31,
@@ -2724,15 +2678,15 @@
    38.78
   ],
   "p2-rails_alt_somalia_text": [
-   788.2799999999997,
+   788.21,
    100.74,
-   325.04,
-   156.72
+   286.7,
+   190.64
   ],
   "p2-rails_alt_somalia_title": [
    787.6599999999999,
    83.14,
-   140.55,
+   150.78,
    24.23
   ],
   "p1-poll_fuels_hh": [
@@ -2813,6 +2767,12 @@
    61.232000000000006,
    29.08
   ],
+  "p2-ind_internet_rank": [
+   771.9159999999999,
+   608.89,
+   72.18,
+   29.08
+  ],
   "p2-benchmark_made_rec_paym_value": [
    771.9159999999999,
    781.92,
@@ -2824,6 +2784,36 @@
    800.9,
    93.65,
    25.85
+  ],
+  "p2-broad_mob_conn": [
+   731.9,
+   722.75,
+   53.21600000000001,
+   29.08
+  ],
+  "p2-broad_mob_conn_rank": [
+   771.9159999999999,
+   722.75,
+   65.54,
+   29.08
+  ],
+  "p2-h_spend_sh_gdp_rank": [
+   107.8,
+   1160.2,
+   61.232000000000006,
+   29.08
+  ],
+  "p2-basic_sanit_rank": [
+   105.22,
+   1218.59,
+   61.232000000000006,
+   29.08
+  ],
+  "p2-out_pocket_exp_rank": [
+   260.7,
+   1218.59,
+   61.232000000000006,
+   29.08
   ]
  },
  "hidden": [
@@ -2974,6 +2964,7 @@
   "p2-average_speed_fixed_internet_ispreview",
   "p2-average_speed_fixed_internet_ispreview_rankaverage_speed_fixed_internet_ispreview_rank",
   "p2-average_speed_fixed_internet_ispreview_source",
+  "p2-edu_explanation_south_sudan",
   "p2-exp_ru_chart_alt",
   "p2-exp_ru_chart_alt_liberia",
   "p2-exp_ru_chart_alt_senegal",
@@ -3049,6 +3040,7 @@
   "p2-rails_alt_south_sudan_title",
   "p2-rem_chart_alt_equatorial_guinea",
   "p2-rem_chart_alt_equatorial_guinea#2",
+  "p2-toc_back",
   "p2-total_visitors_mln",
   "p2-total_visitors_mln_alt_djibouti",
   "p2-tour_dir_empl",

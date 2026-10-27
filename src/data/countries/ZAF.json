@@ -1232,7 +1232,7 @@
   "p1-gdp_note": [
    [
     {
-     "t": "Среднегодовой темп роста в 2021 -2025 гг. составил 1,5%.",
+     "t": "Среднегодовой темп роста в 2021 -2025 гг. составил 1,9%.",
      "sz": 10.32
     }
    ],
@@ -2072,7 +2072,14 @@
      "values": [
       0.00784
      ],
-     "color": "#0F2738"
+     "color": "#0F2738",
+     "labels": {
+      "points": {
+       "0": {
+        "delete": true
+       }
+      }
+     }
     },
     {
      "name": "Ветроэнергетика",
@@ -2121,7 +2128,14 @@
      "values": [
       0.03151
      ],
-     "color": "#C0DAEE"
+     "color": "#C0DAEE",
+     "labels": {
+      "points": {
+       "0": {
+        "delete": true
+       }
+      }
+     }
     }
    ]
   },
@@ -2641,90 +2655,6 @@
   }
  },
  "boxes": {
-  "p2-ind_internet_rank": [
-   771.9159999999999,
-   608.89,
-   72.18,
-   29.08
-  ],
-  "p2-ind_mob": [
-   863.8,
-   608.89,
-   62.11200000000001,
-   29.08
-  ],
-  "p2-ind_mob_rank": [
-   912.712,
-   608.89,
-   66.87,
-   29.08
-  ],
-  "p2-broad_mob_conn": [
-   731.9,
-   722.75,
-   53.21600000000001,
-   29.08
-  ],
-  "p2-broad_mob_conn_rank": [
-   771.9159999999999,
-   722.75,
-   65.54,
-   29.08
-  ],
-  "p2-h_spend_sh_gdp_rank": [
-   99.134,
-   1146.86,
-   59.32,
-   29.08
-  ],
-  "p2-fert_rate": [
-   213.87,
-   1146.86,
-   43.440000000000005,
-   29.08
-  ],
-  "p2-fert_rate_rank": [
-   248.81,
-   1146.86,
-   61.232000000000006,
-   29.08
-  ],
-  "p2-basic_sanit_rank": [
-   94.686,
-   1205.24,
-   61.232000000000006,
-   29.08
-  ],
-  "p2-out_pocket_exp_rank": [
-   247.68,
-   1205.24,
-   61.232000000000006,
-   29.08
-  ],
-  "p2-beds_per_10000": [
-   393.46,
-   1205.24,
-   52.336000000000006,
-   29.08
-  ],
-  "p2-TextBox 78": [
-   432.596,
-   1205.24,
-   45.8,
-   29.08
-  ],
-  "p2-TextBox 79": [
-   432.596,
-   1223.75,
-   88.93,
-   17.77
-  ],
-  "p2-gov_exp_on_edu_%_gdp": [
-   424.37,
-   919.6,
-   83.6,
-   29.08
-  ],
   "p2-Прямая соединительная линия 3632#2": [
    53.5,
    536.5,
@@ -2744,88 +2674,70 @@
    220.23
   ],
   "p2-infra_legend_capital_icon": [
-   194.3,
+   53.5,
    546.87,
    7.56,
    7.56
   ],
   "p2-infra_legend_capital_text": [
-   200.45,
-   539.84,
-   108.4,
-   21.0
-  ],
-  "p3-infra_legend_capital_icon": [
-   53.5,
-   561.87,
-   7.56,
-   7.56
-  ],
-  "p3-infra_legend_capital_text": [
    59.65,
-   554.84,
+   539.84,
    108.4,
    21.0
   ],
   "p2-infra_legend_auto_icon": [
-   53.5,
-   550.21,
-   8.74,
-   0.0
-  ],
-  "p2-infra_legend_auto_text": [
-   59.65,
-   539.84,
-   110.09,
-   21.0
-  ],
-  "p3-infra_legend_auto_icon": [
-   53.5,
+   194.3,
    535.21,
    8.74,
    0.0
   ],
-  "p3-infra_legend_auto_text": [
-   59.65,
+  "p2-infra_legend_auto_text": [
+   200.45,
    524.84,
    110.09,
    21.0
   ],
-  "p2-infra_legend_ports_text": [
+  "p2-infra_legend_avia_text": [
    201.31,
    539.84,
-   101.21,
+   107.03,
    21.0
   ],
-  "p2-Rectangle 3809": [
+  "p2-infra_legend_avia_rect": [
    194.3,
    544.11,
    11.17,
    11.17
   ],
-  "p2-Graphic 3810": [
-   195.45,
-   545.25,
-   8.88,
-   8.88
+  "p2-Graphic 3802": [
+   196.11,
+   545.91,
+   7.56,
+   7.56
   ],
-  "p3-infra_legend_ports_text": [
-   201.31,
+  "p2-infra_legend_ports_text": [
+   358.2,
    524.84,
    101.21,
    21.0
   ],
-  "p3-Rectangle 3809": [
-   194.3,
+  "p2-Rectangle 3809": [
+   351.19,
    529.11,
    11.17,
    11.17
   ],
-  "p3-Graphic 3810": [
-   195.45,
+  "p2-Graphic 3810": [
+   352.34,
    530.25,
    8.88,
    8.88
+  ],
+  "p2-gov_exp_on_edu_%_gdp": [
+   424.37,
+   919.6,
+   83.6,
+   29.08
   ],
   "p1-el_rank": [
    495.00600000000003,
@@ -2857,6 +2769,12 @@
    94.31,
    29.08
   ],
+  "p2-ind_internet_rank": [
+   771.9159999999999,
+   608.89,
+   72.18,
+   29.08
+  ],
   "p2-benchmark_made_rec_paym_value": [
    771.9159999999999,
    781.92,
@@ -2868,6 +2786,60 @@
    800.9,
    93.65,
    25.85
+  ],
+  "p2-ind_mob": [
+   863.8,
+   608.89,
+   62.11200000000001,
+   29.08
+  ],
+  "p2-ind_mob_rank": [
+   912.712,
+   608.89,
+   66.87,
+   29.08
+  ],
+  "p2-broad_mob_conn": [
+   731.9,
+   722.75,
+   53.21600000000001,
+   29.08
+  ],
+  "p2-broad_mob_conn_rank": [
+   771.9159999999999,
+   722.75,
+   65.54,
+   29.08
+  ],
+  "p2-fert_rate": [
+   213.87,
+   1160.2,
+   43.440000000000005,
+   29.08
+  ],
+  "p2-fert_rate_rank": [
+   260.7,
+   1160.2,
+   61.232000000000006,
+   29.08
+  ],
+  "p2-basic_sanit_rank": [
+   105.22,
+   1218.59,
+   61.232000000000006,
+   29.08
+  ],
+  "p2-out_pocket_exp_rank": [
+   260.7,
+   1218.59,
+   61.232000000000006,
+   29.08
+  ],
+  "p2-beds_per_10000": [
+   393.46,
+   1218.59,
+   52.336000000000006,
+   29.08
   ],
   "p2-TextBox 3992": [
    382.424,
@@ -3029,6 +3001,7 @@
   "p2-average_speed_fixed_internet_ispreview",
   "p2-average_speed_fixed_internet_ispreview_rankaverage_speed_fixed_internet_ispreview_rank",
   "p2-average_speed_fixed_internet_ispreview_source",
+  "p2-edu_explanation_south_sudan",
   "p2-exp_ru_chart_alt",
   "p2-exp_ru_chart_alt_liberia",
   "p2-exp_ru_chart_alt_senegal",
@@ -3099,6 +3072,7 @@
   "p2-rails_alt_south_sudan_title",
   "p2-rem_chart_alt_equatorial_guinea",
   "p2-rem_chart_alt_equatorial_guinea#2",
+  "p2-toc_back",
   "p2-total_visitors_mln_alt_djibouti",
   "p2-total_visitors_mln_alt_somalia",
   "p2-tour_dir_empl_alt_djibouti",
@@ -3143,18 +3117,7 @@
   "p2-Рисунок 134",
   "p2-Рисунок 140",
   "p2-Рисунок 55#2",
-  "p2-Рисунок 92",
-  "p3-TextBox 3484",
-  "p3-TextBox 3485",
-  "p3-average_speed_fixed_internet_ispreview",
-  "p3-average_speed_fixed_internet_ispreview_rankaverage_speed_fixed_internet_ispreview_rank",
-  "p3-gsma_dig_cons_rank",
-  "p3-infra_legend_rails_exist_text",
-  "p3-metrics_18_alt_comment",
-  "p3-metrics_18_alt_name",
-  "p3-metrics_18_alt_year",
-  "p3-Прямая соединительная линия 3632",
-  "p3-Прямая соединительная линия 3633"
+  "p2-Рисунок 92"
  ],
  "tables": {
   "p3-pr_1_table": {

@@ -5,7 +5,8 @@ import {
   applyContent, blankElement, hasContentFor, sheetOf,
 } from '../../utils/content';
 import {
-  DASH_TREEMAP_LABELS, columnTotalPositions, columnTotalText, rankColumnRight, textLines, webPlot,
+  DASH_TREEMAP_LABELS, columnTotalPositions, columnTotalText, pieAvoidRects, rankColumnRight,
+  textLines, webPlot,
 } from '../../utils/sheetChart';
 import {
   RESOURCE_CHART_ID,
@@ -368,6 +369,23 @@ const Sheet = ({ page, children }) => {
     [page, content, country, sheetLayout]
   );
 
+  // Подписи кольца не ложатся на тексты листа рядом с диаграммой (примечание
+  // под бубликом туризма, плитки справа): кольцу передаются их рамки
+  // (sheetChart.js, pieAvoidRects). Так же считает выгрузка.
+  const shownElements = useMemo(() => elements.map((element) => {
+    const kind = element.chart?.kind;
+    if (kind !== 'doughnut' && kind !== 'pie') return element;
+    const others = elements
+      .filter((other) => other !== element && other.kind === 'text')
+      .map((other) => ({
+        box: other.box,
+        text: (other.text?.paragraphs || [])
+          .map((paragraph) => (paragraph.runs || []).map((run) => run.t || '').join(''))
+          .join(' '),
+      }));
+    return { ...element, pieAvoid: pieAvoidRects(element.box, others) };
+  }), [elements]);
+
   // Правится текст: блоки листа, у которых он есть в шаблоне.
   const editable = useMemo(() => {
     if (!isEditing) return [];
@@ -388,7 +406,7 @@ const Sheet = ({ page, children }) => {
           background,
         }}
       >
-        {elements.map((element) => (
+        {shownElements.map((element) => (
           <SheetElement key={element.id} element={element} />
         ))}
 

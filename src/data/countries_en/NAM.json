@@ -1190,7 +1190,7 @@
   "p1-gdp_note": [
    [
     {
-     "t": "Average annual growth in 2021–2025 was 3.6%.",
+     "t": "Average annual growth in 2021–2025 was 3.8%.",
      "sz": 10.53
     }
    ],
@@ -2011,14 +2011,28 @@
      "values": [
       0.02439
      ],
-     "color": "#0C1D2A"
+     "color": "#0C1D2A",
+     "labels": {
+      "points": {
+       "0": {
+        "delete": true
+       }
+      }
+     }
     },
     {
      "name": "Wind power",
      "values": [
       0.0122
      ],
-     "color": "#214D6E"
+     "color": "#214D6E",
+     "labels": {
+      "points": {
+       "0": {
+        "delete": true
+       }
+      }
+     }
     },
     {
      "name": "Solar power",

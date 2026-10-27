@@ -13,12 +13,11 @@ import englishTranslation from '../data/sheet_en/translation.json';
 import frenchLayout from '../data/sheet_fr/layout.json';
 import frenchTranslation from '../data/sheet_fr/translation.json';
 import { applyContent, buildContent } from './content';
-import { exportSheet } from './exportPptx';
+import { SHEET3_PAGES, exportSheet } from './exportPptx';
 import { localizeContent } from './lang';
 import {
   labelColorOn,
   layoutTreemap,
-  pieLabelOffsets,
   treemapCellPresentation,
 } from './sheetChart';
 
@@ -225,7 +224,7 @@ test('exports all country points, matching axis and an internal workbook', async
   expect(shapeText(slide, 'tr_b')).toBe('-6%');
   expect(shapeText(slide, 'tr_b_year')).toBe('2025 г.');
   expect(shapeText(slide, 'gdp_note')).toBe(
-    'Среднегодовой темп роста в 2021 -2025 гг. составил 5,4%.'
+    'Среднегодовой темп роста в 2021 -2025 гг. составил 5,5%.'
     + 'В 2025 г. рост ускорился с 4,7% г./г. до 5,0% г./г. благодаря '
     + 'восстановлению промышленности и услуг. Более слабая динамика '
     + 'сельского хозяйства сдержала результат.'
@@ -698,22 +697,42 @@ test('exports the tourism doughnut with own shares and outward label offsets', a
     expect(hidden.includes(index)).toBe(value <= 0.03);
   });
 
-  // подписи вынесены за кольцо по углу своего сектора, а не оставлены
-  // на шаблонных местах, посчитанных под доли Мадагаскара
+  // Подписи – общей раскладкой (layoutPieLabels): центр каждой за кольцом
+  // и выше примечания под бубликом, на которое они раньше ложились.
   const box = layout.sheets
     .flatMap((sheet) => sheet.elements)
     .find((element) => element.id === 'p2-inbound_arrivals_chart');
-  const offsets = pieLabelOffsets(
-    expected.series[0].values, box.box, box.chart.plot, box.chart.holeSize
-  );
+  const note = layout.sheets
+    .flatMap((sheet) => sheet.elements)
+    .find((element) => element.id === 'p2-tourism_note');
+  const [, top, width, height] = box.box;
+  const { plot } = box.chart;
+  const cx = (plot.x + plot.w / 2) * width;
+  const cy = (plot.y + plot.h / 2) * height;
+  const outer = Math.min(plot.w * width, plot.h * height) / 2;
+  const hole = Number(chart.getElementsByTagNameNS(C, 'holeSize')[0]?.getAttribute('val') || 50);
+  const middle = (outer + (outer * hole) / 100) / 2;
+  const values = expected.series[0].values;
+  const total = values.reduce((sum, value) => sum + value, 0);
+  let passed = 0;
+  const angles = values.map((value) => {
+    const angle = (passed + value / total / 2) * 2 * Math.PI;
+    passed += value / total;
+    return angle;
+  });
+  let checked = 0;
   Array.from(labels.getElementsByTagNameNS(C, 'dLbl')).forEach((label) => {
     const index = Number(label.getElementsByTagNameNS(C, 'idx')[0].getAttribute('val'));
     const manual = label.getElementsByTagNameNS(C, 'manualLayout')[0];
-    if (!manual || !offsets[index]) return;
+    if (!manual || values[index] <= 0.03) return;
     const value = (name) => Number(manual.getElementsByTagNameNS(C, name)[0].getAttribute('val'));
-    expect(value('x')).toBeCloseTo(offsets[index].x, 5);
-    expect(value('y')).toBeCloseTo(offsets[index].y, 5);
+    const x = cx + Math.sin(angles[index]) * middle + value('x') * width;
+    const y = cy - Math.cos(angles[index]) * middle + value('y') * height;
+    expect(Math.hypot(x - cx, y - cy)).toBeGreaterThan(outer);
+    expect(top + y).toBeLessThan(note.box[1]);
+    checked += 1;
   });
+  expect(checked).toBeGreaterThan(2);
 });
 
 test('exports the calorie chart with africa column, country stack and totals', async () => {
@@ -971,6 +990,28 @@ test('keeps the common tourism note for other countries', async () => {
   // и альтернативы целым блокам у чужих стран сняты
   expect(shapeNamed(slide, 'tourism_alt_info_liberia')).toBeUndefined();
   expect(shapeNamed(slide, 'rails_alt_rwanda_text')).toBeUndefined();
+  // своя сноска «Образования» Южного Судана снята, общая на месте
+  expect(shapeNamed(slide, 'edu_explanation_south_sudan')).toBeUndefined();
+  expect(shapeNamed(slide, 'edu_explanation')).toBeDefined();
+});
+
+test('puts the South Sudan education note in place of the common one', async () => {
+  // EDU_NOTE_ALTERNATIVES в import_gdp.py: запаркованная за краем листа
+  // сноска встаёт на место общей (по верхне-левому углу), общая снята
+  const country = JSON.parse(fs.readFileSync(
+    path.join(process.cwd(), 'src', 'data', 'countries', 'SSD.json')
+  ));
+  const slide = await tourismSlide(country);
+  expect(shapeNamed(slide, 'edu_explanation')).toBeUndefined();
+  const note = shapeNamed(slide, 'edu_explanation_south_sudan');
+  expect(note).toBeDefined();
+  expect(shapeText(slide, 'edu_explanation_south_sudan')).toContain('2015 г.');
+  const [x, y] = layout.sheets
+    .flatMap((sheet) => sheet.elements)
+    .find((element) => element.id === 'p2-edu_explanation').box;
+  const [noteX, noteY] = absoluteOff(note);
+  expect(Math.abs(noteX - x)).toBeLessThan(1);
+  expect(Math.abs(noteY - y)).toBeLessThan(1);
 });
 
 // Выгрузка страны целиком: пакет и имена фигур каждой страницы.
@@ -988,13 +1029,13 @@ const chartPartOf = async (zip, page, name) => {
   return `ppt/charts/${target.split('/').pop()}`;
 };
 
-const exportPages = async (country) => {
+const exportPages = async (country, options) => {
   const source = fs.readFileSync(path.join(process.cwd(), 'public', 'sheet', 'template.pptx'));
   global.fetch = jest.fn(async () => ({
     ok: true,
     arrayBuffer: async () => Uint8Array.from(source),
   }));
-  const blob = await exportSheet(country, '/sheet/template.pptx');
+  const blob = await exportSheet(country, '/sheet/template.pptx', options);
   const zip = await JSZip.loadAsync(await blobToArrayBuffer(blob));
   const pres = xml(await zip.file('ppt/presentation.xml').async('string'));
   const pages = [];
@@ -1070,6 +1111,24 @@ test('keeps the common sheet 1 for a country without its own', async () => {
   expect(pages[0].names.has('top_com_chart')).toBe(true);
   expect(pages[0].names.has('rem_chart')).toBe(false);
   expect(pages[1].names.has('tourism')).toBe(true);
+});
+
+test('exports sheet 3 with the project-card variant of the country on request', async () => {
+  const madagascar = JSON.parse(fs.readFileSync(
+    path.join(process.cwd(), 'src', 'data', 'countries', 'MDG.json')
+  ));
+  const { pages } = await exportPages(madagascar, { pages: SHEET3_PAGES });
+  expect(pages).toHaveLength(3);
+  expect(pages[0].names.has('top_com_chart')).toBe(true);
+  expect(pages[1].names.has('tourism')).toBe(true);
+  // вариант на столько карточек, сколько проектов у страны
+  const cards = (names) => [...names].filter((name) => /^pr_\d+_table$/.test(name)).length;
+  expect(cards(pages[2].names)).toBe(madagascar.sheet3);
+  // строки карточки – из данных страны
+  const frame = Array.from(pages[2].slide.getElementsByTagNameNS(P, 'graphicFrame'))
+    .find((node) => node.getElementsByTagNameNS(P, 'cNvPr')[0]?.getAttribute('name') === 'pr_1_table');
+  const text = Array.from(frame.getElementsByTagNameNS(A, 't')).map((node) => node.textContent).join('');
+  expect(text).toContain(madagascar.tables['p3-pr_1_table'].values[0].slice(0, 40));
 });
 
 test('puts the Liberia tourism block in place of the common one', async () => {

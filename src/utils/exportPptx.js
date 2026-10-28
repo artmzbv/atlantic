@@ -355,6 +355,9 @@ const nextShapeId = (doc) => {
   return () => current++;
 };
 
+// Прежний путь: treemap структуры ВВП фигурами. Сейчас он остаётся
+// нативным treemap PowerPoint (setTreemap), функция не вызывается.
+// eslint-disable-next-line no-unused-vars
 const replaceTreemapWithShapes = (graphicFrame, data) => {
   const doc = graphicFrame.ownerDocument;
   const transform = child(graphicFrame, NS.p, 'xfrm');

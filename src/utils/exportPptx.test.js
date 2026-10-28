@@ -224,7 +224,7 @@ test('exports all country points, matching axis and an internal workbook', async
   expect(shapeText(slide, 'tr_b')).toBe('-6%');
   expect(shapeText(slide, 'tr_b_year')).toBe('2025 г.');
   expect(shapeText(slide, 'gdp_note')).toBe(
-    'Среднегодовой темп роста в 2021 -2025 гг. составил 5,5%.'
+    'Среднегодовой темп роста в 2021–2025 гг. составил 5,5%.'
     + 'В 2025 г. рост ускорился с 4,7% г./г. до 5,0% г./г. благодаря '
     + 'восстановлению промышленности и услуг. Более слабая динамика '
     + 'сельского хозяйства сдержала результат.'

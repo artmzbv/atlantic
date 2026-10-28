@@ -389,7 +389,7 @@ const Sheet = ({ page, children }) => {
   // Правится текст: блоки листа, у которых он есть в шаблоне.
   const editable = useMemo(() => {
     if (!isEditing) return [];
-    const sheet = sheetFor(page);
+    const sheet = sheetOf(sheetLayout, page, country);
     return (sheet?.elements || []).filter((element) => element.text?.paragraphs?.length);
   }, [page, isEditing, country, sheetLayout]);
 

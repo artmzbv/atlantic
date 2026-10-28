@@ -1242,13 +1242,13 @@ const boldCategories = async (zip, slidePath, rules) => {
     const gap = (BOLD_LABEL_GAP * (size / 100) * (4 / 3) * EMU_PER_PX) / sx;
     const band = (ph * fh) / count;
     const right = fx + px * fw - gap;
-    indices.forEach((index) => {
+    for (const index of indices) {
       const points = (cache) => Array.from(cache.getElementsByTagNameNS(NS.c, 'pt'))
         .filter((pt) => Number(pt.getAttribute('idx')) === index);
       const point = points(caches[0])[0];
       const value = point && point.getElementsByTagNameNS(NS.c, 'v')[0];
       const label = value ? value.textContent : '';
-      if (!label || pw <= 0) return;
+      if (!label || pw <= 0) continue;
       caches.forEach((cache) => points(cache).forEach((pt) => {
         const v = pt.getElementsByTagNameNS(NS.c, 'v')[0];
         if (v) v.textContent = '';
@@ -1284,7 +1284,7 @@ const boldCategories = async (zip, slidePath, rules) => {
       make('a:t', {}, run).textContent = label;
       frame.parentNode.insertBefore(shape, frame.nextSibling);
       changed = true;
-    });
+    }
     if (changed) zip.file(path, serialize(chart));
   }
   if (changed) zip.file(slidePath, serialize(doc));

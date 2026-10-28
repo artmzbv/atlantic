@@ -1380,7 +1380,6 @@ const alignSheet = (layout, row, args) => {
     return other.y + (box[1] - other.bbox[1]) * other.scale;
   };
   const own = (name) => layout.elements.find((element) => nameOf(element.id) === name);
-  const ownPage = (element) => layout.y + (element.box[1] - layout.bbox[1]) * layout.scale;
   const toBlock = (page) => (page - layout.y) / layout.scale + layout.bbox[1];
   const moves = new Map(layout.moves || []);
   const [infoName, infoTo] = rule.info;

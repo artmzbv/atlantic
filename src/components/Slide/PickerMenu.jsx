@@ -246,6 +246,8 @@ const PickerMenu = forwardRef(({
     setPlace({
       mode, top, left, height, width: narrow,
     });
+    // место считается один раз, при открытии (side у открытого списка не меняется)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   useEffect(() => {

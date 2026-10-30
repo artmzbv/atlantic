@@ -353,6 +353,11 @@ GDP_ABR_EDITION = {
     'ZWE': (re.compile(r'АБР, май 2026 г\.'), 'АБР, июнь 2026 г.'),
     'GAB': (re.compile(r'АБР, май 2026 г\.'), 'АБР, июнь 2026 г.'),
 }
+# Свои подписи рядов (номер ряда SERIES → подпись): МВФ рост Эритреи не
+# публикует, 2021–2025 гг. в data.xlsx – из gdp_g_abr.
+GDP_SERIES_NAMES = {
+    'ERI': {1: 'Эритрея,\nАБР, 2021–2025 гг.'},
+}
 
 
 SERIES = [
@@ -630,7 +635,12 @@ INVESTORS_COUNT = 5
 INVESTORS_OTHERS = 'Другие страны'
 
 
-INVESTORS_TITLE = 'Ключевые инвесторы - {countries}'
+INVESTORS_TITLE = 'Ключевые инвесторы – {countries}'
+
+
+# Строки fdi, которые не страна: в заголовок не идут, берётся следующий
+# инвестор (у Намибии, Сейшел и Эсватини в заголовке стояло «Не указано»).
+INVESTORS_NOT_COUNTRY = {'Not Specified (including Confidential)'}
 
 
 INVESTORS_TITLE_COUNT = 2
@@ -1074,6 +1084,16 @@ GENERATION_TITLE_NAMES = {
 # называется «основным» (решение автора, 2026-10-21): у ДР Конго
 # нефтепродукты 1,1% при гидроэнергетике 98,5%.
 GENERATION_TITLE_MIN_SHARE = 0.05
+# Название источника в заголовке у отдельных стран: у Кении «прочие ВИЭ» –
+# это геотермальная энергетика (около 45% генерации).
+GENERATION_TITLE_COUNTRY_NAMES = {
+    'KEN': {'Прочие возобновляемые источники': 'геотермальная энергетика'},
+}
+# То же в легенде диаграммы: иначе заголовок про геотермальную энергетику,
+# а сегмент 45% подписан «Прочие возобновляемые источники».
+GENERATION_LEGEND_COUNTRY_NAMES = {
+    'KEN': {'Прочие возобновляемые источники': 'Геотермальная энергетика'},
+}
 
 
 ENERGY_YEARS = {
@@ -1143,7 +1163,10 @@ ENERGY_TEXT_MIN_SIZE = 5.33  # 4 pt — нижняя граница читаем
 # ищется первый глагол тезиса, на него вешается ссылка.
 VERB = re.compile(
     r'(?<![\w-])'
-    r'(?:выросла|'
+    # короткие основы правило окончаний не ловит («стала» – две буквы до
+    # «-ала»): без них ссылка у Ганы, Ливии, Нигера и Зимбабве пропадала;
+    # «стали» нет – это и «сталь» в родительном
+    r'(?:выросла|выросло|выросли|вырос|стала|стало|стал|внесла|внесло|внесли|внес|внёс|'
     r'[а-яё][а-яё-]{2,}'
     r'(?:ется|ится|ются|атся|ятся|лся|лась|лось|лись'
     r'|ает|яет|ует|еет|ают|яют|уют|еют|ила|ило|или|ала|ало|али'
@@ -3236,9 +3259,11 @@ RAIL_CORRIDORS = [
      'Рамка East African Railways Master Plan предусматривает развитие '
      'интегрированной ж/д сети Восточной Африки. 5,2 тыс. км линий свяжут '
      'Кению, Уганду, ДР Конго, Руанду, Бурунди, Южный Судан и Эфиопию.'),
+    # с 16.08.2025 строится участок Танзания – Бурунди; ветка в Руанду
+    # (Исака – Кигали) без контракта и стройки
     (('TZA', 'RWA', 'BDI'),
-     'Планируется международная железная дорога Танзания – Руанда – Бурунди '
-     '(612 км), проект на стадии обсуждения'),
+     'С августа 2025 г. строится ж/д Увинза – Мусонгати (Танзания – Бурунди, '
+     '240 км), ветка Исака – Кигали в Руанду обсуждается.'),
 ]
 
 
@@ -3750,7 +3775,7 @@ def one_line_runs(ident, text):
     return style_runs([text], size)
 
 
-def build_generation_title(record):
+def build_generation_title(record, code=None):
     """Заголовок блока: два главных источника генерации из данных.
 
     Берутся два источника с наибольшими долями (при равенстве — в порядке
@@ -3776,7 +3801,8 @@ def build_generation_title(record):
     total = sum(value for _, value in shares)
     top = [item for index, item in enumerate(top)
            if index == 0 or item[1] >= GENERATION_TITLE_MIN_SHARE * total]
-    names = [GENERATION_TITLE_NAMES.get(name, name.lower()) for name, _ in top]
+    own = GENERATION_TITLE_COUNTRY_NAMES.get(code, {})
+    names = [own.get(name) or GENERATION_TITLE_NAMES.get(name, name.lower()) for name, _ in top]
     if len(names) == 1:
         title = f'Основной источник энергии – {names[0]}'
     else:
@@ -3787,7 +3813,7 @@ def build_generation_title(record):
 GENERATION_LABEL_MIN = 0.04   # доля, ниже которой подпись сегмента снимается
 
 
-def build_generation(record, country_name, colors):
+def build_generation(record, country_name, colors, code=None):
     """Структура генерации электроэнергии: доли источников в сумме 100%.
 
     Значения в таблице уже лежат долями (0.37 → «37%» форматом 0%).
@@ -3818,7 +3844,7 @@ def build_generation(record, country_name, colors):
     for index, (column, value) in enumerate(shares):
         values = [round(value / total, 6)]
         item = {
-            'name': column,
+            'name': GENERATION_LEGEND_COUNTRY_NAMES.get(code, {}).get(column, column),
             'values': values,
             'color': ramp[index] if index < len(ramp) else None,
         }
@@ -3835,12 +3861,21 @@ def build_generation(record, country_name, colors):
 def build_investors_title(record, untranslated):
     """Заголовок блока: два крупнейших инвестора страны."""
     names = []
-    for number in range(1, INVESTORS_TITLE_COUNT + 1):
+    for number in range(1, INVESTORS_COUNT + 1):
+        if len(names) == INVESTORS_TITLE_COUNT:
+            break
         raw = record.get(f'inv_{number}')
         share = record.get(f'sh_inv_{number}')
         if is_missing(raw) or is_missing(share):
             continue
         name = str(raw).strip()
+        if name in INVESTORS_NOT_COUNTRY:
+            continue
+        try:
+            if float(share) <= 0:
+                continue
+        except (TypeError, ValueError):
+            continue
         translated = INVESTOR_NAMES.get(name)
         if translated is None:
             untranslated.add(name)
@@ -3848,7 +3883,9 @@ def build_investors_title(record, untranslated):
         names.append(translated)
 
     if not names:
-        return None
+        # в бублике одно «Не указано»: пустой заголовок, иначе на листе
+        # остался бы шаблонный текст про Мадагаскар
+        return {INVESTORS_TITLE_ID: [['']]}
     return {
         INVESTORS_TITLE_ID: [[INVESTORS_TITLE.format(countries=' и '.join(names))]]
     }
@@ -4902,6 +4939,7 @@ def build_gdp_chart(record, country_name, code=None):
         name = GDP_IMF_EDITION[0].sub(GDP_IMF_EDITION[1], name)
         if code in GDP_ABR_EDITION:
             name = GDP_ABR_EDITION[code][0].sub(GDP_ABR_EDITION[code][1], name)
+        name = GDP_SERIES_NAMES.get(code, {}).get(index, name)
         series.append({
             'name': name,
             'values': values,
@@ -7412,18 +7450,30 @@ def first_verb(text):
     return None
 
 
+# Запасное слово под ссылку в тезисе без глагола.
+FIRST_LINK_WORD = re.compile(r'(?<![\w-])[а-яёa-z][а-яёa-z-]{2,}', re.IGNORECASE)
+
+
 def linked_first_verb(text, href):
     """Разделить тезис на прогоны и навесить ссылку только на первый глагол."""
     text = str(text or '').strip()
+    href = str(href or '').strip()
+    has_href = href.lower().startswith(('http://', 'https://'))
     match = first_verb(text)
-    if match is None:
+    if match is not None:
+        start, end = match.span()
+    elif has_href and (PREDICATE_PARTICIPLE.search(text) or FIRST_LINK_WORD.search(text)):
+        # глагола нет, а ссылка есть: краткое причастие, иначе первое слово
+        # длиннее двух букв («г.», «млрд» в конце текста ссылку не берут);
+        # без этого ссылка терялась
+        start, end = (PREDICATE_PARTICIPLE.search(text) or FIRST_LINK_WORD.search(text)).span()
+    else:
         return [text]
 
-    linked = {'t': match.group(0), 'u': True, 'color': LINK_COLOR}
-    href = str(href or '').strip()
-    if href.lower().startswith(('http://', 'https://')):
+    linked = {'t': text[start:end], 'u': True, 'color': LINK_COLOR}
+    if has_href:
         linked['href'] = href
-    return [text[:match.start()], linked, text[match.end():]]
+    return [text[:start], linked, text[end:]]
 
 
 def note_points(value):
@@ -8196,7 +8246,7 @@ def main():
         # затирала бы её
         text.pop(ENERGY_PARKED_ID, None)
         text.pop(GENERATION_TITLE_ID, None)
-        text.update(build_generation_title(record or {}))
+        text.update(build_generation_title(record or {}, country['code']))
         text.update(build_growth_bullets(record or {}))
         politics = build_politics(record or {})
         if politics:
@@ -8486,7 +8536,7 @@ def main():
             charts.pop(FOOD_CHART_ID, None)
 
         generation = build_generation(
-            record or {}, country['name'], generation_colors
+            record or {}, country['name'], generation_colors, country['code']
         )
         if generation:
             charts[GENERATION_CHART_ID] = generation

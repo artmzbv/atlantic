@@ -1,0 +1,18 @@
+{
+  "name": "trim-styles-for-codex",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Extract original CSS, design tokens, fonts and CSS assets from trimcenter.ru for reuse in Codex",
+  "scripts": {
+    "extract": "node src/extract.mjs",
+    "extract:quick": "node src/extract.mjs --max-pages=12",
+    "extract:full": "node src/extract.mjs --max-pages=90"
+  },
+  "dependencies": {
+    "playwright": "^1.56.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

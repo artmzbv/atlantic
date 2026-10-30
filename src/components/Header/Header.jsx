@@ -54,14 +54,14 @@ const Header = ({ view = 'sheet', setView }) => {
           {/* Переключатель формата: дашборд и отдельный слайд. Адрес
               меняется, чтобы ссылку можно было отправить. */}
           <div className="header__pages">
-            {['sheet', 'slide'].map((mode) => (
+            {['sheet', 'slide', 'atlas'].map((mode) => (
               <button
                 key={mode}
                 type="button"
                 className={`header__page ${view === mode ? 'header__page_active' : ''}`}
                 onClick={() => {
                   if (setView) setView(mode);
-                  showRoute(mode, country.code);
+                  showRoute(mode, mode === 'atlas' ? null : country.code);
                 }}
               >
                 {ui(lang, mode)}

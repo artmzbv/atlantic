@@ -152,6 +152,7 @@ const UI = {
   title: { ru: 'Мини-бриф по стране', en: 'Country mini-brief', fr: 'Mini-fiche pays' },
   sheet: { ru: 'Дашборд', en: 'Dashboard', fr: 'Tableau de bord' },
   slide: { ru: 'Слайд', en: 'Slide', fr: 'Diapositive' },
+  atlas: { ru: 'Атлас', en: 'Atlas', fr: 'Atlas' },
   page: { ru: 'Лист', en: 'Sheet', fr: 'Feuille' },
   country: { ru: 'Страна', en: 'Country', fr: 'Pays' },
   search: { ru: 'Поиск страны…', en: 'Search country…', fr: 'Rechercher un pays…' },

@@ -1,6 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 import { COUNTRIES } from '../../data/countries';
 import { atlasHref } from '../../utils/route';
+import { GEOGRAPHY_SOURCE } from '../../utils/atlasData';
 import AtlasCountry from './AtlasCountry';
 import AtlasHome from './AtlasHome';
 import Icon from './AtlasIcon';
@@ -13,19 +14,19 @@ const Atlas = ({ countryCode, onCountry, onBrief }) => {
 
   useEffect(() => {
     const previousTitle = document.title;
-    document.title = country ? `${country.name} — Атлас Африки` : 'Атлас Африки — карта стран';
+    document.title = country ? `${country.name} – Атлас Африки` : 'Атлас Африки – карта стран';
     window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
     if (!firstRender.current) mainRef.current?.focus({ preventScroll: true });
     firstRender.current = false;
     return () => { document.title = previousTitle; };
   }, [countryCode, country]);
 
-  return <div className="atlas">
+  return <div className={`atlas${!countryCode ? ' atlas_home' : ''}`}>
     <a className="atlas-skip" href="#atlas-main" onClick={event => {
       event.preventDefault(); mainRef.current?.focus();
     }}>К содержимому</a>
     <header className={`atlas-header${country ? ' atlas-header_compact' : ''}`}>
-      <a className="atlas-brand" href={atlasHref()} aria-label="Атлас Африки — главная">
+      <a className="atlas-brand" href={atlasHref()} aria-label="Атлас Африки – главная">
         <span className="atlas-brand__mark"><Icon name="globe" size={28} /></span>
         <span className="atlas-brand__name">АФРИКА<span className="atlas-brand__caption">АТЛАС ДАННЫХ</span></span>
       </a>
@@ -47,7 +48,8 @@ const Atlas = ({ countryCode, onCountry, onBrief }) => {
     <footer className="atlas-footer">
       <span>АФРИКА / АТЛАС ДАННЫХ</span>
       <span>54 страны · Экономика и развитие</span>
-      <a className="atlas-footer__link" href="https://www.naturalearthdata.com/" target="_blank" rel="noreferrer">География: Natural Earth <Icon name="external" size={14} /></a>
+      {!countryCode ? <span>Границы: {GEOGRAPHY_SOURCE.replace(/\.gpkg$/i, '')}</span>
+        : <a className="atlas-footer__link" href="https://www.naturalearthdata.com/" target="_blank" rel="noreferrer">География: Natural Earth <Icon name="external" size={14} /></a>}
     </footer>
   </div>;
 };

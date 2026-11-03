@@ -4,6 +4,7 @@ import App from './components/App/App';
 import { SheetProvider } from './contexts/SheetContext';
 import reportWebVitals from './reportWebVitals';
 import './index.css';
+import './components/Scrollbar/Scrollbar.css';
 
 // Шрифты подключаются локально из src/vendor/fonts (см. README) —
 // когда положишь woff, раскомментируй импорт и preload-линки.

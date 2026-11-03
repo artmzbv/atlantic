@@ -12,6 +12,8 @@ export const REGIONS = {
   'Southern Africa': 'Южная Африка',
 };
 export const GEOGRAPHY = geography.features;
+export const GEOGRAPHY_CONTEXT = geography.context || [];
+export const GEOGRAPHY_SOURCE = geography.source;
 const geographyByCode = new Map(GEOGRAPHY.map((item) => [item.code, item]));
 
 export const plainText = (value) => (value || []).map((paragraph) => {

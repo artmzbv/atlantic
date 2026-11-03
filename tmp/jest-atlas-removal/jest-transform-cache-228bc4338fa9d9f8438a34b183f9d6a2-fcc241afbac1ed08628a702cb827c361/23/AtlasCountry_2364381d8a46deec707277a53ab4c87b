@@ -1,0 +1,665 @@
+6f823670281924a3852a267466f97aa2
+"use strict";
+
+var _interopRequireWildcard = require("C:/Users/artem/Desktop/af/node_modules/@babel/runtime/helpers/interopRequireWildcard.js").default;
+var _interopRequireDefault = require("C:/Users/artem/Desktop/af/node_modules/@babel/runtime/helpers/interopRequireDefault.js").default;
+Object.defineProperty(exports, "__esModule", {
+  value: true
+});
+exports.default = void 0;
+var _react = _interopRequireWildcard(require("react"));
+var _countries = require("../../data/countries");
+var _atlasData = require("../../utils/atlasData");
+var _route = require("../../utils/route");
+var _AtlasCharts = _interopRequireDefault(require("./AtlasCharts"));
+var _AtlasIntro = _interopRequireDefault(require("./AtlasIntro"));
+var _AtlasCountrySelect = _interopRequireDefault(require("./AtlasCountrySelect"));
+var _AtlasIcon = _interopRequireDefault(require("./AtlasIcon"));
+var _jsxDevRuntime = require("react/jsx-dev-runtime");
+var _jsxFileName = "C:\\Users\\artem\\Desktop\\af\\src\\components\\Atlas\\AtlasCountry.jsx";
+const MetricCard = ({
+  country,
+  metric
+}) => {
+  const data = (0, _atlasData.countryMetric)(country, metric.key);
+  return /*#__PURE__*/(0, _jsxDevRuntime.jsxDEV)("div", {
+    className: "atlas-stat",
+    children: [/*#__PURE__*/(0, _jsxDevRuntime.jsxDEV)("span", {
+      className: "atlas-stat__label",
+      children: metric.label
+    }, void 0, false, {
+      fileName: _jsxFileName,
+      lineNumber: 13,
+      columnNumber: 5
+    }, void 0), /*#__PURE__*/(0, _jsxDevRuntime.jsxDEV)("div", {
+      className: "atlas-stat__measurement",
+      children: [/*#__PURE__*/(0, _jsxDevRuntime.jsxDEV)("strong", {
+        className: `atlas-stat__value${data.value === null ? ' atlas-stat__value_missing' : ''}`,
+        children: data.display
+      }, void 0, false, {
+        fileName: _jsxFileName,
+        lineNumber: 15,
+        columnNumber: 7
+      }, void 0), data.value !== null && /*#__PURE__*/(0, _jsxDevRuntime.jsxDEV)("small", {
+        className: "atlas-stat__unit",
+        children: metric.unit
+      }, void 0, false, {
+        fileName: _jsxFileName,
+        lineNumber: 16,
+        columnNumber: 31
+      }, void 0)]
+    }, void 0, true, {
+      fileName: _jsxFileName,
+      lineNumber: 14,
+      columnNumber: 5
+    }, void 0), /*#__PURE__*/(0, _jsxDevRuntime.jsxDEV)("p", {
+      className: "atlas-stat__year",
+      children: data.year
+    }, void 0, false, {
+      fileName: _jsxFileName,
+      lineNumber: 18,
+      columnNumber: 5
+    }, void 0)]
+  }, void 0, true, {
+    fileName: _jsxFileName,
+    lineNumber: 12,
+    columnNumber: 10
+  }, void 0);
+};
+const AtlasCountry = ({
+  country,
+  onCountry,
+  onBrief
+}) => {
+  var _country$text;
+  const countries = _countries.COUNTRIES;
+  const [topic, setTopic] = (0, _react.useState)('economy');
+  const [comparison, setComparison] = (0, _react.useState)(false);
+  const [secondCode, setSecondCode] = (0, _react.useState)(country.code === 'KEN' ? 'ZAF' : 'KEN');
+  const compareRef = (0, _react.useRef)(null);
+  const topicMetrics = _atlasData.METRICS.filter(item => item.topic === topic);
+  const peer = countries.find(item => item.code === secondCode && item.code !== country.code) || countries.find(item => item.code !== country.code);
+  const scrollTo = ref => {
+    var _ref$current;
+    return (_ref$current = ref.current) === null || _ref$current === void 0 ? void 0 : _ref$current.scrollIntoView({
+      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+      block: 'start'
+    });
+  };
+  const selectCountry = code => onCountry(code);
+  const openCompare = () => {
+    setComparison(true);
+    setTimeout(() => scrollTo(compareRef), 0);
+  };
+  const energyDescription = (country.hidden || []).includes('p1-el_text') ? '' : (0, _atlasData.plainText)((_country$text = country.text) === null || _country$text === void 0 ? void 0 : _country$text['p1-el_text']);
+  return /*#__PURE__*/(0, _jsxDevRuntime.jsxDEV)(_jsxDevRuntime.Fragment, {
+    children: [/*#__PURE__*/(0, _jsxDevRuntime.jsxDEV)("div", {
+      className: "atlas-country-nav",
+      children: [/*#__PURE__*/(0, _jsxDevRuntime.jsxDEV)("nav", {
+        className: "atlas-breadcrumbs",
+        "aria-label": "\u041F\u0443\u0442\u044C \u0441\u0442\u0440\u0430\u043D\u0438\u0446\u044B",
+        children: [/*#__PURE__*/(0, _jsxDevRuntime.jsxDEV)("a", {
+          className: "atlas-breadcrumbs__link",
+          href: (0, _route.atlasHref)(),
+          children: "\u0410\u0444\u0440\u0438\u043A\u0430"
+        }, void 0, false, {
+          fileName: _jsxFileName,
+          lineNumber: 37,
+          columnNumber: 9
+        }, void 0), /*#__PURE__*/(0, _jsxDevRuntime.jsxDEV)("span", {
+          "aria-hidden": "true",
+          children: "/"
+        }, void 0, false, {
+          fileName: _jsxFileName,
+          lineNumber: 38,
+          columnNumber: 9
+        }, void 0), /*#__PURE__*/(0, _jsxDevRuntime.jsxDEV)("span", {
+          "aria-current": "page",
+          children: country.name
+        }, void 0, false, {
+          fileName: _jsxFileName,
+          lineNumber: 38,
+          columnNumber: 42
+        }, void 0)]
+      }, void 0, true, {
+        fileName: _jsxFileName,
+        lineNumber: 36,
+        columnNumber: 7
+      }, void 0), /*#__PURE__*/(0, _jsxDevRuntime.jsxDEV)("div", {
+        className: "atlas-country-nav__controls",
+        children: [/*#__PURE__*/(0, _jsxDevRuntime.jsxDEV)(_AtlasCountrySelect.default, {
+          country: country,
+          countries: countries,
+          onCountry: onCountry
+        }, void 0, false, {
+          fileName: _jsxFileName,
+          lineNumber: 41,
+          columnNumber: 9
+        }, void 0), /*#__PURE__*/(0, _jsxDevRuntime.jsxDEV)("div", {
+          className: "atlas-actions atlas-country-nav__actions",
+          children: [/*#__PURE__*/(0, _jsxDevRuntime.jsxDEV)("button", {
+            className: "atlas-button atlas-button_light atlas-country-nav__button",
+            type: "button",
+            onClick: () => (0, _atlasData.downloadAtlasCsv)([country]),
+            children: [/*#__PURE__*/(0, _jsxDevRuntime.jsxDEV)(_AtlasIcon.default, {
+              name: "download",
+              size: 16
+            }, void 0, false, {
+              fileName: _jsxFileName,
+              lineNumber: 44,
+              columnNumber: 13
+            }, void 0), " \u0414\u0430\u043D\u043D\u044B\u0435 CSV"]
+          }, void 0, true, {
+            fileName: _jsxFileName,
+            lineNumber: 43,
+            columnNumber: 11
+          }, void 0), /*#__PURE__*/(0, _jsxDevRuntime.jsxDEV)("button", {
+            className: "atlas-button atlas-country-nav__button",
+            type: "button",
+            onClick: () => onBrief(country.code),
+            children: ["\u041E\u0442\u043A\u0440\u044B\u0442\u044C \u0431\u0440\u0438\u0444 ", /*#__PURE__*/(0, _jsxDevRuntime.jsxDEV)(_AtlasIcon.default, {
+              size: 16
+            }, void 0, false, {
+              fileName: _jsxFileName,
+              lineNumber: 47,
+              columnNumber: 26
+            }, void 0)]
+          }, void 0, true, {
+            fileName: _jsxFileName,
+            lineNumber: 46,
+            columnNumber: 11
+          }, void 0)]
+        }, void 0, true, {
+          fileName: _jsxFileName,
+          lineNumber: 42,
+          columnNumber: 9
+        }, void 0)]
+      }, void 0, true, {
+        fileName: _jsxFileName,
+        lineNumber: 40,
+        columnNumber: 7
+      }, void 0)]
+    }, void 0, true, {
+      fileName: _jsxFileName,
+      lineNumber: 35,
+      columnNumber: 5
+    }, void 0), /*#__PURE__*/(0, _jsxDevRuntime.jsxDEV)(_AtlasIntro.default, {
+      country: country
+    }, void 0, false, {
+      fileName: _jsxFileName,
+      lineNumber: 52,
+      columnNumber: 5
+    }, void 0), /*#__PURE__*/(0, _jsxDevRuntime.jsxDEV)("section", {
+      className: "atlas-profile atlas-section",
+      id: "atlas-country",
+      "aria-labelledby": "atlas-topics-heading",
+      children: [/*#__PURE__*/(0, _jsxDevRuntime.jsxDEV)("div", {
+        className: "atlas-section__top",
+        children: [/*#__PURE__*/(0, _jsxDevRuntime.jsxDEV)("h2", {
+          id: "atlas-topics-heading",
+          className: "atlas-section__title atlas-profile__title",
+          children: "\u041F\u043E\u043A\u0430\u0437\u0430\u0442\u0435\u043B\u0438 \u043F\u043E \u0442\u0435\u043C\u0430\u043C"
+        }, void 0, false, {
+          fileName: _jsxFileName,
+          lineNumber: 55,
+          columnNumber: 13
+        }, void 0), /*#__PURE__*/(0, _jsxDevRuntime.jsxDEV)("button", {
+          type: "button",
+          onClick: openCompare,
+          className: "atlas-button atlas-button_light",
+          children: ["\u0421\u0440\u0430\u0432\u043D\u0438\u0442\u044C \u0441\u0442\u0440\u0430\u043D\u044B ", /*#__PURE__*/(0, _jsxDevRuntime.jsxDEV)(_AtlasIcon.default, {
+            name: "compare",
+            size: 18
+          }, void 0, false, {
+            fileName: _jsxFileName,
+            lineNumber: 56,
+            columnNumber: 117
+          }, void 0)]
+        }, void 0, true, {
+          fileName: _jsxFileName,
+          lineNumber: 56,
+          columnNumber: 13
+        }, void 0)]
+      }, void 0, true, {
+        fileName: _jsxFileName,
+        lineNumber: 54,
+        columnNumber: 11
+      }, void 0), /*#__PURE__*/(0, _jsxDevRuntime.jsxDEV)("div", {
+        className: "atlas-tabs",
+        role: "tablist",
+        "aria-label": "\u0422\u0435\u043C\u0430 \u043F\u043E\u043A\u0430\u0437\u0430\u0442\u0435\u043B\u0435\u0439",
+        children: _atlasData.TOPICS.map(item => /*#__PURE__*/(0, _jsxDevRuntime.jsxDEV)("button", {
+          type: "button",
+          role: "tab",
+          "aria-selected": topic === item.key,
+          id: `atlas-tab-${item.key}`,
+          "aria-controls": "atlas-topic-panel",
+          className: `atlas-tab${topic === item.key ? ' atlas-tab_active' : ''}`,
+          onClick: () => setTopic(item.key),
+          children: [/*#__PURE__*/(0, _jsxDevRuntime.jsxDEV)("span", {
+            className: "atlas-tab__number",
+            children: item.number
+          }, void 0, false, {
+            fileName: _jsxFileName,
+            lineNumber: 58,
+            columnNumber: 357
+          }, void 0), item.label]
+        }, item.key, true, {
+          fileName: _jsxFileName,
+          lineNumber: 58,
+          columnNumber: 104
+        }, void 0))
+      }, void 0, false, {
+        fileName: _jsxFileName,
+        lineNumber: 58,
+        columnNumber: 11
+      }, void 0), /*#__PURE__*/(0, _jsxDevRuntime.jsxDEV)("div", {
+        id: "atlas-topic-panel",
+        role: "tabpanel",
+        "aria-labelledby": `atlas-tab-${topic}`,
+        children: [topic !== 'energy' && topicMetrics.length > 0 && /*#__PURE__*/(0, _jsxDevRuntime.jsxDEV)("div", {
+          className: "atlas-stats",
+          children: topicMetrics.map(item => /*#__PURE__*/(0, _jsxDevRuntime.jsxDEV)(MetricCard, {
+            metric: item,
+            country: country
+          }, item.key, false, {
+            fileName: _jsxFileName,
+            lineNumber: 60,
+            columnNumber: 118
+          }, void 0))
+        }, void 0, false, {
+          fileName: _jsxFileName,
+          lineNumber: 60,
+          columnNumber: 63
+        }, void 0), /*#__PURE__*/(0, _jsxDevRuntime.jsxDEV)("div", {
+          className: `atlas-profile__body ${topic === 'energy' ? 'atlas-profile__body_energy' : 'atlas-profile__body_wide'}`,
+          children: [/*#__PURE__*/(0, _jsxDevRuntime.jsxDEV)("div", {
+            className: "atlas-profile__content",
+            children: [topic === 'energy' && energyDescription && /*#__PURE__*/(0, _jsxDevRuntime.jsxDEV)("aside", {
+              className: "atlas-context atlas-context_energy",
+              children: [/*#__PURE__*/(0, _jsxDevRuntime.jsxDEV)("h3", {
+                className: "atlas-context__title",
+                children: "\u042D\u043D\u0435\u0440\u0433\u0435\u0442\u0438\u0447\u0435\u0441\u043A\u0438\u0439 \u043F\u0440\u043E\u0444\u0438\u043B\u044C"
+              }, void 0, false, {
+                fileName: _jsxFileName,
+                lineNumber: 64,
+                columnNumber: 19
+              }, void 0), /*#__PURE__*/(0, _jsxDevRuntime.jsxDEV)("p", {
+                className: "atlas-context__text",
+                children: energyDescription
+              }, void 0, false, {
+                fileName: _jsxFileName,
+                lineNumber: 65,
+                columnNumber: 19
+              }, void 0)]
+            }, void 0, true, {
+              fileName: _jsxFileName,
+              lineNumber: 63,
+              columnNumber: 61
+            }, void 0), /*#__PURE__*/(0, _jsxDevRuntime.jsxDEV)(_AtlasCharts.default, {
+              country: country,
+              topic: topic
+            }, void 0, false, {
+              fileName: _jsxFileName,
+              lineNumber: 67,
+              columnNumber: 17
+            }, void 0)]
+          }, void 0, true, {
+            fileName: _jsxFileName,
+            lineNumber: 62,
+            columnNumber: 15
+          }, void 0), topic === 'energy' && /*#__PURE__*/(0, _jsxDevRuntime.jsxDEV)("aside", {
+            className: "atlas-stats atlas-stats_energy",
+            "aria-label": "\u041F\u043E\u043A\u0430\u0437\u0430\u0442\u0435\u043B\u0438 \u044D\u043D\u0435\u0440\u0433\u0435\u0442\u0438\u043A\u0438",
+            children: topicMetrics.map(item => /*#__PURE__*/(0, _jsxDevRuntime.jsxDEV)(MetricCard, {
+              metric: item,
+              country: country
+            }, item.key, false, {
+              fileName: _jsxFileName,
+              lineNumber: 70,
+              columnNumber: 43
+            }, void 0))
+          }, void 0, false, {
+            fileName: _jsxFileName,
+            lineNumber: 69,
+            columnNumber: 38
+          }, void 0)]
+        }, void 0, true, {
+          fileName: _jsxFileName,
+          lineNumber: 61,
+          columnNumber: 13
+        }, void 0)]
+      }, void 0, true, {
+        fileName: _jsxFileName,
+        lineNumber: 59,
+        columnNumber: 11
+      }, void 0)]
+    }, void 0, true, {
+      fileName: _jsxFileName,
+      lineNumber: 53,
+      columnNumber: 5
+    }, void 0), comparison && /*#__PURE__*/(0, _jsxDevRuntime.jsxDEV)("section", {
+      className: "atlas-compare atlas-section",
+      ref: compareRef,
+      "aria-labelledby": "atlas-compare-heading",
+      children: [/*#__PURE__*/(0, _jsxDevRuntime.jsxDEV)("div", {
+        className: "atlas-section__top",
+        children: [/*#__PURE__*/(0, _jsxDevRuntime.jsxDEV)("div", {
+          children: /*#__PURE__*/(0, _jsxDevRuntime.jsxDEV)("h2", {
+            id: "atlas-compare-heading",
+            className: "atlas-section__title",
+            children: "\u0421\u0440\u0430\u0432\u043D\u0435\u043D\u0438\u0435 \u043F\u043E\u043A\u0430\u0437\u0430\u0442\u0435\u043B\u0435\u0439"
+          }, void 0, false, {
+            fileName: _jsxFileName,
+            lineNumber: 75,
+            columnNumber: 163
+          }, void 0)
+        }, void 0, false, {
+          fileName: _jsxFileName,
+          lineNumber: 75,
+          columnNumber: 158
+        }, void 0), /*#__PURE__*/(0, _jsxDevRuntime.jsxDEV)("button", {
+          type: "button",
+          className: "atlas-icon-button",
+          "aria-label": "\u0417\u0430\u043A\u0440\u044B\u0442\u044C \u0441\u0440\u0430\u0432\u043D\u0435\u043D\u0438\u0435",
+          onClick: () => setComparison(false),
+          children: /*#__PURE__*/(0, _jsxDevRuntime.jsxDEV)(_AtlasIcon.default, {
+            name: "close"
+          }, void 0, false, {
+            fileName: _jsxFileName,
+            lineNumber: 75,
+            columnNumber: 379
+          }, void 0)
+        }, void 0, false, {
+          fileName: _jsxFileName,
+          lineNumber: 75,
+          columnNumber: 259
+        }, void 0)]
+      }, void 0, true, {
+        fileName: _jsxFileName,
+        lineNumber: 75,
+        columnNumber: 122
+      }, void 0), /*#__PURE__*/(0, _jsxDevRuntime.jsxDEV)("div", {
+        className: "atlas-compare__selectors",
+        children: [/*#__PURE__*/(0, _jsxDevRuntime.jsxDEV)("label", {
+          className: "atlas-compare__field",
+          children: ["\u041F\u0435\u0440\u0432\u0430\u044F \u0441\u0442\u0440\u0430\u043D\u0430", /*#__PURE__*/(0, _jsxDevRuntime.jsxDEV)("select", {
+            value: country.code,
+            onChange: event => selectCountry(event.target.value),
+            className: "atlas-select",
+            children: countries.map(item => /*#__PURE__*/(0, _jsxDevRuntime.jsxDEV)("option", {
+              value: item.code,
+              children: item.name
+            }, item.code, false, {
+              fileName: _jsxFileName,
+              lineNumber: 75,
+              columnNumber: 641
+            }, void 0))
+          }, void 0, false, {
+            fileName: _jsxFileName,
+            lineNumber: 75,
+            columnNumber: 510
+          }, void 0)]
+        }, void 0, true, {
+          fileName: _jsxFileName,
+          lineNumber: 75,
+          columnNumber: 457
+        }, void 0), /*#__PURE__*/(0, _jsxDevRuntime.jsxDEV)(_AtlasIcon.default, {
+          name: "compare"
+        }, void 0, false, {
+          fileName: _jsxFileName,
+          lineNumber: 75,
+          columnNumber: 722
+        }, void 0), /*#__PURE__*/(0, _jsxDevRuntime.jsxDEV)("label", {
+          className: "atlas-compare__field",
+          children: ["\u0412\u0442\u043E\u0440\u0430\u044F \u0441\u0442\u0440\u0430\u043D\u0430", /*#__PURE__*/(0, _jsxDevRuntime.jsxDEV)("select", {
+            value: peer.code,
+            onChange: event => setSecondCode(event.target.value),
+            className: "atlas-select",
+            children: countries.filter(item => item.code !== country.code).map(item => /*#__PURE__*/(0, _jsxDevRuntime.jsxDEV)("option", {
+              value: item.code,
+              children: item.name
+            }, item.code, false, {
+              fileName: _jsxFileName,
+              lineNumber: 75,
+              columnNumber: 969
+            }, void 0))
+          }, void 0, false, {
+            fileName: _jsxFileName,
+            lineNumber: 75,
+            columnNumber: 798
+          }, void 0)]
+        }, void 0, true, {
+          fileName: _jsxFileName,
+          lineNumber: 75,
+          columnNumber: 745
+        }, void 0)]
+      }, void 0, true, {
+        fileName: _jsxFileName,
+        lineNumber: 75,
+        columnNumber: 415
+      }, void 0), /*#__PURE__*/(0, _jsxDevRuntime.jsxDEV)("p", {
+        className: "atlas-chart__note",
+        children: "\u0413\u043E\u0434\u044B \u043D\u0430\u0431\u043B\u044E\u0434\u0435\u043D\u0438\u0439 \u043C\u043E\u0433\u0443\u0442 \u0440\u0430\u0437\u043B\u0438\u0447\u0430\u0442\u044C\u0441\u044F: \u043F\u0435\u0440\u0438\u043E\u0434 \u0443\u043A\u0430\u0437\u0430\u043D \u0440\u044F\u0434\u043E\u043C \u0441 \u043A\u0430\u0436\u0434\u044B\u043C \u0437\u043D\u0430\u0447\u0435\u043D\u0438\u0435\u043C."
+      }, void 0, false, {
+        fileName: _jsxFileName,
+        lineNumber: 75,
+        columnNumber: 1056
+      }, void 0), /*#__PURE__*/(0, _jsxDevRuntime.jsxDEV)("div", {
+        className: "atlas-table-wrap",
+        children: /*#__PURE__*/(0, _jsxDevRuntime.jsxDEV)("table", {
+          className: "atlas-table atlas-table_compare",
+          children: [/*#__PURE__*/(0, _jsxDevRuntime.jsxDEV)("thead", {
+            children: /*#__PURE__*/(0, _jsxDevRuntime.jsxDEV)("tr", {
+              children: [/*#__PURE__*/(0, _jsxDevRuntime.jsxDEV)("th", {
+                className: "atlas-table__heading atlas-table__heading_name",
+                children: "\u041F\u043E\u043A\u0430\u0437\u0430\u0442\u0435\u043B\u044C"
+              }, void 0, false, {
+                fileName: _jsxFileName,
+                lineNumber: 75,
+                columnNumber: 1263
+              }, void 0), /*#__PURE__*/(0, _jsxDevRuntime.jsxDEV)("th", {
+                className: "atlas-table__heading",
+                children: country.name
+              }, void 0, false, {
+                fileName: _jsxFileName,
+                lineNumber: 75,
+                columnNumber: 1341
+              }, void 0), /*#__PURE__*/(0, _jsxDevRuntime.jsxDEV)("th", {
+                className: "atlas-table__heading",
+                children: peer.name
+              }, void 0, false, {
+                fileName: _jsxFileName,
+                lineNumber: 75,
+                columnNumber: 1397
+              }, void 0)]
+            }, void 0, true, {
+              fileName: _jsxFileName,
+              lineNumber: 75,
+              columnNumber: 1259
+            }, void 0)
+          }, void 0, false, {
+            fileName: _jsxFileName,
+            lineNumber: 75,
+            columnNumber: 1252
+          }, void 0), /*#__PURE__*/(0, _jsxDevRuntime.jsxDEV)("tbody", {
+            children: (0, _atlasData.countryRows)(country).map(row => {
+              const other = (0, _atlasData.countryMetric)(peer, row.key);
+              return /*#__PURE__*/(0, _jsxDevRuntime.jsxDEV)("tr", {
+                children: [/*#__PURE__*/(0, _jsxDevRuntime.jsxDEV)("td", {
+                  className: "atlas-table__cell atlas-table__cell_name",
+                  children: [/*#__PURE__*/(0, _jsxDevRuntime.jsxDEV)("strong", {
+                    children: row.label
+                  }, void 0, false, {
+                    fileName: _jsxFileName,
+                    lineNumber: 77,
+                    columnNumber: 99
+                  }, void 0), /*#__PURE__*/(0, _jsxDevRuntime.jsxDEV)("small", {
+                    className: "atlas-table__detail",
+                    children: row.unit
+                  }, void 0, false, {
+                    fileName: _jsxFileName,
+                    lineNumber: 77,
+                    columnNumber: 127
+                  }, void 0)]
+                }, void 0, true, {
+                  fileName: _jsxFileName,
+                  lineNumber: 77,
+                  columnNumber: 42
+                }, void 0), /*#__PURE__*/(0, _jsxDevRuntime.jsxDEV)("td", {
+                  className: "atlas-table__cell",
+                  children: [row.display, /*#__PURE__*/(0, _jsxDevRuntime.jsxDEV)("small", {
+                    className: "atlas-table__detail",
+                    children: row.year
+                  }, void 0, false, {
+                    fileName: _jsxFileName,
+                    lineNumber: 77,
+                    columnNumber: 236
+                  }, void 0)]
+                }, void 0, true, {
+                  fileName: _jsxFileName,
+                  lineNumber: 77,
+                  columnNumber: 189
+                }, void 0), /*#__PURE__*/(0, _jsxDevRuntime.jsxDEV)("td", {
+                  className: "atlas-table__cell",
+                  children: [other.display, /*#__PURE__*/(0, _jsxDevRuntime.jsxDEV)("small", {
+                    className: "atlas-table__detail",
+                    children: other.year
+                  }, void 0, false, {
+                    fileName: _jsxFileName,
+                    lineNumber: 77,
+                    columnNumber: 347
+                  }, void 0)]
+                }, void 0, true, {
+                  fileName: _jsxFileName,
+                  lineNumber: 77,
+                  columnNumber: 298
+                }, void 0)]
+              }, row.key, true, {
+                fileName: _jsxFileName,
+                lineNumber: 77,
+                columnNumber: 24
+              }, void 0);
+            })
+          }, void 0, false, {
+            fileName: _jsxFileName,
+            lineNumber: 75,
+            columnNumber: 1463
+          }, void 0)]
+        }, void 0, true, {
+          fileName: _jsxFileName,
+          lineNumber: 75,
+          columnNumber: 1201
+        }, void 0)
+      }, void 0, false, {
+        fileName: _jsxFileName,
+        lineNumber: 75,
+        columnNumber: 1167
+      }, void 0)]
+    }, void 0, true, {
+      fileName: _jsxFileName,
+      lineNumber: 75,
+      columnNumber: 16
+    }, void 0), /*#__PURE__*/(0, _jsxDevRuntime.jsxDEV)("section", {
+      className: "atlas-method atlas-section",
+      children: [/*#__PURE__*/(0, _jsxDevRuntime.jsxDEV)("div", {
+        children: /*#__PURE__*/(0, _jsxDevRuntime.jsxDEV)("h2", {
+          className: "atlas-section__title",
+          children: "\u0418\u0441\u0442\u043E\u0447\u043D\u0438\u043A\u0438 \u0434\u0430\u043D\u043D\u044B\u0445"
+        }, void 0, false, {
+          fileName: _jsxFileName,
+          lineNumber: 79,
+          columnNumber: 54
+        }, void 0)
+      }, void 0, false, {
+        fileName: _jsxFileName,
+        lineNumber: 79,
+        columnNumber: 49
+      }, void 0), /*#__PURE__*/(0, _jsxDevRuntime.jsxDEV)("div", {
+        children: [/*#__PURE__*/(0, _jsxDevRuntime.jsxDEV)("p", {
+          className: "atlas-method__text",
+          children: "\u0410\u0442\u043B\u0430\u0441 \u0438\u0441\u043F\u043E\u043B\u044C\u0437\u0443\u0435\u0442 \u0442\u0435\u043A\u0443\u0449\u0438\u0435 \u0434\u0430\u043D\u043D\u044B\u0435 \u0441\u0442\u0440\u0430\u043D \u0438\u0437 \u0431\u0440\u0438\u0444\u043E\u0432. \u041F\u043E\u0441\u043B\u0435 \u0438\u043C\u043F\u043E\u0440\u0442\u0430 \u043E\u0431\u043D\u043E\u0432\u043B\u044F\u044E\u0442\u0441\u044F \u043E\u0431\u0430 \u043F\u0440\u0435\u0434\u0441\u0442\u0430\u0432\u043B\u0435\u043D\u0438\u044F. \u0417\u0434\u0435\u0441\u044C \u0441\u043E\u0445\u0440\u0430\u043D\u0435\u043D\u044B \u0438\u0441\u0445\u043E\u0434\u043D\u044B\u0435 \u0437\u043D\u0430\u0447\u0435\u043D\u0438\u044F \u0438 \u043E\u043A\u0440\u0443\u0433\u043B\u0435\u043D\u0438\u0435; \u043E\u0442\u0441\u0443\u0442\u0441\u0442\u0432\u0438\u0435 \u043D\u0430\u0431\u043B\u044E\u0434\u0435\u043D\u0438\u044F \u043E\u0431\u043E\u0437\u043D\u0430\u0447\u0435\u043D\u043E \u043A\u0430\u043A \xAB\u041D\u0435\u0442 \u0434\u0430\u043D\u043D\u044B\u0445\xBB."
+        }, void 0, false, {
+          fileName: _jsxFileName,
+          lineNumber: 79,
+          columnNumber: 123
+        }, void 0), /*#__PURE__*/(0, _jsxDevRuntime.jsxDEV)("details", {
+          className: "atlas-method__details",
+          children: [/*#__PURE__*/(0, _jsxDevRuntime.jsxDEV)("summary", {
+            className: "atlas-method__summary",
+            children: ["\u041F\u043E\u043A\u0430\u0437\u0430\u0442\u0435\u043B\u0438 \u0438 \u0438\u0441\u0442\u043E\u0447\u043D\u0438\u043A\u0438: ", country.name]
+          }, void 0, true, {
+            fileName: _jsxFileName,
+            lineNumber: 79,
+            columnNumber: 396
+          }, void 0), /*#__PURE__*/(0, _jsxDevRuntime.jsxDEV)("dl", {
+            className: "atlas-method__sources",
+            children: (0, _atlasData.countryRows)(country).map(row => /*#__PURE__*/(0, _jsxDevRuntime.jsxDEV)(_react.default.Fragment, {
+              children: [/*#__PURE__*/(0, _jsxDevRuntime.jsxDEV)("dt", {
+                className: "atlas-method__indicator",
+                children: [row.label, " \xB7 ", row.year]
+              }, void 0, true, {
+                fileName: _jsxFileName,
+                lineNumber: 79,
+                columnNumber: 588
+              }, void 0), /*#__PURE__*/(0, _jsxDevRuntime.jsxDEV)("dd", {
+                className: "atlas-method__source",
+                children: row.source
+              }, void 0, false, {
+                fileName: _jsxFileName,
+                lineNumber: 79,
+                columnNumber: 657
+              }, void 0)]
+            }, row.key, true, {
+              fileName: _jsxFileName,
+              lineNumber: 79,
+              columnNumber: 558
+            }, void 0))
+          }, void 0, false, {
+            fileName: _jsxFileName,
+            lineNumber: 79,
+            columnNumber: 487
+          }, void 0), /*#__PURE__*/(0, _jsxDevRuntime.jsxDEV)("p", {
+            className: "atlas-method__text",
+            children: "\u0414\u043B\u044F \u0441\u043E\u0440\u0442\u0438\u0440\u043E\u0432\u043A\u0438 \u0438 \u043A\u0430\u0440\u0442\u044B \u0438\u0441\u043F\u043E\u043B\u044C\u0437\u0443\u044E\u0442\u0441\u044F \u043E\u043A\u0440\u0443\u0433\u043B\u0451\u043D\u043D\u044B\u0435 \u0437\u043D\u0430\u0447\u0435\u043D\u0438\u044F \u0438\u0437 \u0431\u0440\u0438\u0444\u043E\u0432. \u0413\u0440\u0443\u043F\u043F\u044B \u0446\u0432\u0435\u0442\u043E\u0432 \u043E\u0442\u0440\u0430\u0436\u0430\u044E\u0442 \u0440\u0430\u0441\u043F\u0440\u0435\u0434\u0435\u043B\u0435\u043D\u0438\u0435 \u0437\u043D\u0430\u0447\u0435\u043D\u0438\u0439, \u0430 \u043D\u0435 \u043E\u0446\u0435\u043D\u043A\u0443 \u043A\u0430\u0447\u0435\u0441\u0442\u0432\u0430 \u0441\u0442\u0440\u0430\u043D\u044B. \u041F\u0435\u0440\u0438\u043E\u0434\u044B \u043D\u0430\u0431\u043B\u044E\u0434\u0435\u043D\u0438\u0439 \u043C\u043E\u0433\u0443\u0442 \u0440\u0430\u0437\u043B\u0438\u0447\u0430\u0442\u044C\u0441\u044F."
+          }, void 0, false, {
+            fileName: _jsxFileName,
+            lineNumber: 79,
+            columnNumber: 735
+          }, void 0)]
+        }, void 0, true, {
+          fileName: _jsxFileName,
+          lineNumber: 79,
+          columnNumber: 353
+        }, void 0), /*#__PURE__*/(0, _jsxDevRuntime.jsxDEV)("a", {
+          href: "https://www.naturalearthdata.com/",
+          target: "_blank",
+          rel: "noreferrer",
+          className: "atlas-method__link",
+          children: ["\u0413\u0435\u043E\u0433\u0440\u0430\u0444\u0438\u044F: Natural Earth, 1:50m ", /*#__PURE__*/(0, _jsxDevRuntime.jsxDEV)(_AtlasIcon.default, {
+            name: "external",
+            size: 14
+          }, void 0, false, {
+            fileName: _jsxFileName,
+            lineNumber: 79,
+            columnNumber: 1104
+          }, void 0)]
+        }, void 0, true, {
+          fileName: _jsxFileName,
+          lineNumber: 79,
+          columnNumber: 964
+        }, void 0)]
+      }, void 0, true, {
+        fileName: _jsxFileName,
+        lineNumber: 79,
+        columnNumber: 118
+      }, void 0)]
+    }, void 0, true, {
+      fileName: _jsxFileName,
+      lineNumber: 79,
+      columnNumber: 1
+    }, void 0)]
+  }, void 0, true);
+};
+var _default = exports.default = AtlasCountry;
+//# sourceMappingURL=data:application/json;charset=utf-8;base64,eyJ2ZXJzaW9uIjozLCJuYW1lcyI6WyJfcmVhY3QiLCJfaW50ZXJvcFJlcXVpcmVXaWxkY2FyZCIsInJlcXVpcmUiLCJfY291bnRyaWVzIiwiX2F0bGFzRGF0YSIsIl9yb3V0ZSIsIl9BdGxhc0NoYXJ0cyIsIl9pbnRlcm9wUmVxdWlyZURlZmF1bHQiLCJfQXRsYXNJbnRybyIsIl9BdGxhc0NvdW50cnlTZWxlY3QiLCJfQXRsYXNJY29uIiwiX2pzeERldlJ1bnRpbWUiLCJfanN4RmlsZU5hbWUiLCJNZXRyaWNDYXJkIiwiY291bnRyeSIsIm1ldHJpYyIsImRhdGEiLCJjb3VudHJ5TWV0cmljIiwia2V5IiwianN4REVWIiwiY2xhc3NOYW1lIiwiY2hpbGRyZW4iLCJsYWJlbCIsImZpbGVOYW1lIiwibGluZU51bWJlciIsImNvbHVtbk51bWJlciIsInZhbHVlIiwiZGlzcGxheSIsInVuaXQiLCJ5ZWFyIiwiQXRsYXNDb3VudHJ5Iiwib25Db3VudHJ5Iiwib25CcmllZiIsIl9jb3VudHJ5JHRleHQiLCJjb3VudHJpZXMiLCJDT1VOVFJJRVMiLCJ0b3BpYyIsInNldFRvcGljIiwidXNlU3RhdGUiLCJjb21wYXJpc29uIiwic2V0Q29tcGFyaXNvbiIsInNlY29uZENvZGUiLCJzZXRTZWNvbmRDb2RlIiwiY29kZSIsImNvbXBhcmVSZWYiLCJ1c2VSZWYiLCJ0b3BpY01ldHJpY3MiLCJNRVRSSUNTIiwiZmlsdGVyIiwiaXRlbSIsInBlZXIiLCJmaW5kIiwic2Nyb2xsVG8iLCJyZWYiLCJfcmVmJGN1cnJlbnQiLCJjdXJyZW50Iiwic2Nyb2xsSW50b1ZpZXciLCJiZWhhdmlvciIsIndpbmRvdyIsIm1hdGNoTWVkaWEiLCJtYXRjaGVzIiwiYmxvY2siLCJzZWxlY3RDb3VudHJ5Iiwib3BlbkNvbXBhcmUiLCJzZXRUaW1lb3V0IiwiZW5lcmd5RGVzY3JpcHRpb24iLCJoaWRkZW4iLCJpbmNsdWRlcyIsInBsYWluVGV4dCIsInRleHQiLCJGcmFnbWVudCIsImhyZWYiLCJhdGxhc0hyZWYiLCJuYW1lIiwiZGVmYXVsdCIsInR5cGUiLCJvbkNsaWNrIiwiZG93bmxvYWRBdGxhc0NzdiIsInNpemUiLCJpZCIsInJvbGUiLCJUT1BJQ1MiLCJtYXAiLCJudW1iZXIiLCJsZW5ndGgiLCJvbkNoYW5nZSIsImV2ZW50IiwidGFyZ2V0IiwiY291bnRyeVJvd3MiLCJyb3ciLCJvdGhlciIsInNvdXJjZSIsInJlbCIsIl9kZWZhdWx0IiwiZXhwb3J0cyJdLCJzb3VyY2VzIjpbIkF0bGFzQ291bnRyeS5qc3giXSwic291cmNlc0NvbnRlbnQiOlsiaW1wb3J0IFJlYWN0LCB7IHVzZVJlZiwgdXNlU3RhdGUgfSBmcm9tICdyZWFjdCc7XHJcbmltcG9ydCB7IENPVU5UUklFUyB9IGZyb20gJy4uLy4uL2RhdGEvY291bnRyaWVzJztcclxuaW1wb3J0IHsgTUVUUklDUywgVE9QSUNTLCBjb3VudHJ5TWV0cmljLCBjb3VudHJ5Um93cywgZG93bmxvYWRBdGxhc0NzdiwgcGxhaW5UZXh0IH0gZnJvbSAnLi4vLi4vdXRpbHMvYXRsYXNEYXRhJztcclxuaW1wb3J0IHsgYXRsYXNIcmVmIH0gZnJvbSAnLi4vLi4vdXRpbHMvcm91dGUnO1xyXG5pbXBvcnQgQ291bnRyeUNoYXJ0IGZyb20gJy4vQXRsYXNDaGFydHMnO1xyXG5pbXBvcnQgQXRsYXNJbnRybyBmcm9tICcuL0F0bGFzSW50cm8nO1xyXG5pbXBvcnQgQXRsYXNDb3VudHJ5U2VsZWN0IGZyb20gJy4vQXRsYXNDb3VudHJ5U2VsZWN0JztcclxuaW1wb3J0IEljb24gZnJvbSAnLi9BdGxhc0ljb24nO1xyXG5cclxuY29uc3QgTWV0cmljQ2FyZCA9ICh7IGNvdW50cnksIG1ldHJpYyB9KSA9PiB7XHJcbiAgY29uc3QgZGF0YSA9IGNvdW50cnlNZXRyaWMoY291bnRyeSwgbWV0cmljLmtleSk7XHJcbiAgcmV0dXJuIDxkaXYgY2xhc3NOYW1lPVwiYXRsYXMtc3RhdFwiPlxyXG4gICAgPHNwYW4gY2xhc3NOYW1lPVwiYXRsYXMtc3RhdF9fbGFiZWxcIj57bWV0cmljLmxhYmVsfTwvc3Bhbj5cclxuICAgIDxkaXYgY2xhc3NOYW1lPVwiYXRsYXMtc3RhdF9fbWVhc3VyZW1lbnRcIj5cclxuICAgICAgPHN0cm9uZyBjbGFzc05hbWU9e2BhdGxhcy1zdGF0X192YWx1ZSR7ZGF0YS52YWx1ZSA9PT0gbnVsbCA/ICcgYXRsYXMtc3RhdF9fdmFsdWVfbWlzc2luZycgOiAnJ31gfT57ZGF0YS5kaXNwbGF5fTwvc3Ryb25nPlxyXG4gICAgICB7ZGF0YS52YWx1ZSAhPT0gbnVsbCAmJiA8c21hbGwgY2xhc3NOYW1lPVwiYXRsYXMtc3RhdF9fdW5pdFwiPnttZXRyaWMudW5pdH08L3NtYWxsPn1cclxuICAgIDwvZGl2PlxyXG4gICAgPHAgY2xhc3NOYW1lPVwiYXRsYXMtc3RhdF9feWVhclwiPntkYXRhLnllYXJ9PC9wPlxyXG4gIDwvZGl2PjtcclxufTtcclxuXHJcbmNvbnN0IEF0bGFzQ291bnRyeSA9ICh7IGNvdW50cnksIG9uQ291bnRyeSwgb25CcmllZiB9KSA9PiB7XHJcbiAgY29uc3QgY291bnRyaWVzID0gQ09VTlRSSUVTO1xyXG4gIGNvbnN0IFt0b3BpYywgc2V0VG9waWNdID0gdXNlU3RhdGUoJ2Vjb25vbXknKTtcclxuICBjb25zdCBbY29tcGFyaXNvbiwgc2V0Q29tcGFyaXNvbl0gPSB1c2VTdGF0ZShmYWxzZSk7XHJcbiAgY29uc3QgW3NlY29uZENvZGUsIHNldFNlY29uZENvZGVdID0gdXNlU3RhdGUoY291bnRyeS5jb2RlID09PSAnS0VOJyA/ICdaQUYnIDogJ0tFTicpO1xyXG4gIGNvbnN0IGNvbXBhcmVSZWYgPSB1c2VSZWYobnVsbCk7XHJcbiAgY29uc3QgdG9waWNNZXRyaWNzID0gTUVUUklDUy5maWx0ZXIoaXRlbSA9PiBpdGVtLnRvcGljID09PSB0b3BpYyk7XHJcbiAgY29uc3QgcGVlciA9IGNvdW50cmllcy5maW5kKGl0ZW0gPT4gaXRlbS5jb2RlID09PSBzZWNvbmRDb2RlICYmIGl0ZW0uY29kZSAhPT0gY291bnRyeS5jb2RlKSB8fCBjb3VudHJpZXMuZmluZChpdGVtID0+IGl0ZW0uY29kZSAhPT0gY291bnRyeS5jb2RlKTtcclxuICBjb25zdCBzY3JvbGxUbyA9IHJlZiA9PiByZWYuY3VycmVudD8uc2Nyb2xsSW50b1ZpZXcoeyBiZWhhdmlvcjogd2luZG93Lm1hdGNoTWVkaWEoJyhwcmVmZXJzLXJlZHVjZWQtbW90aW9uOiByZWR1Y2UpJykubWF0Y2hlcyA/ICdhdXRvJyA6ICdzbW9vdGgnLCBibG9jazogJ3N0YXJ0JyB9KTtcclxuICBjb25zdCBzZWxlY3RDb3VudHJ5ID0gY29kZSA9PiBvbkNvdW50cnkoY29kZSk7XHJcbiAgY29uc3Qgb3BlbkNvbXBhcmUgPSAoKSA9PiB7IHNldENvbXBhcmlzb24odHJ1ZSk7IHNldFRpbWVvdXQoKCkgPT4gc2Nyb2xsVG8oY29tcGFyZVJlZiksIDApOyB9O1xyXG4gIGNvbnN0IGVuZXJneURlc2NyaXB0aW9uID0gKGNvdW50cnkuaGlkZGVuIHx8IFtdKS5pbmNsdWRlcygncDEtZWxfdGV4dCcpID8gJycgOiBwbGFpblRleHQoY291bnRyeS50ZXh0Py5bJ3AxLWVsX3RleHQnXSk7XHJcbiAgcmV0dXJuIDw+XHJcbiAgICA8ZGl2IGNsYXNzTmFtZT1cImF0bGFzLWNvdW50cnktbmF2XCI+XHJcbiAgICAgIDxuYXYgY2xhc3NOYW1lPVwiYXRsYXMtYnJlYWRjcnVtYnNcIiBhcmlhLWxhYmVsPVwi0J/Rg9GC0Ywg0YHRgtGA0LDQvdC40YbRi1wiPlxyXG4gICAgICAgIDxhIGNsYXNzTmFtZT1cImF0bGFzLWJyZWFkY3J1bWJzX19saW5rXCIgaHJlZj17YXRsYXNIcmVmKCl9PtCQ0YTRgNC40LrQsDwvYT5cclxuICAgICAgICA8c3BhbiBhcmlhLWhpZGRlbj1cInRydWVcIj4vPC9zcGFuPjxzcGFuIGFyaWEtY3VycmVudD1cInBhZ2VcIj57Y291bnRyeS5uYW1lfTwvc3Bhbj5cclxuICAgICAgPC9uYXY+XHJcbiAgICAgIDxkaXYgY2xhc3NOYW1lPVwiYXRsYXMtY291bnRyeS1uYXZfX2NvbnRyb2xzXCI+XHJcbiAgICAgICAgPEF0bGFzQ291bnRyeVNlbGVjdCBjb3VudHJ5PXtjb3VudHJ5fSBjb3VudHJpZXM9e2NvdW50cmllc30gb25Db3VudHJ5PXtvbkNvdW50cnl9IC8+XHJcbiAgICAgICAgPGRpdiBjbGFzc05hbWU9XCJhdGxhcy1hY3Rpb25zIGF0bGFzLWNvdW50cnktbmF2X19hY3Rpb25zXCI+XHJcbiAgICAgICAgICA8YnV0dG9uIGNsYXNzTmFtZT1cImF0bGFzLWJ1dHRvbiBhdGxhcy1idXR0b25fbGlnaHQgYXRsYXMtY291bnRyeS1uYXZfX2J1dHRvblwiIHR5cGU9XCJidXR0b25cIiBvbkNsaWNrPXsoKSA9PiBkb3dubG9hZEF0bGFzQ3N2KFtjb3VudHJ5XSl9PlxyXG4gICAgICAgICAgICA8SWNvbiBuYW1lPVwiZG93bmxvYWRcIiBzaXplPXsxNn0gLz4g0JTQsNC90L3Ri9C1IENTVlxyXG4gICAgICAgICAgPC9idXR0b24+XHJcbiAgICAgICAgICA8YnV0dG9uIGNsYXNzTmFtZT1cImF0bGFzLWJ1dHRvbiBhdGxhcy1jb3VudHJ5LW5hdl9fYnV0dG9uXCIgdHlwZT1cImJ1dHRvblwiIG9uQ2xpY2s9eygpID0+IG9uQnJpZWYoY291bnRyeS5jb2RlKX0+XHJcbiAgICAgICAgICAgINCe0YLQutGA0YvRgtGMINCx0YDQuNGEIDxJY29uIHNpemU9ezE2fSAvPlxyXG4gICAgICAgICAgPC9idXR0b24+XHJcbiAgICAgICAgPC9kaXY+XHJcbiAgICAgIDwvZGl2PlxyXG4gICAgPC9kaXY+XHJcbiAgICA8QXRsYXNJbnRybyBjb3VudHJ5PXtjb3VudHJ5fSAvPlxyXG4gICAgPHNlY3Rpb24gY2xhc3NOYW1lPVwiYXRsYXMtcHJvZmlsZSBhdGxhcy1zZWN0aW9uXCIgaWQ9XCJhdGxhcy1jb3VudHJ5XCIgYXJpYS1sYWJlbGxlZGJ5PVwiYXRsYXMtdG9waWNzLWhlYWRpbmdcIj5cclxuICAgICAgICAgIDxkaXYgY2xhc3NOYW1lPVwiYXRsYXMtc2VjdGlvbl9fdG9wXCI+XHJcbiAgICAgICAgICAgIDxoMiBpZD1cImF0bGFzLXRvcGljcy1oZWFkaW5nXCIgY2xhc3NOYW1lPVwiYXRsYXMtc2VjdGlvbl9fdGl0bGUgYXRsYXMtcHJvZmlsZV9fdGl0bGVcIj7Qn9C+0LrQsNC30LDRgtC10LvQuCDQv9C+INGC0LXQvNCw0Lw8L2gyPlxyXG4gICAgICAgICAgICA8YnV0dG9uIHR5cGU9XCJidXR0b25cIiBvbkNsaWNrPXtvcGVuQ29tcGFyZX0gY2xhc3NOYW1lPVwiYXRsYXMtYnV0dG9uIGF0bGFzLWJ1dHRvbl9saWdodFwiPtCh0YDQsNCy0L3QuNGC0Ywg0YHRgtGA0LDQvdGLIDxJY29uIG5hbWU9XCJjb21wYXJlXCIgc2l6ZT17MTh9IC8+PC9idXR0b24+XHJcbiAgICAgICAgICA8L2Rpdj5cclxuICAgICAgICAgIDxkaXYgY2xhc3NOYW1lPVwiYXRsYXMtdGFic1wiIHJvbGU9XCJ0YWJsaXN0XCIgYXJpYS1sYWJlbD1cItCi0LXQvNCwINC/0L7QutCw0LfQsNGC0LXQu9C10LlcIj57VE9QSUNTLm1hcChpdGVtID0+IDxidXR0b24gdHlwZT1cImJ1dHRvblwiIHJvbGU9XCJ0YWJcIiBhcmlhLXNlbGVjdGVkPXt0b3BpYyA9PT0gaXRlbS5rZXl9IGlkPXtgYXRsYXMtdGFiLSR7aXRlbS5rZXl9YH0gYXJpYS1jb250cm9scz1cImF0bGFzLXRvcGljLXBhbmVsXCIgY2xhc3NOYW1lPXtgYXRsYXMtdGFiJHt0b3BpYyA9PT0gaXRlbS5rZXkgPyAnIGF0bGFzLXRhYl9hY3RpdmUnIDogJyd9YH0ga2V5PXtpdGVtLmtleX0gb25DbGljaz17KCkgPT4gc2V0VG9waWMoaXRlbS5rZXkpfT48c3BhbiBjbGFzc05hbWU9XCJhdGxhcy10YWJfX251bWJlclwiPntpdGVtLm51bWJlcn08L3NwYW4+e2l0ZW0ubGFiZWx9PC9idXR0b24+KX08L2Rpdj5cclxuICAgICAgICAgIDxkaXYgaWQ9XCJhdGxhcy10b3BpYy1wYW5lbFwiIHJvbGU9XCJ0YWJwYW5lbFwiIGFyaWEtbGFiZWxsZWRieT17YGF0bGFzLXRhYi0ke3RvcGljfWB9PlxyXG4gICAgICAgICAgICB7dG9waWMgIT09ICdlbmVyZ3knICYmIHRvcGljTWV0cmljcy5sZW5ndGggPiAwICYmIDxkaXYgY2xhc3NOYW1lPVwiYXRsYXMtc3RhdHNcIj57dG9waWNNZXRyaWNzLm1hcChpdGVtID0+IDxNZXRyaWNDYXJkIG1ldHJpYz17aXRlbX0gY291bnRyeT17Y291bnRyeX0ga2V5PXtpdGVtLmtleX0gLz4pfTwvZGl2Pn1cclxuICAgICAgICAgICAgPGRpdiBjbGFzc05hbWU9e2BhdGxhcy1wcm9maWxlX19ib2R5ICR7dG9waWMgPT09ICdlbmVyZ3knID8gJ2F0bGFzLXByb2ZpbGVfX2JvZHlfZW5lcmd5JyA6ICdhdGxhcy1wcm9maWxlX19ib2R5X3dpZGUnfWB9PlxyXG4gICAgICAgICAgICAgIDxkaXYgY2xhc3NOYW1lPVwiYXRsYXMtcHJvZmlsZV9fY29udGVudFwiPlxyXG4gICAgICAgICAgICAgICAge3RvcGljID09PSAnZW5lcmd5JyAmJiBlbmVyZ3lEZXNjcmlwdGlvbiAmJiA8YXNpZGUgY2xhc3NOYW1lPVwiYXRsYXMtY29udGV4dCBhdGxhcy1jb250ZXh0X2VuZXJneVwiPlxyXG4gICAgICAgICAgICAgICAgICA8aDMgY2xhc3NOYW1lPVwiYXRsYXMtY29udGV4dF9fdGl0bGVcIj7QrdC90LXRgNCz0LXRgtC40YfQtdGB0LrQuNC5INC/0YDQvtGE0LjQu9GMPC9oMz5cclxuICAgICAgICAgICAgICAgICAgPHAgY2xhc3NOYW1lPVwiYXRsYXMtY29udGV4dF9fdGV4dFwiPntlbmVyZ3lEZXNjcmlwdGlvbn08L3A+XHJcbiAgICAgICAgICAgICAgICA8L2FzaWRlPn1cclxuICAgICAgICAgICAgICAgIDxDb3VudHJ5Q2hhcnQgY291bnRyeT17Y291bnRyeX0gdG9waWM9e3RvcGljfSAvPlxyXG4gICAgICAgICAgICAgIDwvZGl2PlxyXG4gICAgICAgICAgICAgIHt0b3BpYyA9PT0gJ2VuZXJneScgJiYgPGFzaWRlIGNsYXNzTmFtZT1cImF0bGFzLXN0YXRzIGF0bGFzLXN0YXRzX2VuZXJneVwiIGFyaWEtbGFiZWw9XCLQn9C+0LrQsNC30LDRgtC10LvQuCDRjdC90LXRgNCz0LXRgtC40LrQuFwiPlxyXG4gICAgICAgICAgICAgICAge3RvcGljTWV0cmljcy5tYXAoaXRlbSA9PiA8TWV0cmljQ2FyZCBtZXRyaWM9e2l0ZW19IGNvdW50cnk9e2NvdW50cnl9IGtleT17aXRlbS5rZXl9IC8+KX1cclxuICAgICAgICAgICAgICA8L2FzaWRlPn1cclxuICAgICAgICAgICAgPC9kaXY+XHJcbiAgICAgICAgICA8L2Rpdj5cclxuICAgICAgICA8L3NlY3Rpb24+XHJcbntjb21wYXJpc29uICYmIDxzZWN0aW9uIGNsYXNzTmFtZT1cImF0bGFzLWNvbXBhcmUgYXRsYXMtc2VjdGlvblwiIHJlZj17Y29tcGFyZVJlZn0gYXJpYS1sYWJlbGxlZGJ5PVwiYXRsYXMtY29tcGFyZS1oZWFkaW5nXCI+PGRpdiBjbGFzc05hbWU9XCJhdGxhcy1zZWN0aW9uX190b3BcIj48ZGl2PjxoMiBpZD1cImF0bGFzLWNvbXBhcmUtaGVhZGluZ1wiIGNsYXNzTmFtZT1cImF0bGFzLXNlY3Rpb25fX3RpdGxlXCI+0KHRgNCw0LLQvdC10L3QuNC1INC/0L7QutCw0LfQsNGC0LXQu9C10Lk8L2gyPjwvZGl2PjxidXR0b24gdHlwZT1cImJ1dHRvblwiIGNsYXNzTmFtZT1cImF0bGFzLWljb24tYnV0dG9uXCIgYXJpYS1sYWJlbD1cItCX0LDQutGA0YvRgtGMINGB0YDQsNCy0L3QtdC90LjQtVwiIG9uQ2xpY2s9eygpID0+IHNldENvbXBhcmlzb24oZmFsc2UpfT48SWNvbiBuYW1lPVwiY2xvc2VcIiAvPjwvYnV0dG9uPjwvZGl2PjxkaXYgY2xhc3NOYW1lPVwiYXRsYXMtY29tcGFyZV9fc2VsZWN0b3JzXCI+PGxhYmVsIGNsYXNzTmFtZT1cImF0bGFzLWNvbXBhcmVfX2ZpZWxkXCI+0J/QtdGA0LLQsNGPINGB0YLRgNCw0L3QsDxzZWxlY3QgdmFsdWU9e2NvdW50cnkuY29kZX0gb25DaGFuZ2U9e2V2ZW50ID0+IHNlbGVjdENvdW50cnkoZXZlbnQudGFyZ2V0LnZhbHVlKX0gY2xhc3NOYW1lPVwiYXRsYXMtc2VsZWN0XCI+e2NvdW50cmllcy5tYXAoaXRlbSA9PiA8b3B0aW9uIGtleT17aXRlbS5jb2RlfSB2YWx1ZT17aXRlbS5jb2RlfT57aXRlbS5uYW1lfTwvb3B0aW9uPil9PC9zZWxlY3Q+PC9sYWJlbD48SWNvbiBuYW1lPVwiY29tcGFyZVwiIC8+PGxhYmVsIGNsYXNzTmFtZT1cImF0bGFzLWNvbXBhcmVfX2ZpZWxkXCI+0JLRgtC+0YDQsNGPINGB0YLRgNCw0L3QsDxzZWxlY3QgdmFsdWU9e3BlZXIuY29kZX0gb25DaGFuZ2U9e2V2ZW50ID0+IHNldFNlY29uZENvZGUoZXZlbnQudGFyZ2V0LnZhbHVlKX0gY2xhc3NOYW1lPVwiYXRsYXMtc2VsZWN0XCI+e2NvdW50cmllcy5maWx0ZXIoaXRlbSA9PiBpdGVtLmNvZGUgIT09IGNvdW50cnkuY29kZSkubWFwKGl0ZW0gPT4gPG9wdGlvbiBrZXk9e2l0ZW0uY29kZX0gdmFsdWU9e2l0ZW0uY29kZX0+e2l0ZW0ubmFtZX08L29wdGlvbj4pfTwvc2VsZWN0PjwvbGFiZWw+PC9kaXY+PHAgY2xhc3NOYW1lPVwiYXRsYXMtY2hhcnRfX25vdGVcIj7Qk9C+0LTRiyDQvdCw0LHQu9GO0LTQtdC90LjQuSDQvNC+0LPRg9GCINGA0LDQt9C70LjRh9Cw0YLRjNGB0Y86INC/0LXRgNC40L7QtCDRg9C60LDQt9Cw0L0g0YDRj9C00L7QvCDRgSDQutCw0LbQtNGL0Lwg0LfQvdCw0YfQtdC90LjQtdC8LjwvcD48ZGl2IGNsYXNzTmFtZT1cImF0bGFzLXRhYmxlLXdyYXBcIj48dGFibGUgY2xhc3NOYW1lPVwiYXRsYXMtdGFibGUgYXRsYXMtdGFibGVfY29tcGFyZVwiPjx0aGVhZD48dHI+PHRoIGNsYXNzTmFtZT1cImF0bGFzLXRhYmxlX19oZWFkaW5nIGF0bGFzLXRhYmxlX19oZWFkaW5nX25hbWVcIj7Qn9C+0LrQsNC30LDRgtC10LvRjDwvdGg+PHRoIGNsYXNzTmFtZT1cImF0bGFzLXRhYmxlX19oZWFkaW5nXCI+e2NvdW50cnkubmFtZX08L3RoPjx0aCBjbGFzc05hbWU9XCJhdGxhcy10YWJsZV9faGVhZGluZ1wiPntwZWVyLm5hbWV9PC90aD48L3RyPjwvdGhlYWQ+PHRib2R5Pntjb3VudHJ5Um93cyhjb3VudHJ5KS5tYXAocm93ID0+IHtcclxuICAgICAgICAgICAgICAgIGNvbnN0IG90aGVyID0gY291bnRyeU1ldHJpYyhwZWVyLCByb3cua2V5KTtcclxuICAgICAgICAgICAgICAgIHJldHVybiA8dHIga2V5PXtyb3cua2V5fT48dGQgY2xhc3NOYW1lPVwiYXRsYXMtdGFibGVfX2NlbGwgYXRsYXMtdGFibGVfX2NlbGxfbmFtZVwiPjxzdHJvbmc+e3Jvdy5sYWJlbH08L3N0cm9uZz48c21hbGwgY2xhc3NOYW1lPVwiYXRsYXMtdGFibGVfX2RldGFpbFwiPntyb3cudW5pdH08L3NtYWxsPjwvdGQ+PHRkIGNsYXNzTmFtZT1cImF0bGFzLXRhYmxlX19jZWxsXCI+e3Jvdy5kaXNwbGF5fTxzbWFsbCBjbGFzc05hbWU9XCJhdGxhcy10YWJsZV9fZGV0YWlsXCI+e3Jvdy55ZWFyfTwvc21hbGw+PC90ZD48dGQgY2xhc3NOYW1lPVwiYXRsYXMtdGFibGVfX2NlbGxcIj57b3RoZXIuZGlzcGxheX08c21hbGwgY2xhc3NOYW1lPVwiYXRsYXMtdGFibGVfX2RldGFpbFwiPntvdGhlci55ZWFyfTwvc21hbGw+PC90ZD48L3RyPjtcclxuICAgICAgICAgICAgICB9KX08L3Rib2R5PjwvdGFibGU+PC9kaXY+PC9zZWN0aW9uPn1cclxuPHNlY3Rpb24gY2xhc3NOYW1lPVwiYXRsYXMtbWV0aG9kIGF0bGFzLXNlY3Rpb25cIj48ZGl2PjxoMiBjbGFzc05hbWU9XCJhdGxhcy1zZWN0aW9uX190aXRsZVwiPtCY0YHRgtC+0YfQvdC40LrQuCDQtNCw0L3QvdGL0YU8L2gyPjwvZGl2PjxkaXY+PHAgY2xhc3NOYW1lPVwiYXRsYXMtbWV0aG9kX190ZXh0XCI+0JDRgtC70LDRgSDQuNGB0L/QvtC70YzQt9GD0LXRgiDRgtC10LrRg9GJ0LjQtSDQtNCw0L3QvdGL0LUg0YHRgtGA0LDQvSDQuNC3INCx0YDQuNGE0L7Qsi4g0J/QvtGB0LvQtSDQuNC80L/QvtGA0YLQsCDQvtCx0L3QvtCy0LvRj9GO0YLRgdGPINC+0LHQsCDQv9GA0LXQtNGB0YLQsNCy0LvQtdC90LjRjy4g0JfQtNC10YHRjCDRgdC+0YXRgNCw0L3QtdC90Ysg0LjRgdGF0L7QtNC90YvQtSDQt9C90LDRh9C10L3QuNGPINC4INC+0LrRgNGD0LPQu9C10L3QuNC1OyDQvtGC0YHRg9GC0YHRgtCy0LjQtSDQvdCw0LHQu9GO0LTQtdC90LjRjyDQvtCx0L7Qt9C90LDRh9C10L3QviDQutCw0LogwqvQndC10YIg0LTQsNC90L3Ri9GFwrsuPC9wPjxkZXRhaWxzIGNsYXNzTmFtZT1cImF0bGFzLW1ldGhvZF9fZGV0YWlsc1wiPjxzdW1tYXJ5IGNsYXNzTmFtZT1cImF0bGFzLW1ldGhvZF9fc3VtbWFyeVwiPtCf0L7QutCw0LfQsNGC0LXQu9C4INC4INC40YHRgtC+0YfQvdC40LrQuDoge2NvdW50cnkubmFtZX08L3N1bW1hcnk+PGRsIGNsYXNzTmFtZT1cImF0bGFzLW1ldGhvZF9fc291cmNlc1wiPntjb3VudHJ5Um93cyhjb3VudHJ5KS5tYXAocm93ID0+IDxSZWFjdC5GcmFnbWVudCBrZXk9e3Jvdy5rZXl9PjxkdCBjbGFzc05hbWU9XCJhdGxhcy1tZXRob2RfX2luZGljYXRvclwiPntyb3cubGFiZWx9IMK3IHtyb3cueWVhcn08L2R0PjxkZCBjbGFzc05hbWU9XCJhdGxhcy1tZXRob2RfX3NvdXJjZVwiPntyb3cuc291cmNlfTwvZGQ+PC9SZWFjdC5GcmFnbWVudD4pfTwvZGw+PHAgY2xhc3NOYW1lPVwiYXRsYXMtbWV0aG9kX190ZXh0XCI+0JTQu9GPINGB0L7RgNGC0LjRgNC+0LLQutC4INC4INC60LDRgNGC0Ysg0LjRgdC/0L7Qu9GM0LfRg9GO0YLRgdGPINC+0LrRgNGD0LPQu9GR0L3QvdGL0LUg0LfQvdCw0YfQtdC90LjRjyDQuNC3INCx0YDQuNGE0L7Qsi4g0JPRgNGD0L/Qv9GLINGG0LLQtdGC0L7QsiDQvtGC0YDQsNC20LDRjtGCINGA0LDRgdC/0YDQtdC00LXQu9C10L3QuNC1INC30L3QsNGH0LXQvdC40LksINCwINC90LUg0L7RhtC10L3QutGDINC60LDRh9C10YHRgtCy0LAg0YHRgtGA0LDQvdGLLiDQn9C10YDQuNC+0LTRiyDQvdCw0LHQu9GO0LTQtdC90LjQuSDQvNC+0LPRg9GCINGA0LDQt9C70LjRh9Cw0YLRjNGB0Y8uPC9wPjwvZGV0YWlscz48YSBocmVmPVwiaHR0cHM6Ly93d3cubmF0dXJhbGVhcnRoZGF0YS5jb20vXCIgdGFyZ2V0PVwiX2JsYW5rXCIgcmVsPVwibm9yZWZlcnJlclwiIGNsYXNzTmFtZT1cImF0bGFzLW1ldGhvZF9fbGlua1wiPtCT0LXQvtCz0YDQsNGE0LjRjzogTmF0dXJhbCBFYXJ0aCwgMTo1MG0gPEljb24gbmFtZT1cImV4dGVybmFsXCIgc2l6ZT17MTR9IC8+PC9hPjwvZGl2Pjwvc2VjdGlvbj5cclxuPC8+O1xyXG59O1xyXG5leHBvcnQgZGVmYXVsdCBBdGxhc0NvdW50cnk7XHJcbiJdLCJtYXBwaW5ncyI6Ijs7Ozs7Ozs7QUFBQSxJQUFBQSxNQUFBLEdBQUFDLHVCQUFBLENBQUFDLE9BQUE7QUFDQSxJQUFBQyxVQUFBLEdBQUFELE9BQUE7QUFDQSxJQUFBRSxVQUFBLEdBQUFGLE9BQUE7QUFDQSxJQUFBRyxNQUFBLEdBQUFILE9BQUE7QUFDQSxJQUFBSSxZQUFBLEdBQUFDLHNCQUFBLENBQUFMLE9BQUE7QUFDQSxJQUFBTSxXQUFBLEdBQUFELHNCQUFBLENBQUFMLE9BQUE7QUFDQSxJQUFBTyxtQkFBQSxHQUFBRixzQkFBQSxDQUFBTCxPQUFBO0FBQ0EsSUFBQVEsVUFBQSxHQUFBSCxzQkFBQSxDQUFBTCxPQUFBO0FBQStCLElBQUFTLGNBQUEsR0FBQVQsT0FBQTtBQUFBLElBQUFVLFlBQUE7QUFFL0IsTUFBTUMsVUFBVSxHQUFHQSxDQUFDO0VBQUVDLE9BQU87RUFBRUM7QUFBTyxDQUFDLEtBQUs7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

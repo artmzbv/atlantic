@@ -9,6 +9,7 @@ const paths = {
   download: 'M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5',
   compare: 'M7 3v18M17 3v18M3 7h8M13 17h8',
   globe: 'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M3 12h18M12 3c5 5 5 13 0 18-5-5-5-13 0-18',
+  layers: 'm12 3 10 5-10 5L2 8 12 3zm-10 9 10 5 10-5M2 16l10 5 10-5',
   close: 'm6 6 12 12M6 18 18 6',
   external: 'M14 3h7v7m0-7L10 14M10 3H3v18h18v-7',
 };

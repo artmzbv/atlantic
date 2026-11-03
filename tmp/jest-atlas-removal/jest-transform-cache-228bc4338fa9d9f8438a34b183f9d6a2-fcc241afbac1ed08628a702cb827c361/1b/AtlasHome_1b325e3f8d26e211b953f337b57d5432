@@ -1,0 +1,270 @@
+f1e69bfb9e85692e28562350bce3d8f2
+"use strict";
+
+var _interopRequireWildcard = require("C:/Users/artem/Desktop/af/node_modules/@babel/runtime/helpers/interopRequireWildcard.js").default;
+var _interopRequireDefault = require("C:/Users/artem/Desktop/af/node_modules/@babel/runtime/helpers/interopRequireDefault.js").default;
+Object.defineProperty(exports, "__esModule", {
+  value: true
+});
+exports.default = void 0;
+var _react = _interopRequireWildcard(require("react"));
+var _countries = require("../../data/countries");
+var _atlasData = require("../../utils/atlasData");
+var _route = require("../../utils/route");
+var _AtlasMap = _interopRequireDefault(require("./AtlasMap"));
+var _AtlasSelect = _interopRequireDefault(require("./AtlasSelect"));
+var _AtlasRanking = _interopRequireDefault(require("./AtlasRanking"));
+var _AtlasMapLayers = _interopRequireDefault(require("./AtlasMapLayers"));
+var _atlasMapLayers = require("../../utils/atlasMapLayers");
+var _AtlasIcon = _interopRequireDefault(require("./AtlasIcon"));
+var _jsxDevRuntime = require("react/jsx-dev-runtime");
+var _jsxFileName = "C:\\Users\\artem\\Desktop\\af\\src\\components\\Atlas\\AtlasHome.jsx";
+const METRIC_OPTIONS = _atlasData.METRICS.map(item => ({
+  value: item.key,
+  label: item.label
+}));
+const AtlasHome = ({
+  onCountry
+}) => {
+  const [metric, setMetric] = (0, _react.useState)('growth');
+  const [query, setQuery] = (0, _react.useState)('');
+  const [layers, setLayers] = (0, _react.useState)(_atlasMapLayers.readMapLayers);
+  const activeLayers = (0, _react.useMemo)(() => (0, _atlasMapLayers.normalizeMapLayers)(layers), [layers]);
+  const [layersOpen, setLayersOpen] = (0, _react.useState)(false);
+  const layersId = (0, _react.useId)();
+  const layersButton = (0, _react.useRef)(null);
+  const layersCloseTimer = (0, _react.useRef)(null);
+  const results = (0, _react.useMemo)(() => (0, _atlasData.filterCountries)(_countries.COUNTRIES, query), [query]);
+  (0, _react.useEffect)(() => {
+    try {
+      localStorage.setItem(_atlasMapLayers.MAP_LAYERS_KEY, JSON.stringify(layers));
+    } catch {/* Preferences are optional. */}
+  }, [layers]);
+  (0, _react.useEffect)(() => () => clearTimeout(layersCloseTimer.current), []);
+  const showLayers = () => {
+    clearTimeout(layersCloseTimer.current);
+    setLayersOpen(true);
+  };
+  return /*#__PURE__*/(0, _jsxDevRuntime.jsxDEV)(_jsxDevRuntime.Fragment, {
+    children: /*#__PURE__*/(0, _jsxDevRuntime.jsxDEV)("section", {
+      className: "atlas-explore",
+      "aria-labelledby": "atlas-home-heading",
+      children: [/*#__PURE__*/(0, _jsxDevRuntime.jsxDEV)("div", {
+        className: "atlas-explore__heading",
+        children: [/*#__PURE__*/(0, _jsxDevRuntime.jsxDEV)("h1", {
+          className: "atlas-explore__title",
+          id: "atlas-home-heading",
+          children: "\u041F\u043E\u0440\u0430 \u0432 \u0410\u0444\u0440\u0438\u043A\u0443"
+        }, void 0, false, {
+          fileName: _jsxFileName,
+          lineNumber: 33,
+          columnNumber: 9
+        }, void 0), /*#__PURE__*/(0, _jsxDevRuntime.jsxDEV)("h2", {
+          className: "atlas-explore__ranking-title",
+          id: "atlas-ranking-heading",
+          children: "\u0421\u0442\u0440\u0430\u043D\u044B"
+        }, void 0, false, {
+          fileName: _jsxFileName,
+          lineNumber: 34,
+          columnNumber: 9
+        }, void 0)]
+      }, void 0, true, {
+        fileName: _jsxFileName,
+        lineNumber: 32,
+        columnNumber: 7
+      }, void 0), /*#__PURE__*/(0, _jsxDevRuntime.jsxDEV)("aside", {
+        className: "atlas-explore__sidebar",
+        children: [/*#__PURE__*/(0, _jsxDevRuntime.jsxDEV)("p", {
+          className: "atlas-explore__intro",
+          children: "\u0412\u044B\u0431\u0435\u0440\u0438\u0442\u0435 \u0441\u0442\u0440\u0430\u043D\u0443 \u043D\u0430 \u043A\u0430\u0440\u0442\u0435"
+        }, void 0, false, {
+          fileName: _jsxFileName,
+          lineNumber: 37,
+          columnNumber: 9
+        }, void 0), /*#__PURE__*/(0, _jsxDevRuntime.jsxDEV)("div", {
+          className: "atlas-explore__search",
+          children: [/*#__PURE__*/(0, _jsxDevRuntime.jsxDEV)("div", {
+            className: "atlas-search",
+            children: [/*#__PURE__*/(0, _jsxDevRuntime.jsxDEV)(_AtlasIcon.default, {
+              name: "search",
+              size: 18
+            }, void 0, false, {
+              fileName: _jsxFileName,
+              lineNumber: 40,
+              columnNumber: 11
+            }, void 0), /*#__PURE__*/(0, _jsxDevRuntime.jsxDEV)("input", {
+              className: "atlas-search__input",
+              "aria-label": "\u041D\u0430\u0439\u0442\u0438 \u0441\u0442\u0440\u0430\u043D\u0443",
+              placeholder: "\u0421\u0442\u0440\u0430\u043D\u0430",
+              value: query,
+              onChange: event => setQuery(event.target.value),
+              onKeyDown: event => {
+                if (event.key === 'Enter' && query.trim() && results[0]) onCountry(results[0].code);
+              }
+            }, void 0, false, {
+              fileName: _jsxFileName,
+              lineNumber: 41,
+              columnNumber: 11
+            }, void 0), query && /*#__PURE__*/(0, _jsxDevRuntime.jsxDEV)("button", {
+              type: "button",
+              className: "atlas-icon-button",
+              "aria-label": "\u041E\u0447\u0438\u0441\u0442\u0438\u0442\u044C \u043F\u043E\u0438\u0441\u043A",
+              onClick: () => setQuery(''),
+              children: /*#__PURE__*/(0, _jsxDevRuntime.jsxDEV)(_AtlasIcon.default, {
+                name: "close",
+                size: 16
+              }, void 0, false, {
+                fileName: _jsxFileName,
+                lineNumber: 44,
+                columnNumber: 130
+              }, void 0)
+            }, void 0, false, {
+              fileName: _jsxFileName,
+              lineNumber: 44,
+              columnNumber: 21
+            }, void 0)]
+          }, void 0, true, {
+            fileName: _jsxFileName,
+            lineNumber: 39,
+            columnNumber: 9
+          }, void 0), query && /*#__PURE__*/(0, _jsxDevRuntime.jsxDEV)("div", {
+            className: "atlas-search-results",
+            "aria-live": "polite",
+            children: results.length ? results.slice(0, 6).map(country => /*#__PURE__*/(0, _jsxDevRuntime.jsxDEV)("a", {
+              className: "atlas-search-results__item",
+              href: (0, _route.atlasHref)(country.code),
+              children: [country.name, /*#__PURE__*/(0, _jsxDevRuntime.jsxDEV)("span", {
+                className: "atlas-search-results__code",
+                children: [country.code, /*#__PURE__*/(0, _jsxDevRuntime.jsxDEV)(_AtlasIcon.default, {
+                  size: 14
+                }, void 0, false, {
+                  fileName: _jsxFileName,
+                  lineNumber: 49,
+                  columnNumber: 88
+                }, void 0)]
+              }, void 0, true, {
+                fileName: _jsxFileName,
+                lineNumber: 49,
+                columnNumber: 29
+              }, void 0)]
+            }, country.code, true, {
+              fileName: _jsxFileName,
+              lineNumber: 48,
+              columnNumber: 13
+            }, void 0)) : /*#__PURE__*/(0, _jsxDevRuntime.jsxDEV)("p", {
+              className: "atlas-search-results__empty",
+              children: "\u0421\u0442\u0440\u0430\u043D\u0430 \u043D\u0435 \u043D\u0430\u0439\u0434\u0435\u043D\u0430. \u041F\u043E\u043F\u0440\u043E\u0431\u0443\u0439\u0442\u0435 \u0434\u0440\u0443\u0433\u043E\u0435 \u043D\u0430\u0437\u0432\u0430\u043D\u0438\u0435."
+            }, void 0, false, {
+              fileName: _jsxFileName,
+              lineNumber: 51,
+              columnNumber: 16
+            }, void 0)
+          }, void 0, false, {
+            fileName: _jsxFileName,
+            lineNumber: 46,
+            columnNumber: 19
+          }, void 0)]
+        }, void 0, true, {
+          fileName: _jsxFileName,
+          lineNumber: 38,
+          columnNumber: 9
+        }, void 0), /*#__PURE__*/(0, _jsxDevRuntime.jsxDEV)("div", {
+          className: "atlas-explore__metric",
+          children: ["\u041F\u043E\u043A\u0430\u0437\u0430\u0442\u0435\u043B\u044C \u043D\u0430 \u043A\u0430\u0440\u0442\u0435", /*#__PURE__*/(0, _jsxDevRuntime.jsxDEV)(_AtlasSelect.default, {
+            options: METRIC_OPTIONS,
+            value: metric,
+            onChange: setMetric,
+            label: "\u041F\u043E\u043A\u0430\u0437\u0430\u0442\u0435\u043B\u044C \u043D\u0430 \u043A\u0430\u0440\u0442\u0435"
+          }, void 0, false, {
+            fileName: _jsxFileName,
+            lineNumber: 55,
+            columnNumber: 11
+          }, void 0)]
+        }, void 0, true, {
+          fileName: _jsxFileName,
+          lineNumber: 54,
+          columnNumber: 9
+        }, void 0), /*#__PURE__*/(0, _jsxDevRuntime.jsxDEV)("div", {
+          className: "atlas-explore__metric atlas-explore__layers",
+          onMouseEnter: () => clearTimeout(layersCloseTimer.current),
+          onMouseLeave: () => {
+            layersCloseTimer.current = setTimeout(() => setLayersOpen(false), 180);
+          },
+          onBlur: event => {
+            if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) setLayersOpen(false);
+          },
+          children: ["\u0414\u043E\u0431\u0430\u0432\u0438\u0442\u044C \u043D\u0430 \u043A\u0430\u0440\u0442\u0443", /*#__PURE__*/(0, _jsxDevRuntime.jsxDEV)("button", {
+            type: "button",
+            ref: layersButton,
+            className: "atlas-select atlas-dropdown__trigger atlas-explore__layers-toggle",
+            "aria-expanded": layersOpen,
+            "aria-controls": layersOpen ? layersId : undefined,
+            onMouseEnter: showLayers,
+            onClick: showLayers,
+            children: ["\u0421\u043B\u043E\u0438", /*#__PURE__*/(0, _jsxDevRuntime.jsxDEV)(_AtlasIcon.default, {
+              name: "chevron",
+              size: 14
+            }, void 0, false, {
+              fileName: _jsxFileName,
+              lineNumber: 63,
+              columnNumber: 64
+            }, void 0)]
+          }, void 0, true, {
+            fileName: _jsxFileName,
+            lineNumber: 61,
+            columnNumber: 11
+          }, void 0), layersOpen && /*#__PURE__*/(0, _jsxDevRuntime.jsxDEV)(_AtlasMapLayers.default, {
+            id: layersId,
+            layers: activeLayers,
+            onLayers: setLayers,
+            onClose: () => {
+              var _layersButton$current;
+              setLayersOpen(false);
+              (_layersButton$current = layersButton.current) === null || _layersButton$current === void 0 ? void 0 : _layersButton$current.focus();
+            }
+          }, void 0, false, {
+            fileName: _jsxFileName,
+            lineNumber: 64,
+            columnNumber: 26
+          }, void 0)]
+        }, void 0, true, {
+          fileName: _jsxFileName,
+          lineNumber: 57,
+          columnNumber: 9
+        }, void 0)]
+      }, void 0, true, {
+        fileName: _jsxFileName,
+        lineNumber: 36,
+        columnNumber: 7
+      }, void 0), /*#__PURE__*/(0, _jsxDevRuntime.jsxDEV)("div", {
+        className: "atlas-explore__map",
+        children: /*#__PURE__*/(0, _jsxDevRuntime.jsxDEV)(_AtlasMap.default, {
+          countries: _countries.COUNTRIES,
+          metric: metric,
+          layers: activeLayers
+        }, void 0, false, {
+          fileName: _jsxFileName,
+          lineNumber: 69,
+          columnNumber: 9
+        }, void 0)
+      }, void 0, false, {
+        fileName: _jsxFileName,
+        lineNumber: 68,
+        columnNumber: 7
+      }, void 0), /*#__PURE__*/(0, _jsxDevRuntime.jsxDEV)(_AtlasRanking.default, {
+        countries: _countries.COUNTRIES,
+        metric: metric
+      }, void 0, false, {
+        fileName: _jsxFileName,
+        lineNumber: 71,
+        columnNumber: 7
+      }, void 0)]
+    }, void 0, true, {
+      fileName: _jsxFileName,
+      lineNumber: 31,
+      columnNumber: 5
+    }, void 0)
+  }, void 0, false);
+};
+var _default = exports.default = AtlasHome;
+//# sourceMappingURL=data:application/json;charset=utf-8;base64,eyJ2ZXJzaW9uIjozLCJuYW1lcyI6WyJfcmVhY3QiLCJfaW50ZXJvcFJlcXVpcmVXaWxkY2FyZCIsInJlcXVpcmUiLCJfY291bnRyaWVzIiwiX2F0bGFzRGF0YSIsIl9yb3V0ZSIsIl9BdGxhc01hcCIsIl9pbnRlcm9wUmVxdWlyZURlZmF1bHQiLCJfQXRsYXNTZWxlY3QiLCJfQXRsYXNSYW5raW5nIiwiX0F0bGFzTWFwTGF5ZXJzIiwiX2F0bGFzTWFwTGF5ZXJzIiwiX0F0bGFzSWNvbiIsIl9qc3hEZXZSdW50aW1lIiwiX2pzeEZpbGVOYW1lIiwiTUVUUklDX09QVElPTlMiLCJNRVRSSUNTIiwibWFwIiwiaXRlbSIsInZhbHVlIiwia2V5IiwibGFiZWwiLCJBdGxhc0hvbWUiLCJvbkNvdW50cnkiLCJtZXRyaWMiLCJzZXRNZXRyaWMiLCJ1c2VTdGF0ZSIsInF1ZXJ5Iiwic2V0UXVlcnkiLCJsYXllcnMiLCJzZXRMYXllcnMiLCJyZWFkTWFwTGF5ZXJzIiwiYWN0aXZlTGF5ZXJzIiwidXNlTWVtbyIsIm5vcm1hbGl6ZU1hcExheWVycyIsImxheWVyc09wZW4iLCJzZXRMYXllcnNPcGVuIiwibGF5ZXJzSWQiLCJ1c2VJZCIsImxheWVyc0J1dHRvbiIsInVzZVJlZiIsImxheWVyc0Nsb3NlVGltZXIiLCJyZXN1bHRzIiwiZmlsdGVyQ291bnRyaWVzIiwiQ09VTlRSSUVTIiwidXNlRWZmZWN0IiwibG9jYWxTdG9yYWdlIiwic2V0SXRlbSIsIk1BUF9MQVlFUlNfS0VZIiwiSlNPTiIsInN0cmluZ2lmeSIsImNsZWFyVGltZW91dCIsImN1cnJlbnQiLCJzaG93TGF5ZXJzIiwianN4REVWIiwiRnJhZ21lbnQiLCJjaGlsZHJlbiIsImNsYXNzTmFtZSIsImlkIiwiZmlsZU5hbWUiLCJsaW5lTnVtYmVyIiwiY29sdW1uTnVtYmVyIiwiZGVmYXVsdCIsIm5hbWUiLCJzaXplIiwicGxhY2Vob2xkZXIiLCJvbkNoYW5nZSIsImV2ZW50IiwidGFyZ2V0Iiwib25LZXlEb3duIiwidHJpbSIsImNvZGUiLCJ0eXBlIiwib25DbGljayIsImxlbmd0aCIsInNsaWNlIiwiY291bnRyeSIsImhyZWYiLCJhdGxhc0hyZWYiLCJvcHRpb25zIiwib25Nb3VzZUVudGVyIiwib25Nb3VzZUxlYXZlIiwic2V0VGltZW91dCIsIm9uQmx1ciIsInJlbGF0ZWRUYXJnZXQiLCJjdXJyZW50VGFyZ2V0IiwiY29udGFpbnMiLCJyZWYiLCJ1bmRlZmluZWQiLCJvbkxheWVycyIsIm9uQ2xvc2UiLCJfbGF5ZXJzQnV0dG9uJGN1cnJlbnQiLCJmb2N1cyIsImNvdW50cmllcyIsIl9kZWZhdWx0IiwiZXhwb3J0cyJdLCJzb3VyY2VzIjpbIkF0bGFzSG9tZS5qc3giXSwic291cmNlc0NvbnRlbnQiOlsiaW1wb3J0IFJlYWN0LCB7IHVzZUVmZmVjdCwgdXNlSWQsIHVzZU1lbW8sIHVzZVJlZiwgdXNlU3RhdGUgfSBmcm9tICdyZWFjdCc7XG5pbXBvcnQgeyBDT1VOVFJJRVMgfSBmcm9tICcuLi8uLi9kYXRhL2NvdW50cmllcyc7XG5pbXBvcnQgeyBNRVRSSUNTLCBmaWx0ZXJDb3VudHJpZXMgfSBmcm9tICcuLi8uLi91dGlscy9hdGxhc0RhdGEnO1xuaW1wb3J0IHsgYXRsYXNIcmVmIH0gZnJvbSAnLi4vLi4vdXRpbHMvcm91dGUnO1xuaW1wb3J0IEF0bGFzTWFwIGZyb20gJy4vQXRsYXNNYXAnO1xuaW1wb3J0IEF0bGFzU2VsZWN0IGZyb20gJy4vQXRsYXNTZWxlY3QnO1xuaW1wb3J0IEF0bGFzUmFua2luZyBmcm9tICcuL0F0bGFzUmFua2luZyc7XG5pbXBvcnQgQXRsYXNNYXBMYXllcnMgZnJvbSAnLi9BdGxhc01hcExheWVycyc7XG5pbXBvcnQgeyBNQVBfTEFZRVJTX0tFWSwgbm9ybWFsaXplTWFwTGF5ZXJzLCByZWFkTWFwTGF5ZXJzIH0gZnJvbSAnLi4vLi4vdXRpbHMvYXRsYXNNYXBMYXllcnMnO1xuaW1wb3J0IEljb24gZnJvbSAnLi9BdGxhc0ljb24nO1xuXG5jb25zdCBNRVRSSUNfT1BUSU9OUyA9IE1FVFJJQ1MubWFwKGl0ZW0gPT4gKHsgdmFsdWU6IGl0ZW0ua2V5LCBsYWJlbDogaXRlbS5sYWJlbCB9KSk7XG5cbmNvbnN0IEF0bGFzSG9tZSA9ICh7IG9uQ291bnRyeSB9KSA9PiB7XG4gIGNvbnN0IFttZXRyaWMsIHNldE1ldHJpY10gPSB1c2VTdGF0ZSgnZ3Jvd3RoJyk7XG4gIGNvbnN0IFtxdWVyeSwgc2V0UXVlcnldID0gdXNlU3RhdGUoJycpO1xuICBjb25zdCBbbGF5ZXJzLCBzZXRMYXllcnNdID0gdXNlU3RhdGUocmVhZE1hcExheWVycyk7XG4gIGNvbnN0IGFjdGl2ZUxheWVycyA9IHVzZU1lbW8oKCkgPT4gbm9ybWFsaXplTWFwTGF5ZXJzKGxheWVycyksIFtsYXllcnNdKTtcbiAgY29uc3QgW2xheWVyc09wZW4sIHNldExheWVyc09wZW5dID0gdXNlU3RhdGUoZmFsc2UpO1xuICBjb25zdCBsYXllcnNJZCA9IHVzZUlkKCk7XG4gIGNvbnN0IGxheWVyc0J1dHRvbiA9IHVzZVJlZihudWxsKTtcbiAgY29uc3QgbGF5ZXJzQ2xvc2VUaW1lciA9IHVzZVJlZihudWxsKTtcbiAgY29uc3QgcmVzdWx0cyA9IHVzZU1lbW8oKCkgPT4gZmlsdGVyQ291bnRyaWVzKENPVU5UUklFUywgcXVlcnkpLCBbcXVlcnldKTtcbiAgdXNlRWZmZWN0KCgpID0+IHtcbiAgICB0cnkgeyBsb2NhbFN0b3JhZ2Uuc2V0SXRlbShNQVBfTEFZRVJTX0tFWSwgSlNPTi5zdHJpbmdpZnkobGF5ZXJzKSk7IH0gY2F0Y2ggeyAvKiBQcmVmZXJlbmNlcyBhcmUgb3B0aW9uYWwuICovIH1cbiAgfSwgW2xheWVyc10pO1xuICB1c2VFZmZlY3QoKCkgPT4gKCkgPT4gY2xlYXJUaW1lb3V0KGxheWVyc0Nsb3NlVGltZXIuY3VycmVudCksIFtdKTtcbiAgY29uc3Qgc2hvd0xheWVycyA9ICgpID0+IHsgY2xlYXJUaW1lb3V0KGxheWVyc0Nsb3NlVGltZXIuY3VycmVudCk7IHNldExheWVyc09wZW4odHJ1ZSk7IH07XG5cbiAgcmV0dXJuIDw+XG4gICAgPHNlY3Rpb24gY2xhc3NOYW1lPVwiYXRsYXMtZXhwbG9yZVwiIGFyaWEtbGFiZWxsZWRieT1cImF0bGFzLWhvbWUtaGVhZGluZ1wiPlxuICAgICAgPGRpdiBjbGFzc05hbWU9XCJhdGxhcy1leHBsb3JlX19oZWFkaW5nXCI+XG4gICAgICAgIDxoMSBjbGFzc05hbWU9XCJhdGxhcy1leHBsb3JlX190aXRsZVwiIGlkPVwiYXRsYXMtaG9tZS1oZWFkaW5nXCI+0J/QvtGA0LAg0LIg0JDRhNGA0LjQutGDPC9oMT5cbiAgICAgICAgPGgyIGNsYXNzTmFtZT1cImF0bGFzLWV4cGxvcmVfX3JhbmtpbmctdGl0bGVcIiBpZD1cImF0bGFzLXJhbmtpbmctaGVhZGluZ1wiPtCh0YLRgNCw0L3RizwvaDI+XG4gICAgICA8L2Rpdj5cbiAgICAgIDxhc2lkZSBjbGFzc05hbWU9XCJhdGxhcy1leHBsb3JlX19zaWRlYmFyXCI+XG4gICAgICAgIDxwIGNsYXNzTmFtZT1cImF0bGFzLWV4cGxvcmVfX2ludHJvXCI+0JLRi9Cx0LXRgNC40YLQtSDRgdGC0YDQsNC90YMg0L3QsCDQutCw0YDRgtC1PC9wPlxuICAgICAgICA8ZGl2IGNsYXNzTmFtZT1cImF0bGFzLWV4cGxvcmVfX3NlYXJjaFwiPlxuICAgICAgICA8ZGl2IGNsYXNzTmFtZT1cImF0bGFzLXNlYXJjaFwiPlxuICAgICAgICAgIDxJY29uIG5hbWU9XCJzZWFyY2hcIiBzaXplPXsxOH0gLz5cbiAgICAgICAgICA8aW5wdXQgY2xhc3NOYW1lPVwiYXRsYXMtc2VhcmNoX19pbnB1dFwiIGFyaWEtbGFiZWw9XCLQndCw0LnRgtC4INGB0YLRgNCw0L3Rg1wiIHBsYWNlaG9sZGVyPVwi0KHRgtGA0LDQvdCwXCJcbiAgICAgICAgICAgIHZhbHVlPXtxdWVyeX0gb25DaGFuZ2U9e2V2ZW50ID0+IHNldFF1ZXJ5KGV2ZW50LnRhcmdldC52YWx1ZSl9XG4gICAgICAgICAgICBvbktleURvd249e2V2ZW50ID0+IHsgaWYgKGV2ZW50LmtleSA9PT0gJ0VudGVyJyAmJiBxdWVyeS50cmltKCkgJiYgcmVzdWx0c1swXSkgb25Db3VudHJ5KHJlc3VsdHNbMF0uY29kZSk7IH19IC8+XG4gICAgICAgICAge3F1ZXJ5ICYmIDxidXR0b24gdHlwZT1cImJ1dHRvblwiIGNsYXNzTmFtZT1cImF0bGFzLWljb24tYnV0dG9uXCIgYXJpYS1sYWJlbD1cItCe0YfQuNGB0YLQuNGC0Ywg0L/QvtC40YHQulwiIG9uQ2xpY2s9eygpID0+IHNldFF1ZXJ5KCcnKX0+PEljb24gbmFtZT1cImNsb3NlXCIgc2l6ZT17MTZ9IC8+PC9idXR0b24+fVxuICAgICAgICA8L2Rpdj5cbiAgICAgICAge3F1ZXJ5ICYmIDxkaXYgY2xhc3NOYW1lPVwiYXRsYXMtc2VhcmNoLXJlc3VsdHNcIiBhcmlhLWxpdmU9XCJwb2xpdGVcIj5cbiAgICAgICAgICB7cmVzdWx0cy5sZW5ndGggPyByZXN1bHRzLnNsaWNlKDAsIDYpLm1hcChjb3VudHJ5ID0+IChcbiAgICAgICAgICAgIDxhIGNsYXNzTmFtZT1cImF0bGFzLXNlYXJjaC1yZXN1bHRzX19pdGVtXCIgaHJlZj17YXRsYXNIcmVmKGNvdW50cnkuY29kZSl9IGtleT17Y291bnRyeS5jb2RlfT5cbiAgICAgICAgICAgICAge2NvdW50cnkubmFtZX08c3BhbiBjbGFzc05hbWU9XCJhdGxhcy1zZWFyY2gtcmVzdWx0c19fY29kZVwiPntjb3VudHJ5LmNvZGV9PEljb24gc2l6ZT17MTR9IC8+PC9zcGFuPlxuICAgICAgICAgICAgPC9hPlxuICAgICAgICAgICkpIDogPHAgY2xhc3NOYW1lPVwiYXRsYXMtc2VhcmNoLXJlc3VsdHNfX2VtcHR5XCI+0KHRgtGA0LDQvdCwINC90LUg0L3QsNC50LTQtdC90LAuINCf0L7Qv9GA0L7QsdGD0LnRgtC1INC00YDRg9Cz0L7QtSDQvdCw0LfQstCw0L3QuNC1LjwvcD59XG4gICAgICAgIDwvZGl2Pn1cbiAgICAgICAgPC9kaXY+XG4gICAgICAgIDxkaXYgY2xhc3NOYW1lPVwiYXRsYXMtZXhwbG9yZV9fbWV0cmljXCI+0J/QvtC60LDQt9Cw0YLQtdC70Ywg0L3QsCDQutCw0YDRgtC1XG4gICAgICAgICAgPEF0bGFzU2VsZWN0IG9wdGlvbnM9e01FVFJJQ19PUFRJT05TfSB2YWx1ZT17bWV0cmljfSBvbkNoYW5nZT17c2V0TWV0cmljfSBsYWJlbD1cItCf0L7QutCw0LfQsNGC0LXQu9GMINC90LAg0LrQsNGA0YLQtVwiIC8+XG4gICAgICAgIDwvZGl2PlxuICAgICAgICA8ZGl2IGNsYXNzTmFtZT1cImF0bGFzLWV4cGxvcmVfX21ldHJpYyBhdGxhcy1leHBsb3JlX19sYXllcnNcIlxuICAgICAgICAgIG9uTW91c2VFbnRlcj17KCkgPT4gY2xlYXJUaW1lb3V0KGxheWVyc0Nsb3NlVGltZXIuY3VycmVudCl9XG4gICAgICAgICAgb25Nb3VzZUxlYXZlPXsoKSA9PiB7IGxheWVyc0Nsb3NlVGltZXIuY3VycmVudCA9IHNldFRpbWVvdXQoKCkgPT4gc2V0TGF5ZXJzT3BlbihmYWxzZSksIDE4MCk7IH19XG4gICAgICAgICAgb25CbHVyPXtldmVudCA9PiB7IGlmIChldmVudC5yZWxhdGVkVGFyZ2V0ICYmICFldmVudC5jdXJyZW50VGFyZ2V0LmNvbnRhaW5zKGV2ZW50LnJlbGF0ZWRUYXJnZXQpKSBzZXRMYXllcnNPcGVuKGZhbHNlKTsgfX0+0JTQvtCx0LDQstC40YLRjCDQvdCwINC60LDRgNGC0YNcbiAgICAgICAgICA8YnV0dG9uIHR5cGU9XCJidXR0b25cIiByZWY9e2xheWVyc0J1dHRvbn0gY2xhc3NOYW1lPVwiYXRsYXMtc2VsZWN0IGF0bGFzLWRyb3Bkb3duX190cmlnZ2VyIGF0bGFzLWV4cGxvcmVfX2xheWVycy10b2dnbGVcIlxuICAgICAgICAgICAgYXJpYS1leHBhbmRlZD17bGF5ZXJzT3Blbn0gYXJpYS1jb250cm9scz17bGF5ZXJzT3BlbiA/IGxheWVyc0lkIDogdW5kZWZpbmVkfVxuICAgICAgICAgICAgb25Nb3VzZUVudGVyPXtzaG93TGF5ZXJzfSBvbkNsaWNrPXtzaG93TGF5ZXJzfT7QodC70L7QuDxJY29uIG5hbWU9XCJjaGV2cm9uXCIgc2l6ZT17MTR9IC8+PC9idXR0b24+XG4gICAgICAgICAge2xheWVyc09wZW4gJiYgPEF0bGFzTWFwTGF5ZXJzIGlkPXtsYXllcnNJZH0gbGF5ZXJzPXthY3RpdmVMYXllcnN9IG9uTGF5ZXJzPXtzZXRMYXllcnN9XG4gICAgICAgICAgICBvbkNsb3NlPXsoKSA9PiB7IHNldExheWVyc09wZW4oZmFsc2UpOyBsYXllcnNCdXR0b24uY3VycmVudD8uZm9jdXMoKTsgfX0gLz59XG4gICAgICAgIDwvZGl2PlxuICAgICAgPC9hc2lkZT5cbiAgICAgIDxkaXYgY2xhc3NOYW1lPVwiYXRsYXMtZXhwbG9yZV9fbWFwXCI+XG4gICAgICAgIDxBdGxhc01hcCBjb3VudHJpZXM9e0NPVU5UUklFU30gbWV0cmljPXttZXRyaWN9IGxheWVycz17YWN0aXZlTGF5ZXJzfSAvPlxuICAgICAgPC9kaXY+XG4gICAgICA8QXRsYXNSYW5raW5nIGNvdW50cmllcz17Q09VTlRSSUVTfSBtZXRyaWM9e21ldHJpY30gLz5cbiAgICA8L3NlY3Rpb24+XG4gIDwvPjtcbn07XG5cbmV4cG9ydCBkZWZhdWx0IEF0bGFzSG9tZTtcbiJdLCJtYXBwaW5ncyI6Ijs7Ozs7Ozs7QUFBQSxJQUFBQSxNQUFBLEdBQUFDLHVCQUFBLENBQUFDLE9BQUE7QUFDQSxJQUFBQyxVQUFBLEdBQUFELE9BQUE7QUFDQSxJQUFBRSxVQUFBLEdBQUFGLE9BQUE7QUFDQSxJQUFBRyxNQUFBLEdBQUFILE9BQUE7QUFDQSxJQUFBSSxTQUFBLEdBQUFDLHNCQUFBLENBQUFMLE9BQUE7QUFDQSxJQUFBTSxZQUFBLEdBQUFELHNCQUFBLENBQUFMLE9BQUE7QUFDQSxJQUFBTyxhQUFBLEdBQUFGLHNCQUFBLENBQUFMLE9BQUE7QUFDQSxJQUFBUSxlQUFBLEdBQUFILHNCQUFBLENBQUFMLE9BQUE7QUFDQSxJQUFBUyxlQUFBLEdBQUFULE9BQUE7QUFDQSxJQUFBVSxVQUFBLEdBQUFMLHNCQUFBLENBQUFMLE9BQUE7QUFBK0IsSUFBQVcsY0FBQSxHQUFBWCxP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LFVBQVUsaUJBQUksSUFBQXRCLGNBQUEsQ0FBQXlDLE1BQUEsRUFBQzVDLGVBQUEsQ0FBQW9ELE9BQWM7WUFBQ0osRUFBRSxFQUFFckIsUUFBUztZQUFDUixNQUFNLEVBQUVHLFlBQWE7WUFBQ3lELFFBQVEsRUFBRTNELFNBQVU7WUFDckY0RCxPQUFPLEVBQUVBLENBQUEsS0FBTTtjQUFBLElBQUFDLHFCQUFBO2NBQUV2RCxhQUFhLENBQUMsS0FBSyxDQUFDO2NBQUUsQ0FBQXVELHFCQUFBLEdBQUFwRCxZQUFZLENBQUNhLE9BQU8sY0FBQXVDLHFCQUFBLHVCQUFwQkEscUJBQUEsQ0FBc0JDLEtBQUssQ0FBQyxDQUFDO1lBQUU7VUFBRTtZQUFBakMsUUFBQSxFQUFBN0MsWUFBQTtZQUFBOEMsVUFBQTtZQUFBQyxZQUFBO1VBQUEsU0FBRSxDQUFDO1FBQUE7VUFBQUYsUUFBQSxFQUFBN0MsWUFBQTtVQUFBOEMsVUFBQTtVQUFBQyxZQUFBO1FBQUEsU0FDMUUsQ0FBQztNQUFBO1FBQUFGLFFBQUEsRUFBQTdDLFlBQUE7UUFBQThDLFVBQUE7UUFBQUMsWUFBQTtNQUFBLFNBQ0QsQ0FBQyxlQUNSLElBQUFoRCxjQUFBLENBQUF5QyxNQUFBO1FBQUtHLFNBQVMsRUFBQyxvQkFBb0I7UUFBQUQsUUFBQSxlQUNqQyxJQUFBM0MsY0FBQSxDQUFBeUMsTUFBQSxFQUFDaEQsU0FBQSxDQUFBd0QsT0FBUTtVQUFDK0IsU0FBUyxFQUFFakQsb0JBQVU7VUFBQ3BCLE1BQU0sRUFBRUEsTUFBTztVQUFDSyxNQUFNLEVBQUVHO1FBQWE7VUFBQTJCLFFBQUEsRUFBQTdDLFlBQUE7VUFBQThDLFVBQUE7VUFBQUMsWUFBQTtRQUFBLFNBQUU7TUFBQztRQUFBRixRQUFBLEVBQUE3QyxZQUFBO1FBQUE4QyxVQUFBO1FBQUFDLFlBQUE7TUFBQSxTQUNyRSxDQUFDLGVBQ04sSUFBQWhELGNBQUEsQ0FBQXlDLE1BQUEsRUFBQzdDLGFBQUEsQ0FBQXFELE9BQVk7UUFBQytCLFNBQVMsRUFBRWpELG9CQUFVO1FBQUNwQixNQUFNLEVBQUVBO01BQU87UUFBQW1DLFFBQUEsRUFBQTdDLFlBQUE7UUFBQThDLFVBQUE7UUFBQUMsWUFBQTtNQUFBLFNBQUUsQ0FBQztJQUFBO01BQUFGLFFBQUEsRUFBQTdDLFlBQUE7TUFBQThDLFVBQUE7TUFBQUMsWUFBQTtJQUFBLFNBQy9DO0VBQUMsZ0JBQ1YsQ0FBQztBQUNMLENBQUM7QUFBQyxJQUFBaUMsUUFBQSxHQUFBQyxPQUFBLENBQUFqQyxPQUFBLEdBRWF4QyxTQUFTIiwiaWdub3JlTGlzdCI6W119

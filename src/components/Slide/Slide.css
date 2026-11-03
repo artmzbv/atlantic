@@ -242,32 +242,6 @@
   overscroll-behavior: contain;
 }
 
-/* тонкая полоса прокрутки без стрелок (в Chrome на Windows scrollbar-width
-   оставляет кнопки, поэтому — через ::-webkit-scrollbar) */
-.direction-menu ::-webkit-scrollbar {
-  width: 8px;
-}
-
-.direction-menu ::-webkit-scrollbar-thumb {
-  border: 2px solid transparent;
-  border-radius: 4px;
-  background: #c9d0da padding-box;
-}
-
-.direction-menu ::-webkit-scrollbar-button {
-  display: none;
-  height: 0;
-}
-
-@supports not selector(::-webkit-scrollbar) {
-  .direction-menu__groups,
-  .direction-menu__items,
-  .direction-menu__results {
-    scrollbar-color: #c9d0da transparent;
-    scrollbar-width: thin;
-  }
-}
-
 .direction-menu__groups {
   flex: 0 0 262px;
   box-sizing: border-box;

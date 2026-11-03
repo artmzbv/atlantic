@@ -1,0 +1,35 @@
+:root {
+  --scrollbar-size: 5px;
+  --scrollbar-thumb-color: rgba(16, 32, 57, .4);
+}
+
+/* Общий размер вертикальной и горизонтальной полосы для всего интерфейса. */
+::-webkit-scrollbar {
+  width: var(--scrollbar-size);
+  height: var(--scrollbar-size);
+}
+
+::-webkit-scrollbar-track,
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  border: 0;
+  border-radius: var(--scrollbar-size);
+  background: var(--scrollbar-thumb-color);
+}
+
+::-webkit-scrollbar-button {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+/* В Firefox размер нативного скроллбара задаётся ключевым словом. */
+@supports not selector(::-webkit-scrollbar) {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--scrollbar-thumb-color) transparent;
+  }
+}

@@ -8,6 +8,7 @@ import './SheetElement.css';
 // Геометрия у всех одна и та же — абсолютные пиксели исходного макета.
 const SheetElement = ({ element }) => {
   const [x, y, w, h] = element.box;
+  const arrowId = React.useId();
   const style = {
     left: x,
     top: y,
@@ -153,6 +154,55 @@ const SheetElement = ({ element }) => {
     }
 
     case 'line': {
+      const { headEnd, tailEnd } = element.line || {};
+      if (headEnd || tailEnd) {
+        const width = Math.max(w, 1);
+        const height = Math.max(h, 1);
+        const color = element.line.color;
+        const thickness = element.line.w;
+        const markerSize = (size) => Math.max(thickness, 1) * ({ sm: 4, med: 5, lg: 6 }[size] || 5);
+        const marker = (end, side) => end && (
+          <marker
+            id={`${arrowId}-${side}`}
+            viewBox="0 0 10 10"
+            refX="10"
+            refY="5"
+            markerWidth={markerSize(end.len)}
+            markerHeight={markerSize(end.w)}
+            markerUnits="userSpaceOnUse"
+            orient="auto-start-reverse"
+            preserveAspectRatio="none"
+          >
+            <path d="M0 0 L10 5 L0 10 Z" fill={color} />
+          </marker>
+        );
+
+        return (
+          <svg
+            className="sheet-el"
+            style={{ ...style, width, height, overflow: 'visible' }}
+            viewBox={`0 0 ${width} ${height}`}
+          >
+            <defs>
+              {marker(headEnd, 'head')}
+              {marker(tailEnd, 'tail')}
+            </defs>
+            <line
+              x1={element.flipH ? w : 0}
+              y1={element.flipV ? h : 0}
+              x2={element.flipH ? 0 : w}
+              y2={element.flipV ? 0 : h}
+              stroke={color}
+              strokeWidth={thickness}
+              strokeLinecap="round"
+              strokeDasharray={element.line.dash ? [thickness * 3, thickness * 2] : undefined}
+              markerStart={headEnd ? `url(#${arrowId}-head)` : undefined}
+              markerEnd={tailEnd ? `url(#${arrowId}-tail)` : undefined}
+            />
+          </svg>
+        );
+      }
+
       // соединительная линия: горизонталь, вертикаль или диагональ
       const isDiagonal = w > 1 && h > 1;
       if (!isDiagonal) {
@@ -222,7 +272,7 @@ const SheetElement = ({ element }) => {
               }}
               width={w}
               height={h - overlayTop}
-              inset={TREEMAP_INSETS[element.id] || 0}
+              inset={element.chart?.manualTreemap ? 0 : (TREEMAP_INSETS[element.id] || 0)}
               avoid={element.pieAvoid}
             />
           </div>
@@ -257,13 +307,14 @@ const SheetElement = ({ element }) => {
           className="sheet-el"
           style={{
             ...style,
-            background: element.fill,
+            background: element.fillCss || element.fill,
             border: element.line
               ? `${element.line.w}px ${element.line.dash ? 'dashed' : 'solid'} ${element.line.color}`
               : undefined,
+            clipPath: element.geom === 'triangle' ? 'polygon(50% 0%, 100% 100%, 0% 100%)' : undefined,
             // eslint-disable-next-line no-nested-ternary
-            borderRadius: element.geom === 'roundRect' ? 4
-              : element.geom === 'ellipse' ? '50%' : undefined,
+            borderRadius: element.cornerRadius ?? (element.geom === 'roundRect' ? 4
+              : element.geom === 'ellipse' ? '50%' : undefined),
           }}
         >
           {element.text && <SheetText text={element.text} elementId={element.id} />}

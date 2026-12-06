@@ -2,6 +2,7 @@
 // который понимают recharts и собственный treemap.
 
 import { SERIES_COLORS } from './constants/palette';
+import { arialTextWidth } from './templateTextFit';
 
 // Ключ серии в строке данных — индекс, чтобы одинаковые названия не схлопывались.
 export const seriesKey = (index) => `s${index}`;
@@ -29,14 +30,25 @@ export const toSlices = (chart) => {
 export const seriesColor = (series, index) =>
   series.color || SERIES_COLORS[index % SERIES_COLORS.length];
 
+export const RESOURCE_BAR_LABEL_FORMAT = '[<0.02]0.0%;0%';
+export const RUSSIA_TRADE_SMALL_LABEL_FORMAT = '[>=0.05]#,##0.0;[>0]"<0,1";0';
+
 // Формат подписей из numFmt PowerPoint: поддерживаем проценты и разряды.
 export const makeFormatter = (formatCode) => {
   if (!formatCode) return (value) => formatNumber(value);
+  if (formatCode === RESOURCE_BAR_LABEL_FORMAT) {
+    const tenths = makeFormatter('0.0%');
+    const integers = makeFormatter('0%');
+    return (share) => share < .02 ? tenths(share) : integers(share);
+  }
+  if (formatCode === RUSSIA_TRADE_SMALL_LABEL_FORMAT) {
+    return (value) => value > 0 && value < .05 ? '<0,1' : formatNumber(value, value >= .05 ? 1 : 0);
+  }
   // «General» у PowerPoint — число как есть: выплаты Японии Джибути 3,5 так
   // и подписаны «3,5», а не округлены до «4»
   if (/^general$/i.test(formatCode)) {
     return (value) => (value === null || value === undefined || Number.isNaN(value) ? ''
-      : new Intl.NumberFormat(numberLocale(), { maximumFractionDigits: 2, useGrouping: false })
+      : new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 2, useGrouping: false })
         .format(value));
   }
   // Разряды разделяются, только если так задано в формате: «#,##0» и
@@ -51,21 +63,10 @@ export const makeFormatter = (formatCode) => {
   return (value) => formatNumber(value, decimals, grouped);
 };
 
-// Числа подписей — по языку листа: в английском десятичная точка и
-// разряды через запятую («2.1%», «1,400»), в русском и французском —
-// запятая и пробел (решение автора, 2026-10-21). Язык — тот же ключ
-// хранилища, что у переключателя языка (lang.js).
-const numberLocale = () => {
-  try {
-    return window.localStorage.getItem('sheet-lang') === 'en' ? 'en-US' : 'ru-RU';
-  } catch (error) {
-    return 'ru-RU';
-  }
-};
-
+// Числа подписей оформляются по правилам русского языка.
 const formatNumber = (value, decimals = 0, grouped = true) => {
   if (value === null || value === undefined || Number.isNaN(value)) return '';
-  return new Intl.NumberFormat(numberLocale(), {
+  return new Intl.NumberFormat('ru-RU', {
     minimumFractionDigits: decimals,
     maximumFractionDigits: decimals,
     useGrouping: grouped,
@@ -81,12 +82,12 @@ export const labelText = ({ labels, category, value, percent, seriesName, index 
   if (manual?.text) return manual.text.split('\n');
 
   // формат может стоять у самой точки: в торговле с Россией крупные
-  // позиции пишутся целыми, а мелкие — десятыми и сотыми
+  // позиции пишутся целыми, а мелкие – с точностью до десятых
   const format = makeFormatter(manual?.numFmt || labels?.numFmt);
   const parts = [];
   if (labels?.showSer && seriesName) parts.push(seriesName);
   if (labels?.showCat && category) parts.push(category);
-  if (labels?.showVal && value !== null && value !== undefined) parts.push(format(value));
+  if ((manual?.showVal ?? labels?.showVal) && value !== null && value !== undefined) parts.push(format(value));
   if (labels?.showPercent && percent !== undefined) parts.push(`${Math.round(percent * 100)}%`);
   return parts.length ? parts : null;
 };
@@ -101,7 +102,8 @@ export const labelOffset = (labels, index, width, height) => {
 };
 
 export const hasLabels = (labels) =>
-  Boolean(labels && (labels.showVal || labels.showCat || labels.showPercent || labels.showSer));
+  Boolean(labels && (labels.showVal || labels.showCat || labels.showPercent || labels.showSer
+    || Object.values(labels.points || {}).some(point => point?.showVal && !point.delete)));
 
 // Кегль легенды под шаблонный бокс. PowerPoint кладёт пункты подряд и
 // переносит строку по факту, поэтому раскладка считается так же: пункт
@@ -609,13 +611,16 @@ export const clipLabel = (text, width, fontSize, fontFamily = 'Arial', room = In
 // раскладку там делает сам PowerPoint.
 const PX_PER_PT = 4 / 3;
 export const categoryAxisPlan = (categories, {
-  width, fontSize, manualLeft, band, fontFamily = 'Arial',
+  width, fontSize, manualLeft, band, fontFamily = 'Arial', fullLabels = false, labelInset,
 }) => {
   const size = fontSize || 8;
   const font = `${size}px ${fontFamily || 'Arial'}`;
   const measureLine = (text) => measureText(text, font) ?? GLYPH_WIDTH * size * text.length;
   const pointSize = size / PX_PER_PT;
-  const cap = Math.max(manualLeft, (0.08 * (width / PX_PER_PT) + 55) * PX_PER_PT);
+  const gap = (0.87 * pointSize + 1.45 + (pointSize < 6 ? 5 : 2.05)) * PX_PER_PT;
+  const fixed = Number.isFinite(labelInset);
+  const cap = fixed ? Math.max(1, manualLeft - gap - labelInset)
+    : Math.max(manualLeft, fullLabels ? width * 0.6 : (0.08 * (width / PX_PER_PT) + 55) * PX_PER_PT);
   const maxLines = Math.max(1, Math.floor((band || size * 1.2) / (size * 1.2)));
   const clip = (text) => {
     if (measureLine(text) <= cap) return text;
@@ -649,15 +654,19 @@ export const categoryAxisPlan = (categories, {
   });
 
   const widest = Math.max(0, ...lines.flat().map(measureLine));
-  const gap = (0.87 * pointSize + 1.45 + (pointSize < 6 ? 5 : 2.05)) * PX_PER_PT;
-  return { left: Math.max(manualLeft, widest + gap), lines };
+  return { left: fixed ? manualLeft : Math.max(manualLeft, widest + gap), lines };
 };
 
 // Влезает ли подпись внутрь сегмента накопительной полосы. Узкие доли в
 // шаблоне гасились вручную, но состав рядов у стран разный, поэтому решает
 // ширина самого сегмента: иначе соседние проценты наезжают друг на друга.
-export const fitsInsideSegment = (segmentPx, text, fontSize) =>
-  segmentPx >= 0.8 * GLYPH_WIDTH * (fontSize || 8) * String(text).length;
+export const fitsInsideSegment = (segmentPx, text, fontSize, padding, bold = false) => {
+  const size = fontSize || 8;
+  const width = Number.isFinite(padding)
+    ? arialTextWidth(text, size, bold) + padding
+    : 0.8 * GLYPH_WIDTH * size * String(text).length;
+  return segmentPx >= width;
+};
 
 // Доля в полосе генерации на слайде («Электроэнергетика»), у которой подпись
 // гасится: 3% и меньше (по округлённой подписи) — решение автора. Правило
@@ -701,7 +710,7 @@ export const niceScale = (values, axis = {}) => {
   const slack = Math.abs(axis.valMax || axis.valMin || dataMax || 1) * 1e-4;
   const pinnedMax = axis.valMax !== undefined && axis.valMax >= dataMax - slack
     ? axis.valMax : null;
-  const pinnedMin = axis.valMin !== undefined && axis.valMin <= dataMin + slack
+  const pinnedMin = axis.valMin !== undefined && (axis.lockValMin || axis.valMin <= dataMin + slack)
     ? axis.valMin : null;
 
   // Автоматическая граница — как её ставит PowerPoint: к крайнему значению
@@ -1027,10 +1036,15 @@ const TREEMAP_SHORT = {
   'Arts, spectacles et loisirs': 'Arts',
   'Intermédiation financière': 'Interm. fin.',
 };
+export const treemapPercent = (value, precision) => {
+  if (precision !== 1) return `${Math.round(value * 100)}%`;
+  return `${(value * 100).toLocaleString('ru-RU', { maximumFractionDigits: 1 })}%`;
+};
+
 export const treemapWordLabel = (cell, {
-  fontSize, padX, padY, step, minSize = fontSize,
+  fontSize, padX, padY, step, minSize = fontSize, percentOnOwnLine = false,
 }) => {
-  const percent = `${Math.round(cell.value * 100)}%`;
+  const percent = treemapPercent(cell.value, cell.sharePrecision);
   const room = cell.rect.w - padX * 2;
   const height = cell.rect.h - padY * 2;
   const name = String(cell.name).trim();
@@ -1041,11 +1055,13 @@ export const treemapWordLabel = (cell, {
     const width = (line) => textWidth(line, size);
     const [along, across] = vertical ? [cell.rect.h - padY * 2, cell.rect.w - padX * 2] : [room, height];
     const lines = [];
-    `${label}, ${percent}`.split(/\s+/).forEach((word) => {
+    const caption = percentOnOwnLine ? label : `${label}, ${percent}`;
+    caption.split(/\s+/).forEach((word) => {
       const last = lines.length ? lines[lines.length - 1] : null;
       if (last !== null && width(`${last} ${word}`) <= along) lines[lines.length - 1] = `${last} ${word}`;
       else lines.push(word);
     });
+    if (percentOnOwnLine) lines.push(percent);
     const fits = lines.length * lineStep <= across + 0.01 && lines.every((line) => width(line) <= along + 0.01);
     return fits ? {
       lines, fontSize: size, step: lineStep, vertical,
@@ -1066,7 +1082,7 @@ export const treemapWordLabel = (cell, {
 export const treemapCellPresentation = (cell) => {
   const cellWidth = Math.max(cell.rect.w, 0);
   const cellHeight = Math.max(cell.rect.h, 0);
-  const percent = `${Math.round(cell.value * 100)}%`;
+  const percent = treemapPercent(cell.value, cell.sharePrecision);
   const fontSize = treemapFontSize(cellWidth, cellHeight);
   const caption = `${cell.name}, ${percent}`;
   const labelLines = wrapTreemapLabel(caption, cellWidth, cellHeight, fontSize);
@@ -1084,7 +1100,7 @@ export const treemapCellPresentation = (cell) => {
 // отрасли сгруппированы внутри единственного родительского узла «Услуги».
 // Возвращаем отдельно рамки групп и листья — компонент рисует для родителя
 // белую строку-заголовок, как в исходном PowerPoint.
-export const layoutTreemap = (nodes, width, height, parentLabel = 'banner') => {
+export const layoutTreemap = (nodes, width, height, parentLabel = 'banner', sharePrecision) => {
   const roots = [];
   const groupsByName = new Map();
 
@@ -1098,6 +1114,7 @@ export const layoutTreemap = (nodes, width, height, parentLabel = 'banner') => {
       value,
       color: node.color,
       order,
+      ...(sharePrecision === 1 ? { sharePrecision } : {}),
     };
 
     if (path.length === 1) {
@@ -1145,6 +1162,7 @@ export const layoutTreemap = (nodes, width, height, parentLabel = 'banner') => {
       rect: outer,
       headerHeight,
       value: root.value,
+      ...(sharePrecision === 1 ? { sharePrecision } : {}),
     });
 
     const content = {

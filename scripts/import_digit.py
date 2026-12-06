@@ -1,23 +1,6 @@
-"""Карты блока «Цифровая экономика» → статические ресурсы дашборда.
+"""Русские карты цифровой экономики из africa_digit в public/africa_digit.
 
-Исходники лежат в папке ``africa_digit`` — SVG, названные по-английски,
-те же имена, что в ``africa_infra``. Каждый файл уже снят по своей стране,
-поэтому PNG — это холст (3507×2480) как есть, а объект на листе ужимается
-под его пропорции (см. aspect в src/data/bindings.js): картинка стоит
-в верхнем левом углу слота, рамка-прямоугольник обнимает её без пустоты.
-
-Растеризует headless Chrome — тем же способом, что scripts/import_infra.py.
-
-Карта на языке — исходник с суффиксом: «Seychelles_ru.svg» — русская
-(вместо «Seychelles.svg»), «Seychelles_en_fr.svg» — английская и
-французская («_en», «_fr» — только своя). Русская → public/africa_digit,
-остальные → public/africa_digit_<язык>; список стран с картой на языке и
-пропорции каждой карты — src/data/digit_maps.json (холсты бывают не
-3507×2480: у Сейшел 711×514). Нет карты на языке — на листе русская.
-
-Запуск:
-    python scripts/import_digit.py            # все страны
-    python scripts/import_digit.py KEN MDG    # только эти
+Запуск: python scripts/import_digit.py [КОДЫ]
 """
 import json
 import os
@@ -37,13 +20,6 @@ from import_infra import (
 SOURCE = os.path.join(ROOT, 'africa_digit')
 OUTPUT = os.path.join(ROOT, 'public', 'africa_digit')
 MANIFEST = os.path.join(ROOT, 'src', 'data', 'digit_maps.json')
-# язык → суффиксы исходника по порядку и папка PNG; у русской последний
-# суффикс пустой — общий исходник без языка
-LANGUAGES = {
-    'ru': (('_ru', ''), OUTPUT),
-    'en': (('_en', '_en_fr'), os.path.join(ROOT, 'public', 'africa_digit_en')),
-    'fr': (('_fr', '_en_fr'), os.path.join(ROOT, 'public', 'africa_digit_fr')),
-}
 COUNTRIES = os.path.join(ROOT, 'src', 'data', 'countries', 'list.json')
 LAYOUT = os.path.join(ROOT, 'src', 'data', 'sheet', 'layout.json')
 
@@ -56,9 +32,9 @@ DIGITAL_MAP_ID = 'p2-digit_map'
 SCALE = 3
 
 
-def source_file(country, suffixes=('',)):
+def source_file(country, suffixes=('_ru', '')):
     """Файл исходника для страны: имена те же, что у карт инфраструктуры,
-    с суффиксом языка (первый найденный по порядку суффиксов)."""
+    с русскими подписями."""
     stems = [
         (SPECIAL_FILES.get(country['code']) or '')[:-4],
         country.get('nameImf', ''),
@@ -73,23 +49,13 @@ def source_file(country, suffixes=('',)):
 
 
 def write_manifest():
-    """Страны с картой на языке и пропорции каждой карты — по готовым PNG:
-    пересборка одной страны не стирает остальные."""
-    manifest, aspect = {}, {}
-    for lang, (_, output) in LANGUAGES.items():
-        codes = sorted(
-            name[:-4] for name in (os.listdir(output) if os.path.isdir(output) else [])
-            if re.fullmatch(r'[A-Z]{3}\.png', name))
-        aspect[lang] = {code: png_aspect(os.path.join(output, f'{code}.png')) for code in codes}
-        if lang != 'ru':
-            manifest[lang] = codes
+    codes = sorted(name[:-4] for name in (os.listdir(OUTPUT) if os.path.isdir(OUTPUT) else [])
+                   if re.fullmatch(r'[A-Z]{3}\.png', name))
+    aspect = {code: png_aspect(os.path.join(OUTPUT, f'{code}.png')) for code in codes}
     with open(MANIFEST, 'w', encoding='utf-8') as stream:
-        json.dump({'_comment': ('Карты «Цифровой экономики» на языке (scripts/import_digit.py): '
-                                'коды стран с public/africa_digit_<язык>/<КОД>.png. Нет кода — '
-                                'на листе русская карта. aspect — ширина/высота каждой '
-                                'карты по языкам.'), **manifest, 'aspect': aspect},
-                  stream, ensure_ascii=False, indent=1)
-    return manifest
+        json.dump({'_comment': 'Пропорции русских карт цифровой экономики.',
+                   'aspect': {'ru': aspect}}, stream, ensure_ascii=False, indent=1)
+    return codes
 
 
 def frame_box():
@@ -119,27 +85,24 @@ def main():
     done = []
     missing = []
 
-    for lang, (suffixes, output) in LANGUAGES.items():
-        os.makedirs(output, exist_ok=True)
-        for country in countries:
-            filename = source_file(country, suffixes)
-            if filename is None:
-                if lang == 'ru':
-                    missing.append(f"{country['code']} — {country['name']}")
-                continue
+    os.makedirs(OUTPUT, exist_ok=True)
+    for country in countries:
+        filename = source_file(country)
+        if filename is None:
+            missing.append(f"{country['code']} — {country['name']}")
+            continue
 
-            svg = os.path.join(SOURCE, filename)
-            canvas_w, canvas_h = svg_size(svg)
-            height = round(width / (canvas_w / canvas_h))
+        svg = os.path.join(SOURCE, filename)
+        canvas_w, canvas_h = svg_size(svg)
+        height = round(width / (canvas_w / canvas_h))
 
-            target = os.path.join(output, f"{country['code']}.png")
-            shoot(chrome, page_source(svg, width, height), target, width, height)
-            done.append(f"{lang} {country['code']}")
-            print(f"{lang} {country['code']}: {filename}", flush=True)
+        target = os.path.join(OUTPUT, f"{country['code']}.png")
+        shoot(chrome, page_source(svg, width, height), target, width, height)
+        done.append(country['code'])
+        print(f"{country['code']}: {filename}", flush=True)
 
-    manifest = write_manifest()
-    print(f'\nготово: {len(done)} карт шириной {width}; на языках: '
-          + ', '.join(f'{lang} — {len(codes)}' for lang, codes in manifest.items()))
+    write_manifest()
+    print(f'Готово: {len(done)} карт шириной {width}')
     if missing:
         print('нет исходника:')
         for item in missing:

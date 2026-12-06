@@ -1,0 +1,4104 @@
+{
+ "_comment": "Данные страны из текущей выборки Sheet1.",
+ "code": "AUS",
+ "name": "Австралия",
+ "data": {
+  "№": 23,
+  "name_IMF": "Australia",
+  "name_WB": "Australia",
+  "name_UN": "Australia",
+  "name_ru": "Австралия",
+  "gdp_n": 1798.5189336892104,
+  "gdp_n_year": "2025",
+  "gdp_n_rank": 13,
+  "gdp_ppp": 1986.4261803375834,
+  "gdp_ppp_rank": 16,
+  "gdp_pc_ppp": 71934.40339312627,
+  "gdp_pc_ppp_rank": 6,
+  "pop": 27.614411,
+  "sur": 7741.22,
+  "sov_r": "AAA",
+  "sov_sour": "Fitch",
+  "res": 1.5844971377420347,
+  "res_year": "2025",
+  "tr_b": 0.5874273137867291,
+  "tr_b_year": "2025",
+  "gdp_2021_imf_world": 6.7,
+  "gdp_2022_imf_world": 3.8,
+  "gdp_2023_imf_world": 3.3,
+  "gdp_2024_imf_world": 3.5,
+  "gdp_2025_imf_world": 3.5,
+  "gdp_2026_imf_world": 3.1,
+  "gdp_2027_imf_world": 3.4,
+  "gdp_2028_imf_world": 3.3,
+  "gdp_2029_imf_world": 3.2,
+  "gdp_2030_imf_world": 3.1,
+  "gdp_2031_imf_world": 3.1,
+  "gdp_2021_imf": 5.4,
+  "gdp_2022": 4.2,
+  "gdp_2023_imf": 2.1,
+  "gdp_2024_imf": 1,
+  "gdp_2025_imf": 2,
+  "gdp_2026_imf": 1.9,
+  "gdp_2027_imf": 1.6,
+  "gdp_2028_imf": 1.8,
+  "gdp_2029_imf": 2,
+  "gdp_2030_imf": 2.1,
+  "gdp_2031_imf": 2.2,
+  "CAGR": 2.927428697240053,
+  "CAGR_w": 4.1522265850150175,
+  "rev": 36.673694150412,
+  "def": -2.8883797916014,
+  "gdp_2022_imf": 4.2,
+  "gdp_n_world_rank": 16,
+  "gdp_ppp_world_rank": 21,
+  "gdp_pc_ppp_world_rank": 20,
+  "el_access": 100,
+  "el_access_year": 2024,
+  "el_firms": 56.60778809,
+  "el_firms_year": 2025,
+  "el_losses": 4.711341827906245,
+  "el_losses_year": 2024,
+  "sov_r_sp": "AAA",
+  "sov_r_moodys": "Aaa",
+  "sov_r_fitch": "AAA",
+  "sov_r_agency_count": 3,
+  "sov_r_display_source": "Fitch",
+  "sov_r_source_sheet": "sov_r",
+  "sov_r_source_book": "data.xlsx",
+  "sov_r_source_country": "Australia",
+  "investors_source": "МВФ",
+  "investors_source_url": null,
+  "investors_russia_note": "(по российской юрисдикции, не учитываются вложения через др. страны)",
+  "sourceProfile": "selected-countries",
+  "sourceSheet": "Sheet1",
+  "rankTotal": 24,
+  "rankScope": "selected-countries",
+  "gdp_forecast_provider": "world-bank",
+  "gdp_forecast_edition": "2026-06",
+  "water_country": 99.9696359649334,
+  "water_world": 91.45292314646265,
+  "water_sub_africa": 67.53578987119008,
+  "water_name_ru": "Австралия",
+  "water_year": 2024,
+  "water_world year": 2024,
+  "water_unit": "percent-population",
+  "water_metric": "at-least-basic-drinking-water-services",
+  "water_source": "Всемирный банк",
+  "water_source_url": "https://data.worldbank.org/indicator/SH.H2O.BASW.ZS",
+  "water_indicator_code": "SH.H2O.BASW.ZS",
+  "water_indicator_name": "People using at least basic drinking water services (% of population)",
+  "water_source_sheet": "water",
+  "water_source_book": "data.xlsx",
+  "water_source_cells": {
+   "water_country": "water!S16",
+   "water_world": "water!S261",
+   "water_sub_africa": "water!S219"
+  },
+  "availableSourceProfile": "available-source-rows",
+  "pop_rank": 22,
+  "sur_rank": 5,
+  "el_rank": 1,
+  "el_firms_rank": 21,
+  "el_losses_rank": 5,
+  "trade_source_sheet": "imp, exp",
+  "trade_source_book": "C:\\Users\\artem\\Desktop\\atlantic\\data.xlsx",
+  "import_p1": "Китай",
+  "import_p2": "США",
+  "import_p3": "Неуказанные территории",
+  "import_p4": "ЕС-27",
+  "import_p5": "Япония",
+  "import_c1": "Механическое оборудование",
+  "import_c2": "Электрооборудование",
+  "import_c3": "Нефтепродукты",
+  "import_c4": "Легковые автомобили",
+  "import_c5": "Автомобили и транспорт без легковых автомобилей",
+  "import_c6": "Драгоценные металлы и камни",
+  "import_c7": "Фармацевтика",
+  "import_c8": "Приборы и оптика",
+  "import_c9": "Пластмассы",
+  "import_c10": "Прочее",
+  "import_c1_p1": 30.54198558730291,
+  "import_c1_p2": 19.013112007009383,
+  "import_c1_p3": 0.6151256322203968,
+  "import_c1_p4": 20.34322250684852,
+  "import_c1_p5": 3.881488569090394,
+  "import_c1_other": 25.605065697528403,
+  "import_c1_total": 44489.897656215,
+  "import_c2_p1": 53.296372101341014,
+  "import_c2_p2": 10.497103378966914,
+  "import_c2_p3": 0.24475654875540892,
+  "import_c2_p4": 9.970450281618676,
+  "import_c2_p5": 1.2173866365036012,
+  "import_c2_other": 24.77393105281439,
+  "import_c2_total": 35290.101471122005,
+  "import_c3_p1": 6.558440322242798,
+  "import_c3_p2": 0.14961642899191133,
+  "import_c3_p3": 0,
+  "import_c3_p4": 0.20979864339336868,
+  "import_c3_p5": 4.264907831994142,
+  "import_c3_other": 88.81723677337779,
+  "import_c3_total": 29694.437183367,
+  "import_c4_p1": 21.76553862817883,
+  "import_c4_p2": 4.982879822717786,
+  "import_c4_p3": 0,
+  "import_c4_p4": 12.326416612974969,
+  "import_c4_p5": 33.15437657611912,
+  "import_c4_other": 27.77078836000929,
+  "import_c4_total": 23100.921649384,
+  "import_c5_p1": 19.1411348326982,
+  "import_c5_p2": 18.460771931084835,
+  "import_c5_p3": 0,
+  "import_c5_p4": 12.142904350908172,
+  "import_c5_p5": 11.753186705595443,
+  "import_c5_other": 38.50200217971335,
+  "import_c5_total": 18106.580351879,
+  "import_c6_p1": 1.8904156329624948,
+  "import_c6_p2": 6.5396041669444145,
+  "import_c6_p3": 0,
+  "import_c6_p4": 4.212024148039487,
+  "import_c6_p5": 1.9623401678110437,
+  "import_c6_other": 85.39561588424256,
+  "import_c6_total": 16566.047138281,
+  "import_c7_p1": 1.805328970984684,
+  "import_c7_p2": 19.15504468526533,
+  "import_c7_p3": 0,
+  "import_c7_p4": 53.025953673026585,
+  "import_c7_p5": 2.03269004895541,
+  "import_c7_other": 23.980982621767993,
+  "import_c7_total": 11863.04999815,
+  "import_c8_p1": 14.231037953151274,
+  "import_c8_p2": 28.88194468917151,
+  "import_c8_p3": 0,
+  "import_c8_p4": 25.071379573229933,
+  "import_c8_p5": 3.39533054669346,
+  "import_c8_other": 28.420307237753818,
+  "import_c8_total": 10832.504542781,
+  "import_c9_p1": 41.37627111457617,
+  "import_c9_p2": 7.22401100930906,
+  "import_c9_p3": 13.766614219742582,
+  "import_c9_p4": 10.603363279463162,
+  "import_c9_p5": 0.8712854830208357,
+  "import_c9_other": 26.15845489388819,
+  "import_c9_total": 7592.682446015,
+  "import_c10_p1": 30.986168637235327,
+  "import_c10_p2": 9.17919106213996,
+  "import_c10_p3": 4.307132651110392,
+  "import_c10_p4": 13.183439354525357,
+  "import_c10_p5": 2.015070949616967,
+  "import_c10_other": 40.328997345371995,
+  "import_c10_total": 112426.352162073,
+  "import_date": 2025,
+  "export_p1": "Китай",
+  "export_p2": "США",
+  "export_p3": "Неуказанные территории",
+  "export_p4": "ЕС-27",
+  "export_p5": "Япония",
+  "export_c1": "Железные руды и концентраты",
+  "export_c2": "Каменный уголь",
+  "export_c3": "Газообразные углеводороды (включая природный газ)",
+  "export_c4": "Золото",
+  "export_c5": "Мясо",
+  "export_c6": "Руды без железных руд и концентратов",
+  "export_c7": "Злаки",
+  "export_c8": "Топливо и энергия без каменного угля и газообразных углеводородов (включая природный газ)",
+  "export_c9": "Неорганическая химия",
+  "export_c10": "Прочее",
+  "export_c1_p1": 85.94387751093257,
+  "export_c1_p2": 0.012057025263239426,
+  "export_c1_p3": 0,
+  "export_c1_p4": 0.010133405153950158,
+  "export_c1_p5": 5.32756954547868,
+  "export_c1_other": 8.70636251317157,
+  "export_c1_total": 77983.70752914701,
+  "export_c2_p1": 14.753436585491894,
+  "export_c2_p2": 0,
+  "export_c2_p3": 0,
+  "export_c2_p4": 6.732534144444763,
+  "export_c2_p5": 30.52615337083622,
+  "export_c2_other": 47.98787589922712,
+  "export_c2_total": 41409.603527185995,
+  "export_c3_p1": 1.4425921998316975,
+  "export_c3_p2": 0,
+  "export_c3_p3": 97.01557637041724,
+  "export_c3_p4": 0.0019880791686151048,
+  "export_c3_p5": 0.7586902966463349,
+  "export_c3_other": 0.7811530539361229,
+  "export_c3_total": 39635.329942565004,
+  "export_c4_p1": 5.938293643748246,
+  "export_c4_p2": 25.848599918962563,
+  "export_c4_p3": 0,
+  "export_c4_p4": 0.2464085321128765,
+  "export_c4_p5": 0.02402419095765501,
+  "export_c4_other": 67.94267371421866,
+  "export_c4_total": 38361.551709459,
+  "export_c5_p1": 16.586342457322814,
+  "export_c5_p2": 29.156061902136248,
+  "export_c5_p3": 0,
+  "export_c5_p4": 1.0691897956588876,
+  "export_c5_p5": 11.417098884742407,
+  "export_c5_other": 41.77130696013965,
+  "export_c5_total": 17417.56386435,
+  "export_c6_p1": 41.1135631028203,
+  "export_c6_p2": 0.06898246663304461,
+  "export_c6_p3": 16.241952561564084,
+  "export_c6_p4": 1.1494810003589455,
+  "export_c6_p5": 11.079569636894506,
+  "export_c6_other": 30.34645123172912,
+  "export_c6_total": 17250.20647971399,
+  "export_c7_p1": 28.093844353986245,
+  "export_c7_p2": 0.0006462032203399912,
+  "export_c7_p3": 2.4786371493715262,
+  "export_c7_p4": 0.3651820985164604,
+  "export_c7_p5": 4.983481408417739,
+  "export_c7_other": 64.07820878648769,
+  "export_c7_total": 9648.959806668,
+  "export_c8_p1": 4.4066102992100245,
+  "export_c8_p2": 0.0009163042498204728,
+  "export_c8_p3": 17.97646435807937,
+  "export_c8_p4": 0.006769862255445552,
+  "export_c8_p5": 1.9434347874110418,
+  "export_c8_other": 75.6658043887943,
+  "export_c8_total": 9278.095023203994,
+  "export_c9_p1": 3.7100487691991098,
+  "export_c9_p2": 1.453470694836744,
+  "export_c9_p3": 0,
+  "export_c9_p4": 1.8330525871809005,
+  "export_c9_p5": 2.010197536307705,
+  "export_c9_other": 90.99323041247554,
+  "export_c9_total": 6865.005601314,
+  "export_c10_p1": 15.91006622302952,
+  "export_c10_p2": 12.444125610828289,
+  "export_c10_p3": 4.78754352560326,
+  "export_c10_p4": 7.1456772283235,
+  "export_c10_p5": 4.419186107376132,
+  "export_c10_other": 55.2934013048393,
+  "export_c10_total": 77991.088356163,
+  "export_date": 2025,
+  "inbound_arrivals_country_1": "Новая Зеландия",
+  "inbound_arrivals_country_2": "Китай",
+  "inbound_arrivals_country_3": "Великобритания",
+  "inbound_arrivals_country_4": "США",
+  "inbound_arrivals_country_5": "Индия",
+  "inbound_arrivals_country_rest": "Прочие",
+  "inbound_arrivals_country_1_percent": 0.16,
+  "inbound_arrivals_country_2_percent": 0.12,
+  "inbound_arrivals_country_3_percent": 0.08,
+  "inbound_arrivals_country_4_percent": 0.08,
+  "inbound_arrivals_country_5_percent": 0.05,
+  "inbound_arrivals_country_rest_percent": 0.5,
+  "outbound_departures_country_1": "Индонезия",
+  "outbound_departures_country_2": "Новая Зеландия",
+  "outbound_departures_country_3": "Великобритания",
+  "outbound_departures_country_4": "Япония",
+  "outbound_departures_country_5": "США",
+  "outbound_departures_country_rest": "Прочие",
+  "outbound_departures_country_1_percent": 0.09,
+  "outbound_departures_country_2_percent": 0.07,
+  "outbound_departures_country_3_percent": 0.06,
+  "outbound_departures_country_4_percent": 0.05,
+  "outbound_departures_country_5_percent": 0.04,
+  "outbound_departures_country_rest_percent": 0.69,
+  "outbound_departures_source_sheet": "tour",
+  "outbound_departures_source_book": "data.xlsx",
+  "outbound_departures_unit": "fraction",
+  "tour_dir_gdp": 0.028,
+  "tour_dir_gdp_year": 2025,
+  "tour_dir_empl": 0.042,
+  "tour_dir_empl_year": 2025,
+  "tour_source_urls": [
+   "https://researchhub.wttc.org/product/australia-economic-impact-report",
+   "https://drive.google.com/file/d/1T4U6T_1Ugxp4ajXDUwk3flMntoOziZ_t/view"
+  ],
+  "tourism_source": "WTTC",
+  "tourism_metric_unit": "fraction",
+  "tourism_source_url": "https://researchhub.wttc.org/product/australia-economic-impact-report",
+  "tourism_source_urls": [
+   "https://researchhub.wttc.org/product/australia-economic-impact-report",
+   "https://drive.google.com/file/d/1T4U6T_1Ugxp4ajXDUwk3flMntoOziZ_t/view"
+  ],
+  "fdi_stock": 46.54,
+  "fdi_stock_year": 2025,
+  "fdi_stock_unit": "percent-gdp",
+  "fdi_stock_source": null,
+  "fdi_stock_source_url": null,
+  "fdi_stock_source_sheet": "fdi_s",
+  "fdi_stock_source_book": "data.xlsx",
+  "fdi_stock_source_cell": "fdi_s!C11",
+  "fdi_stock_year_header": "inward_FDI_stock_GDP_%_2025",
+  "fdi_stock_number_format": "0",
+  "Газ": 0.17203437588052972,
+  "Уголь": 0.45014088475626934,
+  "Нефтепродукты и прочее ископаемое топливо": 0.020294449140602983,
+  "Ветроэнергетика": 0.11585657931811777,
+  "Биоэнергетика": 0.012080867850098619,
+  "Солнечная энергетика": 0.18261834319526626,
+  "Гидроэнергетика": 0.04697449985911524,
+  "Атомная энергетика": 0,
+  "Прочие возобновляемые источники": 0,
+  "generation_source": "Ember",
+  "generation_source_url": "https://ember-energy.org/data/electricity-data-explorer/",
+  "generation_year": 2025,
+  "review_source_sheet": "brief",
+  "title": "РАЗВИТАЯ ЭКОНОМИКА С КРУПНЫМ СЫРЬЕВЫМ ЭКСПОРТОМ И ОРИЕНТАЦИЕЙ НА АЗИАТСКИЕ РЫНКИ",
+  "description": "Австралия сочетает развитые услуги, включая финансы, образование и туризм, с крупной добывающей отраслью и сельским хозяйством. Экспорт железной руды, угля и природного газа обеспечивает значительные внешние доходы, сохраняя чувствительность к сырьевым ценам и спросу торговых партнёров. Ключевыми ограничениями остаются слабый рост производительности, недостаточная конкуренция в отдельных отраслях и низкая доступность жилья. Одновременно сохраняется задача снижения инфляции. Дальнейшее развитие требует улучшения условий для инвестиций, сокращения регуляторных барьеров, расширения жилищного строительства и повышения эффективности инфраструктуры. ОЭСР, 21.01.2026, МВФ, 26.11.2026",
+  "ru_trade_share": 5.426295025231046e-06,
+  "ru_trade_share_year": 2025,
+  "ru_trade_share_rank": 167,
+  "ru_import_share": 5.3489555896982005e-06,
+  "ru_import_share_rank": 135,
+  "ru_export_share": 5.497675001388497e-06,
+  "ru_export_share_rank": 163,
+  "good_from_russia": "Гидроксид и пероксид магния, оксиды, гидроксиды и пероксиды стронция и бария",
+  "good_from_russia_share": 0.2541020707457181,
+  "good_from_russia_rank": 2,
+  "ru_trade_source_sheet": "tr_ru",
+  "ru_trade_source_book": "C:\\Users\\artem\\Desktop\\atlantic\\data.xlsx",
+  "imp_ru_name_1": "Гидроксид и пероксид магния, оксиды, гидроксиды и пероксиды стронция и бария",
+  "imp_ru_name_2": "Обувь с текстильным верхом и подошвой из резины, пластика или кожи",
+  "imp_ru_name_3": "Стабильные изотопы и их соединения",
+  "imp_ru_name_4": "Приборы и оптика без медицинских приборов",
+  "imp_ru_name_5": "Медицинские приборы",
+  "imp_ru_name_6": "Средства для волос",
+  "imp_ru_name_7": "Электронные лампы и трубки",
+  "imp_ru_name_8": "Напитки",
+  "imp_ru_name_9": "Каучук и резина",
+  "imp_ru_name_10": "Прочее",
+  "imp_ru_value_1": 0.240286299,
+  "imp_ru_value_2": 0.19926338899999999,
+  "imp_ru_value_3": 0.18707490599999999,
+  "imp_ru_value_4": 0.11047125800000002,
+  "imp_ru_value_5": 0.101483662,
+  "imp_ru_value_6": 0.09687928999999999,
+  "imp_ru_value_7": 0.087025266,
+  "imp_ru_value_8": 0.060582299,
+  "imp_ru_value_9": 0.053004358,
+  "imp_ru_value_10": 0.521905319,
+  "exp_ru_name_1": "Баранина и козлятина",
+  "exp_ru_name_2": "Прочие животные материалы, включая непригодные в пищу туши",
+  "exp_ru_name_3": "Диагностические и лабораторные реагенты, сертифицированные эталонные материалы",
+  "exp_ru_name_4": "Фармацевтика",
+  "exp_ru_name_5": "Автомобили и транспорт",
+  "exp_ru_name_6": "Стекло",
+  "exp_ru_name_7": "Разные готовые изделия",
+  "exp_ru_name_8": "Кожевенное сырьё",
+  "exp_ru_name_9": "Масличные семена",
+  "exp_ru_name_10": "Прочее",
+  "exp_ru_value_1": 1.38731889,
+  "exp_ru_value_2": 0.193299231,
+  "exp_ru_value_3": 0.114165103,
+  "exp_ru_value_4": 0.08043567600000001,
+  "exp_ru_value_5": 0.021306086,
+  "exp_ru_value_6": 0.021160467000000002,
+  "exp_ru_value_7": 0.013507106,
+  "exp_ru_value_8": 0.00889112,
+  "exp_ru_value_9": 0.003479386,
+  "exp_ru_value_10": 0.0027822199999999997,
+  "imp_ru_total_mln": 1.6579760460000001,
+  "exp_ru_total_mln": 1.846345285,
+  "tr_ru_year": 2025,
+  "tr_ru_country_source": "Австралии",
+  "eth_name_1": "Англокельтское происхождение",
+  "eth_name_2": "Прочее европейское происхождение",
+  "eth_name_3": "Неевропейское происхождение",
+  "eth_name_4": "Коренные народы",
+  "eth_value_1": 54,
+  "eth_value_2": 18,
+  "eth_value_3": 25,
+  "eth_value_4": 3,
+  "eth_source_sheet": "eth",
+  "eth_value_unit": "percent",
+  "eth_value_unit_evidence": "unformatted-values-above-one",
+  "eth_total_share": 100,
+  "eth_complete_share": 100,
+  "eth_partial": false,
+  "eth_incomplete_pairs": [],
+  "inv_1": "United States",
+  "sh_inv_1": 18.376,
+  "inv_2": "Japan",
+  "sh_inv_2": 12.455,
+  "inv_3": "United Kingdom",
+  "sh_inv_3": 12.211,
+  "inv_4": "Canada",
+  "sh_inv_4": 6.558,
+  "inv_5": "Bermuda",
+  "sh_inv_5": 4.047,
+  "sh_others": 46.353,
+  "investors_year": 2024,
+  "investors_total_mln": 796032.1404000007,
+  "investors_total_basis": "official_reported",
+  "investors_reported": 167,
+  "investors_amounts_mln": [
+   146282.2798000002,
+   99148.09430000013,
+   97203.41670000013,
+   52202.90560000007,
+   32217.73740000004,
+   368977.70660000015
+  ],
+  "investors_russia_share_pct": null,
+  "investors_source_sheet": "fdi",
+  "investors_source_book": "data.xlsx",
+  "investors_share_unit": "percent",
+  "investors_others_source": "Sheet1!OF24",
+  "pr_ru_1": "Queensland Alumina Limited. «Русал» приобрёл 20% австралийского глинозёмного завода, 80% принадлежало Rio Tinto. В апреле 2022 г. Rio Tinto взяла под управление всю мощность предприятия.",
+  "pr_ru_1_link": "https://www.riotinto.com/en/news/releases/2022/rio-tinto-releases-first-quarter-production-results",
+  "pr_ru_2": "Угольный проект Tigers Realm Coal на Чукотке. Австралийская компания развивала месторождения Амаам и Амаам Север, добычу на Фандюшкинском поле и перевалку через порт Беринговский. К январю 2026 г. продажа активов компании «АПМ-Инвест» не завершилась.",
+  "pr_ru_2_link": "https://www.marketindex.com.au/asx/tig/announcements/2025-december-quarterly-report-3A685911",
+  "pr_ru_3": "Никелевые активы «Норникеля» в Западной Австралии. Компания владела рудниками Black Swan и Lake Johnston и обогатительными фабриками. В 2014–2015 гг. активы перешли к австралийской Poseidon Nickel.",
+  "pr_ru_3_link": "https://announcements.asx.com.au/asxpdf/20151027/pdf/432fd0phdtrq1f.pdf",
+  "Сельское, лесное и рыбное хозяйство": 2.215248135356272,
+  "Промышленность": 15.87154929884223,
+  "Добыча": 8.638395751297347,
+  "Обрабатывающая промышленность": 5.061941529972636,
+  "Электроэнергетика, газо- и водоснабжение": 2.171212017572249,
+  "Строительство": 7.239006880047861,
+  "Налоги на продукты за вычетом субсидий": 6.309007632133026,
+  "Сфера услуг": 68.34994216431053,
+  "name_service_1": "Недвижимость и жилищные услуги",
+  "name_service_2": "Здравоохранение и социальная помощь",
+  "name_service_3": "Оптовая и розничная торговля",
+  "name_service_4": "Финансы и страхование",
+  "name_service_5": "Профессиональные, научные и технические услуги",
+  "name_service_6": "Госуправление и безопасность",
+  "name_service_7": "Прочие услуги",
+  "value_service_1": 11.65755826873398,
+  "value_service_2": 9.026179029619565,
+  "value_service_3": 8.052722190970417,
+  "value_service_4": 7.31605307066844,
+  "value_service_5": 7.212905100804935,
+  "value_service_6": 5.392552723382056,
+  "value_service_7": 19.69197178013113,
+  "structure": 99.98475411068992,
+  "econ_total_share": 99.98475411068992,
+  "econ_partial": true,
+  "econ_industry_breakdown": true,
+  "econ_services_total": 68.34994216431052,
+  "econ_services_match": true,
+  "econ_str_source": "ABS, таблица 5 · 2025/26 фин. год\nРасхождение: 0,015 п. п.",
+  "econ_str_period": "2025/26 фин. год",
+  "econ_source_name_raw": "ABS, таблица 5 · 2025/26 фин. год\nРасхождение: 0,015 п. п.",
+  "econ_source_url": "https://www.abs.gov.au/statistics/economy/national-accounts/australian-system-national-accounts/2025-26/5204005_GVA_by_Industry.xlsx",
+  "econ_source_sheet": "gdp_str",
+  "econ_source_book": "C:\\Users\\artem\\Desktop\\atlantic\\data.xlsx",
+  "pop_0-15_2000": 3970.8105,
+  "pop_0-15_2025": 4768.901,
+  "pop_0-15_2050": 5105.2919999999995,
+  "pop_15-59_2000": 12005.824499999999,
+  "pop_15-59_2025": 15789.405,
+  "pop_15-59_2050": 17698.279000000002,
+  "pop_60+_2000": 3155.8360000000002,
+  "pop_60+_2025": 6415.719,
+  "pop_60+_2050": 9703.401,
+  "median_2000": 34.369,
+  "median_2025": 38.263,
+  "median_2050": 41.959,
+  "pop_2050": 32.506972000000005,
+  "tfr_2050": 1.638,
+  "urb_2025": 87.7192672666333,
+  "population_fert_rate": 1.481,
+  "population_fert_rate_year": 2024,
+  "top_1_production_name": "Wheat",
+  "top_2_production_name": "Sugar cane",
+  "top_3_production_name": "Barley",
+  "top_4_production_name": "Rape or colza seed",
+  "top_1_production_value": 41.199486,
+  "top_1_export_value": 29.292037829999998,
+  "top_1_processed_value": 3.1,
+  "top_1_import_value": 4.2810000000000005e-05,
+  "top_1_stock_value": 0.919,
+  "top_2_production_value": 32.589391,
+  "top_2_export_value": 1.1599999999999999e-05,
+  "top_2_processed_value": 28.833642,
+  "top_2_import_value": 4.582e-05,
+  "top_2_stock_value": 2.058079,
+  "top_3_production_value": 13.491375,
+  "top_3_export_value": 8.28018612,
+  "top_3_processed_value": 1.2666142900000001,
+  "top_3_import_value": 2.327e-05,
+  "top_3_stock_value": 0.372,
+  "top_4_production_value": 8.917862,
+  "top_4_export_value": 5.78138375,
+  "top_4_processed_value": 1.31686461,
+  "top_4_import_value": 0.00185571,
+  "top_4_stock_value": 1.62506456,
+  "others_production_value": 17.535781030000003,
+  "others_export_value": 7.219822280000001,
+  "others_processed_value": 3.50875641,
+  "others_import_value": 0.27100578000000003,
+  "others_stock_value": -0.40007641,
+  "agro_year": 2023,
+  "agro_source_unit": "million-tonnes",
+  "agro_value_scale": 1,
+  "agro_display_unit": "million-tonnes",
+  "agro_source": "FAOSTAT SCL",
+  "agro_data_available": true,
+  "agro_source_sheet": "Sheet1",
+  "agro_source_book": "data.xlsx",
+  "top_1_food_name_ru": "Пшеница",
+  "top_2_food_name_ru": "Сахар",
+  "top_3_food_name_ru": "Молоко и молочные продукты",
+  "top_4_food_name_ru": "Рапсовое и горчичное масло",
+  "top_5_food_name_ru": "Мясо птицы",
+  "top_6_food_name_ru": "Прочее",
+  "top_1_food_value": 600.28,
+  "top_2_food_value": 405.41,
+  "top_3_food_Value": 370.82,
+  "top_4_food_value": 321.01,
+  "top_5_food_value": 200.97,
+  "top_6_food_value": 1663.44,
+  "food_country_total": 3561.93,
+  "food_world_total": 3016,
+  "food_year": 2023,
+  "food_comment": null,
+  "food_comment_brief": null,
+  "food_benchmark_scope": "world",
+  "food_source_unit": "kcal/capita/day",
+  "food_source": "FAOSTAT",
+  "food_data_available": true,
+  "food_source_sheet": "Sheet1",
+  "food_source_book": "data.xlsx",
+  "rev_av": 36.013346426179396,
+  "exp": 39.562073942013,
+  "exp_av": 38.9802347027816,
+  "def_av": -2.96688827660266,
+  "rev_$_bln": 659.5833329784322,
+  "exp_$_mln": 711.5313904072291,
+  "def_$_mln": -51.94805742880414,
+  "resources_source": "World Mining Data",
+  "resources_source_url": "https://www.bmf.gv.at/en/topics/mining/mineral-resources-policy/wmd.html",
+  "resources_year": 2024,
+  "resources_edition": 2026,
+  "resources_rank_scope": "world",
+  "resources_source_sheet": "Sheet1",
+  "resources_source_book": "C:\\Users\\artem\\Desktop\\atlantic\\data.xlsx",
+  "resources_selected_count": 20,
+  "resources_source_schema": "sheet1-typed-resource-blocks",
+  "com_1": "Литий",
+  "top_1_res_type": "Малотоннажное",
+  "top_com_1_share": 0.3821143884342281,
+  "top_com_1_rank": 1,
+  "com_2": "Железо",
+  "top_2_res_type": "Крупнотоннажное",
+  "top_com_2_share": 0.3729069251262772,
+  "top_com_2_rank": 1,
+  "com_3": "Циркон",
+  "top_3_res_type": "Крупнотоннажное",
+  "top_com_3_share": 0.2521926524077483,
+  "top_com_3_rank": 1,
+  "com_4": "Бокситы",
+  "top_4_res_type": "Крупнотоннажное",
+  "top_com_4_share": 0.2417072109631116,
+  "top_com_4_rank": 2,
+  "com_5": "Коксующийся уголь",
+  "top_5_res_type": "Крупнотоннажное",
+  "top_com_5_share": 0.1249973930965335,
+  "top_com_5_rank": 2,
+  "com_6": "Свинец",
+  "top_6_res_type": "Крупнотоннажное",
+  "top_com_6_share": 0.09848623885812183,
+  "top_com_6_rank": 2,
+  "com_7": "Цинк",
+  "top_7_res_type": "Крупнотоннажное",
+  "top_com_7_share": 0.08924918323104639,
+  "top_com_7_rank": 3,
+  "com_8": "Золото",
+  "top_8_res_type": "Малотоннажное",
+  "top_com_8_share": 0.08525817430123793,
+  "top_com_8_rank": 3,
+  "com_9": "Марганец",
+  "top_9_res_type": "Крупнотоннажное",
+  "top_com_9_share": 0.07958833017650015,
+  "top_com_9_rank": 3,
+  "com_10": "Уран",
+  "top_10_res_type": "Малотоннажное",
+  "top_com_10_share": 0.0765569662779792,
+  "top_com_10_rank": 4,
+  "com_11": "Бурый уголь",
+  "top_11_res_type": "Крупнотоннажное",
+  "top_com_11_share": 0.06484833048985396,
+  "top_com_11_rank": 6,
+  "com_12": "Титан",
+  "top_12_res_type": "Крупнотоннажное",
+  "top_com_12_share": 0.054358248955894084,
+  "top_com_12_rank": 4,
+  "com_13": "РЗМ",
+  "top_13_res_type": "Малотоннажное",
+  "top_com_13_share": 0.05050149745733754,
+  "top_com_13_rank": 4,
+  "com_14": "Соль",
+  "top_14_res_type": "Крупнотоннажное",
+  "top_com_14_share": 0.046715120374557745,
+  "top_com_14_rank": 5,
+  "com_15": "Уголь (энерг.)",
+  "top_15_res_type": "Крупнотоннажное",
+  "top_com_15_share": 0.041271901610250454,
+  "top_com_15_rank": 5,
+  "com_16": "Олово",
+  "top_16_res_type": "Малотоннажное",
+  "top_com_16_share": 0.040145467950263,
+  "top_com_16_rank": 9,
+  "com_17": "Серебро",
+  "top_17_res_type": "Малотоннажное",
+  "top_com_17_share": 0.03856232356665342,
+  "top_com_17_rank": 9,
+  "com_18": "Природный газ",
+  "top_18_res_type": "Крупнотоннажное",
+  "top_com_18_share": 0.03838260367143756,
+  "top_com_18_rank": 7,
+  "com_19": "Медь",
+  "top_19_res_type": "Крупнотоннажное",
+  "top_com_19_share": 0.03264166849801701,
+  "top_com_19_rank": 10,
+  "com_20": "Никель",
+  "top_20_res_type": "Крупнотоннажное",
+  "top_com_20_share": 0.0267761986582304,
+  "top_com_20_rank": 7,
+  "resources_data_available": true,
+  "health_source_sheet": "Sheet1",
+  "h_spend_sh_gdp": 10.39852047,
+  "h_spend_year": 2023,
+  "fert_rate": 1.481,
+  "fert_rate_year": 2024,
+  "inf_mort": 3.1,
+  "inf_mort_year": 2023,
+  "basic_sanit": 100,
+  "basic_sanit_year": 2010,
+  "out_pocket_exp": 15.848976490000002,
+  "out_pocket_exp_year": 2023,
+  "beds_per_10000": 38.15,
+  "beds_per_10000_year": 2016,
+  "h_life_exp_value": 69.5,
+  "h_life_exp_year": 2023,
+  "inf_mort_5_value": 3.6,
+  "inf_mort_5_year": 2024,
+  "inf_mort_world": 27.7,
+  "inf_mort_world_year": 2024,
+  "h_spend_sh_gdp_rank": 7,
+  "h_spend_sh_gdp_rank_scope": 24,
+  "fert_rate_rank": 15,
+  "fert_rate_rank_scope": 24,
+  "basic_sanit_rank": 1,
+  "basic_sanit_rank_scope": 24,
+  "out_pocket_exp_rank": 14,
+  "out_pocket_exp_rank_scope": 24,
+  "fert": 1.481,
+  "fert_year": 2024,
+  "fert_rank": 15,
+  "education_source_sheet": "Sheet1",
+  "school_enrollment_primary": 99.6071014404297,
+  "school_enrollment_primary_year": 2024,
+  "school_enrollment_secondary": 131.931564331055,
+  "school_enrollment_secondary_year": 2024,
+  "school_enrollment_tertiary": 108.421989440918,
+  "school_enrollment_tertiary_year": 2024,
+  "gov_exp_on_edu_%_gdp": 5.05915021896362,
+  "gov_exp_on_edu_%_gdp_year": 2022,
+  "primary_world": 102.159400939941,
+  "primary_world_year": 2024,
+  "secondary_world": 77.2785720825195,
+  "secondary_world_year": 2024,
+  "tertiary_world": 43.6151390075684,
+  "tertiary_world_year": 2024,
+  "gov_world": 3.569274751380525,
+  "gov_world_year": 2023,
+  "education_benchmark_scope": "world",
+  "edu_source": "ЮНЕСКО",
+  "news_internal_1": "Частные капитальные расходы в III кв. выросли на 12,2% кв./кв. в реальном выражении с сезонной корректировкой. Расходы на машины и оборудование увеличились на 23,1%.",
+  "news_internal_2": "Годовая инфляция в Австралии ускорилась с 4,3% в сентябре до 4,9% в октябре.",
+  "news_internal_3": "Безработица в октябре достигла 4,9% с сезонной корректировкой, максимума с октября 2021 г. Число занятых сократилось примерно на 44 тыс. за месяц.",
+  "news_internal_4": "Резервный банк Австралии повысил ключевую ставку на 0,25 п. п. до 4,85%.",
+  "news_internal_5": "В 2025/26 финансовом году реальный ВВП Австралии вырос на 2,3%, а реальный ВВП на душу населения – на 0,8%.",
+  "date_internal_1": "2026-11-26T00:00:00",
+  "date_internal_2": "2026-11-25T00:00:00",
+  "date_internal_3": "2026-11-19T00:00:00",
+  "date_internal_4": "2026-11-03T00:00:00",
+  "date_internal_5": "2026-10-23T00:00:00",
+  "source_internal_1": "https://www.abs.gov.au/statistics/economy/business-indicators/private-new-capital-expenditure-and-expected-expenditure-australia/sep-2026",
+  "source_internal_2": "https://www.abs.gov.au/statistics/economy/price-indexes-and-inflation/consumer-price-index-australia/oct-2026",
+  "source_internal_3": "https://www.abs.gov.au/media-centre/media-releases/unemployment-rate-rises-49",
+  "source_internal_4": "https://www.rba.gov.au/media-releases/2026/mr-26-30.html",
+  "source_internal_5": "https://www.abs.gov.au/statistics/economy/national-accounts/australian-system-national-accounts/2025-26",
+  "news_international_1": "Дефицит текущего счёта Австралии в III кв. увеличился на 4,9 млрд австралийских долл. до 37,7 млрд с сезонной корректировкой.",
+  "news_international_2": "Австралия и другие участники CPTPP провели в Ханое второй торгово-инвестиционный диалог с ЕС. Совместный доклад по цифровой торговле запланирован на первую половину 2027 г.",
+  "news_international_3": "Профицит торговли товарами в сентябре увеличился до 2,83 млрд австралийских долл. с учётом сезонности. Экспорт вырос на 2,3% м./м., импорт снизился на 3,3%.",
+  "news_international_4": "В рамках партнёрства с США по критическим минералам Австралия предварительно одобрила до 180 млн австралийских долл. финансирования проекта Donald.",
+  "news_international_5": "Австралия и ЕС завершили переговоры о соглашении о свободной торговле. Соглашение предусматривает снижение торговых барьеров и ожидает вступления в силу.",
+  "date_international_1": "2026-12-01T00:00:00",
+  "date_international_2": "2026-11-26T00:00:00",
+  "date_international_3": "2026-11-05T00:00:00",
+  "date_international_4": "2026-10-27T00:00:00",
+  "date_international_5": "2026-03-24T00:00:00",
+  "source_international_1": "https://www.abs.gov.au/statistics/economy/international-trade/balance-payments-and-international-investment-position-australia/sep-2026",
+  "source_international_2": "https://www.dfat.gov.au/trade/agreements/in-force/cptpp/news/joint-ministerial-statement-occasion-second-trade-and-investment-dialogue-between-comprehensive-and-progressive-agreement-trans-pacific-partnership-cptpp-and-european-union-eu",
+  "source_international_3": "https://www.abs.gov.au/statistics/economy/international-trade/international-trade-goods/sep-2026",
+  "source_international_4": "https://www.trademinister.gov.au/minister/don-farrell/media-release/more-investment-more-jobs-australias-critical-minerals-future-0",
+  "source_international_5": "https://www.dfat.gov.au/trade/agreements/not-yet-in-force/aeufta",
+  "news_source_sheet": "Sheet1",
+  "news_source_book": "data.xlsx",
+  "pol_leader": "Энтони Албанизи",
+  "pol_post": "Премьер-министр",
+  "pol_post_date": "2022-05-23T00:00:00",
+  "pol_post_elections": "Палата представителей – до 23.09.2028. При совмещении с выборами половины Сената – до 20.05.2028. Это предельные сроки.",
+  "pol_post_years": 4,
+  "pol_post_entry": "Назначение генерал-губернатором после парламентских выборов",
+  "pol_territory": 92.375,
+  "rel_name_1": "христиане",
+  "rel_name_2": "мусульмане",
+  "rel_name_3": "нерелигиозные",
+  "rel_name_4": "буддисты",
+  "rel_name_5": "индуисты",
+  "rel_name_6": "прочие",
+  "rel_value_1": 46.750423431396484,
+  "rel_value_2": 3.5031473636627197,
+  "rel_value_3": 42.34402084350586,
+  "rel_value_4": 2.611551523208618,
+  "rel_value_5": 2.963423013687134,
+  "rel_value_6": 1.8274338245391846,
+  "rel_source_sheet": "Sheet1",
+  "digital_metrics_source_sheet": "Sheet1",
+  "digital_metrics_profile": "named-Sheet1-digital-metrics",
+  "digital_metric_sources_template_sha256": "f7be88fa04113c8cab3b6be4a46f5da93ab7666f792a041133a28616a75560fb",
+  "ind_internet": 96.13140106,
+  "ind_internet_year": 2024,
+  "ind_internet_source_sheet": "Sheet1",
+  "ind_internet_source_book": "data.xlsx",
+  "ind_internet_source_cell": "Sheet1!UW24",
+  "ind_internet_year_source_cell": "Sheet1!UX24",
+  "ind_internet_source_header": "ind_internet",
+  "ind_internet_number_format": "0",
+  "ind_internet_source": "Всемирный банк",
+  "ind_internet_unit": "percent-population",
+  "data_centers": 352,
+  "data_centers_year": 2026,
+  "data_centers_source_sheet": "Sheet1",
+  "data_centers_source_book": "data.xlsx",
+  "data_centers_source_cell": "Sheet1!UY24",
+  "data_centers_year_source_cell": "Sheet1!VA24",
+  "data_centers_source_header": "datacenters",
+  "data_centers_number_format": "0",
+  "data_centers_source": "Data Center Map",
+  "data_centers_unit": "count",
+  "median_speed_fixed_internet_ookla": 184.12,
+  "median_speed_fixed_internet_ookla_year": 2026,
+  "median_speed_fixed_internet_ookla_source_sheet": "Sheet1",
+  "median_speed_fixed_internet_ookla_source_book": "data.xlsx",
+  "median_speed_fixed_internet_ookla_source_cell": "Sheet1!VB24",
+  "median_speed_fixed_internet_ookla_year_source_cell": "Sheet1!VC24",
+  "median_speed_fixed_internet_ookla_source_header": "fixed_speed_median_ookla",
+  "median_speed_fixed_internet_ookla_number_format": "0",
+  "median_speed_fixed_internet_ookla_source": "Ookla",
+  "median_speed_fixed_internet_ookla_unit": "Mbps",
+  "fixed_speed_average_ispreview": 77.99,
+  "fixed_speed_average_ispreview_year": 2024,
+  "fixed_speed_average_ispreview_source_sheet": "Sheet1",
+  "fixed_speed_average_ispreview_source_book": "data.xlsx",
+  "fixed_speed_average_ispreview_source_cell": "Sheet1!VD24",
+  "fixed_speed_average_ispreview_year_source_cell": "Sheet1!VE24",
+  "fixed_speed_average_ispreview_source_header": "fixed_speed_average_ispreview",
+  "fixed_speed_average_ispreview_number_format": "0",
+  "fixed_speed_average_ispreview_source": null,
+  "fixed_speed_average_ispreview_unit": "Mbps",
+  "made_rec_paym": 0.865156228476096,
+  "made_rec_paym_year": 2021,
+  "made_rec_paym_source_sheet": "Sheet1",
+  "made_rec_paym_source_book": "data.xlsx",
+  "made_rec_paym_source_cell": "Sheet1!VH24",
+  "made_rec_paym_year_source_cell": "Sheet1!VI24",
+  "made_rec_paym_source_header": "made_rec_paym",
+  "made_rec_paym_number_format": "0",
+  "made_rec_paym_source": "Global Findex",
+  "made_rec_paym_unit": "fraction-population-15plus",
+  "benchmark_made_rec_paym_value": 0.47,
+  "benchmark_made_rec_paym_year": 2021,
+  "benchmark_made_rec_paym_source_sheet": "Sheet1",
+  "benchmark_made_rec_paym_source_book": "data.xlsx",
+  "benchmark_made_rec_paym_source_cell": "Sheet1!VK24",
+  "benchmark_made_rec_paym_year_source_cell": "Sheet1!VL24",
+  "benchmark_made_rec_paym_source_header": "benchmark_made_rec_paym_value",
+  "benchmark_made_rec_paym_number_format": "0",
+  "benchmark_made_rec_paym_source": "Global Findex",
+  "benchmark_made_rec_paym_unit": "fraction-population-15plus",
+  "ind_internet_source_url": "https://data.worldbank.org/indicator/IT.NET.USER.ZS",
+  "datacenters_year": 2026,
+  "datacenters_source_sheet": "Sheet1",
+  "datacenters_rank": 7,
+  "datacenters_rank_scope": "world",
+  "datacenters_rank_source_cell": "Sheet1!UZ24",
+  "benchmark_made_rec_paym_name": "Страны с доходом\nвыше среднего",
+  "ind_internet_rank": 5,
+  "ind_internet_rank_scope": 24,
+  "datacenters_us_count": 5256,
+  "price_mob_internet": 0.44,
+  "price_mob_internet_year": 2023,
+  "price_mob_internet_source_sheet": "Sheet1",
+  "price_mob_internet_source_book": "data.xlsx",
+  "price_mob_internet_source_cell": "Sheet1!VF24",
+  "price_mob_internet_year_source_cell": "Sheet1!VG24",
+  "price_mob_internet_source_header": "price",
+  "price_mob_internet_number_format": "0.00",
+  "price_mob_internet_source": "Bestbroadbanddeals",
+  "price_mob_internet_unit": "USD-per-GB",
+  "price_mob_internet_rank": 10,
+  "price_mob_internet_rank_scope": 24,
+  "off_lang_1": "английский",
+  "off_lang_2": null,
+  "off_lang_3": null,
+  "off_lang_4": null,
+  "local_lang_1": "китайский (путунхуа)",
+  "local_lang_2": "арабский",
+  "local_lang_3": "вьетнамский",
+  "local_lang_4": "кантонский",
+  "local_lang_5": "пенджабский",
+  "local_lang_6": "греческий",
+  "local_lang_7": null,
+  "lang_source_sheet": "Sheet1",
+  "out_pocket_exp_world": 30.26,
+  "out_pocket_exp_world_year": 2023,
+  "h_spend_sh_gdp_world": 10.060446599469854,
+  "h_spend_sh_gdp_world_year": 2023,
+  "basic_sanit_world": 82,
+  "basic_sanit_world_year": 2024,
+  "inv_pr_1": "Штат Новый Южный Уэльс строит Sydney Metro West — новую линию метро между центром Сиднея и Западным Сиднеем. В официальном аудиторском отчёте приведена оценка 27–29 млрд австралийских долларов; завершение проекта запланировано на 2032 год.",
+  "inv_pr_1_link": "https://www.audit.nsw.gov.au/our-work/reports/capital-projects-2025",
+  "inv_pr_2": "Sydney Metro реализовала City & Southwest: новые тоннели через гавань и центр Сиднея и перевод линии до Bankstown на стандарт метро. Оценка бюджета составляет 22–23 млрд австралийских долларов; центральный участок открыт в 2024 году, а движение до Bankstown началось 30 октября 2026 года.",
+  "inv_pr_2_link": "https://www.audit.nsw.gov.au/our-work/reports/capital-projects-2025",
+  "inv_pr_3": "Snowy Hydro строит гидроаккумулирующий комплекс Snowy 2.0 с подземной электростанцией и системой тоннелей. По переоценке октября 2026 года целевая стоимость выросла до 22,2 млрд австралийских долларов, с риск-сценарием 25 млрд; полный ввод теперь намечен на конец 2029 года.",
+  "inv_pr_3_link": "https://www.snowyhydro.com.au/news/snowy-2-0-cost-reassessment-complete/",
+  "inv_pr_4": "Woodside и партнёры реализуют интегрированный Scarborough Energy Project: морское газовое месторождение, трубопровод и расширение СПГ-комплекса Pluto в Западной Австралии. Полная стоимость проекта оценивается в 12,5 млрд долларов США; в 2026 году идут пусконаладочные работы, первая отгрузка СПГ намечена на IV квартал 2026 года.",
+  "inv_pr_4_link": "https://www.woodside.com/docs/default-source/sustainability-documents/transparency-documents/2026-government-submissions/submission-to-the-senate-inquiry-into-the-taxation-of-gas-resources-2026-04.pdf",
+  "inv_pr_5": "Perdaman реализует завод карбамида Project Ceres в Каррате на полуострове Баррап. Правительство Западной Австралии в марте 2026 года оценивало проект в 6,5 млрд австралийских долларов и подтверждало развитие инфраструктуры для его постоянного персонала; это крупный строящийся промышленный объект региона."
+ },
+ "text": {
+  "p1-investors_source": [
+   [
+    "Источник: МВФ (IMF DIP), 2024 г."
+   ]
+  ],
+  "p1-investors_russia_note": [
+   [
+    "(по российской юрисдикции, не учитываются вложения через др. страны)"
+   ]
+  ],
+  "p1-gdp_ppp": [
+   [
+    "1986"
+   ]
+  ],
+  "p1-gdp_n": [
+   [
+    "1799"
+   ]
+  ],
+  "p1-pop": [
+   [
+    "27,6"
+   ]
+  ],
+  "p1-sur": [
+   [
+    "7741"
+   ]
+  ],
+  "p1-gdp_pc_ppp": [
+   [
+    "71",
+    ",",
+    "9"
+   ]
+  ],
+  "p1-res": [
+   [
+    "1,6"
+   ]
+  ],
+  "p1-tr_b": [
+   [
+    "0,6%"
+   ]
+  ],
+  "p1-gdp_ppp_rank": [
+   [
+    "16",
+    "/24"
+   ]
+  ],
+  "p1-gdp_n_rank": [
+   [
+    "13/24"
+   ]
+  ],
+  "p1-gdp_pc_ppp_rank": [
+   [
+    "6/24"
+   ]
+  ],
+  "p1-sov_r": [
+   [
+    "AAA"
+   ]
+  ],
+  "p1-sov_sour": [
+   [
+    "Fitch"
+   ]
+  ],
+  "p1-res_year": [
+   [
+    "2025 ",
+    "г."
+   ]
+  ],
+  "p1-tr_b_year": [
+   [
+    "202",
+    "5",
+    " ",
+    "г."
+   ]
+  ],
+  "p1-sources_explanation": [
+   [
+    "X/24 – ",
+    "рейтинг среди стран выборки"
+   ]
+  ],
+  "p2-languages_religions_title": [
+   [
+    "Языки и религии"
+   ]
+  ],
+  "p1-ethnic_groups_title": [
+   [
+    "Этнический состав"
+   ]
+  ],
+  "p1-el_access": [
+   [
+    "100%"
+   ]
+  ],
+  "p1-el_firms": [
+   [
+    "57%"
+   ]
+  ],
+  "p1-el_losses": [
+   [
+    "5%"
+   ]
+  ],
+  "p1-TextBox 3467": [
+   [
+    "2024 г."
+   ]
+  ],
+  "p1-TextBox 3588": [
+   [
+    "2024 г."
+   ]
+  ],
+  "p1-el_firms_year": [
+   [
+    "202",
+    "5",
+    " ",
+    "г."
+   ]
+  ],
+  "p1-el_losses_year": [
+   [
+    "2024 ",
+    "г."
+   ]
+  ],
+  "p1-el_access_year": [
+   [
+    "2024"
+   ]
+  ],
+  "p1-gdp_n_year": [
+   [
+    "2025"
+   ]
+  ],
+  "p1-gdp_note": [
+   [
+    "Среднегодовой темп роста в 2021–2025 гг. – 2,9%."
+   ]
+  ],
+  "p2-water_title": [
+   [
+    "Доступ к воде"
+   ]
+  ],
+  "p2-water_caption": [
+   [
+    "Население, использующее как минимум базовые услуги питьевого водоснабжения, %, 2024 г."
+   ]
+  ],
+  "p2-water_info": [
+   [
+    "Население, использующее как минимум базовые услуги питьевого водоснабжения, %, 2024 г."
+   ]
+  ],
+  "p2-water_source": [
+   [
+    "Источник: ",
+    {
+     "t": "Всемирный банк",
+     "href": "https://data.worldbank.org/indicator/SH.H2O.BASW.ZS"
+    }
+   ]
+  ],
+  "p1-pop_rank": [
+   [
+    "22/24"
+   ]
+  ],
+  "p1-sur_rank": [
+   [
+    "5/24"
+   ]
+  ],
+  "p1-el_rank": [
+   [
+    "1/24"
+   ]
+  ],
+  "p1-el_firms_rank": [
+   [
+    "21",
+    "/24"
+   ]
+  ],
+  "p1-el_losses_rank": [
+   [
+    "5/24"
+   ]
+  ],
+  "p1-import_total": [
+   [
+    "44490"
+   ],
+   [
+    "35290"
+   ],
+   [
+    "29694"
+   ],
+   [
+    "23101"
+   ],
+   [
+    "18107"
+   ],
+   [
+    "16566"
+   ],
+   [
+    "11863"
+   ],
+   [
+    "10833"
+   ],
+   [
+    "7593"
+   ],
+   [
+    "112426"
+   ]
+  ],
+  "p1-import_info": [
+   [
+    "Импорт, 2025 г."
+   ]
+  ],
+  "p1-import_source": [
+   [
+    "Объёмы товарных групп – млн долл. США; доли партнеров – %."
+   ]
+  ],
+  "p1-import_unit": [
+   [
+    "млн долл. США"
+   ]
+  ],
+  "p1-export_total": [
+   [
+    "77984"
+   ],
+   [
+    "41410"
+   ],
+   [
+    "39635"
+   ],
+   [
+    "38362"
+   ],
+   [
+    "17418"
+   ],
+   [
+    "17250"
+   ],
+   [
+    "9649"
+   ],
+   [
+    "9278"
+   ],
+   [
+    "6865"
+   ],
+   [
+    "77991"
+   ]
+  ],
+  "p1-export_title": [
+   [
+    "Экспорт, 2025 г."
+   ]
+  ],
+  "p1-export_unit": [
+   [
+    "млн долл. США"
+   ]
+  ],
+  "p1-import_subtitle": [
+   [
+    {
+     "t": "Главная группа импорта – механическое оборудование",
+     "sz": 13.33
+    }
+   ]
+  ],
+  "p1-TextBox 3613": [
+   [
+    {
+     "t": "Главная группа экспорта – железные руды и концентраты",
+     "sz": 13.33
+    }
+   ]
+  ],
+  "p1-export_subtitle": [
+   [
+    {
+     "t": "Главная группа экспорта – железные руды и концентраты",
+     "sz": 13.33
+    }
+   ]
+  ],
+  "p1-trade_unit": [
+   [
+    "Объём товарной группы, млн долл. США"
+   ]
+  ],
+  "p1-TextBox 3671": [
+   [
+    "Из групп исключены товары, показанные отдельно."
+   ]
+  ],
+  "p2-tourism_source": [
+   [
+    "Источник: ",
+    {
+     "t": "WTTC",
+     "href": "https://researchhub.wttc.org/product/australia-economic-impact-report"
+    }
+   ]
+  ],
+  "p2-inbound_arrivals_title": [
+   [
+    "Откуда приезжают туристы"
+   ]
+  ],
+  "p2-tourism_info": [
+   [
+    "Въездные прибытия, доля в %"
+   ]
+  ],
+  "p2-tourism_note": [
+   [
+    "Источник: WTTC. Сумма долей может отличаться от 100% из-за округления."
+   ]
+  ],
+  "p2-tour_dir_gdp": [
+   [
+    "2,8%"
+   ]
+  ],
+  "p2-TextBox 3994": [
+   [
+    "2025 г."
+   ]
+  ],
+  "p2-tour_dir_empl": [
+   [
+    "4,2%"
+   ]
+  ],
+  "p2-TextBox 3997": [
+   [
+    "2025 г."
+   ]
+  ],
+  "p2-TextBox 3996": [
+   [
+    "Прямой вклад туризма в занятость, % общей занятости"
+   ]
+  ],
+  "p2-outbound_arrivals_info": [
+   [
+    "Выездные поездки, доля в %"
+   ]
+  ],
+  "p2-outbound_arrivals_text": [
+   [
+    "Индонезия – 9%"
+   ],
+   [
+    "Новая Зеландия – 7%"
+   ],
+   [
+    "Великобритания – 6%"
+   ],
+   [
+    "Япония – 5%"
+   ],
+   [
+    "США – 4%"
+   ],
+   [
+    "Прочие – 69%"
+   ],
+   [
+    "Источник: WTTC."
+   ]
+  ],
+  "p2-outbound_arrivals_note": [
+   [
+    "Источник: WTTC."
+   ]
+  ],
+  "p1-fdi_stock": [
+   [
+    "47% ВВП"
+   ]
+  ],
+  "p1-fdi_stock_year": [
+   [
+    "Накопленные ПИИ, 2025 г."
+   ]
+  ],
+  "p1-fdi_year": [
+   [
+    "Накопленные ПИИ, 2025 г."
+   ]
+  ],
+  "p1-generation_title": [
+   [
+    {
+     "t": "Основные источники энергии – уголь и солнечная энергетика",
+     "sz": 10.0
+    }
+   ]
+  ],
+  "p2-generation_source": [
+   [
+    "Источник: Ember, 2025 г."
+   ]
+  ],
+  "p1-TextBox 3451": [
+   [
+    "Источник генерации: Ember, 2025 г."
+   ]
+  ],
+  "p1-title": [
+   [
+    {
+     "t": "АВСТРАЛИЯ: ",
+     "sz": 26.0
+    },
+    {
+     "t": "РАЗВИТАЯ ЭКОНОМИКА С КРУПНЫМ СЫРЬЕВЫМ ЭКСПОРТОМ И ОРИЕНТАЦИЕЙ НА АЗИАТСКИЕ РЫНКИ",
+     "sz": 26.0
+    }
+   ]
+  ],
+  "p1-description": [
+   [
+    {
+     "t": "Австралия сочетает развитые услуги, включая финансы, образование и туризм, с крупной добывающей отраслью и сельским хозяйством. Экспорт железной руды, угля и природного газа обеспечивает значительные внешние доходы, сохраняя чувствительность к сырьевым ценам и спросу торговых партнёров. Ключевыми ограничениями остаются слабый рост производительности, недостаточная конкуренция в отдельных отраслях и низкая доступность жилья. Одновременно сохраняется задача снижения инфляции. Дальнейшее развитие требует улучшения условий для инвестиций, сокращения регуляторных барьеров, расширения жилищного строительства и повышения эффективности инфраструктуры. ОЭСР, 21.01.2026, МВФ, 26.11.2026",
+     "sz": 11.0
+    }
+   ]
+  ],
+  "p2-imp_ru_title": [
+   [
+    "Экспорт России, тыс. долл. США, 2025 г."
+   ]
+  ],
+  "p2-exp_ru_title": [
+   [
+    "Импорт России, тыс. долл. США, 2025 г."
+   ]
+  ],
+  "p2-tr_ru_source": [
+   [
+    "По данным Австралии"
+   ]
+  ],
+  "p1-eth_name_1": [
+   [
+    "Англокельтское происхождение"
+   ]
+  ],
+  "p1-eth_value_1": [
+   [
+    "54%"
+   ]
+  ],
+  "p1-eth_name_2": [
+   [
+    "Прочее европейское происхождение"
+   ]
+  ],
+  "p1-eth_value_2": [
+   [
+    "18%"
+   ]
+  ],
+  "p1-eth_name_3": [
+   [
+    "Неевропейское происхождение"
+   ]
+  ],
+  "p1-eth_value_3": [
+   [
+    "25%"
+   ]
+  ],
+  "p1-eth_name_4": [
+   [
+    "Коренные народы"
+   ]
+  ],
+  "p1-eth_value_4": [
+   [
+    "3%"
+   ]
+  ],
+  "p1-eth_name_5": [
+   [
+    ""
+   ]
+  ],
+  "p1-eth_value_5": [
+   [
+    ""
+   ]
+  ],
+  "p1-eth_name_6": [
+   [
+    ""
+   ]
+  ],
+  "p1-eth_value_6": [
+   [
+    ""
+   ]
+  ],
+  "p1-ethnic_groups_text": [
+   [
+    "Англокельтское происхождение – 54%"
+   ],
+   [
+    "Прочее европейское происхождение – 18%"
+   ],
+   [
+    "Неевропейское происхождение – 25%"
+   ],
+   [
+    "Коренные народы – 3%"
+   ]
+  ],
+  "p1-ethnic_groups_source": [
+   [
+    ""
+   ]
+  ],
+  "p1-investors_title": [
+   [
+    "Ключевые инвесторы"
+   ]
+  ],
+  "p1-investors_info": [
+   [
+    "Основные инвесторы в 2024 г., доля в %"
+   ]
+  ],
+  "p1-investors_caption": [
+   [
+    "Доли партнеров, %"
+   ]
+  ],
+  "p1-inv_others": [
+   [
+    "Другие страны"
+   ]
+  ],
+  "p1-sh_others": [
+   [
+    "46,353%"
+   ]
+  ],
+  "p1-inv_1": [
+   [
+    "США"
+   ]
+  ],
+  "p1-sh_inv_1": [
+   [
+    "18,376%"
+   ]
+  ],
+  "p1-inv_2": [
+   [
+    "Япония"
+   ]
+  ],
+  "p1-sh_inv_2": [
+   [
+    "12,455%"
+   ]
+  ],
+  "p1-inv_3": [
+   [
+    "Великобритания"
+   ]
+  ],
+  "p1-sh_inv_3": [
+   [
+    "12,211%"
+   ]
+  ],
+  "p1-inv_4": [
+   [
+    "Канада"
+   ]
+  ],
+  "p1-sh_inv_4": [
+   [
+    "6,558%"
+   ]
+  ],
+  "p1-inv_5": [
+   [
+    "Бермуды"
+   ]
+  ],
+  "p1-sh_inv_5": [
+   [
+    "4,047%"
+   ]
+  ],
+  "p1-investors_total": [
+   [
+    "796,03"
+   ],
+   [
+    "млрд долл. США"
+   ]
+  ],
+  "p2-pr_ru_list": [
+   [
+    "Queensland Alumina Limited. «Русал» ",
+    {
+     "t": "приобрёл",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://www.riotinto.com/en/news/releases/2022/rio-tinto-releases-first-quarter-production-results"
+    },
+    " 20% австралийского глинозёмного завода, 80% принадлежало Rio Tinto. В апреле 2022 г. Rio Tinto взяла под управление всю мощность предприятия."
+   ],
+   [
+    "Угольный проект Tigers Realm Coal на Чукотке. Австралийская компания ",
+    {
+     "t": "развивала",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://www.marketindex.com.au/asx/tig/announcements/2025-december-quarterly-report-3A685911"
+    },
+    " месторождения Амаам и Амаам Север, добычу на Фандюшкинском поле и перевалку через порт Беринговский. К январю 2026 г. продажа активов компании «АПМ-Инвест» не завершилась."
+   ],
+   [
+    "Никелевые активы «Норникеля» в Западной Австралии. Компания ",
+    {
+     "t": "владела",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://announcements.asx.com.au/asxpdf/20151027/pdf/432fd0phdtrq1f.pdf"
+    },
+    " рудниками Black Swan и Lake Johnston и обогатительными фабриками. В 2014–2015 гг. активы перешли к австралийской Poseidon Nickel."
+   ]
+  ],
+  "p2-ru_projects": [
+   [
+    "Queensland Alumina Limited. «Русал» ",
+    {
+     "t": "приобрёл",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://www.riotinto.com/en/news/releases/2022/rio-tinto-releases-first-quarter-production-results"
+    },
+    " 20% австралийского глинозёмного завода, 80% принадлежало Rio Tinto. В апреле 2022 г. Rio Tinto взяла под управление всю мощность предприятия."
+   ],
+   [
+    "Угольный проект Tigers Realm Coal на Чукотке. Австралийская компания ",
+    {
+     "t": "развивала",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://www.marketindex.com.au/asx/tig/announcements/2025-december-quarterly-report-3A685911"
+    },
+    " месторождения Амаам и Амаам Север, добычу на Фандюшкинском поле и перевалку через порт Беринговский. К январю 2026 г. продажа активов компании «АПМ-Инвест» не завершилась."
+   ],
+   [
+    "Никелевые активы «Норникеля» в Западной Австралии. Компания ",
+    {
+     "t": "владела",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://announcements.asx.com.au/asxpdf/20151027/pdf/432fd0phdtrq1f.pdf"
+    },
+    " рудниками Black Swan и Lake Johnston и обогатительными фабриками. В 2014–2015 гг. активы перешли к австралийской Poseidon Nickel."
+   ]
+  ],
+  "p1-gdp_str_year": [
+   [
+    "Структура экономики, % ВВП"
+   ]
+  ],
+  "p1-TextBox 11": [
+   [
+    "Структура экономики, % ВВП"
+   ]
+  ],
+  "p1-gdp_str_source": [
+   [
+    "Источник: ABS, таблица 5 · 2025/26 фин. год. Указанные доли – 99,985% ВВП."
+   ]
+  ],
+  "p1-Прямоугольник 39": [
+   [
+    "Источник: ABS, таблица 5 · 2025/26 фин. год. Указанные доли – 99,985% ВВП."
+   ]
+  ],
+  "p1-econ_str_source": [
+   [
+    "Источник: ABS, таблица 5 · 2025/26 фин. год. Указанные доли – 99,985% ВВП."
+   ]
+  ],
+  "p2-TextBox 48": [
+   [
+    "млн чел."
+   ]
+  ],
+  "p2-pop_subtitle": [
+   [
+    "Население будет расти"
+   ]
+  ],
+  "p2-pop_source": [
+   [
+    "Слева – млн человек, справа – лет. 2050 г. – прогноз."
+   ]
+  ],
+  "p1-top_1_production_name": [
+   [
+    "Пшеница"
+   ]
+  ],
+  "p1-top_2_production_name": [
+   [
+    "Сахарный тростник"
+   ]
+  ],
+  "p1-top_3_production_name": [
+   [
+    "Ячмень"
+   ]
+  ],
+  "p1-top_4_production_name": [
+   [
+    "Рапс"
+   ]
+  ],
+  "p1-agro_others": [
+   [
+    "Остальные"
+   ]
+  ],
+  "p1-agro_info": [
+   [
+    "Топ-4 культуры, 2023 г., млн тонн"
+   ]
+  ],
+  "p1-agro_source": [
+   [
+    "Источник: ФАО, FAOSTAT SCL."
+   ]
+  ],
+  "p2-food_title": [
+   [
+    "Основа потребления – пшеница"
+   ]
+  ],
+  "p2-food_info": [
+   [
+    "Калорийность рациона, ккал на человека в сутки, 2023 г."
+   ]
+  ],
+  "p2-food_world_total": [
+   [
+    "3 016"
+   ]
+  ],
+  "p2-food_africa_total": [
+   [
+    "3 016"
+   ]
+  ],
+  "p2-food_country_total": [
+   [
+    "3 562"
+   ]
+  ],
+  "p2-food_source": [
+   [
+    "Источник: ФАО, FAOSTAT."
+   ]
+  ],
+  "p2-food_comment": [
+   [
+    ""
+   ]
+  ],
+  "p2-food_comment_brief": [
+   [
+    ""
+   ]
+  ],
+  "p2-food_comment_full": [
+   [
+    ""
+   ]
+  ],
+  "p2-food_comment_source": [
+   [
+    ""
+   ]
+  ],
+  "p1-top_com_1_rank": [
+   [
+    "1-е"
+   ]
+  ],
+  "p1-top_com_2_rank": [
+   [
+    "1-е"
+   ]
+  ],
+  "p1-top_com_3_rank": [
+   [
+    "1-е"
+   ]
+  ],
+  "p1-top_com_4_rank": [
+   [
+    "2-е"
+   ]
+  ],
+  "p1-top_com_5_rank": [
+   [
+    "2-е"
+   ]
+  ],
+  "p1-top_com_6_rank": [
+   [
+    "2-е"
+   ]
+  ],
+  "p1-top_com_7_rank": [
+   [
+    "3-е"
+   ]
+  ],
+  "p1-top_com_8_rank": [
+   [
+    "3-е"
+   ]
+  ],
+  "p1-top_com_9_rank": [
+   [
+    "3-е"
+   ]
+  ],
+  "p1-top_com_10_rank": [
+   [
+    "4-е"
+   ]
+  ],
+  "p1-top_com_11_rank": [
+   [
+    "6-е"
+   ]
+  ],
+  "p1-top_com_12_rank": [
+   [
+    "4-е"
+   ]
+  ],
+  "p1-top_com_13_rank": [
+   [
+    "4-е"
+   ]
+  ],
+  "p1-top_com_14_rank": [
+   [
+    "5-е"
+   ]
+  ],
+  "p1-top_com_15_rank": [
+   [
+    "5-е"
+   ]
+  ],
+  "p1-top_com_16_rank": [
+   [
+    "9-е"
+   ]
+  ],
+  "p1-top_com_17_rank": [
+   [
+    "9-е"
+   ]
+  ],
+  "p1-top_com_18_rank": [
+   [
+    "7-е"
+   ]
+  ],
+  "p1-top_com_19_rank": [
+   [
+    "10-е"
+   ]
+  ],
+  "p1-top_com_20_rank": [
+   [
+    "7-е"
+   ]
+  ],
+  "p1-top_com_info": [
+   [
+    "Доля мировой добычи, %, 2024 г."
+   ]
+  ],
+  "p1-top_com_text": [
+   [
+    "Место в мире"
+   ]
+  ],
+  "p1-top_com_source": [
+   [
+    "Источник: World Mining Data 2026. Добыча за 2024 г."
+   ]
+  ],
+  "p1-fert": [
+   [
+    "1,5"
+   ]
+  ],
+  "p1-fert_rank": [
+   [
+    "15/24"
+   ]
+  ],
+  "p2-h_spend_sh_gdp": [
+   [
+    "10,4%"
+   ]
+  ],
+  "p2-h_spend_year": [
+   [
+    "2023 г."
+   ]
+  ],
+  "p2-h_spend_sh_gdp_rank": [
+   [
+    "7/24"
+   ]
+  ],
+  "p2-fert_rate": [
+   [
+    "1,5"
+   ]
+  ],
+  "p2-fert_rate_year": [
+   [
+    "2024 г."
+   ]
+  ],
+  "p2-fert_rate_rank": [
+   [
+    "15/24"
+   ]
+  ],
+  "p2-inf_mort": [
+   [
+    "3,1"
+   ]
+  ],
+  "p2-inf_mort_year": [
+   [
+    "2023 г."
+   ]
+  ],
+  "p2-basic_sanit": [
+   [
+    "100%"
+   ]
+  ],
+  "p2-basic_sanit_year": [
+   [
+    "2010 г."
+   ]
+  ],
+  "p2-basic_sanit_rank": [
+   [
+    "1/24"
+   ]
+  ],
+  "p2-out_pocket_exp": [
+   [
+    "16%"
+   ]
+  ],
+  "p2-out_pocket_exp_year": [
+   [
+    "2023 г."
+   ]
+  ],
+  "p2-out_pocket_exp_rank": [
+   [
+    "14/24"
+   ]
+  ],
+  "p2-beds_per_10000": [
+   [
+    "38,2"
+   ]
+  ],
+  "p2-beds_per_10000_year": [
+   [
+    "2016 г."
+   ]
+  ],
+  "p2-h_life_exp_value": [
+   [
+    "69,5"
+   ]
+  ],
+  "p2-h_life_exp_year": [
+   [
+    "2023 г."
+   ]
+  ],
+  "p2-h_life_exp_caption": [
+   [
+    "Ожидаемая продолжительность активной жизни, лет, 2023 г."
+   ]
+  ],
+  "p2-inf_mort_5_value": [
+   [
+    "3,6"
+   ]
+  ],
+  "p2-inf_mort_5_year": [
+   [
+    "2024 г."
+   ]
+  ],
+  "p2-inf_mort_5_caption": [
+   [
+    "Смертность до 5 лет (на 1 000 живорождений), 2024 г."
+   ]
+  ],
+  "p2-edu_subtitle": [
+   [
+    "Валовой коэффициент охвата*"
+   ]
+  ],
+  "p2-school_enrollment_primary": [
+   [
+    "99,6%"
+   ]
+  ],
+  "p2-school_enrollment_primary_year": [
+   [
+    "2024 г."
+   ]
+  ],
+  "p2-primary_sub_saharan_africa": [
+   [
+    "102,2%"
+   ]
+  ],
+  "p2-TextBox 3843": [
+   [
+    "Мир, 2024 г."
+   ]
+  ],
+  "p2-school_enrollment_secondary": [
+   [
+    "131,9%"
+   ]
+  ],
+  "p2-school_enrollment_secondary_year": [
+   [
+    "2024 г."
+   ]
+  ],
+  "p2-secondary_sub_saharan_africa": [
+   [
+    "77,3%"
+   ]
+  ],
+  "p2-TextBox 3839": [
+   [
+    "Мир, 2024 г."
+   ]
+  ],
+  "p2-school_enrollment_tertiary": [
+   [
+    "108,4%"
+   ]
+  ],
+  "p2-school_enrollment_tertiary_year": [
+   [
+    "2024 г."
+   ]
+  ],
+  "p2-tertiary_sub_saharan_africa": [
+   [
+    "43,6%"
+   ]
+  ],
+  "p2-tertiary_sub_saharan_africa_caption": [
+   [
+    "Мир, 2024 г."
+   ]
+  ],
+  "p2-gov_exp_on_edu_%_gdp": [
+   [
+    "5,1% ВВП"
+   ]
+  ],
+  "p2-gov_exp_on_edu_%_gdp_year": [
+   [
+    "2022 г."
+   ]
+  ],
+  "p2-gov_sub_saharan_africa": [
+   [
+    "3,6%"
+   ]
+  ],
+  "p2-gov_sub_saharan_africa_caption": [
+   [
+    "Мир, 2023 г."
+   ]
+  ],
+  "p2-edu_source": [
+   [
+    "Источник: ЮНЕСКО"
+   ]
+  ],
+  "p2-edu_explanation": [
+   [
+    "Валовой охват учитывает учащихся всех возрастов и может превышать 100%. Источник: ЮНЕСКО."
+   ]
+  ],
+  "p1-news_internal_1": [
+   [
+    "Частные капитальные расходы в III кв. ",
+    {
+     "t": "выросли",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://www.abs.gov.au/statistics/economy/business-indicators/private-new-capital-expenditure-and-expected-expenditure-australia/sep-2026"
+    },
+    " на 12,2% кв./кв. в реальном выражении с сезонной корректировкой. Расходы на машины и оборудование увеличились на 23,1%."
+   ]
+  ],
+  "p1-date_internal_1": [
+   [
+    "26.11.2026"
+   ]
+  ],
+  "p1-news_internal_2": [
+   [
+    "Годовая инфляция в Австралии ",
+    {
+     "t": "ускорилась",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://www.abs.gov.au/statistics/economy/price-indexes-and-inflation/consumer-price-index-australia/oct-2026"
+    },
+    " с 4,3% в сентябре до 4,9% в октябре."
+   ]
+  ],
+  "p1-date_internal_2": [
+   [
+    "25.11.2026"
+   ]
+  ],
+  "p1-news_internal_3": [
+   [
+    "Безработица в октябре ",
+    {
+     "t": "достигла",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://www.abs.gov.au/media-centre/media-releases/unemployment-rate-rises-49"
+    },
+    " 4,9% с сезонной корректировкой, максимума с октября 2021 г. Число занятых сократилось примерно на 44 тыс. за месяц."
+   ]
+  ],
+  "p1-date_internal_3": [
+   [
+    "19.11.2026"
+   ]
+  ],
+  "p1-news_internal_4": [
+   [
+    "Резервный банк Австралии ",
+    {
+     "t": "повысил",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://www.rba.gov.au/media-releases/2026/mr-26-30.html"
+    },
+    " ключевую ставку на 0,25 п. п. до 4,85%."
+   ]
+  ],
+  "p1-date_internal_4": [
+   [
+    "03.11.2026"
+   ]
+  ],
+  "p1-news_internal_5": [
+   [
+    "В 2025/26 финансовом году реальный ВВП Австралии ",
+    {
+     "t": "вырос",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://www.abs.gov.au/statistics/economy/national-accounts/australian-system-national-accounts/2025-26"
+    },
+    " на 2,3%, а реальный ВВП на душу населения – на 0,8%."
+   ]
+  ],
+  "p1-date_internal_5": [
+   [
+    "23.10.2026"
+   ]
+  ],
+  "p2-domestic_agenda_source": [
+   [
+    ""
+   ]
+  ],
+  "p1-news_international_1": [
+   [
+    "Дефицит текущего счёта Австралии в III кв. ",
+    {
+     "t": "увеличился",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://www.abs.gov.au/statistics/economy/international-trade/balance-payments-and-international-investment-position-australia/sep-2026"
+    },
+    " на 4,9 млрд австралийских долл. до 37,7 млрд с сезонной корректировкой."
+   ]
+  ],
+  "p1-date_international_1": [
+   [
+    "01.12.2026"
+   ]
+  ],
+  "p1-news_international_2": [
+   [
+    "Австралия и другие участники CPTPP ",
+    {
+     "t": "провели",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://www.dfat.gov.au/trade/agreements/in-force/cptpp/news/joint-ministerial-statement-occasion-second-trade-and-investment-dialogue-between-comprehensive-and-progressive-agreement-trans-pacific-partnership-cptpp-and-european-union-eu"
+    },
+    " в Ханое второй торгово-инвестиционный диалог с ЕС. Совместный доклад по цифровой торговле запланирован на первую половину 2027 г."
+   ]
+  ],
+  "p1-date_international_2": [
+   [
+    "26.11.2026"
+   ]
+  ],
+  "p1-news_international_3": [
+   [
+    "Профицит торговли товарами в сентябре ",
+    {
+     "t": "увеличился",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://www.abs.gov.au/statistics/economy/international-trade/international-trade-goods/sep-2026"
+    },
+    " до 2,83 млрд австралийских долл. с учётом сезонности. Экспорт вырос на 2,3% м./м., импорт снизился на 3,3%."
+   ]
+  ],
+  "p1-date_international_3": [
+   [
+    "05.11.2026"
+   ]
+  ],
+  "p1-news_international_4": [
+   [
+    "В рамках партнёрства с США по критическим минералам Австралия предварительно ",
+    {
+     "t": "одобрила",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://www.trademinister.gov.au/minister/don-farrell/media-release/more-investment-more-jobs-australias-critical-minerals-future-0"
+    },
+    " до 180 млн австралийских долл. финансирования проекта Donald."
+   ]
+  ],
+  "p1-date_international_4": [
+   [
+    "27.10.2026"
+   ]
+  ],
+  "p1-news_international_5": [
+   [
+    "Австралия и ЕС ",
+    {
+     "t": "завершили",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://www.dfat.gov.au/trade/agreements/not-yet-in-force/aeufta"
+    },
+    " переговоры о соглашении о свободной торговле. Соглашение предусматривает снижение торговых барьеров и ожидает вступления в силу."
+   ]
+  ],
+  "p1-date_international_5": [
+   [
+    "24.03.2026"
+   ]
+  ],
+  "p3-international_agenda_source": [
+   [
+    ""
+   ]
+  ],
+  "p1-pol_text": [
+   [
+    "Фактический лидер"
+   ],
+   [
+    "Премьер-министр Энтони Албанизи"
+   ],
+   [
+    "На посту с 23.05.2022 г. (4 года)"
+   ],
+   [
+    "Пришел к власти через назначение генерал-губернатором после парламентских выборов"
+   ],
+   [],
+   [
+    "Следующие выборы"
+   ],
+   [
+    "Палата представителей – до 23.09.2028. При совмещении с выборами половины Сената – до 20.05.2028. Это предельные сроки."
+   ],
+   [],
+   [],
+   []
+  ],
+  "p1-pol_text_brief": [
+   [
+    "Премьер-министр Энтони Албанизи. На посту с 23.05.2022 г."
+   ],
+   [
+    "Пришел к власти через назначение генерал-губернатором после парламентских выборов. Следующие выборы: Палата представителей – до 23.09.2028. При совмещении с выборами половины Сената – до 20.05.2028. Это предельные сроки."
+   ]
+  ],
+  "p1-pol_source": [
+   [
+    "Источники: WhoGov, Allianz Trade, V-Dem"
+   ]
+  ],
+  "p1-pol_territory": [
+   [
+    "92%"
+   ],
+   [
+    "территорий под эффективным контролем государства*"
+   ]
+  ],
+  "p1-pol_note": [
+   [
+    "*Территория, где государство ",
+    "сохраняет",
+    " верховную власть и способно подавить конкурирующие центры контроля"
+   ]
+  ],
+  "p2-languages_religions_text": [
+   [
+    "Официальные языки: английский"
+   ],
+   [
+    "Местные языки: китайский (путунхуа), арабский, вьетнамский, кантонский, пенджабский, греческий"
+   ],
+   [
+    "Религии: христиане 46,8%, нерелигиозные 42,3%, мусульмане 3,5%, индуисты 3%, буддисты 2,6%, прочие 1,8%"
+   ]
+  ],
+  "p2-ind_internet": [
+   [
+    "96%"
+   ]
+  ],
+  "p2-ind_internet_year": [
+   [
+    "2024 г."
+   ]
+  ],
+  "p2-ind_internet_rank": [
+   [
+    "5/24"
+   ]
+  ],
+  "p2-ind_internet_caption": [
+   [
+    "Интернет, 2024 г."
+   ]
+  ],
+  "p2-ind_internet_source": [
+   [
+    "Источник: ",
+    {
+     "t": "Всемирный банк",
+     "href": "https://data.worldbank.org/indicator/IT.NET.USER.ZS"
+    }
+   ]
+  ],
+  "p2-datacenters": [
+   [
+    "352"
+   ]
+  ],
+  "p2-datacenters_caption": [
+   [
+    "ЦОДы в каталоге"
+   ]
+  ],
+  "p2-datacenters_rank": [
+   [
+    "7-е"
+   ]
+  ],
+  "p2-median_speed_fixed_internet_ookla": [
+   [
+    "184"
+   ]
+  ],
+  "p2-median_speed_fixed_internet_ookla_caption": [
+   [
+    "Медианная скорость загрузки по ШПД, Мбит/с"
+   ]
+  ],
+  "p2-median_speed_fixed_internet_ookla_source": [
+   [
+    "Источник: Ookla"
+   ]
+  ],
+  "p2-made_rec_paym": [
+   [
+    "87%"
+   ]
+  ],
+  "p2-made_rec_paym_year": [
+   [
+    "2021 г."
+   ]
+  ],
+  "p2-made_rec_paym_caption": [
+   [
+    "Доля населения, исп. цифровые платежи, %, 15+, 2021 г."
+   ]
+  ],
+  "p2-made_rec_paym_source": [
+   [
+    "Источник: Global Findex"
+   ]
+  ],
+  "p2-benchmark_made_rec_paym_value": [
+   [
+    "47%"
+   ]
+  ],
+  "p2-benchmark_made_rec_paym_name": [
+   [
+    "Страны с доходом"
+   ],
+   [
+    "выше среднего"
+   ]
+  ],
+  "p2-benchmark_made_rec_paym_year": [
+   [
+    "2021 г."
+   ]
+  ],
+  "p2-benchmark_made_rec_paym_caption": [
+   [
+    "Страны с доходом выше среднего, 2021 г."
+   ]
+  ],
+  "p2-digit_source": [
+   [
+    "Источник: пользователи Интернета – ",
+    {
+     "t": "World Bank",
+     "href": "https://data.worldbank.org/indicator/IT.NET.USER.ZS"
+    },
+    ", цифровые платежи – Global Findex, ЦОДы – Data Center Map,"
+   ],
+   [
+    "Цены – Bestbroadbanddeals, медианная скорость – Ookla"
+   ]
+  ],
+  "p2-price_mob_internet": [
+   [
+    "0,4"
+   ]
+  ],
+  "p2-price_mob_internet_caption": [
+   [
+    "мобильные данные, 1 ГБ"
+   ]
+  ],
+  "p2-price_mob_internet_year": [
+   [
+    "2023 г."
+   ]
+  ],
+  "p2-price_mob_internet_rank": [
+   [
+    "10/24"
+   ]
+  ],
+  "p2-price_mob_internet_source": [
+   [
+    "Источник: Bestbroadbanddeals"
+   ]
+  ],
+  "p1-off_lang_1": [
+   [
+    "английский"
+   ]
+  ],
+  "p1-off_lang_2": [
+   [
+    ""
+   ]
+  ],
+  "p1-off_lang_3": [
+   [
+    ""
+   ]
+  ],
+  "p1-off_lang_4": [
+   [
+    ""
+   ]
+  ],
+  "p1-local_lang_1": [
+   [
+    "китайский (путунхуа)"
+   ]
+  ],
+  "p1-local_lang_2": [
+   [
+    "арабский"
+   ]
+  ],
+  "p1-local_lang_3": [
+   [
+    "вьетнамский"
+   ]
+  ],
+  "p1-local_lang_4": [
+   [
+    "кантонский"
+   ]
+  ],
+  "p1-local_lang_5": [
+   [
+    "пенджабский"
+   ]
+  ],
+  "p1-local_lang_6": [
+   [
+    "греческий"
+   ]
+  ],
+  "p1-local_lang_7": [
+   [
+    ""
+   ]
+  ],
+  "p1-off_lang": [
+   [
+    "английский"
+   ]
+  ],
+  "p1-local_lang": [
+   [
+    "китайский (путунхуа), арабский, вьетнамский, кантонский, пенджабский, греческий"
+   ]
+  ],
+  "p1-inv_pr_list": [
+   [
+    {
+     "t": "Штат Новый Южный Уэльс ",
+     "u": false,
+     "color": "#000000",
+     "sz": 6.84
+    },
+    {
+     "t": "строит",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://www.audit.nsw.gov.au/our-work/reports/capital-projects-2025",
+     "sz": 6.84
+    },
+    {
+     "t": " Sydney Metro West – новую линию метро между центром Сиднея и Западным Сиднеем. В официальном аудиторском отчёте приведена оценка 27–29 млрд австралийских долларов; завершение проекта запланировано на 2032 год.",
+     "u": false,
+     "color": "#000000",
+     "sz": 6.84
+    }
+   ],
+   [
+    {
+     "t": "Sydney Metro ",
+     "u": false,
+     "color": "#000000",
+     "sz": 6.84
+    },
+    {
+     "t": "реализовала",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://www.audit.nsw.gov.au/our-work/reports/capital-projects-2025",
+     "sz": 6.84
+    },
+    {
+     "t": " City & Southwest: новые тоннели через гавань и центр Сиднея и перевод линии до Bankstown на стандарт метро. Оценка бюджета составляет 22–23 млрд австралийских долларов; центральный участок открыт в 2024 году, а движение до Bankstown началось 30 октября 2026 года.",
+     "u": false,
+     "color": "#000000",
+     "sz": 6.84
+    }
+   ],
+   [
+    {
+     "t": "Snowy Hydro ",
+     "u": false,
+     "color": "#000000",
+     "sz": 6.84
+    },
+    {
+     "t": "строит",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://www.snowyhydro.com.au/news/snowy-2-0-cost-reassessment-complete/",
+     "sz": 6.84
+    },
+    {
+     "t": " гидроаккумулирующий комплекс Snowy 2.0 с подземной электростанцией и системой тоннелей. По переоценке октября 2026 года целевая стоимость выросла до 22,2 млрд австралийских долларов, с риск-сценарием 25 млрд; полный ввод теперь намечен на конец 2029 года.",
+     "u": false,
+     "color": "#000000",
+     "sz": 6.84
+    }
+   ],
+   [
+    {
+     "t": "Woodside и партнёры ",
+     "u": false,
+     "color": "#000000",
+     "sz": 6.84
+    },
+    {
+     "t": "реализуют",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://www.woodside.com/docs/default-source/sustainability-documents/transparency-documents/2026-government-submissions/submission-to-the-senate-inquiry-into-the-taxation-of-gas-resources-2026-04.pdf",
+     "sz": 6.84
+    },
+    {
+     "t": " интегрированный Scarborough Energy Project: морское газовое месторождение, трубопровод и расширение СПГ-комплекса Pluto в Западной Австралии. Полная стоимость проекта оценивается в 12,5 млрд долларов США; в 2026 году идут пусконаладочные работы, первая отгрузка СПГ намечена на IV квартал 2026 года.",
+     "u": false,
+     "color": "#000000",
+     "sz": 6.84
+    }
+   ],
+   [
+    {
+     "t": "Perdaman реализует завод карбамида Project Ceres в Каррате на полуострове Баррап. Правительство Западной Австралии в марте 2026 года оценивало проект в 6,5 млрд австралийских долларов и подтверждало развитие инфраструктуры для его постоянного персонала; это крупный строящийся промышленный объект региона.",
+     "u": false,
+     "color": "#000000",
+     "sz": 6.84
+    }
+   ]
+  ]
+ },
+ "charts": {
+  "p1-gdp_chart": {
+   "categories": [
+    "2021",
+    "2022",
+    "2023",
+    "2024",
+    "2025",
+    "2026",
+    "2027",
+    "2028",
+    "2029",
+    "2030",
+    "2031"
+   ],
+   "series": [
+    {
+     "name": "Австралия, МВФ",
+     "values": [
+      5.4,
+      4.2,
+      2.1,
+      1.0,
+      2.0,
+      1.9,
+      1.6,
+      1.8,
+      2.0,
+      2.1,
+      2.2
+     ],
+     "kind": "line",
+     "color": "#4190CB"
+    },
+    {
+     "name": "Мир, МВФ",
+     "values": [
+      6.7,
+      3.8,
+      3.3,
+      3.5,
+      3.5,
+      3.1,
+      3.4,
+      3.3,
+      3.2,
+      3.1,
+      3.1
+     ],
+     "kind": "line",
+     "color": "#112C3F"
+    }
+   ],
+   "valAuto": false
+  },
+  "p2-water_chart": {
+   "categories": [
+    "Африка\nюжнее Сахары",
+    "Мир",
+    "Австралия"
+   ],
+   "series": [
+    {
+     "name": "Доступ к питьевой воде",
+     "values": [
+      0.6753578987119008,
+      0.9145292314646265,
+      0.999696359649334
+     ],
+     "format": "0%",
+     "points": {
+      "0": "#4190CB99",
+      "1": "#4190CB99",
+      "2": "#4190CB"
+     }
+    }
+   ],
+   "categoryKeys": [
+    "water_sub_africa",
+    "water_world",
+    "water_country"
+   ],
+   "countryCategoryIndex": 2,
+   "benchmarkCategoryIndex": 1,
+   "benchmarkScope": "world",
+   "regionalBenchmarkCategoryIndex": 0,
+   "regionalBenchmarkScope": "sub-saharan-africa",
+   "sourceValuesPercent": [
+    67.53578987119008,
+    91.45292314646265,
+    99.9696359649334
+   ],
+   "sourceUnit": "percent-population",
+   "valueScale": 0.01,
+   "sourceYear": 2024,
+   "labelNumFmt": "0%",
+   "sourceUrl": "https://data.worldbank.org/indicator/SH.H2O.BASW.ZS",
+   "indicatorCode": "SH.H2O.BASW.ZS",
+   "nativeTitle": "Население, использующее как минимум базовые услуги питьевого водоснабжения, %, 2024 г."
+  },
+  "p1-import_chart": {
+   "categories": [
+    "Прочее",
+    "Пластмассы",
+    "Приборы и оптика",
+    "Фармацевтика",
+    "Драгоценные металлы и камни",
+    "Автомобили и транспорт без легковых автомобилей",
+    "Легковые автомобили",
+    "Нефтепродукты",
+    "Электрооборудование",
+    "Механическое оборудование"
+   ],
+   "series": [
+    {
+     "name": "Китай",
+     "values": [
+      0.3098616863723533,
+      0.4137627111457617,
+      0.14231037953151274,
+      0.01805328970984684,
+      0.018904156329624947,
+      0.191411348326982,
+      0.21765538628178832,
+      0.06558440322242798,
+      0.5329637210134102,
+      0.3054198558730291
+     ],
+     "color": "#173A54"
+    },
+    {
+     "name": "США",
+     "values": [
+      0.0917919106213996,
+      0.0722401100930906,
+      0.2888194468917151,
+      0.19155044685265332,
+      0.06539604166944414,
+      0.18460771931084835,
+      0.04982879822717786,
+      0.0014961642899191134,
+      0.10497103378966914,
+      0.19013112007009383
+     ],
+     "color": "#4190CB"
+    },
+    {
+     "name": "Неуказанные территории",
+     "values": [
+      0.043071326511103916,
+      0.13766614219742582,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.002447565487554089,
+      0.006151256322203968
+     ],
+     "color": "#80B5DC"
+    },
+    {
+     "name": "ЕС-27",
+     "values": [
+      0.13183439354525356,
+      0.10603363279463161,
+      0.25071379573229935,
+      0.5302595367302658,
+      0.042120241480394865,
+      0.12142904350908172,
+      0.12326416612974969,
+      0.0020979864339336868,
+      0.09970450281618676,
+      0.20343222506848518
+     ],
+     "color": "#C0DAEE"
+    },
+    {
+     "name": "Япония",
+     "values": [
+      0.02015070949616967,
+      0.008712854830208358,
+      0.0339533054669346,
+      0.0203269004895541,
+      0.019623401678110438,
+      0.11753186705595443,
+      0.3315437657611912,
+      0.04264907831994142,
+      0.012173866365036012,
+      0.03881488569090394
+     ],
+     "color": "#AD1B66"
+    },
+    {
+     "name": "Прочие",
+     "values": [
+      0.40328997345372,
+      0.2615845489388819,
+      0.28420307237753817,
+      0.23980982621767993,
+      0.8539561588424256,
+      0.3850200217971335,
+      0.2777078836000929,
+      0.8881723677337778,
+      0.2477393105281439,
+      0.256050656975284
+     ],
+     "color": "#D9D9D9B8"
+    }
+   ],
+   "nativeTitle": "Импорт, 2025 г."
+  },
+  "p1-export_chart": {
+   "categories": [
+    "Прочее",
+    "Неорганическая химия",
+    "Топливо и энергия без каменного угля и газообразных углеводородов (включая природный газ)",
+    "Злаки",
+    "Руды без железных руд и концентратов",
+    "Мясо",
+    "Золото",
+    "Газообразные углеводороды (включая природный газ)",
+    "Каменный уголь",
+    "Железные руды и концентраты"
+   ],
+   "series": [
+    {
+     "name": "Китай",
+     "values": [
+      0.1591006622302952,
+      0.0371004876919911,
+      0.044066102992100245,
+      0.28093844353986247,
+      0.411135631028203,
+      0.16586342457322814,
+      0.05938293643748246,
+      0.014425921998316975,
+      0.14753436585491894,
+      0.8594387751093256
+     ],
+     "color": "#173A54"
+    },
+    {
+     "name": "США",
+     "values": [
+      0.12444125610828288,
+      0.01453470694836744,
+      9.163042498204729e-06,
+      6.4620322033999115e-06,
+      0.0006898246663304461,
+      0.2915606190213625,
+      0.2584859991896256,
+      0.0,
+      0.0,
+      0.00012057025263239426
+     ],
+     "color": "#4190CB"
+    },
+    {
+     "name": "Неуказанные территории",
+     "values": [
+      0.0478754352560326,
+      0.0,
+      0.1797646435807937,
+      0.02478637149371526,
+      0.16241952561564083,
+      0.0,
+      0.0,
+      0.9701557637041723,
+      0.0,
+      0.0
+     ],
+     "color": "#80B5DC"
+    },
+    {
+     "name": "ЕС-27",
+     "values": [
+      0.07145677228323499,
+      0.018330525871809004,
+      6.769862255445551e-05,
+      0.003651820985164604,
+      0.011494810003589455,
+      0.010691897956588876,
+      0.002464085321128765,
+      1.9880791686151046e-05,
+      0.06732534144444763,
+      0.00010133405153950158
+     ],
+     "color": "#C0DAEE"
+    },
+    {
+     "name": "Япония",
+     "values": [
+      0.044191861073761315,
+      0.020101975363077052,
+      0.019434347874110417,
+      0.04983481408417739,
+      0.11079569636894507,
+      0.11417098884742406,
+      0.00024024190957655013,
+      0.007586902966463349,
+      0.3052615337083622,
+      0.053275695454786796
+     ],
+     "color": "#AD1B66"
+    },
+    {
+     "name": "Прочие",
+     "values": [
+      0.552934013048393,
+      0.9099323041247555,
+      0.756658043887943,
+      0.6407820878648769,
+      0.3034645123172912,
+      0.4177130696013965,
+      0.6794267371421866,
+      0.007811530539361229,
+      0.4798787589922712,
+      0.0870636251317157
+     ],
+     "color": "#D9D9D9B8"
+    }
+   ],
+   "nativeTitle": "Экспорт, 2025 г."
+  },
+  "p2-inbound_arrivals_chart": {
+   "categories": [
+    "Новая Зеландия",
+    "Китай",
+    "Великобритания",
+    "США",
+    "Индия",
+    "Прочие"
+   ],
+   "series": [
+    {
+     "name": "Въездные туристические прибытия",
+     "format": "0%",
+     "values": [
+      0.16,
+      0.12,
+      0.08,
+      0.08,
+      0.05,
+      0.5
+     ]
+    }
+   ],
+   "nativeTitle": "Въездные прибытия, доля в %"
+  },
+  "p2-outbound_arrivals_chart": {
+   "categories": [
+    "Индонезия",
+    "Новая Зеландия",
+    "Великобритания",
+    "Япония",
+    "США",
+    "Прочие"
+   ],
+   "series": [
+    {
+     "name": "Выездные туристические поездки",
+     "format": "0%",
+     "values": [
+      0.09,
+      0.07,
+      0.06,
+      0.05,
+      0.04,
+      0.69
+     ],
+     "labels": {
+      "showVal": true,
+      "showPercent": false,
+      "numFmt": "0%"
+     }
+    }
+   ],
+   "sourceUnit": "fraction",
+   "valueScale": 1,
+   "sourceYear": null,
+   "sourceBook": "data.xlsx",
+   "sourceSheet": "tour",
+   "sourceSumFraction": 1.0,
+   "preserveSourceFractions": true,
+   "sourceIndices": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    "rest"
+   ],
+   "labelNumFmt": "0%",
+   "nativeTitle": "Выездные поездки, доля в %"
+  },
+  "p1-generation_chart": {
+   "categories": [
+    "Австралия"
+   ],
+   "series": [
+    {
+     "name": "Газ",
+     "values": [
+      0.172034
+     ],
+     "color": "#0C1D2A"
+    },
+    {
+     "name": "Уголь",
+     "values": [
+      0.450141
+     ],
+     "color": "#0F2738"
+    },
+    {
+     "name": "Нефтепродукты и прочее ископаемое топливо",
+     "values": [
+      0.020294
+     ],
+     "color": "#214D6E",
+     "labels": {
+      "points": {
+       "0": {
+        "delete": true
+       }
+      }
+     }
+    },
+    {
+     "name": "Ветроэнергетика",
+     "values": [
+      0.115857
+     ],
+     "color": "#4190CB"
+    },
+    {
+     "name": "Биоэнергетика",
+     "values": [
+      0.012081
+     ],
+     "color": "#6BA9D6",
+     "labels": {
+      "points": {
+       "0": {
+        "delete": true
+       }
+      }
+     }
+    },
+    {
+     "name": "Солнечная энергетика",
+     "values": [
+      0.182618
+     ],
+     "color": "#95C1E2"
+    },
+    {
+     "name": "Гидроэнергетика",
+     "values": [
+      0.046974
+     ],
+     "color": "#C0DAEE"
+    }
+   ]
+  },
+  "p2-imp_ru_chart": {
+   "categories": [
+    "Прочее",
+    "Каучук и резина",
+    "Напитки",
+    "Электронные лампы и трубки",
+    "Средства для волос",
+    "Медицинские приборы",
+    "Приборы и оптика без медицинских приборов",
+    "Стабильные изотопы и их соединения",
+    "Обувь с текстильным верхом и подошвой из резины, пластика или кожи",
+    "Гидроксид и пероксид магния, оксиды, гидроксиды и пероксиды стронция и бария"
+   ],
+   "valNumFmt": "#,##0",
+   "valUnit": 200,
+   "labelNumFmt": "#,##0",
+   "series": [
+    {
+     "values": [
+      521.9053190000001,
+      53.004358,
+      60.582299,
+      87.025266,
+      96.87929,
+      101.483662,
+      110.47125800000002,
+      187.074906,
+      199.263389,
+      240.286299
+     ],
+     "name": "2025",
+     "labels": {
+      "points": {
+       "0": {
+        "numFmt": "#,##0"
+       },
+       "1": {
+        "numFmt": "#,##0"
+       },
+       "2": {
+        "numFmt": "#,##0"
+       },
+       "3": {
+        "numFmt": "#,##0"
+       },
+       "4": {
+        "numFmt": "#,##0"
+       },
+       "5": {
+        "numFmt": "#,##0"
+       },
+       "6": {
+        "numFmt": "#,##0"
+       },
+       "7": {
+        "numFmt": "#,##0"
+       },
+       "8": {
+        "numFmt": "#,##0"
+       },
+       "9": {
+        "numFmt": "#,##0"
+       }
+      }
+     }
+    }
+   ],
+   "nativeTitle": "Экспорт России, тыс. долл. США, 2025 г.",
+   "valAuto": true,
+   "valueScale": 1000,
+   "valueUnit": "тыс. долл. США",
+   "sourceUnit": "million-usd"
+  },
+  "p2-exp_ru_chart": {
+   "categories": [
+    "Прочее",
+    "Масличные семена",
+    "Кожевенное сырьё",
+    "Разные готовые изделия",
+    "Стекло",
+    "Автомобили и транспорт",
+    "Фармацевтика",
+    "Диагностические и лабораторные реагенты, сертифицированные эталонные материалы",
+    "Прочие животные материалы, включая непригодные в пищу туши",
+    "Баранина и козлятина"
+   ],
+   "valNumFmt": "#,##0",
+   "valUnit": 500,
+   "labelNumFmt": "#,##0",
+   "series": [
+    {
+     "values": [
+      2.7822199999999997,
+      3.4793860000000003,
+      8.89112,
+      13.507106,
+      21.160467,
+      21.306085999999997,
+      80.43567600000002,
+      114.165103,
+      193.299231,
+      1387.31889
+     ],
+     "name": "2025",
+     "labels": {
+      "points": {
+       "0": {
+        "numFmt": "#,##0.0"
+       },
+       "1": {
+        "numFmt": "#,##0"
+       },
+       "2": {
+        "numFmt": "#,##0"
+       },
+       "3": {
+        "numFmt": "#,##0"
+       },
+       "4": {
+        "numFmt": "#,##0"
+       },
+       "5": {
+        "numFmt": "#,##0"
+       },
+       "6": {
+        "numFmt": "#,##0"
+       },
+       "7": {
+        "numFmt": "#,##0"
+       },
+       "8": {
+        "numFmt": "#,##0"
+       },
+       "9": {
+        "numFmt": "#,##0"
+       }
+      }
+     }
+    }
+   ],
+   "nativeTitle": "Импорт России, тыс. долл. США, 2025 г.",
+   "valAuto": true,
+   "valueScale": 1000,
+   "valueUnit": "тыс. долл. США",
+   "sourceUnit": "million-usd"
+  },
+  "p1-ethnic_groups_chart": {
+   "categories": [
+    "Англокельтское происхождение",
+    "Прочее европейское происхождение",
+    "Неевропейское происхождение",
+    "Коренные народы"
+   ],
+   "series": [
+    {
+     "name": "Доля населения",
+     "values": [
+      0.54,
+      0.18,
+      0.25,
+      0.03
+     ],
+     "kind": "doughnut",
+     "labels": {
+      "showPercent": false,
+      "showVal": false,
+      "numFmt": "0.0%"
+     },
+     "format": "0.0%"
+    }
+   ],
+   "showPercent": false,
+   "showVal": false,
+   "labelNumFmt": "0.0%",
+   "sourceIndices": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "ethnicityRawShareLabels": true,
+   "ethnicityTotalShare": 100.0
+  },
+  "p1-investors_chart": {
+   "kind": "doughnut",
+   "categories": [
+    "США",
+    "Япония",
+    "Великобритания",
+    "Канада",
+    "Бермуды",
+    "Другие страны"
+   ],
+   "series": [
+    {
+     "name": "Доля накопленных ПИИ",
+     "values": [
+      0.18376,
+      0.12455,
+      0.12211,
+      0.06558,
+      0.04047,
+      0.46353
+     ],
+     "format": "0%"
+    }
+   ],
+   "sourceIndices": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "sourceYear": 2024,
+   "sourceUnit": "percent",
+   "valueScale": 0.01,
+   "sourceAmountsMln": [
+    146282.2798000002,
+    99148.09430000013,
+    97203.41670000013,
+    52202.90560000007,
+    32217.73740000004,
+    368977.70660000015
+   ],
+   "totalInwardMillionUSD": 796032.1404000007,
+   "nativeTitle": "Основные инвесторы в 2024 г., доля в %"
+  },
+  "p1-gdp_structure_treemap": {
+   "nodes": [
+    {
+     "path": [
+      "Сельское, лесное и рыбное хозяйство"
+     ],
+     "value": 0.02215248135356272,
+     "color": "#173A54"
+    },
+    {
+     "path": [
+      "Промышленность",
+      "Добыча"
+     ],
+     "value": 0.08638395751297347,
+     "color": "#112C3F"
+    },
+    {
+     "path": [
+      "Промышленность",
+      "Обрабатывающая промышленность"
+     ],
+     "value": 0.050619415299726356,
+     "color": "#4190CB"
+    },
+    {
+     "path": [
+      "Промышленность",
+      "Электроэнергетика, газо- и водоснабжение"
+     ],
+     "value": 0.02171212017572249,
+     "color": "#26587E"
+    },
+    {
+     "path": [
+      "Строительство"
+     ],
+     "value": 0.07239006880047862,
+     "color": "#326F9F"
+    },
+    {
+     "path": [
+      "Налоги на продукты за вычетом субсидий"
+     ],
+     "value": 0.06309007632133026,
+     "color": "#A6B9C6"
+    },
+    {
+     "path": [
+      "Сфера услуг",
+      "Недвижимость и жилищные услуги"
+     ],
+     "value": 0.11657558268733981,
+     "color": "#80B5DC"
+    },
+    {
+     "path": [
+      "Сфера услуг",
+      "Здравоохранение и социальная помощь"
+     ],
+     "value": 0.09026179029619565,
+     "color": "#80B5DC"
+    },
+    {
+     "path": [
+      "Сфера услуг",
+      "Оптовая и розничная торговля"
+     ],
+     "value": 0.08052722190970417,
+     "color": "#80B5DC"
+    },
+    {
+     "path": [
+      "Сфера услуг",
+      "Финансы и страхование"
+     ],
+     "value": 0.0731605307066844,
+     "color": "#80B5DC"
+    },
+    {
+     "path": [
+      "Сфера услуг",
+      "Профессиональные, научные и технические услуги"
+     ],
+     "value": 0.07212905100804935,
+     "color": "#80B5DC"
+    },
+    {
+     "path": [
+      "Сфера услуг",
+      "Госуправление и безопасность"
+     ],
+     "value": 0.05392552723382056,
+     "color": "#80B5DC"
+    },
+    {
+     "path": [
+      "Сфера услуг",
+      "Прочие услуги"
+     ],
+     "value": 0.1969197178013113,
+     "color": "#80B5DC"
+    }
+   ],
+   "empty": false,
+   "econSharePrecision": 1,
+   "totalShare": 99.98475411068992,
+   "partial": true,
+   "coveragePrecision": 3
+  },
+  "p2-pop_chart": {
+   "categories": [
+    "2000",
+    "2025",
+    "2050"
+   ],
+   "series": [
+    {
+     "name": "Люди до 15 лет",
+     "values": [
+      3970.8105,
+      4768.901,
+      5105.2919999999995
+     ],
+     "color": "#4190CB",
+     "kind": "bar"
+    },
+    {
+     "name": "Люди в возрасте 15–59 лет",
+     "values": [
+      12005.824499999999,
+      15789.405,
+      17698.279000000002
+     ],
+     "color": "#80B5DC",
+     "kind": "bar"
+    },
+    {
+     "name": "Люди старше 60 лет",
+     "values": [
+      3155.8360000000002,
+      6415.719,
+      9703.401
+     ],
+     "color": "#C0DAEE",
+     "kind": "bar"
+    },
+    {
+     "name": "Медианный возраст, лет (пр. ось)",
+     "values": [
+      34.369,
+      38.263,
+      41.959
+     ],
+     "kind": "line",
+     "axis": "secondary",
+     "color": "#112C3F"
+    }
+   ],
+   "valAuto": true,
+   "valNumFmt": "#,##0.0",
+   "labelNumFmt": "#,##0.0,",
+   "valUnit": 10000
+  },
+  "p1-agro_chart": {
+   "categories": [
+    "Ресурсы",
+    "Использование",
+    "Ресурсы",
+    "Использование",
+    "Ресурсы",
+    "Использование",
+    "Ресурсы",
+    "Использование",
+    "Ресурсы",
+    "Использование"
+   ],
+   "series": [
+    {
+     "name": "Потребление и др.",
+     "color": "#112C3F",
+     "values": [
+      null,
+      6.678131710000001,
+      null,
+      3.4465339099999994,
+      null,
+      4.31659786,
+      null,
+      5.8138622199999945,
+      null,
+      9.726490979999994
+     ],
+     "labels": {
+      "points": {}
+     }
+    },
+    {
+     "name": "Переработка ",
+     "color": "#4190CB",
+     "values": [
+      null,
+      3.50875641,
+      null,
+      1.31686461,
+      null,
+      1.2666142900000001,
+      null,
+      28.833642,
+      null,
+      3.1
+     ],
+     "labels": {
+      "points": {
+       "3": {
+        "delete": true
+       },
+       "5": {
+        "delete": true
+       }
+      }
+     }
+    },
+    {
+     "name": "Экспорт",
+     "color": "#C0DAEE",
+     "values": [
+      null,
+      7.219822280000001,
+      null,
+      5.78138375,
+      null,
+      8.28018612,
+      null,
+      1.1599999999999999e-05,
+      null,
+      29.292037829999998
+     ],
+     "labels": {
+      "points": {
+       "7": {
+        "delete": true
+       }
+      }
+     }
+    },
+    {
+     "name": "Производство",
+     "color": "#808080",
+     "values": [
+      17.535781030000003,
+      null,
+      8.917862,
+      null,
+      13.491375,
+      null,
+      32.589391,
+      null,
+      41.199486,
+      null
+     ],
+     "labels": {
+      "points": {}
+     }
+    },
+    {
+     "name": "Изменение запасов",
+     "color": "#BFBFBF",
+     "values": [
+      -0.40007641,
+      null,
+      1.62506456,
+      null,
+      0.372,
+      null,
+      2.058079,
+      null,
+      0.919,
+      null
+     ],
+     "labels": {
+      "points": {
+       "0": {
+        "delete": true
+       },
+       "2": {
+        "delete": true
+       },
+       "4": {
+        "delete": true
+       },
+       "6": {
+        "delete": true
+       },
+       "8": {
+        "delete": true
+       }
+      }
+     }
+    },
+    {
+     "name": "Импорт",
+     "color": "#D9D9D9",
+     "values": [
+      0.27100578000000003,
+      null,
+      0.00185571,
+      null,
+      2.327e-05,
+      null,
+      4.582e-05,
+      null,
+      4.2810000000000005e-05,
+      null
+     ],
+     "labels": {
+      "points": {
+       "0": {
+        "delete": true
+       },
+       "2": {
+        "delete": true
+       },
+       "4": {
+        "delete": true
+       },
+       "6": {
+        "delete": true
+       },
+       "8": {
+        "delete": true
+       }
+      }
+     }
+    }
+   ],
+   "valAuto": true,
+   "labelNumFmt": "0",
+   "sourceUnit": "million-tonnes",
+   "valueScale": 1,
+   "valUnit": 20,
+   "valMin": -20,
+   "valMax": 60,
+   "stockLayout": "signed-resource-adjustment",
+   "valueUnit": "млн тонн",
+   "sourceYear": 2023,
+   "cropGroups": [
+    "Пшеница",
+    "Сахарный тростник",
+    "Ячмень",
+    "Рапс",
+    "Остальные"
+   ],
+   "sourceGroups": [
+    {
+     "prefix": "top_1",
+     "sourceName": "Wheat",
+     "name": "Пшеница",
+     "prod": 41.199486,
+     "imp": 4.2810000000000005e-05,
+     "proc": 3.1,
+     "exp": 29.292037829999998,
+     "stockSupply": 0.919,
+     "stockUse": 0,
+     "rest": 9.726490979999994,
+     "rawStock": 0.919,
+     "residual": 9.726490979999994,
+     "supply": 42.118528809999994,
+     "positiveSupply": 42.118528809999994,
+     "use": 42.118528809999994
+    },
+    {
+     "prefix": "top_2",
+     "sourceName": "Sugar cane",
+     "name": "Сахарный тростник",
+     "prod": 32.589391,
+     "imp": 4.582e-05,
+     "proc": 28.833642,
+     "exp": 1.1599999999999999e-05,
+     "stockSupply": 2.058079,
+     "stockUse": 0,
+     "rest": 5.8138622199999945,
+     "rawStock": 2.058079,
+     "residual": 5.8138622199999945,
+     "supply": 34.647515819999995,
+     "positiveSupply": 34.647515819999995,
+     "use": 34.647515819999995
+    },
+    {
+     "prefix": "top_3",
+     "sourceName": "Barley",
+     "name": "Ячмень",
+     "prod": 13.491375,
+     "imp": 2.327e-05,
+     "proc": 1.2666142900000001,
+     "exp": 8.28018612,
+     "stockSupply": 0.372,
+     "stockUse": 0,
+     "rest": 4.31659786,
+     "rawStock": 0.372,
+     "residual": 4.31659786,
+     "supply": 13.86339827,
+     "positiveSupply": 13.86339827,
+     "use": 13.86339827
+    },
+    {
+     "prefix": "top_4",
+     "sourceName": "Rape or colza seed",
+     "name": "Рапс",
+     "prod": 8.917862,
+     "imp": 0.00185571,
+     "proc": 1.31686461,
+     "exp": 5.78138375,
+     "stockSupply": 1.62506456,
+     "stockUse": 0,
+     "rest": 3.4465339099999994,
+     "rawStock": 1.62506456,
+     "residual": 3.4465339099999994,
+     "supply": 10.544782269999999,
+     "positiveSupply": 10.544782269999999,
+     "use": 10.544782269999999
+    },
+    {
+     "prefix": "others",
+     "sourceName": "Остальные",
+     "name": "Остальные",
+     "prod": 17.535781030000003,
+     "imp": 0.27100578000000003,
+     "proc": 3.50875641,
+     "exp": 7.219822280000001,
+     "stockSupply": -0.40007641,
+     "stockUse": 0,
+     "rest": 6.678131710000001,
+     "rawStock": -0.40007641,
+     "residual": 6.678131710000001,
+     "supply": 17.4067104,
+     "positiveSupply": 17.806786810000002,
+     "use": 17.4067104
+    }
+   ],
+   "nativeTitle": "Сельское хозяйство, млн тонн, 2023 г."
+  },
+  "p2-food_chart": {
+   "categories": [
+    "Мир",
+    "Австралия"
+   ],
+   "series": [
+    {
+     "name": "Прочее",
+     "color": "#D9D9D980",
+     "values": [
+      null,
+      1663.44
+     ]
+    },
+    {
+     "name": "Мясо птицы",
+     "color": "#B3C5CE",
+     "values": [
+      null,
+      200.97
+     ]
+    },
+    {
+     "name": "Рапсовое и горчичное масло",
+     "color": "#C0DAEE",
+     "values": [
+      null,
+      321.01
+     ]
+    },
+    {
+     "name": "Молоко и молочные продукты",
+     "color": "#80B5DC",
+     "values": [
+      null,
+      370.82
+     ]
+    },
+    {
+     "name": "Сахар",
+     "color": "#4190CB",
+     "values": [
+      null,
+      405.41
+     ]
+    },
+    {
+     "name": "Пшеница",
+     "color": "#112C3F",
+     "values": [
+      null,
+      600.28
+     ]
+    },
+    {
+     "name": "",
+     "color": "#C0DAEE",
+     "values": [
+      3016,
+      null
+     ]
+    }
+   ],
+   "benchmarkScope": "world",
+   "benchmarkCategoryIndex": 0,
+   "countryCategoryIndex": 1,
+   "totals": [
+    3016,
+    3561.93
+   ],
+   "sourceUnit": "kcal/capita/day",
+   "sourceYear": 2023,
+   "valAuto": true,
+   "nativeTitle": "Калорийность рациона, ккал на человека в сутки, 2023 г."
+  },
+  "p1-top_com_chart": {
+   "categories": [
+    "Никель",
+    "Медь",
+    "Природный газ",
+    "Серебро",
+    "Олово",
+    "Уголь (энерг.)",
+    "Соль",
+    "РЗМ",
+    "Титан",
+    "Бурый уголь",
+    "Уран",
+    "Марганец",
+    "Золото",
+    "Цинк",
+    "Свинец",
+    "Коксующийся уголь",
+    "Бокситы",
+    "Циркон",
+    "Железо",
+    "Литий"
+   ],
+   "series": [
+    {
+     "name": "Share in %",
+     "values": [
+      0.0267761986582304,
+      0.03264166849801701,
+      0.03838260367143756,
+      0.03856232356665342,
+      0.040145467950263,
+      0.041271901610250454,
+      0.046715120374557745,
+      0.05050149745733754,
+      0.054358248955894084,
+      0.06484833048985396,
+      0.0765569662779792,
+      0.07958833017650015,
+      0.08525817430123793,
+      0.08924918323104639,
+      0.09848623885812183,
+      0.1249973930965335,
+      0.2417072109631116,
+      0.2521926524077483,
+      0.3729069251262772,
+      0.3821143884342281
+     ]
+    }
+   ],
+   "valCeiling": 1,
+   "valHeadroom": 0.5,
+   "rankChars": 4,
+   "valNumFmt": "0%",
+   "valUnit": 0.1,
+   "labelNumFmt": "0%",
+   "sourceIndices": [
+    20,
+    19,
+    18,
+    17,
+    16,
+    15,
+    14,
+    13,
+    12,
+    11,
+    10,
+    9,
+    8,
+    7,
+    6,
+    5,
+    4,
+    3,
+    2,
+    1
+   ],
+   "valAuto": true,
+   "rankScope": "world",
+   "nativeTitle": "Доля мировой добычи, %, 2024 г."
+  }
+ },
+ "images": {},
+ "tables": {
+  "p2-domestic_agenda_table": {
+   "cells": [
+    [
+     "Дата",
+     "Событие и контекст"
+    ],
+    [
+     "26.11.2026",
+     "Частные капитальные расходы в III кв. выросли на 12,2% кв./кв. в реальном выражении с сезонной корректировкой. Расходы на машины и оборудование увеличились на 23,1%."
+    ],
+    [
+     "25.11.2026",
+     "Годовая инфляция в Австралии ускорилась с 4,3% в сентябре до 4,9% в октябре."
+    ],
+    [
+     "19.11.2026",
+     "Безработица в октябре достигла 4,9% с сезонной корректировкой, максимума с октября 2021 г. Число занятых сократилось примерно на 44 тыс. за месяц."
+    ],
+    [
+     "03.11.2026",
+     "Резервный банк Австралии повысил ключевую ставку на 0,25 п. п. до 4,85%."
+    ],
+    [
+     "23.10.2026",
+     "В 2025/26 финансовом году реальный ВВП Австралии вырос на 2,3%, а реальный ВВП на душу населения – на 0,8%."
+    ]
+   ],
+   "cellRuns": [
+    [
+     [
+      "Дата"
+     ],
+     [
+      "Событие и контекст"
+     ]
+    ],
+    [
+     [
+      "26.11.2026"
+     ],
+     [
+      "Частные капитальные расходы в III кв. ",
+      {
+       "t": "выросли",
+       "u": true,
+       "color": "#AD1B66",
+       "href": "https://www.abs.gov.au/statistics/economy/business-indicators/private-new-capital-expenditure-and-expected-expenditure-australia/sep-2026"
+      },
+      " на 12,2% кв./кв. в реальном выражении с сезонной корректировкой. Расходы на машины и оборудование увеличились на 23,1%."
+     ]
+    ],
+    [
+     [
+      "25.11.2026"
+     ],
+     [
+      "Годовая инфляция в Австралии ",
+      {
+       "t": "ускорилась",
+       "u": true,
+       "color": "#AD1B66",
+       "href": "https://www.abs.gov.au/statistics/economy/price-indexes-and-inflation/consumer-price-index-australia/oct-2026"
+      },
+      " с 4,3% в сентябре до 4,9% в октябре."
+     ]
+    ],
+    [
+     [
+      "19.11.2026"
+     ],
+     [
+      "Безработица в октябре ",
+      {
+       "t": "достигла",
+       "u": true,
+       "color": "#AD1B66",
+       "href": "https://www.abs.gov.au/media-centre/media-releases/unemployment-rate-rises-49"
+      },
+      " 4,9% с сезонной корректировкой, максимума с октября 2021 г. Число занятых сократилось примерно на 44 тыс. за месяц."
+     ]
+    ],
+    [
+     [
+      "03.11.2026"
+     ],
+     [
+      "Резервный банк Австралии ",
+      {
+       "t": "повысил",
+       "u": true,
+       "color": "#AD1B66",
+       "href": "https://www.rba.gov.au/media-releases/2026/mr-26-30.html"
+      },
+      " ключевую ставку на 0,25 п. п. до 4,85%."
+     ]
+    ],
+    [
+     [
+      "23.10.2026"
+     ],
+     [
+      "В 2025/26 финансовом году реальный ВВП Австралии ",
+      {
+       "t": "вырос",
+       "u": true,
+       "color": "#AD1B66",
+       "href": "https://www.abs.gov.au/statistics/economy/national-accounts/australian-system-national-accounts/2025-26"
+      },
+      " на 2,3%, а реальный ВВП на душу населения – на 0,8%."
+     ]
+    ]
+   ]
+  },
+  "p3-international_agenda_table": {
+   "cells": [
+    [
+     "Дата",
+     "Событие и контекст"
+    ],
+    [
+     "01.12.2026",
+     "Дефицит текущего счёта Австралии в III кв. увеличился на 4,9 млрд австралийских долл. до 37,7 млрд с сезонной корректировкой."
+    ],
+    [
+     "26.11.2026",
+     "Австралия и другие участники CPTPP провели в Ханое второй торгово-инвестиционный диалог с ЕС. Совместный доклад по цифровой торговле запланирован на первую половину 2027 г."
+    ],
+    [
+     "05.11.2026",
+     "Профицит торговли товарами в сентябре увеличился до 2,83 млрд австралийских долл. с учётом сезонности. Экспорт вырос на 2,3% м./м., импорт снизился на 3,3%."
+    ],
+    [
+     "27.10.2026",
+     "В рамках партнёрства с США по критическим минералам Австралия предварительно одобрила до 180 млн австралийских долл. финансирования проекта Donald."
+    ],
+    [
+     "24.03.2026",
+     "Австралия и ЕС завершили переговоры о соглашении о свободной торговле. Соглашение предусматривает снижение торговых барьеров и ожидает вступления в силу."
+    ]
+   ],
+   "cellRuns": [
+    [
+     [
+      "Дата"
+     ],
+     [
+      "Событие и контекст"
+     ]
+    ],
+    [
+     [
+      "01.12.2026"
+     ],
+     [
+      "Дефицит текущего счёта Австралии в III кв. ",
+      {
+       "t": "увеличился",
+       "u": true,
+       "color": "#AD1B66",
+       "href": "https://www.abs.gov.au/statistics/economy/international-trade/balance-payments-and-international-investment-position-australia/sep-2026"
+      },
+      " на 4,9 млрд австралийских долл. до 37,7 млрд с сезонной корректировкой."
+     ]
+    ],
+    [
+     [
+      "26.11.2026"
+     ],
+     [
+      "Австралия и другие участники CPTPP ",
+      {
+       "t": "провели",
+       "u": true,
+       "color": "#AD1B66",
+       "href": "https://www.dfat.gov.au/trade/agreements/in-force/cptpp/news/joint-ministerial-statement-occasion-second-trade-and-investment-dialogue-between-comprehensive-and-progressive-agreement-trans-pacific-partnership-cptpp-and-european-union-eu"
+      },
+      " в Ханое второй торгово-инвестиционный диалог с ЕС. Совместный доклад по цифровой торговле запланирован на первую половину 2027 г."
+     ]
+    ],
+    [
+     [
+      "05.11.2026"
+     ],
+     [
+      "Профицит торговли товарами в сентябре ",
+      {
+       "t": "увеличился",
+       "u": true,
+       "color": "#AD1B66",
+       "href": "https://www.abs.gov.au/statistics/economy/international-trade/international-trade-goods/sep-2026"
+      },
+      " до 2,83 млрд австралийских долл. с учётом сезонности. Экспорт вырос на 2,3% м./м., импорт снизился на 3,3%."
+     ]
+    ],
+    [
+     [
+      "27.10.2026"
+     ],
+     [
+      "В рамках партнёрства с США по критическим минералам Австралия предварительно ",
+      {
+       "t": "одобрила",
+       "u": true,
+       "color": "#AD1B66",
+       "href": "https://www.trademinister.gov.au/minister/don-farrell/media-release/more-investment-more-jobs-australias-critical-minerals-future-0"
+      },
+      " до 180 млн австралийских долл. финансирования проекта Donald."
+     ]
+    ],
+    [
+     [
+      "24.03.2026"
+     ],
+     [
+      "Австралия и ЕС ",
+      {
+       "t": "завершили",
+       "u": true,
+       "color": "#AD1B66",
+       "href": "https://www.dfat.gov.au/trade/agreements/not-yet-in-force/aeufta"
+      },
+      " переговоры о соглашении о свободной торговле. Соглашение предусматривает снижение торговых барьеров и ожидает вступления в силу."
+     ]
+    ]
+   ]
+  }
+ },
+ "boxes": {},
+ "hidden": []
+}

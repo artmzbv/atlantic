@@ -1,0 +1,4048 @@
+{
+ "_comment": "Данные страны из текущей выборки Sheet1.",
+ "code": "GBR",
+ "name": "Великобритания",
+ "data": {
+  "№": 20,
+  "name_IMF": "United Kingdom",
+  "name_WB": "United Kingdom",
+  "name_UN": "United Kingdom of Great Britain and Northern Ireland",
+  "name_ru": "Великобритания",
+  "gdp_n": 4002.5875418460146,
+  "gdp_n_year": "2025",
+  "gdp_n_rank": 5,
+  "gdp_ppp": 4489.311553269461,
+  "gdp_ppp_rank": 8,
+  "gdp_pc_ppp": 64606.49550663377,
+  "gdp_pc_ppp_rank": 8,
+  "pop": 69.487,
+  "sur": 243.61,
+  "sov_r": "AA-",
+  "sov_sour": "Fitch",
+  "res": 1.3877302614543452,
+  "res_year": "2025",
+  "tr_b": -1.2634130310563543,
+  "tr_b_year": "2025",
+  "gdp_2021_imf_world": 6.7,
+  "gdp_2022_imf_world": 3.8,
+  "gdp_2023_imf_world": 3.3,
+  "gdp_2024_imf_world": 3.5,
+  "gdp_2025_imf_world": 3.5,
+  "gdp_2026_imf_world": 3.1,
+  "gdp_2027_imf_world": 3.4,
+  "gdp_2028_imf_world": 3.3,
+  "gdp_2029_imf_world": 3.2,
+  "gdp_2030_imf_world": 3.1,
+  "gdp_2031_imf_world": 3.1,
+  "gdp_2021_imf": 8.5,
+  "gdp_2022": 5,
+  "gdp_2023_imf": 0.4,
+  "gdp_2024_imf": 1.1,
+  "gdp_2025_imf": 1.2,
+  "gdp_2026_imf": 1.3,
+  "gdp_2027_imf": 1.2,
+  "gdp_2028_imf": 1.6,
+  "gdp_2029_imf": 1.5,
+  "gdp_2030_imf": 1.4,
+  "gdp_2031_imf": 1.4,
+  "CAGR": 3.19457900589204,
+  "CAGR_w": 4.1522265850150175,
+  "rev": 38.194747805454,
+  "def": -5.2696024494563,
+  "gdp_2022_imf": 5,
+  "gdp_n_world_rank": 6,
+  "gdp_ppp_world_rank": 10,
+  "gdp_pc_ppp_world_rank": 24,
+  "el_access": 100,
+  "el_access_year": 2024,
+  "el_firms": 14.28833008,
+  "el_firms_year": 2024,
+  "el_losses": 9.853715295057722,
+  "el_losses_year": 2024,
+  "sov_r_sp": "AA",
+  "sov_r_moodys": "Aa3",
+  "sov_r_fitch": "AA-",
+  "sov_r_agency_count": 3,
+  "sov_r_display_source": "Fitch",
+  "sov_r_source_sheet": "sov_r",
+  "sov_r_source_book": "data.xlsx",
+  "sov_r_source_country": "United Kingdom",
+  "investors_source": "МВФ",
+  "investors_source_url": null,
+  "investors_russia_note": "(по российской юрисдикции, не учитываются вложения через др. страны)",
+  "sourceProfile": "selected-countries",
+  "sourceSheet": "Sheet1",
+  "rankTotal": 24,
+  "rankScope": "selected-countries",
+  "gdp_forecast_provider": "world-bank",
+  "gdp_forecast_edition": "2026-06",
+  "water_country": 99.9999991412127,
+  "water_world": 91.45292314646265,
+  "water_sub_africa": 67.53578987119008,
+  "water_name_ru": "Великобритания",
+  "water_year": 2024,
+  "water_world year": 2024,
+  "water_unit": "percent-population",
+  "water_metric": "at-least-basic-drinking-water-services",
+  "water_source": "Всемирный банк",
+  "water_source_url": "https://data.worldbank.org/indicator/SH.H2O.BASW.ZS",
+  "water_indicator_code": "SH.H2O.BASW.ZS",
+  "water_indicator_name": "People using at least basic drinking water services (% of population)",
+  "water_source_sheet": "water",
+  "water_source_book": "data.xlsx",
+  "water_source_cells": {
+   "water_country": "water!S83",
+   "water_world": "water!S261",
+   "water_sub_africa": "water!S219"
+  },
+  "availableSourceProfile": "available-source-rows",
+  "pop_rank": 13,
+  "sur_rank": 21,
+  "el_rank": 1,
+  "el_firms_rank": 10,
+  "el_losses_rank": 17,
+  "trade_source_sheet": "imp, exp",
+  "trade_source_book": "C:\\Users\\artem\\Desktop\\atlantic\\data.xlsx",
+  "import_p1": "ЕС-27",
+  "import_p2": "США",
+  "import_p3": "Китай",
+  "import_p4": "Швейцария",
+  "import_p5": "Канада",
+  "import_c1": "Золото",
+  "import_c2": "Механическое оборудование",
+  "import_c3": "Электрооборудование",
+  "import_c4": "Топливо и энергия",
+  "import_c5": "Легковые автомобили",
+  "import_c6": "Автомобили и транспорт без легковых автомобилей",
+  "import_c7": "Фармацевтика",
+  "import_c8": "Драгоценные металлы и камни без золота",
+  "import_c9": "Приборы и оптика",
+  "import_c10": "Прочее",
+  "import_c1_p1": 6.0902474399419715,
+  "import_c1_p2": 14.728648338620593,
+  "import_c1_p3": 0.28473142281974734,
+  "import_c1_p4": 26.759935095168245,
+  "import_c1_p5": 19.47394337792884,
+  "import_c1_other": 32.6624943255206,
+  "import_c1_total": 154901.058128106,
+  "import_c2_p1": 35.754679423721406,
+  "import_c2_p2": 23.547380959576987,
+  "import_c2_p3": 16.329278682598343,
+  "import_c2_p4": 0.7347946313549825,
+  "import_c2_p5": 0.7599085678914912,
+  "import_c2_other": 22.873957734856788,
+  "import_c2_total": 115744.915205719,
+  "import_c3_p1": 25.310513578755067,
+  "import_c3_p2": 8.424881286074157,
+  "import_c3_p3": 34.99151822945709,
+  "import_c3_p4": 0.6692877966075228,
+  "import_c3_p5": 0.3722166780228825,
+  "import_c3_other": 30.231582431083282,
+  "import_c3_total": 76222.219830665,
+  "import_c4_p1": 19.730886047847402,
+  "import_c4_p2": 21.04483399685678,
+  "import_c4_p3": 0.4503361720878849,
+  "import_c4_p4": 0.003364917055172353,
+  "import_c4_p5": 1.090856323425156,
+  "import_c4_other": 57.6797225427276,
+  "import_c4_total": 75440.208729602,
+  "import_c5_p1": 69.56960902919305,
+  "import_c5_p2": 2.00451627841206,
+  "import_c5_p3": 11.06065368208695,
+  "import_c5_p4": 0.0019301008286513603,
+  "import_c5_p5": 0.011555784550839658,
+  "import_c5_other": 17.351735124928453,
+  "import_c5_total": 61760.402684917,
+  "import_c6_p1": 65.99662676151983,
+  "import_c6_p2": 2.005020935651002,
+  "import_c6_p3": 7.871870652577123,
+  "import_c6_p4": 0.09914009821881123,
+  "import_c6_p5": 0.08510845763938098,
+  "import_c6_other": 23.942233094393842,
+  "import_c6_total": 31991.299710032006,
+  "import_c7_p1": 62.27746786804249,
+  "import_c7_p2": 16.59499488385306,
+  "import_c7_p3": 5.437932117042423,
+  "import_c7_p4": 5.432670504756681,
+  "import_c7_p5": 1.0374701104999802,
+  "import_c7_other": 9.219464515805356,
+  "import_c7_total": 31577.997308965,
+  "import_c8_p1": 21.994210083574618,
+  "import_c8_p2": 11.18151992359852,
+  "import_c8_p3": 9.189556971999226,
+  "import_c8_p4": 8.485589164841956,
+  "import_c8_p5": 3.1938726395519312,
+  "import_c8_other": 45.95525121643375,
+  "import_c8_total": 25760.85737518402,
+  "import_c9_p1": 34.741449092963435,
+  "import_c9_p2": 24.319649732354897,
+  "import_c9_p3": 11.495017123353875,
+  "import_c9_p4": 2.844195477376153,
+  "import_c9_p5": 1.0435760939437952,
+  "import_c9_other": 25.55611248000784,
+  "import_c9_total": 25295.628360879,
+  "import_c10_p1": 45.62024464949943,
+  "import_c10_p2": 6.838071176961565,
+  "import_c10_p3": 13.04732221003173,
+  "import_c10_p4": 1.3395781377531966,
+  "import_c10_p5": 0.9784541519825157,
+  "import_c10_other": 32.17632967377156,
+  "import_c10_total": 350170.394513204,
+  "import_date": 2025,
+  "export_p1": "ЕС-27",
+  "export_p2": "США",
+  "export_p3": "Китай",
+  "export_p4": "Швейцария",
+  "export_p5": "Канада",
+  "export_c1": "Золото",
+  "export_c2": "Механическое оборудование без турбореактивных и газотурбинных двигателей",
+  "export_c3": "Турбореактивные и газотурбинные двигатели",
+  "export_c4": "Топливо и энергия",
+  "export_c5": "Электрооборудование",
+  "export_c6": "Легковые автомобили",
+  "export_c7": "Фармацевтика",
+  "export_c8": "Драгоценные металлы и камни без золота",
+  "export_c9": "Приборы и оптика",
+  "export_c10": "Прочее",
+  "export_c1_p1": 2.8442765562227303,
+  "export_c1_p2": 19.890166305938603,
+  "export_c1_p3": 24.08169767794525,
+  "export_c1_p4": 29.733188696333585,
+  "export_c1_p5": 0.730790349820804,
+  "export_c1_other": 22.719880413739034,
+  "export_c1_total": 79793.419684864,
+  "export_c2_p1": 43.590260791832534,
+  "export_c2_p2": 17.36761871618275,
+  "export_c2_p3": 3.3566749516204455,
+  "export_c2_p4": 0.710380330554986,
+  "export_c2_p5": 1.4087101370156112,
+  "export_c2_other": 33.56635507279367,
+  "export_c2_total": 53832.37067701999,
+  "export_c3_p1": 29.007337742164314,
+  "export_c3_p2": 12.133679586040612,
+  "export_c3_p3": 2.9596402799342947,
+  "export_c3_p4": 0.6098900411539849,
+  "export_c3_p5": 2.3014409635179627,
+  "export_c3_other": 52.988011387188834,
+  "export_c3_total": 53199.565498411,
+  "export_c4_p1": 78.98248485601009,
+  "export_c4_p2": 4.198780035916886,
+  "export_c4_p3": 4.483581978555189,
+  "export_c4_p4": 0.02372832900478829,
+  "export_c4_p5": 2.5452923306480297,
+  "export_c4_other": 9.766132469865013,
+  "export_c4_total": 37445.542310236,
+  "export_c5_p1": 48.35191883530235,
+  "export_c5_p2": 14.766916585665685,
+  "export_c5_p3": 2.8092058430316946,
+  "export_c5_p4": 0.9409192704117874,
+  "export_c5_p5": 1.1752506243570315,
+  "export_c5_other": 31.955788841231453,
+  "export_c5_total": 32768.366419264,
+  "export_c6_p1": 39.237146606064286,
+  "export_c6_p2": 23.696646036080242,
+  "export_c6_p3": 10.07319146740392,
+  "export_c6_p4": 1.455470819680937,
+  "export_c6_p5": 1.9815970017016011,
+  "export_c6_other": 23.555948069069018,
+  "export_c6_total": 30465.400079007,
+  "export_c7_p1": 41.96571549393078,
+  "export_c7_p2": 25.55261135063695,
+  "export_c7_p3": 4.9292252708679305,
+  "export_c7_p4": 2.012825824870595,
+  "export_c7_p5": 1.5667084289156408,
+  "export_c7_other": 23.97291363077811,
+  "export_c7_total": 27616.732743020002,
+  "export_c8_p1": 18.171189583222638,
+  "export_c8_p2": 29.631986190344477,
+  "export_c8_p3": 2.596193294713084,
+  "export_c8_p4": 8.415018977848801,
+  "export_c8_p5": 1.9594102218235088,
+  "export_c8_other": 39.22620173204749,
+  "export_c8_total": 25489.335372007994,
+  "export_c9_p1": 43.644482753260924,
+  "export_c9_p2": 20.626146007287932,
+  "export_c9_p3": 5.061027497485317,
+  "export_c9_p4": 1.7433096196103806,
+  "export_c9_p5": 1.3393851612594503,
+  "export_c9_other": 27.585648961096,
+  "export_c9_total": 22257.818398531,
+  "export_c10_p1": 47.21276864451484,
+  "export_c10_p2": 12.259567264386698,
+  "export_c10_p3": 2.8303305844807656,
+  "export_c10_p4": 1.282438808339061,
+  "export_c10_p5": 1.438627520016287,
+  "export_c10_other": 34.97626717826235,
+  "export_c10_total": 191998.178724798,
+  "export_date": 2025,
+  "inbound_arrivals_country_1": "США",
+  "inbound_arrivals_country_2": "Франция",
+  "inbound_arrivals_country_3": "Германия",
+  "inbound_arrivals_country_4": "Ирландия",
+  "inbound_arrivals_country_5": "Испания",
+  "inbound_arrivals_country_rest": "Прочие",
+  "inbound_arrivals_country_1_percent": 0.14,
+  "inbound_arrivals_country_2_percent": 0.09,
+  "inbound_arrivals_country_3_percent": 0.09,
+  "inbound_arrivals_country_4_percent": 0.07,
+  "inbound_arrivals_country_5_percent": 0.07,
+  "inbound_arrivals_country_rest_percent": 0.55,
+  "outbound_departures_country_1": "Испания",
+  "outbound_departures_country_2": "Франция",
+  "outbound_departures_country_3": "Италия",
+  "outbound_departures_country_4": "Греция",
+  "outbound_departures_country_5": "Ирландия",
+  "outbound_departures_country_rest": "Прочие",
+  "outbound_departures_country_1_percent": 0.2,
+  "outbound_departures_country_2_percent": 0.15,
+  "outbound_departures_country_3_percent": 0.06,
+  "outbound_departures_country_4_percent": 0.05,
+  "outbound_departures_country_5_percent": 0.05,
+  "outbound_departures_country_rest_percent": 0.49,
+  "outbound_departures_source_sheet": "tour",
+  "outbound_departures_source_book": "data.xlsx",
+  "outbound_departures_unit": "fraction",
+  "tour_dir_gdp": 0.029,
+  "tour_dir_gdp_year": 2025,
+  "tour_dir_empl": 0.043,
+  "tour_dir_empl_year": 2025,
+  "tour_source_urls": [
+   "https://researchhub.wttc.org/product/united-kingdom-economic-impact-report",
+   "https://drive.google.com/file/d/1qVvbwGP9lGAxEMPuosG9krQdtlxY201d/view"
+  ],
+  "tourism_source": "WTTC",
+  "tourism_metric_unit": "fraction",
+  "tourism_source_url": "https://researchhub.wttc.org/product/united-kingdom-economic-impact-report",
+  "tourism_source_urls": [
+   "https://researchhub.wttc.org/product/united-kingdom-economic-impact-report",
+   "https://drive.google.com/file/d/1qVvbwGP9lGAxEMPuosG9krQdtlxY201d/view"
+  ],
+  "fdi_stock": 66.84,
+  "fdi_stock_year": 2025,
+  "fdi_stock_unit": "percent-gdp",
+  "fdi_stock_source": null,
+  "fdi_stock_source_url": null,
+  "fdi_stock_source_sheet": "fdi_s",
+  "fdi_stock_source_book": "data.xlsx",
+  "fdi_stock_source_cell": "fdi_s!C176",
+  "fdi_stock_year_header": "inward_FDI_stock_GDP_%_2025",
+  "fdi_stock_number_format": "0",
+  "Газ": 0.30334985412492527,
+  "Уголь": 0.006678617877605539,
+  "Нефтепродукты и прочее ископаемое топливо": 0.040247460367675486,
+  "Ветроэнергетика": 0.2938943372350522,
+  "Биоэнергетика": 0.1409188372174769,
+  "Солнечная энергетика": 0.05198776758409786,
+  "Гидроэнергетика": 0.02024675735526732,
+  "Атомная энергетика": 0.1426763682378994,
+  "Прочие возобновляемые источники": 0,
+  "generation_source": "Ember",
+  "generation_source_url": "https://ember-energy.org/data/electricity-data-explorer/",
+  "generation_year": 2025,
+  "review_source_sheet": "brief",
+  "title": "РАЗВИТАЯ СЕРВИСНАЯ ЭКОНОМИКА С ГЛОБАЛЬНОЙ ФИНАНСОВОЙ РОЛЬЮ",
+  "description": "Экономика Великобритании опирается на финансовые и профессиональные услуги, информационные технологии, образование и креативные индустрии, сохраняя значимые промышленные и научные компетенции. Международная роль Лондона и экспорт услуг поддерживают участие страны в мировой экономике. Долгосрочный рост сдерживают слабая динамика производительности, региональные различия, инфраструктурные ограничения и высокие энергетические издержки. Значительный госдолг и растущие расходы ограничивают бюджетные возможности. Повышение экономического потенциала требует устойчивых инвестиций, развития квалификаций, укрепления энергетической инфраструктуры и более широкого распространения инноваций. ОЭСР, 15.07.2026, МВФ, 16.07.2026",
+  "ru_trade_share": 0.0006536401096983141,
+  "ru_trade_share_year": 2025,
+  "ru_trade_share_rank": 76,
+  "ru_import_share": 0.0005327493631189402,
+  "ru_import_share_rank": 76,
+  "ru_export_share": 0.0008603726273926707,
+  "ru_export_share_rank": 68,
+  "good_from_russia": "Платина и металлы платиновой группы",
+  "good_from_russia_share": 0.026436263437722107,
+  "good_from_russia_rank": 10,
+  "ru_trade_source_sheet": "tr_ru",
+  "ru_trade_source_book": "C:\\Users\\artem\\Desktop\\atlantic\\data.xlsx",
+  "imp_ru_name_1": "Платина и металлы платиновой группы",
+  "imp_ru_name_2": "Золото",
+  "imp_ru_name_3": "Азотные удобрения",
+  "imp_ru_name_4": "Части летательных аппаратов",
+  "imp_ru_name_5": "Титан и изделия из него, включая отходы и лом",
+  "imp_ru_name_6": "Рыбное филе и другое мясо рыбы",
+  "imp_ru_name_7": "Механическое оборудование",
+  "imp_ru_name_8": "Неорганическая химия",
+  "imp_ru_name_9": "Произведения искусства и антиквариат",
+  "imp_ru_name_10": "Прочее",
+  "imp_ru_value_1": 164.552441317,
+  "imp_ru_value_2": 112.800225208,
+  "imp_ru_value_3": 68.854198599,
+  "imp_ru_value_4": 46.363425432999996,
+  "imp_ru_value_5": 36.241498427,
+  "imp_ru_value_6": 34.3498569,
+  "imp_ru_value_7": 20.979727607,
+  "imp_ru_value_8": 6.054236251,
+  "imp_ru_value_9": 6.049874715,
+  "imp_ru_value_10": 9.261730311000022,
+  "exp_ru_name_1": "Лекарства",
+  "exp_ru_name_2": "Оптоволокно и неоправленные оптические элементы",
+  "exp_ru_name_3": "Птичьи яйца в скорлупе",
+  "exp_ru_name_4": "Ортопедические приспособления и имплантаты",
+  "exp_ru_name_5": "Нуклеиновые кислоты, их соли и прочие гетероциклические соединения",
+  "exp_ru_name_6": "Напитки",
+  "exp_ru_name_7": "Прочая химическая продукция",
+  "exp_ru_name_8": "Прочие пищевые продукты",
+  "exp_ru_name_9": "Корма и пищевые отходы",
+  "exp_ru_name_10": "Прочее",
+  "exp_ru_value_1": 198.003596039,
+  "exp_ru_value_2": 34.427384503,
+  "exp_ru_value_3": 25.823622369,
+  "exp_ru_value_4": 25.128880004,
+  "exp_ru_value_5": 24.598249366,
+  "exp_ru_value_6": 23.893965258,
+  "exp_ru_value_7": 18.899027532,
+  "exp_ru_value_8": 18.757728883000002,
+  "exp_ru_value_9": 15.456446706,
+  "exp_ru_value_10": 92.4032456,
+  "imp_ru_total_mln": 505.50721476499996,
+  "exp_ru_total_mln": 477.39214626300003,
+  "tr_ru_year": 2025,
+  "tr_ru_country_source": "Великобритании",
+  "eth_name_1": "Белые",
+  "eth_name_2": "Азиаты",
+  "eth_name_3": "Чернокожие",
+  "eth_name_4": "Смешанное происхождение",
+  "eth_name_6": "Прочие",
+  "eth_value_1": 83,
+  "eth_value_2": 8.6,
+  "eth_value_3": 3.7,
+  "eth_value_4": 2.7,
+  "eth_value_6": 2,
+  "eth_source_sheet": "eth",
+  "eth_value_unit": "percent",
+  "eth_value_unit_evidence": "unformatted-values-above-one",
+  "eth_total_share": 100.0,
+  "eth_complete_share": 100.0,
+  "eth_partial": false,
+  "eth_incomplete_pairs": [],
+  "inv_1": "United States",
+  "sh_inv_1": 34.067,
+  "inv_2": "Jersey",
+  "sh_inv_2": 9.441,
+  "inv_3": "Luxembourg",
+  "sh_inv_3": 8.576,
+  "inv_4": "Netherlands, The",
+  "sh_inv_4": 8.48,
+  "inv_5": "France",
+  "sh_inv_5": 5.299,
+  "sh_others": 34.136999999999986,
+  "investors_year": 2024,
+  "investors_total_mln": 2504495.8015,
+  "investors_total_basis": "official_reported",
+  "investors_reported": 197,
+  "investors_amounts_mln": [
+   853206.9095,
+   236446.29305,
+   214786.4873,
+   212377.7513,
+   132717.58995,
+   854960.7704
+  ],
+  "investors_russia_share_pct": null,
+  "investors_source_sheet": "fdi",
+  "investors_source_book": "data.xlsx",
+  "investors_share_unit": "percent",
+  "investors_others_source": "Sheet1!OF21",
+  "pr_ru_1": "ТНК-BP. В 2003 г. BP и российский консорциум AAR создали нефтяное СП с равными долями. В 2013 г. BP продала свою долю «Роснефти» и довела пакет акций «Роснефти» до 19,75%. В феврале 2022 г. BP объявила о намерении выйти из капитала.",
+  "pr_ru_1_link": "https://www.bp.com/press-and-publications/press-releases/bp-to-exit-rosneft-shareholding",
+  "pr_ru_2": "«Сахалин-2». Shell участвовала в нефтегазовом проекте с заводом СПГ и владела 27,5% минус одна акция в прежнем операторе. В 2022 г. Shell отказалась от доли в новом российском операторе.",
+  "pr_ru_2_link": "https://www.shell.com/content/dam/shell/assets/en/business-functions/about-us/documents/form-20-f-2022-final-publication-updated.pdf",
+  "pr_ru_3": "Салымская группа месторождений. Shell и «Газпром нефть» совместно разрабатывали нефтяные месторождения в Западной Сибири. В I квартале 2023 г. Shell завершила выход из проекта, где ей принадлежало 50%.",
+  "pr_ru_3_link": "https://www.shell.com/content/dam/shell/assets/en/business-functions/about-us/documents/form-20-f-2022-final-publication-updated.pdf",
+  "pr_ru_4": "Завод AstraZeneca в Ворсино. Британско-шведская компания открыла предприятие в Калужской области в 2015 г. Инвестиции в проект – 224 млн долл. США. Проектная мощность – около 40 млн упаковок лекарств в год.",
+  "pr_ru_4_link": "https://investkaluga.com/en/media/news/astrazeneka-otkryla-predpriyatie-v-kaluzhskoy-oblasti/",
+  "Сельское, лесное и рыбное хозяйство": 0.6580516154206439,
+  "Промышленность": 10.51368425478077,
+  "Добыча": 0.5301527888447524,
+  "Обрабатывающая промышленность": 7.520838574864169,
+  "Электроэнергетика, газо- и водоснабжение": 2.462692891071848,
+  "Строительство": 4.994918862744917,
+  "Налоги на продукты за вычетом субсидий": 9.754535415887965,
+  "Сфера услуг": 73.9293317926791,
+  "name_service_1": "Недвижимость",
+  "name_service_2": "Торговля и ремонт автотранспорта",
+  "name_service_3": "Здравоохранение и соцуслуги",
+  "name_service_4": "Профессиональные, научные и технические услуги",
+  "name_service_5": "Финансы и страхование",
+  "name_service_6": "Информация и связь",
+  "name_service_7": "Прочие услуги",
+  "value_service_1": 12.86568915264236,
+  "value_service_2": 8.35668072655993,
+  "value_service_3": 7.974527966618866,
+  "value_service_4": 7.674422271081136,
+  "value_service_5": 7.571420031702092,
+  "value_service_6": 6.00546411114257,
+  "value_service_7": 23.48112753293214,
+  "structure": 99.85052194151339,
+  "econ_total_share": 99.85052194151339,
+  "econ_partial": true,
+  "econ_industry_breakdown": true,
+  "econ_services_total": 73.9293317926791,
+  "econ_services_match": true,
+  "econ_str_source": "ONS, GDP(O) Table 1 · 2025\nРасхождение: 0,15 п. п.",
+  "econ_str_year": 2025,
+  "econ_source_name_raw": "ONS, GDP(O) Table 1 · 2025\nРасхождение: 0,15 п. п.",
+  "econ_source_url": "https://www.ons.gov.uk/economy/grossdomesticproductgdp/bulletins/gdpfirstquarterlyestimateuk/julytoseptember2026/pdf",
+  "econ_source_sheet": "gdp_str",
+  "econ_source_book": "C:\\Users\\artem\\Desktop\\atlantic\\data.xlsx",
+  "pop_0-15_2000": 11182.254,
+  "pop_0-15_2025": 11799.225,
+  "pop_0-15_2050": 11370.654999999999,
+  "pop_15-59_2000": 35581.242,
+  "pop_15-59_2025": 39807.797,
+  "pop_15-59_2050": 41071.987,
+  "pop_60+_2000": 12293.842,
+  "pop_60+_2025": 17944.307999999997,
+  "pop_60+_2050": 23062.037999999997,
+  "median_2000": 36.626,
+  "median_2025": 40.076,
+  "median_2050": 42.856,
+  "pop_2050": 75.50468,
+  "tfr_2050": 1.549,
+  "urb_2025": 83.323608078271,
+  "population_fert_rate": 1.551,
+  "population_fert_rate_year": 2024,
+  "top_1_production_name": "Wheat",
+  "top_2_production_name": "Sugar beet",
+  "top_3_production_name": "Barley",
+  "top_4_production_name": "Potatoes",
+  "top_1_production_value": 13.98,
+  "top_1_export_value": 1.1549591399999999,
+  "top_1_processed_value": 6.288,
+  "top_1_import_value": 1.7082908300000001,
+  "top_1_stock_value": -0.30466831,
+  "top_2_production_value": 7.745929,
+  "top_2_export_value": 0.0022476700000000002,
+  "top_2_processed_value": 6.322580650000001,
+  "top_2_import_value": 0.0046736,
+  "top_2_stock_value": 1.00557469,
+  "top_3_production_value": 6.963,
+  "top_3_export_value": 0.93764662,
+  "top_3_processed_value": 1.973,
+  "top_3_import_value": 0.13375709,
+  "top_3_stock_value": -0.0048895200000000005,
+  "top_4_production_value": 4.703724,
+  "top_4_export_value": 0.25842978,
+  "top_4_processed_value": 0,
+  "top_4_import_value": 0.09547624,
+  "top_4_stock_value": 0.57283951,
+  "others_production_value": 6.27852316,
+  "others_export_value": 0.87368301,
+  "others_processed_value": 4.789096450000001,
+  "others_import_value": 10.05100161,
+  "others_stock_value": 0.08015711,
+  "agro_year": 2023,
+  "agro_source_unit": "million-tonnes",
+  "agro_value_scale": 1,
+  "agro_display_unit": "million-tonnes",
+  "agro_source": "FAOSTAT SCL",
+  "agro_data_available": true,
+  "agro_source_sheet": "Sheet1",
+  "agro_source_book": "data.xlsx",
+  "top_1_food_name_ru": "Пшеница",
+  "top_2_food_name_ru": "Молоко и молочные продукты",
+  "top_3_food_name_ru": "Сахар",
+  "top_4_food_name_ru": "Рапсовое и горчичное масло",
+  "top_5_food_name_ru": "Свинина",
+  "top_6_food_name_ru": "Прочее",
+  "top_1_food_value": 837.18,
+  "top_2_food_value": 358.99,
+  "top_3_food_Value": 297.23,
+  "top_4_food_value": 254.99,
+  "top_5_food_value": 149.48,
+  "top_6_food_value": 1536.72,
+  "food_country_total": 3434.59,
+  "food_world_total": 3016,
+  "food_year": 2023,
+  "food_comment": null,
+  "food_comment_brief": null,
+  "food_benchmark_scope": "world",
+  "food_source_unit": "kcal/capita/day",
+  "food_source": "FAOSTAT",
+  "food_data_available": true,
+  "food_source_sheet": "Sheet1",
+  "food_source_book": "data.xlsx",
+  "rev_av": 37.857253164211,
+  "exp": 43.464350254911,
+  "exp_av": 43.733596695317395,
+  "def_av": -5.87634353110626,
+  "rev_$_bln": 1528.778217300606,
+  "exp_$_mln": 1739.6986684473843,
+  "def_$_mln": -210.92045114675028,
+  "resources_source": "World Mining Data",
+  "resources_source_url": "https://www.bmf.gv.at/en/topics/mining/mineral-resources-policy/wmd.html",
+  "resources_year": 2024,
+  "resources_edition": 2026,
+  "resources_rank_scope": "world",
+  "resources_source_sheet": "Sheet1",
+  "resources_source_book": "C:\\Users\\artem\\Desktop\\atlantic\\data.xlsx",
+  "resources_selected_count": 20,
+  "resources_source_schema": "sheet1-typed-resource-blocks",
+  "com_1": "Каолин",
+  "top_1_res_type": "Крупнотоннажное",
+  "top_com_1_share": 0.01022423443335258,
+  "top_com_1_rank": 14,
+  "com_2": "Гипс и ангидрит",
+  "top_2_res_type": "Крупнотоннажное",
+  "top_com_2_share": 0.01010399003581244,
+  "top_com_2_rank": 18,
+  "com_3": "Соль",
+  "top_3_res_type": "Крупнотоннажное",
+  "top_com_3_share": 0.008585723095248438,
+  "top_com_3_rank": 22,
+  "com_4": "Природный газ",
+  "top_4_res_type": "Крупнотоннажное",
+  "top_com_4_share": 0.007354707549584637,
+  "top_com_4_rank": 24,
+  "com_5": "Нефть",
+  "top_5_res_type": "Крупнотоннажное",
+  "top_com_5_share": 0.0066601364824066265,
+  "top_com_5_rank": 25,
+  "com_6": "Барит",
+  "top_6_res_type": "Крупнотоннажное",
+  "top_com_6_share": 0.002132861260041111,
+  "top_com_6_rank": 18,
+  "com_7": "Калийные соли",
+  "top_7_res_type": "Крупнотоннажное",
+  "top_com_7_share": 0.002117067454270011,
+  "top_com_7_rank": 15,
+  "com_8": "Сера",
+  "top_8_res_type": "Крупнотоннажное",
+  "top_com_8_share": 0.001373446736242692,
+  "top_com_8_rank": 40,
+  "com_9": "Тальк, стеатит и пирофиллит",
+  "top_9_res_type": "Крупнотоннажное",
+  "top_com_9_share": 0.0004034015897787719,
+  "top_com_9_rank": 30,
+  "com_10": "Алюминий",
+  "top_10_res_type": "Крупнотоннажное",
+  "top_com_10_share": 0.00039580859274158443,
+  "top_com_10_rank": 34,
+  "com_11": "Уголь (энерг.)",
+  "top_11_res_type": "Крупнотоннажное",
+  "top_com_11_share": 1.480187452059206e-05,
+  "top_com_11_rank": 46,
+  "com_12": "Коксующийся уголь",
+  "top_12_res_type": "Крупнотоннажное",
+  "top_com_12_share": 2.5706055639030373e-07,
+  "top_com_12_rank": 21,
+  "resources_data_available": true,
+  "health_source_sheet": "Sheet1",
+  "h_spend_sh_gdp": 11.133358,
+  "h_spend_year": 2024,
+  "fert_rate": 1.551,
+  "fert_rate_year": 2024,
+  "inf_mort": 4.1,
+  "inf_mort_year": 2012,
+  "basic_sanit": 99.1,
+  "basic_sanit_year": 2022,
+  "out_pocket_exp": 14.555409800000001,
+  "out_pocket_exp_year": 2024,
+  "beds_per_10000": 24.21,
+  "beds_per_10000_year": 2022,
+  "h_life_exp_value": 68.2,
+  "h_life_exp_year": 2023,
+  "inf_mort_5_value": 4.7,
+  "inf_mort_5_year": 2024,
+  "inf_mort_world": 27.7,
+  "inf_mort_world_year": 2024,
+  "h_spend_sh_gdp_rank": 5,
+  "h_spend_sh_gdp_rank_scope": 24,
+  "fert_rate_rank": 12,
+  "fert_rate_rank_scope": 24,
+  "basic_sanit_rank": 11,
+  "basic_sanit_rank_scope": 24,
+  "out_pocket_exp_rank": 16,
+  "out_pocket_exp_rank_scope": 24,
+  "fert": 1.551,
+  "fert_year": 2024,
+  "fert_rank": 12,
+  "education_source_sheet": "Sheet1",
+  "school_enrollment_primary": 102.171287536621,
+  "school_enrollment_primary_year": 2023,
+  "school_enrollment_secondary": 112.120048522949,
+  "school_enrollment_secondary_year": 2023,
+  "school_enrollment_tertiary": 80.4146499633789,
+  "school_enrollment_tertiary_year": 2023,
+  "gov_exp_on_edu_%_gdp": 5.90681982040405,
+  "gov_exp_on_edu_%_gdp_year": 2021,
+  "primary_world": 102.159400939941,
+  "primary_world_year": 2024,
+  "secondary_world": 77.2785720825195,
+  "secondary_world_year": 2024,
+  "tertiary_world": 43.6151390075684,
+  "tertiary_world_year": 2024,
+  "gov_world": 3.569274751380525,
+  "gov_world_year": 2023,
+  "education_benchmark_scope": "world",
+  "edu_source": "ЮНЕСКО",
+  "news_internal_1": "Годовая инфляция в Великобритании ускорилась с 3,5% в сентябре до 3,6% в октябре.",
+  "news_internal_2": "В июле–сентябре уровень безработицы снизился на 0,3 п. п. к предыдущему кварталу и составил 4,6%.",
+  "news_internal_3": "В III кв. реальный ВВП Великобритании вырос на 0,7% кв./кв. после роста на 0,5% во II кв.",
+  "news_internal_4": "Банк Англии повысил ключевую ставку на 0,25 п. п. до 4%. За повышение проголосовали восемь из девяти членов комитета.",
+  "news_internal_5": "В бюджете предусмотрели выплаты по 100 фунтов на оплату энергии в 2027 г. для поддержки до 20 млн домохозяйств в Англии.",
+  "date_internal_1": "2026-11-18T00:00:00",
+  "date_internal_2": "2026-11-17T00:00:00",
+  "date_internal_3": "2026-11-12T00:00:00",
+  "date_internal_4": "2026-11-05T00:00:00",
+  "date_internal_5": "2026-10-28T00:00:00",
+  "source_internal_1": "https://www.ons.gov.uk/economy/inflationandpriceindices/bulletins/consumerpriceinflation/october2026",
+  "source_internal_2": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/employmentandemployeetypes/bulletins/uklabourmarket/november2026",
+  "source_internal_3": "https://www.ons.gov.uk/economy/grossdomesticproductgdp/bulletins/gdpfirstquarterlyestimateuk/julytoseptember2026",
+  "source_internal_4": "https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2026/november-2026",
+  "source_internal_5": "https://www.gov.uk/government/news/budget-2026-breathing-space-for-today-hope-for-the-future",
+  "news_international_1": "Великобритания и ЕС согласовали меры по упрощению торговли продовольствием и сближению рынков выбросов. Лондон оценил возможный ежегодный эффект к 2040 г. в сумму до 17 млрд фунтов.",
+  "news_international_2": "Без учёта немонетарного золота и других драгметаллов дефицит торговли товарами и услугами Великобритании в III кв. вырос на 6,2 млрд фунтов до 10,4 млрд фунтов.",
+  "news_international_3": "Великобритания объявила о повышении лимита экспортного финансирования для Омана до 7 млрд фунтов.",
+  "news_international_4": "Британские компании получили контракты более чем на 330 млн фунтов для девяти инфраструктурных проектов в Гвинее и Бенине.",
+  "news_international_5": "Великобритания и Германия договорились создать промышленный технологический коридор и выделить совместно 20 млн евро на квантовые исследования.",
+  "date_international_1": "2026-11-20T00:00:00",
+  "date_international_2": "2026-11-12T00:00:00",
+  "date_international_3": "2026-10-21T00:00:00",
+  "date_international_4": "2026-10-20T00:00:00",
+  "date_international_5": "2026-10-08T00:00:00",
+  "source_international_1": "https://www.gov.uk/government/news/costs-cut-prime-minister-secures-deal-with-eu-to-cut-costs-keep-prices-down-and-create-opportunities-for-young-people-worth-up-to-17-billion-per-year",
+  "source_international_2": "https://www.ons.gov.uk/economy/nationalaccounts/balanceofpayments/bulletins/uktrade/september2026",
+  "source_international_3": "https://www.gov.uk/government/news/major-investment-to-drive-growth-and-jobs-across-britain-as-sultan-of-oman-visits-uk",
+  "source_international_4": "https://www.gov.uk/government/news/british-businesses-secure-330-million-of-african-infrastructure-contracts",
+  "source_international_5": "https://www.gov.uk/government/news/first-ever-uk-germany-tech-corridor-unlocks-investment-jobs-and-opportunity-for-british-business",
+  "news_source_sheet": "Sheet1",
+  "news_source_book": "data.xlsx",
+  "pol_leader": "Энди Бёрнем",
+  "pol_post": "Премьер-министр",
+  "pol_post_date": "2026-07-20T00:00:00",
+  "pol_post_elections": "Следующие выборы Палаты общин должны состояться не позднее 15 августа 2029 года. Возможен досрочный роспуск парламента.",
+  "pol_post_years": 0,
+  "pol_post_entry": "назначение монархом после выборов лидера правящей партии",
+  "pol_territory": 99.333,
+  "rel_name_1": "христиане",
+  "rel_name_2": "мусульмане",
+  "rel_name_3": "нерелигиозные",
+  "rel_name_4": null,
+  "rel_name_5": "индуисты",
+  "rel_name_6": "прочие",
+  "rel_value_1": 49.37041091918945,
+  "rel_value_2": 6.369117736816406,
+  "rel_value_3": 40.21815872192383,
+  "rel_value_4": null,
+  "rel_value_5": 1.6954442262649536,
+  "rel_value_6": 2.346868395805359,
+  "rel_source_sheet": "Sheet1",
+  "digital_metrics_source_sheet": "Sheet1",
+  "digital_metrics_profile": "named-Sheet1-digital-metrics",
+  "digital_metric_sources_template_sha256": "f7be88fa04113c8cab3b6be4a46f5da93ab7666f792a041133a28616a75560fb",
+  "ind_internet": 95.4720993,
+  "ind_internet_year": 2024,
+  "ind_internet_source_sheet": "Sheet1",
+  "ind_internet_source_book": "data.xlsx",
+  "ind_internet_source_cell": "Sheet1!UW21",
+  "ind_internet_year_source_cell": "Sheet1!UX21",
+  "ind_internet_source_header": "ind_internet",
+  "ind_internet_number_format": "0",
+  "ind_internet_source": "Всемирный банк",
+  "ind_internet_unit": "percent-population",
+  "data_centers": 621,
+  "data_centers_year": 2026,
+  "data_centers_source_sheet": "Sheet1",
+  "data_centers_source_book": "data.xlsx",
+  "data_centers_source_cell": "Sheet1!UY21",
+  "data_centers_year_source_cell": "Sheet1!VA21",
+  "data_centers_source_header": "datacenters",
+  "data_centers_number_format": "0",
+  "data_centers_source": "Data Center Map",
+  "data_centers_unit": "count",
+  "median_speed_fixed_internet_ookla": 200.84,
+  "median_speed_fixed_internet_ookla_year": 2026,
+  "median_speed_fixed_internet_ookla_source_sheet": "Sheet1",
+  "median_speed_fixed_internet_ookla_source_book": "data.xlsx",
+  "median_speed_fixed_internet_ookla_source_cell": "Sheet1!VB21",
+  "median_speed_fixed_internet_ookla_year_source_cell": "Sheet1!VC21",
+  "median_speed_fixed_internet_ookla_source_header": "fixed_speed_median_ookla",
+  "median_speed_fixed_internet_ookla_number_format": "0",
+  "median_speed_fixed_internet_ookla_source": "Ookla",
+  "median_speed_fixed_internet_ookla_unit": "Mbps",
+  "fixed_speed_average_ispreview": 110.99,
+  "fixed_speed_average_ispreview_year": 2024,
+  "fixed_speed_average_ispreview_source_sheet": "Sheet1",
+  "fixed_speed_average_ispreview_source_book": "data.xlsx",
+  "fixed_speed_average_ispreview_source_cell": "Sheet1!VD21",
+  "fixed_speed_average_ispreview_year_source_cell": "Sheet1!VE21",
+  "fixed_speed_average_ispreview_source_header": "fixed_speed_average_ispreview",
+  "fixed_speed_average_ispreview_number_format": "0",
+  "fixed_speed_average_ispreview_source": null,
+  "fixed_speed_average_ispreview_unit": "Mbps",
+  "made_rec_paym": 0.670206145002534,
+  "made_rec_paym_year": 2021,
+  "made_rec_paym_source_sheet": "Sheet1",
+  "made_rec_paym_source_book": "data.xlsx",
+  "made_rec_paym_source_cell": "Sheet1!VH21",
+  "made_rec_paym_year_source_cell": "Sheet1!VI21",
+  "made_rec_paym_source_header": "made_rec_paym",
+  "made_rec_paym_number_format": "0",
+  "made_rec_paym_source": "Global Findex",
+  "made_rec_paym_unit": "fraction-population-15plus",
+  "benchmark_made_rec_paym_value": 0.47,
+  "benchmark_made_rec_paym_year": 2021,
+  "benchmark_made_rec_paym_source_sheet": "Sheet1",
+  "benchmark_made_rec_paym_source_book": "data.xlsx",
+  "benchmark_made_rec_paym_source_cell": "Sheet1!VK21",
+  "benchmark_made_rec_paym_year_source_cell": "Sheet1!VL21",
+  "benchmark_made_rec_paym_source_header": "benchmark_made_rec_paym_value",
+  "benchmark_made_rec_paym_number_format": "0",
+  "benchmark_made_rec_paym_source": "Global Findex",
+  "benchmark_made_rec_paym_unit": "fraction-population-15plus",
+  "ind_internet_source_url": "https://data.worldbank.org/indicator/IT.NET.USER.ZS",
+  "datacenters_year": 2026,
+  "datacenters_source_sheet": "Sheet1",
+  "datacenters_rank": 2,
+  "datacenters_rank_scope": "world",
+  "datacenters_rank_source_cell": "Sheet1!UZ21",
+  "benchmark_made_rec_paym_name": "Страны с доходом\nвыше среднего",
+  "ind_internet_rank": 6,
+  "ind_internet_rank_scope": 24,
+  "datacenters_us_count": 5256,
+  "price_mob_internet": 0.62,
+  "price_mob_internet_year": 2023,
+  "price_mob_internet_source_sheet": "Sheet1",
+  "price_mob_internet_source_book": "data.xlsx",
+  "price_mob_internet_source_cell": "Sheet1!VF21",
+  "price_mob_internet_year_source_cell": "Sheet1!VG21",
+  "price_mob_internet_source_header": "price",
+  "price_mob_internet_number_format": "0.00",
+  "price_mob_internet_source": "Bestbroadbanddeals",
+  "price_mob_internet_unit": "USD-per-GB",
+  "price_mob_internet_rank": 13,
+  "price_mob_internet_rank_scope": 24,
+  "off_lang_1": "английский",
+  "off_lang_2": null,
+  "off_lang_3": null,
+  "off_lang_4": null,
+  "local_lang_1": "валлийский",
+  "local_lang_2": "шотландский гэльский",
+  "local_lang_3": "ирландский",
+  "local_lang_4": "скотс",
+  "local_lang_5": "корнский",
+  "local_lang_6": "ольстерский скотс",
+  "local_lang_7": null,
+  "lang_source_sheet": "Sheet1",
+  "out_pocket_exp_world": 30.26,
+  "out_pocket_exp_world_year": 2023,
+  "h_spend_sh_gdp_world": 10.060446599469854,
+  "h_spend_sh_gdp_world_year": 2023,
+  "basic_sanit_world": 82,
+  "basic_sanit_world_year": 2024,
+  "inv_pr_1": "Британское правительство, EDF и партнёры строят АЭС Sizewell C из двух реакторов EPR в Саффолке. Окончательное инвестиционное решение принято в июле 2025 года; целевая стоимость строительства — около 38 млрд фунтов стерлингов в ценах 2024 года.",
+  "inv_pr_1_link": "https://www.gov.uk/government/news/sizewell-c-gets-green-light-with-final-investment-decision",
+  "inv_pr_2": "EDF строит АЭС Hinkley Point C мощностью около 3,3 ГВт в Сомерсете. В отчётности 2026 года стоимость завершения оценена примерно в 35 млрд фунтов в ценах 2015 года, а пуск первого блока ожидается в 2030 году.",
+  "inv_pr_2_link": "https://www.edf.fr/sites/groupe/files/2026-04/2026-04-02-urd-edf-2025-en.pdf",
+  "inv_pr_3": "National Highways готовит Lower Thames Crossing — новую автомобильную трассу и тоннели под Темзой между Кентом и Эссексом. Проект получил разрешение на развитие в марте 2025 года; опубликованный ORR в 2026 году технический отчёт приводит оценку затрат 8,9 млрд фунтов с учётом портфельного риска, при сохраняющейся неопределённости стоимости.",
+  "inv_pr_3_link": "https://www.orr.gov.uk/sites/default/files/2026-03/02-cepa-analysis-to-inform-the-ris3-efficiency-review-enhancements.pdf",
+  "inv_pr_4": "SSE Renewables, Equinor и Vårgrønn реализуют морской ветропарк Dogger Bank мощностью 3,6 ГВт с заявленными совокупными инвестициями около 9 млрд фунтов. По отчётности SSE за полугодие к сентябрю 2026 года смонтировано около 150 турбин, из которых примерно 100 введены в работу.",
+  "inv_pr_4_link": "https://www.sse.com/media/eshp5ttd/sse-fy2023-24-presentation-slides.pdf",
+  "inv_pr_5": "Ørsted создаёт инфраструктуру подключения морского ветропарка Hornsea 3 к британской энергосистеме. В октябре 2026 года Ofgem запустил конкурс по передаче этих сетевых активов с оценочной стоимостью около 3,5 млрд фунтов; это стоимость инфраструктуры подключения, а не всего ветропарка."
+ },
+ "text": {
+  "p1-investors_source": [
+   [
+    "Источник: МВФ (IMF DIP), 2024 г."
+   ]
+  ],
+  "p1-investors_russia_note": [
+   [
+    "(по российской юрисдикции, не учитываются вложения через др. страны)"
+   ]
+  ],
+  "p1-gdp_ppp": [
+   [
+    "4489"
+   ]
+  ],
+  "p1-gdp_n": [
+   [
+    "4003"
+   ]
+  ],
+  "p1-pop": [
+   [
+    "69,5"
+   ]
+  ],
+  "p1-sur": [
+   [
+    "244"
+   ]
+  ],
+  "p1-gdp_pc_ppp": [
+   [
+    "64",
+    ",",
+    "6"
+   ]
+  ],
+  "p1-res": [
+   [
+    "1,4"
+   ]
+  ],
+  "p1-tr_b": [
+   [
+    "-1%"
+   ]
+  ],
+  "p1-gdp_ppp_rank": [
+   [
+    "8",
+    "/24"
+   ]
+  ],
+  "p1-gdp_n_rank": [
+   [
+    "5/24"
+   ]
+  ],
+  "p1-gdp_pc_ppp_rank": [
+   [
+    "8/24"
+   ]
+  ],
+  "p1-sov_r": [
+   [
+    "AA-"
+   ]
+  ],
+  "p1-sov_sour": [
+   [
+    "Fitch"
+   ]
+  ],
+  "p1-res_year": [
+   [
+    "2025 ",
+    "г."
+   ]
+  ],
+  "p1-tr_b_year": [
+   [
+    "202",
+    "5",
+    " ",
+    "г."
+   ]
+  ],
+  "p1-sources_explanation": [
+   [
+    "X/24 – ",
+    "рейтинг среди стран выборки"
+   ]
+  ],
+  "p2-languages_religions_title": [
+   [
+    "Языки и религии"
+   ]
+  ],
+  "p1-ethnic_groups_title": [
+   [
+    "Этнический состав"
+   ]
+  ],
+  "p1-el_access": [
+   [
+    "100%"
+   ]
+  ],
+  "p1-el_firms": [
+   [
+    "14%"
+   ]
+  ],
+  "p1-el_losses": [
+   [
+    "10%"
+   ]
+  ],
+  "p1-TextBox 3467": [
+   [
+    "2024 г."
+   ]
+  ],
+  "p1-TextBox 3588": [
+   [
+    "2024 г."
+   ]
+  ],
+  "p1-el_firms_year": [
+   [
+    "202",
+    "4",
+    " ",
+    "г."
+   ]
+  ],
+  "p1-el_losses_year": [
+   [
+    "2024 ",
+    "г."
+   ]
+  ],
+  "p1-el_access_year": [
+   [
+    "2024"
+   ]
+  ],
+  "p1-gdp_n_year": [
+   [
+    "2025"
+   ]
+  ],
+  "p1-gdp_note": [
+   [
+    "Среднегодовой темп роста в 2021–2025 гг. – 3,2%."
+   ]
+  ],
+  "p2-water_title": [
+   [
+    "Доступ к воде"
+   ]
+  ],
+  "p2-water_caption": [
+   [
+    "Население, использующее как минимум базовые услуги питьевого водоснабжения, %, 2024 г."
+   ]
+  ],
+  "p2-water_info": [
+   [
+    "Население, использующее как минимум базовые услуги питьевого водоснабжения, %, 2024 г."
+   ]
+  ],
+  "p2-water_source": [
+   [
+    "Источник: ",
+    {
+     "t": "Всемирный банк",
+     "href": "https://data.worldbank.org/indicator/SH.H2O.BASW.ZS"
+    }
+   ]
+  ],
+  "p1-pop_rank": [
+   [
+    "13/24"
+   ]
+  ],
+  "p1-sur_rank": [
+   [
+    "21/24"
+   ]
+  ],
+  "p1-el_rank": [
+   [
+    "1/24"
+   ]
+  ],
+  "p1-el_firms_rank": [
+   [
+    "10",
+    "/24"
+   ]
+  ],
+  "p1-el_losses_rank": [
+   [
+    "17/24"
+   ]
+  ],
+  "p1-import_total": [
+   [
+    "154901"
+   ],
+   [
+    "115745"
+   ],
+   [
+    "76222"
+   ],
+   [
+    "75440"
+   ],
+   [
+    "61760"
+   ],
+   [
+    "31991"
+   ],
+   [
+    "31578"
+   ],
+   [
+    "25761"
+   ],
+   [
+    "25296"
+   ],
+   [
+    "350170"
+   ]
+  ],
+  "p1-import_info": [
+   [
+    "Импорт, 2025 г."
+   ]
+  ],
+  "p1-import_source": [
+   [
+    "Объёмы товарных групп – млн долл. США; доли партнеров – %."
+   ]
+  ],
+  "p1-import_unit": [
+   [
+    "млн долл. США"
+   ]
+  ],
+  "p1-export_total": [
+   [
+    "79793"
+   ],
+   [
+    "53832"
+   ],
+   [
+    "53200"
+   ],
+   [
+    "37446"
+   ],
+   [
+    "32768"
+   ],
+   [
+    "30465"
+   ],
+   [
+    "27617"
+   ],
+   [
+    "25489"
+   ],
+   [
+    "22258"
+   ],
+   [
+    "191998"
+   ]
+  ],
+  "p1-export_title": [
+   [
+    "Экспорт, 2025 г."
+   ]
+  ],
+  "p1-export_unit": [
+   [
+    "млн долл. США"
+   ]
+  ],
+  "p1-import_subtitle": [
+   [
+    {
+     "t": "Главная группа импорта – золото",
+     "sz": 13.33
+    }
+   ]
+  ],
+  "p1-TextBox 3613": [
+   [
+    {
+     "t": "Главная группа экспорта – золото",
+     "sz": 13.33
+    }
+   ]
+  ],
+  "p1-export_subtitle": [
+   [
+    {
+     "t": "Главная группа экспорта – золото",
+     "sz": 13.33
+    }
+   ]
+  ],
+  "p1-trade_unit": [
+   [
+    "Объём товарной группы, млн долл. США"
+   ]
+  ],
+  "p1-TextBox 3671": [
+   [
+    "Из групп исключены товары, показанные отдельно."
+   ]
+  ],
+  "p2-tourism_source": [
+   [
+    "Источник: ",
+    {
+     "t": "WTTC",
+     "href": "https://researchhub.wttc.org/product/united-kingdom-economic-impact-report"
+    }
+   ]
+  ],
+  "p2-inbound_arrivals_title": [
+   [
+    "Откуда приезжают туристы"
+   ]
+  ],
+  "p2-tourism_info": [
+   [
+    "Въездные прибытия, доля в %"
+   ]
+  ],
+  "p2-tourism_note": [
+   [
+    "Источник: WTTC. Сумма долей может отличаться от 100% из-за округления."
+   ]
+  ],
+  "p2-tour_dir_gdp": [
+   [
+    "2,9%"
+   ]
+  ],
+  "p2-TextBox 3994": [
+   [
+    "2025 г."
+   ]
+  ],
+  "p2-tour_dir_empl": [
+   [
+    "4,3%"
+   ]
+  ],
+  "p2-TextBox 3997": [
+   [
+    "2025 г."
+   ]
+  ],
+  "p2-TextBox 3996": [
+   [
+    "Прямой вклад туризма в занятость, % общей занятости"
+   ]
+  ],
+  "p2-outbound_arrivals_info": [
+   [
+    "Выездные поездки, доля в %"
+   ]
+  ],
+  "p2-outbound_arrivals_text": [
+   [
+    "Испания – 20%"
+   ],
+   [
+    "Франция – 15%"
+   ],
+   [
+    "Италия – 6%"
+   ],
+   [
+    "Греция – 5%"
+   ],
+   [
+    "Ирландия – 5%"
+   ],
+   [
+    "Прочие – 49%"
+   ],
+   [
+    "Источник: WTTC."
+   ]
+  ],
+  "p2-outbound_arrivals_note": [
+   [
+    "Источник: WTTC."
+   ]
+  ],
+  "p1-fdi_stock": [
+   [
+    "67% ВВП"
+   ]
+  ],
+  "p1-fdi_stock_year": [
+   [
+    "Накопленные ПИИ, 2025 г."
+   ]
+  ],
+  "p1-fdi_year": [
+   [
+    "Накопленные ПИИ, 2025 г."
+   ]
+  ],
+  "p1-generation_title": [
+   [
+    {
+     "t": "Основные источники энергии – газ и ветроэнергетика",
+     "sz": 10.67
+    }
+   ]
+  ],
+  "p2-generation_source": [
+   [
+    "Источник: Ember, 2025 г."
+   ]
+  ],
+  "p1-TextBox 3451": [
+   [
+    "Источник генерации: Ember, 2025 г."
+   ]
+  ],
+  "p1-title": [
+   [
+    {
+     "t": "ВЕЛИКОБРИТАНИЯ: ",
+     "sz": 27.0
+    },
+    {
+     "t": "РАЗВИТАЯ СЕРВИСНАЯ ЭКОНОМИКА С ГЛОБАЛЬНОЙ ФИНАНСОВОЙ РОЛЬЮ",
+     "sz": 27.0
+    }
+   ]
+  ],
+  "p1-description": [
+   [
+    {
+     "t": "Экономика Великобритании опирается на финансовые и профессиональные услуги, информационные технологии, образование и креативные индустрии, сохраняя значимые промышленные и научные компетенции. Международная роль Лондона и экспорт услуг поддерживают участие страны в мировой экономике. Долгосрочный рост сдерживают слабая динамика производительности, региональные различия, инфраструктурные ограничения и высокие энергетические издержки. Значительный госдолг и растущие расходы ограничивают бюджетные возможности. Повышение экономического потенциала требует устойчивых инвестиций, развития квалификаций, укрепления энергетической инфраструктуры и более широкого распространения инноваций. ОЭСР, 15.07.2026, МВФ, 16.07.2026",
+     "sz": 11.0
+    }
+   ]
+  ],
+  "p2-imp_ru_title": [
+   [
+    "Экспорт России, млн долл. США, 2025 г."
+   ]
+  ],
+  "p2-exp_ru_title": [
+   [
+    "Импорт России, млн долл. США, 2025 г."
+   ]
+  ],
+  "p2-tr_ru_source": [
+   [
+    "По данным Великобритании"
+   ]
+  ],
+  "p1-eth_name_1": [
+   [
+    "Белые"
+   ]
+  ],
+  "p1-eth_value_1": [
+   [
+    "83%"
+   ]
+  ],
+  "p1-eth_name_2": [
+   [
+    "Азиаты"
+   ]
+  ],
+  "p1-eth_value_2": [
+   [
+    "8,6%"
+   ]
+  ],
+  "p1-eth_name_3": [
+   [
+    "Чернокожие"
+   ]
+  ],
+  "p1-eth_value_3": [
+   [
+    "3,7%"
+   ]
+  ],
+  "p1-eth_name_4": [
+   [
+    "Смешанное происхождение"
+   ]
+  ],
+  "p1-eth_value_4": [
+   [
+    "2,7%"
+   ]
+  ],
+  "p1-eth_name_5": [
+   [
+    ""
+   ]
+  ],
+  "p1-eth_value_5": [
+   [
+    ""
+   ]
+  ],
+  "p1-eth_name_6": [
+   [
+    "Прочие"
+   ]
+  ],
+  "p1-eth_value_6": [
+   [
+    "2%"
+   ]
+  ],
+  "p1-ethnic_groups_text": [
+   [
+    "Белые – 83%"
+   ],
+   [
+    "Азиаты – 8,6%"
+   ],
+   [
+    "Чернокожие – 3,7%"
+   ],
+   [
+    "Смешанное происхождение – 2,7%"
+   ],
+   [
+    "Прочие – 2%"
+   ]
+  ],
+  "p1-ethnic_groups_source": [
+   [
+    ""
+   ]
+  ],
+  "p1-investors_title": [
+   [
+    "Ключевые инвесторы"
+   ]
+  ],
+  "p1-investors_info": [
+   [
+    "Основные инвесторы в 2024 г., доля в %"
+   ]
+  ],
+  "p1-investors_caption": [
+   [
+    "Доли партнеров, %"
+   ]
+  ],
+  "p1-inv_others": [
+   [
+    "Другие страны"
+   ]
+  ],
+  "p1-sh_others": [
+   [
+    "34,137%"
+   ]
+  ],
+  "p1-inv_1": [
+   [
+    "США"
+   ]
+  ],
+  "p1-sh_inv_1": [
+   [
+    "34,067%"
+   ]
+  ],
+  "p1-inv_2": [
+   [
+    "Джерси"
+   ]
+  ],
+  "p1-sh_inv_2": [
+   [
+    "9,441%"
+   ]
+  ],
+  "p1-inv_3": [
+   [
+    "Люксембург"
+   ]
+  ],
+  "p1-sh_inv_3": [
+   [
+    "8,576%"
+   ]
+  ],
+  "p1-inv_4": [
+   [
+    "Нидерланды"
+   ]
+  ],
+  "p1-sh_inv_4": [
+   [
+    "8,48%"
+   ]
+  ],
+  "p1-inv_5": [
+   [
+    "Франция"
+   ]
+  ],
+  "p1-sh_inv_5": [
+   [
+    "5,299%"
+   ]
+  ],
+  "p1-investors_total": [
+   [
+    "2504,5"
+   ],
+   [
+    "млрд долл. США"
+   ]
+  ],
+  "p2-pr_ru_list": [
+   [
+    "ТНК-BP. В 2003 г. BP и российский консорциум AAR ",
+    {
+     "t": "создали",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://www.bp.com/press-and-publications/press-releases/bp-to-exit-rosneft-shareholding"
+    },
+    " нефтяное СП с равными долями. В 2013 г. BP продала свою долю «Роснефти» и довела пакет акций «Роснефти» до 19,75%. В феврале 2022 г. BP объявила о намерении выйти из капитала."
+   ],
+   [
+    "«Сахалин-2». Shell ",
+    {
+     "t": "участвовала",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://www.shell.com/content/dam/shell/assets/en/business-functions/about-us/documents/form-20-f-2022-final-publication-updated.pdf"
+    },
+    " в нефтегазовом проекте с заводом СПГ и владела 27,5% минус одна акция в прежнем операторе. В 2022 г. Shell отказалась от доли в новом российском операторе."
+   ],
+   [
+    "Салымская группа месторождений. Shell и «Газпром нефть» совместно ",
+    {
+     "t": "разрабатывали",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://www.shell.com/content/dam/shell/assets/en/business-functions/about-us/documents/form-20-f-2022-final-publication-updated.pdf"
+    },
+    " нефтяные месторождения в Западной Сибири. В I квартале 2023 г. Shell завершила выход из проекта, где ей принадлежало 50%."
+   ],
+   [
+    "Завод AstraZeneca в Ворсино. Британско-шведская компания ",
+    {
+     "t": "открыла",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://investkaluga.com/en/media/news/astrazeneka-otkryla-predpriyatie-v-kaluzhskoy-oblasti/"
+    },
+    " предприятие в Калужской области в 2015 г. Инвестиции в проект – 224 млн долл. США. Проектная мощность – около 40 млн упаковок лекарств в год."
+   ]
+  ],
+  "p2-ru_projects": [
+   [
+    "ТНК-BP. В 2003 г. BP и российский консорциум AAR ",
+    {
+     "t": "создали",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://www.bp.com/press-and-publications/press-releases/bp-to-exit-rosneft-shareholding"
+    },
+    " нефтяное СП с равными долями. В 2013 г. BP продала свою долю «Роснефти» и довела пакет акций «Роснефти» до 19,75%. В феврале 2022 г. BP объявила о намерении выйти из капитала."
+   ],
+   [
+    "«Сахалин-2». Shell ",
+    {
+     "t": "участвовала",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://www.shell.com/content/dam/shell/assets/en/business-functions/about-us/documents/form-20-f-2022-final-publication-updated.pdf"
+    },
+    " в нефтегазовом проекте с заводом СПГ и владела 27,5% минус одна акция в прежнем операторе. В 2022 г. Shell отказалась от доли в новом российском операторе."
+   ],
+   [
+    "Салымская группа месторождений. Shell и «Газпром нефть» совместно ",
+    {
+     "t": "разрабатывали",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://www.shell.com/content/dam/shell/assets/en/business-functions/about-us/documents/form-20-f-2022-final-publication-updated.pdf"
+    },
+    " нефтяные месторождения в Западной Сибири. В I квартале 2023 г. Shell завершила выход из проекта, где ей принадлежало 50%."
+   ],
+   [
+    "Завод AstraZeneca в Ворсино. Британско-шведская компания ",
+    {
+     "t": "открыла",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://investkaluga.com/en/media/news/astrazeneka-otkryla-predpriyatie-v-kaluzhskoy-oblasti/"
+    },
+    " предприятие в Калужской области в 2015 г. Инвестиции в проект – 224 млн долл. США. Проектная мощность – около 40 млн упаковок лекарств в год."
+   ]
+  ],
+  "p1-gdp_str_year": [
+   [
+    "Структура экономики, % ВВП"
+   ]
+  ],
+  "p1-TextBox 11": [
+   [
+    "Структура экономики, % ВВП"
+   ]
+  ],
+  "p1-gdp_str_source": [
+   [
+    "Источник: ONS, GDP(O) Table 1 · 2025. Указанные доли – 99,851% ВВП."
+   ]
+  ],
+  "p1-Прямоугольник 39": [
+   [
+    "Источник: ONS, GDP(O) Table 1 · 2025. Указанные доли – 99,851% ВВП."
+   ]
+  ],
+  "p1-econ_str_source": [
+   [
+    "Источник: ONS, GDP(O) Table 1 · 2025. Указанные доли – 99,851% ВВП."
+   ]
+  ],
+  "p2-TextBox 48": [
+   [
+    "млн чел."
+   ]
+  ],
+  "p2-pop_subtitle": [
+   [
+    "Население будет расти"
+   ]
+  ],
+  "p2-pop_source": [
+   [
+    "Слева – млн человек, справа – лет. 2050 г. – прогноз."
+   ]
+  ],
+  "p1-top_1_production_name": [
+   [
+    "Пшеница"
+   ]
+  ],
+  "p1-top_2_production_name": [
+   [
+    "Сахарная свёкла"
+   ]
+  ],
+  "p1-top_3_production_name": [
+   [
+    "Ячмень"
+   ]
+  ],
+  "p1-top_4_production_name": [
+   [
+    "Картофель"
+   ]
+  ],
+  "p1-agro_others": [
+   [
+    "Остальные"
+   ]
+  ],
+  "p1-agro_info": [
+   [
+    "Топ-4 культуры, 2023 г., млн тонн"
+   ]
+  ],
+  "p1-agro_source": [
+   [
+    "Источник: ФАО, FAOSTAT SCL."
+   ]
+  ],
+  "p2-food_title": [
+   [
+    "Основа потребления – пшеница"
+   ]
+  ],
+  "p2-food_info": [
+   [
+    "Калорийность рациона, ккал на человека в сутки, 2023 г."
+   ]
+  ],
+  "p2-food_world_total": [
+   [
+    "3 016"
+   ]
+  ],
+  "p2-food_africa_total": [
+   [
+    "3 016"
+   ]
+  ],
+  "p2-food_country_total": [
+   [
+    "3 435"
+   ]
+  ],
+  "p2-food_source": [
+   [
+    "Источник: ФАО, FAOSTAT."
+   ]
+  ],
+  "p2-food_comment": [
+   [
+    ""
+   ]
+  ],
+  "p2-food_comment_brief": [
+   [
+    ""
+   ]
+  ],
+  "p2-food_comment_full": [
+   [
+    ""
+   ]
+  ],
+  "p2-food_comment_source": [
+   [
+    ""
+   ]
+  ],
+  "p1-top_com_1_rank": [
+   [
+    "14-е"
+   ]
+  ],
+  "p1-top_com_2_rank": [
+   [
+    "18-е"
+   ]
+  ],
+  "p1-top_com_3_rank": [
+   [
+    "22-е"
+   ]
+  ],
+  "p1-top_com_4_rank": [
+   [
+    "24-е"
+   ]
+  ],
+  "p1-top_com_5_rank": [
+   [
+    "25-е"
+   ]
+  ],
+  "p1-top_com_6_rank": [
+   [
+    "18-е"
+   ]
+  ],
+  "p1-top_com_7_rank": [
+   [
+    "15-е"
+   ]
+  ],
+  "p1-top_com_8_rank": [
+   [
+    "40-е"
+   ]
+  ],
+  "p1-top_com_9_rank": [
+   [
+    "30-е"
+   ]
+  ],
+  "p1-top_com_10_rank": [
+   [
+    "34-е"
+   ]
+  ],
+  "p1-top_com_11_rank": [
+   [
+    "46-е"
+   ]
+  ],
+  "p1-top_com_12_rank": [
+   [
+    "21-е"
+   ]
+  ],
+  "p1-top_com_info": [
+   [
+    "Доля мировой добычи, %, 2024 г."
+   ]
+  ],
+  "p1-top_com_text": [
+   [
+    "Место в мире"
+   ]
+  ],
+  "p1-top_com_source": [
+   [
+    "Источник: World Mining Data 2026. Добыча за 2024 г."
+   ]
+  ],
+  "p1-fert": [
+   [
+    "1,6"
+   ]
+  ],
+  "p1-fert_rank": [
+   [
+    "12/24"
+   ]
+  ],
+  "p2-h_spend_sh_gdp": [
+   [
+    "11,1%"
+   ]
+  ],
+  "p2-h_spend_year": [
+   [
+    "2024 г."
+   ]
+  ],
+  "p2-h_spend_sh_gdp_rank": [
+   [
+    "5/24"
+   ]
+  ],
+  "p2-fert_rate": [
+   [
+    "1,6"
+   ]
+  ],
+  "p2-fert_rate_year": [
+   [
+    "2024 г."
+   ]
+  ],
+  "p2-fert_rate_rank": [
+   [
+    "12/24"
+   ]
+  ],
+  "p2-inf_mort": [
+   [
+    "4,1"
+   ]
+  ],
+  "p2-inf_mort_year": [
+   [
+    "2012 г."
+   ]
+  ],
+  "p2-basic_sanit": [
+   [
+    "99%"
+   ]
+  ],
+  "p2-basic_sanit_year": [
+   [
+    "2022 г."
+   ]
+  ],
+  "p2-basic_sanit_rank": [
+   [
+    "11/24"
+   ]
+  ],
+  "p2-out_pocket_exp": [
+   [
+    "15%"
+   ]
+  ],
+  "p2-out_pocket_exp_year": [
+   [
+    "2024 г."
+   ]
+  ],
+  "p2-out_pocket_exp_rank": [
+   [
+    "16/24"
+   ]
+  ],
+  "p2-beds_per_10000": [
+   [
+    "24,2"
+   ]
+  ],
+  "p2-beds_per_10000_year": [
+   [
+    "2022 г."
+   ]
+  ],
+  "p2-h_life_exp_value": [
+   [
+    "68,2"
+   ]
+  ],
+  "p2-h_life_exp_year": [
+   [
+    "2023 г."
+   ]
+  ],
+  "p2-h_life_exp_caption": [
+   [
+    "Ожидаемая продолжительность активной жизни, лет, 2023 г."
+   ]
+  ],
+  "p2-inf_mort_5_value": [
+   [
+    "4,7"
+   ]
+  ],
+  "p2-inf_mort_5_year": [
+   [
+    "2024 г."
+   ]
+  ],
+  "p2-inf_mort_5_caption": [
+   [
+    "Смертность до 5 лет (на 1 000 живорождений), 2024 г."
+   ]
+  ],
+  "p2-edu_subtitle": [
+   [
+    "Валовой коэффициент охвата*"
+   ]
+  ],
+  "p2-school_enrollment_primary": [
+   [
+    "102,2%"
+   ]
+  ],
+  "p2-school_enrollment_primary_year": [
+   [
+    "2023 г."
+   ]
+  ],
+  "p2-primary_sub_saharan_africa": [
+   [
+    "102,2%"
+   ]
+  ],
+  "p2-TextBox 3843": [
+   [
+    "Мир, 2024 г."
+   ]
+  ],
+  "p2-school_enrollment_secondary": [
+   [
+    "112,1%"
+   ]
+  ],
+  "p2-school_enrollment_secondary_year": [
+   [
+    "2023 г."
+   ]
+  ],
+  "p2-secondary_sub_saharan_africa": [
+   [
+    "77,3%"
+   ]
+  ],
+  "p2-TextBox 3839": [
+   [
+    "Мир, 2024 г."
+   ]
+  ],
+  "p2-school_enrollment_tertiary": [
+   [
+    "80,4%"
+   ]
+  ],
+  "p2-school_enrollment_tertiary_year": [
+   [
+    "2023 г."
+   ]
+  ],
+  "p2-tertiary_sub_saharan_africa": [
+   [
+    "43,6%"
+   ]
+  ],
+  "p2-tertiary_sub_saharan_africa_caption": [
+   [
+    "Мир, 2024 г."
+   ]
+  ],
+  "p2-gov_exp_on_edu_%_gdp": [
+   [
+    "5,9% ВВП"
+   ]
+  ],
+  "p2-gov_exp_on_edu_%_gdp_year": [
+   [
+    "2021 г."
+   ]
+  ],
+  "p2-gov_sub_saharan_africa": [
+   [
+    "3,6%"
+   ]
+  ],
+  "p2-gov_sub_saharan_africa_caption": [
+   [
+    "Мир, 2023 г."
+   ]
+  ],
+  "p2-edu_source": [
+   [
+    "Источник: ЮНЕСКО"
+   ]
+  ],
+  "p2-edu_explanation": [
+   [
+    "Валовой охват учитывает учащихся всех возрастов и может превышать 100%. Источник: ЮНЕСКО."
+   ]
+  ],
+  "p1-news_internal_1": [
+   [
+    "Годовая инфляция в Великобритании ",
+    {
+     "t": "ускорилась",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://www.ons.gov.uk/economy/inflationandpriceindices/bulletins/consumerpriceinflation/october2026"
+    },
+    " с 3,5% в сентябре до 3,6% в октябре."
+   ]
+  ],
+  "p1-date_internal_1": [
+   [
+    "18.11.2026"
+   ]
+  ],
+  "p1-news_internal_2": [
+   [
+    "В июле–сентябре уровень безработицы ",
+    {
+     "t": "снизился",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/employmentandemployeetypes/bulletins/uklabourmarket/november2026"
+    },
+    " на 0,3 п. п. к предыдущему кварталу и составил 4,6%."
+   ]
+  ],
+  "p1-date_internal_2": [
+   [
+    "17.11.2026"
+   ]
+  ],
+  "p1-news_internal_3": [
+   [
+    "В III кв. реальный ВВП Великобритании ",
+    {
+     "t": "вырос",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://www.ons.gov.uk/economy/grossdomesticproductgdp/bulletins/gdpfirstquarterlyestimateuk/julytoseptember2026"
+    },
+    " на 0,7% кв./кв. после роста на 0,5% во II кв."
+   ]
+  ],
+  "p1-date_internal_3": [
+   [
+    "12.11.2026"
+   ]
+  ],
+  "p1-news_internal_4": [
+   [
+    "Банк Англии ",
+    {
+     "t": "повысил",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2026/november-2026"
+    },
+    " ключевую ставку на 0,25 п. п. до 4%. За повышение проголосовали восемь из девяти членов комитета."
+   ]
+  ],
+  "p1-date_internal_4": [
+   [
+    "05.11.2026"
+   ]
+  ],
+  "p1-news_internal_5": [
+   [
+    "В бюджете ",
+    {
+     "t": "предусмотрели",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://www.gov.uk/government/news/budget-2026-breathing-space-for-today-hope-for-the-future"
+    },
+    " выплаты по 100 фунтов на оплату энергии в 2027 г. для поддержки до 20 млн домохозяйств в Англии."
+   ]
+  ],
+  "p1-date_internal_5": [
+   [
+    "28.10.2026"
+   ]
+  ],
+  "p2-domestic_agenda_source": [
+   [
+    ""
+   ]
+  ],
+  "p1-news_international_1": [
+   [
+    "Великобритания и ЕС ",
+    {
+     "t": "согласовали",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://www.gov.uk/government/news/costs-cut-prime-minister-secures-deal-with-eu-to-cut-costs-keep-prices-down-and-create-opportunities-for-young-people-worth-up-to-17-billion-per-year"
+    },
+    " меры по упрощению торговли продовольствием и сближению рынков выбросов. Лондон оценил возможный ежегодный эффект к 2040 г. в сумму до 17 млрд фунтов."
+   ]
+  ],
+  "p1-date_international_1": [
+   [
+    "20.11.2026"
+   ]
+  ],
+  "p1-news_international_2": [
+   [
+    "Без учёта немонетарного золота и других драгметаллов дефицит торговли товарами и услугами Великобритании в III кв. ",
+    {
+     "t": "вырос",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://www.ons.gov.uk/economy/nationalaccounts/balanceofpayments/bulletins/uktrade/september2026"
+    },
+    " на 6,2 млрд фунтов до 10,4 млрд фунтов."
+   ]
+  ],
+  "p1-date_international_2": [
+   [
+    "12.11.2026"
+   ]
+  ],
+  "p1-news_international_3": [
+   [
+    "Великобритания ",
+    {
+     "t": "объявила",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://www.gov.uk/government/news/major-investment-to-drive-growth-and-jobs-across-britain-as-sultan-of-oman-visits-uk"
+    },
+    " о повышении лимита экспортного финансирования для Омана до 7 млрд фунтов."
+   ]
+  ],
+  "p1-date_international_3": [
+   [
+    "21.10.2026"
+   ]
+  ],
+  "p1-news_international_4": [
+   [
+    "Британские компании ",
+    {
+     "t": "получили",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://www.gov.uk/government/news/british-businesses-secure-330-million-of-african-infrastructure-contracts"
+    },
+    " контракты более чем на 330 млн фунтов для девяти инфраструктурных проектов в Гвинее и Бенине."
+   ]
+  ],
+  "p1-date_international_4": [
+   [
+    "20.10.2026"
+   ]
+  ],
+  "p1-news_international_5": [
+   [
+    "Великобритания и Германия ",
+    {
+     "t": "договорились",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://www.gov.uk/government/news/first-ever-uk-germany-tech-corridor-unlocks-investment-jobs-and-opportunity-for-british-business"
+    },
+    " создать промышленный технологический коридор и выделить совместно 20 млн евро на квантовые исследования."
+   ]
+  ],
+  "p1-date_international_5": [
+   [
+    "08.10.2026"
+   ]
+  ],
+  "p3-international_agenda_source": [
+   [
+    ""
+   ]
+  ],
+  "p1-pol_text": [
+   [
+    "Фактический лидер"
+   ],
+   [
+    "Премьер-министр Энди Бёрнем"
+   ],
+   [
+    "На посту с 20.07.2026 г. (менее года)"
+   ],
+   [
+    "Пришел к власти через назначение монархом после выборов лидера правящей партии"
+   ],
+   [],
+   [
+    "Следующие выборы"
+   ],
+   [
+    "Следующие выборы Палаты общин должны состояться не позднее 15 августа 2029 года. Возможен досрочный роспуск парламента."
+   ],
+   [],
+   [],
+   []
+  ],
+  "p1-pol_text_brief": [
+   [
+    "Премьер-министр Энди Бёрнем. На посту с 20.07.2026 г."
+   ],
+   [
+    "Пришел к власти через назначение монархом после выборов лидера правящей партии. Следующие выборы Палаты общин должны состояться не позднее 15 августа 2029 года. Возможен досрочный роспуск парламента."
+   ]
+  ],
+  "p1-pol_source": [
+   [
+    "Источники: WhoGov, Allianz Trade, V-Dem"
+   ]
+  ],
+  "p1-pol_territory": [
+   [
+    "99%"
+   ],
+   [
+    "территорий под эффективным контролем государства*"
+   ]
+  ],
+  "p1-pol_note": [
+   [
+    "*Территория, где государство ",
+    "сохраняет",
+    " верховную власть и способно подавить конкурирующие центры контроля"
+   ]
+  ],
+  "p2-languages_religions_text": [
+   [
+    "Официальные языки: английский"
+   ],
+   [
+    "Местные языки: валлийский, шотландский гэльский, ирландский, скотс, корнский, ольстерский скотс"
+   ],
+   [
+    "Религии: христиане 49,4%, нерелигиозные 40,2%, мусульмане 6,4%, прочие 2,3%, индуисты 1,7%"
+   ]
+  ],
+  "p2-ind_internet": [
+   [
+    "95%"
+   ]
+  ],
+  "p2-ind_internet_year": [
+   [
+    "2024 г."
+   ]
+  ],
+  "p2-ind_internet_rank": [
+   [
+    "6/24"
+   ]
+  ],
+  "p2-ind_internet_caption": [
+   [
+    "Интернет, 2024 г."
+   ]
+  ],
+  "p2-ind_internet_source": [
+   [
+    "Источник: ",
+    {
+     "t": "Всемирный банк",
+     "href": "https://data.worldbank.org/indicator/IT.NET.USER.ZS"
+    }
+   ]
+  ],
+  "p2-datacenters": [
+   [
+    "621"
+   ]
+  ],
+  "p2-datacenters_caption": [
+   [
+    "ЦОДы в каталоге"
+   ]
+  ],
+  "p2-datacenters_rank": [
+   [
+    "2-е"
+   ]
+  ],
+  "p2-median_speed_fixed_internet_ookla": [
+   [
+    "201"
+   ]
+  ],
+  "p2-median_speed_fixed_internet_ookla_caption": [
+   [
+    "Медианная скорость загрузки по ШПД, Мбит/с"
+   ]
+  ],
+  "p2-median_speed_fixed_internet_ookla_source": [
+   [
+    "Источник: Ookla"
+   ]
+  ],
+  "p2-made_rec_paym": [
+   [
+    "67%"
+   ]
+  ],
+  "p2-made_rec_paym_year": [
+   [
+    "2021 г."
+   ]
+  ],
+  "p2-made_rec_paym_caption": [
+   [
+    "Доля населения, исп. цифровые платежи, %, 15+, 2021 г."
+   ]
+  ],
+  "p2-made_rec_paym_source": [
+   [
+    "Источник: Global Findex"
+   ]
+  ],
+  "p2-benchmark_made_rec_paym_value": [
+   [
+    "47%"
+   ]
+  ],
+  "p2-benchmark_made_rec_paym_name": [
+   [
+    "Страны с доходом"
+   ],
+   [
+    "выше среднего"
+   ]
+  ],
+  "p2-benchmark_made_rec_paym_year": [
+   [
+    "2021 г."
+   ]
+  ],
+  "p2-benchmark_made_rec_paym_caption": [
+   [
+    "Страны с доходом выше среднего, 2021 г."
+   ]
+  ],
+  "p2-digit_source": [
+   [
+    "Источник: пользователи Интернета – ",
+    {
+     "t": "World Bank",
+     "href": "https://data.worldbank.org/indicator/IT.NET.USER.ZS"
+    },
+    ", цифровые платежи – Global Findex, ЦОДы – Data Center Map,"
+   ],
+   [
+    "Цены – Bestbroadbanddeals, медианная скорость – Ookla"
+   ]
+  ],
+  "p2-price_mob_internet": [
+   [
+    "0,6"
+   ]
+  ],
+  "p2-price_mob_internet_caption": [
+   [
+    "мобильные данные, 1 ГБ"
+   ]
+  ],
+  "p2-price_mob_internet_year": [
+   [
+    "2023 г."
+   ]
+  ],
+  "p2-price_mob_internet_rank": [
+   [
+    "13/24"
+   ]
+  ],
+  "p2-price_mob_internet_source": [
+   [
+    "Источник: Bestbroadbanddeals"
+   ]
+  ],
+  "p1-off_lang_1": [
+   [
+    "английский"
+   ]
+  ],
+  "p1-off_lang_2": [
+   [
+    ""
+   ]
+  ],
+  "p1-off_lang_3": [
+   [
+    ""
+   ]
+  ],
+  "p1-off_lang_4": [
+   [
+    ""
+   ]
+  ],
+  "p1-local_lang_1": [
+   [
+    "валлийский"
+   ]
+  ],
+  "p1-local_lang_2": [
+   [
+    "шотландский гэльский"
+   ]
+  ],
+  "p1-local_lang_3": [
+   [
+    "ирландский"
+   ]
+  ],
+  "p1-local_lang_4": [
+   [
+    "скотс"
+   ]
+  ],
+  "p1-local_lang_5": [
+   [
+    "корнский"
+   ]
+  ],
+  "p1-local_lang_6": [
+   [
+    "ольстерский скотс"
+   ]
+  ],
+  "p1-local_lang_7": [
+   [
+    ""
+   ]
+  ],
+  "p1-off_lang": [
+   [
+    "английский"
+   ]
+  ],
+  "p1-local_lang": [
+   [
+    "валлийский, шотландский гэльский, ирландский, скотс, корнский, ольстерский скотс"
+   ]
+  ],
+  "p1-inv_pr_list": [
+   [
+    {
+     "t": "Британское правительство, EDF и партнёры ",
+     "u": false,
+     "color": "#000000",
+     "sz": 7.01
+    },
+    {
+     "t": "строят",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://www.gov.uk/government/news/sizewell-c-gets-green-light-with-final-investment-decision",
+     "sz": 7.01
+    },
+    {
+     "t": " АЭС Sizewell C из двух реакторов EPR в Саффолке. Окончательное инвестиционное решение принято в июле 2025 года; целевая стоимость строительства – около 38 млрд фунтов стерлингов в ценах 2024 года.",
+     "u": false,
+     "color": "#000000",
+     "sz": 7.01
+    }
+   ],
+   [
+    {
+     "t": "EDF ",
+     "u": false,
+     "color": "#000000",
+     "sz": 7.01
+    },
+    {
+     "t": "строит",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://www.edf.fr/sites/groupe/files/2026-04/2026-04-02-urd-edf-2025-en.pdf",
+     "sz": 7.01
+    },
+    {
+     "t": " АЭС Hinkley Point C мощностью около 3,3 ГВт в Сомерсете. В отчётности 2026 года стоимость завершения оценена примерно в 35 млрд фунтов в ценах 2015 года, а пуск первого блока ожидается в 2030 году.",
+     "u": false,
+     "color": "#000000",
+     "sz": 7.01
+    }
+   ],
+   [
+    {
+     "t": "National Highways готовит Lower Thames Crossing – новую автомобильную трассу и ",
+     "u": false,
+     "color": "#000000",
+     "sz": 7.01
+    },
+    {
+     "t": "тоннели",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://www.orr.gov.uk/sites/default/files/2026-03/02-cepa-analysis-to-inform-the-ris3-efficiency-review-enhancements.pdf",
+     "sz": 7.01
+    },
+    {
+     "t": " под Темзой между Кентом и Эссексом. Проект получил разрешение на развитие в марте 2025 года; опубликованный ORR в 2026 году технический отчёт приводит оценку затрат 8,9 млрд фунтов с учётом портфельного риска, при сохраняющейся неопределённости стоимости.",
+     "u": false,
+     "color": "#000000",
+     "sz": 7.01
+    }
+   ],
+   [
+    {
+     "t": "SSE Renewables, Equinor и Vårgrønn ",
+     "u": false,
+     "color": "#000000",
+     "sz": 7.01
+    },
+    {
+     "t": "реализуют",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://www.sse.com/media/eshp5ttd/sse-fy2023-24-presentation-slides.pdf",
+     "sz": 7.01
+    },
+    {
+     "t": " морской ветропарк Dogger Bank мощностью 3,6 ГВт с заявленными совокупными инвестициями около 9 млрд фунтов. По отчётности SSE за полугодие к сентябрю 2026 года смонтировано около 150 турбин, из которых примерно 100 введены в работу.",
+     "u": false,
+     "color": "#000000",
+     "sz": 7.01
+    }
+   ],
+   [
+    {
+     "t": "Ørsted создаёт инфраструктуру подключения морского ветропарка Hornsea 3 к британской энергосистеме. В октябре 2026 года Ofgem запустил конкурс по передаче этих сетевых активов с оценочной стоимостью около 3,5 млрд фунтов; это стоимость инфраструктуры подключения, а не всего ветропарка.",
+     "u": false,
+     "color": "#000000",
+     "sz": 7.01
+    }
+   ]
+  ]
+ },
+ "charts": {
+  "p1-gdp_chart": {
+   "categories": [
+    "2021",
+    "2022",
+    "2023",
+    "2024",
+    "2025",
+    "2026",
+    "2027",
+    "2028",
+    "2029",
+    "2030",
+    "2031"
+   ],
+   "series": [
+    {
+     "name": "Великобритания, МВФ",
+     "values": [
+      8.5,
+      5.0,
+      0.4,
+      1.1,
+      1.2,
+      1.3,
+      1.2,
+      1.6,
+      1.5,
+      1.4,
+      1.4
+     ],
+     "kind": "line",
+     "color": "#4190CB"
+    },
+    {
+     "name": "Мир, МВФ",
+     "values": [
+      6.7,
+      3.8,
+      3.3,
+      3.5,
+      3.5,
+      3.1,
+      3.4,
+      3.3,
+      3.2,
+      3.1,
+      3.1
+     ],
+     "kind": "line",
+     "color": "#112C3F"
+    }
+   ],
+   "valAuto": false
+  },
+  "p2-water_chart": {
+   "categories": [
+    "Африка\nюжнее Сахары",
+    "Мир",
+    "Великобритания"
+   ],
+   "series": [
+    {
+     "name": "Доступ к питьевой воде",
+     "values": [
+      0.6753578987119008,
+      0.9145292314646265,
+      0.9999999914121269
+     ],
+     "format": "0%",
+     "points": {
+      "0": "#4190CB99",
+      "1": "#4190CB99",
+      "2": "#4190CB"
+     }
+    }
+   ],
+   "categoryKeys": [
+    "water_sub_africa",
+    "water_world",
+    "water_country"
+   ],
+   "countryCategoryIndex": 2,
+   "benchmarkCategoryIndex": 1,
+   "benchmarkScope": "world",
+   "regionalBenchmarkCategoryIndex": 0,
+   "regionalBenchmarkScope": "sub-saharan-africa",
+   "sourceValuesPercent": [
+    67.53578987119008,
+    91.45292314646265,
+    99.9999991412127
+   ],
+   "sourceUnit": "percent-population",
+   "valueScale": 0.01,
+   "sourceYear": 2024,
+   "labelNumFmt": "0%",
+   "sourceUrl": "https://data.worldbank.org/indicator/SH.H2O.BASW.ZS",
+   "indicatorCode": "SH.H2O.BASW.ZS",
+   "nativeTitle": "Население, использующее как минимум базовые услуги питьевого водоснабжения, %, 2024 г."
+  },
+  "p1-import_chart": {
+   "categories": [
+    "Прочее",
+    "Приборы и оптика",
+    "Драгоценные металлы и камни без золота",
+    "Фармацевтика",
+    "Автомобили и транспорт без легковых автомобилей",
+    "Легковые автомобили",
+    "Топливо и энергия",
+    "Электрооборудование",
+    "Механическое оборудование",
+    "Золото"
+   ],
+   "series": [
+    {
+     "name": "ЕС-27",
+     "values": [
+      0.4562024464949943,
+      0.34741449092963433,
+      0.21994210083574617,
+      0.6227746786804249,
+      0.6599662676151984,
+      0.6956960902919305,
+      0.197308860478474,
+      0.2531051357875507,
+      0.3575467942372141,
+      0.06090247439941972
+     ],
+     "color": "#173A54"
+    },
+    {
+     "name": "США",
+     "values": [
+      0.06838071176961565,
+      0.24319649732354898,
+      0.11181519923598521,
+      0.16594994883853062,
+      0.02005020935651002,
+      0.020045162784120597,
+      0.21044833996856782,
+      0.08424881286074157,
+      0.23547380959576988,
+      0.14728648338620592
+     ],
+     "color": "#4190CB"
+    },
+    {
+     "name": "Китай",
+     "values": [
+      0.1304732221003173,
+      0.11495017123353875,
+      0.09189556971999226,
+      0.05437932117042423,
+      0.07871870652577123,
+      0.1106065368208695,
+      0.004503361720878849,
+      0.3499151822945709,
+      0.16329278682598342,
+      0.002847314228197473
+     ],
+     "color": "#80B5DC"
+    },
+    {
+     "name": "Швейцария",
+     "values": [
+      0.013395781377531966,
+      0.02844195477376153,
+      0.08485589164841956,
+      0.05432670504756681,
+      0.0009914009821881122,
+      1.9301008286513603e-05,
+      3.364917055172353e-05,
+      0.006692877966075228,
+      0.007347946313549824,
+      0.26759935095168247
+     ],
+     "color": "#C0DAEE"
+    },
+    {
+     "name": "Канада",
+     "values": [
+      0.009784541519825158,
+      0.010435760939437953,
+      0.03193872639551931,
+      0.010374701104999802,
+      0.0008510845763938097,
+      0.00011555784550839658,
+      0.01090856323425156,
+      0.003722166780228825,
+      0.007599085678914912,
+      0.1947394337792884
+     ],
+     "color": "#AD1B66"
+    },
+    {
+     "name": "Прочие",
+     "values": [
+      0.32176329673771564,
+      0.2555611248000784,
+      0.4595525121643375,
+      0.09219464515805356,
+      0.23942233094393842,
+      0.17351735124928452,
+      0.5767972254272761,
+      0.3023158243108328,
+      0.22873957734856787,
+      0.32662494325520597
+     ],
+     "color": "#D9D9D9B8"
+    }
+   ],
+   "nativeTitle": "Импорт, 2025 г."
+  },
+  "p1-export_chart": {
+   "categories": [
+    "Прочее",
+    "Приборы и оптика",
+    "Драгоценные металлы и камни без золота",
+    "Фармацевтика",
+    "Легковые автомобили",
+    "Электрооборудование",
+    "Топливо и энергия",
+    "Турбореактивные и газотурбинные двигатели",
+    "Механическое оборудование без турбореактивных и газотурбинных двигателей",
+    "Золото"
+   ],
+   "series": [
+    {
+     "name": "ЕС-27",
+     "values": [
+      0.4721276864451484,
+      0.4364448275326092,
+      0.18171189583222638,
+      0.4196571549393078,
+      0.3923714660606429,
+      0.4835191883530235,
+      0.7898248485601009,
+      0.29007337742164313,
+      0.43590260791832536,
+      0.028442765562227305
+     ],
+     "color": "#173A54"
+    },
+    {
+     "name": "США",
+     "values": [
+      0.12259567264386698,
+      0.20626146007287932,
+      0.2963198619034448,
+      0.2555261135063695,
+      0.23696646036080243,
+      0.14766916585665685,
+      0.04198780035916885,
+      0.12133679586040612,
+      0.1736761871618275,
+      0.19890166305938603
+     ],
+     "color": "#4190CB"
+    },
+    {
+     "name": "Китай",
+     "values": [
+      0.028303305844807655,
+      0.050610274974853174,
+      0.025961932947130843,
+      0.049292252708679304,
+      0.10073191467403919,
+      0.028092058430316945,
+      0.044835819785551886,
+      0.029596402799342947,
+      0.033566749516204454,
+      0.2408169767794525
+     ],
+     "color": "#80B5DC"
+    },
+    {
+     "name": "Швейцария",
+     "values": [
+      0.01282438808339061,
+      0.017433096196103805,
+      0.08415018977848801,
+      0.020128258248705948,
+      0.014554708196809369,
+      0.009409192704117874,
+      0.0002372832900478829,
+      0.006098900411539849,
+      0.007103803305549859,
+      0.29733188696333585
+     ],
+     "color": "#C0DAEE"
+    },
+    {
+     "name": "Канада",
+     "values": [
+      0.01438627520016287,
+      0.013393851612594503,
+      0.01959410221823509,
+      0.01566708428915641,
+      0.019815970017016012,
+      0.011752506243570316,
+      0.0254529233064803,
+      0.023014409635179627,
+      0.014087101370156112,
+      0.00730790349820804
+     ],
+     "color": "#AD1B66"
+    },
+    {
+     "name": "Прочие",
+     "values": [
+      0.3497626717826235,
+      0.27585648961096,
+      0.39226201732047494,
+      0.2397291363077811,
+      0.2355594806906902,
+      0.31955788841231453,
+      0.09766132469865013,
+      0.5298801138718884,
+      0.3356635507279367,
+      0.22719880413739035
+     ],
+     "color": "#D9D9D9B8"
+    }
+   ],
+   "nativeTitle": "Экспорт, 2025 г."
+  },
+  "p2-inbound_arrivals_chart": {
+   "categories": [
+    "США",
+    "Франция",
+    "Германия",
+    "Ирландия",
+    "Испания",
+    "Прочие"
+   ],
+   "series": [
+    {
+     "name": "Въездные туристические прибытия",
+     "format": "0%",
+     "values": [
+      0.14,
+      0.09,
+      0.09,
+      0.07,
+      0.07,
+      0.55
+     ]
+    }
+   ],
+   "nativeTitle": "Въездные прибытия, доля в %"
+  },
+  "p2-outbound_arrivals_chart": {
+   "categories": [
+    "Испания",
+    "Франция",
+    "Италия",
+    "Греция",
+    "Ирландия",
+    "Прочие"
+   ],
+   "series": [
+    {
+     "name": "Выездные туристические поездки",
+     "format": "0%",
+     "values": [
+      0.2,
+      0.15,
+      0.06,
+      0.05,
+      0.05,
+      0.49
+     ],
+     "labels": {
+      "showVal": true,
+      "showPercent": false,
+      "numFmt": "0%"
+     }
+    }
+   ],
+   "sourceUnit": "fraction",
+   "valueScale": 1,
+   "sourceYear": null,
+   "sourceBook": "data.xlsx",
+   "sourceSheet": "tour",
+   "sourceSumFraction": 1.0,
+   "preserveSourceFractions": true,
+   "sourceIndices": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    "rest"
+   ],
+   "labelNumFmt": "0%",
+   "nativeTitle": "Выездные поездки, доля в %"
+  },
+  "p1-generation_chart": {
+   "categories": [
+    "Великобритания"
+   ],
+   "series": [
+    {
+     "name": "Газ",
+     "values": [
+      0.30335
+     ],
+     "color": "#0C1D2A"
+    },
+    {
+     "name": "Уголь",
+     "values": [
+      0.006679
+     ],
+     "color": "#0F2636",
+     "labels": {
+      "points": {
+       "0": {
+        "delete": true
+       }
+      }
+     }
+    },
+    {
+     "name": "Нефтепродукты и прочее ископаемое топливо",
+     "values": [
+      0.040247
+     ],
+     "color": "#183A53"
+    },
+    {
+     "name": "Ветроэнергетика",
+     "values": [
+      0.293894
+     ],
+     "color": "#3373A3"
+    },
+    {
+     "name": "Биоэнергетика",
+     "values": [
+      0.140919
+     ],
+     "color": "#539BD0"
+    },
+    {
+     "name": "Солнечная энергетика",
+     "values": [
+      0.051988
+     ],
+     "color": "#77B0DA"
+    },
+    {
+     "name": "Гидроэнергетика",
+     "values": [
+      0.020247
+     ],
+     "color": "#9BC5E4",
+     "labels": {
+      "points": {
+       "0": {
+        "delete": true
+       }
+      }
+     }
+    },
+    {
+     "name": "Атомная энергетика",
+     "values": [
+      0.142676
+     ],
+     "color": "#C0DAEE"
+    }
+   ]
+  },
+  "p2-imp_ru_chart": {
+   "categories": [
+    "Прочее",
+    "Произведения искусства и антиквариат",
+    "Неорганическая химия",
+    "Механическое оборудование",
+    "Рыбное филе и другое мясо рыбы",
+    "Титан и изделия из него, включая отходы и лом",
+    "Части летательных аппаратов",
+    "Азотные удобрения",
+    "Золото",
+    "Платина и металлы платиновой группы"
+   ],
+   "valNumFmt": "#,##0",
+   "valUnit": 50,
+   "labelNumFmt": "#,##0",
+   "series": [
+    {
+     "values": [
+      9.261730311000022,
+      6.049874715,
+      6.054236251,
+      20.979727607,
+      34.3498569,
+      36.241498427,
+      46.363425432999996,
+      68.854198599,
+      112.800225208,
+      164.552441317
+     ],
+     "name": "2025",
+     "labels": {
+      "points": {
+       "0": {
+        "numFmt": "#,##0"
+       },
+       "1": {
+        "numFmt": "#,##0"
+       },
+       "2": {
+        "numFmt": "#,##0"
+       },
+       "3": {
+        "numFmt": "#,##0"
+       },
+       "4": {
+        "numFmt": "#,##0"
+       },
+       "5": {
+        "numFmt": "#,##0"
+       },
+       "6": {
+        "numFmt": "#,##0"
+       },
+       "7": {
+        "numFmt": "#,##0"
+       },
+       "8": {
+        "numFmt": "#,##0"
+       },
+       "9": {
+        "numFmt": "#,##0"
+       }
+      }
+     }
+    }
+   ],
+   "nativeTitle": "Экспорт России, млн долл. США, 2025 г.",
+   "valAuto": true,
+   "valueScale": 1,
+   "valueUnit": "млн долл. США",
+   "sourceUnit": "million-usd"
+  },
+  "p2-exp_ru_chart": {
+   "categories": [
+    "Прочее",
+    "Корма и пищевые отходы",
+    "Прочие пищевые продукты",
+    "Прочая химическая продукция",
+    "Напитки",
+    "Нуклеиновые кислоты, их соли и прочие гетероциклические соединения",
+    "Ортопедические приспособления и имплантаты",
+    "Птичьи яйца в скорлупе",
+    "Оптоволокно и неоправленные оптические элементы",
+    "Лекарства"
+   ],
+   "valNumFmt": "#,##0",
+   "valUnit": 50,
+   "labelNumFmt": "#,##0",
+   "series": [
+    {
+     "values": [
+      92.4032456,
+      15.456446706,
+      18.757728883000002,
+      18.899027532,
+      23.893965258,
+      24.598249366,
+      25.128880004,
+      25.823622369,
+      34.427384503,
+      198.003596039
+     ],
+     "name": "2025",
+     "labels": {
+      "points": {
+       "0": {
+        "numFmt": "#,##0"
+       },
+       "1": {
+        "numFmt": "#,##0"
+       },
+       "2": {
+        "numFmt": "#,##0"
+       },
+       "3": {
+        "numFmt": "#,##0"
+       },
+       "4": {
+        "numFmt": "#,##0"
+       },
+       "5": {
+        "numFmt": "#,##0"
+       },
+       "6": {
+        "numFmt": "#,##0"
+       },
+       "7": {
+        "numFmt": "#,##0"
+       },
+       "8": {
+        "numFmt": "#,##0"
+       },
+       "9": {
+        "numFmt": "#,##0"
+       }
+      }
+     }
+    }
+   ],
+   "nativeTitle": "Импорт России, млн долл. США, 2025 г.",
+   "valAuto": true,
+   "valueScale": 1,
+   "valueUnit": "млн долл. США",
+   "sourceUnit": "million-usd"
+  },
+  "p1-ethnic_groups_chart": {
+   "categories": [
+    "Белые",
+    "Азиаты",
+    "Чернокожие",
+    "Смешанное происхождение",
+    "Прочие"
+   ],
+   "series": [
+    {
+     "name": "Доля населения",
+     "values": [
+      0.83,
+      0.086,
+      0.037000000000000005,
+      0.027000000000000003,
+      0.02
+     ],
+     "kind": "doughnut",
+     "labels": {
+      "showPercent": false,
+      "showVal": false,
+      "numFmt": "0.0%"
+     },
+     "format": "0.0%"
+    }
+   ],
+   "showPercent": false,
+   "showVal": false,
+   "labelNumFmt": "0.0%",
+   "sourceIndices": [
+    1,
+    2,
+    3,
+    4,
+    6
+   ],
+   "ethnicityRawShareLabels": true,
+   "ethnicityTotalShare": 100.0
+  },
+  "p1-investors_chart": {
+   "kind": "doughnut",
+   "categories": [
+    "США",
+    "Джерси",
+    "Люксембург",
+    "Нидерланды",
+    "Франция",
+    "Другие страны"
+   ],
+   "series": [
+    {
+     "name": "Доля накопленных ПИИ",
+     "values": [
+      0.34067000000000003,
+      0.09441000000000001,
+      0.08576,
+      0.0848,
+      0.05299,
+      0.34136999999999984
+     ],
+     "format": "0%"
+    }
+   ],
+   "sourceIndices": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "sourceYear": 2024,
+   "sourceUnit": "percent",
+   "valueScale": 0.01,
+   "sourceAmountsMln": [
+    853206.9095,
+    236446.29305,
+    214786.4873,
+    212377.7513,
+    132717.58995,
+    854960.7704
+   ],
+   "totalInwardMillionUSD": 2504495.8015,
+   "nativeTitle": "Основные инвесторы в 2024 г., доля в %"
+  },
+  "p1-gdp_structure_treemap": {
+   "nodes": [
+    {
+     "path": [
+      "Сельское, лесное и рыбное хозяйство"
+     ],
+     "value": 0.006580516154206439,
+     "color": "#173A54"
+    },
+    {
+     "path": [
+      "Промышленность",
+      "Добыча"
+     ],
+     "value": 0.005301527888447523,
+     "color": "#112C3F"
+    },
+    {
+     "path": [
+      "Промышленность",
+      "Обрабатывающая промышленность"
+     ],
+     "value": 0.07520838574864169,
+     "color": "#4190CB"
+    },
+    {
+     "path": [
+      "Промышленность",
+      "Электроэнергетика, газо- и водоснабжение"
+     ],
+     "value": 0.02462692891071848,
+     "color": "#26587E"
+    },
+    {
+     "path": [
+      "Строительство"
+     ],
+     "value": 0.04994918862744917,
+     "color": "#326F9F"
+    },
+    {
+     "path": [
+      "Налоги на продукты за вычетом субсидий"
+     ],
+     "value": 0.09754535415887965,
+     "color": "#A6B9C6"
+    },
+    {
+     "path": [
+      "Сфера услуг",
+      "Недвижимость"
+     ],
+     "value": 0.1286568915264236,
+     "color": "#80B5DC"
+    },
+    {
+     "path": [
+      "Сфера услуг",
+      "Торговля и ремонт автотранспорта"
+     ],
+     "value": 0.0835668072655993,
+     "color": "#80B5DC"
+    },
+    {
+     "path": [
+      "Сфера услуг",
+      "Здравоохранение и соцуслуги"
+     ],
+     "value": 0.07974527966618866,
+     "color": "#80B5DC"
+    },
+    {
+     "path": [
+      "Сфера услуг",
+      "Профессиональные, научные и технические услуги"
+     ],
+     "value": 0.07674422271081136,
+     "color": "#80B5DC"
+    },
+    {
+     "path": [
+      "Сфера услуг",
+      "Финансы и страхование"
+     ],
+     "value": 0.07571420031702092,
+     "color": "#80B5DC"
+    },
+    {
+     "path": [
+      "Сфера услуг",
+      "Информация и связь"
+     ],
+     "value": 0.060054641111425694,
+     "color": "#80B5DC"
+    },
+    {
+     "path": [
+      "Сфера услуг",
+      "Прочие услуги"
+     ],
+     "value": 0.2348112753293214,
+     "color": "#80B5DC"
+    }
+   ],
+   "empty": false,
+   "econSharePrecision": 1,
+   "totalShare": 99.85052194151339,
+   "partial": true,
+   "coveragePrecision": 3
+  },
+  "p2-pop_chart": {
+   "categories": [
+    "2000",
+    "2025",
+    "2050"
+   ],
+   "series": [
+    {
+     "name": "Люди до 15 лет",
+     "values": [
+      11182.254,
+      11799.225,
+      11370.654999999999
+     ],
+     "color": "#4190CB",
+     "kind": "bar"
+    },
+    {
+     "name": "Люди в возрасте 15–59 лет",
+     "values": [
+      35581.242,
+      39807.797,
+      41071.987
+     ],
+     "color": "#80B5DC",
+     "kind": "bar"
+    },
+    {
+     "name": "Люди старше 60 лет",
+     "values": [
+      12293.842,
+      17944.307999999997,
+      23062.037999999997
+     ],
+     "color": "#C0DAEE",
+     "kind": "bar"
+    },
+    {
+     "name": "Медианный возраст, лет (пр. ось)",
+     "values": [
+      36.626,
+      40.076,
+      42.856
+     ],
+     "kind": "line",
+     "axis": "secondary",
+     "color": "#112C3F"
+    }
+   ],
+   "valAuto": true,
+   "valNumFmt": "#,##0.0",
+   "labelNumFmt": "#,##0.0,",
+   "valUnit": 20000
+  },
+  "p1-agro_chart": {
+   "categories": [
+    "Ресурсы",
+    "Использование",
+    "Ресурсы",
+    "Использование",
+    "Ресурсы",
+    "Использование",
+    "Ресурсы",
+    "Использование",
+    "Ресурсы",
+    "Использование"
+   ],
+   "series": [
+    {
+     "name": "Потребление и др.",
+     "color": "#112C3F",
+     "values": [
+      null,
+      10.746902419999996,
+      null,
+      5.11360997,
+      null,
+      4.18122095,
+      null,
+      2.4313489699999993,
+      null,
+      7.940663379999999
+     ],
+     "labels": {
+      "points": {}
+     }
+    },
+    {
+     "name": "Переработка ",
+     "color": "#4190CB",
+     "values": [
+      null,
+      4.789096450000001,
+      null,
+      null,
+      null,
+      1.973,
+      null,
+      6.322580650000001,
+      null,
+      6.288
+     ],
+     "labels": {
+      "points": {}
+     }
+    },
+    {
+     "name": "Экспорт",
+     "color": "#C0DAEE",
+     "values": [
+      null,
+      0.87368301,
+      null,
+      0.25842978,
+      null,
+      0.93764662,
+      null,
+      0.0022476700000000002,
+      null,
+      1.1549591399999999
+     ],
+     "labels": {
+      "points": {
+       "1": {
+        "delete": true
+       },
+       "3": {
+        "delete": true
+       },
+       "5": {
+        "delete": true
+       },
+       "7": {
+        "delete": true
+       }
+      }
+     }
+    },
+    {
+     "name": "Производство",
+     "color": "#808080",
+     "values": [
+      6.27852316,
+      null,
+      4.703724,
+      null,
+      6.963,
+      null,
+      7.745929,
+      null,
+      13.98,
+      null
+     ],
+     "labels": {
+      "points": {}
+     }
+    },
+    {
+     "name": "Изменение запасов",
+     "color": "#BFBFBF",
+     "values": [
+      0.08015711,
+      null,
+      0.57283951,
+      null,
+      -0.0048895200000000005,
+      null,
+      1.00557469,
+      null,
+      -0.30466831,
+      null
+     ],
+     "labels": {
+      "points": {
+       "0": {
+        "delete": true
+       },
+       "2": {
+        "delete": true
+       },
+       "4": {
+        "delete": true
+       },
+       "6": {
+        "delete": true
+       },
+       "8": {
+        "delete": true
+       }
+      }
+     }
+    },
+    {
+     "name": "Импорт",
+     "color": "#D9D9D9",
+     "values": [
+      10.05100161,
+      null,
+      0.09547624,
+      null,
+      0.13375709,
+      null,
+      0.0046736,
+      null,
+      1.7082908300000001,
+      null
+     ],
+     "labels": {
+      "points": {
+       "2": {
+        "delete": true
+       },
+       "4": {
+        "delete": true
+       },
+       "6": {
+        "delete": true
+       }
+      }
+     }
+    }
+   ],
+   "valAuto": true,
+   "labelNumFmt": "0",
+   "sourceUnit": "million-tonnes",
+   "valueScale": 1,
+   "valUnit": 5,
+   "valMin": -5,
+   "valMax": 20,
+   "stockLayout": "signed-resource-adjustment",
+   "valueUnit": "млн тонн",
+   "sourceYear": 2023,
+   "cropGroups": [
+    "Пшеница",
+    "Сахарная свёкла",
+    "Ячмень",
+    "Картофель",
+    "Остальные"
+   ],
+   "sourceGroups": [
+    {
+     "prefix": "top_1",
+     "sourceName": "Wheat",
+     "name": "Пшеница",
+     "prod": 13.98,
+     "imp": 1.7082908300000001,
+     "proc": 6.288,
+     "exp": 1.1549591399999999,
+     "stockSupply": -0.30466831,
+     "stockUse": 0,
+     "rest": 7.940663379999999,
+     "rawStock": -0.30466831,
+     "residual": 7.940663379999999,
+     "supply": 15.38362252,
+     "positiveSupply": 15.68829083,
+     "use": 15.38362252
+    },
+    {
+     "prefix": "top_2",
+     "sourceName": "Sugar beet",
+     "name": "Сахарная свёкла",
+     "prod": 7.745929,
+     "imp": 0.0046736,
+     "proc": 6.322580650000001,
+     "exp": 0.0022476700000000002,
+     "stockSupply": 1.00557469,
+     "stockUse": 0,
+     "rest": 2.4313489699999993,
+     "rawStock": 1.00557469,
+     "residual": 2.4313489699999993,
+     "supply": 8.75617729,
+     "positiveSupply": 8.75617729,
+     "use": 8.75617729
+    },
+    {
+     "prefix": "top_3",
+     "sourceName": "Barley",
+     "name": "Ячмень",
+     "prod": 6.963,
+     "imp": 0.13375709,
+     "proc": 1.973,
+     "exp": 0.93764662,
+     "stockSupply": -0.0048895200000000005,
+     "stockUse": 0,
+     "rest": 4.18122095,
+     "rawStock": -0.0048895200000000005,
+     "residual": 4.18122095,
+     "supply": 7.09186757,
+     "positiveSupply": 7.09675709,
+     "use": 7.09186757
+    },
+    {
+     "prefix": "top_4",
+     "sourceName": "Potatoes",
+     "name": "Картофель",
+     "prod": 4.703724,
+     "imp": 0.09547624,
+     "proc": 0,
+     "exp": 0.25842978,
+     "stockSupply": 0.57283951,
+     "stockUse": 0,
+     "rest": 5.11360997,
+     "rawStock": 0.57283951,
+     "residual": 5.11360997,
+     "supply": 5.37203975,
+     "positiveSupply": 5.37203975,
+     "use": 5.37203975
+    },
+    {
+     "prefix": "others",
+     "sourceName": "Остальные",
+     "name": "Остальные",
+     "prod": 6.27852316,
+     "imp": 10.05100161,
+     "proc": 4.789096450000001,
+     "exp": 0.87368301,
+     "stockSupply": 0.08015711,
+     "stockUse": 0,
+     "rest": 10.746902419999996,
+     "rawStock": 0.08015711,
+     "residual": 10.746902419999996,
+     "supply": 16.409681879999997,
+     "positiveSupply": 16.409681879999997,
+     "use": 16.409681879999997
+    }
+   ],
+   "nativeTitle": "Сельское хозяйство, млн тонн, 2023 г."
+  },
+  "p2-food_chart": {
+   "categories": [
+    "Мир",
+    "Великобритания"
+   ],
+   "series": [
+    {
+     "name": "Прочее",
+     "color": "#D9D9D980",
+     "values": [
+      null,
+      1536.72
+     ]
+    },
+    {
+     "name": "Свинина",
+     "color": "#B3C5CE",
+     "values": [
+      null,
+      149.48
+     ]
+    },
+    {
+     "name": "Рапсовое и горчичное масло",
+     "color": "#C0DAEE",
+     "values": [
+      null,
+      254.99
+     ]
+    },
+    {
+     "name": "Сахар",
+     "color": "#80B5DC",
+     "values": [
+      null,
+      297.23
+     ]
+    },
+    {
+     "name": "Молоко и молочные продукты",
+     "color": "#4190CB",
+     "values": [
+      null,
+      358.99
+     ]
+    },
+    {
+     "name": "Пшеница",
+     "color": "#112C3F",
+     "values": [
+      null,
+      837.18
+     ]
+    },
+    {
+     "name": "",
+     "color": "#C0DAEE",
+     "values": [
+      3016,
+      null
+     ]
+    }
+   ],
+   "benchmarkScope": "world",
+   "benchmarkCategoryIndex": 0,
+   "countryCategoryIndex": 1,
+   "totals": [
+    3016,
+    3434.59
+   ],
+   "sourceUnit": "kcal/capita/day",
+   "sourceYear": 2023,
+   "valAuto": true,
+   "nativeTitle": "Калорийность рациона, ккал на человека в сутки, 2023 г."
+  },
+  "p1-top_com_chart": {
+   "categories": [
+    "Коксующийся уголь",
+    "Уголь (энерг.)",
+    "Алюминий",
+    "Тальк, стеатит и пирофиллит",
+    "Сера",
+    "Калийные соли",
+    "Барит",
+    "Нефть",
+    "Природный газ",
+    "Соль",
+    "Гипс и ангидрит",
+    "Каолин"
+   ],
+   "series": [
+    {
+     "name": "Share in %",
+     "values": [
+      2.5706055639030373e-07,
+      1.480187452059206e-05,
+      0.00039580859274158443,
+      0.0004034015897787719,
+      0.001373446736242692,
+      0.002117067454270011,
+      0.002132861260041111,
+      0.0066601364824066265,
+      0.007354707549584637,
+      0.008585723095248438,
+      0.01010399003581244,
+      0.01022423443335258
+     ],
+     "labels": {
+      "points": {
+       "0": {
+        "delete": true
+       }
+      }
+     }
+    }
+   ],
+   "valCeiling": 1,
+   "valHeadroom": 0.5,
+   "rankChars": 4,
+   "valNumFmt": "0%",
+   "valUnit": 0.01,
+   "labelNumFmt": "0.0000%",
+   "sourceIndices": [
+    12,
+    11,
+    10,
+    9,
+    8,
+    7,
+    6,
+    5,
+    4,
+    3,
+    2,
+    1
+   ],
+   "valAuto": true,
+   "rankScope": "world",
+   "nativeTitle": "Доля мировой добычи, %, 2024 г."
+  }
+ },
+ "images": {},
+ "tables": {
+  "p2-domestic_agenda_table": {
+   "cells": [
+    [
+     "Дата",
+     "Событие и контекст"
+    ],
+    [
+     "18.11.2026",
+     "Годовая инфляция в Великобритании ускорилась с 3,5% в сентябре до 3,6% в октябре."
+    ],
+    [
+     "17.11.2026",
+     "В июле–сентябре уровень безработицы снизился на 0,3 п. п. к предыдущему кварталу и составил 4,6%."
+    ],
+    [
+     "12.11.2026",
+     "В III кв. реальный ВВП Великобритании вырос на 0,7% кв./кв. после роста на 0,5% во II кв."
+    ],
+    [
+     "05.11.2026",
+     "Банк Англии повысил ключевую ставку на 0,25 п. п. до 4%. За повышение проголосовали восемь из девяти членов комитета."
+    ],
+    [
+     "28.10.2026",
+     "В бюджете предусмотрели выплаты по 100 фунтов на оплату энергии в 2027 г. для поддержки до 20 млн домохозяйств в Англии."
+    ]
+   ],
+   "cellRuns": [
+    [
+     [
+      "Дата"
+     ],
+     [
+      "Событие и контекст"
+     ]
+    ],
+    [
+     [
+      "18.11.2026"
+     ],
+     [
+      "Годовая инфляция в Великобритании ",
+      {
+       "t": "ускорилась",
+       "u": true,
+       "color": "#AD1B66",
+       "href": "https://www.ons.gov.uk/economy/inflationandpriceindices/bulletins/consumerpriceinflation/october2026"
+      },
+      " с 3,5% в сентябре до 3,6% в октябре."
+     ]
+    ],
+    [
+     [
+      "17.11.2026"
+     ],
+     [
+      "В июле–сентябре уровень безработицы ",
+      {
+       "t": "снизился",
+       "u": true,
+       "color": "#AD1B66",
+       "href": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/employmentandemployeetypes/bulletins/uklabourmarket/november2026"
+      },
+      " на 0,3 п. п. к предыдущему кварталу и составил 4,6%."
+     ]
+    ],
+    [
+     [
+      "12.11.2026"
+     ],
+     [
+      "В III кв. реальный ВВП Великобритании ",
+      {
+       "t": "вырос",
+       "u": true,
+       "color": "#AD1B66",
+       "href": "https://www.ons.gov.uk/economy/grossdomesticproductgdp/bulletins/gdpfirstquarterlyestimateuk/julytoseptember2026"
+      },
+      " на 0,7% кв./кв. после роста на 0,5% во II кв."
+     ]
+    ],
+    [
+     [
+      "05.11.2026"
+     ],
+     [
+      "Банк Англии ",
+      {
+       "t": "повысил",
+       "u": true,
+       "color": "#AD1B66",
+       "href": "https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2026/november-2026"
+      },
+      " ключевую ставку на 0,25 п. п. до 4%. За повышение проголосовали восемь из девяти членов комитета."
+     ]
+    ],
+    [
+     [
+      "28.10.2026"
+     ],
+     [
+      "В бюджете ",
+      {
+       "t": "предусмотрели",
+       "u": true,
+       "color": "#AD1B66",
+       "href": "https://www.gov.uk/government/news/budget-2026-breathing-space-for-today-hope-for-the-future"
+      },
+      " выплаты по 100 фунтов на оплату энергии в 2027 г. для поддержки до 20 млн домохозяйств в Англии."
+     ]
+    ]
+   ]
+  },
+  "p3-international_agenda_table": {
+   "cells": [
+    [
+     "Дата",
+     "Событие и контекст"
+    ],
+    [
+     "20.11.2026",
+     "Великобритания и ЕС согласовали меры по упрощению торговли продовольствием и сближению рынков выбросов. Лондон оценил возможный ежегодный эффект к 2040 г. в сумму до 17 млрд фунтов."
+    ],
+    [
+     "12.11.2026",
+     "Без учёта немонетарного золота и других драгметаллов дефицит торговли товарами и услугами Великобритании в III кв. вырос на 6,2 млрд фунтов до 10,4 млрд фунтов."
+    ],
+    [
+     "21.10.2026",
+     "Великобритания объявила о повышении лимита экспортного финансирования для Омана до 7 млрд фунтов."
+    ],
+    [
+     "20.10.2026",
+     "Британские компании получили контракты более чем на 330 млн фунтов для девяти инфраструктурных проектов в Гвинее и Бенине."
+    ],
+    [
+     "08.10.2026",
+     "Великобритания и Германия договорились создать промышленный технологический коридор и выделить совместно 20 млн евро на квантовые исследования."
+    ]
+   ],
+   "cellRuns": [
+    [
+     [
+      "Дата"
+     ],
+     [
+      "Событие и контекст"
+     ]
+    ],
+    [
+     [
+      "20.11.2026"
+     ],
+     [
+      "Великобритания и ЕС ",
+      {
+       "t": "согласовали",
+       "u": true,
+       "color": "#AD1B66",
+       "href": "https://www.gov.uk/government/news/costs-cut-prime-minister-secures-deal-with-eu-to-cut-costs-keep-prices-down-and-create-opportunities-for-young-people-worth-up-to-17-billion-per-year"
+      },
+      " меры по упрощению торговли продовольствием и сближению рынков выбросов. Лондон оценил возможный ежегодный эффект к 2040 г. в сумму до 17 млрд фунтов."
+     ]
+    ],
+    [
+     [
+      "12.11.2026"
+     ],
+     [
+      "Без учёта немонетарного золота и других драгметаллов дефицит торговли товарами и услугами Великобритании в III кв. ",
+      {
+       "t": "вырос",
+       "u": true,
+       "color": "#AD1B66",
+       "href": "https://www.ons.gov.uk/economy/nationalaccounts/balanceofpayments/bulletins/uktrade/september2026"
+      },
+      " на 6,2 млрд фунтов до 10,4 млрд фунтов."
+     ]
+    ],
+    [
+     [
+      "21.10.2026"
+     ],
+     [
+      "Великобритания ",
+      {
+       "t": "объявила",
+       "u": true,
+       "color": "#AD1B66",
+       "href": "https://www.gov.uk/government/news/major-investment-to-drive-growth-and-jobs-across-britain-as-sultan-of-oman-visits-uk"
+      },
+      " о повышении лимита экспортного финансирования для Омана до 7 млрд фунтов."
+     ]
+    ],
+    [
+     [
+      "20.10.2026"
+     ],
+     [
+      "Британские компании ",
+      {
+       "t": "получили",
+       "u": true,
+       "color": "#AD1B66",
+       "href": "https://www.gov.uk/government/news/british-businesses-secure-330-million-of-african-infrastructure-contracts"
+      },
+      " контракты более чем на 330 млн фунтов для девяти инфраструктурных проектов в Гвинее и Бенине."
+     ]
+    ],
+    [
+     [
+      "08.10.2026"
+     ],
+     [
+      "Великобритания и Германия ",
+      {
+       "t": "договорились",
+       "u": true,
+       "color": "#AD1B66",
+       "href": "https://www.gov.uk/government/news/first-ever-uk-germany-tech-corridor-unlocks-investment-jobs-and-opportunity-for-british-business"
+      },
+      " создать промышленный технологический коридор и выделить совместно 20 млн евро на квантовые исследования."
+     ]
+    ]
+   ]
+  }
+ },
+ "boxes": {},
+ "hidden": []
+}

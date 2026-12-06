@@ -1,6 +1,9 @@
+import { chartWorkbookData, categoryLevelPoints } from './chartWorkbookData';
 import JSZip from 'jszip';
 import layout from '../data/sheet/layout.json';
 import { applyContent } from './content';
+import { removeOffSlideDrafts } from './mergePptx';
+import { nativeFoodTotalBox } from './foodTotalPositions';
 import {
   AIRPORT_CARDS,
   ALIGN_TOP_TO,
@@ -31,6 +34,7 @@ import {
 import {
   GLYPH_WIDTH,
   fitLegendBox,
+  fitsInsideSegment,
   slidePieGridBox,
   slidePieLegend,
   slidePieNeedsGrid,
@@ -55,6 +59,7 @@ import {
   DASH_TREEMAP_LABELS,
 } from './sheetChart';
 import { treemapShapes } from './treemapShapes';
+import { GROWTH_LABEL_CENTER_GAP } from './growthPointLabels';
 
 // Элементы колонок, стоящих напротив строк графиков: id → график и номер
 // строки сверху. Заполняется из тех же констант, что в Sheet.jsx.
@@ -249,7 +254,11 @@ const createRectShape = (doc, id, name, box, color) => {
   const properties = appendElement(shape, NS.p, 'p:spPr');
   appendShapeGeometry(properties, box);
   const fill = appendElement(properties, NS.a, 'a:solidFill');
-  appendElement(fill, NS.a, 'a:srgbClr', { val: color.replace('#', '') });
+  const hex = color.replace('#', '');
+  const paint = appendElement(fill, NS.a, 'a:srgbClr', { val: hex.slice(0, 6) });
+  if (hex.length === 8) appendElement(paint, NS.a, 'a:alpha', {
+    val: Math.round(parseInt(hex.slice(6), 16) / 255 * 100000),
+  });
   appendNoLine(properties);
   return shape;
 };
@@ -524,12 +533,17 @@ const setBullet = (paragraph, bullet, marginLeft) => {
     props = doc.createElementNS(NS.a, 'a:pPr');
     paragraph.insertBefore(props, paragraph.firstChild);
   }
-  ['buNone', 'buChar', 'buFont'].forEach((name) => {
+  // Числовой список тоже входит в выбор типа маркера: buAutoNum нельзя
+  // оставлять рядом с buNone или buChar, иначе PowerPoint не откроет файл.
+  ['buNone', 'buChar', 'buAutoNum', 'buBlip', 'buFont', 'buFontTx'].forEach((name) => {
     children(props, NS.a, name).forEach((node) => props.removeChild(node));
   });
+  const before = child(props, NS.a, 'tabLst') || child(props, NS.a, 'defRPr')
+    || child(props, NS.a, 'extLst');
+  const appendBullet = (node) => props.insertBefore(node, before);
 
   if (!bullet) {
-    props.appendChild(doc.createElementNS(NS.a, 'a:buNone'));
+    appendBullet(doc.createElementNS(NS.a, 'a:buNone'));
     // отступ без маркера — второй уровень списка (варианты трасс у Чада):
     // сдвинуты все строки абзаца, как paddingLeft в вебе
     if (marginLeft !== undefined && marginLeft !== null) {
@@ -546,10 +560,10 @@ const setBullet = (paragraph, bullet, marginLeft) => {
   font.setAttribute('typeface', 'Arial');
   font.setAttribute('pitchFamily', '34');
   font.setAttribute('charset', '0');
-  props.appendChild(font);
+  appendBullet(font);
   const character = doc.createElementNS(NS.a, 'a:buChar');
   character.setAttribute('char', String(bullet));
-  props.appendChild(character);
+  appendBullet(character);
 };
 
 // Копия прогона под лишний кусок текста: стиль берётся у соседа,
@@ -642,7 +656,7 @@ const setHyperlink = (run, href, onHyperlink) => {
     hyperlink = props.ownerDocument.createElementNS(NS.a, 'a:hlinkClick');
     props.appendChild(hyperlink);
   }
-  const rId = onHyperlink(hyperlink.getAttributeNS(NS.r, 'id'), href);
+  const rId = onHyperlink(href);
   if (rId) hyperlink.setAttributeNS(NS.r, 'r:id', rId);
   // Цвет ссылки — цвет текста прогона (#AD1B66), а не синий цвет ссылки
   // темы: без пометки hlinkClr="tx" PowerPoint красил новые ссылки
@@ -779,6 +793,19 @@ const setParagraphs = (txBody, paragraphs, onHyperlink) => {
   });
 };
 
+// Новый шаблон получает весь массив абзацев целиком. В старом пути
+// непереданные абзацы сохраняются для совместимости с прежней моделью.
+const setTemplateParagraphs = (txBody, paragraphs, onHyperlink) => {
+  const values = !paragraphs.length || paragraphs.every((value) => value === false)
+    ? [[]] : paragraphs;
+  const own = children(txBody, NS.a, 'p');
+  own.slice(values.length).forEach((paragraph) => txBody.removeChild(paragraph));
+  if (!children(txBody, NS.a, 'p').length) {
+    txBody.appendChild(txBody.ownerDocument.createElementNS(NS.a, 'a:p'));
+  }
+  setParagraphs(txBody, values, onHyperlink);
+};
+
 // Все объекты макета: общие листы и свои листы 1 стран.
 const ALL_ELEMENTS = [
   ...layout.sheets.flatMap((sheet) => sheet.elements),
@@ -804,6 +831,19 @@ const DECORATION = new Set(
       && element.kind !== 'chart' && element.kind !== 'image')
     .map((element) => element.id)
 );
+
+const isStructural = (id) => {
+  if (!layoutOverride?.template) return STRUCTURAL.has(id);
+  const element = layoutOverride.elements.get(id);
+  return element?.structural === undefined ? STRUCTURAL.has(id) : Boolean(element.structural);
+};
+
+const isDecoration = (id) => {
+  if (!layoutOverride?.template) return DECORATION.has(id);
+  const element = layoutOverride.elements.get(id);
+  return Boolean(element && !isStructural(id) && !element.text?.paragraphs?.length
+    && element.kind !== 'chart' && element.kind !== 'image' && element.kind !== 'text');
+};
 
 // Блок без содержимого страны очищается: текст пустеет, диаграмма теряет
 // значения, картинка убирается со слайда. Стили и сами рамки остаются —
@@ -934,27 +974,53 @@ const columnName = (number) => {
   return name;
 };
 
-const setChartFormulas = (seriesNodes, data, sheetName = 'data') => {
-  const categories = data.categories || [];
-  const lastRow = Math.max(categories.length + 1, 2);
-  const sheet = `'${sheetName.replace(/'/g, "''")}'`;
+const workbookSeriesData = (data, seriesNodes) => ({
+  ...data, series: (data.series || []).map((series, index) => {
+    if (series.name !== undefined) return series;
+    const tx = seriesNodes[index] && child(seriesNodes[index], NS.c, 'tx');
+    const value = tx?.getElementsByTagNameNS(NS.c, 'v')[0];
+    return value ? { ...series, name: value.textContent } : series;
+  }),
+});
 
+const setChartFormulas = (seriesNodes, data) => {
+  const multiLevel = seriesNodes.some(ser => ser.getElementsByTagNameNS(NS.c, 'multiLvlStrRef').length);
+  const plan = chartWorkbookData(workbookSeriesData(data, seriesNodes), { multiLevel });
   seriesNodes.forEach((ser, index) => {
-    const column = columnName(index + 2);
+    const item = plan.series[index];
     const tx = child(ser, NS.c, 'tx');
     const txRef = tx && child(tx, NS.c, 'strRef');
-    setFormula(txRef, `${sheet}!$${column}$1`);
+    setFormula(txRef, item.nameFormula);
+    const txCache = txRef && child(txRef, NS.c, 'strCache');
+    if (txCache) fillCache(txCache, [item.name]);
 
     const cat = child(ser, NS.c, 'cat');
-    const catRef = cat && (
-      child(cat, NS.c, 'strRef')
-      || child(cat, NS.c, 'numRef')
-    );
-    setFormula(catRef, `${sheet}!$A$2:$A$${lastRow}`);
-
+    const multi = cat && child(cat, NS.c, 'multiLvlStrRef');
+    const catRef = multi || (cat && (child(cat, NS.c, 'strRef') || child(cat, NS.c, 'numRef')));
+    setFormula(catRef, plan.categoryFormula);
+    if (multi) {
+      const doc = multi.ownerDocument;
+      let cache = child(multi, NS.c, 'multiLvlStrCache');
+      if (!cache) { cache = doc.createElementNS(NS.c, 'c:multiLvlStrCache'); multi.appendChild(cache); }
+      while (cache.firstChild) cache.removeChild(cache.firstChild);
+      const count = doc.createElementNS(NS.c, 'c:ptCount');
+      count.setAttribute('val', String((data.categories || []).length));
+      cache.appendChild(count);
+      plan.categoryLevels.forEach((values, levelIndex) => {
+        const level = doc.createElementNS(NS.c, 'c:lvl');
+        const points = levelIndex ? categoryLevelPoints(values) : values.map((value, index) => ({ index, value }));
+        points.forEach(({ index: position, value }) => {
+          const point = doc.createElementNS(NS.c, 'c:pt');
+          point.setAttribute('idx', String(position));
+          const text = doc.createElementNS(NS.c, 'c:v');
+          text.textContent = value;
+          point.appendChild(text); level.appendChild(point);
+        });
+        cache.appendChild(level);
+      });
+    }
     const val = child(ser, NS.c, 'val');
-    const valRef = val && child(val, NS.c, 'numRef');
-    setFormula(valRef, `${sheet}!$${column}$2:$${column}$${lastRow}`);
+    setFormula(val && child(val, NS.c, 'numRef'), item.valuesFormula);
   });
 };
 
@@ -1125,7 +1191,8 @@ const setValueAxisScale = (doc, data, box) => {
     // не задана, и лишняя миллионная от округления долей уводила ось на 120%.
     const percent = grouping === 'percentStacked';
     const scale = niceScale(values, {
-      valMin: percent ? 0 : numericAttribute(scaling, 'min'),
+      lockValMin: isPrimary && data.lockValMin,
+      valMin: percent ? 0 : ((isPrimary ? data.valMin : undefined) ?? numericAttribute(scaling, 'min')),
       // максимум страна может задать сама: у сельского хозяйства
       // шаблонная ось зафиксирована под цифры Мадагаскара
       // valAuto — граница шаблона не действует (график слайда из дашборда
@@ -1161,13 +1228,35 @@ const setValueAxisScale = (doc, data, box) => {
     // страна может переопределить формат делений оси (ресурсы: «0%»);
     // как шаг и максимум, он относится только к главной оси — иначе ось
     // медианного возраста получала «0,0 10,0 20,0»
-    if (isPrimary && data.valNumFmt) {
+    const axisFormat = isPrimary ? data.valNumFmt : data.secondaryValNumFmt;
+    if (isPrimary && Number.isFinite(data.valDispUnit) && data.valDispUnit > 0) {
+      let display = child(axis, NS.c, 'dispUnits');
+      if (data.valDispUnit === 1) {
+        if (display) axis.removeChild(display);
+      } else {
+        if (!display) {
+          display = axis.ownerDocument.createElementNS(NS.c, 'c:dispUnits');
+          axis.insertBefore(display, child(axis, NS.c, 'extLst'));
+        }
+        const builtin = child(display, NS.c, 'builtInUnit');
+        const current = builtin?.getAttribute('val') === 'thousands' ? 1000
+          : Number(child(display, NS.c, 'custUnit')?.getAttribute('val'));
+        if (current !== data.valDispUnit) {
+          children(display, NS.c, 'builtInUnit').forEach((unit) => display.removeChild(unit));
+          children(display, NS.c, 'custUnit').forEach((unit) => display.removeChild(unit));
+          const unit = axis.ownerDocument.createElementNS(NS.c, data.valDispUnit === 1000 ? 'c:builtInUnit' : 'c:custUnit');
+          unit.setAttribute('val', data.valDispUnit === 1000 ? 'thousands' : String(data.valDispUnit));
+          display.insertBefore(unit, display.firstChild);
+        }
+      }
+    }
+    if (axisFormat) {
       let numberFormat = child(axis, NS.c, 'numFmt');
       if (!numberFormat) {
         numberFormat = axis.ownerDocument.createElementNS(NS.c, 'c:numFmt');
         axis.insertBefore(numberFormat, child(axis, NS.c, 'majorTickMark'));
       }
-      numberFormat.setAttribute('formatCode', data.valNumFmt);
+      numberFormat.setAttribute('formatCode', axisFormat);
       numberFormat.setAttribute('sourceLinked', '0');
     }
   });
@@ -1242,7 +1331,9 @@ const POINT_LABEL_FLAGS = [
   ['showSerName', '0'], ['showPercent', '0'], ['showBubbleSize', '0'],
 ];
 
-const upsertLabelFormat = (labels, index, formatCode) => {
+const upsertLabelFormat = (
+  labels, index, formatCode, position = child(labels, NS.c, 'dLblPos')?.getAttribute('val'),
+) => {
   const doc = labels.ownerDocument;
   const label = upsertLabel(labels, index);
   const numFmt = doc.createElementNS(NS.c, 'c:numFmt');
@@ -1253,17 +1344,13 @@ const upsertLabelFormat = (labels, index, formatCode) => {
     const style = child(labels, NS.c, name);
     if (style) label.appendChild(style.cloneNode(true));
   });
-  const position = child(labels, NS.c, 'dLblPos');
-  if (position) {
-    const copy = doc.createElementNS(NS.c, 'c:dLblPos');
-    copy.setAttribute('val', position.getAttribute('val'));
-    label.appendChild(copy);
-  }
+  if (position) appendElement(label, NS.c, 'c:dLblPos', { val: position });
   POINT_LABEL_FLAGS.forEach(([name, value]) => {
     const flag = doc.createElementNS(NS.c, `c:${name}`);
     flag.setAttribute('val', value);
     label.appendChild(flag);
   });
+  return label;
 };
 
 const setLabelFormat = (labels, formatCode, fromCountry = false) => {
@@ -1329,7 +1416,36 @@ const withoutUnit = (formatCode, commas) => (!commas || !formatCode ? formatCode
     return `${head}${tail.slice(0, Math.max(0, tail.length - commas))}${rest}`;
   }).join(';'));
 
-const syncDataLabels = (doc, seriesNodes, data) => {
+const syncGrowthDataLabels = (seriesNodes, series, height) => {
+  seriesNodes.forEach((node, index) => {
+    const labels = child(node, NS.c, 'dLbls');
+    const points = series[index]?.labels?.points;
+    if (!labels || !points) return;
+    children(labels, NS.c, 'dLbl').forEach((label) => labels.removeChild(label));
+    const chart15 = 'http://schemas.microsoft.com/office/drawing/2012/chart';
+    Array.from(labels.getElementsByTagNameNS(chart15, 'showLeaderLines'))
+      .forEach((flag) => flag.setAttribute('val', '0'));
+    for (const [pointIndex, point] of Object.entries(points)) {
+      if (!point?.showVal) continue;
+      const label = upsertLabelFormat(labels, Number(pointIndex), 'General', point.position);
+      // У PowerPoint собственный отступ от центра маркера для Top и Bottom.
+      const inset = point.position === 't' ? 16 - GROWTH_LABEL_CENTER_GAP : GROWTH_LABEL_CENTER_GAP - 17;
+      const dy = (point.dy || 0) + (height > 0 ? inset / height : 0);
+      if (!point.dx && !dy) continue;
+      const layout = label.ownerDocument.createElementNS(NS.c, 'c:layout');
+      label.insertBefore(layout, child(label, NS.c, 'numFmt'));
+      const manual = appendElement(layout, NS.c, 'c:manualLayout');
+      appendElement(manual, NS.c, 'c:x', { val: String(point.dx || 0) });
+      appendElement(manual, NS.c, 'c:y', { val: String(dy) });
+    }
+  });
+};
+
+const syncDataLabels = (doc, seriesNodes, data, box) => {
+  if (data.keepAuthoredGrowthLabels) {
+    syncGrowthDataLabels(seriesNodes, data.series, box?.[3]);
+    return;
+  }
   const axisFormat = doc.getElementsByTagNameNS(NS.c, 'valAx')[0]
     ?.getElementsByTagNameNS(NS.c, 'numFmt')[0]
     ?.getAttribute('formatCode');
@@ -1379,9 +1495,11 @@ const syncDataLabels = (doc, seriesNodes, data) => {
       labels,
       // формат подписей страна может задать сама: у мелких долей шаблонные
       // десятые давали бы «0,0%» на каждой полосе
-      withoutUnit(data.labelNumFmt
-        || (seriesFormat && seriesFormat !== 'General' ? seriesFormat : axisFormat), commas),
-      Boolean(data.labelNumFmt)
+      data.nativeLabelNumFmt && data.series?.[seriesIndex]?.axis !== 'secondary'
+        ? data.nativeLabelNumFmt
+        : withoutUnit(data.labelNumFmt
+          || (seriesFormat && seriesFormat !== 'General' ? seriesFormat : axisFormat), commas),
+      Boolean(data.labelNumFmt || data.nativeLabelNumFmt)
     );
 
     // Одинаковые значения гасятся только у линий: там подписи стоят в одной
@@ -1476,16 +1594,22 @@ const hideTightLabels = (doc, seriesNodes, data, box) => {
   seriesNodes.forEach((ser, seriesIndex) => {
     const labels = child(ser, NS.c, 'dLbls');
     if (!labels || !labelsEnabled(labels)) return;
-    const size = labels.getElementsByTagNameNS(NS.a, 'defRPr')[0]?.getAttribute('sz');
+    const font = labels.getElementsByTagNameNS(NS.a, 'defRPr')[0];
+    const size = font?.getAttribute('sz');
     const fontPx = size ? Number(size) / PX_PER_FONT_UNIT : 8;
     const formatCode = child(labels, NS.c, 'numFmt')?.getAttribute('formatCode') || '';
+    const format = makeFormatter(formatCode);
 
     (seriesData[seriesIndex].values || []).forEach((value, index) => {
       if (value === null || value === undefined || !totals[index]) return;
       const segment = (plotWidth * value) / totals[index];
-      if (segment < 0.8 * labelWidth(value, formatCode, fontPx)) {
-        upsertLabelDelete(labels, index);
-      }
+      const minWidth = Number.isFinite(data.nativeSegmentLabelPadding)
+        ? labelWidth(value, formatCode, fontPx) + data.nativeSegmentLabelPadding
+        : 0.8 * labelWidth(value, formatCode, fontPx);
+      const fits = Number.isFinite(data.segmentLabelPadding)
+        ? fitsInsideSegment(segment, format(value), fontPx, data.segmentLabelPadding, font?.getAttribute('b') === '1')
+        : segment >= minWidth;
+      if (!fits) upsertLabelDelete(labels, index);
     });
   });
 };
@@ -1495,13 +1619,13 @@ const hideTightLabels = (doc, seriesNodes, data, box) => {
 // с названиями культур, а в половинном блоке слайда плашки стоят левее, и
 // номера вылезали между ними и подписями. На слайде номера стираются —
 // уровень остаётся (раскладка оси та же), веб их и не рисует.
-const blankNumberLevels = (doc) => {
+const blankNumberLevels = (doc, preserveGroups = false) => {
   Array.from(doc.getElementsByTagNameNS(NS.c, 'multiLvlStrCache')).forEach((cache) => {
     const levels = Array.from(cache.getElementsByTagNameNS(NS.c, 'lvl'));
     levels.slice(1).forEach((level) => {
       const values = Array.from(level.getElementsByTagNameNS(NS.c, 'v'));
       if (values.length && values.every((node) => /^\d+$/.test(node.textContent.trim()))) {
-        values.forEach((node) => { node.textContent = ''; });
+        values.forEach((node) => { node.textContent = preserveGroups ? '\u00a0' : ''; });
       }
     });
   });
@@ -1553,6 +1677,18 @@ const labelsAtBarEnds = (doc) => {
 
 // Рамка легенды из данных (доли рамки диаграммы): у половинного сельского
 // хозяйства легенда шире шаблонной, чтобы пункты шли в одну строку.
+const setNativeLegendPosition = (doc, position) => {
+  if (!['t', 'b', 'l', 'r', 'tr'].includes(position)) return;
+  const legend = doc.getElementsByTagNameNS(NS.c, 'legend')[0];
+  if (!legend) return;
+  let node = child(legend, NS.c, 'legendPos');
+  if (!node) {
+    node = doc.createElementNS(NS.c, 'c:legendPos');
+    legend.insertBefore(node, legend.firstChild);
+  }
+  node.setAttribute('val', position);
+};
+
 const setLegendLayout = (doc, box) => {
   const legend = doc.getElementsByTagNameNS(NS.c, 'legend')[0];
   if (!legend || !box) return;
@@ -1606,9 +1742,12 @@ const hideSmallPieLabels = (doc, data) => {
   seriesNodes.forEach((ser, seriesIndex) => {
     const labels = child(ser, NS.c, 'dLbls');
     if (!labels || !labelsEnabled(labels)) return;
-    (data.series?.[seriesIndex]?.values || []).forEach((value, index) => {
-      if (value === null || value === undefined) return;
-      if (Number(value) <= PIE_LABEL_MIN_SHARE + 1e-9) upsertLabelDelete(labels, index);
+    const values = data.series?.[seriesIndex]?.values || [];
+    const total = data.pieLabelPosition === 'ctr'
+      ? values.reduce((sum, value) => sum + (Number.isFinite(value) && value > 0 ? value : 0), 0) : 1;
+    values.forEach((value, index) => {
+      if (value === null || value === undefined || !total) return;
+      if (Number(value) / total <= PIE_LABEL_MIN_SHARE + 1e-9) upsertLabelDelete(labels, index);
     });
   });
 };
@@ -1622,6 +1761,35 @@ const hideSmallPieLabels = (doc, data) => {
 // не ложится на кольцо, соседей, легенду и тексты листа рядом (avoid).
 // PowerPoint хранит сдвиг подписи от середины кольца на её биссектрисе.
 const setPieLabelOffsets = (doc, data, box, plot, id, avoid = []) => {
+  if (data.pieLabelPosition === 'ctr'
+    && (doc.getElementsByTagNameNS(NS.c, 'doughnutChart').length
+      || doc.getElementsByTagNameNS(NS.c, 'pieChart').length)) {
+    Array.from(doc.getElementsByTagNameNS(NS.c, 'dLbls')).forEach((labels) => {
+      children(labels, NS.c, 'dLbl').forEach((label) => {
+        ['layout', 'dLblPos'].forEach((name) => children(label, NS.c, name).forEach((node) => label.removeChild(node)));
+      });
+      children(labels, NS.c, 'dLblPos').forEach((position) => labels.removeChild(position));
+    });
+    Array.from(doc.getElementsByTagNameNS(NS.c, 'ser')).forEach((series, seriesIndex) => {
+      const labels = child(series, NS.c, 'dLbls');
+      if (!labels || !labelsEnabled(labels)) return;
+      Object.entries(data.series?.[seriesIndex]?.labels?.points || {}).forEach(([index, point]) => {
+        const color = point?.font?.color;
+        if (point?.delete || !/^#[0-9a-f]{6}$/i.test(color || '')) return;
+        upsertLabelFormat(labels, Number(index), point.numFmt || child(labels, NS.c, 'numFmt')?.getAttribute('formatCode') || 'General');
+        const label = children(labels, NS.c, 'dLbl').find((node) => child(node, NS.c, 'idx')?.getAttribute('val') === String(index));
+        const properties = label?.getElementsByTagNameNS(NS.a, 'defRPr')[0];
+        if (!properties) return;
+        children(properties, NS.a, 'solidFill').forEach((node) => properties.removeChild(node));
+        const fill = doc.createElementNS(NS.a, 'a:solidFill');
+        const rgb = doc.createElementNS(NS.a, 'a:srgbClr');
+        rgb.setAttribute('val', color.slice(1).toUpperCase());
+        fill.appendChild(rgb);
+        properties.insertBefore(fill, properties.firstChild);
+      });
+    });
+    return;
+  }
   if (data.keepLabelOffsets || !box) return;
   if (!doc.getElementsByTagNameNS(NS.c, 'doughnutChart').length
     && !doc.getElementsByTagNameNS(NS.c, 'pieChart').length) return;
@@ -1629,6 +1797,17 @@ const setPieLabelOffsets = (doc, data, box, plot, id, avoid = []) => {
   const hole = Number(holeNode?.getAttribute('val') || 50);
   const chart = (id && applyContent(layoutElement(id), { charts: { [id]: data } })?.chart) || data;
   const [, , width, height] = box;
+  // The compact registered tourism frame belongs to template_3.
+  const compactTourism = layoutOverride?.template
+    && /(?:^|-)inbound_arrivals_chart$/.test(id || '')
+    && width < 240 && height < 140;
+  const legend = compactTourism && chart.legend?.box;
+  const labelAvoid = legend ? [...avoid, {
+    left: legend.x * width - 2,
+    right: (legend.x + legend.w) * width + 2,
+    top: legend.y * height - 2,
+    bottom: (legend.y + legend.h) * height + 2,
+  }] : avoid;
   const cx = plot ? (plot.x + plot.w / 2) * width : width / 2;
   const cy = plot ? (plot.y + plot.h / 2) * height : height / 2;
   const outer = plot ? Math.min(plot.w * width, plot.h * height) / 2 : Math.min(width, height) / 2 - 16;
@@ -1654,13 +1833,16 @@ const setPieLabelOffsets = (doc, data, box, plot, id, avoid = []) => {
     const positions = layoutPieLabels({
       values: slices.map((slice) => slice.value),
       lines,
-      font: spec?.font || {},
+      // Virtual measurement padding only; authored chart font is preserved.
+      font: compactTourism
+        ? { ...(spec?.font || {}), sz: (spec?.font?.sz || 9.33) + 2 }
+        : spec?.font || {},
       width,
       height,
       cx,
       cy,
       outer,
-      avoid,
+      avoid: labelAvoid,
     });
     let passed = 0;
     const offsets = slices.map((slice, index) => {
@@ -1745,10 +1927,10 @@ const lineCategoryStep = (doc, data, box, id) => {
   return Math.max(1, Math.ceil(categories.length / fits));
 };
 
-const setCategoryLabelSkip = (doc, step) => {
+const setCategoryLabelSkip = (doc, step, keepEveryLabel = false) => {
   Array.from(doc.getElementsByTagNameNS(NS.c, 'catAx')).forEach((axis) => {
     const node = child(axis, NS.c, 'tickLblSkip');
-    if (step <= 1) {
+    if (step <= 1 && !keepEveryLabel) {
       if (node) axis.removeChild(node);
       return;
     }
@@ -1774,7 +1956,12 @@ const setTableCell = (cell, value) => {
   if (body) {
     children(body, NS.a, 'p').slice(1).forEach((extra) => body.removeChild(extra));
   }
-  Array.from(cell.getElementsByTagNameNS(NS.a, 't')).forEach((text, index) => {
+  const runs = Array.from(cell.getElementsByTagNameNS(NS.a, 't'));
+  if (body && !runs.length && String(value).trim()) {
+    setParagraphs(body, [[String(value)]]);
+    return;
+  }
+  runs.forEach((text, index) => {
     text.textContent = index === 0 ? value : '';
   });
 };
@@ -1927,7 +2114,7 @@ const fillCxLevel = (level, values, { compressRepeats = false } = {}) => {
 
 const setCxFormula = (dimension, formula) => {
   const node = dimension && child(dimension, NS.cx, 'f');
-  if (node) node.textContent = formula;
+  if (node) { node.textContent = formula; node.setAttribute('dir', 'col'); }
 };
 
 const upsertCxLabels = (series) => {
@@ -1966,8 +2153,10 @@ const upsertCxLabels = (series) => {
   visibility.setAttribute('value', '1');
 };
 
-const setTreemapColors = (series, nodes) => {
-  children(series, NS.cx, 'dataPt').forEach((point) => series.removeChild(point));
+const setTreemapColors = (series, nodes, preserveOutline = false) => {
+  const points = children(series, NS.cx, 'dataPt');
+  const outline = preserveOutline ? child(child(points[0], NS.cx, 'spPr'), NS.a, 'ln') : null;
+  points.forEach((point) => series.removeChild(point));
   const before = Array.from(series.childNodes).find(
     (node) => node.nodeType === 1
       && node.namespaceURI === NS.cx
@@ -1986,6 +2175,7 @@ const setTreemapColors = (series, nodes) => {
     rgb.setAttribute('val', color);
     fill.appendChild(rgb);
     shape.appendChild(fill);
+    if (outline) shape.appendChild(outline.cloneNode(true));
     point.appendChild(shape);
     series.insertBefore(point, before);
   };
@@ -2057,7 +2247,7 @@ const setCxLabelFont = (series, size) => {
     // кегль автоподписей PowerPoint берёт из endParaRPr, а не из defRPr —
     // проверено рендером: defRPr он игнорирует
     const endRun = doc.createElementNS(NS.a, 'a:endParaRPr');
-    endRun.setAttribute('lang', 'en-US');
+    endRun.setAttribute('lang', 'ru-RU');
     paragraph.appendChild(endRun);
     txPr.appendChild(paragraph);
     const numberFormat = child(labels, NS.cx, 'numFmt');
@@ -2073,11 +2263,11 @@ const setCxLabelFont = (series, size) => {
   });
 };
 
-const hideTreemapBranchLabels = (series, nodes) => {
+const hideTreemapBranchLabels = (series, nodes, keepWrapping = false) => {
   const labels = child(series, NS.cx, 'dataLabels');
   if (!labels) return;
   const body = child(labels, NS.cx, 'txPr')?.getElementsByTagNameNS(NS.a, 'bodyPr')[0];
-  if (body) body.setAttribute('wrap', 'none');
+  if (body && !keepWrapping) body.setAttribute('wrap', 'none');
   [...children(labels, NS.cx, 'dataLabel'), ...children(labels, NS.cx, 'dataLabelHidden')]
     .forEach((node) => labels.removeChild(node));
   // номера точек — обходом дерева, как в setTreemapColors: ветка занимает
@@ -2096,6 +2286,8 @@ const hideTreemapBranchLabels = (series, nodes) => {
     index += 1;
   });
 };
+
+const economyTreemapDecimals = (data) => data.editableEconomy || (data.authoredEconomy && data.econSharePrecision === 1);
 
 const setTreemap = (doc, data, box) => {
   const nodes = (data.nodes || [])
@@ -2128,7 +2320,8 @@ const setTreemap = (doc, data, box) => {
   // рисует веб (slideChart → cellLabels), так же и в образце шаблона.
   const leaves = nodes.map((node) => {
     const name = node.path[node.path.length - 1];
-    return layoutOverride ? String(name).trim().split(/\s+/).join('\n') : name;
+    return layoutOverride && !data.editableEconomy && !data.authoredEconomy
+      ? String(name).trim().split(/\s+/).join('\n') : name;
   });
   const parents = nodes.map((node) => (
     node.path.length > 1 ? node.path.slice(0, -1).join(' / ') : null
@@ -2149,15 +2342,40 @@ const setTreemap = (doc, data, box) => {
   const txValue = txData && child(txData, NS.cx, 'v');
   if (txValue) txValue.textContent = 'Доля ВВП';
 
-  setTreemapColors(series, nodes);
+  setTreemapColors(series, nodes, data.authoredEconomy);
   upsertCxLabels(series);
   // На слайде кегль и раскладка подписей — из его шаблона (5 pt, название
   // и доля в две строки); подписи веток («Облигации» над листом
   // «Облигации») прячутся по данным страны, а не по номерам образца, и
   // ручные подписи образца («Международные организации 4%») снимаются.
   // Тот же вид рисует веб (slideChart → cellLabels).
-  if (layoutOverride) hideTreemapBranchLabels(series, nodes);
+  if (layoutOverride || data.editableEconomy) hideTreemapBranchLabels(series, nodes, data.authoredEconomy);
   else setCxLabelFont(series, treemapLabelFont(nodes, box));
+  if (economyTreemapDecimals(data)) {
+    const format = '0,0%';
+    numberLevel.setAttribute('formatCode', format);
+    child(child(series, NS.cx, 'dataLabels'), NS.cx, 'numFmt').setAttribute('formatCode', format);
+  }
+  if (data.editableEconomy) {
+    const labels = child(series, NS.cx, 'dataLabels');
+    const body = child(labels, NS.cx, 'txPr')?.getElementsByTagNameNS(NS.a, 'bodyPr')[0];
+    if (body) body.setAttribute('wrap', 'square');
+    setCxLabelFont(series, 5.5);
+    const layout = child(series, NS.cx, 'layoutPr');
+    const parentLabel = layout && child(layout, NS.cx, 'parentLabelLayout');
+    if (parentLabel) parentLabel.setAttribute('val', 'none');
+    for (const point of children(series, NS.cx, 'dataPt')) {
+      const properties = child(point, NS.cx, 'spPr');
+      const line = appendElement(properties, NS.a, 'a:ln', { w: '6350' });
+      appendElement(appendElement(line, NS.a, 'a:solidFill'), NS.a, 'a:srgbClr', { val: 'FFFFFF' });
+    }
+    const chartProperties = child(doc.documentElement, NS.cx, 'spPr');
+    if (chartProperties) {
+      ['solidFill', 'noFill', 'gradFill', 'pattFill'].forEach(name =>
+        children(chartProperties, NS.a, name).forEach(node => chartProperties.removeChild(node)));
+      chartProperties.insertBefore(doc.createElementNS(NS.a, 'a:noFill'), chartProperties.firstChild);
+    }
+  }
 
   // Расположение подписи родителя («Баннер»/«Нет»/«Перекрытие») —
   // настройка автора в шаблоне, выгрузка её не переписывает: у структуры
@@ -2188,6 +2406,168 @@ const setSeriesFill = (ser, color) => {
   fill.appendChild(clr);
 };
 
+const setClonedSeriesIdentity = (node, nextId, uniqueIds) => {
+  const idx = child(node, NS.c, 'idx');
+  if (idx) idx.setAttribute('val', String(nextId));
+  // Office хранит GUID ряда отдельно от idx; копия получает свой GUID.
+  Array.from(node.getElementsByTagName('*')).filter((part) => part.localName === 'uniqueId')
+    .forEach((part) => {
+      const suffix = String(part.getAttribute('val')).match(/^\{[0-9a-f]{8}(-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})\}$/i)?.[1];
+      if (!suffix) return;
+      let counter = nextId;
+      let value;
+      do {
+        value = `{${counter.toString(16).padStart(8, '0')}${suffix}}`.toUpperCase();
+        counter += 1;
+      } while (uniqueIds.has(value));
+      part.setAttribute('val', value);
+      uniqueIds.add(value);
+    });
+};
+
+const selectSourceSeries = (doc, templateSeries, seriesData) => {
+  // sourceSeriesIndex – позиция исходного c:ser целевого шаблона до удаления рядов.
+  // cloneSourceSeriesIndex копирует оформление донора в отдельный новый ряд.
+  const selection = seriesData.map((item, position) => ({
+    source: item.cloneSourceSeriesIndex !== undefined
+      ? item.cloneSourceSeriesIndex
+      : item.sourceSeriesIndex === undefined ? position : item.sourceSeriesIndex,
+    clone: item.cloneSourceSeriesIndex !== undefined,
+  }));
+  const originals = selection.filter((item) => !item.clone).map((item) => item.source);
+  if (selection.some(({ source }) => !Number.isInteger(source) || source < 0 || source >= templateSeries.length)
+    || seriesData.some((item) => item.cloneSourceSeriesIndex !== undefined && item.sourceSeriesIndex !== undefined)
+    || new Set(originals).size !== originals.length) {
+    throw new Error('Неверный или повторяющийся sourceSeriesIndex / cloneSourceSeriesIndex диаграммы');
+  }
+  const sourceIds = templateSeries.map((ser) => Number(child(ser, NS.c, 'idx')?.getAttribute('val')))
+    .filter(Number.isInteger);
+  let nextId = Math.max(-1, ...sourceIds) + 1;
+  const uniqueIds = new Set(Array.from(doc.getElementsByTagName('*'))
+    .filter((node) => node.localName === 'uniqueId')
+    .map((node) => String(node.getAttribute('val')).toUpperCase()));
+  const selected = selection.map((item) => {
+    const donor = templateSeries[item.source];
+    const node = item.clone ? donor.cloneNode(true) : donor;
+    if (item.clone) {
+      setClonedSeriesIdentity(node, nextId, uniqueIds);
+      nextId += 1;
+    }
+    return { ...item, node, parent: donor.parentNode };
+  });
+  const active = selected.map((item) => item.node);
+  const parents = new Map();
+  templateSeries.forEach((ser) => {
+    if (!parents.has(ser.parentNode)) parents.set(ser.parentNode, []);
+    parents.get(ser.parentNode).push(ser);
+  });
+  parents.forEach((original, parent) => {
+    const anchor = original[original.length - 1].nextSibling;
+    const chosen = selected.filter((item) => item.parent === parent).map((item) => item.node);
+    original.forEach((ser) => parent.removeChild(ser));
+    chosen.forEach((ser) => parent.insertBefore(ser, anchor));
+  });
+  active.forEach((ser, index) => {
+    // idx сохраняет исходную палитру Office, order задаёт порядок новых данных.
+    const order = child(ser, NS.c, 'order');
+    if (order) order.setAttribute('val', String(index));
+  });
+
+  const legend = doc.getElementsByTagNameNS(NS.c, 'legend')[0];
+  if (legend) {
+    const barDir = doc.getElementsByTagNameNS(NS.c, 'barDir')[0]?.getAttribute('val');
+    const grouping = doc.getElementsByTagNameNS(NS.c, 'grouping')[0]?.getAttribute('val');
+    const reverse = barDir === 'col' && ['stacked', 'percentStacked'].includes(grouping);
+    const sourceOrder = templateSeries.map((_, index) => index);
+    const targetOrder = [...selected];
+    if (reverse) { sourceOrder.reverse(); targetOrder.reverse(); }
+    const sourceEntries = new Map();
+    children(legend, NS.c, 'legendEntry').forEach((entry) => {
+      const index = child(entry, NS.c, 'idx');
+      if (index) sourceEntries.set(sourceOrder[Number(index.getAttribute('val'))], entry.cloneNode(true));
+    });
+    children(legend, NS.c, 'legendEntry').forEach((entry) => {
+      const index = child(entry, NS.c, 'idx');
+      if (!index) return;
+      const source = sourceOrder[Number(index.getAttribute('val'))];
+      const position = targetOrder.findIndex((item) => !item.clone && item.source === source);
+      if (position < 0) legend.removeChild(entry);
+      else index.setAttribute('val', String(position));
+    });
+    targetOrder.forEach((item, position) => {
+      const original = item.clone && sourceEntries.get(item.source);
+      if (!original) return;
+      const entry = original.cloneNode(true);
+      child(entry, NS.c, 'idx').setAttribute('val', String(position));
+      const anchor = ['layout', 'overlay', 'spPr', 'txPr', 'extLst']
+        .map((name) => child(legend, NS.c, name)).find(Boolean);
+      legend.insertBefore(entry, anchor || null);
+    });
+  }
+  return active;
+};
+
+const setClonedSeriesColor = (ser, color) => {
+  const hex = String(color).replace('#', '').toUpperCase();
+  if (!/^[0-9A-F]{6}([0-9A-F]{2})?$/.test(hex)) return;
+  const paint = (properties, isLine = false) => {
+    ['noFill', 'solidFill', 'gradFill', 'blipFill', 'pattFill', 'grpFill'].forEach((name) => {
+      children(properties, NS.a, name).forEach((node) => properties.removeChild(node));
+    });
+    const fill = properties.ownerDocument.createElementNS(NS.a, 'a:solidFill');
+    const rgb = appendElement(fill, NS.a, 'a:srgbClr', { val: hex.slice(0, 6) });
+    if (hex.length === 8) appendElement(rgb, NS.a, 'a:alpha', {
+      val: Math.round((parseInt(hex.slice(6), 16) / 255) * 100000),
+    });
+    const afterFill = ['ln', 'effectLst', 'effectDag', 'scene3d', 'sp3d', 'extLst']
+      .map((name) => child(properties, NS.a, name)).find(Boolean);
+    properties.insertBefore(fill, isLine ? properties.firstChild : afterFill || null);
+  };
+  const lineColor = (properties) => {
+    let line = child(properties, NS.a, 'ln');
+    if (!line) {
+      line = properties.ownerDocument.createElementNS(NS.a, 'a:ln');
+      const anchor = ['effectLst', 'effectDag', 'scene3d', 'sp3d', 'extLst']
+        .map((name) => child(properties, NS.a, name)).find(Boolean);
+      properties.insertBefore(line, anchor || null);
+    }
+    paint(line, true);
+  };
+  let properties = child(ser, NS.c, 'spPr');
+  if (!properties) {
+    properties = ser.ownerDocument.createElementNS(NS.c, 'c:spPr');
+    const anchor = ['marker', 'dPt', 'dLbls', 'trendline', 'errBars', 'cat', 'val', 'smooth', 'extLst']
+      .map((name) => child(ser, NS.c, name)).find(Boolean);
+    ser.insertBefore(properties, anchor || null);
+  }
+  lineColor(properties);
+  const marker = child(ser, NS.c, 'marker');
+  if (marker) {
+    let markerProperties = child(marker, NS.c, 'spPr');
+    if (!markerProperties) {
+      markerProperties = marker.ownerDocument.createElementNS(NS.c, 'c:spPr');
+      marker.insertBefore(markerProperties, child(marker, NS.c, 'extLst'));
+    }
+    paint(markerProperties);
+    lineColor(markerProperties);
+  }
+};
+
+const transparentChartBackground = (doc) => {
+  const plot = doc.getElementsByTagNameNS(NS.c, 'plotArea')[0];
+  [doc.documentElement, plot].filter(Boolean).forEach((owner) => {
+    const properties = child(owner, NS.c, 'spPr');
+    if (!properties) return;
+    ['noFill', 'solidFill', 'gradFill', 'blipFill', 'pattFill', 'grpFill'].forEach((name) => {
+      children(properties, NS.a, name).forEach((node) => properties.removeChild(node));
+    });
+    const fill = doc.createElementNS(NS.a, 'a:noFill');
+    const anchor = ['ln', 'effectLst', 'effectDag', 'scene3d', 'sp3d', 'extLst']
+      .map((name) => child(properties, NS.a, name)).find(Boolean);
+    properties.insertBefore(fill, anchor || null);
+  });
+};
+
 const setChart = (doc, data, box, id, avoid = []) => {
   if (data.nodes) {
     setTreemap(doc, data, box);
@@ -2196,18 +2576,28 @@ const setChart = (doc, data, box, id, avoid = []) => {
 
   const categories = data.categories;
   const seriesData = data.series || [];
-  const seriesNodes = Array.from(doc.getElementsByTagNameNS(NS.c, 'ser'));
+  let seriesNodes = Array.from(doc.getElementsByTagNameNS(NS.c, 'ser'));
   const templateCount = seriesNodes.length;
+  const hasSourceSeries = seriesData.some((item) => (
+    item.sourceSeriesIndex !== undefined || item.cloneSourceSeriesIndex !== undefined
+  ));
   // Диаграмма без единого ряда в шаблоне (пустая копия в запаркованном
   // блоке): копировать нечего, оставляем её как есть — правило то же
   // в fill_template.py
   if (!templateCount) return;
+  if (hasSourceSeries) seriesNodes = selectSourceSeries(doc, seriesNodes, seriesData);
 
   if ((data.flatCategories || data.plotLayout) && data.plot) setPlotLayout(doc, data.plot);
   if (data.catNoRotate) keepCategoriesHorizontal(doc);
   if (data.labelsOutEnd) labelsAtBarEnds(doc);
-  if (data.legendSize) setLegendFont(doc, data.legendSize);
-  if (data.legendBox) setLegendLayout(doc, data.legendBox);
+  const preserveLegend = Boolean(data.preserveAuthoredLegend);
+  if (data.legendSize && !data.keepTemplateFonts && !preserveLegend) setLegendFont(doc, data.legendSize);
+  if (data.legendBox && (!preserveLegend || data.authoredLegendBoxAdjusted)) setLegendLayout(doc, data.legendBox);
+  if (data.nativeLegendPos && !preserveLegend) setNativeLegendPosition(doc, data.nativeLegendPos);
+  if (data.nativeLegendItems && !preserveLegend) {
+    const legend = doc.getElementsByTagNameNS(NS.c, 'legend')[0];
+    if (legend) legend.parentNode.removeChild(legend);
+  }
 
   if (FOOD_COLUMN_GAPS[id] !== undefined) {
     Array.from(doc.getElementsByTagNameNS(NS.c, 'barChart')).forEach((bar) => {
@@ -2219,13 +2609,18 @@ const setChart = (doc, data, box, id, avoid = []) => {
   // дорог): недостающие дописываются копиями последнего со своими
   // idx/order; цвет и подписи им, как и остальным, задают данные.
   // Правило то же в fill_template.py.
+  let nextSeriesId = Math.max(-1, ...seriesNodes.map((ser) => Number(child(ser, NS.c, 'idx')?.getAttribute('val')))
+    .filter(Number.isInteger)) + 1;
+  const uniqueIds = new Set(Array.from(doc.getElementsByTagName('*'))
+    .filter((node) => node.localName === 'uniqueId')
+    .map((node) => String(node.getAttribute('val')).toUpperCase()));
   while (seriesNodes.length < seriesData.length) {
     const last = seriesNodes[seriesNodes.length - 1];
     const clone = last.cloneNode(true);
-    ['idx', 'order'].forEach((name) => {
-      const marker = child(clone, NS.c, name);
-      if (marker) marker.setAttribute('val', String(seriesNodes.length));
-    });
+    setClonedSeriesIdentity(clone, nextSeriesId, uniqueIds);
+    nextSeriesId += 1;
+    const order = child(clone, NS.c, 'order');
+    if (order) order.setAttribute('val', String(seriesNodes.length));
     last.parentNode.insertBefore(clone, last.nextSibling);
     seriesNodes.push(clone);
   }
@@ -2263,12 +2658,13 @@ const setChart = (doc, data, box, id, avoid = []) => {
       const direct = tx && child(tx, NS.c, 'v');
       if (direct) direct.textContent = next.name;
     }
-    if (next.color) setSeriesFill(ser, next.color);
+    if (next.color && !hasSourceSeries) setSeriesFill(ser, next.color);
+    if (next.color && next.cloneSourceSeriesIndex !== undefined) setClonedSeriesColor(ser, next.color);
     // При сдвинутом составе рядов точечные заливки шаблона снимаются:
     // они относятся к другим рядам (у Южного Судана пять продуктов,
     // и «Ямс» красился перекрашенной точкой шаблонного «Маниока»).
     // Правило то же в content.js (applyChart) и fill_template.py.
-    if (seriesData.length !== templateCount && !next.points) {
+    if (!hasSourceSeries && seriesData.length !== templateCount && !next.points) {
       children(ser, NS.c, 'dPt').forEach((point) => ser.removeChild(point));
     }
     // заливка точки в шаблоне закреплена за позицией (у графика воды так
@@ -2278,7 +2674,20 @@ const setChart = (doc, data, box, id, avoid = []) => {
         child(point, NS.c, 'idx')?.getAttribute('val'), point,
       ]));
       Object.entries(next.points).forEach(([position, color]) => {
-        const point = byIndex.get(String(position));
+        let point = byIndex.get(String(position));
+        if (!point && /^#[0-9a-f]{6}(?:[0-9a-f]{2})?$/i.test(color || '')) {
+          point = doc.createElementNS(NS.c, 'c:dPt');
+          const idx = doc.createElementNS(NS.c, 'c:idx');
+          idx.setAttribute('val', String(position));
+          point.appendChild(idx);
+          const properties = doc.createElementNS(NS.c, 'c:spPr');
+          properties.appendChild(doc.createElementNS(NS.a, 'a:solidFill'));
+          point.appendChild(properties);
+          const anchor = Array.from(ser.childNodes).find(node => node.namespaceURI === NS.c
+            && ['dLbls', 'trendline', 'errBars', 'cat', 'val', 'xVal', 'yVal', 'bubbleSize', 'smooth', 'extLst'].includes(node.localName));
+          ser.insertBefore(point, anchor || null);
+          byIndex.set(String(position), point);
+        }
         if (point) setSeriesFill(point, color);
       });
     }
@@ -2286,22 +2695,43 @@ const setChart = (doc, data, box, id, avoid = []) => {
 
   const activeSeries = seriesNodes.slice(0, seriesData.length);
   dropAutoTitle(doc);
-  rebuildSeriesLabels(activeSeries, data, seriesData.length !== templateCount);
+  rebuildSeriesLabels(activeSeries, data, !hasSourceSeries && seriesData.length !== templateCount);
   setChartFormulas(activeSeries, data);
   setValueAxisScale(doc, data, box);
-  syncDataLabels(doc, activeSeries, data);
+  syncDataLabels(doc, activeSeries, data, box);
   hideTightLabels(doc, activeSeries, data, box);
-  if (data.catSize) setCategoryFont(doc, data.catSize);
-  if (layoutOverride) blankNumberLevels(doc);
+  if (data.catSize && !data.keepTemplateFonts) setCategoryFont(doc, data.catSize);
+  const rowLabelSize = data.rowLabelSize ?? data.resourceRowsFont;
+  if (rowLabelSize && !data.keepTemplateFonts) {
+    const units = String(Math.round(rowLabelSize * PX_PER_FONT_UNIT));
+    Array.from(doc.getElementsByTagNameNS(NS.c, 'dLbls')).forEach(labels => {
+      for (const name of ['defRPr', 'rPr', 'endParaRPr']) {
+        Array.from(labels.getElementsByTagNameNS(NS.a, name)).forEach(node => node.setAttribute('sz', units));
+      }
+    });
+  }
+  if (data.resourceRowsFont) {
+    Array.from(doc.getElementsByTagNameNS(NS.c, 'catAx')).forEach(axis => {
+      for (const name of ['tickLblSkip', 'tickMarkSkip']) {
+        let node = child(axis, NS.c, name);
+        if (!node) { node = doc.createElementNS(NS.c, 'c:' + name); axis.appendChild(node); }
+        node.setAttribute('val', '1');
+      }
+    });
+  }
+  if (layoutOverride && !data.keepNumberedGroups) blankNumberLevels(doc, /(?:^|-)agro_chart$/.test(id || ''));
   if (layoutOverride && id && id.slice(id.indexOf('-') + 1) === 'generation_chart') {
     hideSmallShareLabels(doc, activeSeries, data, GENERATION_HIDDEN_PERCENT);
+    if (layoutOverride.template) transparentChartBackground(doc);
   }
   hideThinValueLabels(doc, box, id);
-  setCategoryLabelSkip(doc, lineCategoryStep(doc, data, box, id));
+  const splitResourceLabels = /(?:^|-)top_com_chart_res_type_[12]$/.test(id || '') && data.fullCategoryLabels;
+  setCategoryLabelSkip(doc, lineCategoryStep(doc, data, box, id),
+    Boolean(data.rowLabelSize || data.resourceRowsFont || splitResourceLabels));
   setPieLabelOffsets(doc, data, box, id ? chartPlot(id) : null, id, avoid);
   hideSmallPieLabels(doc, data);
-  showLegendEntries(doc, seriesData.length, data);
-  fitLegend(doc, data, box);
+  if (!hasSourceSeries) showLegendEntries(doc, seriesData.length, data);
+  if (!data.keepTemplateFonts && !preserveLegend) fitLegend(doc, data, box);
   // на слайде рамка области — из его шаблона (как в вебе): отступы
   // RESOURCE_PLOT сняты с листа дашборда и ужимали полосы
   if (id === RESOURCE_CHART_ID && !layoutOverride) setResourcePlotArea(doc, box);
@@ -2329,7 +2759,7 @@ const makeNumberCell = (doc, address, value) => {
   return cell;
 };
 
-const fillWorkbookSheet = (doc, data) => {
+const fillWorkbookSheet = (doc, data, options = {}) => {
   const sheetData = doc.getElementsByTagNameNS(NS.x, 'sheetData')[0];
   if (!sheetData) throw new Error('во встроенной книге отсутствует sheetData');
 
@@ -2364,42 +2794,103 @@ const fillWorkbookSheet = (doc, data) => {
     return;
   }
 
-  const categories = data.categories || [];
-  const series = data.series || [];
+  const plan = chartWorkbookData(data, options);
   const header = doc.createElementNS(NS.x, 'row');
   header.setAttribute('r', '1');
-  header.appendChild(makeStringCell(doc, 'A1', 'Категория'));
-  series.forEach((item, index) => {
-    header.appendChild(makeStringCell(doc, `${columnName(index + 2)}1`, item.name || `Ряд ${index + 1}`));
-  });
+  plan.headers.forEach((name, index) => header.appendChild(makeStringCell(doc, columnName(index + 1) + '1', name)));
   sheetData.appendChild(header);
-
-  categories.forEach((category, index) => {
+  plan.rows.forEach((values, index) => {
     const rowNumber = index + 2;
     const row = doc.createElementNS(NS.x, 'row');
     row.setAttribute('r', String(rowNumber));
-    row.appendChild(makeStringCell(doc, `A${rowNumber}`, category));
-    series.forEach((item, seriesIndex) => {
-      const value = item.values?.[index];
-      if (value === null || value === undefined || Number.isNaN(value)) return;
-      row.appendChild(makeNumberCell(
-        doc,
-        `${columnName(seriesIndex + 2)}${rowNumber}`,
-        value
-      ));
+    values.forEach((value, column) => {
+      if (value === null || value === undefined) return;
+      const address = columnName(column + 1) + rowNumber;
+      row.appendChild(typeof value === 'number' ? makeNumberCell(doc, address, value) : makeStringCell(doc, address, value));
     });
     sheetData.appendChild(row);
   });
-
   const dimension = doc.getElementsByTagNameNS(NS.x, 'dimension')[0];
-  if (dimension) {
-    const lastColumn = columnName(Math.max(series.length + 1, 1));
-    dimension.setAttribute('ref', `A1:${lastColumn}${Math.max(categories.length + 1, 1)}`);
-  }
+  if (dimension) dimension.setAttribute('ref', plan.dimension);
 };
 
-const makeChartWorkbook = async (zip, data) => {
-  const base = zip.file(BASE_WORKBOOK);
+
+const cleanWorkbookTables = async (workbook, sheetPath, sheetDoc) => {
+  for (const name of ['tableParts', 'autoFilter', 'sortState']) {
+    Array.from(sheetDoc.getElementsByTagNameNS(NS.x, name)).forEach(node => node.parentNode.removeChild(node));
+  }
+  const parts = sheetPath.split('/');
+  const file = parts.pop();
+  const relsPath = parts.join('/') + '/_rels/' + file + '.rels';
+  const relsFile = workbook.file(relsPath);
+  if (!relsFile) return;
+  const rels = parse(await relsFile.async('string'));
+  const removed = [];
+  Array.from(rels.getElementsByTagNameNS(PACKAGE_REL_NS, 'Relationship')).forEach(node => {
+    if (!(node.getAttribute('Type') || '').endsWith('/table')) return;
+    const target = resolvePackagePart(sheetPath, node.getAttribute('Target'));
+    removed.push('/' + target);
+    workbook.remove(target);
+    const targetParts = target.split('/');
+    const targetFile = targetParts.pop();
+    workbook.remove(targetParts.join('/') + '/_rels/' + targetFile + '.rels');
+    node.parentNode.removeChild(node);
+  });
+  if (rels.documentElement.childNodes.length) workbook.file(relsPath, serialize(rels));
+  else workbook.remove(relsPath);
+  const types = parse(await workbook.file('[Content_Types].xml').async('string'));
+  Array.from(types.getElementsByTagNameNS(types.documentElement.namespaceURI, 'Override')).forEach(node => {
+    if (removed.includes(node.getAttribute('PartName'))) node.parentNode.removeChild(node);
+  });
+  workbook.file('[Content_Types].xml', serialize(types));
+};
+
+const formatTreemapWorkbook = async (workbook, sheetDoc, data) => {
+  if (!Array.isArray(data.nodes)) return;
+  const stylesFile = workbook.file('xl/styles.xml');
+  if (!stylesFile) throw new Error('Во встроенной книге отсутствуют стили чисел');
+  const styles = parse(await stylesFile.async('string'));
+  const format = economyTreemapDecimals(data) ? '0.0%' : '0%';
+  let formatId = 9;
+  if (format !== '0%') {
+    let formats = styles.getElementsByTagNameNS(NS.x, 'numFmts')[0];
+    if (!formats) {
+      formats = styles.createElementNS(NS.x, 'numFmts');
+      styles.documentElement.insertBefore(formats, styles.documentElement.firstChild);
+    }
+    const existing = Array.from(formats.getElementsByTagNameNS(NS.x, 'numFmt'))
+      .find(node => node.getAttribute('formatCode') === format);
+    if (existing) formatId = Number(existing.getAttribute('numFmtId'));
+    else {
+      formatId = Math.max(163, ...Array.from(formats.getElementsByTagNameNS(NS.x, 'numFmt'))
+        .map(node => Number(node.getAttribute('numFmtId')) || 0)) + 1;
+      const node = styles.createElementNS(NS.x, 'numFmt');
+      node.setAttribute('numFmtId', String(formatId));
+      node.setAttribute('formatCode', format);
+      formats.appendChild(node);
+      formats.setAttribute('count', String(formats.getElementsByTagNameNS(NS.x, 'numFmt').length));
+    }
+  }
+  const xfs = styles.getElementsByTagNameNS(NS.x, 'cellXfs')[0];
+  if (!xfs) throw new Error('Во встроенной книге отсутствует cellXfs');
+  const entries = children(xfs, NS.x, 'xf');
+  let index = entries.findIndex(node => Number(node.getAttribute('numFmtId')) === formatId);
+  if (index < 0) {
+    const xf = entries[0].cloneNode(true);
+    xf.setAttribute('numFmtId', String(formatId));
+    xf.setAttribute('applyNumberFormat', '1');
+    index = entries.length;
+    xfs.appendChild(xf);
+    xfs.setAttribute('count', String(index + 1));
+  }
+  Array.from(sheetDoc.getElementsByTagNameNS(NS.x, 'c')).forEach(node => {
+    if (/^C(?:[2-9]|[1-9]\d+)$/.test(node.getAttribute('r') || '')) node.setAttribute('s', String(index));
+  });
+  workbook.file('xl/styles.xml', serialize(styles));
+};
+
+const makeChartWorkbook = async (zip, data, fallbackPath = null, options = {}) => {
+  const base = zip.file(BASE_WORKBOOK) || (fallbackPath ? zip.file(fallbackPath) : null);
   if (!base) return null;
 
   const workbook = await JSZip.loadAsync(await base.async('arraybuffer'));
@@ -2412,13 +2903,15 @@ const makeChartWorkbook = async (zip, data) => {
   sheet.setAttribute('name', 'data');
 
   const sheetRid = sheet.getAttributeNS(NS.r, 'id');
-  const sheetRel = Array.from(workbookRels.getElementsByTagName('Relationship'))
+  const sheetRel = Array.from(workbookRels.getElementsByTagNameNS(PACKAGE_REL_NS, 'Relationship'))
     .find((node) => node.getAttribute('Id') === sheetRid);
   if (!sheetRel) throw new Error('не найдена связь рабочего листа встроенной книги');
   const target = sheetRel.getAttribute('Target').replace(/^\/+/, '');
   const sheetPath = target.startsWith('xl/') ? target : `xl/${target}`;
   const sheetDoc = parse(await workbook.file(sheetPath).async('string'));
-  fillWorkbookSheet(sheetDoc, data);
+  fillWorkbookSheet(sheetDoc, data, options);
+  await cleanWorkbookTables(workbook, sheetPath, sheetDoc);
+  await formatTreemapWorkbook(workbook, sheetDoc, data);
 
   workbook.file(workbookPath, serialize(workbookDoc));
   workbook.file(sheetPath, serialize(sheetDoc));
@@ -2426,25 +2919,37 @@ const makeChartWorkbook = async (zip, data) => {
 };
 
 const attachChartWorkbook = async (zip, chartPath, chartDoc, data) => {
-  const bytes = await makeChartWorkbook(zip, data);
-  if (!bytes) return;
-
   const chartFile = chartPath.slice(chartPath.lastIndexOf('/') + 1);
   const chartStem = chartFile.replace(/\.xml$/i, '');
   const embeddingFile = `${chartStem}_data.xlsx`;
   const embeddingPath = `ppt/embeddings/${embeddingFile}`;
-  zip.file(embeddingPath, bytes);
-
   const relsPath = `ppt/charts/_rels/${chartFile}.rels`;
   const relsFile = zip.file(relsPath);
   const externalData = chartDoc.getElementsByTagNameNS(NS.c, 'externalData')[0]
     || chartDoc.getElementsByTagNameNS(NS.cx, 'externalData')[0];
-  if (!relsFile || !externalData) return;
-
-  const relsDoc = parse(await relsFile.async('string'));
-  const rId = externalData.getAttributeNS(NS.r, 'id');
-  const relationship = Array.from(relsDoc.getElementsByTagName('Relationship'))
+  const relsDoc = relsFile ? parse(await relsFile.async('string')) : null;
+  const rId = externalData?.getAttributeNS(NS.r, 'id');
+  const relationship = relsDoc && Array.from(relsDoc.getElementsByTagNameNS(PACKAGE_REL_NS, 'Relationship'))
     .find((node) => node.getAttribute('Id') === rId);
+  let fallbackPath = null;
+  if (relationship && relationship.getAttribute('TargetMode') !== 'External'
+    && relationship.getAttribute('Type') === PACKAGE_REL) {
+    const target = decodeURIComponent(relationship.getAttribute('Target') || '');
+    const basePath = target.startsWith('/') ? target.slice(1)
+      : chartPath.slice(0, chartPath.lastIndexOf('/') + 1) + target;
+    const parts = [];
+    basePath.split('/').forEach((part) => {
+      if (part === '..') parts.pop();
+      else if (part && part !== '.') parts.push(part);
+    });
+    fallbackPath = parts.join('/');
+  }
+  const nodes = Array.from(chartDoc.getElementsByTagNameNS(NS.c, 'ser'));
+  const multiLevel = Boolean(chartDoc.getElementsByTagNameNS(NS.c, 'multiLvlStrRef').length);
+  const workbookData = data.nodes ? data : workbookSeriesData(data, nodes);
+  const bytes = await makeChartWorkbook(zip, workbookData, fallbackPath, { multiLevel });
+  if (!bytes) return;
+  zip.file(embeddingPath, bytes);
   if (!relationship) return;
 
   relationship.setAttribute('Type', PACKAGE_REL);
@@ -2591,7 +3096,9 @@ const walk = (nodes, prefix, seen, content, onChart, onImage, onHyperlink,
     // Рамка блока из данных страны (boxes): примечание о железных дорогах
     // у страны без своих ж/д встаёт на место длины. Правило то же
     // в content.js и fill_template.py.
-    const boxOverride = content.boxes?.[id];
+    const boxOverride = nativeFoodTotalBox(
+      shapeName(node, index), content.boxes?.[id], Boolean(layoutOverride?.template)
+    );
     if (boxOverride) {
       const spPrBox = child(node, NS.p, 'spPr');
       // у таблиц (graphicFrame) рамка лежит не в spPr, а прямым p:xfrm
@@ -2651,7 +3158,7 @@ const walk = (nodes, prefix, seen, content, onChart, onImage, onHyperlink,
       const paragraphs = content.text?.[card.text];
       const template = layoutElement(card.text)?.text?.paragraphs || [];
       const filled = Array.isArray(paragraphs) && paragraphs.some((paragraph, index) => {
-        // null — абзац остаётся шаблонным (английский лист, см. lang.js):
+        // null – абзац сохраняет текст из шаблона:
         // заполнен, если заполнен шаблон
         if (paragraph === null) return (template[index]?.runs || []).some((run) => (run.t || '').trim());
         const runs = Array.isArray(paragraph) ? paragraph : paragraph?.runs || [];
@@ -2784,7 +3291,7 @@ const walk = (nodes, prefix, seen, content, onChart, onImage, onHyperlink,
           const height = tableValues.rowHeights[rowIndex];
           if (height) row.setAttribute('h', String(Math.round(height * EMU_PER_PX)));
         });
-      } else {
+      } else if (!tableValues.preserveRowHeights) {
         fixCardRows(node);
       }
       return;
@@ -2794,7 +3301,7 @@ const walk = (nodes, prefix, seen, content, onChart, onImage, onHyperlink,
     // Рамка из данных страны — тоже контент: статика альтернативных
     // блоков (ports_alt, rails_alt) переезжает на место без своего текста.
     // Правило то же в content.js (hasContentFor) и fill_template.py.
-    if (content.blankEmpty && !STRUCTURAL.has(id)
+    if (content.blankEmpty && !isStructural(id)
       && !paragraphs && !chartData && !imageData && !boxOverride) {
       // карточка проекта: колонка с названиями строк остаётся, значения
       // пустеют. Правило то же в content.js и fill_template.py.
@@ -2815,7 +3322,7 @@ const walk = (nodes, prefix, seen, content, onChart, onImage, onHyperlink,
         return;
       }
 
-      if (blankNode(node, tag, DECORATION.has(id)) === 'chart') {
+      if (blankNode(node, tag, isDecoration(id)) === 'chart') {
         const graphicData = node.getElementsByTagNameNS(NS.a, 'graphicData')[0];
         let emptyRid = null;
         if (graphicData) {
@@ -2860,8 +3367,13 @@ const walk = (nodes, prefix, seen, content, onChart, onImage, onHyperlink,
     if (paragraphs) {
       const txBody = child(node, NS.p, 'txBody');
       if (txBody) {
-        setParagraphs(txBody, paragraphs, onHyperlink);
-        if (NO_WRAP_HEADER_IDS.has(id)) {
+        if (layoutOverride?.template && Array.isArray(paragraphs)) {
+          setTemplateParagraphs(txBody, paragraphs, onHyperlink);
+        } else {
+          setParagraphs(txBody, paragraphs, onHyperlink);
+        }
+        const authoredPppWrap = id === 'p1-gdp_ppp' && layoutOverride?.elements.get(id)?.gdpCard;
+        if (NO_WRAP_HEADER_IDS.has(id) && !authoredPppWrap) {
           const bodyPr = child(txBody, NS.a, 'bodyPr');
           if (bodyPr) bodyPr.setAttribute('wrap', 'none');
         }
@@ -2964,6 +3476,7 @@ const walk = (nodes, prefix, seen, content, onChart, onImage, onHyperlink,
       // заменил его chartEx-данные данными страны, раскладку рисует сам
       // PowerPoint — как у графика долга
     }
+    if (content.onFilledNode && node.parentNode) content.onFilledNode(node, id);
   });
 };
 
@@ -3321,7 +3834,7 @@ const keepOnlyPages = async (zip, pages) => {
     const dir = path.slice(0, path.lastIndexOf('/'));
     const file = path.slice(path.lastIndexOf('/') + 1);
     zip.remove(`${dir}/_rels/${file}.rels`);
-    Array.from(types.getElementsByTagName('Override')).forEach((node) => {
+    Array.from(types.getElementsByTagNameNS(types.documentElement.namespaceURI, 'Override')).forEach((node) => {
       if (node.getAttribute('PartName') === `/${path}`) node.parentNode.removeChild(node);
     });
   };
@@ -3406,7 +3919,7 @@ const pieAvoid = (id, box, content) => {
     })
     .join(' ');
   const others = elements
-    .filter((element) => element.id.startsWith(prefix) && element.id !== id
+    .filter((element) => (layoutOverride?.template || element.id.startsWith(prefix)) && element.id !== id
       && element.kind === 'text' && !hidden.has(element.id))
     .map((element) => {
       const own = content.text?.[element.id];
@@ -3423,6 +3936,51 @@ const pieAvoid = (id, box, content) => {
 
 // Подстановка контента в один слайд пакета: тексты, рамки, скрытие по id,
 // диаграммы и картинки. Так заполняются листы дашборда и слайд.
+const appendNativeLegendItems = (doc, spTree, edit) => {
+  if (edit.data?.preserveAuthoredLegend) return;
+  const legend = edit.data?.nativeLegendItems;
+  if (!legend?.items?.length || !edit.box) return;
+  const ids = Array.from(doc.getElementsByTagNameNS(NS.p, 'cNvPr'))
+    .map((node) => Number(node.getAttribute('id'))).filter(Number.isFinite);
+  let nextId = Math.max(0, ...ids) + 1;
+  const [x, y, w, h] = edit.box;
+  const box = legend.box;
+  const left = x + w * box.x;
+  const top = y + h * box.y;
+  const width = w * box.w;
+  const height = h * box.h;
+  const rows = Math.ceil(legend.items.length / legend.columns);
+  const rowHeight = height / rows;
+  const lineCounts = legend.columns === 1 ? legend.items.map(item => item.lines?.length || 1) : null;
+  const lineHeight = lineCounts ? height / lineCounts.reduce((sum, count) => sum + count, 0) : rowHeight;
+  let nextRowTop = top;
+  const fontSize = legend.font?.sz || 6.19;
+  const marker = fontSize * .65;
+  const gap = fontSize * .2;
+  const split = legend.split || .5;
+  const columnWidths = legend.columnWidths || (legend.columns === 2
+    ? [split, 1 - split] : Array(legend.columns).fill(1 / legend.columns));
+  const emu = (rect) => Object.fromEntries(Object.entries(rect)
+    .map(([key, value]) => [key, value * EMU_PER_PX]));
+  legend.items.forEach((item, index) => {
+    const column = Math.floor(index / rows);
+    const row = index % rows;
+    const columnLeft = left + width * columnWidths.slice(0, column).reduce((sum, part) => sum + part, 0);
+    const columnWidth = width * columnWidths[column] - gap;
+    const rowTop = lineCounts ? nextRowTop : top + row * rowHeight;
+    const itemHeight = lineCounts ? lineHeight * lineCounts[index] : rowHeight;
+    nextRowTop += itemHeight;
+    const name = `${edit.id}_native_legend_${index + 1}`;
+    spTree.appendChild(createRectShape(doc, nextId++, `${name}_icon`, emu({
+      x: columnLeft, y: rowTop + (itemHeight - marker) / 2, w: marker, h: marker,
+    }), item.color || '#000000'));
+    spTree.appendChild(createTextShape(doc, nextId++, `${name}_text`, emu({
+      x: columnLeft + marker + gap, y: rowTop,
+      w: columnWidth - marker - gap, h: itemHeight,
+    }), item.lines || [item.name], { color: legend.font?.color || '#000000', fontSize, anchor: 'ctr', lineHeight: 1 }));
+  });
+};
+
 const fillSlidePart = async (zip, slidePath, prefix, content) => {
   const slideFile = slidePath && zip.file(slidePath);
   if (!slideFile) return;
@@ -3445,17 +4003,14 @@ const fillSlidePart = async (zip, slidePath, prefix, content) => {
   }, (rId, data) => {
     const target = rels[rId];
     if (target) imageEdits.push({ target, data });
-  }, (rId, href) => {
+  }, (href) => {
     const relationships = Array.from(relsDoc.getElementsByTagName('Relationship'));
-    const relationship = relationships.find((node) => node.getAttribute('Id') === rId);
-    if (relationship) {
-      relationship.setAttribute('Target', href);
-      relationship.setAttribute('TargetMode', 'External');
-      return rId;
-    }
+    // Клонированные абзацы могут ссылаться на одну связь шаблона.
+    // Подбираем связь по адресу, чтобы новая ссылка не меняла чужую.
+    const identical = relationships.find(node => node.getAttribute('Type') === HYPERLINK_REL
+      && node.getAttribute('TargetMode') === 'External' && node.getAttribute('Target') === href);
+    if (identical) return identical.getAttribute('Id');
 
-    // Ссылки в шаблоне не было — заводим связь слайда сами, иначе
-    // подчёркнутый глагол в выгрузке никуда не ведёт.
     const used = new Set(relationships.map((node) => node.getAttribute('Id')));
     let next = relationships.length + 1;
     while (used.has(`rId${next}`)) next += 1;
@@ -3474,7 +4029,14 @@ const fillSlidePart = async (zip, slidePath, prefix, content) => {
     const chartDoc = parse(await chartFile.async('string'));
     if (edit.data) {
       setChart(chartDoc, edit.data, edit.box, edit.id, pieAvoid(edit.id, edit.box, content));
+      if (typeof edit.data.nativeTitle === 'string') {
+        const title = chartDoc.getElementsByTagNameNS(NS.c, 'title')[0];
+        if (title) Array.from(title.getElementsByTagNameNS(NS.a, 't')).forEach((node, index) => {
+          node.textContent = index === 0 ? edit.data.nativeTitle : '';
+        });
+      }
       await attachChartWorkbook(zip, edit.target, chartDoc, edit.data);
+      appendNativeLegendItems(doc, spTree, edit);
     } else {
       blankChart(chartDoc);
     }
@@ -3491,6 +4053,309 @@ const fillSlidePart = async (zip, slidePath, prefix, content) => {
 
   zip.file(slidePath, serialize(doc));
   zip.file(relsPath, serialize(relsDoc));
+};
+
+const templatePageContent = (country, page, templateCountry) => {
+  const own = country.pageOverrides?.[page] || {};
+  const toList = (value) => (value instanceof Set ? [...value] : value || []);
+  return {
+    text: { ...(country.text || {}), ...(own.text || {}) },
+    charts: { ...(country.charts || {}), ...(own.charts || {}) },
+    images: { ...(country.images || {}), ...(own.images || {}) },
+    tables: { ...(country.tables || {}), ...(own.tables || {}) },
+    boxes: { ...(own.boxes || {}) },
+    hidden: new Set([...toList(country.hidden), ...toList(own.hidden)]),
+    blankEmpty: country.code !== templateCountry,
+    onNode: own.onNode || country.onNode,
+    onFilledNode: own.onFilledNode || country.onFilledNode
+      ? (node, id) => (own.onFilledNode || country.onFilledNode)(node, id, page)
+      : undefined,
+  };
+};
+
+// Расположение страниц шаблона и логические ключи данных независимы:
+// p2-infra_map может физически стоять на первом листе нового шаблона.
+const withTemplateLayout = async (targetLayout, fn) => {
+  const ids = new Map();
+  const all = [];
+  (targetLayout.sheets || []).forEach((sheet, offset) => {
+    const prefix = `p${sheet.index || offset + 1}-`;
+    const counts = {};
+    (sheet.elements || []).forEach((element) => {
+      counts[element.name] = (counts[element.name] || 0) + 1;
+      ids.set(`${prefix}|${element.name}|${element.nameIndex || counts[element.name]}`, element.id);
+      all.push(element);
+    });
+  });
+  const previous = layoutOverride;
+  const context = {
+    template: true,
+    elements: new Map(all.map((element) => [element.id, element])),
+    ids,
+    page: null,
+  };
+  layoutOverride = context;
+  try {
+    return await fn(context);
+  } finally {
+    layoutOverride = previous;
+  }
+};
+
+// Во втором шаблоне мозаики нарисованы фигурами. Старые ячейки заменяются
+// новыми редактируемыми фигурами по данным выбранной страны.
+
+const resolvePackagePart = (source, target) => {
+  const parts = target.startsWith('/') ? [] : source.split('/').slice(0, -1);
+  for (const part of target.split('/')) {
+    if (part === '..') parts.pop();
+    else if (part && part !== '.') parts.push(part);
+  }
+  return parts.join('/');
+};
+
+// Исходная диаграмма сохраняет совместимый ChartEx и собственные связи.
+const editableTreemapDonor = async (zip) => {
+  for (const slidePath of await slidePartsInOrder(zip)) {
+    const doc = parse(await zip.file(slidePath).async('string'));
+    const relsPath = slidePath.replace('/slides/', '/slides/_rels/') + '.rels';
+    const relsFile = zip.file(relsPath);
+    if (!relsFile) continue;
+    const rels = parse(await relsFile.async('string'));
+    for (const chart of Array.from(doc.getElementsByTagNameNS(NS.cx, 'chart'))) {
+      const rid = chart.getAttributeNS(NS.r, 'id');
+      const relation = Array.from(rels.getElementsByTagNameNS(PACKAGE_REL_NS, 'Relationship'))
+        .find(node => node.getAttribute('Id') === rid);
+      if (!relation || relation.getAttribute('TargetMode') === 'External') continue;
+      const path = resolvePackagePart(slidePath, relation.getAttribute('Target'));
+      const chartFile = zip.file(path);
+      if (!chartFile) continue;
+      const chartXml = await chartFile.async('string');
+      const chartDoc = parse(chartXml);
+      const series = chartDoc.getElementsByTagNameNS(NS.cx, 'series')[0];
+      if (series?.getAttribute('layoutId') !== 'treemap') continue;
+      let frame = chart;
+      while (frame && frame.localName !== 'graphicFrame') frame = frame.parentNode;
+      if (!frame) continue;
+      const chartRelsPath = path.replace('/charts/', '/charts/_rels/') + '.rels';
+      const chartRels = zip.file(chartRelsPath);
+      if (!chartRels) throw new Error('Нет связей встроенной книги диаграммы-образца');
+      const types = parse(await zip.file('[Content_Types].xml').async('string'));
+      const type = Array.from(types.getElementsByTagNameNS(types.documentElement.namespaceURI, 'Override'))
+        .find(node => node.getAttribute('PartName') === '/' + path)?.getAttribute('ContentType');
+      if (!type) throw new Error('Нет типа содержимого диаграммы-образца');
+      return { frame: serialize(frame), chart: chartXml, rels: await chartRels.async('string'),
+        type, relationshipType: relation.getAttribute('Type') };
+    }
+  }
+  throw new Error('В шаблоне нет редактируемой диаграммы Treemap с книгой Excel');
+};
+
+const fillManualTreemap = async (zip, slidePath, spec, content, donor) => {
+  const data = content.charts?.[spec.id];
+  const hidden = content.hidden.has(spec.id);
+  if (!hidden && !Array.isArray(data?.nodes) && !content.blankEmpty && data !== null) return;
+  const doc = parse(await zip.file(slidePath).async('string'));
+  const tree = doc.getElementsByTagNameNS(NS.p, 'spTree')[0];
+  const originalChildren = Array.from(tree.childNodes);
+  const prefix = spec.namePrefix || spec.id.slice(spec.id.indexOf('-') + 1);
+  const names = new Set([
+    ...(spec.shapeNames || []),
+    ...(spec.cellNames || []),
+    ...(spec.labelNames || []),
+    ...(spec.targetIds || []).map((id) => id.slice(id.indexOf('-') + 1)),
+  ]);
+  const old = Array.from(doc.getElementsByTagNameNS(NS.p, 'cNvPr'))
+    .filter((node) => {
+      const name = node.getAttribute('name') || '';
+      return names.has(name) || name.startsWith(`${prefix}_cell_`) || name.startsWith(`${prefix}_label_`)
+        || name.startsWith(`${prefix} cell `) || name.startsWith(`${prefix} label `);
+    })
+    .map((properties) => {
+      let node = properties;
+      while (node && !['sp', 'pic', 'cxnSp', 'graphicFrame'].includes(node.localName)) node = node.parentNode;
+      return node;
+    }).filter(Boolean);
+  const tops = old.map((node) => {
+    let top = node;
+    while (top.parentNode && top.parentNode !== tree) top = top.parentNode;
+    return top;
+  });
+  const first = Math.min(...tops.map((node) => originalChildren.indexOf(node)).filter((index) => index >= 0));
+  old.forEach((node) => { if (node.parentNode) node.parentNode.removeChild(node); });
+  const anchor = Number.isFinite(first)
+    ? originalChildren.slice(first).find((node) => node.parentNode === tree) || null
+    : null;
+  if (!hidden && Array.isArray(data?.nodes) && spec.box?.length === 4) {
+    if (!donor) throw new Error('Не найден образец редактируемой структуры экономики');
+    const stem = 'editable_' + spec.id.replace(/[^a-z0-9_]/gi, '_');
+    const chartPath = 'ppt/charts/' + stem + '.xml';
+    const chartRelsPath = 'ppt/charts/_rels/' + stem + '.xml.rels';
+    const chartDoc = parse(donor.chart);
+    const chartData = { ...data, editableEconomy: true };
+    setTreemap(chartDoc, chartData, spec.box);
+    zip.file(chartPath, serialize(chartDoc));
+    zip.file(chartRelsPath, donor.rels);
+    await attachChartWorkbook(zip, chartPath, chartDoc, chartData);
+
+    const relsPath = slidePath.replace('/slides/', '/slides/_rels/') + '.rels';
+    const slideRels = parse(await zip.file(relsPath).async('string'));
+    const relationships = Array.from(slideRels.getElementsByTagNameNS(PACKAGE_REL_NS, 'Relationship'));
+    const lastId = Math.max(0, ...relationships.map(node => Number((node.getAttribute('Id') || '').replace(/^rId/, '')) || 0));
+    const rid = 'rId' + (lastId + 1);
+    const relation = slideRels.createElementNS(PACKAGE_REL_NS, 'Relationship');
+    relation.setAttribute('Id', rid);
+    relation.setAttribute('Type', donor.relationshipType);
+    relation.setAttribute('Target', '../charts/' + stem + '.xml');
+    slideRels.documentElement.appendChild(relation);
+    zip.file(relsPath, serialize(slideRels));
+
+    const frame = doc.importNode(parse(donor.frame).documentElement, true);
+    const properties = frame.getElementsByTagNameNS(NS.p, 'cNvPr')[0];
+    properties.setAttribute('id', String(nextShapeId(doc)()));
+    properties.setAttribute('name', prefix);
+    children(properties, NS.a, 'extLst').forEach(node => properties.removeChild(node));
+    const nvPr = frame.getElementsByTagNameNS(NS.p, 'nvPr')[0];
+    if (nvPr) children(nvPr, NS.p, 'extLst').forEach(node => nvPr.removeChild(node));
+    const transform = child(frame, NS.p, 'xfrm');
+    const offset = child(transform, NS.a, 'off');
+    const extent = child(transform, NS.a, 'ext');
+    const [left, top, width, height] = spec.box;
+    offset.setAttribute('x', String(Math.round(left * EMU_PER_PX)));
+    offset.setAttribute('y', String(Math.round(top * EMU_PER_PX)));
+    extent.setAttribute('cx', String(Math.round(width * EMU_PER_PX)));
+    extent.setAttribute('cy', String(Math.round(height * EMU_PER_PX)));
+    frame.getElementsByTagNameNS(NS.cx, 'chart')[0].setAttributeNS(NS.r, 'r:id', rid);
+    tree.insertBefore(frame, anchor);
+
+    const types = parse(await zip.file('[Content_Types].xml').async('string'));
+    const override = types.createElementNS(types.documentElement.namespaceURI, 'Override');
+    override.setAttribute('PartName', '/' + chartPath);
+    override.setAttribute('ContentType', donor.type);
+    types.documentElement.appendChild(override);
+    zip.file('[Content_Types].xml', serialize(types));
+  }
+  zip.file(slidePath, serialize(doc));
+};
+
+const appendSupplementalText = async (zip, slidePath, sheet) => {
+  const supplements = (sheet.elements || []).filter(element => element.supplementalText);
+  if (!supplements.length) return;
+  const doc = parse(await zip.file(slidePath).async('string'));
+  const tree = doc.getElementsByTagNameNS(NS.p, 'spTree')[0];
+  const nextId = nextShapeId(doc);
+  for (const element of supplements) {
+    const shapes = Array.from(doc.getElementsByTagNameNS(NS.p, 'sp'));
+    if (shapes.some(node => shapeName(node) === element.name)) continue;
+    const donor = shapes.find(node => shapeName(node) === element.supplementalText.donorName);
+    if (!donor) throw new Error(`Не найден стиль подписи ${element.name}`);
+    const node = donor.cloneNode(true);
+    const props = node.getElementsByTagNameNS(NS.p, 'cNvPr')[0];
+    props.setAttribute('id', String(nextId()));
+    props.setAttribute('name', element.name);
+    children(props, NS.a, 'extLst').forEach(extra => props.removeChild(extra));
+    const transform = child(child(node, NS.p, 'spPr'), NS.a, 'xfrm');
+    const [x, y, width, height] = element.box;
+    const off = child(transform, NS.a, 'off');
+    const ext = child(transform, NS.a, 'ext');
+    off.setAttribute('x', String(Math.round(x * EMU_PER_PX)));
+    off.setAttribute('y', String(Math.round(y * EMU_PER_PX)));
+    ext.setAttribute('cx', String(Math.round(width * EMU_PER_PX)));
+    ext.setAttribute('cy', String(Math.round(height * EMU_PER_PX)));
+    const body = child(node, NS.p, 'txBody');
+    children(body, NS.a, 'p').slice(1).forEach(paragraph => body.removeChild(paragraph));
+    const paragraph = child(body, NS.a, 'p');
+    children(paragraph, NS.a, 'br').forEach(line => paragraph.removeChild(line));
+    const style = element.text.paragraphs[0].runs[0];
+    const runProps = Array.from(node.getElementsByTagNameNS(NS.a, 'rPr'));
+    runProps.forEach(properties => {
+      properties.setAttribute('i', style.i ? '1' : '0');
+      properties.setAttribute('b', style.b ? '1' : '0');
+      properties.setAttribute('sz', String(Math.round(style.sz * 75)));
+    });
+    const bodyPr = child(body, NS.a, 'bodyPr');
+    ['lIns', 'tIns', 'rIns', 'bIns'].forEach((key, index) => bodyPr.setAttribute(key,
+      String(Math.round(element.text.pad[index] * EMU_PER_PX))));
+    bodyPr.setAttribute('wrap', element.text.wrap ? 'square' : 'none');
+    tree.appendChild(node);
+  }
+  zip.file(slidePath, serialize(doc));
+};
+
+const addReviewNotes = async (zip, slidePath, text) => {
+  const relsPath = `ppt/slides/_rels/${slidePath.split('/').pop()}.rels`;
+  const rels = relsMap(parse(await zip.file(relsPath).async('string')));
+  const path = Object.values(rels).find((target) => target.startsWith('ppt/notesSlides/'));
+  const file = path && zip.file(path);
+  if (!file) return;
+  const doc = parse(await file.async('string'));
+  const body = Array.from(doc.getElementsByTagNameNS(NS.p, 'sp')).find((shape) =>
+    shape.getElementsByTagNameNS(NS.p, 'ph')[0]?.getAttribute('type') === 'body');
+  const textBody = child(body, NS.p, 'txBody');
+  if (!textBody) return;
+  text.split('\n').forEach((line) => {
+    const paragraph = appendElement(textBody, NS.a, 'a:p');
+    const run = appendElement(paragraph, NS.a, 'a:r');
+    appendElement(run, NS.a, 'a:t').textContent = line;
+  });
+  zip.file(path, serialize(doc));
+};
+
+const generatePresentation = async (zip) => {
+  const path = 'docProps/core.xml';
+  const file = zip.file(path);
+  if (file) {
+    const doc = parse(await file.async('string'));
+    const namespace = 'http://purl.org/dc/elements/1.1/';
+    const root = doc.documentElement;
+    let author = root.getElementsByTagNameNS(namespace, 'creator')[0];
+    if (!author) {
+      author = doc.createElementNS(namespace, 'dc:creator');
+      root.appendChild(author);
+    }
+    author.textContent = 'Artem Zubov';
+    zip.file(path, serialize(doc));
+  }
+  return zip.generateAsync({ type: 'blob', mimeType: MIME, compression: 'DEFLATE' });
+};
+
+let templateExportQueue = Promise.resolve();
+
+// Новый путь сохраняет все страницы целевого шаблона и его геометрию.
+export const exportTemplate = (country, templateUrl, targetLayout, { templateCountry = 'GHA' } = {}) => {
+  const run = async () => {
+    const response = await fetch(templateUrl);
+    if (!response.ok) throw new Error(`шаблон не найден (${response.status})`);
+    const zip = await JSZip.loadAsync(await response.arrayBuffer());
+    const parts = await slidePartsInOrder(zip);
+    const treemapSource = targetLayout?.manualTreemaps?.length ? await editableTreemapDonor(zip) : null;
+    const sheets = targetLayout?.sheets || [];
+    if (!sheets.length || sheets.length !== parts.length) {
+      throw new Error('число листов макета не совпадает с шаблоном');
+    }
+    await withTemplateLayout(targetLayout, async (context) => {
+      for (const [offset, sheet] of sheets.entries()) {
+        const page = sheet.index || offset + 1;
+        const slidePath = parts[(sheet.slide || offset + 1) - 1];
+        if (!slidePath) throw new Error(`лист ${page} отсутствует в шаблоне`);
+        // Одинаковые ключи на разных страницах используют рамку своей страницы.
+        context.page = page;
+        context.elements = new Map((sheet.elements || []).map((element) => [element.id, element]));
+        const content = templatePageContent(country, page, templateCountry);
+        await appendSupplementalText(zip, slidePath, sheet);
+        await fillSlidePart(zip, slidePath, `p${page}-`, content);
+        if (country.reviewNotes?.[page]) await addReviewNotes(zip, slidePath, country.reviewNotes[page]);
+        for (const spec of targetLayout.manualTreemaps || []) {
+          if (spec.page === page) await fillManualTreemap(zip, slidePath, spec, content, treemapSource);
+        }
+      }
+    });
+    if (targetLayout.templateId === 'template_3') await removeOffSlideDrafts(zip);
+    return generatePresentation(zip);
+  };
+  const result = templateExportQueue.then(run);
+  templateExportQueue = result.catch(() => {});
+  return result;
 };
 
 // pages – какие листы страны выгружать (по умолчанию PAGES; с листом 3 –
@@ -3563,7 +4428,7 @@ export const exportSheet = async (country, templateUrl, { pages = PAGES } = {}) 
 
   await keepOnlyPages(zip, pages.map((page) => pageSlides[page]));
 
-  return zip.generateAsync({ type: 'blob', mimeType: MIME, compression: 'DEFLATE' });
+  return generatePresentation(zip);
 };
 
 export const downloadSheet = async (country, templateUrl, fileName) => {
@@ -3625,6 +4490,6 @@ export const shapeIdsOf = (spTree, prefix) => {
 };
 
 export {
-  NS, MIME, EMU_PER_PX, parse, serialize, fillSlidePart, slidePartsInOrder, relsMap, child, children,
+  NS, MIME, EMU_PER_PX, parse, serialize, fillSlidePart, slidePartsInOrder, relsMap, child, children, blankNumberLevels,
 };
 

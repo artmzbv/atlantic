@@ -3,16 +3,16 @@ import PickerMenu from './PickerMenu';
 import {
   chartItem, chartSections, directionCharts, itemAvailable, rowPlaces, sameKey,
 } from '../../utils/slideRows';
-import { chartLabel, directionLabel, slideText as t } from '../../utils/slideLang';
+
 
 const width = (value) => (value === 'full'
-  ? t('на всю ширину ряда', 'full row width') : t('половина ряда', 'half a row'));
-const origin = (value) => (value === 'slide' ? t('шаблон слайда', 'slide template') : t('дашборд', 'dashboard'));
+  ? ('на всю ширину ряда') : ('половина ряда'));
+const origin = (value) => (value === 'slide' ? ('шаблон слайда') : ('дашборд'));
 
 const entryOf = (item) => ({
   key: item.key,
-  title: chartLabel(item.key, item.title),
-  details: `${width(item.width)} · ${origin(item.source)}${item.page ? `, ${t('лист', 'sheet')} ${item.page}` : ''}`,
+  title: (item.title),
+  details: `${width(item.width)} · ${origin(item.source)}${item.page ? `, ${('лист')} ${item.page}` : ''}`,
 });
 
 // Список графиков у места в ряду слайда. Сверху — графики, привязанные
@@ -35,7 +35,7 @@ const ChartMenu = forwardRef(({
       ? directionCharts(row.category).map(chartItem).filter(Boolean).filter(fits).map(entryOf)
       : [];
     return [
-      { title: `${t('Для', 'For')} «${directionLabel(row.category)}»`, items: own },
+      { title: `${('Для')} «${(row.category)}»`, items: own },
       ...chartSections().map((section) => ({
         title: section.title, items: section.items.filter(fits).map(entryOf),
       })),
@@ -43,26 +43,26 @@ const ChartMenu = forwardRef(({
   }, [row.category, isLeft]);
   // где стоит: «в ряду N» или «на месте карты»
   const placeOf = (other) => (other.left !== undefined
-    ? t('на месте карты', 'in place of the map', 'à la place de la carte')
-    : `${t('в ряду', 'in row')} ${other.index + 1}`);
+    ? ('на месте карты')
+    : `${('в ряду')} ${other.index + 1}`);
 
   // ряд, где уже стоит этот график — в любом из вариантов ширины
   const rowOf = (key) => rows.find((other) => other.keys
     .some((own) => own && sameKey(own) === sameKey(key)));
 
   const footer = [];
-  if (current) footer.push({ label: t('Убрать график', 'Remove chart'), onClick: onRemove });
+  if (current) footer.push({ label: ('Убрать график'), onClick: onRemove });
   // свой график места — тот, что стоял до правки; в подсказке — какой
   if (restore) {
     footer.push({
-      label: t('Вернуть первоначальный график', 'Restore original chart', 'Rétablir le graphique d\'origine'),
-      title: restore.keys.map((key) => chartLabel(key, (chartItem(key) || {}).title || key)).join(' · '),
+      label: ('Вернуть первоначальный график'),
+      title: restore.keys.map((key) => ((chartItem(key) || {}).title || key)).join(' · '),
       onClick: onRestore,
     });
   }
   // весь ряд по умолчанию — если первоначальный график места его уже не вернул
   if (row.custom && !(restore && !restore.next)) {
-    footer.push({ label: t('Вернуть по умолчанию', 'Restore default'), onClick: onReset });
+    footer.push({ label: ('Вернуть по умолчанию'), onClick: onReset });
   }
 
   return (
@@ -74,8 +74,8 @@ const ChartMenu = forwardRef(({
       side={isLeft || (part === 0 && !(rowPlaces(row).find((place) => place.part === part) || {}).full)
         ? 'right' : 'left'}
       slotLabel={isLeft
-        ? `${t('Вместо карты', 'Instead of the map', 'À la place de la carte')}, ${row.left + 1}`
-        : `${t('Ряд', 'Row')} ${row.index + 1}`}
+        ? `${('Вместо карты')}, ${row.left + 1}`
+        : `${('Ряд')} ${row.index + 1}`}
       currentKey={current}
       groups={groups}
       usedLabel={(key) => {
@@ -83,7 +83,7 @@ const ChartMenu = forwardRef(({
         if (other && other.index !== row.index) return placeOf(other);
         // соседняя половина этого ряда: выбор меняет половины местами
         return row.keys.indexOf(key) >= 0 && row.keys.indexOf(key) !== part
-          ? t('в соседней половине', 'in the other half') : null;
+          ? ('в соседней половине') : null;
       }}
       isLocked={(key) => {
         const other = rowOf(key);
@@ -93,15 +93,15 @@ const ChartMenu = forwardRef(({
         const other = rowOf(key);
         if (other && other.index !== row.index) {
           return other.left !== undefined
-            ? t('Уже стоит на месте карты', 'Already in place of the map', 'Déjà à la place de la carte')
-            : `${t('Уже стоит в ряду', 'Already in row')} ${other.index + 1}`;
+            ? ('Уже стоит на месте карты')
+            : `${('Уже стоит в ряду')} ${other.index + 1}`;
         }
-        return t('У страны нет данных под этот блок', 'No data for this block in this country');
+        return ('У страны нет данных под этот блок');
       }}
-      placeholder={t('Поиск: туризм, долг, порты…', 'Search: tourism, debt, ports…')}
-      searchLabel={t('Поиск по графикам', 'Search charts')}
-      dialogLabel={t('Выбор графика', 'Choose a chart')}
-      groupsLabel={t('Разделы', 'Sections')}
+      placeholder={('Поиск: туризм, долг, порты…')}
+      searchLabel={('Поиск по графикам')}
+      dialogLabel={('Выбор графика')}
+      groupsLabel={('Разделы')}
       footer={footer}
       focusOwn={() => {
         const own = document.querySelector(isLeft

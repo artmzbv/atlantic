@@ -2,7 +2,7 @@ import React, {
   forwardRef, useCallback, useEffect, useImperativeHandle, useLayoutEffect,
   useMemo, useRef, useState,
 } from 'react';
-import { slideText as t } from '../../utils/slideLang';
+
 
 // Выпадающий список у блока слайда: направления справа, графики дашборда
 // слева. Открывается кликом по блоку. Две колонки: слева группы
@@ -478,7 +478,7 @@ const PickerMenu = forwardRef(({
             type="button"
             className="direction-menu__clear"
             tabIndex={-1}
-            aria-label={t('Очистить поиск', 'Clear search')}
+            aria-label={('Очистить поиск')}
             onClick={clearSearch}
           >
             ×
@@ -497,7 +497,7 @@ const PickerMenu = forwardRef(({
             },
             result.group.title,
           ))}
-          {!results.length && <p className="direction-menu__empty">{t('Ничего не найдено', 'No matches')}</p>}
+          {!results.length && <p className="direction-menu__empty">{('Ничего не найдено')}</p>}
         </div>
       ) : (
         <div className="direction-menu__body">
@@ -528,7 +528,7 @@ const PickerMenu = forwardRef(({
                 >
                   <span className="direction-menu__row-title">{group.title}</span>
                   <span className="direction-menu__row-meta">
-                    {taken && <span className="direction-menu__dot" title={t('Есть на слайде', 'On the slide')} />}
+                    {taken && <span className="direction-menu__dot" title={('Есть на слайде')} />}
                     {group.items.length}
                   </span>
                   <Chevron />

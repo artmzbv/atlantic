@@ -1,7 +1,7 @@
 import React, { forwardRef, useMemo } from 'react';
 import PickerMenu from './PickerMenu';
 import { directionGroups, DIRECTION_MIN } from '../../utils/slideContent';
-import { directionLabel, slideText as t } from '../../utils/slideLang';
+
 
 // Список направлений у блока dir_N правой колонки: девять направлений
 // справочника (без суб-направлений), «занято» — стоит в другом блоке.
@@ -12,8 +12,8 @@ const DirectionMenu = forwardRef(({
 }, ref) => {
   // ключ — русское название (так хранится выбор), подписи — на языке слайда
   const groups = useMemo(() => [{
-    title: t('Направления', 'Directions'),
-    items: directionGroups().map((group) => ({ key: group.title, title: directionLabel(group.title) })),
+    title: ('Направления'),
+    items: directionGroups().map((group) => ({ key: group.title, title: (group.title) })),
   }], []);
   const isNew = slot >= directions.length;
   const canRemove = !isNew && directions.length > DIRECTION_MIN;
@@ -23,21 +23,21 @@ const DirectionMenu = forwardRef(({
     <PickerMenu
       ref={ref}
       ids={`direction-menu-${slot}`}
-      slotLabel={isNew ? t('Новый блок', 'New block') : `${t('Блок', 'Block')} ${slot + 1}`}
+      slotLabel={isNew ? ('Новый блок') : `${('Блок')} ${slot + 1}`}
       currentKey={isNew ? null : directions[slot]}
       groups={groups}
-      usedLabel={(key) => (at(key) >= 0 && at(key) !== slot ? `${t('в блоке', 'in block')} ${at(key) + 1}` : null)}
+      usedLabel={(key) => (at(key) >= 0 && at(key) !== slot ? `${('в блоке')} ${at(key) + 1}` : null)}
       isLocked={(key) => isNew && at(key) >= 0}
-      lockedTitle={(key) => `${t('Уже стоит в блоке', 'Already in block')} ${at(key) + 1}`}
-      placeholder={t('Поиск: энергия, логистика…', 'Search: energy, logistics…')}
-      searchLabel={t('Поиск по направлениям', 'Search directions')}
-      dialogLabel={t('Выбор направления', 'Choose a direction')}
-      groupsLabel={t('Направления', 'Directions')}
+      lockedTitle={(key) => `${('Уже стоит в блоке')} ${at(key) + 1}`}
+      placeholder={('Поиск: энергия, логистика…')}
+      searchLabel={('Поиск по направлениям')}
+      dialogLabel={('Выбор направления')}
+      groupsLabel={('Направления')}
       footer={isNew ? null : [{
-        label: t('Убрать со слайда', 'Remove from slide'),
+        label: ('Убрать со слайда'),
         onClick: onRemove,
         disabled: !canRemove,
-        note: canRemove ? null : `${t('на слайде минимум', 'at least')} ${DIRECTION_MIN}${t('', ' on the slide')}`,
+        note: canRemove ? null : `${('на слайде минимум')} ${DIRECTION_MIN}${('')}`,
       }]}
       focusOwn={() => {
         const own = document.querySelector(`[data-slot="dir-${slot}"]`);

@@ -4,7 +4,7 @@ import React, {
 import { fillStats } from '../../utils/coverage';
 import { slideStats } from '../../utils/slideProgress';
 import { CHOICE_EVENT } from '../../utils/slideChoice';
-import { ui } from '../../utils/lang';
+import { ui } from "../../utils/labels";
 import './CountrySelect.css';
 
 // Выбор страны и прогресс заполнения — один контрол: в списке каждая
@@ -30,7 +30,7 @@ const CLOSE_DELAY = 280;
 const gapText = (gap) => (gap.filled === 0 ? gap.name : `${gap.name} ${gap.filled}/${gap.total}`);
 
 const CountrySelect = ({
-  value, countries, onChange, mode = 'sheet', lang = 'ru',
+  value, countries, onChange, mode = 'sheet',
 }) => {
   const slide = mode === 'slide';
   const [isOpen, setIsOpen] = useState(false);
@@ -137,7 +137,7 @@ const CountrySelect = ({
 
   return (
     <div className={slide ? 'country-select country-select_slide' : 'country-select'} ref={anchor}>
-      <span className="country-select__label">{ui(lang, 'country')}</span>
+      <span className="country-select__label">{ui('country')}</span>
       {/* карточка позиционируется от этой обёртки — прикреплена к полю */}
       <div
         className="country-select__control"
@@ -162,14 +162,14 @@ const CountrySelect = ({
             <input
               type="text"
               className="country-select__search"
-              placeholder={ui(lang, 'search')}
+              placeholder={ui('search')}
               value={query}
               autoFocus
               onChange={(evt) => { setQuery(evt.target.value); setFocusIndex(0); }}
               onKeyDown={onSearchKey}
             />
             {visible.length === 0 && (
-              <div className="country-select__empty">{ui(lang, 'nothing')}</div>
+              <div className="country-select__empty">{ui('nothing')}</div>
             )}
             {visible.map((row, index) => (
               <button

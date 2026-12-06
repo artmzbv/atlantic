@@ -12,7 +12,7 @@ import {
   MAP_FRAME, ROWS, allSlideMembers, leftPlaces, leftRow, missingCharts, placeView, rowHeader,
   rowPlaces, withLegendFloor, withPlainLinks, withTextFloor,
 } from '../../utils/slideRows';
-import { slideText as t } from '../../utils/slideLang';
+
 import './Slide.css';
 
 // Формат слайда 1280x720: отдельный макет над тем же контентом страны.
@@ -279,9 +279,9 @@ const Slide = ({
           {onSlotClick && leftViews.map(({ place, view }) => slotButton(
             { kind: 'left', slot: place.left },
             place.box,
-            view ? t('Сменить график', 'Change chart') : t('Добавить график', 'Add chart'),
+            view ? ('Сменить график') : ('Добавить график'),
             !view,
-            t('+ Добавить график', '+ Add chart'),
+            ('+ Добавить график'),
           ))}
 
           {onSlotClick && onMapToggle && (
@@ -294,18 +294,18 @@ const Slide = ({
               onClick={onMapToggle}
             >
               {left
-                ? t('Вернуть карту', 'Restore map', 'Rétablir la carte')
-                : t('Графики вместо карты', 'Charts instead of map', 'Graphiques au lieu de la carte')}
+                ? ('Вернуть карту')
+                : ('Графики вместо карты')}
             </button>
           )}
 
           {onSlotClick && rowViews.map(({ row, places }) => places.map(({ place, view }) => slotButton(
             { kind: 'chart', row: row.index, part: place.part },
             place.box,
-            view ? t('Сменить график', 'Change chart') : t('Добавить график', 'Add chart'),
+            view ? ('Сменить график') : ('Добавить график'),
             // место с графиком, которому нечего показать, — тоже пустое
             !view,
-            t('+ Добавить график', '+ Add chart'),
+            ('+ Добавить график'),
           )))}
 
           {onSlotClick && directionSlots.map((box, index) => (
@@ -313,9 +313,9 @@ const Slide = ({
             index > filled ? null : slotButton(
               { kind: 'dir', slot: index },
               box,
-              index === filled ? t('Добавить направление', 'Add direction') : t('Сменить направление', 'Change direction'),
+              index === filled ? ('Добавить направление') : ('Сменить направление'),
               index === filled,
-              t('+ Добавить направление', '+ Add direction'),
+              ('+ Добавить направление'),
             )
           ))}
         </div>

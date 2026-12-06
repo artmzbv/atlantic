@@ -14,10 +14,8 @@ import { COLUMN_TOTALS, COLUMN_TOTAL_GAP, TRADE_TOTALS } from './constants/const
 import {
   fitScale, legendPlan, measure, paragraphsHeight, scaleParagraphs,
 } from './slideFit';
-import {
-  directionLabel, itemLabel, slideLanguage, slideText,
-} from './slideLang';
-import { slideMapImage } from './lang';
+import { slideLayouts } from "./slideLayout";
+import { slideMapImage } from './maps';
 import {
   GENERATION_HIDDEN_PERCENT, columnTotalPositions, columnTotalText, layoutTreemap, slidePieNeedsGrid,
   textWidth, webPlot,
@@ -223,11 +221,10 @@ const sourceFor = (id) => {
   return name === base ? target : null;
 };
 
-// Лист слайда на текущем языке (slideLang.js): у английского другой текст
-// шаблона, геометрия та же.
-export const slideSheet = () => slideLanguage().slideLayout.sheets[0];
+// Макет русского слайда.
+export const slideSheet = () => slideLayouts().slideLayout.sheets[0];
 
-export const slideSize = () => ({ w: slideLanguage().slideLayout.w, h: slideLanguage().slideLayout.h });
+export const slideSize = () => ({ w: slideLayouts().slideLayout.w, h: slideLayouts().slideLayout.h });
 
 // Блоки шаблона слайда, под которые у страны может не быть данных: у стран
 // без моря нет портов, у 17 стран нет ж/д, у Эритреи и Экваториальной
@@ -673,21 +670,17 @@ const TOP_COM_ALTS = {
 };
 const TOP_COM_KINDS = {
   oil: {
-    names: ['Нефть', 'Oil', 'Pétrole'],
-    ru: 'доля мировой добычи нефти', en: 'share of world oil production', fr: 'part mondiale du pétrole',
-  },
+  names: ['Нефть', 'Oil', 'Pétrole'],
+  ru: 'доля мировой добычи нефти'
+},
   diamonds: {
-    names: ['Ювелирные алмазы', 'Gem diamonds', 'Diamants de joaillerie'],
-    ru: 'доля мировой добычи ювелирных алмазов',
-    en: 'share of world gem diamond production',
-    fr: 'part mondiale des diamants de joaillerie',
-  },
+  names: ['Ювелирные алмазы', 'Gem diamonds', 'Diamants de joaillerie'],
+  ru: 'доля мировой добычи ювелирных алмазов'
+},
   coal: {
-    names: ['Уголь (энерг.)', 'Thermal coal', 'Charbon vapeur'],
-    ru: 'доля мировой добычи энерг. угля',
-    en: 'share of world thermal coal production',
-    fr: 'part mondiale du charbon vapeur',
-  },
+  names: ['Уголь (энерг.)', 'Thermal coal', 'Charbon vapeur'],
+  ru: 'доля мировой добычи энерг. угля'
+},
 };
 const topComAltOf = (country) => {
   const rule = country && TOP_COM_ALTS[country.code];
@@ -702,7 +695,6 @@ const topComAlt = (country, out) => {
   if (!rule || !members.length) return;
   const byName = (name) => members.find((element) => nameOf(element.id) === name);
   const text = country.text || {};
-  const lang = slideLanguage().lang;
   const set = (element, value) => {
     if (!element || value === undefined || value === null) return;
     out.text[element.id] = value;
@@ -718,12 +710,12 @@ const topComAlt = (country, out) => {
   if (typeof share === 'number') {
     const pct = share * 100;
     const digits = pct > 0 && pct < 0.05 ? '<0,1' : pct.toFixed(1).replace('.', ',');
-    set(byName('top_com_1_share'), [[`${lang === 'en' ? digits.replace(',', '.') : digits}%`]]);
+    set(byName('top_com_1_share'), [[`${digits}%`]]);
   }
   const kind = TOP_COM_KINDS[rule.kind];
   const year = (plainText(text['p1-top_com_info'] ?? '').match(/(19|20)\d{2}/) || [])[0];
   if (kind && year && (chart.categories || []).some((name) => kind.names.includes(name))) {
-    set(byName('top_com_info_com_1'), [[`${kind[lang] || kind.ru}, ${year}${lang === 'ru' ? '\u00a0г.' : ''}`]]);
+    set(byName('top_com_info_com_1'), [[`${kind.ru}, ${year}\u00a0г.`]]);
   }
   // доля и подпись к ней — до колонки текста справа (подпись в три строки
   // над местом в мире, «<0,1%» у Эсватини — одной строкой)
@@ -928,9 +920,9 @@ const isUpper = (element) => {
 };
 
 const directionDraft = (choice, titleElement, textElement) => {
-  const item = { ...itemLabel(choice), direction: directionLabel(choice.direction) };
+  const item = { ...(choice), direction: (choice.direction) };
   const upper = isUpper(titleElement)
-    ? item.direction.toLocaleUpperCase(slideLanguage().lang) : item.direction;
+    ? item.direction.toLocaleUpperCase('ru') : item.direction;
   // Короткое слово не висит в конце строки: в шаблоне «И ДОСТУП К ВОДЕ»
   // перенесено вместе с «И» — пробел после слова в одну-две буквы
   // неразрывный (и в вебе, и в PowerPoint).
@@ -939,7 +931,7 @@ const directionDraft = (choice, titleElement, textElement) => {
     title: [[{ t: direction, ...runStyle(titleElement) }]],
     // по-французски перед двоеточием неразрывный пробел
     text: textElement ? [[{
-      t: item.details ?`${item.title}${slideText(': ', ': ', ' : ')}${item.details}` : item.title,
+      t: item.details ?`${item.title}${(': ')}${item.details}` : item.title,
       ...runStyle(textElement),
     }]] : null,
   };
@@ -974,11 +966,11 @@ const blockHeight = (element, draft, scale) => {
 // Нижняя граница слота i: линия следующего ряда, у последнего — низ слайда.
 const slotLimit = (index) => (index < ROW_LINES.length
   ? ROW_LINES[index] - LINE_GAP
-  : slideLanguage().slideLayout.h - COLUMN_BOTTOM_GAP);
+  : slideLayouts().slideLayout.h - COLUMN_BOTTOM_GAP);
 
 // Ряд колонки i между линиями: [верх, низ].
 const rowBand = (index) => [index ? ROW_LINES[index - 1] : COLUMN_TOP,
-  index < ROW_LINES.length ? ROW_LINES[index] : slideLanguage().slideLayout.h];
+  index < ROW_LINES.length ? ROW_LINES[index] : slideLayouts().slideLayout.h];
 
 // Рамки и тексты выбранных направлений плюс место под следующее.
 // blocks: [{ index, title: {id, box, text}, text: {id, box, text}, box }].
@@ -1131,7 +1123,7 @@ const altGroupOf = (element) => {
 
 const pushBlock = (element, box = element.box) => {
   const [x, y, w, h] = box;
-  const { w: slideW, h: slideH } = slideLanguage().slideLayout;
+  const { w: slideW, h: slideH } = slideLayouts().slideLayout;
   if (x < slideW && y < slideH) {
     const middle = y + h / 2;
     const row = ROW_LINES.findIndex((line) => middle < line);
@@ -1610,7 +1602,7 @@ export const mapIds = () => slideSheet().elements
 
 // фигура на самом слайде, а не в запаркованных за краем блоках
 function onSlide(element) {
-  const { w, h } = slideLanguage().slideLayout;
+  const { w, h } = slideLayouts().slideLayout;
   return element.box[0] < w && element.box[1] < h;
 }
 
@@ -2210,20 +2202,16 @@ const importSourceRoom = (out) => {
 // (в шаблоне они жирные). Группа — по подписи на языке слайда.
 const OIL_IMPORT = {
   subtitle: {
-    ru: 'Страна зависит от импорта нефтепродуктов',
-    en: 'The country depends on imports of petroleum products',
-    fr: 'Le pays dépend des importations de produits pétroliers',
-  },
+  ru: 'Страна зависит от импорта нефтепродуктов'
+},
   category: ['Нефтепродукты, газ', 'Oil products, gas', 'Produits pétroliers, gaz'],
 };
 // у Джибути — топливо (там группа «Топливо и энергия»)
 const FUEL_IMPORT = {
   subtitle: {
-    ru: 'Страна зависит от импорта топлива',
-    en: 'The country depends on fuel imports',
-    fr: 'Le pays dépend des importations de combustibles',
-  },
-  category: ['Топливо и энергия', 'Fuel and energy', 'Combustibles, énergie'],
+  ru: 'Страна зависит от импорта топлива'
+},
+  category: ['Топливо и энергия'],
 };
 // у Лесото, Кабо-Верде и Коморских Островов — та же логика (решение
 // автора, 2026-10-21)
@@ -2244,8 +2232,7 @@ const importFocus = (country, out) => {
   const { elements } = slideSheet();
   const subtitle = elements.find((element) => element.id === 'p1-import_subtitle');
   if (subtitle && out.text[subtitle.id] !== undefined) {
-    const lang = slideLanguage().lang;
-    out.text[subtitle.id] = fitText(subtitle, [[rule.subtitle[lang] || rule.subtitle.ru]]);
+    out.text[subtitle.id] = fitText(subtitle, [[rule.subtitle.ru]]);
   }
   const categories = (((country.charts || {})[IMPORT_CHART_ID]) || {}).categories || [];
   const index = categories.findIndex((name) => rule.category.includes(String(name).trim()));
@@ -2273,10 +2260,8 @@ const STR_ECON_INSET = 7.67;
 // месте («Услуги» встаёт по мозаике, strEconLabel).
 const STR_ECON_TITLES = {
   SOM: {
-    ru: 'Промышленной добычи нет. Страна зависит от импорта нефтепродуктов',
-    en: 'No industrial mining. The country depends on imports of petroleum products',
-    fr: "Pas d'extraction industrielle. Le pays dépend des importations de produits pétroliers",
-  },
+  ru: 'Промышленной добычи нет. Страна зависит от импорта нефтепродуктов'
+},
 };
 const strEconTitle = (country, out) => {
   const rule = STR_ECON_TITLES[country.code];
@@ -2291,7 +2276,7 @@ const strEconTitle = (country, out) => {
   const width = frame.box[0] + frame.box[2] - title.box[0];
   const room = width - left - right;
   const lines = [];
-  (rule[slideLanguage().lang] || rule.ru).split(/\s+/).forEach((word) => {
+  (rule.ru).split(/\s+/).forEach((word) => {
     const last = lines.length ? lines[lines.length - 1] : null;
     if (last !== null && measure(`${last} ${word}`, font) <= room) lines[lines.length - 1] = `${last} ${word}`;
     else lines.push(word);
@@ -2369,7 +2354,9 @@ const COUNTRY_TWEAKS = {
   SYC: {
     hide: (element) => (element.groupPath || []).includes('digit')
       && (element.groupPath || []).includes('infra_legend_auto'),
-    text: { 'TextBox 3722': { ru: 'столица', en: 'capital', fr: 'capitale' } },
+    text: { 'TextBox 3722': {
+  ru: 'столица'
+} },
     swap: { 'Овал 110': 'Овал 110_seychelles' },
     // «столица» — на 0,05 см ниже (1,89 px слайда)
     shift: { 'TextBox 3722': [0, 0.05 / 2.54 * 96] },
@@ -2379,7 +2366,6 @@ const SWAP_SHAPES = new Set(Object.values(COUNTRY_TWEAKS).flatMap((rule) => Obje
 const countryTweaks = (country, out) => {
   const rule = COUNTRY_TWEAKS[country.code] || {};
   const own = new Set(Object.values(rule.swap || {}));
-  const lang = slideLanguage().lang;
   const { elements } = slideSheet();
   elements.forEach((element) => {
     const name = nameOf(element.id);
@@ -2387,7 +2373,7 @@ const countryTweaks = (country, out) => {
     if (SWAP_SHAPES.has(name) && !own.has(name)) out.hidden.push(element.id);
     if (rule.hide && rule.hide(element)) out.hidden.push(element.id);
     const text = (rule.text || {})[name];
-    if (text && element.text) out.text[element.id] = wholeText(element, [[text[lang] || text.ru]]);
+    if (text && element.text) out.text[element.id] = wholeText(element, [[text.ru]]);
     const shift = (rule.shift || {})[name];
     if (shift) {
       const [x, y, w, h] = out.boxes[element.id] || element.box;
@@ -2411,20 +2397,17 @@ const countryTweaks = (country, out) => {
 const TITLE_OVERRIDES = {
   ERI: {
     top_com_subtitle: {
-      ru: 'Промышленной добычи углеводородов нет',
-      en: 'No industrial hydrocarbon production',
-      fr: "Pas de production industrielle d'hydrocarbures",
-    },
+  ru: 'Промышленной добычи углеводородов нет'
+},
   },
 };
 const titleOverrides = (country, out) => {
   const rules = TITLE_OVERRIDES[country.code];
   if (!rules) return;
-  const lang = slideLanguage().lang;
   slideSheet().elements.forEach((element) => {
     const rule = rules[baseOf(nameOf(element.id))];
     if (!rule || !element.text) return;
-    const text = rule[lang] || rule.ru;
+    const text = rule.ru;
     const run = element.text.paragraphs[0].runs[0] || {};
     const [left = 0, , right = 0] = element.text.pad || [];
     const width = measure(text, `${run.b ? 'bold ' : ''}${run.sz || 12}px ${run.font || 'Arial'}`) + left + right + 2;
@@ -2468,8 +2451,7 @@ const tradeTotals = (out) => {
   });
 };
 
-// Логотип внизу слайда (logo_footer_ru, logo_footer_eng, logo_footer_fr)
-// снят на всех языках (решение автора, 2026-10-20) — в вебе и в выгрузке.
+// Нижние логотипы шаблона скрыты в брифе и выгрузке.
 const footerLogo = (out) => {
   slideSheet().elements
     .filter((element) => nameOf(element.id).startsWith('logo_footer'))
@@ -2612,7 +2594,7 @@ export const slideContent = (country, directions, options = {}) => {
       }
       if (part === 'images' && nameOf(element.id) === 'map') {
         // у слайда свой атлас карт (africa_infra/slide)
-        value = slideMapImage(value, slideLanguage().lang, country.code);
+        value = slideMapImage(value, country.code);
         value = { ...value, aspect: null, crop: coverCrop(value && value.aspect, element.box) };
       }
       // Кегль — слайда: явный кегль в контенте подогнан под рамку дашборда

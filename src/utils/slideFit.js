@@ -135,12 +135,14 @@ export const fitScale = (paragraphs, box, pad) => {
 const LEGEND_KEY = 0.5;       // маркер, em
 const LEGEND_KEY_GAP = 2;     // от маркера до текста, px
 
-export const legendPlan = (names, size, width) => {
+export const legendPlan = (names, size, width, {
+  measureLine = (line, px) => measure(line, `${px}px Arial`),
+  gridPadding = 0,
+} = {}) => {
   if (!names.length || !size || !width) return null;
-  const font = `${size}px Arial`;
   // имя ряда с переносом («с твердым» / «покрытием») — ширина по длинной строке
   const widths = names.map((name) => Math.max(
-    ...String(name).split('\n').map((line) => measure(line, font))
+    ...String(name).split('\n').map((line) => measureLine(line, size))
   ));
   // в строку — по ширине пункта PowerPoint (1,049 текста + 4,6 px): по
   // более узкой мерке у Кабо-Верде (импорт, 208,7 px при 208,3) веб ставил
@@ -149,10 +151,14 @@ export const legendPlan = (names, size, width) => {
     w + size * LEGEND_KEY + LEGEND_KEY_GAP, 1.049 * w + 4.6
   ), 0);
   if (inRow <= width) return { mode: 'row' };
-  const entry = 1.049 * Math.max(...widths) + 4.6;
+  const widest = Math.max(...widths);
+  const entry = 1.049 * widest + 4.6;
+  const columnWidth = gridPadding
+    ? Math.max(entry, widest + size * LEGEND_KEY + LEGEND_KEY_GAP + gridPadding)
+    : entry;
   // строки PowerPoint выравнивает: шесть пунктов при месте на четыре
   // колонки — 3 + 3, пять — 3 + 2 (сверено по рендеру импорта Кабо-Верде)
-  const fit = Math.max(1, Math.min(names.length, Math.floor(width / entry)));
+  const fit = Math.max(1, Math.min(names.length, Math.floor(width / columnWidth)));
   const columns = Math.ceil(names.length / Math.ceil(names.length / fit));
   return {
     mode: 'grid',

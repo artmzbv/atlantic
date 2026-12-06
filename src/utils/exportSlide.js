@@ -32,9 +32,13 @@ import {
   rowHeader, rowPlaces, titleId, titleStyle, isSourceElement, SOURCE_MIN, LINK_COLOR,
 } from './slideRows';
 import { readCharts, readDirections, readMap } from './slideChoice';
-import {
-  directionLabel, langSuffix, slideLanguage, slideTemplates,
-} from './slideLang';
+import { slideLayouts, slideTemplates } from "./slideLayout";
+
+// Графики, у которых легенда в выгрузке занимает всю высоту диаграммы и
+// доходит до правого края. В шаблоне слайда рамка легенды населения ниже
+// и уже: подписи из данных («Люди в возрасте 15-59 лет») переносятся в
+// 2–3 строки, и четвёртый пункт — «Медианный возраст, лет (пр. ось)» —
+// PowerPoint выбрасывал. В вебе легенда и так помещается вся.
 
 // Графики, у которых легенда в выгрузке занимает всю высоту диаграммы и
 // доходит до правого края. В шаблоне слайда рамка легенды населения ниже
@@ -984,7 +988,7 @@ export const exportSlide = async (country, content) => {
   rows.forEach((row) => {
     const header = rowHeader(row);
     if (header) {
-      fill.text[header.id] = [[directionLabel(row.category)]];
+      fill.text[header.id] = [[(row.category)]];
       fill.boxes[header.id] = header.box;
     }
     rowPlaces(row, left).forEach((place) => placeBlock(place, row));
@@ -1520,9 +1524,7 @@ const floorLegends = async (zip, slidePath, code) => {
 };
 
 // Имя файла слайда на текущем языке: «Кения_слайд.pptx», «Кения_slide_EN.pptx».
-export const slideFileName = (country) => (slideLanguage().lang === 'ru'
-  ? `${country.name}_слайд.pptx`
-  : `${country.name}_slide${langSuffix()}.pptx`);
+export const slideFileName = (country) => `${country.name}_слайд.pptx`;
 
 export const downloadSlide = async (country, content) => {
   const blob = await exportSlide(country, content);

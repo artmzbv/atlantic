@@ -26,10 +26,8 @@ import { useSheet } from '../../contexts/SheetContext';
 // или вернуть карту (переключатель над колонкой).
 
 const SlidePicker = () => {
-  // slideSource — контент на языке слайда (на английском — с явным
-  // английским текстом шаблонных абзацев, SheetContext)
   const {
-    country, slideSource, setCountry, sheetLang,
+    country, slideSource, setCountry,
   } = useSheet();
 
   // Страна берётся из адреса (#/slide/KEN) один раз, при открытии; дальше
@@ -356,7 +354,6 @@ const SlidePicker = () => {
         <Slide
           // другой язык — другой текст шаблона и высоты блоков: слайд
           // пересчитывается заново
-          key={sheetLang}
           country={source}
           directions={directions}
           rows={rows}

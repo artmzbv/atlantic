@@ -47,7 +47,7 @@ const downloadPdf = async (html, width, height, fileName) => {
     });
     if (!response.ok || !response.headers.get('content-type')?.includes('application/pdf')) {
       const error = await response.json().catch(() => ({}));
-      throw new Error(error.error || 'Сервер PDF недоступен. Перезапустите приложение через npm start.');
+      throw new Error(error.error || 'Сервис PDF недоступен. Повторите попытку позже.');
     }
     const url = URL.createObjectURL(await response.blob());
     const link = document.createElement('a');

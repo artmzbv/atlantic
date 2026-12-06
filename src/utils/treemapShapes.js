@@ -51,7 +51,7 @@ export const treemapShapes = async (zip, slidePath, chart, templateBox, frameNam
   const labels = chart.cellLabels;
   const { inset } = labels;
   const { cells } = layoutTreemap(chart.nodes || [], templateBox[2] - inset * 2,
-    templateBox[3] - inset * 2, chart.parentLabel);
+    templateBox[3] - inset * 2, chart.parentLabel, chart.econSharePrecision);
   const make = (tag, attrs = {}, parent = null) => {
     const node = doc.createElementNS(NS[tag.split(':')[0]], tag);
     Object.entries(attrs).forEach(([key, value]) => node.setAttribute(key, String(value)));

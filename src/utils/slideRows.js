@@ -28,9 +28,27 @@ import {
 } from './slideContent';
 import { legendPlan, measure, textHeight } from './slideFit';
 import { slidePieNeedsGrid } from './sheetChart';
-import {
-  chartLabel, directionLabel, sectionLabel, slideLanguage,
-} from './slideLang';
+import { slideLayouts } from "./slideLayout";
+
+// Блоки шаблона слайда — в слайдовом оформлении (кегли, поля, легенды
+// под слайд). Три стоят в рядах образца во всю ширину (home — родной ряд:
+// там блок стоит ровно на своём месте), остальные лежат за правым краем
+// слайда и встают на место ряда. Состав блока:
+//   group — именованная группа образца;
+//   home  — у блока на слайде без группы: всё, что в его ряду средней
+//           колонки (линии рядов не в счёт);
+//   outer — образец в безымянной группе («Group 476» у образования):
+//           все фигуры той группы, где стоит его заголовок (anchor);
+//   names — отдельные фигуры вне группы; у повторяющегося имени берётся
+//           ближайший к блоку экземпляр (рубрика «Продовольствие и вода»
+//           есть и у агро на слайде, и у еды за краем).
+// anchor — заголовок блока: на месте ряда он встаёт в левый верхний угол,
+// как заголовки блоков в шаблоне. side — половина ряда, на которую блок
+// встаёт по умолчанию. alignWith — блок без своей рубрики (вода) стоит
+// заголовком на уровне подзаголовка соседа, под общей рубрикой.
+// replaces — блок дашборда, место которого блок шаблона занимает в списке
+// графиков и в сохранённом выборе. block — блок в смысле наличия данных
+// у страны (missingBlocks).
 
 // Блоки шаблона слайда — в слайдовом оформлении (кегли, поля, легенды
 // под слайд). Три стоят в рядах образца во всю ширину (home — родной ряд:
@@ -599,7 +617,7 @@ export const sameKey = (key) => ((chartItem(key) || {}).same) || key;
 // Справочник для списка — разделы по темам. Блоки шаблона слайда стоят
 // в своих темах рядом с блоками дашборда о том же (place: раздел и
 // пункт, перед которым они встают); откуда блок, видно по его подписи.
-// Названия — на языке слайда (slideLang.js), ключи те же.
+// Названия графиков берутся из русского справочника.
 export const chartSections = () => (catalog.sections || []).map((section) => {
   // блок дашборда, который заменил блок шаблона, — на его месте в списке
   const items = section.items.map((item) => ITEMS.get(LEGACY_KEYS[item.key] || item.key));
@@ -610,8 +628,8 @@ export const chartSections = () => (catalog.sections || []).map((section) => {
       items.splice(at < 0 ? items.length : at, 0, ITEMS.get(item.key));
     });
   return {
-    title: sectionLabel(section.title),
-    items: items.map((item) => ({ ...item, title: chartLabel(item.key, item.title) })),
+    title: (section.title),
+    items: items.map((item) => ({ ...item, title: (item.title) })),
   };
 });
 
@@ -1091,7 +1109,7 @@ const sheetCacheFor = (cache, page, country) => {
   // блоки дашборда — на языке слайда: у английского макета тот же лист
   // с английским текстом шаблона
   if (!cache.has(page)) {
-    cache.set(page, sheetElements(page, country, country, slideLanguage().sheetLayout) || []);
+    cache.set(page, sheetElements(page, country, country, slideLayouts().sheetLayout) || []);
   }
   return cache.get(page);
 };
@@ -1870,7 +1888,7 @@ export const rowHeader = (row) => {
   const paragraph = element.text.paragraphs[0] || {};
   const run = (paragraph.runs || [])[0] || {};
   const [left, , right] = element.text.pad || [];
-  const title = directionLabel(row.category);
+  const title = (row.category);
   const need = measure(title, `${run.sz || 13.33}px ${run.font || 'Arial'}`)
     + (left || 0) + (right || 0);
   // своё название в своей рамке — ровно как в шаблоне; иначе по тексту,

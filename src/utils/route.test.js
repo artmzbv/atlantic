@@ -1,30 +1,45 @@
-import { atlasHref, navigateAtlas, readRoute, showRoute } from './route';
+import { readRoute, showRoute } from './route';
 
 afterEach(() => window.history.replaceState(null, '', '/'));
 
-test('Atlas home has no selected country, including a trailing slash', () => {
-  showRoute('atlas');
-  expect(window.location.hash).toBe('#/atlas');
-  expect(readRoute()).toEqual({ view: 'atlas', country: null });
-  window.history.replaceState(null, '', '/#/atlas/');
-  expect(readRoute()).toEqual({ view: 'atlas', country: null });
+test('opens the dashboard without a hash', () => {
+  expect(readRoute()).toEqual({ view: 'sheet', country: null });
 });
 
-test('country navigation creates a history entry and canonical links', () => {
-  showRoute('atlas');
+test.each([
+  ['#/slide/ken', 'KEN'],
+  ['#/slide/MDG/', 'MDG'],
+  ['#/slide', null],
+  ['#/slide/', null],
+])('opens slide links: %s', (hash, country) => {
+  window.history.replaceState(null, '', `/${hash}`);
+  expect(readRoute()).toEqual({ view: 'slide', country });
+});
+
+test.each(['#/atlas', '#/atlas/ken', '#/atlas/'])('opens the dashboard for removed links: %s', (hash) => {
+  window.history.replaceState(null, '', `/${hash}`);
+  expect(readRoute()).toEqual({ view: 'sheet', country: null });
+});
+
+test('switches between dashboard and slide without adding history entries', () => {
   const before = window.history.length;
-  navigateAtlas('ken');
-  expect(window.history.length).toBe(before + 1);
-  expect(readRoute()).toEqual({ view: 'atlas', country: 'KEN' });
-  expect(atlasHref()).toBe('#/atlas');
-  expect(atlasHref('mdg')).toBe('#/atlas/MDG');
-});
-
-test('opens Atlas deep links without changing the slide route', () => {
-  window.history.replaceState(null, '', '/#/atlas/ken');
-  expect(readRoute()).toEqual({ view: 'atlas', country: 'KEN' });
   showRoute('slide', 'MDG');
+  expect(window.location.hash).toBe('#/slide/MDG');
   expect(readRoute()).toEqual({ view: 'slide', country: 'MDG' });
   showRoute('sheet', 'MDG');
+  expect(window.location.hash).toBe('');
   expect(readRoute()).toEqual({ view: 'sheet', country: null });
+  expect(window.history.length).toBe(before);
+});
+
+test('preserves choices in legacy slide links until they are adopted', () => {
+  window.history.replaceState(null, '', '/?view=slide&country=ken&dirs=energy&charts=%7B%7D');
+  const route = readRoute();
+  expect(route.view).toBe('slide');
+  expect(route.country).toBe('KEN');
+  expect(route.legacy.get('dirs')).toBe('energy');
+  expect(route.legacy.get('charts')).toBe('{}');
+  showRoute('slide', route.country);
+  expect(window.location.search).toBe('');
+  expect(window.location.hash).toBe('#/slide/KEN');
 });

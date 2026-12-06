@@ -16,8 +16,12 @@
   "scripts": {
     "start": "react-scripts start",
     "build": "react-scripts build",
+    "build:deploy": "node scripts/package-deploy.cjs",
+    "start:pdf": "node src/server/index.js",
     "test": "react-scripts test",
-    "eject": "react-scripts eject"
+    "eject": "react-scripts eject",
+    "templates:import": "python scripts/import_templates.py",
+    "export:pptx": "node scripts/export_pptx.cjs"
   },
   "eslintConfig": {
     "extends": [

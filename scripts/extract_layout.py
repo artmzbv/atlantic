@@ -270,6 +270,37 @@ def parse_theme(prs):
     return colors, fonts
 
 
+def theme_for_chart(part, theme_colors, theme_fonts=None):
+    """Local chart themes override presentation colors and major/minor fonts."""
+    overrides = [rel for rel in getattr(part, 'rels', {}).values()
+                 if rel.reltype.endswith('/themeOverride') and not getattr(rel, 'is_external', False)]
+    if not overrides:
+        return theme_colors, theme_fonts
+    colors = dict(theme_colors)
+    fonts = dict(theme_fonts or {})
+    for relation in overrides:
+        root = etree.fromstring(relation.target_part.blob)
+        scheme = root.find(f'{{{A}}}clrScheme')
+        if scheme is not None:
+            for entry in scheme:
+                key = etree.QName(entry).localname
+                srgb = entry.find(f'{{{A}}}srgbClr')
+                system = entry.find(f'{{{A}}}sysClr')
+                if srgb is not None and srgb.get('val'):
+                    colors[key] = '#' + srgb.get('val').upper()
+                elif system is not None:
+                    colors[key] = '#' + (system.get('lastClr') or '000000').upper()
+            colors.update({'tx1': colors.get('dk1', '#000000'), 'bg1': colors.get('lt1', '#FFFFFF'),
+                           'tx2': colors.get('dk2', '#000000'), 'bg2': colors.get('lt2', '#FFFFFF')})
+        font_scheme = root.find(f'{{{A}}}fontScheme')
+        if font_scheme is not None:
+            for kind in ('major', 'minor'):
+                latin = font_scheme.find(f'{{{A}}}{kind}Font/{{{A}}}latin')
+                if latin is not None and latin.get('typeface'):
+                    fonts[kind] = latin.get('typeface')
+    return colors, fonts
+
+
 def _apply_lum(hex_color, lum_mod, lum_off):
     """lumMod/lumOff темы — осветление и затемнение базового цвета."""
     import colorsys
@@ -367,7 +398,7 @@ SYMBOL_BULLETS = {
 }
 
 
-def run_style(r, p, tx_body, theme_colors, theme_fonts, font_scale):
+def run_style(r, p, tx_body, theme_colors, theme_fonts, font_scale, default_size_pt=DEFAULT_SIZE_PT):
     """Эффективные свойства прогона: rPr → pPr/defRPr → lstStyle → дефолт."""
     chain = []
     rpr = r.find(f'{{{A}}}rPr')
@@ -394,9 +425,11 @@ def run_style(r, p, tx_body, theme_colors, theme_fonts, font_scale):
         return None
 
     size = first('sz')
-    size_pt = int(size) / 100.0 if size else DEFAULT_SIZE_PT
+    size_pt = int(size) / 100.0 if size else default_size_pt
     size_pt *= font_scale
 
+    shape = tx_body.getparent()
+    font_ref = shape.find(f'{{{P}}}style/{{{A}}}fontRef') if shape is not None else None
     color = None
     for el in chain:
         color = color_from(el.find(f'{{{A}}}solidFill'), theme_colors)
@@ -409,12 +442,16 @@ def run_style(r, p, tx_body, theme_colors, theme_fonts, font_scale):
         if latin is not None:
             font = latin.get('typeface')
             break
-    if font in ('+mn-lt', None):
+    if font is None:
+        font = theme_fonts.get(font_ref.get('idx', 'minor') if font_ref is not None else 'minor')
+    elif font == '+mn-lt':
         font = theme_fonts.get('minor')
     elif font == '+mj-lt':
         font = theme_fonts.get('major')
 
     spc = first('spc')
+    highlight = next((highlight_color for el in chain
+                      if (highlight_color := color_from(el.find(f'{{{A}}}highlight'), theme_colors))), None)
 
     return {
         't': r.find(f'{{{A}}}t').text or '',
@@ -425,9 +462,10 @@ def run_style(r, p, tx_body, theme_colors, theme_fonts, font_scale):
         'color': (
             theme_colors.get('hlink', '#AD1B66')
             if is_hyperlink
-            else color or theme_colors.get('tx1', '#000000')
+            else color or color_from(font_ref, theme_colors) or theme_colors.get('tx1', '#000000')
         ),
         'font': font,
+        **({'highlight': highlight} if highlight else {}),
         'spc': round(int(spc) / 100.0 * PT_PX, 2) if spc else None,
     }
 
@@ -437,7 +475,7 @@ def run_style(r, p, tx_body, theme_colors, theme_fonts, font_scale):
 KEEP_BREAKS = False
 
 
-def text_of(tx_body, theme_colors, theme_fonts):
+def text_of(tx_body, theme_colors, theme_fonts, default_size_pt=DEFAULT_SIZE_PT):
     if tx_body is None:
         return None
     body_pr = tx_body.find(f'{{{A}}}bodyPr')
@@ -460,7 +498,7 @@ def text_of(tx_body, theme_colors, theme_fonts):
         for r in p:
             if (r.tag in (f'{{{A}}}r', f'{{{A}}}fld')
                     and r.find(f'{{{A}}}t') is not None):
-                runs.append(run_style(r, p, tx_body, theme_colors, theme_fonts, font_scale))
+                runs.append(run_style(r, p, tx_body, theme_colors, theme_fonts, font_scale, default_size_pt))
             elif r.tag == f'{{{A}}}br' and KEEP_BREAKS and runs:
                 # Перенос строки внутри абзаца (Shift+Enter): в шаблоне
                 # слайда им разбиты заголовки («ПЕРСПЕКТИВНЫЕ НАПРАВЛЕНИЯ /
@@ -709,6 +747,8 @@ def labels_of(d_lbls, theme_colors):
         entry = {}
         if _flag(d_lbl, 'delete'):
             entry['delete'] = True
+        if _flag(d_lbl, 'showVal') and not out['showVal']:
+            entry['showVal'] = True
         layout = d_lbl.find(f'{{{C}}}layout/{{{C}}}manualLayout')
         if layout is not None:
             dx = layout.find(f'{{{C}}}x')
@@ -722,9 +762,9 @@ def labels_of(d_lbls, theme_colors):
             runs = [r.find(f'{{{A}}}t').text or '' for r in rich.findall(f'.//{{{A}}}r')]
             if runs:
                 entry['text'] = ''.join(runs)
-            font = _label_font(rich, theme_colors)
-            if font:
-                entry['font'] = font
+        font = _label_font(rich, theme_colors) or _label_font(d_lbl.find(f'{{{C}}}txPr'), theme_colors)
+        if font:
+            entry['font'] = font
         if entry:
             out['points'][int(idx.get('val'))] = entry
 
@@ -857,6 +897,7 @@ def _value_axis(ax, theme_colors):
 
 def chart_of(part, theme_colors, theme_fonts=None):
     """Классическая диаграмма (c:chartSpace)."""
+    theme_colors, theme_fonts = theme_for_chart(part, theme_colors, theme_fonts)
     root = part._element
     plot_area = root.find(f'.//{{{C}}}plotArea')
 
@@ -999,10 +1040,11 @@ def chart_of(part, theme_colors, theme_fonts=None):
     }
 
 
-def chartex_of(part, theme_colors):
+def chartex_of(part, theme_colors, theme_fonts=None):
     """Современная диаграмма (cx:chartSpace) — в этом брифе это treemap."""
     from lxml import etree
 
+    theme_colors, theme_fonts = theme_for_chart(part, theme_colors, theme_fonts)
     root = getattr(part, '_element', None)
     if root is None:  # chartex приходит нетипизированной частью — разбираем сами
         root = etree.fromstring(part.blob)
@@ -1330,7 +1372,9 @@ def walk(nodes, slide, ctx, tf=None, prefix='', group=None, path=(), junk=False,
             # именованная автором группа помечает свои фигуры: так импорт
             # двигает и прячет альтернативный блок целиком
             group_name = name_of(node)
-            named = _named(group_name)
+            # Tourism KPI groups are authored fields even when parked off-slide.
+            parked_tourism = any(name_of(child) in {'tour_dir_gdp', 'tour_dir_empl'} for child in children)
+            named = _named(group_name) or parked_tourism
             # фигура помнит только ближайшую именованную группу, поэтому
             # вложенность пишется отдельно: блок «Туризм» снимается вместе
             # с группами плиток внутри него
@@ -1419,6 +1463,12 @@ def walk(nodes, slide, ctx, tf=None, prefix='', group=None, path=(), junk=False,
             el['kind'] = 'line'
             el['flipH'] = xfrm.get('flipH') == '1'
             el['flipV'] = xfrm.get('flipV') == '1'
+            if line:
+                ln = sp_pr.find(f'{{{A}}}ln')
+                for end in ('headEnd', 'tailEnd'):
+                    marker = ln.find(f'{{{A}}}{end}')
+                    if marker is not None and marker.get('type') == 'triangle':
+                        line[end] = {key: marker.get(key, 'med') for key in ('w', 'len')}
         elif tag == 'graphicFrame':
             data = node.find(f'.//{{{A}}}graphicData')
             uri = data.get('uri') if data is not None else ''
@@ -1446,8 +1496,21 @@ def walk(nodes, slide, ctx, tf=None, prefix='', group=None, path=(), junk=False,
             prst = node.find(f'{{{P}}}spPr/{{{A}}}prstGeom')
             if prst is not None:
                 el['geom'] = prst.get('prst')
+                if el['name'] == 'gdp_background' and el['geom'] == 'roundRect':
+                    adjustment = prst.find(f'{{{A}}}avLst/{{{A}}}gd[@name="adj"]')
+                    formula = adjustment.get('fmla', '') if adjustment is not None else ''
+                    match = re.fullmatch(r'val\s+(\d+)', formula)
+                    if match:
+                        el['cornerRadius'] = round(min(w, h) / EMU_IN * DPI * min(int(match.group(1)), 50000) / 100000, 6)
+                    solid = sp_pr.find(f'{{{A}}}solidFill')
+                    alpha = solid.find(f'.//{{{A}}}alpha') if solid is not None else None
+                    if alpha is not None and fill and re.fullmatch(r'#[0-9A-Fa-f]{8}', fill):
+                        rgb = [int(fill[offset:offset + 2], 16) for offset in (1, 3, 5)]
+                        opacity = int(alpha.get('val')) / 100000
+                        el['fillCss'] = f'rgba({rgb[0]}, {rgb[1]}, {rgb[2]}, {opacity:g})'
 
-        text = text_of(node.find(f'{{{P}}}txBody'), ctx['colors'], ctx['fonts'])
+        text = text_of(node.find(f'{{{P}}}txBody'), ctx['colors'], ctx['fonts'],
+                       ctx.get('default_size_pt', DEFAULT_SIZE_PT))
         if text and any(p['runs'] for p in text['paragraphs']):
             if el['id'] in NO_WRAP_HEADER_IDS:
                 text['wrap'] = False
@@ -1668,11 +1731,7 @@ def main(path, out_data=OUT_DATA, out_img=OUT_IMG, template_name='template.pptx'
     """Разбор презентации в макет.
 
     Формат слайда (slide_1.pptx) живёт своей парой папок: src/data/slide
-    и public/slide — дашборд из них ничего не читает, и наоборот. Копии на
-    других языках — своими: template_eng.pptx в src/data/sheet_en и
-    public/sheet_en, slide_1_eng.pptx в src/data/slide_en и public/slide_en,
-    французские так же с _fr; like — макет, из которого берутся флаги
-    каркаса (copy_structural).
+    и public/slide.
     """
     OUT = {'data': out_data, 'img': out_img, 'template': template_name}
     os.makedirs(out_data, exist_ok=True)
@@ -1689,7 +1748,10 @@ def main(path, out_data=OUT_DATA, out_img=OUT_IMG, template_name='template.pptx'
     KEEP_BREAKS = template_name == 'slide_1.pptx'
     prs = Presentation(path)
     colors, fonts = parse_theme(prs)
+    default_run = prs._element.find(f'{{{P}}}defaultTextStyle/{{{A}}}lvl1pPr/{{{A}}}defRPr')
+    default_size = default_run.get('sz') if default_run is not None else None
     ctx = {
+        'default_size_pt': int(default_size) / 100.0 if default_size else DEFAULT_SIZE_PT,
         'colors': colors,
         'fonts': fonts,
         'seen': set(),
@@ -1816,36 +1878,15 @@ def main(path, out_data=OUT_DATA, out_img=OUT_IMG, template_name='template.pptx'
     print(f'  шаблон для выгрузки: {os.path.join(OUT["img"], OUT["template"])}')
 
 
-# Профили вывода: дашборд, его английская копия и отдельный формат слайда.
-# У каждого свои папки, чтобы извлечение одного не стирало картинки другого.
+# У брифа и слайда свои шаблоны и папки ресурсов.
 PROFILES = {
     'sheet': (OUT_DATA, OUT_IMG, 'template.pptx'),
-    'sheet_en': (os.path.join(ROOT, 'src', 'data', 'sheet_en'),
-                 os.path.join(ROOT, 'public', 'sheet_en'), 'template.pptx'),
     'slide': (os.path.join(ROOT, 'src', 'data', 'slide'),
               os.path.join(ROOT, 'public', 'slide'), 'slide_1.pptx'),
-    'slide_en': (os.path.join(ROOT, 'src', 'data', 'slide_en'),
-                 os.path.join(ROOT, 'public', 'slide_en'), 'slide_1.pptx'),
-    'sheet_fr': (os.path.join(ROOT, 'src', 'data', 'sheet_fr'),
-                 os.path.join(ROOT, 'public', 'sheet_fr'), 'template.pptx'),
-    'slide_fr': (os.path.join(ROOT, 'src', 'data', 'slide_fr'),
-                 os.path.join(ROOT, 'public', 'slide_fr'), 'slide_1.pptx'),
 }
-# шаблон профиля по умолчанию
-SOURCES = {'sheet': 'template_ru.pptx', 'sheet_en': 'template_eng.pptx', 'sheet_fr': 'template_fra.pptx',
-           'slide': 'slide_1.pptx', 'slide_en': 'slide_1_eng.pptx', 'slide_fr': 'slide_1_fra.pptx'}
-# профиль другого языка берёт флаги каркаса из своего русского (copy_structural)
-SLIDE_RU = os.path.join(ROOT, 'src', 'data', 'slide', 'layout.json')
-LIKE = {'sheet_en': os.path.join(OUT_DATA, 'layout.json'), 'sheet_fr': os.path.join(OUT_DATA, 'layout.json'),
-        'slide_en': SLIDE_RU, 'slide_fr': SLIDE_RU}
+SOURCES = {'template_1': 'template_1.pptx', 'template_3': 'template_3.pptx'}
 
 
 if __name__ == '__main__':
-    profile = 'sheet'
-    args = sys.argv[1:]
-    if args and args[0] in PROFILES:
-        profile = args.pop(0)
-    data_dir, img_dir, template_name = PROFILES[profile]
-    main(args[0] if args else os.path.join(ROOT, SOURCES[profile]),
-         data_dir, img_dir, template_name,
-         like=LIKE.get(profile))
+    import subprocess
+    raise SystemExit(subprocess.call([sys.executable, os.path.join(ROOT, 'scripts', 'import_templates.py'), *sys.argv[1:]]))

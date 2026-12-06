@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import SheetElement from '../SheetElement/SheetElement';
+import { foodTotalWebBox } from '../../utils/foodTotalPositions';
 import { useSheet } from '../../contexts/SheetContext';
 import {
   applyContent, blankElement, hasContentFor, sheetOf,
@@ -14,6 +15,7 @@ import {
   ALIGN_TOP_TO,
   COLUMN_TOTALS,
   COLUMN_TOTAL_GAP,
+  FOOD_COLUMN_GAPS,
   TEXT_BELOW,
   PIE_CENTER_LABELS,
   NO_WRAP_IDS,
@@ -35,6 +37,7 @@ import {
   TREEMAP_LEGACY_OVERLAYS,
 } from '../../utils/constants/constants';
 import layout from '../../data/sheet/layout.json';
+import { contentForTemplatePage } from '../../utils/templates';
 import './Sheet.css';
 
 // Лист брифа. Внутри — координатная система оригинального A3 (в пикселях при 96 dpi),
@@ -303,6 +306,38 @@ const pushBelow = (elements) => {
 export const sheetElements = (page, content, country, sheetLayout = layout) => {
   const sheet = sheetOf(sheetLayout, page, country);
   if (!sheet) return null;
+  if (sheetLayout.templateId) {
+    const own = contentForTemplatePage(content, page);
+    const hidden = new Set(own.hidden || []);
+    const manual = (sheetLayout.manualTreemaps || []).filter((spec) => spec.page === page);
+    const replaced = new Set(manual.flatMap((spec) => [...(spec.cellNames || []), ...(spec.labelNames || [])]));
+    const elements = sheet.elements.filter((element) => !hidden.has(element.id) && !replaced.has(element.name)).map((element) => {
+      const replacement = own.text?.[element.id];
+      const target = element.text && Array.isArray(replacement) ? {
+        ...element,
+        text: { ...element.text, paragraphs: element.text.paragraphs.slice(0, Math.max(1, replacement.length)) },
+      } : element;
+      if (country.code === sheetLayout.templateCountry || hasContentFor(element, own)) return applyContent(target, own);
+      return blankElement(element);
+    }).filter(Boolean);
+    manual.forEach((spec) => {
+      const chart = own.charts?.[spec.id];
+      if (!chart?.nodes) return;
+      const original = layout.sheets.flatMap((item) => item.elements).find((element) => element.id === spec.id);
+      elements.push({
+        id: spec.id, name: spec.namePrefix, kind: 'chart', box: spec.box,
+        chart: {
+            ...original?.chart, ...chart, kind: 'treemap',
+            manualTreemap: true, parentLabel: 'none', cellLabels: null,
+          },
+      });
+    });
+    const food = elements.find(element => element.name === 'food_chart');
+    return food ? elements.map(element => {
+      const box = foodTotalWebBox(element, food, FOOD_COLUMN_GAPS[food.id]);
+      return box === element.box ? element : { ...element, box };
+    }) : elements;
+  }
   const hasCountryTreemap = Boolean(content?.charts?.[TREEMAP_ID]?.nodes);
   const sourceElements = (hasCountryTreemap
     ? sheet.elements.filter((element) => !TREEMAP_LEGACY_OVERLAYS.has(element.id))

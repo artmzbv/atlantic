@@ -35,6 +35,7 @@ const applyParagraph = (paragraph, replacement) => {
     ? {
       bullet: replacement.bullet,
       marginLeft: replacement.marginLeft ?? paragraph.marginLeft,
+      ...(replacement.align ? { align: replacement.align } : {}),
       ...(replacement.spaceAfter !== undefined ? { spaceAfter: replacement.spaceAfter } : {}),
     }
     : null;
@@ -95,10 +96,11 @@ const applyChart = (chart, replacement) => {
   if (!chart || !replacement) return chart;
 
   if (chart.kind === 'treemap') {
-    // emptyLabel — заглушка без данных на языке листа (localizeChart, lang.js)
+    // emptyLabel – подпись диаграммы без данных.
     return {
       ...chart,
       nodes: replacement.nodes || chart.nodes,
+      econSharePrecision: replacement.econSharePrecision ?? chart.econSharePrecision,
       ...(replacement.emptyLabel ? { emptyLabel: replacement.emptyLabel } : {}),
     };
   }
@@ -111,11 +113,14 @@ const applyChart = (chart, replacement) => {
       // максимум шкалы страна тоже может задать сама: у сельского
       // хозяйства шаблонная ось зафиксирована под цифры Мадагаскара
       valMax: replacement.valMax ?? chart.valMax,
+      valMin: replacement.valMin ?? chart.valMin,
       valCeiling: replacement.valCeiling ?? chart.valCeiling,
       valHeadroom: replacement.valHeadroom ?? chart.valHeadroom,
       labelNumFmt: replacement.labelNumFmt ?? chart.labelNumFmt,
       keepLabelOffsets: replacement.keepLabelOffsets ?? chart.keepLabelOffsets,
+      pieLabelPosition: replacement.pieLabelPosition ?? chart.pieLabelPosition,
       rankChars: replacement.rankChars ?? chart.rankChars,
+      fullCategoryLabels: replacement.fullCategoryLabels ?? chart.fullCategoryLabels,
       categories: replacement.categories || chart.categories,
     };
   }
@@ -138,10 +143,17 @@ const applyChart = (chart, replacement) => {
     // valAuto — ось без границы шаблона (график слайда из дашборда, где
     // ось автоматическая: slideContent.js)
     axis: categoryFont(
-      replacement.valAuto && chart.axis ? { ...chart.axis, valMax: undefined } : chart.axis,
+      chart.axis ? { ...chart.axis,
+        ...(replacement.valAuto ? { valMax: undefined } : {}),
+        ...(replacement.lockValMin ? { lockValMin: true } : {}),
+        ...(replacement.valDispUnit !== undefined ? { valDispUnit: replacement.valDispUnit } : {}),
+      } : chart.axis,
       replacement.catSize
     ),
+    ...(replacement.secondaryValNumFmt && chart.axis2
+      ? { axis2: { ...chart.axis2, valFormat: replacement.secondaryValNumFmt } } : {}),
     valAuto: replacement.valAuto ?? chart.valAuto,
+    ...(replacement.keepAuthoredGrowthLabels ? { keepAuthoredGrowthLabels: true } : {}),
     // записи легенды, удалённые в шаблоне, привязаны к номерам его рядов;
     // у страны на этих местах стоят свои ряды — легенда показывает все
     // рамка и кегль легенды тоже могут прийти из данных (половинное
@@ -150,6 +162,8 @@ const applyChart = (chart, replacement) => {
       ...chart.legend,
       deleted: [],
       ...(replacement.legendBox ? { box: replacement.legendBox } : {}),
+      ...(replacement.legendPpt ? { ppt: replacement.legendPpt } : {}),
+      ...(replacement.legendColumnWidths ? { columnWidths: replacement.legendColumnWidths } : {}),
       ...(replacement.legendSize ? { font: { ...chart.legend.font, sz: replacement.legendSize } } : {}),
     } : chart.legend,
     valNumFmt: replacement.valNumFmt ?? chart.valNumFmt,
@@ -158,14 +172,20 @@ const applyChart = (chart, replacement) => {
     // максимум шкалы — тоже: у сельского хозяйства шаблонная ось
     // зафиксирована под цифры Мадагаскара
     valMax: replacement.valMax ?? chart.valMax,
+    valMin: replacement.valMin ?? chart.valMin,
     // потолок шкалы и длина меток мест — по ним считается запас справа
     valCeiling: replacement.valCeiling ?? chart.valCeiling,
     valHeadroom: replacement.valHeadroom ?? chart.valHeadroom,
     // у авторской круговой из запаркованного блока подписи расставлены
     // руками: веб ставит их туда же, а не на окружность
     keepLabelOffsets: replacement.keepLabelOffsets ?? chart.keepLabelOffsets,
+    pieLabelPosition: replacement.pieLabelPosition ?? chart.pieLabelPosition,
     labelNumFmt: replacement.labelNumFmt ?? chart.labelNumFmt,
+    segmentLabelPadding: replacement.segmentLabelPadding ?? chart.segmentLabelPadding,
     rankChars: replacement.rankChars ?? chart.rankChars,
+    fullCategoryLabels: replacement.fullCategoryLabels ?? chart.fullCategoryLabels,
+    categoryTitles: replacement.categoryTitles ?? chart.categoryTitles,
+    categoryLabelInset: replacement.categoryLabelInset ?? chart.categoryLabelInset,
     categories: replacement.categories || chart.categories,
     // одноуровневые категории вместо пар шаблона (сельское хозяйство
     // в половинном блоке слайда): внешних групп и их разделителей нет
@@ -177,7 +197,9 @@ const applyChart = (chart, replacement) => {
     // подписи категорий жирным (номера; импорт Сан-Томе, slideContent.js)
     ...(replacement.boldCats ? { boldCats: replacement.boldCats } : {}),
     series: replacement.series.map((next, index) => {
-      const base = chart.series[index] || chart.series[0] || {};
+      const sourceIndex = Number.isInteger(next.sourceSeriesIndex) ? next.sourceSeriesIndex
+        : Number.isInteger(next.cloneSourceSeriesIndex) ? next.cloneSourceSeriesIndex : index;
+      const base = chart.series[sourceIndex] || chart.series[index] || chart.series[0] || {};
       const color = next.color ?? base.color;
       const source = labelSource
         ? { ...labelSource, font: { ...labelSource.font, color: labelColorOn(color) }, points: {} }
@@ -187,6 +209,8 @@ const applyChart = (chart, replacement) => {
       let labels = source && replacement.labelNumFmt
         ? { ...source, numFmt: replacement.labelNumFmt }
         : source;
+      const rowLabelSize = replacement.rowLabelSize ?? replacement.resourceRowsFont;
+      if (labels && rowLabelSize) labels = { ...labels, font: { ...labels.font, sz: rowLabelSize } };
       // Точечные правки подписей тоже приходят из данных: у стека дорог
       // сегмент мельче порога остаётся без подписи. Точечные правки шаблона
       // при этом замещаются целиком — они расставлены под цифры Мадагаскара.
@@ -280,6 +304,7 @@ const applyTable = (table, replacement) => {
     const drop = new Set(replacement.dropRows || []);
     return {
       ...table,
+      rowHeights: replacement.rowHeights || table.rowHeights,
       rows: table.rows.filter((row, rowIndex) => !drop.has(rowIndex))
         .map((row, rowIndex) => {
         const cells = replacement.cells[rowIndex];
@@ -337,11 +362,12 @@ export const applyContent = (element, content) => {
   const chart = content.charts?.[element.id];
   const image = content.images?.[element.id];
   const table = content.tables?.[element.id];
+  const textStyle = content.templateTextStyles?.[element.id];
   // Рамка блока из данных страны: примечание о железных дорогах у страны
   // без своих ж/д встаёт на место длины. Правило то же в обеих выгрузках.
-  const box = content.boxes?.[element.id];
+  const box = content.templateBoxes?.[element.id] || content.boxes?.[element.id];
   if (text === undefined && chart === undefined && image === undefined
-    && table === undefined && !box) return element;
+    && table === undefined && !box && !textStyle) return element;
 
   // Явная пустота (null): данных для диаграммы у страны нет, и шаблонные
   // цифры показывать нельзя — даже у страны шаблона (железные дороги
@@ -351,7 +377,7 @@ export const applyContent = (element, content) => {
   return {
     ...element,
     box: box || element.box,
-    text: applyText(element.text, text),
+    text: applyText(textStyle ? { ...element.text, ...textStyle } : element.text, text),
     chart: applyChart(element.chart, chart),
     image: applyImage(element.image, image),
     table: applyTable(element.table, table),

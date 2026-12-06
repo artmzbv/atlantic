@@ -4,16 +4,16 @@ import CountryNotes from '../CountryNotes/CountryNotes';
 import ExportButton from '../ExportButton/ExportButton';
 import CountryThemes from '../CountryThemes/CountryThemes';
 import { useSheet } from '../../contexts/SheetContext';
-import { showRoute } from '../../utils/route';
 import { PAGES } from '../../utils/constants/constants';
 import { countEdits, toCountryFile, downloadJson } from '../../utils/edits';
-import { LANGS, LANG_LABELS, ui } from '../../utils/lang';
+import { ui } from "../../utils/labels";
+import { showRoute } from '../../utils/route';
 import './Header.css';
 
 const Header = ({ view = 'sheet', setView }) => {
   const {
     country, countries, setCountry, page, setPage,
-    isEditing, edits, resetAll, lang, setLang,
+    isEditing, edits, resetAll, templateId, setTemplateId, templates,
   } = useSheet();
 
   const changed = countEdits(edits);
@@ -28,51 +28,33 @@ const Header = ({ view = 'sheet', setView }) => {
     <header className="header">
       <div className="header__inner">
         <div className="header__brand">
-          <h1 className="header__title">{ui(lang, 'title')}</h1>
-          {/* Язык листа: английский — тот же дашборд из template_eng.pptx,
-              контент стран пока русский (utils/lang.js). */}
-          <div className="header__langs" role="group" aria-label="Language">
-            {LANGS.map((item) => (
-              <button
-                key={item}
-                type="button"
-                className={`header__lang ${lang === item ? 'header__lang_active' : ''}`}
-                aria-pressed={lang === item}
-                onClick={() => setLang(item)}
-              >
-                {LANG_LABELS[item]}
-              </button>
-            ))}
-          </div>
+          <h1 className="header__title">{ui('title')}</h1>
         </div>
 
-        {/* Выгрузка — справа в первом ряду: три кнопки помещаются на всех
-            языках, второй ряд остаётся переключателям */}
+        {/* Выгрузка расположена справа от названия. */}
         <ExportButton view={view} />
 
         <div className="header__controls">
-          {/* Переключатель формата: дашборд и отдельный слайд. Адрес
-              меняется, чтобы ссылку можно было отправить. */}
-          <div className="header__pages">
-            {['sheet', 'slide', 'atlas'].map((mode) => (
+          {templates.length > 1 && <div className="header__pages" role="group" aria-label="Шаблон брифа">
+            {templates.map((template) => (
               <button
-                key={mode}
+                key={template.id}
                 type="button"
-                className={`header__page ${view === mode ? 'header__page_active' : ''}`}
+                className={`header__page ${templateId === template.id && view === 'sheet' ? 'header__page_active' : ''}`}
+                aria-pressed={templateId === template.id && view === 'sheet'}
                 onClick={() => {
-                  if (setView) setView(mode);
-                  showRoute(mode, mode === 'atlas' ? null : country.code);
+                  setTemplateId(template.id);
+                  if (setView) setView('sheet');
+                  showRoute('sheet', country.code);
                 }}
               >
-                {ui(lang, mode)}
+                {template.label}
               </button>
             ))}
-          </div>
+          </div>}
 
-          {/* Кнопки листов нужны только дашборду. На слайде они прячутся,
-              но место держат: шапка не дёргается, «Дашборд» и «Слайд» и всё
-              справа остаются на своих местах. На месте «Лист 1» у слайда —
-              «Темы стран». */}
+          {/* Кнопки листов нужны только брифу. На слайде место
+              переключателя занимает таблица «Темы стран». */}
           <div className="header__sheets">
             <div
               className={`header__pages ${view === 'sheet' ? '' : 'header__pages_hidden'}`}
@@ -86,7 +68,7 @@ const Header = ({ view = 'sheet', setView }) => {
                   tabIndex={view === 'sheet' ? undefined : -1}
                   onClick={() => setPage(item)}
                 >
-                  {ui(lang, 'page')} {item}
+                  {ui('page')} {item}
                 </button>
               ))}
             </div>
@@ -98,7 +80,6 @@ const Header = ({ view = 'sheet', setView }) => {
             countries={countries}
             onChange={setCountry}
             mode={view}
-            lang={lang}
           />
 
           <CountryNotes />

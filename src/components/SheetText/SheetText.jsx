@@ -8,6 +8,7 @@ const SheetRun = ({ run }) => {
     fontStyle: run.i ? 'italic' : undefined,
     textDecoration: run.u ? 'underline' : 'none',
     color: run.color,
+    backgroundColor: run.highlight,
     fontFamily: run.font,
     // Не сжимаем текст эвристикой: межбуквенный интервал берётся из PPTX.
     // Иначе подписи становятся короче оригинала и иначе переносятся.

@@ -65,7 +65,7 @@ test('reports missing pages and unavailable server without printing a fallback',
   await expect(pagesToPdf([], 1280, 720, 'Empty.pdf')).rejects.toThrow('No pages to print');
   global.fetch.mockResolvedValue({ ok: false, json: async () => ({}) });
   document.body.innerHTML = '<div class="slide__page">Text</div>';
-  await expect(pagesToPdf([document.querySelector('.slide__page')], 1280, 720, 'Brief.pdf')).rejects.toThrow('Перезапустите');
+  await expect(pagesToPdf([document.querySelector('.slide__page')], 1280, 720, 'Brief.pdf')).rejects.toThrow('Сервис PDF недоступен');
   expect(document.querySelector('iframe')).toBeNull();
   expect(window.print).not.toHaveBeenCalled();
   expect(download).not.toHaveBeenCalled();

@@ -1,0 +1,21 @@
+# Managed for the Africa dashboard.
+[Unit]
+Description=Africa dashboard PDF service
+After=network.target
+
+[Service]
+Type=simple
+User=__AF_USER__
+WorkingDirectory=/srv/af/current/server
+Environment=NODE_ENV=production
+Environment=HOST=127.0.0.1
+Environment=PORT=3002
+ExecStart=/usr/bin/node /srv/af/current/server/index.js
+Restart=on-failure
+RestartSec=3
+TimeoutStopSec=80
+PrivateTmp=yes
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

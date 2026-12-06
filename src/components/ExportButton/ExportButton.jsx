@@ -1,33 +1,32 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { downloadSheet } from '../../utils/exportPptx';
-import { downloadSlide, slideFileName } from '../../utils/exportSlide';
+import { slideFileName } from '../../utils/exportSlide';
 import { pagesReady, pagesToPdf } from '../../utils/exportPdf';
 import { slideSize } from '../../utils/slideContent';
 import { PAGES } from '../../utils/constants/constants';
 import {
-  allOneFileName, countryFileName, everythingFileName, exportAllOne, exportCountry, exportEverything,
+  allOneFileName, allTemplateFileName, everythingFileName, exportAllOne, exportAllTemplate, exportEverything,
+  exportableCountries,
   saveBlob,
 } from '../../utils/exportAll';
 import { useSheet } from '../../contexts/SheetContext';
-import { sheetFileName, templateUrl, ui } from '../../utils/lang';
+import { sheetFileName, ui } from "../../utils/labels";
+import { TEMPLATES, countryTemplatesFileName, exportCountryTemplates, renderTemplate, resolveTemplate, templateFileName } from '../../utils/templates';
 import './ExportButton.css';
 
-// Выгрузка — две кнопки. «Скачать PPTX ▾» с меню: эта страна, страна на
-// трёх языках, все страны одной презентацией (язык экрана, раздел на
-// страну) и всё сразу (все страны × языки × дашборд и слайд) — zip.
-// «Скачать PDF» — эта страна файлом через локальный сервер. Формат — как на
-// открытой вкладке: дашборд или слайд. Подстановка идёт по тому же
-// контенту, которым нарисован экран (exportAll.js, countryContent.js).
+// Выгрузка брифа или слайда в PPTX, общего файла стран и архива слайдов.
 const ExportButton = ({ view = 'sheet' }) => {
   const {
-    country, countryName, countries, sheetContent, slideSource, lang, sheetLang, setPrinting,
-    sheetLayout,
+    country, countryName, countries, content, setPrinting,
+    sheetLayout, templateId,
   } = useSheet();
-  // имя файла — с названием страны на языке экрана
+  // Имя файла включает название страны.
   const named = { ...country, name: countryName };
+  const activeTemplate = resolveTemplate(templateId);
+  const singleTemplate = TEMPLATES.length === 1;
+  const countryCount = exportableCountries(countries).length;
   const [open, setOpen] = useState(false);
   const [error, setError] = useState('');
-  // идущая выгрузка: { kind: 'one' | 'trio' | 'allOne' | 'all', done, total }
+  // Идущая выгрузка: тип, выполненное количество и общий объём.
   const [job, setJob] = useState(null);
   const stopped = useRef(false);
   const rootRef = useRef(null);
@@ -54,30 +53,20 @@ const ExportButton = ({ view = 'sheet' }) => {
     try {
       await task();
     } catch (err) {
-      setError(`${ui(lang, 'failed')}: ${err.message}`);
+      setError(`${ui('failed')}: ${err.message}`);
     } finally {
       setJob(null);
     }
   };
 
   const pptx = () => run('one', async () => {
-    if (view === 'slide') {
-      // слайд на языке листа: шаблоны и текст — из slideLang.js
-      await downloadSlide(named, slideSource);
+    if (singleTemplate) {
+      const blob = await renderTemplate(named, content, activeTemplate);
+      saveBlob(blob, templateFileName(named, activeTemplate));
       return;
     }
-    // в файл уходит ровно то, что нарисовано на листе: ручной контент
-    // вместе с посчитанными привязками, а не только файл страны
-    const sheet = {
-      ...country,
-      text: sheetContent.text,
-      charts: sheetContent.charts,
-      images: sheetContent.images,
-      boxes: sheetContent.boxes,
-      hidden: sheetContent.hidden,
-      tables: sheetContent.tables,
-    };
-    await downloadSheet(sheet, templateUrl(sheetLang), sheetFileName(named, sheetLang));
+    const blob = await exportCountryTemplates({ country: named, content });
+    saveBlob(blob, countryTemplatesFileName(named));
   });
 
   // Векторный PDF: печатается копия HTML/SVG в натуральную величину.
@@ -93,35 +82,40 @@ const ExportButton = ({ view = 'sheet' }) => {
     setPrinting(true);
     try {
       const pages = await pagesReady('.print-pages .sheet__page', PAGES.length);
-      await pagesToPdf(pages, sheetLayout.w, sheetLayout.h, toPdf(sheetFileName(named, sheetLang)));
+      await pagesToPdf(pages, sheetLayout.w, sheetLayout.h, toPdf(sheetFileName(named)));
     } finally {
       setPrinting(false);
     }
   });
 
-  const trio = () => run('trio', async () => {
-    const result = await exportCountry({
-      view, country, countries, onProgress: (done, total) => setJob({ kind: 'trio', done, total }),
-    });
-    saveBlob(result.blob, countryFileName(view, sheetLang, countryName));
-    if (result.failed.length) setError(ui(lang, 'allFailed', { count: result.failed.length }));
-  });
-
-  // withSheet3 — дашборд вместе с листом 3 (карточки проектов)
-  const allOne = (withSheet3 = false) => {
+  const allOne = () => {
     stopped.current = false;
     return run('allOne', async () => {
       const result = await exportAllOne({
         view,
-        lang: sheetLang,
         countries,
         onProgress: (done, total) => setJob({ kind: 'allOne', done, total }),
         isStopped: () => stopped.current,
-        withSheet3,
       });
       if (!result) return;
-      saveBlob(result.blob, allOneFileName(view, sheetLang, withSheet3));
-      if (result.failed.length) setError(ui(lang, 'allOneFailed', { names: result.failed.join(', ') }));
+      saveBlob(result.blob, allOneFileName());
+      if (result.failed.length) setError(ui('allOneFailed', { names: result.failed.join(', ') }));
+    });
+  };
+
+  const selectedTemplate = () => {
+    const template = activeTemplate;
+    stopped.current = false;
+    return run('templateAll', async () => {
+      const result = await exportAllTemplate({
+        template,
+        countries,
+        onProgress: (done, total) => setJob({ kind: 'templateAll', done, total, templateLabel: template.label }),
+        isStopped: () => stopped.current,
+      });
+      if (!result) return;
+      saveBlob(result.blob, allTemplateFileName(template));
+      if (result.failed.length) setError(ui('allFailed', { count: result.failed.length }));
     });
   };
 
@@ -133,13 +127,13 @@ const ExportButton = ({ view = 'sheet' }) => {
         isStopped: () => stopped.current,
       });
       if (!result) return;
-      saveBlob(result.blob, everythingFileName(lang));
-      if (result.failed.length) setError(ui(lang, 'allFailed', { count: result.failed.length }));
+      saveBlob(result.blob, everythingFileName());
+      if (result.failed.length) setError(ui('allFailed', { count: result.failed.length }));
     });
   };
 
   // большую выгрузку можно остановить повторным нажатием
-  const stoppable = Boolean(job) && (job.kind === 'all' || job.kind === 'allOne');
+  const stoppable = Boolean(job) && (job.kind === 'all' || job.kind === 'allOne' || job.kind === 'templateAll');
   const onMain = () => {
     if (stoppable) {
       stopped.current = true;
@@ -148,30 +142,29 @@ const ExportButton = ({ view = 'sheet' }) => {
     if (!job) setOpen((value) => !value);
   };
 
-  let label = `${ui(lang, 'download')} ▾`;
-  if (job && job.kind === 'one') label = ui(lang, 'busy');
-  if (job && job.kind === 'trio') label = ui(lang, 'countryBusy', job);
-  if (job && job.kind === 'allOne') label = ui(lang, 'allOneBusy', job);
-  if (job && job.kind === 'all') label = ui(lang, 'allBusy', job);
+  let label = `${ui('download')} ▾`;
+  if (job && job.kind === 'one') label = ui('busy');
+  if (job && job.kind === 'allOne') label = ui('allOneBusy', job);
+  if (job && job.kind === 'all') label = ui('allBusy', job);
+  if (job && job.kind === 'templateAll') label = `${job.templateLabel || activeTemplate.label}: ${job.done} из ${job.total}`;
 
-  const format = ui(lang, view).toLowerCase();
+  const format = ui(view).toLowerCase();
   const items = [
-    { key: 'pptx', title: ui(lang, 'menuOne'), hint: `${countryName} · ${format}`, onClick: pptx },
-    { key: 'trio', title: ui(lang, 'menuCountry'), hint: `${countryName} · RU · ENG · FR · ${format}`, onClick: trio },
+    { key: 'pptx', title: singleTemplate ? `Эта страна – ${activeTemplate.label.toLowerCase()}` : ui('menuOne'),
+      hint: singleTemplate ? `${countryName} · PPTX` : `${countryName} · два шаблона`, onClick: pptx },
+    {
+      key: 'templateAll',
+      title: `Страны – ${activeTemplate.label.toLowerCase()}`,
+      hint: `${countryCount} отдельных PPTX в ZIP`,
+      onClick: selectedTemplate,
+    },
     {
       key: 'allOne',
-      title: ui(lang, 'menuAllOne'),
-      hint: `${sheetLang === 'en' ? 'ENG' : sheetLang.toUpperCase()} · ${format} · ${ui(lang, 'menuAllOneHint')}`,
+      title: singleTemplate ? 'Все страны – общая презентация' : ui('menuAllOne'),
+      hint: singleTemplate ? 'одна общая презентация в ZIP' : 'две общие презентации в ZIP',
       onClick: () => allOne(),
     },
-    // лист 3 есть только у дашборда
-    ...(view === 'slide' ? [] : [{
-      key: 'allOne3',
-      title: ui(lang, 'menuAllOne3'),
-      hint: `${sheetLang === 'en' ? 'ENG' : sheetLang.toUpperCase()} · ${format} · ${ui(lang, 'menuAllOneHint')}`,
-      onClick: () => allOne(true),
-    }]),
-    { key: 'all', title: ui(lang, 'menuAll'), hint: ui(lang, 'menuAllHint'), onClick: everything },
+    ...(!singleTemplate ? [{ key: 'all', title: ui('menuAll'), hint: ui('menuAllHint'), onClick: everything }] : []),
   ];
 
   return (
@@ -184,7 +177,7 @@ const ExportButton = ({ view = 'sheet' }) => {
         disabled={Boolean(job) && !stoppable}
         aria-haspopup="menu"
         aria-expanded={open}
-        title={stoppable ? ui(lang, 'allStop') : undefined}
+        title={stoppable ? ui('allStop') : undefined}
       >
         {label}
       </button>
@@ -193,9 +186,9 @@ const ExportButton = ({ view = 'sheet' }) => {
         type="button"
         onClick={pdf}
         disabled={Boolean(job)}
-        title={`${countryName} · ${format} · ${ui(lang, 'menuPdfHint')}`}
+        title={`${countryName} · ${format} · ${ui('menuPdfHint')}`}
       >
-        {job && job.kind === 'pdf' ? ui(lang, 'busy') : ui(lang, 'downloadPdf')}
+        {job && job.kind === 'pdf' ? ui('busy') : ui('downloadPdf')}
       </button>
       {open && (
         <div className="export__menu" role="menu">

@@ -200,7 +200,7 @@ const pairOf = (xfrm, name, a, b) => {
 // России» у Гамбии), а рамка группы осталась за краем. Группа уходит,
 // когда в ней не осталось фигур. Возвращает r:id, на которые ещё
 // ссылается слайд.
-const dropOffSlide = (doc, width, height) => {
+const dropOffSlide = (doc, width, height, shouldDrop = () => true) => {
   const tree = doc.getElementsByTagNameNS(NS_P, 'spTree')[0];
   // фигура в mc:AlternateContent: рамка – у варианта Choice
   const shapeOf = (node) => (node.namespaceURI === NS_MC && node.localName === 'AlternateContent'
@@ -221,13 +221,14 @@ const dropOffSlide = (doc, width, height) => {
         const chExt = pairOf(xfrm, 'chExt', 'cx', 'cy') || ext;
         const gx = chExt[0] ? ext[0] / chExt[0] : 1;
         const gy = chExt[1] ? ext[1] / chExt[1] : 1;
+        const hadShapes = elements(shape).some((item) => SHAPES.has((shapeOf(item) || item).localName));
         visit(shape, [x - chOff[0] * gx * sx, y - chOff[1] * gy * sy, sx * gx, sy * gy]);
-        if (!elements(shape).some((item) => SHAPES.has((shapeOf(item) || item).localName))) {
+        if ((hadShapes || shouldDrop(shape)) && !elements(shape).some((item) => SHAPES.has((shapeOf(item) || item).localName))) {
           parent.removeChild(node);
         }
         return;
       }
-      if (x + ext[0] * sx <= 0 || y + ext[1] * sy <= 0 || x >= width || y >= height) {
+      if ((x + ext[0] * sx <= 0 || y + ext[1] * sy <= 0 || x >= width || y >= height) && shouldDrop(shape)) {
         parent.removeChild(node);
       }
     });
@@ -248,6 +249,30 @@ const dropUnusedRels = (rels, refs) => {
     if (!refs.has(rel.getAttribute('Id')) && BY_SHAPE.has(kindOf(rel.getAttribute('Type')))) {
       rel.parentNode.removeChild(rel);
     }
+  });
+};
+
+const cleanSlideParts = async (zip, slides, width, height, shouldDrop) => {
+  if (!(width > 0 && height > 0)) return;
+  await Promise.all(slides.map(async ({ path }) => {
+    const doc = parse(await zip.file(path).async('string'));
+    const refs = dropOffSlide(doc, width, height, shouldDrop);
+    zip.file(path, serialize(doc));
+    const relsPath = relsPathOf(path);
+    const relsFile = zip.file(relsPath);
+    if (!relsFile) return;
+    const rels = parse(await relsFile.async('string'));
+    dropUnusedRels(rels, refs);
+    zip.file(relsPath, serialize(rels));
+  }));
+};
+
+export const removeOffSlideDrafts = async (zip) => {
+  const { pres, slides } = await slideList(zip);
+  const [width, height] = sizeOf(pres).split('x').map(Number);
+  await cleanSlideParts(zip, slides, width, height, (shape) => {
+    const properties = elements(shape).map((node) => own(node, NS_P, 'cNvPr')).find(Boolean);
+    return /^draft_/u.test(properties?.getAttribute('name') || '');
   });
 };
 
@@ -296,22 +321,8 @@ export const createMerger = async (first, { sectionName = '', prune = true, offS
   const { pres, rels: presRels, slides: baseSlides } = await slideList(zip);
   const baseSize = sizeOf(pres);
   const [slideWidth, slideHeight] = baseSize.split('x').map(Number);
-  // слайды основы: связи снятых фигур уходят, их части уберёт prune
-  if (offSlide) {
-    for (const { path } of baseSlides) {
-      // eslint-disable-next-line no-await-in-loop
-      const doc = parse(await zip.file(path).async('string'));
-      const refs = dropOffSlide(doc, slideWidth, slideHeight);
-      zip.file(path, serialize(doc));
-      const relsFile = zip.file(relsPathOf(path));
-      if (relsFile) {
-        // eslint-disable-next-line no-await-in-loop
-        const rels = parse(await relsFile.async('string'));
-        dropUnusedRels(rels, refs);
-        zip.file(relsPathOf(path), serialize(rels));
-      }
-    }
-  }
+  // Слайды основы: связи снятых фигур уходят, их части уберёт prune.
+  if (offSlide) await cleanSlideParts(zip, baseSlides, slideWidth, slideHeight);
   const sldIdLst = own(pres.documentElement, NS_P, 'sldIdLst');
   if (!sldIdLst) throw new Error('в основе нет списка слайдов');
 

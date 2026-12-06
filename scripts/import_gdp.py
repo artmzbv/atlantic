@@ -31,6 +31,7 @@ import openpyxl
 
 
 from extract_layout import ROOT  # noqa: E402
+from import_countries import COUNTRY_CODES
 from arial_widths import ширина_текста  # noqa: E402
 
 
@@ -53,14 +54,9 @@ from arial_widths import ширина_текста  # noqa: E402
 В таблице значения в процентах (3.8), в шаблоне — доли (0.038), формат
 подписи «0.0%» их сам превращает в «3,8%». Поэтому делим на 100.
 
-После импорта контент переводится на английский и французский
-(раздел «перевод» в конце файла): новое и изменённое — в очередь
-src/data/translations/pending.json, её переводит Claude.
-
 Запуск:
     python scripts/import_gdp.py
     python scripts/import_gdp.py --only MDG,KEN
-    python scripts/import_gdp.py --translate      # только перевод, без таблицы
 """
 
 
@@ -1032,10 +1028,10 @@ ENERGY_RANKS = {
 # Знаменатель мест: столько стран в брифе (Западная Сахара из рассмотрения
 # исключена). В шаблоне местами остался прежний «/55», поэтому подпись под
 # шапкой пересобирается вместе с самими местами.
-RANK_TOTAL = 54
+RANK_TOTAL = len(COUNTRY_CODES)
 RANK_LEGEND_ID = 'p1-sources_explanation'
 RANK_LEGEND = {
-    RANK_LEGEND_ID: [[f'X/{RANK_TOTAL} – ', 'рейтинг среди стран Африки (без Западной Сахары)']],
+    RANK_LEGEND_ID: [[f'X/{RANK_TOTAL} – ', 'рейтинг среди стран выборки']],
 }
 
 RES_COMMENT_ID = 'p1-res_comment'
@@ -1054,7 +1050,7 @@ def build_res_comment(record):
     }, []
 
 
-ENERGY_RANK_TOTAL = 54
+ENERGY_RANK_TOTAL = len(COUNTRY_CODES)
 
 
 # Описание сектора справа от плиток: с сентября 2026 тексты el_text
@@ -1179,12 +1175,29 @@ VERB = re.compile(
 
 # Существительные с глагольными окончаниями, встречающиеся в этих текстах.
 NOT_VERB = {
-    'потенциал', 'материал', 'капитал', 'канал', 'персонал', 'минерал',
+    'потенциал', 'материал', 'капитал', 'капитала', 'канал', 'персонал', 'минерал',
     'портал', 'терминал', 'интервал', 'финал', 'филиал', 'мемориал',
     'начало', 'зеркало', 'село', 'дело', 'тело', 'число', 'масштабе',
     'квартал', 'арсенал', 'журнал', 'сигнал', 'идеал', 'ритуал', 'провал',
     'показатели', 'начала',
 }
+
+
+# Короткие и нерегулярные формы не покрываются безопасными окончаниями.
+# Список дополнен по исходным новостям и проектам; широкое -ит ловит существительные.
+EXPLICIT_VERB = re.compile(
+    r'(?<![\w-])(?:открыл(?:а|о|и)?|закрыл(?:а|о|и)?|достиг|'
+    r'вв[её]л(?:а|о|и)?|вош(?:[её]л|ла|ло|ли)|имел(?:а|о|и)?|приобр[её]л|'
+    r'подпиш(?:ет|ут)|(?:по)?стро(?:ит|ят)|вед[её]т|'
+    r'затронул(?:а|о|и)?|направ(?:ит|ят)|выдел(?:ит|ят)|нан[её]с(?:ли|ла|ло)?|выраст(?:ет|ут)|'
+    r'сниз(?:ит|ят)|влож(?:ит|ат)|составят|выш(?:ел|ла|ло|ли)|инвестировать|расширить|реализовать|име(?:ет|ют)|может|могут)(?![\w-])',
+    re.IGNORECASE,
+)
+CONTEXT_VERB = re.compile(
+    r'(?<![\w-])(?:начала(?=\s+(?:строительство|выпуск|визит|[а-яё-]+(?:ть|ти|чь))(?![\w-]))|'
+    r'стали(?=\s+(?:основой|[а-яё-]+(?:ть|ти|чь))(?![\w-])))(?![\w-])',
+    re.IGNORECASE,
+)
 
 
 GLYPH_WIDTH = 0.53    # средняя ширина знака Arial в долях кегля
@@ -1483,7 +1496,7 @@ RAIL_USAGE_CHART_ID = 'p2-rail_usage_chart'
 RAIL_STATUS_CHART_ID = 'p2-rail_status_chart'
 RAIL_KM_COLUMN = 'тыс_км'            # длина действующих ж/д, тыс. км
 RAIL_RANK_COLUMN = 'тыс_км_rank'
-RAIL_RANK_TOTAL = 54
+RAIL_RANK_TOTAL = len(COUNTRY_CODES)
 # виды перевозок: столбец таблицы → имя ряда, как в легенде шаблона
 RAIL_USAGE = [
     ('грузовой', 'грузовые'),
@@ -2318,27 +2331,6 @@ BLOCK_ALT_TEXT_MIN = 5.33   # 4 pt: мельче текст нечитаем
 # запас ширины в модели переноса: у Мавритании 4 px дают две лишние строки
 BLOCK_ALT_TEXT_SLACK = 4
 
-_LANG_TEXTS = {}
-
-
-def _translated_texts(ident):
-    """Абзацы фигуры в шаблонах перевода: веб ставит их на место русских
-    с кеглем из данных страны (lang.js englishParagraph), поэтому кегль
-    подбирается и под них."""
-    if not _LANG_TEXTS:
-        for lang in TRANSLATION_LANGS:
-            path = os.path.join(ROOT, 'src', 'data', f'sheet_{lang}', 'layout.json')
-            if not os.path.exists(path):
-                continue
-            with open(path, encoding='utf-8') as f:
-                layout = json.load(f)
-            _LANG_TEXTS[lang] = {el['id']: el.get('text') for sheet in layout['sheets']
-                                 for el in sheet.get('elements') or []}
-    return [[[run.get('t', '') for run in paragraph.get('runs') or []]
-             for paragraph in text.get('paragraphs') or []]
-            for text in (texts.get(ident) for texts in _LANG_TEXTS.values()) if text]
-
-
 def _alt_text_height(text, paragraphs, width, scale=1.0, slack=0):
     """Высота и число строк текста в рамке шириной width: перенос по ширинам
     Arial (_card_text_lines), кегль, жирность, отступ маркера — из шаблона."""
@@ -2391,7 +2383,7 @@ def _fit_alt_text(ident, box, right, paragraphs, boxes, skip):
     text = (layout_element(ident) or {}).get('text') or {}
     pad = text.get('pad') or [0, 0, 0, 0]
     narrow = [box[0], box[1], round(right - box[0], 1), box[3]]
-    variants = [paragraphs] + _translated_texts(ident)
+    variants = [paragraphs]
     before = _alt_text_height(text, paragraphs, box[2])[0]
     top = box[1] + pad[1]
     bottom = _block_bottom_limit(ident, pad, box, right, top + before, boxes, skip)
@@ -5545,7 +5537,7 @@ SENTENCE_END = re.compile(r'[.!?…]\s+')
 PREDICATE_PARTICIPLE = re.compile(
     r'(?<![а-яё])(?:построен|введ[её]н|запущен|открыт|начат|заверш[её]н|закрыт|создан|сдан'
     r'|подписан|утвержд[её]н|реконструирован|модернизирован|расширен|продл[её]н'
-    r'|приостановлен|возобновл[её]н|остановлен)(?:а|о|ы)?(?![а-яё])',
+    r'|приостановлен|возобновл[её]н|остановлен|выбран)(?:а|о|ы)?(?![а-яё])',
     re.IGNORECASE,
 )
 
@@ -6390,8 +6382,8 @@ def format_trade_total(value):
     return format_keeping_nonzero(value)
 
 
-def build_trade_flow(record, side, partner_colors, others_color, partners):
-    """Импорт или экспорт по товарным группам: доли партнёров в группе.
+def build_trade_flow(record, side, partner_colors, others_color, partners, *, share_precision=6):
+    """Импорт или экспорт по товарным группам: доли партнеров в группе.
 
     Колонки таблицы: `{side}_p1..p5` — партнёры (ряды), `{side}_c1..c10` —
     товарные группы (категории), `{side}_cN_pM` — доля партнёра в группе,
@@ -6409,6 +6401,10 @@ def build_trade_flow(record, side, partner_colors, others_color, partners):
     shown = [name for name in names[:max(partners - 1, 0)] if name]
     categories, values, totals = [], [[] for _ in shown], []
     others = []
+
+    def fraction(value, total):
+        share = value / total
+        return share if share_precision is None else round(share, share_precision)
 
     for group in range(1, TRADE_GROUPS + 1):
         title = record.get(f'{side}_c{group}')
@@ -6432,10 +6428,10 @@ def build_trade_flow(record, side, partner_colors, others_color, partners):
             continue
         categories.append(str(title).strip())
         for position, _ in enumerate(shown):
-            values[position].append(round(shares[position] / total, 6))
+            values[position].append(fraction(shares[position], total))
         # партнёры, для которых в шаблоне нет ряда, считаются прочими
         rest += sum(shares[len(shown):])
-        others.append(round(rest / total, 6))
+        others.append(fraction(rest, total))
 
         volume = record.get(f'{side}_c{group}_total')
         totals.append(None if is_missing(volume) else float(volume))
@@ -6953,7 +6949,7 @@ def invest_projects_font_size(lines, box):
 def build_invest_projects(record, box):
     """Список инвестпроектов страны в блоке «Ресурсы»."""
     items = []
-    for index in range(1, 6):
+    for index in range(1, 7):
         value = _project_value(record, f'inv_pr_{index}')
         if not value:
             continue
@@ -7182,44 +7178,9 @@ def drop_stale_ids(content):
 
 
 def read_table():
-    """Строки таблицы по названию страны в варианте МВФ."""
-    wb = openpyxl.load_workbook(SOURCE, read_only=True, data_only=True)
-    ws = wb.worksheets[0]
-    rows = list(ws.iter_rows(values_only=True))
-    wb.close()
-
-    header = [str(c).strip() if c is not None else '' for c in rows[0]]
-    # В таблице колонки значений подписаны так же, как колонки названий
-    # («exp_ru_name_1» дважды): второе вхождение читаем как «_value_»,
-    # иначе значения теряются. Саму таблицу не трогаем.
-    seen = set()
-    keys = []
-    for name in header:
-        key = name
-        if name in seen and '_name_' in name:
-            key = name.replace('_name_', '_value_')
-        seen.add(name)
-        keys.append(key)
-    header = keys
-
-    # Колонок «year» несколько — своя у воды и у каждого показателя
-    # образования, и в словаре страны они затирали бы друг друга.
-    # Ключ собирается из соседнего слева заголовка:
-    # «water_world year», «School enrollment, primary (% gross) year».
-    header = [
-        f'{header[index - 1]} year' if name == 'year' and index else name
-        for index, name in enumerate(header)
-    ]
-
-    report_columns(header)
-
-    table = {}
-    for row in rows[1:]:
-        record = dict(zip(header, row))
-        name = record.get('name_IMF')
-        if name:
-            table[str(name).strip()] = record
-    return table
+    """Текущий именованный Sheet1 с очищенными пропусками и alias колонок."""
+    from selected_country_content import table_from_workbook
+    return table_from_workbook(SOURCE)
 
 
 def report_coverage():
@@ -7440,9 +7401,13 @@ def first_verb(text):
 
     Слово в верхнем регистре или с заглавной не в начале тезиса – название,
     а не глагол: «РУСАЛ» по окончанию «-ал» забирал ссылку у «завершил»."""
-    for match in VERB.finditer(text):
+    contextual = list(CONTEXT_VERB.finditer(text))
+    candidates = sorted([*VERB.finditer(text), *EXPLICIT_VERB.finditer(text), *contextual],
+                        key=lambda match: match.start())
+    contextual_starts = {match.start() for match in contextual}
+    for match in candidates:
         word = match.group(0)
-        if word.lower() in NOT_VERB:
+        if word.lower() in NOT_VERB and match.start() not in contextual_starts:
             continue
         if word.isupper() or (word[0].isupper() and match.start() > 0):
             continue
@@ -7459,14 +7424,13 @@ def linked_first_verb(text, href):
     text = str(text or '').strip()
     href = str(href or '').strip()
     has_href = href.lower().startswith(('http://', 'https://'))
-    match = first_verb(text)
+    candidates = [match for match in (first_verb(text), PREDICATE_PARTICIPLE.search(text)) if match]
+    match = min(candidates, key=lambda item: item.start()) if candidates else None
     if match is not None:
         start, end = match.span()
-    elif has_href and (PREDICATE_PARTICIPLE.search(text) or FIRST_LINK_WORD.search(text)):
-        # глагола нет, а ссылка есть: краткое причастие, иначе первое слово
-        # длиннее двух букв («г.», «млрд» в конце текста ссылку не берут);
-        # без этого ссылка терялась
-        start, end = (PREDICATE_PARTICIPLE.search(text) or FIRST_LINK_WORD.search(text)).span()
+    elif has_href and (match := FIRST_LINK_WORD.search(text)):
+        # Без сказуемого ссылка остаётся на первом содержательном слове.
+        start, end = match.span()
     else:
         return [text]
 
@@ -7532,476 +7496,14 @@ def format_number(value):
 
 
 # ---------------------------------------------------------------- перевод
-#
-# Контент стран на английском и французском (кнопки ENG и FR дашборда).
-# Переводится то, что импорт собрал в src/data/countries/<ISO>.json:
-# абзацы текста, подписи диаграмм, строки таблиц. Абзац, который просто
-# повторяет текст шаблона, не переводится: его переводит веб по словарю
-# шаблона (src/data/sheet_<язык>/translation.json, localizeContent).
-#
-# Память переводов — src/data/translations/memory.json: русский текст →
-# {"en": …, "fr": …}. Ключ абзаца из нескольких прогонов — с метками
-# <1>…</1><2>…</2>, по метке на прогон: перевод раскладывается по тем же
-# прогонам, и оформление прогонов (жирный, ссылка, кегль) сохраняется.
-# Изменился русский текст — изменился ключ: строка встаёт в очередь на
-# перевод, поэтому каждый прогон переводит только новое и изменённое.
-# Строки, которых в контенте больше нет, из памяти убираются.
-#
-# Переводит Claude, без API: очередь — src/data/translations/pending.json
-# (translate — нет перевода; check — перевод есть, но его надо поправить:
-# не влезает в рамку, не сошлись метки или числа). По просьбе «переведи
-# новое» Claude дописывает переводы в memory.json и запускает
-#     python scripts/import_gdp.py --translate
-# — файлы src/data/countries_en и countries_fr собираются заново без
-# импорта таблицы. Пока перевода нет, на ENG/FR остаётся русский текст.
-
-TRANSLATION_DIR = os.path.join(ROOT, 'src', 'data', 'translations')
-TRANSLATION_MEMORY = os.path.join(TRANSLATION_DIR, 'memory.json')
-TRANSLATION_PENDING = os.path.join(TRANSLATION_DIR, 'pending.json')
-TRANSLATION_LANGS = ('en', 'fr')
-CYRILLIC = re.compile('[А-Яа-яЁё]')
-RUN_TAG = re.compile(r'<(\d+)>(.*?)</\1>', re.S)
-# Перевод выше рамки: кегль текста, который импорт и так подгоняет под
-# рамку (у прогонов явный sz), ужимается до этой доли; дальше — в check.
-TRANSLATION_MIN_SCALE = 0.85
-# Подпись диаграммы шире русской больше чем на четверть — в check:
-# место под подписи рассчитано на русские.
-LABEL_GROWTH = 1.25
-TRANSLATION_RULES = (
-    'Очередь перевода контента стран (scripts/import_gdp.py, раздел «перевод»). '
-    'translate — строки без перевода: ru → en и fr (need — каких нет), kind: text — абзац, '
-    'label — подпись диаграммы или таблицы, where — где встречается. check — перевод есть, '
-    'но его надо поправить (problem). Переводы пишутся в memory.json, затем '
-    '«python scripts/import_gdp.py --translate». Правила: метки <n>…</n> — те же, в том же '
-    'порядке (текст между ними можно переставить, метка может остаться пустой); переносы '
-    '\\n — там же; числа те же (en: 4.1, 1,300; fr: 4,1, 1 300); тире «–», не «—»; '
-    'во французском неразрывный пробел перед : ; ! ? % и внутри « »; термины и единицы — '
-    'как в src/data/sheet_<язык>/translation.json; подпись не длиннее русской.'
-)
-
-
 def _run_text(run):
     return run.get('t', '') if isinstance(run, dict) else str(run)
 
 
-# Числа в английском тексте: десятичная запятая — точка, когда за ней одна
-# или две цифры («0,6», «2,5%»; «1,300» — разряды, их не трогаем), и без
-# пробела перед % («84 %»). Решение автора, 2026-10-21.
-EN_DECIMAL = re.compile(r'(?<=\d),(?=\d{1,2}(?!\d))')
-EN_PERCENT = re.compile(r'(?<=\d)[  ]%')
-
-
-def _en_number_text(text):
-    return EN_PERCENT.sub('%', EN_DECIMAL.sub('.', text))
-
-
-def _en_number_run(run):
-    if isinstance(run, dict):
-        new = _en_number_text(run.get('t', ''))
-        return run if new == run.get('t', '') else {**run, 't': new}
-    new = _en_number_text(str(run))
-    return run if new == str(run) else new
-
-
-def _en_numbers_paragraph(paragraph):
-    runs = _runs_of(paragraph)
-    local = [_en_number_run(run) for run in runs]
-    if all(a is b for a, b in zip(local, runs)):
-        return paragraph
-    return _with_runs(paragraph, local)
-
-
-def _runs_of(paragraph):
-    return (paragraph.get('runs') or []) if isinstance(paragraph, dict) else paragraph
-
-
-def _with_runs(paragraph, runs):
-    return {**paragraph, 'runs': runs} if isinstance(paragraph, dict) else runs
-
-
-def _paragraph_key(runs):
-    """Ключ абзаца в памяти: текст, у нескольких прогонов — с метками."""
-    texts = [_run_text(run) for run in runs]
-    if len(texts) == 1:
-        return texts[0]
-    return ''.join(f'<{n}>{text}</{n}>' for n, text in enumerate(texts, 1))
-
-
-def _translated_runs(runs, value):
-    """Перевод абзаца → прогоны с прежним оформлением; None — метки не те."""
-    if len(runs) == 1:
-        texts = [value]
-    else:
-        tokens = RUN_TAG.findall(value)
-        if [int(n) for n, _ in tokens] != list(range(1, len(runs) + 1)) \
-                or RUN_TAG.sub('', value).strip():
-            return None
-        texts = [text for _, text in tokens]
-    return [{**run, 't': text} if isinstance(run, dict) else text
-            for run, text in zip(runs, texts)]
-
-
-def _plain(value):
-    return RUN_TAG.sub(lambda m: m.group(2), value)
-
-
-# Значение по правилу веба (isValue в src/utils/lang.js): начинается с цифры,
-# короткое и не подпись года. Повтор шаблона-значение («3 % ВВП», «2556 ккал»)
-# веб не переводит — его переводит память.
-VALUE_START = re.compile(r'^[+\-−]?\d')
-YEAR_LABEL = re.compile(r'^(19|20)\d{2}(\s*[-–/]\s*((19|20)?\d{2}))?\s*(гг?\.)?$')
-
-
-def _is_value(plain):
-    plain = plain.strip()
-    return bool(VALUE_START.match(plain)) and len(plain) <= 15 and not YEAR_LABEL.match(plain)
-
-
-def _numbers(value):
-    """Числа без оформления: «4,1» и «4.1», «1 300» и «1,300» — одно; нули
-    в конце не считаются — «7,5 тыс.» и «7,500» тоже одно. Степень у единиц
-    не число: «м3» в русском и «m³» в переводе — одно."""
-    text = re.sub(r'(?<=[мmМM])[23²³](?!\d)', '', _plain(value))
-    text = re.sub(r'(?<=\d)[\s  ,.](?=\d)', '', text)
-    return sorted(number.rstrip('0') or '0' for number in re.findall(r'\d+', text))
-
-
-_TRANSLATION_LAYOUT = None
-
-
-def _translation_elements(code, content):
-    """Объекты макета под контентом страны: основные листы, её вариант
-    листа 3 и свой лист 1, если он есть."""
-    global _TRANSLATION_LAYOUT
-    if _TRANSLATION_LAYOUT is None:
-        with open(LAYOUT, encoding='utf-8') as f:
-            _TRANSLATION_LAYOUT = json.load(f)
-    layout = _TRANSLATION_LAYOUT
-    elements = {el['id']: el for sheet in layout['sheets'] for el in sheet['elements']}
-    variant = (layout.get('sheet3Variants') or {}).get(str(content.get('sheet3') or ''))
-    elements.update({el['id']: el for el in (variant or {}).get('elements') or []})
-    elements.update(SHEET1_VARIANTS.get(code) or {})
-    elements.update(SHEET2_VARIANTS.get(code) or {})
-    return elements
-
-
-def _template_texts(element):
-    paragraphs = ((element or {}).get('text') or {}).get('paragraphs') or []
-    return [''.join(run.get('t') or '' for run in p.get('runs') or []) for p in paragraphs]
-
-
-def _chart_labels(chart):
-    """Подписи диаграммы: категории, названия рядов, путь ячеек treemap."""
-    if not isinstance(chart, dict):
-        return []
-    labels = list(chart.get('categories') or [])
-    labels += [s.get('name') for s in chart.get('series') or [] if isinstance(s, dict)]
-    labels += [part for node in chart.get('nodes') or [] for part in node.get('path') or []]
-    return [label for label in labels if isinstance(label, str) and CYRILLIC.search(label)]
-
-
-def _relabel_chart(chart, mapping):
-    label = lambda value: mapping.get(value, value)  # noqa: E731
-    out = dict(chart)
-    if chart.get('categories'):
-        out['categories'] = [label(value) for value in chart['categories']]
-    if chart.get('series'):
-        out['series'] = [{**s, 'name': label(s['name'])} if isinstance(s, dict) and 'name' in s
-                         else s for s in chart['series']]
-    if chart.get('nodes'):
-        out['nodes'] = [{**node, 'path': [label(part) for part in node['path']]}
-                        if node.get('path') else node for node in chart['nodes']]
-    return out
-
-
-def _table_strings(table):
-    if not isinstance(table, dict):
-        return []
-    values = [table.get('name'), *(table.get('values') or [])]
-    values += [cell for row in table.get('cells') or [] if row for cell in row]
-    return [value for value in values if isinstance(value, str) and CYRILLIC.search(value)]
-
-
-def _relabel_table(table, mapping):
-    label = lambda value: mapping.get(value, value) if isinstance(value, str) else value  # noqa: E731
-    out = dict(table)
-    if 'name' in table:
-        out['name'] = label(table['name'])
-    if table.get('values'):
-        out['values'] = [label(value) for value in table['values']]
-    if table.get('cells'):
-        out['cells'] = [[label(cell) for cell in row] if row else row for row in table['cells']]
-    return out
-
-
-def _label_width(text):
-    return max(ширина_текста(line, 9.33) for line in text.split('\n'))
-
-
-def _fit_translation(element, box, ru_paragraphs, paragraphs):
-    """Перевод в рамке: (абзацы, None) — влез или кегль ужат; (абзацы,
-    «почему») — не влезает. Высота считается по ширинам Arial, как у
-    импорта, и сравнивается с русской и с самой рамкой."""
-    text = (element or {}).get('text') or {}
-    box = box or (element or {}).get('box')
-    if not box:
-        return paragraphs, None
-    pad = text.get('pad') or [0, 0, 0, 0]
-    usable = max(box[2] - pad[0] - pad[2], 10)
-    template_sizes = [((p.get('runs') or [{}])[0]).get('sz') for p in text.get('paragraphs') or []]
-
-    def size_of(index, runs):
-        explicit = next((run.get('sz') for run in runs if isinstance(run, dict) and run.get('sz')), None)
-        if explicit:
-            return explicit
-        if template_sizes:
-            return template_sizes[min(index, len(template_sizes) - 1)] or 9.33
-        return 9.33
-
-    def height(items, scale=1.0):
-        total = 0.0
-        for index, paragraph in enumerate(items):
-            runs = _runs_of(paragraph)
-            size = size_of(index, runs) * scale
-            if text.get('wrap') is False:
-                lines = len(''.join(_run_text(run) for run in runs).split('\n'))
-            else:
-                lines = _note_lines(runs, usable, size)
-            total += lines * size * PROJECT_CARD_LINE
-        return total
-
-    def widest(items, scale=1.0):
-        return max((ширина_текста(line, size_of(i, _runs_of(p)) * scale)
-                    for i, p in enumerate(items)
-                    for line in ''.join(_run_text(r) for r in _runs_of(p)).split('\n')), default=0)
-
-    limit = max(height(ru_paragraphs), box[3] - pad[1] - pad[3])
-    fits = (lambda scale: widest(paragraphs, scale) <= max(usable, widest(ru_paragraphs))) \
-        if text.get('wrap') is False else (lambda scale: height(paragraphs, scale) <= limit)
-    if fits(1.0):
-        return paragraphs, None
-    explicit = any(isinstance(run, dict) and run.get('sz')
-                   for paragraph in paragraphs for run in _runs_of(paragraph))
-    scale = 1.0
-    while explicit and scale > TRANSLATION_MIN_SCALE:
-        scale = max(round(scale - 0.02, 2), TRANSLATION_MIN_SCALE)
-        if fits(scale):
-            return [_with_runs(paragraph, [
-                {**(run if isinstance(run, dict) else {'t': run}),
-                 'sz': round(size_of(index, _runs_of(paragraph)) * scale, 2)}
-                for run in _runs_of(paragraph)])
-                for index, paragraph in enumerate(paragraphs)], None
-    if text.get('wrap') is False:
-        return paragraphs, (f'строка шире места: {widest(paragraphs):.0f} px '
-                            f'при {max(usable, widest(ru_paragraphs)):.0f} px')
-    return paragraphs, f'текст выше рамки: {height(paragraphs):.0f} px при {limit:.0f} px'
-
-
-def _translation_seeds():
-    """Готовые подписи из перевода шаблона (charts, labels): одна и та же
-    подпись на листе и в контенте страны переводится одинаково."""
-    seeds = {}
-    for lang in TRANSLATION_LANGS:
-        path = os.path.join(ROOT, 'src', 'data', f'sheet_{lang}', 'translation.json')
-        if not os.path.exists(path):
-            continue
-        with open(path, encoding='utf-8') as f:
-            table = json.load(f)
-        for section in ('charts', 'labels'):
-            for ru, value in (table.get(section) or {}).items():
-                seeds.setdefault(ru, {})[lang] = value
-        # значения шаблона («3 % ВВП», «2556 ккал») — абзацы без меток с цифрами
-        for ru, value in (table.get('paragraphs') or {}).items():
-            if '<' not in ru and re.search(r'\d', ru):
-                seeds.setdefault(ru, {}).setdefault(lang, value)
-    return seeds
-
-
-def translate_countries(wanted=None):
-    """Контент стран → src/data/countries_<язык>; новое — в очередь.
-
-    Очередь и проверка всегда считаются по всем странам, файлы пишутся
-    для wanted (или для всех)."""
-    os.makedirs(TRANSLATION_DIR, exist_ok=True)
-    memory = {}
-    if os.path.exists(TRANSLATION_MEMORY):
-        with open(TRANSLATION_MEMORY, encoding='utf-8') as f:
-            memory = json.load(f).get('items') or {}
-    seeds = _translation_seeds()
-    queue, checks, used = {}, {}, set()
-
-    def lookup(key, lang, kind, where):
-        used.add(key)
-        entry = memory.setdefault(key, {})
-        if entry.get(lang) is None and (seeds.get(key) or {}).get(lang):
-            entry[lang] = seeds[key][lang]
-        value = entry.get(lang)
-        if value is None:
-            item = queue.setdefault(key, {'ru': key, 'kind': kind, 'need': [], 'where': []})
-            if lang not in item['need']:
-                item['need'].append(lang)
-            if where not in item['where'] and len(item['where']) < 3:
-                item['where'].append(where)
-            return None
-        problem = None
-        if CYRILLIC.search(value):
-            problem = 'в переводе осталась кириллица'
-        elif _numbers(key) != _numbers(value) and not entry.get('checked'):
-            problem = 'числа не совпадают с русскими'
-        if problem:
-            checks.setdefault((lang, key), {'lang': lang, 'where': where, 'ru': key,
-                                            'translation': value, 'problem': problem})
-        return value
-
-    codes = sorted(name[:-5] for name in os.listdir(COUNTRIES_DIR)
-                   if re.fullmatch(r'[A-Z]{3}\.json', name))
-    written = 0
-    for code in codes:
-        with open(os.path.join(COUNTRIES_DIR, f'{code}.json'), encoding='utf-8') as f:
-            content = json.load(f)
-        elements = _translation_elements(code, content)
-        for lang in TRANSLATION_LANGS:
-            text = {}
-            for ident, paragraphs in (content.get('text') or {}).items():
-                template = _template_texts(elements.get(ident))
-                result, changed = [], False
-                for index, paragraph in enumerate(paragraphs):
-                    runs = _runs_of(paragraph)
-                    plain = ''.join(_run_text(run) for run in runs)
-                    # не по-русски или повтор шаблона — веб переведёт сам;
-                    # но значения (с цифрами: «3 % ВВП», «2556 ккал») веб не
-                    # переводит — их перевод здесь, готовый берётся из шаблона
-                    if not CYRILLIC.search(plain) \
-                            or (index < len(template) and plain == template[index]
-                                and not _is_value(plain)):
-                        # числа из таблицы в английском — с десятичной точкой
-                        # и без пробела перед % («0,6» → «0.6», «84 %» → «84%»);
-                        # русский повтор шаблона — как есть: веб переводит его по
-                        # тексту шаблона, и «5.2» вместо «5,2» не находилось
-                        # (абзац ж/д у Бурунди оставался русским)
-                        local = _en_numbers_paragraph(paragraph) \
-                            if lang == 'en' and not CYRILLIC.search(plain) else paragraph
-                        result.append(local)
-                        changed = changed or local is not paragraph
-                        continue
-                    key = _paragraph_key(runs)
-                    value = lookup(key, lang, 'text', f'{code} {ident}')
-                    local = _translated_runs(runs, value) if value is not None else None
-                    if value is not None and local is None:
-                        checks.setdefault((lang, key), {
-                            'lang': lang, 'where': f'{code} {ident}', 'ru': key,
-                            'translation': value, 'problem': 'метки не совпадают с русскими'})
-                    if local is not None and lang == 'en':
-                        local = [_en_number_run(run) for run in local]
-                    result.append(_with_runs(paragraph, local) if local is not None else paragraph)
-                    changed = changed or local is not None
-                if changed:
-                    result, problem = _fit_translation(
-                        elements.get(ident), (content.get('boxes') or {}).get(ident),
-                        paragraphs, result)
-                    if problem:
-                        keys = [_paragraph_key(_runs_of(p)) for p, r in zip(paragraphs, result)
-                                if r is not p]
-                        checks.setdefault((lang, f'{code} {ident}'), {
-                            'lang': lang, 'where': f'{code} {ident}', 'ru': keys,
-                            'translation': [(memory.get(k) or {}).get(lang) for k in keys],
-                            'problem': problem})
-                text[ident] = result
-
-            charts = {}
-            for ident, chart in (content.get('charts') or {}).items():
-                mapping = {}
-                for label in _chart_labels(chart):
-                    value = lookup(label, lang, 'label', f'{code} {ident}')
-                    if value is None:
-                        continue
-                    mapping[label] = value
-                    if not memory[label].get('checked') and _label_width(value) > max(
-                            _label_width(label) * LABEL_GROWTH, _label_width(label) + 12):
-                        checks.setdefault((lang, label), {
-                            'lang': lang, 'where': f'{code} {ident}', 'ru': label,
-                            'translation': value,
-                            'problem': f'подпись шире русской на '
-                                       f'{_label_width(value) / _label_width(label) - 1:.0%}'})
-                charts[ident] = _relabel_chart(chart, mapping) if mapping else chart
-
-            tables = {}
-            for ident, table in (content.get('tables') or {}).items():
-                mapping = {}
-                for value in _table_strings(table):
-                    kind = 'text' if len(value) > 60 else 'label'
-                    local = lookup(value, lang, kind, f'{code} {ident}')
-                    if local is not None:
-                        mapping[value] = local
-                tables[ident] = _relabel_table(table, mapping) if mapping else table
-
-            if wanted and code not in wanted:
-                continue
-            folder = os.path.join(ROOT, 'src', 'data', f'countries_{lang}')
-            os.makedirs(folder, exist_ok=True)
-            with open(os.path.join(folder, f'{code}.json'), 'w', encoding='utf-8') as f:
-                json.dump({
-                    '_comment': (f'Контент страны на языке {lang}: перевод src/data/countries/'
-                                 f'{code}.json (scripts/import_gdp.py --translate). Рамки и '
-                                 'скрытые блоки — из русского файла.'),
-                    'code': code, 'text': text, 'charts': charts, 'tables': tables,
-                }, f, ensure_ascii=False, indent=1)
-        if not wanted or code in wanted:
-            written += 1
-
-    # Названия стран — список стран в шапке, имена файлов выгрузки:
-    # countries_<язык>/names.json, код → название (нет перевода — русское).
-    with open(LIST, encoding='utf-8') as f:
-        listed = json.load(f)
-    for lang in TRANSLATION_LANGS:
-        names = {country['code']: lookup(country['name'], lang, 'name', f"{country['code']} name")
-                 or country['name'] for country in listed}
-        folder = os.path.join(ROOT, 'src', 'data', f'countries_{lang}')
-        os.makedirs(folder, exist_ok=True)
-        with open(os.path.join(folder, 'names.json'), 'w', encoding='utf-8') as f:
-            json.dump({'_comment': (f'Названия стран на языке {lang}: код → название (scripts/'
-                                    'import_gdp.py --translate, память переводов).'), **names},
-                      f, ensure_ascii=False, indent=1)
-
-    stale = [key for key in memory if key not in used]
-    for key in stale:
-        memory.pop(key)
-    with open(TRANSLATION_MEMORY, 'w', encoding='utf-8') as f:
-        json.dump({
-            '_comment': ('Память перевода контента стран: русский текст → en, fr '
-                         '(scripts/import_gdp.py, раздел «перевод»). Метки <n>…</n> — прогоны '
-                         'абзаца. Правку перевода можно вносить прямо сюда: пока русский текст '
-                         'тот же, она сохраняется. checked: true — перевод просмотрен: '
-                         'расхождение чисел («7,5 тыс.» → «7,500») и широкая подпись больше '
-                         'не попадают в check (рамка проверяется всегда).'),
-            'items': dict(sorted(memory.items())),
-        }, f, ensure_ascii=False, indent=1)
-    with open(TRANSLATION_PENDING, 'w', encoding='utf-8') as f:
-        json.dump({'_comment': TRANSLATION_RULES, 'translate': list(queue.values()),
-                   'check': list(checks.values())}, f, ensure_ascii=False, indent=1)
-
-    missing = {lang: sum(1 for item in queue.values() if lang in item['need'])
-               for lang in TRANSLATION_LANGS}
-    print(f'Перевод контента: стран {written}, строк в памяти {len(memory)}'
-          + (f', убрано устаревших {len(stale)}' if stale else ''))
-    if queue or checks:
-        print('  без перевода: ' + ', '.join(f'{lang} — {n}' for lang, n in missing.items())
-              + f'; поправить: {len(checks)}')
-        print('  очередь — src/data/translations/pending.json: скажите Claude «переведи новое»')
-    else:
-        print('  всё переведено')
-
-
-def main():
+def import_legacy_countries():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--only', help='коды стран через запятую')
-    parser.add_argument('--translate', action='store_true',
-                        help='только перевод: countries_en и countries_fr из готового '
-                             'русского контента, без импорта таблицы')
     args = parser.parse_args()
-    if args.translate:
-        translate_countries(set(args.only.split(',')) if args.only else None)
-        return
 
     table = read_table()
     runs = first_paragraph_runs()
@@ -8753,8 +8255,51 @@ def main():
     if skipped:
         print(f'  без данных ({len(skipped)}): {", ".join(skipped)}')
 
-    # английский и французский: что изменилось — в очередь на перевод
-    translate_countries(wanted)
+
+
+def main():
+    from selected_country_content import (
+        run_import, run_investment_projects_import, run_languages_religions_import, run_population_import,
+    )
+    parser = argparse.ArgumentParser(description='Импорт текущих данных Sheet1.')
+    parser.add_argument('--only', help='коды стран через запятую')
+    scope = parser.add_mutually_exclusive_group()
+    scope.add_argument('--gdp-only', action='store_true', help='обновить только рост ВВП и прогнозы')
+    scope.add_argument('--energy-only', action='store_true', help='обновить только электроэнергетику')
+    scope.add_argument('--education-only', action='store_true', help='обновить только образование')
+    scope.add_argument('--tourism-only', action='store_true', help='обновить только туризм')
+    scope.add_argument('--health-only', action='store_true', help='обновить только здравоохранение')
+    scope.add_argument('--review-only', action='store_true', help='обновить только обзор экономики')
+    scope.add_argument('--trade-only', action='store_true', help='обновить только товарную торговлю')
+    scope.add_argument('--ru-trade-only', action='store_true', help='обновить только торговлю с Россией')
+    scope.add_argument('--econ-only', action='store_true', help='обновить только структуру экономики')
+    scope.add_argument('--resources-only', action='store_true', help='обновить только график ресурсов')
+    scope.add_argument('--ratings-only', action='store_true', help='обновить только суверенные рейтинги')
+    scope.add_argument('--languages-ethnicity-only', action='store_true', help='обновить только языки и этнический состав')
+    scope.add_argument('--news-only', action='store_true', help='обновить только внутренние и международные новости')
+    scope.add_argument('--water-only', action='store_true', help='обновить только доступ к питьевой воде')
+    scope.add_argument('--population-only', action='store_true', help='обновить население по листу Sheet1')
+    scope.add_argument('--religions-only', action='store_true', help='обновить религии по листу Sheet1')
+    scope.add_argument('--languages-only', action='store_true', help='обновить языки по листу Sheet1')
+    scope.add_argument('--invest-projects-only', action='store_true', help='обновить инвестпроекты по листу Sheet1')
+    parser.add_argument('--trade-source', help='источник торговли: XLSX или JSON открытой книги')
+    parser.add_argument('--ru-trade-source', help='источник торговли с Россией: XLSX или JSON открытой книги')
+    args = parser.parse_args()
+    if args.population_only:
+        run_population_import(sys.modules[__name__], args.only)
+        return
+    if args.invest_projects_only:
+        run_investment_projects_import(sys.modules[__name__], args.only)
+        return
+    if args.religions_only or args.languages_only:
+        run_languages_religions_import(sys.modules[__name__], args.only, languages_only=args.languages_only)
+        return
+    run_import(sys.modules[__name__], args.only, gdp_only=args.gdp_only, energy_only=args.energy_only,
+               education_only=args.education_only, tourism_only=args.tourism_only, health_only=args.health_only,
+               review_only=args.review_only, trade_only=args.trade_only, trade_source=args.trade_source,
+               ru_trade_only=args.ru_trade_only, ru_trade_source=args.ru_trade_source, econ_only=args.econ_only,
+               resources_only=args.resources_only, ratings_only=args.ratings_only,
+               languages_ethnicity_only=args.languages_ethnicity_only, news_only=args.news_only, water_only=args.water_only)
 
 
 if __name__ == '__main__':

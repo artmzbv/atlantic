@@ -185,20 +185,25 @@ def same_gdp_amount(left, right):
     return left is not None and right is not None and math.isclose(left, right, rel_tol=1e-12)
 
 
-PUBLIC_FINANCES_FIELDS = ('rev', 'rev_av', 'rev_$_bln', 'exp', 'exp_av', 'exp_$_mln', 'def', 'def_av', 'def_$_mln')
+PUBLIC_FINANCES_FIELDS = ('rev', 'rev_av', 'rev_$_bln', 'exp', 'exp_av', 'exp_$_mln',
+                          'def', 'def_av', 'def_$_mln', 'debt', 'debt_av', 'debt_$_bln')
+PUBLIC_FINANCES_ALIASES = {'exp_$_bln': 'exp_$_mln', 'def_$_bln': 'def_$_mln', 'debt_$_mln': 'debt_$_bln'}
 
 
 def public_finances_columns(headers):
+    normalized = [PUBLIC_FINANCES_ALIASES.get(header, header) for header in headers]
     if 'fisc' in headers:
         start = headers.index('fisc') + 1
         columns = {}
-        for index in range(start, len(headers)):
-            field = headers[index]
+        for index in range(start, len(normalized)):
+            field = normalized[index]
             if field not in PUBLIC_FINANCES_FIELDS:
                 break
+            if field in columns:
+                raise ValueError(f'Sheet1: повтор поля госфинансов {field}')
             columns[field] = index
         return columns
-    return {field: headers.index(field) for field in PUBLIC_FINANCES_FIELDS if headers.count(field) == 1}
+    return {field: normalized.index(field) for field in PUBLIC_FINANCES_FIELDS if normalized.count(field) == 1}
 
 
 def table_from_workbook(path):
@@ -218,8 +223,8 @@ def table_from_workbook(path):
     fiscal_columns = public_finances_columns(keys)
     result = {}
     for row in table.rows:
-        record = clean_record({**dict(zip(keys, row)),
-                               **{field: row[index] for field, index in fiscal_columns.items()}})
+        record = clean_record({key: value for key, value in zip(keys, row) if key not in PUBLIC_FINANCES_ALIASES} |
+                              {field: row[index] for field, index in fiscal_columns.items()})
         name = record.get('name_IMF')
         if not name:
             continue

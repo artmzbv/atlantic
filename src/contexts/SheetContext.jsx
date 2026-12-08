@@ -1,12 +1,15 @@
-import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
-import { COUNTRIES, getCountry } from '../data/countries';
+import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
+import { COUNTRIES } from '../data/countries';
 import { TEMPLATES, resolveTemplate } from '../utils/templates';
 import { prepareTemplateContent } from '../utils/templateContent';
 import { baseContent } from '../utils/countryContent';
+import { worldMapContent } from '../utils/worldMap';
+import { applyDebtBrief } from '../utils/liveDebt';
 import { loadEdits, saveEdits, clearEdits } from '../utils/edits';
 import { DEFAULT_COUNTRY } from '../utils/constants/constants';
 
 const SheetContext = createContext(null);
+const originalCountries = new Map(COUNTRIES.map(country => [country.code, country]));
 
 // Состояние листа: страна, страница, режим правки и сами правки.
 // Контент собирается из данных страны, расчётных привязок и правок,
@@ -19,7 +22,23 @@ export const SheetProvider = ({ children }) => {
   // выгрузка PDF: на это время App рисует все листы в натуральную величину
   const [printing, setPrinting] = useState(false);
   const [selectedId, setSelectedId] = useState(null);
+  const worldMapViews = useRef({});
   const [edits, setEdits] = useState(() => loadEdits(DEFAULT_COUNTRY));
+  const [debtSnapshot, storeDebtSnapshot] = useState(null);
+  const [tradeRows, storeTradeRows] = useState(new Map());
+  const setTradeRows = useCallback(rows => {
+    storeTradeRows(new Map(rows.map(row => [row.code, row])));
+  }, []);
+  const setDebtSnapshot = useCallback(({ scope, rows, updatedAt }) => {
+    if (!Array.isArray(scope) || !scope.length || !Array.isArray(rows)) return;
+    storeDebtSnapshot(current => {
+      const signature = JSON.stringify(scope);
+      if (current?.signature === signature && current.updatedAt === updatedAt && current.count === rows.length) return current;
+      const briefs = new Map(rows.filter(row => row.brief?.data?.debt_source_sheet === 'debt')
+        .map(row => [row.code, row.brief]));
+      return { scope, signature, updatedAt, count: rows.length, briefs };
+    });
+  }, []);
   // У каждой страны свой набор правок.
   useEffect(() => {
     setEdits(loadEdits(code));
@@ -49,14 +68,30 @@ export const SheetProvider = ({ children }) => {
     setEdits({});
   }, [code]);
 
-  const country = useMemo(() => getCountry(code), [code]);
+  const countries = useMemo(() => {
+    const current = !debtSnapshot ? COUNTRIES : debtSnapshot.scope.map(identity => {
+      const base = originalCountries.get(identity.code) || {
+        text: {}, charts: {}, images: {}, tables: {}, boxes: {}, hidden: [], sheet3: 2, hasContent: false,
+      };
+      const country = { ...base, ...identity, data: { ...base.data, ...identity } };
+      return applyDebtBrief(country, debtSnapshot.briefs.get(country.code));
+    });
+    return current.map(country => {
+      const update = tradeRows.get(country.code);
+      if (!update) return country;
+      const charts = { ...country.charts, ...update.charts };
+      for (const [id, chart] of Object.entries(update.charts)) if (chart === null) delete charts[id];
+      return { ...country, hasContent: true, charts, text: { ...country.text, ...update.text },
+        data: { ...country.data, ...update.data } };
+    });
+  }, [debtSnapshot, tradeRows]);
+  const country = useMemo(() => countries.find(item => item.code === code) || countries[0], [countries, code]);
 
   const content = useMemo(() => baseContent(country, edits), [country, edits]);
-  const countries = COUNTRIES;
   const countryName = country.name;
   const activeTemplate = resolveTemplate(templateId);
   const sheetLayout = activeTemplate.layout;
-  const sheetContent = useMemo(() => prepareTemplateContent(country, content, sheetLayout),
+  const sheetContent = useMemo(() => prepareTemplateContent(country, worldMapContent(content, country, sheetLayout), sheetLayout),
     [country, content, sheetLayout]);
   const slideSource = content;
 
@@ -67,6 +102,7 @@ export const SheetProvider = ({ children }) => {
     edits,
     content,
     sheetContent,
+    worldMapViews,
     sheetLayout,
     slideSource,
     templateId: activeTemplate.id,
@@ -78,6 +114,8 @@ export const SheetProvider = ({ children }) => {
     isEditing,
     selectedId,
     setCountry: setCode,
+    setDebtSnapshot,
+    setTradeRows,
     setPage,
     setIsEditing,
     setSelectedId,
@@ -85,7 +123,7 @@ export const SheetProvider = ({ children }) => {
     resetElement,
     resetAll,
   }), [countries, country, countryName, content, sheetContent, sheetLayout, slideSource, activeTemplate.id,
-    page, printing, isEditing, selectedId, edits, updateText, resetElement, resetAll]);
+    page, printing, isEditing, selectedId, edits, updateText, resetElement, resetAll, setDebtSnapshot, setTradeRows]);
 
   return <SheetContext.Provider value={value}>{children}</SheetContext.Provider>;
 };

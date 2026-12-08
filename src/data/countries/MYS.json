@@ -9,11 +9,11 @@
   "name_ru": "Малайзия",
   "gdp_n": 472.19312864459727,
   "gdp_n_year": "2025",
-  "gdp_n_rank": 22,
+  "gdp_n_rank": 34,
   "gdp_ppp": 1492.9966144576908,
-  "gdp_ppp_rank": 20,
+  "gdp_ppp_rank": 29,
   "gdp_pc_ppp": 41497.67460895485,
-  "gdp_pc_ppp_rank": 14,
+  "gdp_pc_ppp_rank": 52,
   "pop": 35.977838,
   "pop_rank": 21,
   "sur": 330.411,
@@ -161,7 +161,7 @@
   "sov_r_moodys_source": "Минфин Малайзии",
   "sov_r_fitch_source": "Минфин Малайзии",
   "sov_r_checked_at": "2026-11-05",
-  "sov_r": "BBB+",
+  "sov_r": "A3",
   "sov_sour": "Fitch",
   "sov_r_display_source": "Fitch",
   "sov_r_source_sheet": "sov_r",
@@ -284,10 +284,10 @@
    {
     "sourceIndex": 1,
     "name": "Рыбы без уточнения вида",
-    "tonnes": 313044.55000000005,
+    "tonnes": 313044.55,
     "cells": {
-     "name": "fish!H6",
-     "value": "fish!B6"
+     "name": "fish!H137",
+     "value": "fish!B137"
     }
    },
    {
@@ -295,8 +295,8 @@
     "name": "Ставриды, каранксы и сериолы",
     "tonnes": 227177,
     "cells": {
-     "name": "fish!I6",
-     "value": "fish!C6"
+     "name": "fish!I137",
+     "value": "fish!C137"
     }
    },
    {
@@ -304,8 +304,8 @@
     "name": "Другие рыбы",
     "tonnes": 175515.23,
     "cells": {
-     "name": "fish!J6",
-     "value": "fish!D6"
+     "name": "fish!J137",
+     "value": "fish!D137"
     }
    },
    {
@@ -313,8 +313,8 @@
     "name": "Скумбрии и макрели",
     "tonnes": 142736,
     "cells": {
-     "name": "fish!K6",
-     "value": "fish!E6"
+     "name": "fish!K137",
+     "value": "fish!E137"
     }
    },
    {
@@ -322,8 +322,8 @@
     "name": "Креветки",
     "tonnes": 102698.92,
     "cells": {
-     "name": "fish!L6",
-     "value": "fish!F6"
+     "name": "fish!L137",
+     "value": "fish!F137"
     }
    },
    {
@@ -331,8 +331,8 @@
     "name": "Прочие",
     "tonnes": 443467.63,
     "cells": {
-     "name": "fish!M6",
-     "value": "fish!G6"
+     "name": "fish!M137",
+     "value": "fish!G137"
     }
    }
   ],
@@ -342,8 +342,8 @@
     "name": "Рыбная мука",
     "tonnes": 45000,
     "cells": {
-     "name": "fish!V6",
-     "value": "fish!P6"
+     "name": "fish!V137",
+     "value": "fish!P137"
     }
    },
    {
@@ -351,8 +351,8 @@
     "name": "Каракатицы замороженные",
     "tonnes": 28992,
     "cells": {
-     "name": "fish!W6",
-     "value": "fish!Q6"
+     "name": "fish!W137",
+     "value": "fish!Q137"
     }
    },
    {
@@ -360,8 +360,8 @@
     "name": "Креветки варено-мороженые",
     "tonnes": 27706,
     "cells": {
-     "name": "fish!X6",
-     "value": "fish!R6"
+     "name": "fish!X137",
+     "value": "fish!R137"
     }
    },
    {
@@ -369,8 +369,8 @@
     "name": "Фарш морской рыбы готовый/консерв.",
     "tonnes": 13098,
     "cells": {
-     "name": "fish!Y6",
-     "value": "fish!S6"
+     "name": "fish!Y137",
+     "value": "fish!S137"
     }
    },
    {
@@ -378,8 +378,8 @@
     "name": "Изделия из рыбного фарша",
     "tonnes": 7144,
     "cells": {
-     "name": "fish!Z6",
-     "value": "fish!T6"
+     "name": "fish!Z137",
+     "value": "fish!T137"
     }
    },
    {
@@ -387,8 +387,8 @@
     "name": "Прочие",
     "tonnes": 26480,
     "cells": {
-     "name": "fish!AA6",
-     "value": "fish!U6"
+     "name": "fish!AA137",
+     "value": "fish!U137"
     }
    }
   ],
@@ -475,7 +475,7 @@
    "debt_alt_comment": "debt!Q6"
   },
   "ind_internet": 98.0206059,
-  "ind_internet_year": 2024,
+  "ind_internet_year": "2024",
   "ind_internet_unit": "percent-population",
   "ind_internet_source": "Всемирный банк",
   "ind_internet_source_url": "https://data.worldbank.org/indicator/IT.NET.USER.ZS",
@@ -523,7 +523,7 @@
   "made_rec_paym_source": "Global Findex",
   "made_rec_paym_source_url": null,
   "made_rec_paym_unit": "fraction-population-15plus",
-  "made_rec_paym_year": 2024,
+  "made_rec_paym_year": "2024",
   "made_rec_paym_number_format": "0",
   "benchmark_made_rec_paym_value": 0.47,
   "benchmark_made_rec_paym_source_sheet": "Sheet1",
@@ -620,75 +620,75 @@
   "import_c8": "Автомобили и транспорт",
   "import_c9": "Приборы и оптика",
   "import_c10": "Прочее",
-  "import_c1_p1": 14.418506284020202,
-  "import_c1_p2": 14.00725716740388,
-  "import_c1_p3": 10.719668641887111,
-  "import_c1_p4": 28.752478482108028,
-  "import_c1_p5": 7.995785079967575,
-  "import_c1_other": 24.106304344613207,
+  "import_c1_p1": 0.14418506284020202,
+  "import_c1_p2": 0.1400725716740388,
+  "import_c1_p3": 0.1071966864188711,
+  "import_c1_p4": 0.2875247848210803,
+  "import_c1_p5": 0.07995785079967575,
+  "import_c1_other": 0.24106304344613208,
   "import_c1_total": 67591.915108315,
-  "import_c2_p1": 44.04083803610639,
-  "import_c2_p2": 9.717652986743085,
-  "import_c2_p3": 6.81478068573607,
-  "import_c2_p4": 5.378219246809065,
-  "import_c2_p5": 6.25132989933051,
-  "import_c2_other": 27.79717914527488,
+  "import_c2_p1": 0.44040838036106394,
+  "import_c2_p2": 0.09717652986743085,
+  "import_c2_p3": 0.0681478068573607,
+  "import_c2_p4": 0.053782192468090656,
+  "import_c2_p5": 0.0625132989933051,
+  "import_c2_other": 0.2779717914527488,
   "import_c2_total": 42243.87182355899,
-  "import_c3_p1": 31.01562623622912,
-  "import_c3_p2": 7.784823585933029,
-  "import_c3_p3": 16.254968375213892,
-  "import_c3_p4": 11.578032950935228,
-  "import_c3_p5": 8.716851933646979,
-  "import_c3_other": 24.649696918041755,
+  "import_c3_p1": 0.3101562623622912,
+  "import_c3_p2": 0.07784823585933029,
+  "import_c3_p3": 0.1625496837521389,
+  "import_c3_p4": 0.11578032950935228,
+  "import_c3_p5": 0.08716851933646978,
+  "import_c3_other": 0.24649696918041755,
   "import_c3_total": 34314.206755346,
-  "import_c4_p1": 10.274404241713578,
-  "import_c4_p2": 39.33402183335258,
-  "import_c4_p3": 0.8323950101016987,
-  "import_c4_p4": 4.797343209828301,
-  "import_c4_p5": 0.6980657799501316,
-  "import_c4_other": 44.06376992505371,
+  "import_c4_p1": 0.10274404241713578,
+  "import_c4_p2": 0.3933402183335258,
+  "import_c4_p3": 0.008323950101016987,
+  "import_c4_p4": 0.04797343209828301,
+  "import_c4_p5": 0.006980657799501316,
+  "import_c4_other": 0.44063769925053714,
   "import_c4_total": 21511.426737424,
-  "import_c5_p1": 0.6643645443370984,
-  "import_c5_p2": 2.0550470997669144,
-  "import_c5_p3": 4.505242179643316,
-  "import_c5_p4": 0.010995445373949024,
-  "import_c5_p5": 0.03762125907824868,
-  "import_c5_other": 92.72672947180047,
+  "import_c5_p1": 0.006643645443370983,
+  "import_c5_p2": 0.020550470997669143,
+  "import_c5_p3": 0.045052421796433165,
+  "import_c5_p4": 0.00010995445373949025,
+  "import_c5_p5": 0.00037621259078248685,
+  "import_c5_other": 0.9272672947180047,
   "import_c5_total": 19313.723926377002,
-  "import_c6_p1": 41.552218768114884,
-  "import_c6_p2": 2.566122962203726,
-  "import_c6_p3": 20.37524063568905,
-  "import_c6_p4": 26.04125089273954,
-  "import_c6_p5": 1.1490589027536362,
-  "import_c6_other": 8.316107838499164,
+  "import_c6_p1": 0.41552218768114885,
+  "import_c6_p2": 0.02566122962203726,
+  "import_c6_p3": 0.2037524063568905,
+  "import_c6_p4": 0.2604125089273954,
+  "import_c6_p5": 0.011490589027536363,
+  "import_c6_other": 0.08316107838499164,
   "import_c6_total": 18318.33456384,
-  "import_c7_p1": 29.579950521436878,
-  "import_c7_p2": 11.679272672828063,
-  "import_c7_p3": 13.90351148180033,
-  "import_c7_p4": 3.8098360150811494,
-  "import_c7_p5": 6.028520454287864,
-  "import_c7_other": 34.99890885456571,
+  "import_c7_p1": 0.29579950521436876,
+  "import_c7_p2": 0.11679272672828063,
+  "import_c7_p3": 0.1390351148180033,
+  "import_c7_p4": 0.03809836015081149,
+  "import_c7_p5": 0.06028520454287864,
+  "import_c7_other": 0.34998908854565713,
   "import_c7_total": 9240.690423299,
-  "import_c8_p1": 41.55595409358941,
-  "import_c8_p2": 0.3740456122610126,
-  "import_c8_p3": 1.144527491264345,
-  "import_c8_p4": 0.203589097029485,
-  "import_c8_p5": 12.655594253610872,
-  "import_c8_other": 44.066289452244874,
+  "import_c8_p1": 0.41555954093589414,
+  "import_c8_p2": 0.003740456122610126,
+  "import_c8_p3": 0.01144527491264345,
+  "import_c8_p4": 0.00203589097029485,
+  "import_c8_p5": 0.12655594253610872,
+  "import_c8_other": 0.4406628945224487,
   "import_c8_total": 8702.288401738,
-  "import_c9_p1": 18.167934816002074,
-  "import_c9_p2": 13.839958938921548,
-  "import_c9_p3": 17.21037416069554,
-  "import_c9_p4": 2.75504771693277,
-  "import_c9_p5": 21.518318663744015,
-  "import_c9_other": 26.508365703704058,
+  "import_c9_p1": 0.18167934816002074,
+  "import_c9_p2": 0.13839958938921548,
+  "import_c9_p3": 0.1721037416069554,
+  "import_c9_p4": 0.027550477169327698,
+  "import_c9_p5": 0.21518318663744015,
+  "import_c9_other": 0.26508365703704057,
   "import_c9_total": 8514.471739536999,
-  "import_c10_p1": 23.478336611279598,
-  "import_c10_p2": 7.107066221481056,
-  "import_c10_p3": 6.803023083535564,
-  "import_c10_p4": 1.647287953802662,
-  "import_c10_p5": 7.501389988816433,
-  "import_c10_other": 53.462896141084684,
+  "import_c10_p1": 0.234783366112796,
+  "import_c10_p2": 0.07107066221481056,
+  "import_c10_p3": 0.06803023083535564,
+  "import_c10_p4": 0.01647287953802662,
+  "import_c10_p5": 0.07501389988816433,
+  "import_c10_other": 0.5346289614108468,
   "import_c10_total": 109823.206464164,
   "import_date": 2025,
   "import_source": "UN Comtrade",
@@ -781,13 +781,13 @@
   "export_source": "UN Comtrade",
   "CAGR_w": 4.1522265850150175,
   "gdp_n_world_rank": 34,
-  "gdp_ppp_world_rank": 30,
+  "gdp_ppp_world_rank": 29,
   "gdp_pc_ppp_world_rank": 52,
   "inbound_arrivals_country_1": "Сингапур",
   "inbound_arrivals_country_2": "Китай",
   "inbound_arrivals_country_3": "Индонезия",
   "inbound_arrivals_country_4": "Таиланд",
-  "inbound_arrivals_country_5": "Индия",
+  "inbound_arrivals_country_5": "Инидя",
   "inbound_arrivals_country_rest": "Прочие",
   "inbound_arrivals_country_1_percent": 0.35,
   "inbound_arrivals_country_2_percent": 0.15,
@@ -894,7 +894,7 @@
   "resources_rank_scope": "world",
   "resources_source_sheet": "Sheet1",
   "resources_source_book": "C:\\Users\\artem\\Desktop\\atlantic\\data.xlsx",
-  "resources_selected_count": 20,
+  "resources_selected_count": 18,
   "resources_source_schema": "sheet1-typed-resource-blocks",
   "com_1": "Олово",
   "top_1_res_type": "Малотоннажное",
@@ -930,7 +930,7 @@
   "top_com_8_rank": 29,
   "com_9": "Вольфрам",
   "top_9_res_type": "Малотоннажное",
-  "top_com_9_share": 0.002254163572716665,
+  "top_com_9_share": 0.14,
   "top_com_9_rank": 14,
   "com_10": "Циркон",
   "top_10_res_type": "Крупнотоннажное",
@@ -977,15 +977,15 @@
   "h_spend_sh_gdp": 3.95760036,
   "h_spend_year": 2023,
   "fert_rate": 1.543,
-  "fert_rate_year": 2024,
+  "fert_rate_year": "2024",
   "inf_mort": 7,
-  "inf_mort_year": 2024,
+  "inf_mort_year": "2024",
   "basic_sanit": 96.02,
-  "basic_sanit_year": 2021,
+  "basic_sanit_year": "2021",
   "out_pocket_exp": 37.09351943,
-  "out_pocket_exp_year": 2023,
+  "out_pocket_exp_year": "2023",
   "beds_per_10000": 19.63,
-  "beds_per_10000_year": 2023,
+  "beds_per_10000_year": "2023",
   "h_life_exp_value": 65.5,
   "h_life_exp_year": 2023,
   "inf_mort_5_value": 8.3,
@@ -1005,13 +1005,13 @@
   "fert_rank": 13,
   "education_source_sheet": "Sheet1",
   "school_enrollment_primary": 90.3595586965317,
-  "school_enrollment_primary_year": 2024,
+  "school_enrollment_primary_year": "2024",
   "school_enrollment_secondary": 80.2757406864183,
-  "school_enrollment_secondary_year": 2024,
+  "school_enrollment_secondary_year": "2024",
   "school_enrollment_tertiary": 38.5013945445142,
-  "school_enrollment_tertiary_year": 2024,
+  "school_enrollment_tertiary_year": "2024",
   "gov_exp_on_edu_%_gdp": 3.51481008529663,
-  "gov_exp_on_edu_%_gdp_year": 2023,
+  "gov_exp_on_edu_%_gdp_year": "2023",
   "primary_world": 102.159400939941,
   "primary_world_year": 2024,
   "secondary_world": 77.2785720825195,
@@ -1021,7 +1021,7 @@
   "gov_world": 3.569274751380525,
   "gov_world_year": 2023,
   "education_benchmark_scope": "world",
-  "edu_source": "ЮНЕСКО",
+  "edu_source": 0,
   "news_internal_1": "В предвыборном бюджете на 2027 г. Малайзия повысила минимальную зарплату на 17,6% и налоговые вычеты, одновременно сократив дефицит до 3,3% ВВП.",
   "news_internal_2": "Рост ВВП Малайзии во II кв. ускорился до 6% г./г. с 5,4% г./г. благодаря росту экспорта на 17% г./г.",
   "news_internal_3": "Из-за войны в Иране цены на топливо без субсидий в Малайзии выросли на 18–26%, льготная цена бензина для граждан сохранена.",
@@ -1077,7 +1077,128 @@
   "h_spend_sh_gdp_world_year": 2023,
   "basic_sanit_world": 82,
   "basic_sanit_world_year": 2024,
-  "el_access_year": 2024
+  "el_access_year": 2024,
+  "debt": 70.5,
+  "debt_av": 68.94,
+  "debt_$_bln": 332.8961556944411,
+  "name_UN": "Malaysia",
+  "res_comment": 0,
+  "gdp_str": 100,
+  "Обрабатывающая промышленность": 0,
+  "Электроэнергетика, газо- и водоснабжение": 0,
+  "Налоги на продукты за вычетом субсидий": 0,
+  "name_service_5": 0,
+  "name_service_6": 0,
+  "name_service_7": 0,
+  "value_service_5": 0,
+  "value_service_6": 0,
+  "value_service_7": 0,
+  "econ_str_source": 0,
+  "top_1_res": "Олово",
+  "top_2_res": "Природный газ",
+  "top_3_res": "Алюминий",
+  "top_4_res": "РЗМ",
+  "top_5_res": "Марганец",
+  "top_6_res": "Полевой шпат",
+  "top_7_res": "Каолин",
+  "top_8_res": "Нефть",
+  "top_9_res": "Вольфрам",
+  "top_10_res": "Циркон",
+  "top_11_res": "Железо",
+  "top_12_res": "Тантал",
+  "top_13_res": "Титан",
+  "top_14_res": "Бокситы",
+  "top_15_res": "Золото",
+  "top_16_res": "Уголь (энерг.)",
+  "top_17_res": "Свинец",
+  "top_18_res": "Серебро",
+  "top_19_res": "Цинк",
+  "top_20_res_type": 0,
+  "top_1_share": 1.935319221335299,
+  "top_2_share": 1.800293090940494,
+  "top_3_share": 1.36250806451492,
+  "top__share": 1.286406303390887,
+  "top_5_share": 0.6907925063891664,
+  "top_6_share": 0.6739422167444933,
+  "top_7_share": 0.5450069061636327,
+  "top_8_share": 0.5381368032288276,
+  "top_9_share": 14,
+  "top_10_share": 0.224451460642896,
+  "top_11_share": 0.209745589233135,
+  "top_12_share": 0.1801152737752161,
+  "top_13_share": 0.1154904574343817,
+  "top_14_share": 0.09347831653607296,
+  "top_15_share": 0.06736430550372981,
+  "top_16_share": 0.0576661412533483,
+  "top_17_share": 0.05073183864975968,
+  "top_18_share": 0.03128928106033847,
+  "top_19_share": 0.02207362625059795,
+  "top_20_share": 0,
+  "top_1_rank": 11,
+  "top_2_rank": 12,
+  "top_3_rank": 10,
+  "top_4_rank": 5,
+  "top_5_rank": 12,
+  "top_6_rank": 19,
+  "top_7_rank": 19,
+  "top_8_rank": 29,
+  "top_10_rank": 16,
+  "top_11_rank": 20,
+  "top_12_rank": 12,
+  "top_13_rank": 20,
+  "top_14_rank": 22,
+  "top_15_rank": 62,
+  "top_16_rank": 21,
+  "top_17_rank": 40,
+  "top_18_rank": 51,
+  "top_19_rank": 48,
+  "date": 2025,
+  "total_visitors_mln": 0,
+  "outbound_departures_country_1": 0,
+  "outbound_departures_country_2": 0,
+  "outbound_departures_country_3": 0,
+  "outbound_departures_country_4": 0,
+  "outbound_departures_country_5": 0,
+  "outbound_departures_country_rest": 0,
+  "outbound_departures_country_1_percent": 0,
+  "outbound_departures_country_2_percent": 0,
+  "outbound_departures_country_3_percent": 0,
+  "outbound_departures_country_4_percent": 0,
+  "outbound_departures_country_5_percent": 0,
+  "outbound_departures_country_rest_percent": 0,
+  "water_comment": 0,
+  "datacenters": 136,
+  "fixed_speed_median_ookla": 187.81,
+  "fixed_speed_median_ookla_year": 2026,
+  "price": 0.28,
+  "price_year": 2023,
+  "primary_sub_saharan_africa": 102.159400939941,
+  "secondary_sub_saharan_africa": 77.2785720825195,
+  "tertiary_sub_saharan_africa": 43.6151390075684,
+  "gov_sub_saharan_africa": 3.569274751380525,
+  "value_1_catch": 313.04455,
+  "value_2_catch": 227.177,
+  "value_3_catch": 175.51523,
+  "value_4_catch": 142.736,
+  "value_5_catch": 102.69892,
+  "value_others": 443.46763,
+  "name_1_catch": "Рыбы без уточнения вида",
+  "name_2_catch": "Ставриды, каранксы и сериолы",
+  "name_3_catch": "Другие рыбы",
+  "name_4_catch": "Скумбрии и макрели",
+  "name_5_catch": "Креветки",
+  "name_others": "Прочие",
+  "value_1_processed": 45,
+  "value_2_processed": 28.992,
+  "value_3_processed": 27.706,
+  "value_4_others": 46.722,
+  "name_1_processed": "Рыбная мука",
+  "name_2_processed": "Каракатицы замороженные",
+  "name_3_processed": "Креветки варено-мороженые",
+  "name_others_processed": "Прочие",
+  "eth_value_5": 0,
+  "Международние": "|",
+  "gg_external_debt_usd": 73025327933.7406
  },
  "text": {
   "p1-gdp_ppp": [
@@ -1119,13 +1240,13 @@
   ],
   "p1-gdp_ppp_rank": [
    [
-    "20",
-    "/24"
+    "29",
+    "/34"
    ]
   ],
   "p1-gdp_n_rank": [
    [
-    "22/24"
+    "34/34"
    ]
   ],
   "p1-pop_rank": [
@@ -1140,7 +1261,7 @@
   ],
   "p1-gdp_pc_ppp_rank": [
    [
-    "14/24"
+    "52/34"
    ]
   ],
   "p1-res_year": [
@@ -1298,7 +1419,7 @@
   ],
   "p1-sov_r": [
    [
-    "BBB+"
+    "A3"
    ]
   ],
   "p1-sov_sour": [
@@ -1854,7 +1975,7 @@
   ],
   "p2-made_rec_paym_caption": [
    [
-    "Доля населения, исп. цифровые платежи, %, 15+, 2024 г."
+    "Доля населения 15+, получавшего цифровые платежи, 2024 г."
    ]
   ],
   "p2-made_rec_paym_source": [
@@ -2559,7 +2680,7 @@
   ],
   "p2-edu_explanation": [
    [
-    "Валовой охват учитывает учащихся всех возрастов и может превышать 100%. Источник: ЮНЕСКО."
+    "Валовой охват учитывает учащихся всех возрастов и может превышать 100%."
    ]
   ],
   "p1-pol_territory": [
@@ -2770,6 +2891,16 @@
   "p1-TextBox 3588": [
    [
     "2024 г."
+   ]
+  ],
+  "p1-res_comment": [
+   [
+    "0"
+   ]
+  ],
+  "p1-res_star": [
+   [
+    "*"
    ]
   ]
  },
@@ -3144,10 +3275,31 @@
     },
     {
      "path": [
+      "Обрабатывающая промышленность"
+     ],
+     "value": 0.0,
+     "color": "#4190CB"
+    },
+    {
+     "path": [
+      "Электроэнергетика, газо- и водоснабжение"
+     ],
+     "value": 0.0,
+     "color": "#26587E"
+    },
+    {
+     "path": [
       "Строительство"
      ],
      "value": 0.04,
      "color": "#326F9F"
+    },
+    {
+     "path": [
+      "Налоги на продукты за вычетом субсидий"
+     ],
+     "value": 0.0,
+     "color": "#A6B9C6"
     },
     {
      "path": [
@@ -3185,7 +3337,8 @@
    "empty": false,
    "econSharePrecision": 1,
    "totalShare": 100.0,
-   "partial": false
+   "partial": false,
+   "coveragePrecision": 1
   },
   "p1-ethnic_groups_chart": {
    "categories": [
@@ -3226,142 +3379,6 @@
    ],
    "ethnicityRawShareLabels": true,
    "ethnicityTotalShare": 102.0
-  },
-  "p1-fishing_catch_chart": {
-   "kind": "bar",
-   "barDir": "bar",
-   "grouping": "clustered",
-   "categories": [
-    "Прочие",
-    "Креветки",
-    "Скумбрии и макрели",
-    "Другие рыбы",
-    "Ставриды, каранксы и сериолы",
-    "Рыбы без уточнения вида"
-   ],
-   "series": [
-    {
-     "name": "Вылов",
-     "values": [
-      443.46763,
-      102.69892,
-      142.736,
-      175.51523,
-      227.177,
-      313.0445500000001
-     ],
-     "format": "0",
-     "labels": {
-      "points": {
-       "0": {
-        "numFmt": "0"
-       },
-       "1": {
-        "numFmt": "0"
-       },
-       "2": {
-        "numFmt": "0"
-       },
-       "3": {
-        "numFmt": "0"
-       },
-       "4": {
-        "numFmt": "0"
-       },
-       "5": {
-        "numFmt": "0"
-       }
-      }
-     }
-    }
-   ],
-   "valMin": 0,
-   "valMax": 600,
-   "valUnit": 200,
-   "valAuto": true,
-   "labelNumFmt": "0",
-   "valNumFmt": "0",
-   "sourceUnit": "tonnes",
-   "valueScale": 0.001,
-   "valueUnit": "тыс. тонн",
-   "sourceYear": null,
-   "sourceIndices": [
-    6,
-    5,
-    4,
-    3,
-    2,
-    1
-   ],
-   "nativeTitle": "Вылов, тыс. тонн"
-  },
-  "p1-fishing_processed_chart": {
-   "kind": "bar",
-   "barDir": "bar",
-   "grouping": "clustered",
-   "categories": [
-    "Прочие",
-    "Изделия из рыбного фарша",
-    "Фарш морской рыбы готовый/консерв.",
-    "Креветки варено-мороженые",
-    "Каракатицы замороженные",
-    "Рыбная мука"
-   ],
-   "series": [
-    {
-     "name": "Переработанная продукция",
-     "values": [
-      26.48,
-      7.144,
-      13.098,
-      27.706,
-      28.992,
-      45.0
-     ],
-     "format": "0",
-     "labels": {
-      "points": {
-       "0": {
-        "numFmt": "0"
-       },
-       "1": {
-        "numFmt": "0"
-       },
-       "2": {
-        "numFmt": "0"
-       },
-       "3": {
-        "numFmt": "0"
-       },
-       "4": {
-        "numFmt": "0"
-       },
-       "5": {
-        "numFmt": "0"
-       }
-      }
-     }
-    }
-   ],
-   "valMin": 0,
-   "valMax": 60,
-   "valUnit": 20,
-   "valAuto": true,
-   "labelNumFmt": "0",
-   "valNumFmt": "0",
-   "sourceUnit": "tonnes",
-   "valueScale": 0.001,
-   "valueUnit": "тыс. тонн",
-   "sourceYear": null,
-   "sourceIndices": [
-    6,
-    5,
-    4,
-    3,
-    2,
-    1
-   ],
-   "nativeTitle": "Переработанная продукция, тыс. тонн"
   },
   "p1-investors_chart": {
    "kind": "doughnut",
@@ -3686,7 +3703,7 @@
     "Китай",
     "Индонезия",
     "Таиланд",
-    "Индия",
+    "Инидя",
     "Прочие"
    ],
    "series": [
@@ -4080,7 +4097,6 @@
   },
   "p1-top_com_chart": {
    "categories": [
-    "Цинк",
     "Серебро",
     "Свинец",
     "Уголь (энерг.)",
@@ -4104,7 +4120,6 @@
     {
      "name": "Share in %",
      "values": [
-      0.00022073626250597951,
       0.0003128928106033847,
       0.0005073183864975968,
       0.000576661412533483,
@@ -4114,7 +4129,7 @@
       0.001801152737752161,
       0.00209745589233135,
       0.00224451460642896,
-      0.002254163572716665,
+      0.14,
       0.005381368032288276,
       0.005450069061636326,
       0.006739422167444933,
@@ -4130,10 +4145,9 @@
    "valHeadroom": 0.5,
    "rankChars": 4,
    "valNumFmt": "0%",
-   "valUnit": 0.01,
+   "valUnit": 0.05,
    "labelNumFmt": "0.00%",
    "sourceIndices": [
-    19,
     18,
     17,
     16,
@@ -4156,6 +4170,142 @@
    "valAuto": true,
    "rankScope": "world",
    "nativeTitle": "Доля мировой добычи, %, 2024 г."
+  },
+  "p1-fishing_catch_chart": {
+   "kind": "bar",
+   "barDir": "bar",
+   "grouping": "clustered",
+   "categories": [
+    "Прочие",
+    "Креветки",
+    "Скумбрии и макрели",
+    "Другие рыбы",
+    "Ставриды, каранксы и сериолы",
+    "Рыбы без уточнения вида"
+   ],
+   "series": [
+    {
+     "name": "Вылов",
+     "values": [
+      443.46763,
+      102.69892,
+      142.736,
+      175.51523,
+      227.177,
+      313.04455
+     ],
+     "format": "0",
+     "labels": {
+      "points": {
+       "0": {
+        "numFmt": "0"
+       },
+       "1": {
+        "numFmt": "0"
+       },
+       "2": {
+        "numFmt": "0"
+       },
+       "3": {
+        "numFmt": "0"
+       },
+       "4": {
+        "numFmt": "0"
+       },
+       "5": {
+        "numFmt": "0"
+       }
+      }
+     }
+    }
+   ],
+   "valMin": 0,
+   "valMax": 600,
+   "valUnit": 200,
+   "valAuto": true,
+   "labelNumFmt": "0",
+   "valNumFmt": "0",
+   "sourceUnit": "tonnes",
+   "valueScale": 0.001,
+   "valueUnit": "тыс. тонн",
+   "sourceYear": null,
+   "sourceIndices": [
+    6,
+    5,
+    4,
+    3,
+    2,
+    1
+   ],
+   "nativeTitle": "Вылов, тыс. тонн"
+  },
+  "p1-fishing_processed_chart": {
+   "kind": "bar",
+   "barDir": "bar",
+   "grouping": "clustered",
+   "categories": [
+    "Прочие",
+    "Изделия из рыбного фарша",
+    "Фарш морской рыбы готовый/консерв.",
+    "Креветки варено-мороженые",
+    "Каракатицы замороженные",
+    "Рыбная мука"
+   ],
+   "series": [
+    {
+     "name": "Переработанная продукция",
+     "values": [
+      26.48,
+      7.144,
+      13.098,
+      27.706,
+      28.992,
+      45.0
+     ],
+     "format": "0",
+     "labels": {
+      "points": {
+       "0": {
+        "numFmt": "0"
+       },
+       "1": {
+        "numFmt": "0"
+       },
+       "2": {
+        "numFmt": "0"
+       },
+       "3": {
+        "numFmt": "0"
+       },
+       "4": {
+        "numFmt": "0"
+       },
+       "5": {
+        "numFmt": "0"
+       }
+      }
+     }
+    }
+   ],
+   "valMin": 0,
+   "valMax": 60,
+   "valUnit": 20,
+   "valAuto": true,
+   "labelNumFmt": "0",
+   "valNumFmt": "0",
+   "sourceUnit": "tonnes",
+   "valueScale": 0.001,
+   "valueUnit": "тыс. тонн",
+   "sourceYear": null,
+   "sourceIndices": [
+    6,
+    5,
+    4,
+    3,
+    2,
+    1
+   ],
+   "nativeTitle": "Переработанная продукция, тыс. тонн"
   }
  },
  "images": {},

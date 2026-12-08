@@ -67,11 +67,11 @@
   "fdi_stock_year_header": "inward_FDI_stock_GDP_%_2025",
   "fdi_stock_number_format": "0",
   "availableSourceProfile": "available-source-rows",
-  "gdp_ppp_rank": 7,
-  "gdp_n_rank": 10,
+  "gdp_ppp_rank": 8,
+  "gdp_n_rank": 11,
   "pop_rank": 5,
   "sur_rank": 4,
-  "gdp_pc_ppp_rank": 19,
+  "gdp_pc_ppp_rank": 79,
   "inv_1": "United States",
   "sh_inv_1": 25.322,
   "inv_2": "Netherlands, The",
@@ -261,7 +261,7 @@
   "ru_trade_source_sheet": "tr_ru",
   "ru_trade_source_book": "C:\\Users\\artem\\Desktop\\atlantic\\data.xlsx",
   "ind_internet": 84.46347227,
-  "ind_internet_year": 2024,
+  "ind_internet_year": "2024",
   "ind_internet_unit": "percent-population",
   "ind_internet_source": "Всемирный банк",
   "ind_internet_source_url": "https://data.worldbank.org/indicator/IT.NET.USER.ZS",
@@ -307,7 +307,7 @@
   "made_rec_paym_source": "Global Findex",
   "made_rec_paym_source_url": null,
   "made_rec_paym_unit": "fraction-population-15plus",
-  "made_rec_paym_year": 2024,
+  "made_rec_paym_year": "2024",
   "made_rec_paym_number_format": "0",
   "benchmark_made_rec_paym_value": 0.47,
   "benchmark_made_rec_paym_source_sheet": "Sheet1",
@@ -412,17 +412,17 @@
     "name": "Сельди, сардины и анчоусы",
     "tonnes": 115613.45,
     "cells": {
-     "name": "fish!H14",
-     "value": "fish!B14"
+     "name": "fish!H34",
+     "value": "fish!B34"
     }
    },
    {
     "sourceIndex": 2,
     "name": "Другие рыбы",
-    "tonnes": 104025.18999999999,
+    "tonnes": 104025.19,
     "cells": {
-     "name": "fish!I14",
-     "value": "fish!C14"
+     "name": "fish!I34",
+     "value": "fish!C34"
     }
    },
    {
@@ -430,8 +430,8 @@
     "name": "Горбыли",
     "tonnes": 87335.36,
     "cells": {
-     "name": "fish!J14",
-     "value": "fish!D14"
+     "name": "fish!J34",
+     "value": "fish!D34"
     }
    },
    {
@@ -439,8 +439,8 @@
     "name": "Сомы",
     "tonnes": 85501.63,
     "cells": {
-     "name": "fish!K14",
-     "value": "fish!E14"
+     "name": "fish!K34",
+     "value": "fish!E34"
     }
    },
    {
@@ -448,17 +448,17 @@
     "name": "Тунцы и пеламиды",
     "tonnes": 51705.837,
     "cells": {
-     "name": "fish!L14",
-     "value": "fish!F14"
+     "name": "fish!L34",
+     "value": "fish!F34"
     }
    },
    {
     "sourceIndex": 6,
     "name": "Прочие",
-    "tonnes": 220302.4190000003,
+    "tonnes": 220302.41900000005,
     "cells": {
-     "name": "fish!M14",
-     "value": "fish!G14"
+     "name": "fish!M34",
+     "value": "fish!G34"
     }
    }
   ],
@@ -468,8 +468,8 @@
     "name": "Рыба замороженная",
     "tonnes": 121512.4,
     "cells": {
-     "name": "fish!V14",
-     "value": "fish!P14"
+     "name": "fish!V34",
+     "value": "fish!P34"
     }
    },
    {
@@ -477,8 +477,8 @@
     "name": "Рыбное филе замороженное",
     "tonnes": 39766,
     "cells": {
-     "name": "fish!W14",
-     "value": "fish!Q14"
+     "name": "fish!W34",
+     "value": "fish!Q34"
     }
    },
    {
@@ -486,8 +486,8 @@
     "name": "Рыбная мука",
     "tonnes": 38580,
     "cells": {
-     "name": "fish!X14",
-     "value": "fish!R14"
+     "name": "fish!X34",
+     "value": "fish!R34"
     }
    },
    {
@@ -495,8 +495,8 @@
     "name": "Полосатый тунец готовый/консерв.",
     "tonnes": 23339,
     "cells": {
-     "name": "fish!Y14",
-     "value": "fish!S14"
+     "name": "fish!Y34",
+     "value": "fish!S34"
     }
    },
    {
@@ -504,17 +504,17 @@
     "name": "Рыба сушеная",
     "tonnes": 19563,
     "cells": {
-     "name": "fish!Z14",
-     "value": "fish!T14"
+     "name": "fish!Z34",
+     "value": "fish!T34"
     }
    },
    {
     "sourceIndex": 6,
     "name": "Прочие",
-    "tonnes": 67318.27500000005,
+    "tonnes": 67318.275,
     "cells": {
-     "name": "fish!AA14",
-     "value": "fish!U14"
+     "name": "fish!AA34",
+     "value": "fish!U34"
     }
    }
   ],
@@ -542,7 +542,7 @@
   "sov_r_moodys_source": "Казначейство Бразилии",
   "sov_r_fitch_source": "Fitch, 16.06.2026",
   "sov_r_checked_at": "2026-11-20",
-  "sov_r": "BB",
+  "sov_r": "Ba1",
   "sov_sour": "Fitch",
   "sov_r_display_source": "Fitch",
   "sov_r_source_sheet": "sov_r",
@@ -593,7 +593,7 @@
   "pr_ru_6_link": "https://partners.kaspersky.com/contact-us/",
   "pr_ru_7": "«Росатом» в 2025 г. заключил контракт на конверсию и обогащение до 275 т уранового концентрата U3O8 для последующего производства топлива для АЭС Angra.",
   "pr_ru_7_link": "https://www.inb.gov.br/pt-br/Detalhe/Conteudo/inb-fecha-contrato-com-empresa-russa-para-conversao-e-enriquecimento-do-uranio-p/Origem/395",
-  "pr_ru_8": "ГЛОНАСС имеет в Бразилии крупнейший зарубежный узел с пятью работающими станциями.",
+  "pr_ru_8": "ГЛОНАСС имеет в Бразилии крупнейший зарубежный узел_x000B_с пятью работающими станциями.",
   "pr_ru_8_link": "https://www1.folha.uol.com.br/internacional/en/world/2018/08/1978443-russia-expands-gps-network-with-new-station-in-brazil.shtml",
   "urb_2025": 88.1772996487898,
   "inv_pr_1": "Бразильская CBMM инвестирует 2,24 млрд долл. США в новые производственные линии по выпуску оксидов ниобия, востребованных в аккумуляторных технологиях и инфраструктуре ИИ. Реализация инвестиционной программы рассчитана на 2026–2031 гг.",
@@ -677,8 +677,8 @@
   "generation_source": "Ember",
   "generation_source_url": "https://ember-energy.org/data/electricity-data-explorer/",
   "water_country": 99.9999987323028,
-  "water_sub_africa": 67.53578987119008,
-  "water_world": 91.45292314646265,
+  "water_sub_africa": 67.5357898711901,
+  "water_world": 91.4529231464627,
   "water_name_ru": "Бразилия",
   "water_year": 2024,
   "water_world year": 2024,
@@ -712,75 +712,75 @@
   "import_c8": "Фармацевтика",
   "import_c9": "Пластмассы",
   "import_c10": "Прочее",
-  "import_c1_p1": 27.22032168753632,
-  "import_c1_p2": 26.867976715766893,
-  "import_c1_p3": 24.853615559060653,
-  "import_c1_p4": 1.12035195132161,
-  "import_c1_p5": 2.085238874477495,
-  "import_c1_other": 17.852495211837024,
+  "import_c1_p1": 0.2722032168753632,
+  "import_c1_p2": 0.26867976715766895,
+  "import_c1_p3": 0.24853615559060654,
+  "import_c1_p4": 0.0112035195132161,
+  "import_c1_p5": 0.02085238874477495,
+  "import_c1_other": 0.17852495211837024,
   "import_c1_total": 48755.219675,
-  "import_c2_p1": 51.15992746427165,
-  "import_c2_p2": 10.205877342979289,
-  "import_c2_p3": 6.299185862619888,
-  "import_c2_p4": 0.30882163742758145,
-  "import_c2_p5": 0.9551170490333496,
-  "import_c2_other": 31.07107064366825,
+  "import_c2_p1": 0.5115992746427165,
+  "import_c2_p2": 0.10205877342979289,
+  "import_c2_p3": 0.06299185862619888,
+  "import_c2_p4": 0.0030882163742758147,
+  "import_c2_p5": 0.009551170490333495,
+  "import_c2_other": 0.3107107064366825,
   "import_c2_total": 31399.839664,
-  "import_c3_p1": 28.442017831358253,
-  "import_c3_p2": 16.835675572888654,
-  "import_c3_p3": 5.120266473053213,
-  "import_c3_p4": 23.244549002828315,
-  "import_c3_p5": 2.615297577317307,
-  "import_c3_other": 23.74219354255426,
+  "import_c3_p1": 0.2844201783135825,
+  "import_c3_p2": 0.16835675572888653,
+  "import_c3_p3": 0.05120266473053212,
+  "import_c3_p4": 0.23244549002828316,
+  "import_c3_p5": 0.02615297577317307,
+  "import_c3_other": 0.2374219354255426,
   "import_c3_total": 24069.29152,
-  "import_c4_p1": 18.85260051729509,
-  "import_c4_p2": 4.117820460510092,
-  "import_c4_p3": 3.878165545012205,
-  "import_c4_p4": 0.008559089605111921,
-  "import_c4_p5": 0.3552084723808509,
-  "import_c4_other": 72.78764591519665,
+  "import_c4_p1": 0.1885260051729509,
+  "import_c4_p2": 0.041178204605100924,
+  "import_c4_p3": 0.03878165545012205,
+  "import_c4_p4": 8.559089605111921e-05,
+  "import_c4_p5": 0.003552084723808509,
+  "import_c4_other": 0.7278764591519665,
   "import_c4_total": 16725.914391,
-  "import_c5_p1": 0.21241226592356352,
-  "import_c5_p2": 6.778363194423457,
-  "import_c5_p3": 38.761852936281,
-  "import_c5_p4": 0.4180174318317736,
-  "import_c5_p5": 7.07115935938025,
-  "import_c5_other": 46.75819481215996,
+  "import_c5_p1": 0.0021241226592356353,
+  "import_c5_p2": 0.06778363194423456,
+  "import_c5_p3": 0.38761852936281005,
+  "import_c5_p4": 0.004180174318317736,
+  "import_c5_p5": 0.0707115935938025,
+  "import_c5_other": 0.4675819481215996,
   "import_c5_total": 16588.473762,
-  "import_c6_p1": 0.564892869567582,
-  "import_c6_p2": 1.5003420560094332,
-  "import_c6_p3": 31.554442402306222,
-  "import_c6_p4": 4.201764119823901,
-  "import_c6_p5": 0.23865919127116036,
-  "import_c6_other": 61.9398993610217,
+  "import_c6_p1": 0.00564892869567582,
+  "import_c6_p2": 0.015003420560094332,
+  "import_c6_p3": 0.3155444240230622,
+  "import_c6_p4": 0.04201764119823901,
+  "import_c6_p5": 0.0023865919127116038,
+  "import_c6_other": 0.619398993610217,
   "import_c6_total": 15991.929243,
-  "import_c7_p1": 38.4248676151828,
-  "import_c7_p2": 16.283725724049646,
-  "import_c7_p3": 13.150177245342052,
-  "import_c7_p4": 0.8249618520286335,
-  "import_c7_p5": 13.120232508244348,
-  "import_c7_other": 18.19603505515252,
+  "import_c7_p1": 0.384248676151828,
+  "import_c7_p2": 0.16283725724049647,
+  "import_c7_p3": 0.1315017724534205,
+  "import_c7_p4": 0.008249618520286335,
+  "import_c7_p5": 0.13120232508244348,
+  "import_c7_other": 0.1819603505515252,
   "import_c7_total": 15537.514939,
-  "import_c8_p1": 2.8325420122182985,
-  "import_c8_p2": 52.146585151206246,
-  "import_c8_p3": 22.57181115727829,
-  "import_c8_p4": 0.9171371979668953,
-  "import_c8_p5": 4.721982589341551,
-  "import_c8_other": 16.809941891988714,
+  "import_c8_p1": 0.028325420122182986,
+  "import_c8_p2": 0.5214658515120625,
+  "import_c8_p3": 0.2257181115727829,
+  "import_c8_p4": 0.009171371979668953,
+  "import_c8_p5": 0.047219825893415515,
+  "import_c8_other": 0.16809941891988714,
   "import_c8_total": 14819.037359,
-  "import_c9_p1": 22.41532879069438,
-  "import_c9_p2": 17.926258155744755,
-  "import_c9_p3": 23.91406361521115,
-  "import_c9_p4": 4.964423861484915,
-  "import_c9_p5": 0.8173513854835659,
-  "import_c9_other": 29.962574191381236,
+  "import_c9_p1": 0.2241532879069438,
+  "import_c9_p2": 0.17926258155744754,
+  "import_c9_p3": 0.23914063615211148,
+  "import_c9_p4": 0.04964423861484915,
+  "import_c9_p5": 0.00817351385483566,
+  "import_c9_other": 0.29962574191381236,
   "import_c9_total": 11657.524743,
-  "import_c10_p1": 27.87140389161041,
-  "import_c10_p2": 17.25342776349852,
-  "import_c10_p3": 12.362752862944232,
-  "import_c10_p4": 5.685132810256872,
-  "import_c10_p5": 2.760135148612746,
-  "import_c10_other": 34.067147523077224,
+  "import_c10_p1": 0.2787140389161041,
+  "import_c10_p2": 0.17253427763498522,
+  "import_c10_p3": 0.12362752862944232,
+  "import_c10_p4": 0.05685132810256872,
+  "import_c10_p5": 0.02760135148612746,
+  "import_c10_other": 0.34067147523077224,
   "import_c10_total": 98339.265864,
   "import_date": 2025,
   "import_source": null,
@@ -872,8 +872,8 @@
   "export_date": 2025,
   "export_source": null,
   "CAGR_w": 4.1522265850150175,
-  "gdp_n_world_rank": 12,
-  "gdp_ppp_world_rank": 9,
+  "gdp_n_world_rank": 11,
+  "gdp_ppp_world_rank": 8,
   "gdp_pc_ppp_world_rank": 79,
   "el_rank": 20,
   "el_firms_rank": 22,
@@ -957,7 +957,7 @@
   "resources_rank_scope": "world",
   "resources_source_sheet": "Sheet1",
   "resources_source_book": "C:\\Users\\artem\\Desktop\\atlantic\\data.xlsx",
-  "resources_selected_count": 20,
+  "resources_selected_count": 19,
   "resources_source_schema": "sheet1-typed-resource-blocks",
   "com_1": "Ниобий",
   "top_1_res_type": "Малотоннажное",
@@ -993,7 +993,7 @@
   "top_com_8_rank": 3,
   "com_9": "Олово",
   "top_9_res_type": "Малотоннажное",
-  "top_com_9_share": 0.05871531666926599,
+  "top_com_9_share": 0.07,
   "top_com_9_rank": 7,
   "com_10": "Ванадий",
   "top_10_res_type": "Малотоннажное",
@@ -1044,15 +1044,15 @@
   "h_spend_sh_gdp": 9.73092747,
   "h_spend_year": 2023,
   "fert_rate": 1.614,
-  "fert_rate_year": 2024,
+  "fert_rate_year": "2024",
   "inf_mort": 12.3,
-  "inf_mort_year": 2024,
+  "inf_mort_year": "2024",
   "basic_sanit": 92.4,
-  "basic_sanit_year": 2024,
+  "basic_sanit_year": "2024",
   "out_pocket_exp": 26.230706220000002,
-  "out_pocket_exp_year": 2023,
+  "out_pocket_exp_year": "2023",
   "beds_per_10000": 25.18,
-  "beds_per_10000_year": 2021,
+  "beds_per_10000_year": "2021",
   "h_life_exp_value": 63.8,
   "h_life_exp_year": 2023,
   "inf_mort_5_value": 14.2,
@@ -1072,13 +1072,13 @@
   "fert_rank": 10,
   "education_source_sheet": "Sheet1",
   "school_enrollment_primary": 104.296913146973,
-  "school_enrollment_primary_year": 2024,
+  "school_enrollment_primary_year": "2024",
   "school_enrollment_secondary": 104.144660949707,
-  "school_enrollment_secondary_year": 2024,
+  "school_enrollment_secondary_year": "2024",
   "school_enrollment_tertiary": 69.7317733764648,
-  "school_enrollment_tertiary_year": 2024,
+  "school_enrollment_tertiary_year": "2024",
   "gov_exp_on_edu_%_gdp": 5.61920976638794,
-  "gov_exp_on_edu_%_gdp_year": 2022,
+  "gov_exp_on_edu_%_gdp_year": "2022",
   "primary_world": 102.159400939941,
   "primary_world_year": 2024,
   "secondary_world": 77.2785720825195,
@@ -1088,7 +1088,7 @@
   "gov_world": 3.569274751380525,
   "gov_world_year": 2023,
   "education_benchmark_scope": "world",
-  "edu_source": "ЮНЕСКО",
+  "edu_source": 0,
   "news_internal_1": "Новая политика Бразилии в области редкоземельных металлов предполагает привлечение инвестиций США и Китая на условиях локализации переработки, передачи технологий и развития производства внутри страны. Правительство утвердило перечень из 27 критических минералов и выделило 1,3 млрд долл. США на развитие добычи и внутренней переработки.",
   "news_internal_2": "Всемирный банк объявил о финансировании промышленной трансформации Бразилии: МБРР выдаст кредит на 1 млрд долл. США. Дополнительно будет привлечено 1,8 млрд долл. США от институтов развития.",
   "news_internal_3": "Бразилия инвестирует 444 млн долл. США в создание двух вычислительных комплексов: центра суперкомпьютерных технологий в Рио-де-Жанейро совместно с Huawei и iFlytek и суперкомпьютера в штате Риу-Гранди-ду-Норти. Инициатива направлена на развитие национальных ИИ-моделей и снижение зависимости от зарубежной вычислительной инфраструктуры.",
@@ -1144,7 +1144,114 @@
   "h_spend_sh_gdp_world_year": 2023,
   "basic_sanit_world": 82,
   "basic_sanit_world_year": 2024,
-  "el_access_year": 2024
+  "el_access_year": 2024,
+  "debt": 93.3,
+  "debt_av": 87.42,
+  "debt_$_bln": 2127.16544629516,
+  "name_UN": "Brazil",
+  "res_comment": 0,
+  "gdp_str": 86.4,
+  "Добыча": 0,
+  "Обрабатывающая промышленность": 0,
+  "Электроэнергетика, газо- и водоснабжение": 0,
+  "Строительство": 0,
+  "Налоги на продукты за вычетом субсидий": 0,
+  "top_1_res": "Ниобий",
+  "top_2_res": "Железо",
+  "top_3_res": "Тантал",
+  "top_4_res": "Асбест",
+  "top_5_res": "Вермикулит",
+  "top_6_res": "Тальк, стеатит и пирофиллит",
+  "top_7_res": "Бокситы",
+  "top_8_res": "Магнезит",
+  "top_9_res": "Олово",
+  "top_10_res": "Ванадий",
+  "top_11_res": "Литий",
+  "top_12_res": "Бериллий (конц.)",
+  "top_13_res": "Нефть",
+  "top_14_res": "Графит",
+  "top_15_res": "Марганец",
+  "top_16_res": "Соль",
+  "top_17_res": "Гипс и ангидрит",
+  "top_18_res": "Золото",
+  "top_19_res": "Фосфатное сырье",
+  "top_20_res": "Полевой шпат",
+  "top_1_share": 92.44923136860217,
+  "top_2_share": 17.55155149725636,
+  "top_3_share": 14.40922190201729,
+  "top__share": 13.79963750205965,
+  "top_5_share": 10.49732506048187,
+  "top_6_share": 8.740367778540056,
+  "top_7_share": 7.692282053386795,
+  "top_8_share": 5.892793360836838,
+  "top_9_share": 7,
+  "top_10_share": 5.613922813005528,
+  "top_11_share": 4.316065085709918,
+  "top_12_share": 3.822708957536936,
+  "top_13_share": 3.72370273232878,
+  "top_14_share": 3.097311273999491,
+  "top_15_share": 3.006212084458417,
+  "top_16_share": 2.759477043415469,
+  "top_17_share": 2.629153735951464,
+  "top_18_share": 2.470174633856688,
+  "top_19_share": 2.296739106664374,
+  "top_20_share": 2.127616322770458,
+  "top_1_rank": 1,
+  "top_2_rank": 2,
+  "top_3_rank": 3,
+  "top_4_rank": 4,
+  "top_5_rank": 3,
+  "top_6_rank": 3,
+  "top_7_rank": 4,
+  "top_8_rank": 3,
+  "top_10_rank": 4,
+  "top_11_rank": 6,
+  "top_12_rank": 4,
+  "top_13_rank": 9,
+  "top_14_rank": 4,
+  "top_15_rank": 7,
+  "top_16_rank": 9,
+  "top_17_rank": 9,
+  "top_18_rank": 13,
+  "top_19_rank": 7,
+  "top_20_rank": 10,
+  "date": 2025,
+  "total_visitors_mln": 0,
+  "water_comment": 0,
+  "datacenters": 245,
+  "fixed_speed_median_ookla": 245.37,
+  "fixed_speed_median_ookla_year": 2026,
+  "price": 0.4,
+  "price_year": 2023,
+  "primary_sub_saharan_africa": 102.159400939941,
+  "secondary_sub_saharan_africa": 77.2785720825195,
+  "tertiary_sub_saharan_africa": 43.6151390075684,
+  "gov_sub_saharan_africa": 3.569274751380525,
+  "value_1_catch": 115.61345,
+  "value_2_catch": 104.02519000000001,
+  "value_3_catch": 87.33536,
+  "value_4_catch": 85.50163,
+  "value_5_catch": 51.705837,
+  "value_others": 220.30241900000004,
+  "name_1_catch": "Сельди, сардины и анчоусы",
+  "name_2_catch": "Другие рыбы",
+  "name_3_catch": "Горбыли",
+  "name_4_catch": "Сомы",
+  "name_5_catch": "Тунцы и пеламиды",
+  "name_others": "Прочие",
+  "value_1_processed": 121.5124,
+  "value_2_processed": 39.766,
+  "value_3_processed": 38.58,
+  "value_4_others": 110.220275,
+  "name_1_processed": "Рыба замороженная",
+  "name_2_processed": "Рыбное филе замороженное",
+  "name_3_processed": "Рыбная мука",
+  "name_others_processed": "Прочие",
+  "eth_value_6": 0,
+  "Международние": "|",
+  "gg_external_debt_usd": 235592007522.652,
+  "inv_pr_6": "Всемирный банк и Caixa Econômica Federal запустили первую фазу программы стоимостью 500 млн долл. США для перехода бразильских городов с дизельных автобусов на электрические. Финансирование предусматривает закупку 540 электробусов, создание зарядной инфраструктуры и модернизацию автобусных депо и электросетей.",
+  "inv_pr_6_link": "https://www.worldbank.org/pt/news/press-release/2025/12/22/world-bank-and-caixa-support-brazils-transition-to-electric-buses"
  },
  "text": {
   "p1-investors_source": [
@@ -1256,13 +1363,13 @@
   ],
   "p1-gdp_ppp_rank": [
    [
-    "7",
-    "/24"
+    "8",
+    "/34"
    ]
   ],
   "p1-gdp_n_rank": [
    [
-    "10/24"
+    "11/34"
    ]
   ],
   "p1-pop_rank": [
@@ -1277,7 +1384,7 @@
   ],
   "p1-gdp_pc_ppp_rank": [
    [
-    "19/24"
+    "79/34"
    ]
   ],
   "p1-investors_title": [
@@ -1613,7 +1720,7 @@
   ],
   "p2-made_rec_paym_caption": [
    [
-    "Доля населения, исп. цифровые платежи, %, 15+, 2024 г."
+    "Доля населения 15+, получавшего цифровые платежи, 2024 г."
    ]
   ],
   "p2-made_rec_paym_source": [
@@ -1781,7 +1888,7 @@
   ],
   "p1-sov_r": [
    [
-    "BB"
+    "Ba1"
    ]
   ],
   "p1-sov_sour": [
@@ -1949,7 +2056,7 @@
      "color": "#AD1B66",
      "href": "https://www1.folha.uol.com.br/internacional/en/world/2018/08/1978443-russia-expands-gps-network-with-new-station-in-brazil.shtml"
     },
-    " в Бразилии крупнейший зарубежный узел с пятью работающими станциями."
+    " в Бразилии крупнейший зарубежный узел_x000B_с пятью работающими станциями."
    ]
   ],
   "p2-ru_projects": [
@@ -2031,7 +2138,7 @@
      "color": "#AD1B66",
      "href": "https://www1.folha.uol.com.br/internacional/en/world/2018/08/1978443-russia-expands-gps-network-with-new-station-in-brazil.shtml"
     },
-    " в Бразилии крупнейший зарубежный узел с пятью работающими станциями."
+    " в Бразилии крупнейший зарубежный узел_x000B_с пятью работающими станциями."
    ]
   ],
   "p1-inv_pr_list": [
@@ -2040,20 +2147,20 @@
      "t": "Бразильская CBMM ",
      "u": false,
      "color": "#000000",
-     "sz": 7.57
+     "sz": 6.74
     },
     {
      "t": "инвестирует",
      "u": true,
      "color": "#AD1B66",
      "href": "https://diariodocomercio.com.br/economia/cbmm-niobio-investimentos/",
-     "sz": 7.57
+     "sz": 6.74
     },
     {
      "t": " 2,24 млрд долл. США в новые производственные линии по выпуску оксидов ниобия, востребованных в аккумуляторных технологиях и инфраструктуре ИИ. Реализация инвестиционной программы рассчитана на 2026–2031 гг.",
      "u": false,
      "color": "#000000",
-     "sz": 7.57
+     "sz": 6.74
     }
    ],
    [
@@ -2061,20 +2168,20 @@
      "t": "Бразильская Vale ",
      "u": false,
      "color": "#000000",
-     "sz": 7.57
+     "sz": 6.74
     },
     {
      "t": "модернизирует",
      "u": true,
      "color": "#AD1B66",
      "href": "https://www.vale.com/espirito-santo",
-     "sz": 7.57
+     "sz": 6.74
     },
     {
      "t": " промышленный комплекс Tubarão за 2 млрд долл. США до 2030 г. Средства направят на обновление оборудования, производственных объектов и систем управления водными ресурсами. Проект направлен на повышение эффективности и экологической устойчивости комплекса.",
      "u": false,
      "color": "#000000",
-     "sz": 7.57
+     "sz": 6.74
     }
    ],
    [
@@ -2082,20 +2189,20 @@
      "t": "Китайская BYD ",
      "u": false,
      "color": "#000000",
-     "sz": 7.57
+     "sz": 6.74
     },
     {
      "t": "открыла",
      "u": true,
      "color": "#AD1B66",
      "href": "https://agenciagov.ebc.com.br/noticias/202510/lula-acompanha-inauguracao-de-complexo-da-byd-na-bahia-e-reforca-compromisso-com-a-reindustrializacao",
-     "sz": 7.57
+     "sz": 6.74
     },
     {
      "t": " завод электромобилей и гибридов. Инвестиции составили 947 млн долл. США. Это крупнейший за пределами Азии производственный комплекс BYD с начальной мощностью 150 тыс. автомобилей в год, с перспективой увеличения до 300 тыс.",
      "u": false,
      "color": "#000000",
-     "sz": 7.57
+     "sz": 6.74
     }
    ],
    [
@@ -2103,20 +2210,20 @@
      "t": "Toyota ",
      "u": false,
      "color": "#000000",
-     "sz": 7.57
+     "sz": 6.74
     },
     {
      "t": "вложит",
      "u": true,
      "color": "#AD1B66",
      "href": "https://agenciagov.ebc.com.br/noticias/202403/toyota-anuncia-maior-investimento-de-sua-historia-no-setor-automotivo-brasileiro-r-11-bilhoes-1",
-     "sz": 7.57
+     "sz": 6.74
     },
     {
      "t": " 861 млн долл. США в создание новой производственной площадки в рамках инвестиционной программы на 1,9 млрд до 2030 г. по развитию бренда в Бразилии. Проект предусматривает создание 2 тыс. рабочих мест.",
      "u": false,
      "color": "#000000",
-     "sz": 7.57
+     "sz": 6.74
     }
    ],
    [
@@ -2124,20 +2231,41 @@
      "t": "Petrobras ",
      "u": false,
      "color": "#000000",
-     "sz": 7.57
+     "sz": 6.74
     },
     {
      "t": "расширяет",
      "u": true,
      "color": "#AD1B66",
      "href": "https://agenciagov.ebc.com.br/noticias/202605/lula-participa-do-anuncio-de-investimento-de-r-37-bilhoes-da-petrobras-em-sao-paulo-ate-2030",
-     "sz": 7.57
+     "sz": 6.74
     },
     {
      "t": " крупнейший НПЗ страны Replan за 1 млрд долл. США. Перерабатывающая мощность НПЗ Replan увеличится с 434 тыс. до 459 тыс. барр./сутки.",
      "u": false,
      "color": "#000000",
-     "sz": 7.57
+     "sz": 6.74
+    }
+   ],
+   [
+    {
+     "t": "Всемирный банк и Caixa Econômica Federal ",
+     "u": false,
+     "color": "#000000",
+     "sz": 6.74
+    },
+    {
+     "t": "запустили",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://www.worldbank.org/pt/news/press-release/2025/12/22/world-bank-and-caixa-support-brazils-transition-to-electric-buses",
+     "sz": 6.74
+    },
+    {
+     "t": " первую фазу программы стоимостью 500 млн долл. США для перехода бразильских городов с дизельных автобусов на электрические. Финансирование предусматривает закупку 540 электробусов, создание зарядной инфраструктуры и модернизацию автобусных депо и электросетей.",
+     "u": false,
+     "color": "#000000",
+     "sz": 6.74
     }
    ]
   ],
@@ -2893,7 +3021,7 @@
   ],
   "p2-edu_explanation": [
    [
-    "Валовой охват учитывает учащихся всех возрастов и может превышать 100%. Источник: ЮНЕСКО."
+    "Валовой охват учитывает учащихся всех возрастов и может превышать 100%."
    ]
   ],
   "p1-news_internal_1": [
@@ -3089,6 +3217,16 @@
   "p1-TextBox 3588": [
    [
     "2024 г."
+   ]
+  ],
+  "p1-res_comment": [
+   [
+    "0"
+   ]
+  ],
+  "p1-res_star": [
+   [
+    "*"
    ]
   ]
  },
@@ -3515,142 +3653,6 @@
    "valueUnit": "млн долл. США",
    "sourceUnit": "million-usd"
   },
-  "p1-fishing_catch_chart": {
-   "kind": "bar",
-   "barDir": "bar",
-   "grouping": "clustered",
-   "categories": [
-    "Прочие",
-    "Тунцы и пеламиды",
-    "Сомы",
-    "Горбыли",
-    "Другие рыбы",
-    "Сельди, сардины и анчоусы"
-   ],
-   "series": [
-    {
-     "name": "Вылов",
-     "values": [
-      220.3024190000003,
-      51.705837,
-      85.50163,
-      87.33536,
-      104.02518999999998,
-      115.61345
-     ],
-     "format": "0",
-     "labels": {
-      "points": {
-       "0": {
-        "numFmt": "0"
-       },
-       "1": {
-        "numFmt": "0"
-       },
-       "2": {
-        "numFmt": "0"
-       },
-       "3": {
-        "numFmt": "0"
-       },
-       "4": {
-        "numFmt": "0"
-       },
-       "5": {
-        "numFmt": "0"
-       }
-      }
-     }
-    }
-   ],
-   "valMin": 0,
-   "valMax": 300,
-   "valUnit": 100,
-   "valAuto": true,
-   "labelNumFmt": "0",
-   "valNumFmt": "0",
-   "sourceUnit": "tonnes",
-   "valueScale": 0.001,
-   "valueUnit": "тыс. тонн",
-   "sourceYear": null,
-   "sourceIndices": [
-    6,
-    5,
-    4,
-    3,
-    2,
-    1
-   ],
-   "nativeTitle": "Вылов, тыс. тонн"
-  },
-  "p1-fishing_processed_chart": {
-   "kind": "bar",
-   "barDir": "bar",
-   "grouping": "clustered",
-   "categories": [
-    "Прочие",
-    "Рыба сушеная",
-    "Полосатый тунец готовый/консерв.",
-    "Рыбная мука",
-    "Рыбное филе замороженное",
-    "Рыба замороженная"
-   ],
-   "series": [
-    {
-     "name": "Переработанная продукция",
-     "values": [
-      67.31827500000006,
-      19.563,
-      23.339,
-      38.58,
-      39.766,
-      121.5124
-     ],
-     "format": "0",
-     "labels": {
-      "points": {
-       "0": {
-        "numFmt": "0"
-       },
-       "1": {
-        "numFmt": "0"
-       },
-       "2": {
-        "numFmt": "0"
-       },
-       "3": {
-        "numFmt": "0"
-       },
-       "4": {
-        "numFmt": "0"
-       },
-       "5": {
-        "numFmt": "0"
-       }
-      }
-     }
-    }
-   ],
-   "valMin": 0,
-   "valMax": 150,
-   "valUnit": 50,
-   "valAuto": true,
-   "labelNumFmt": "0",
-   "valNumFmt": "0",
-   "sourceUnit": "tonnes",
-   "valueScale": 0.001,
-   "valueUnit": "тыс. тонн",
-   "sourceYear": null,
-   "sourceIndices": [
-    6,
-    5,
-    4,
-    3,
-    2,
-    1
-   ],
-   "nativeTitle": "Переработанная продукция, тыс. тонн"
-  },
   "p1-ethnic_groups_chart": {
    "categories": [
     "Смешанное происхождение",
@@ -3706,6 +3708,41 @@
      ],
      "value": 0.205,
      "color": "#4190CB"
+    },
+    {
+     "path": [
+      "Добыча"
+     ],
+     "value": 0.0,
+     "color": "#112C3F"
+    },
+    {
+     "path": [
+      "Обрабатывающая промышленность"
+     ],
+     "value": 0.0,
+     "color": "#4190CB"
+    },
+    {
+     "path": [
+      "Электроэнергетика, газо- и водоснабжение"
+     ],
+     "value": 0.0,
+     "color": "#26587E"
+    },
+    {
+     "path": [
+      "Строительство"
+     ],
+     "value": 0.0,
+     "color": "#326F9F"
+    },
+    {
+     "path": [
+      "Налоги на продукты за вычетом субсидий"
+     ],
+     "value": 0.0,
+     "color": "#A6B9C6"
     },
     {
      "path": [
@@ -3767,7 +3804,8 @@
    "empty": false,
    "econSharePrecision": 1,
    "totalShare": 86.39999999999999,
-   "partial": true
+   "partial": true,
+   "coveragePrecision": 1
   },
   "p1-generation_chart": {
    "categories": [
@@ -3863,8 +3901,8 @@
     {
      "name": "Доступ к питьевой воде",
      "values": [
-      0.6753578987119008,
-      0.9145292314646265,
+      0.675357898711901,
+      0.914529231464627,
       0.999999987323028
      ],
      "format": "0%",
@@ -3886,8 +3924,8 @@
    "regionalBenchmarkCategoryIndex": 0,
    "regionalBenchmarkScope": "sub-saharan-africa",
    "sourceValuesPercent": [
-    67.53578987119008,
-    91.45292314646265,
+    67.5357898711901,
+    91.4529231464627,
     99.9999987323028
    ],
    "sourceUnit": "percent-population",
@@ -4487,7 +4525,6 @@
   },
   "p1-top_com_chart": {
    "categories": [
-    "Полевой шпат",
     "Фосфатное сырье",
     "Золото",
     "Гипс и ангидрит",
@@ -4512,7 +4549,6 @@
     {
      "name": "Share in %",
      "values": [
-      0.02127616322770458,
       0.02296739106664374,
       0.02470174633856688,
       0.026291537359514637,
@@ -4523,7 +4559,7 @@
       0.03822708957536936,
       0.043160650857099185,
       0.056139228130055285,
-      0.05871531666926599,
+      0.07,
       0.05892793360836838,
       0.07692282053386795,
       0.08740367778540056,
@@ -4542,7 +4578,6 @@
    "valUnit": 0.5,
    "labelNumFmt": "0%",
    "sourceIndices": [
-    20,
     19,
     18,
     17,
@@ -4566,6 +4601,142 @@
    "valAuto": true,
    "rankScope": "world",
    "nativeTitle": "Доля мировой добычи, %, 2024 г."
+  },
+  "p1-fishing_catch_chart": {
+   "kind": "bar",
+   "barDir": "bar",
+   "grouping": "clustered",
+   "categories": [
+    "Прочие",
+    "Тунцы и пеламиды",
+    "Сомы",
+    "Горбыли",
+    "Другие рыбы",
+    "Сельди, сардины и анчоусы"
+   ],
+   "series": [
+    {
+     "name": "Вылов",
+     "values": [
+      220.30241900000004,
+      51.705837,
+      85.50163,
+      87.33536,
+      104.02519000000001,
+      115.61345
+     ],
+     "format": "0",
+     "labels": {
+      "points": {
+       "0": {
+        "numFmt": "0"
+       },
+       "1": {
+        "numFmt": "0"
+       },
+       "2": {
+        "numFmt": "0"
+       },
+       "3": {
+        "numFmt": "0"
+       },
+       "4": {
+        "numFmt": "0"
+       },
+       "5": {
+        "numFmt": "0"
+       }
+      }
+     }
+    }
+   ],
+   "valMin": 0,
+   "valMax": 300,
+   "valUnit": 100,
+   "valAuto": true,
+   "labelNumFmt": "0",
+   "valNumFmt": "0",
+   "sourceUnit": "tonnes",
+   "valueScale": 0.001,
+   "valueUnit": "тыс. тонн",
+   "sourceYear": null,
+   "sourceIndices": [
+    6,
+    5,
+    4,
+    3,
+    2,
+    1
+   ],
+   "nativeTitle": "Вылов, тыс. тонн"
+  },
+  "p1-fishing_processed_chart": {
+   "kind": "bar",
+   "barDir": "bar",
+   "grouping": "clustered",
+   "categories": [
+    "Прочие",
+    "Рыба сушеная",
+    "Полосатый тунец готовый/консерв.",
+    "Рыбная мука",
+    "Рыбное филе замороженное",
+    "Рыба замороженная"
+   ],
+   "series": [
+    {
+     "name": "Переработанная продукция",
+     "values": [
+      67.318275,
+      19.563,
+      23.339,
+      38.58,
+      39.766,
+      121.5124
+     ],
+     "format": "0",
+     "labels": {
+      "points": {
+       "0": {
+        "numFmt": "0"
+       },
+       "1": {
+        "numFmt": "0"
+       },
+       "2": {
+        "numFmt": "0"
+       },
+       "3": {
+        "numFmt": "0"
+       },
+       "4": {
+        "numFmt": "0"
+       },
+       "5": {
+        "numFmt": "0"
+       }
+      }
+     }
+    }
+   ],
+   "valMin": 0,
+   "valMax": 150,
+   "valUnit": 50,
+   "valAuto": true,
+   "labelNumFmt": "0",
+   "valNumFmt": "0",
+   "sourceUnit": "tonnes",
+   "valueScale": 0.001,
+   "valueUnit": "тыс. тонн",
+   "sourceYear": null,
+   "sourceIndices": [
+    6,
+    5,
+    4,
+    3,
+    2,
+    1
+   ],
+   "nativeTitle": "Переработанная продукция, тыс. тонн"
   }
  },
  "images": {},

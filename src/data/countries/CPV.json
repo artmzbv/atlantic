@@ -1,1022 +1,437 @@
 {
- "_comment": "Контент страны — только отличия от макета листа. Ключ: id объекта в src/data/sheet/layout.json.",
  "code": "CPV",
  "name": "Кабо-Верде",
+ "data": {
+  "№": 89,
+  "name_IMF": "Cabo Verde",
+  "name_WB": "Cabo Verde",
+  "name_UN": "Cabo Verde",
+  "name_ru": "Кабо-Верде",
+  "gdp_n": 3.0566304353246254,
+  "gdp_n_year": "2025",
+  "gdp_n_rank": 159,
+  "gdp_ppp": 6.415078425425617,
+  "gdp_ppp_rank": 162,
+  "gdp_pc_ppp": 12165.298933535645,
+  "gdp_pc_ppp_rank": 118,
+  "pop": 0.527326,
+  "sur": 4.03,
+  "res": 8.688275730966161,
+  "res_year": "2025",
+  "res_comment": 0,
+  "tr_b": -11.376334943920376,
+  "tr_b_year": "2025",
+  "gdp_2021_imf_world": 6.7,
+  "gdp_2022_imf_world": 3.8,
+  "gdp_2023_imf_world": 3.3,
+  "gdp_2024_imf_world": 3.5,
+  "gdp_2025_imf_world": 3.5,
+  "gdp_2026_imf_world": 3.1,
+  "gdp_2027_imf_world": 3.4,
+  "gdp_2028_imf_world": 3.3,
+  "gdp_2029_imf_world": 3.2,
+  "gdp_2030_imf_world": 3.1,
+  "gdp_2031_imf_world": 3.1,
+  "gdp_2021_imf": 7,
+  "gdp_2022": 15.8,
+  "gdp_2023_imf": 4.8,
+  "gdp_2024_imf": 7,
+  "gdp_2025_imf": 6.3,
+  "gdp_2026_imf": 5,
+  "gdp_2027_imf": 5,
+  "gdp_2028_imf": 5.1,
+  "gdp_2029_imf": 5.1,
+  "gdp_2030_imf": 5.1,
+  "gdp_2031_imf": 5.1,
+  "CAGR": 8.112057456104305,
+  "CAGR_w": 4.1522265850150175,
+  "rev": 28.263978499077,
+  "rev_av": 24.89085921991,
+  "rev_$_bln": 0.8639253690363959,
+  "exp": 27.200860477365,
+  "exp_av": 27.3005060416518,
+  "def": 1.0631180217117,
+  "def_av": -2.4096468217418403,
+  "debt": 115.4,
+  "debt_av": 137.95999999999998,
+  "debt_$_bln": 3.527351522364618,
+  "gdp_str": 107,
+  "Сельское, лесное и рыбное хозяйство": 5,
+  "Промышленность": 7,
+  "Добыча": 0,
+  "Обрабатывающая промышленность": 5,
+  "Электроэнергетика, газо- и водоснабжение": 2,
+  "Строительство": 4,
+  "Налоги на продукты за вычетом субсидий": 16,
+  "Сфера услуг": 68,
+  "name_service_1": "Транспорт и хранение",
+  "name_service_2": "Торговля и ремонт автотранспорта",
+  "name_service_3": "Госуправление, оборона и обязательное соцобеспечение",
+  "name_service_4": "Гостиницы и общепит",
+  "name_service_5": "Операции с недвижимостью",
+  "name_service_6": "Финансы и страхование",
+  "name_service_7": "Прочие услуги",
+  "value_service_1": 10,
+  "value_service_2": 10,
+  "value_service_3": 10,
+  "value_service_4": 9,
+  "value_service_5": 8,
+  "value_service_6": 6,
+  "value_service_7": 15,
+  "econ_str_source": "Статотдел ООН, National Accounts Official Country Data, табл. 2.4 (ISIC Rev.4), серия 1000 · 2025",
+  "title": "ТУРИСТИЧЕСКАЯ ЭКОНОМИКА АРХИПЕЛАГА С ВАЛЮТНОЙ ПРИВЯЗКОЙ К ЕВРО",
+  "description": "Гостиницы, транспорт и другие услуги для иностранных посетителей служат основой экономики Кабо-Верде. Привязка валюты к евро упрощает расчёты с европейскими партнёрами, но спад спроса на поездки быстро затрагивает доходы островов. Высокий государственный долг и обязательства государственных предприятий уменьшают бюджетные возможности. Для жителей отдельных островов рост туристических доходов сочетается с проблемами доступа к воде и устойчивой занятости. Всемирный банк, Macro Poverty Outlook, октябрь 2026.",
+  "Газ": 0,
+  "Уголь": 0,
+  "Нефтепродукты и прочее ископаемое топливо": 0.7422680412371134,
+  "Ветроэнергетика": 0.16494845360824742,
+  "Биоэнергетика": 0,
+  "Солнечная энергетика": 0.09278350515463918,
+  "Гидроэнергетика": 0,
+  "Атомная энергетика": 0,
+  "Прочие возобновляемые источники": 0,
+  "el_access": 98.4,
+  "el_firms": 39.56323624,
+  "el_firms_year": "2024",
+  "el_losses": 23,
+  "el_losses_year": 2024,
+  "pop_0-15_2000": 189.405,
+  "pop_15-59_2000": 233.44850000000002,
+  "pop_60+_2000": 30.463999999999995,
+  "pop_0-15_2025": 130.224,
+  "pop_15-59_2025": 339.30799999999994,
+  "pop_60+_2025": 57.794,
+  "pop_0-15_2050": 88.469,
+  "pop_15-59_2050": 343.788,
+  "pop_60+_2050": 133.877,
+  "median_2000": 17.446,
+  "median_2025": 28.969,
+  "median_2050": 40.796,
+  "pop_2050": 0.566134,
+  "tfr_2050": 1.498,
+  "urb_2025": 77.6300668010068,
+  "ind_internet": 74.73519897,
+  "ind_internet_year": "2024",
+  "datacenters": 1,
+  "datacenters_rank": 167,
+  "datacenters_year": 2026,
+  "fixed_speed_median_ookla": 48.97,
+  "fixed_speed_median_ookla_year": 2026,
+  "fixed_speed_average_ispreview": 11.44,
+  "fixed_speed_average_ispreview_year": 2024,
+  "price": 3.24,
+  "price_year": 2023,
+  "made_rec_paym": 0,
+  "benchmark_made_rec_paym_name": "Страны с доходом\nвыше среднего",
+  "benchmark_made_rec_paym_value": 0.47,
+  "benchmark_made_rec_paym_year": 2021,
+  "school_enrollment_primary": 102.973013922324,
+  "school_enrollment_primary_year": "2022",
+  "primary_sub_saharan_africa": 102.159400939941,
+  "school_enrollment_secondary": 96.4315940376876,
+  "school_enrollment_secondary_year": "2022",
+  "secondary_sub_saharan_africa": 77.2785720825195,
+  "school_enrollment_tertiary": 24.2905954414767,
+  "school_enrollment_tertiary_year": "2018",
+  "tertiary_sub_saharan_africa": 43.6151390075684,
+  "gov_exp_on_edu_%_gdp": 4.3482854136693,
+  "gov_exp_on_edu_%_gdp_year": "2023",
+  "gov_sub_saharan_africa": 3.569274751380525,
+  "edu_source": 0,
+  "h_spend_sh_gdp": 5.84791613,
+  "h_spend_year": 2023,
+  "h_spend_sh_gdp_world": 10.060446599469854,
+  "fert_rate": 1.511,
+  "fert_rate_year": "2024",
+  "inf_mort": 10.6,
+  "inf_mort_year": "2024",
+  "inf_mort_world": 27.7,
+  "inf_mort_world_year": 2024,
+  "basic_sanit": 83.13,
+  "basic_sanit_year": "2024",
+  "basic_sanit_world": 82,
+  "basic_sanit_world_year": 2024,
+  "out_pocket_exp": 25.7398763,
+  "out_pocket_exp_year": "2023",
+  "out_pocket_exp_world": 30.26,
+  "out_pocket_exp_world_year": 2023,
+  "beds_per_10000": 22.13,
+  "beds_per_10000_year": "2022",
+  "h_life_exp_value": 65.9,
+  "h_life_exp_year": 2023,
+  "inf_mort_5_value": 11.1,
+  "inf_mort_5_year": 2024,
+  "value_1_catch": 3.505433,
+  "value_2_catch": 1.723881,
+  "value_3_catch": 0.173249,
+  "value_4_catch": 0.080402,
+  "value_5_catch": 0.036312,
+  "value_others": 0.027656,
+  "name_1_catch": "Тунцы и пеламиды",
+  "name_2_catch": "Рыбы без уточнения вида",
+  "name_3_catch": "Скумбрии и макрели",
+  "name_4_catch": "Другие рыбы",
+  "name_5_catch": "Моллюски без уточнения группы",
+  "name_others": "Прочие",
+  "value_1_processed": 5.415,
+  "value_2_processed": 2.293,
+  "value_3_processed": 1.099,
+  "value_4_others": 0.975,
+  "name_1_processed": "Тунцы замороженные",
+  "name_2_processed": "Тунцы и пеламиды готовые/консерв.",
+  "name_3_processed": "Мука из тунца",
+  "name_others_processed": "Прочие",
+  "Международние": "|",
+  "fdi_stock": 97.69,
+  "exp_$_mln": 0.8314297800213258,
+  "def_$_mln": 0.03249558901506088,
+  "gdp_2022_imf": 15.8,
+  "population_fert_rate": 1.511,
+  "population_fert_rate_year": 2024,
+  "gdp_n_world_rank": 159,
+  "gdp_ppp_world_rank": 162,
+  "gdp_pc_ppp_world_rank": 118,
+  "investors_source": "МВФ",
+  "investors_russia_note": "(по российской юрисдикции, не учитываются вложения через др. страны)",
+  "tourism_source_urls": [],
+  "sourceProfile": "selected-countries",
+  "sourceSheet": "Sheet1",
+  "rankTotal": 34,
+  "rankScope": "selected-countries",
+  "gdp_forecast_provider": "world-bank",
+  "gdp_forecast_edition": "2026-06",
+  "top_1_production_name": "Sugar cane",
+  "top_2_production_name": "Tomatoes",
+  "top_3_production_name": "Coconuts, in shell",
+  "top_4_production_name": "Other pulses n.e.c.",
+  "top_1_production_value": 0.02294,
+  "top_1_export_value": 0,
+  "top_1_processed_value": 0.00418413,
+  "top_1_import_value": 9e-08,
+  "top_1_stock_value": 0,
+  "top_2_production_value": 0.00998737,
+  "top_2_export_value": 1e-08,
+  "top_2_processed_value": 0,
+  "top_2_import_value": 0.00041334,
+  "top_2_stock_value": 0,
+  "top_3_production_value": 0.00649997,
+  "top_3_export_value": 7e-07,
+  "top_3_processed_value": 0,
+  "top_3_import_value": 2.6739999999999998e-05,
+  "top_3_stock_value": 0,
+  "top_4_production_value": 0.00605361,
+  "top_4_export_value": 4.33e-06,
+  "top_4_processed_value": 0,
+  "top_4_import_value": 2.1e-07,
+  "top_4_stock_value": -0.00023125999999999998,
+  "others_production_value": 0.03011457,
+  "others_export_value": 1.396e-05,
+  "others_processed_value": 0.04641233,
+  "others_import_value": 0.08890799,
+  "others_stock_value": 0.01392708,
+  "agro_year": 2023,
+  "agro_source_unit": "million-tonnes",
+  "agro_value_scale": 1,
+  "agro_display_unit": "million-tonnes",
+  "agro_source": "FAOSTAT SCL",
+  "agro_data_available": true,
+  "agro_source_sheet": "Sheet1",
+  "agro_source_book": "data.xlsx",
+  "fdi_stock_year": 2025,
+  "fdi_stock_unit": "percent-gdp",
+  "fdi_stock_source": null,
+  "fdi_stock_source_url": null,
+  "fdi_stock_source_sheet": "fdi_s",
+  "fdi_stock_source_book": "data.xlsx",
+  "fdi_stock_source_cell": "fdi_s!C31",
+  "fdi_stock_year_header": "inward_FDI_stock_GDP_%_2025",
+  "fdi_stock_number_format": "0",
+  "fishing_catch_items": [
+   {
+    "sourceIndex": 1,
+    "name": "Тунцы и пеламиды",
+    "tonnes": 3505.433,
+    "cells": {
+     "name": "fish!H40",
+     "value": "fish!B40"
+    }
+   },
+   {
+    "sourceIndex": 2,
+    "name": "Рыбы без уточнения вида",
+    "tonnes": 1723.881,
+    "cells": {
+     "name": "fish!I40",
+     "value": "fish!C40"
+    }
+   },
+   {
+    "sourceIndex": 3,
+    "name": "Скумбрии и макрели",
+    "tonnes": 173.249,
+    "cells": {
+     "name": "fish!J40",
+     "value": "fish!D40"
+    }
+   },
+   {
+    "sourceIndex": 4,
+    "name": "Другие рыбы",
+    "tonnes": 80.402,
+    "cells": {
+     "name": "fish!K40",
+     "value": "fish!E40"
+    }
+   },
+   {
+    "sourceIndex": 5,
+    "name": "Моллюски без уточнения группы",
+    "tonnes": 36.312,
+    "cells": {
+     "name": "fish!L40",
+     "value": "fish!F40"
+    }
+   },
+   {
+    "sourceIndex": 6,
+    "name": "Прочие",
+    "tonnes": 27.656,
+    "cells": {
+     "name": "fish!M40",
+     "value": "fish!G40"
+    }
+   }
+  ],
+  "fishing_processed_items": [
+   {
+    "sourceIndex": 1,
+    "name": "Тунцы замороженные",
+    "tonnes": 5415,
+    "cells": {
+     "name": "fish!V40",
+     "value": "fish!P40"
+    }
+   },
+   {
+    "sourceIndex": 2,
+    "name": "Тунцы и пеламиды готовые/консерв.",
+    "tonnes": 2293,
+    "cells": {
+     "name": "fish!W40",
+     "value": "fish!Q40"
+    }
+   },
+   {
+    "sourceIndex": 3,
+    "name": "Мука из тунца",
+    "tonnes": 1099,
+    "cells": {
+     "name": "fish!X40",
+     "value": "fish!R40"
+    }
+   },
+   {
+    "sourceIndex": 4,
+    "name": "Рыбий жир",
+    "tonnes": 600,
+    "cells": {
+     "name": "fish!Y40",
+     "value": "fish!S40"
+    }
+   },
+   {
+    "sourceIndex": 5,
+    "name": "Скумбрия замороженная",
+    "tonnes": 375,
+    "cells": {
+     "name": "fish!Z40",
+     "value": "fish!T40"
+    }
+   },
+   {
+    "sourceIndex": 6,
+    "name": "Прочие",
+    "tonnes": 0,
+    "cells": {
+     "name": "fish!AA40",
+     "value": "fish!U40"
+    }
+   }
+  ],
+  "fishing_source_sheet": "fish",
+  "fishing_source_book": "data.xlsx",
+  "fishing_source_unit": "tonnes",
+  "fishing_display_unit": "тыс. тонн",
+  "fishing_value_scale": 0.001,
+  "fishing_year": null,
+  "fishing_source": "FAO FishStat",
+  "fishing_source_authority": "authored user template",
+  "fishing_source_urls": [],
+  "fishing_catch_available": true,
+  "fishing_processed_available": true,
+  "data_centers": 1.0,
+  "median_speed_fixed_internet_ookla": 48.97,
+  "price_mob_internet": 3.24,
+  "ind_internet_rank": null,
+  "ind_internet_rank_scope": null,
+  "made_rec_paym_year": null,
+  "price_mob_internet_rank": null,
+  "price_mob_internet_rank_scope": null,
+  "price_mob_internet_year": 2023,
+  "ind_internet_source": null,
+  "ind_internet_source_url": "https://data.worldbank.org/indicator/IT.NET.USER.ZS",
+  "ind_internet_source_sheet": "Sheet1",
+  "ind_internet_unit": null,
+  "data_centers_year": 2026,
+  "data_centers_source_sheet": "Sheet1",
+  "data_centers_source": "Data Center Map",
+  "data_centers_unit": "count",
+  "median_speed_fixed_internet_ookla_year": 2026,
+  "median_speed_fixed_internet_ookla_source_sheet": "Sheet1",
+  "median_speed_fixed_internet_ookla_source": "Ookla",
+  "median_speed_fixed_internet_ookla_unit": "Mbps",
+  "fixed_speed_average_ispreview_source_sheet": "Sheet1",
+  "fixed_speed_average_ispreview_source": null,
+  "fixed_speed_average_ispreview_unit": null,
+  "price_mob_internet_source_sheet": "Sheet1",
+  "price_mob_internet_source": "Bestbroadbanddeals",
+  "price_mob_internet_unit": "USD-per-GB",
+  "benchmark_made_rec_paym_source_sheet": "Sheet1",
+  "benchmark_made_rec_paym_source": "Global Findex",
+  "benchmark_made_rec_paym_unit": "fraction-population-15plus",
+  "top_1_food_name_ru": "Рис",
+  "top_2_food_name_ru": "Кукуруза",
+  "top_3_food_name_ru": "Пшеница",
+  "top_4_food_name_ru": "Молоко и молочные продукты",
+  "top_5_food_name_ru": "Сахар",
+  "top_6_food_name_ru": "Прочее",
+  "top_1_food_value": 558.18,
+  "top_2_food_value": 401.28,
+  "top_3_food_Value": 315.64,
+  "top_4_food_value": 179.76,
+  "top_5_food_value": 175.83,
+  "top_6_food_value": 1162.92,
+  "food_country_total": 2793.61,
+  "food_world_total": 3016,
+  "food_year": 2023,
+  "food_comment": null,
+  "food_comment_brief": null,
+  "food_benchmark_scope": "world",
+  "food_source_unit": "kcal/capita/day",
+  "food_source": "FAOSTAT",
+  "food_data_available": true,
+  "food_source_sheet": "Sheet1",
+  "food_source_book": "data.xlsx"
+ },
  "text": {
-  "p1-TextBox 3588": [
+  "p1-investors_source": [
    [
-    "2024 г."
+    "Источник: МВФ (IMF DIP), 2024 г."
    ]
   ],
-  "p1-TextBox 3671": [
+  "p1-investors_russia_note": [
    [
-    "* Минпродукты - без топливно-энергетических товаров"
-   ]
-  ],
-  "p2-water_comment": [
-   [
-    {
-     "t": "Около 38% произведенной воды теряется до оплаты; для страны, зависящей от дорогого опреснения, это особенно критично.",
-     "sz": 12.0
-    }
-   ]
-  ],
-  "p2-food_comment": [
-   [
-    {
-     "t": "Урожай кукурузы в 2025 г. оценен всего в 1,1 тыс. т, почти на 40% ниже среднего. Острую нехватку продовольствия испытывали около 37,8 тыс. человек.",
-     "sz": 12.0
-    }
-   ]
-  ],
-  "p1-el_losses": [
-   [
-    "23%"
-   ]
-  ],
-  "p1-el_rank": [
-   [
-    "7/54"
-   ]
-  ],
-  "p1-el_firms_rank": [
-   [
-    "8",
-    "/54"
-   ]
-  ],
-  "p1-el_losses_rank": [
-   [
-    "45/54"
-   ]
-  ],
-  "p1-el_losses_year": [
-   [
-    "2024 ",
-    "г."
-   ]
-  ],
-  "p2-ind_internet": [
-   [
-    "75%"
-   ]
-  ],
-  "p2-ind_mob": [
-   [
-    "114%"
-   ]
-  ],
-  "p2-broad_mob_conn": [
-   [
-    "94%"
-   ]
-  ],
-  "p2-social_users": [
-   [
-    "50%"
-   ]
-  ],
-  "p2-ind_internet_rank": [
-   [
-    "7/54"
-   ]
-  ],
-  "p2-ind_mob_rank": [
-   [
-    "19/54"
-   ]
-  ],
-  "p2-broad_mob_conn_rank": [
-   [
-    "13/54"
-   ]
-  ],
-  "p2-social_users_rank": [
-   [
-    "8",
-    "/54"
-   ]
-  ],
-  "p2-ind_internet_year": [
-   [
-    "202",
-    "4",
-    " ",
-    "г."
-   ]
-  ],
-  "p2-ind_mob_year": [
-   [
-    "2025 ",
-    "г."
-   ]
-  ],
-  "p2-broad_mob_conn_year": [
-   [
-    "2025 ",
-    "г."
-   ]
-  ],
-  "p2-social_users_year": [
-   [
-    "2025 ",
-    "г."
-   ]
-  ],
-  "p2-price_mob_internet_rank": [
-   [
-    "43",
-    "/54"
-   ]
-  ],
-  "p2-price_mob_internet": [
-   [
-    "3,2"
-   ]
-  ],
-  "p2-price_mob_internet_year": [
-   [
-    "2025 г."
-   ]
-  ],
-  "p2-made_rec_paym": [
-   [
-    "—"
-   ]
-  ],
-  "p2-made_rec_paym_year": [
-   [
-    ""
-   ]
-  ],
-  "p2-benchmark_made_rec_paym_value": [
-   [
-    "36%"
-   ]
-  ],
-  "p1-top_1_production_name": [
-   [
-    "Сахарный тростник"
-   ]
-  ],
-  "p1-top_2_production_name": [
-   [
-    "Томаты"
-   ]
-  ],
-  "p1-top_3_production_name": [
-   [
-    "Кокосы"
-   ]
-  ],
-  "p1-top_4_production_name": [
-   [
-    "Прочие бобовые"
-   ]
-  ],
-  "p1-agro_others": [
-   [
-    "Остальные"
-   ]
-  ],
-  "p2-airports_title": [
-   [
-    "В стране действует ",
-    "4 ",
-    "крупных коммерческих аэропорта, среди которых 4 международных: "
-   ]
-  ],
-  "p2-airports_caption": [
-   [
-    "Топ-3 аэропорта"
-   ]
-  ],
-  "p2-airport_1_card": [
-   [
-    "г. Эшпаргуш, о. Сал"
-   ],
-   [
-    "Статус: международный*"
-   ],
-   [
-    "Провозная емкость** ",
-    "- 657 ",
-    "тыс. чел."
-   ],
-   [
-    ""
-   ]
-  ],
-  "p2-airport_2_card": [
-   [
-    "г. Прая, о. Сантьягу"
-   ],
-   [
-    "Статус: международный"
-   ],
-   [
-    "Провозная емкость ",
-    "- 252 ",
-    "тыс. чел."
-   ],
-   [
-    ""
-   ]
-  ],
-  "p2-airport_3_card": [
-   [
-    "г. Сал-Рей, о. Боа-Вишта"
-   ],
-   [
-    "Статус: международный"
-   ],
-   [
-    "Провозная емкость ",
-    "- 216 ",
-    "тыс. чел."
-   ],
-   [
-    ""
-   ]
-  ],
-  "p2-ports_title": [
-   [
-    "В стране действует ",
-    "5 ",
-    "портов"
-   ]
-  ],
-  "p2-ports_caption": [
-   [
-    "Топ-3 порта"
-   ]
-  ],
-  "p2-port_1_card": [
-   [
-    "Порту-Гранде, о. Сан-Висенти",
-    " (588 судов в год)"
-   ],
-   [
-    "Доля морского импорта – ",
-    "56%",
-    ", экспорта – ",
-    "93%"
-   ],
-   [
-    "Основные проходящие отраслевые группы торговли",
-    ":"
-   ],
-   [
-    {
-     "t": "● ",
-     "sz": 10.67
-    },
-    {
-     "t": "Минпродукты ",
-     "sz": 9.33
-    },
-    {
-     "t": "● ",
-     "sz": 10.67
-    },
-    {
-     "t": "Раст. продукты ",
-     "sz": 9.33
-    },
-    {
-     "t": "● ",
-     "sz": 10.67
-    },
-    {
-     "t": "Продукты и напитки ",
-     "sz": 9.33
-    }
-   ]
-  ],
-  "p2-port_2_card": [
-   [
-    "Порту-да-Прая, о. Сантьягу",
-    " (409 судов в год)"
-   ],
-   [
-    "Доля морского импорта – ",
-    "27%",
-    ", экспорта – ",
-    "5%"
-   ],
-   [
-    "Основные проходящие отраслевые группы торговли",
-    ":"
-   ],
-   [
-    {
-     "t": "● ",
-     "sz": 10.67
-    },
-    {
-     "t": "Минпродукты ",
-     "sz": 9.33
-    },
-    {
-     "t": "● ",
-     "sz": 10.67
-    },
-    {
-     "t": "Раст. продукты ",
-     "sz": 9.33
-    },
-    {
-     "t": "● ",
-     "sz": 10.67
-    },
-    {
-     "t": "Продукты и напитки ",
-     "sz": 9.33
-    }
-   ]
-  ],
-  "p2-port_3_card": [
-   [
-    "Палмейра, о. Сал",
-    " (227 судов в год)"
-   ],
-   [
-    "Доля морского импорта – ",
-    "11%",
-    ", экспорта – ",
-    "1%"
-   ],
-   [
-    "Основные проходящие отраслевые группы торговли",
-    ":"
-   ],
-   [
-    {
-     "t": "● ",
-     "sz": 10.67
-    },
-    {
-     "t": "Минпродукты ",
-     "sz": 9.33
-    },
-    {
-     "t": "● ",
-     "sz": 10.67
-    },
-    {
-     "t": "Раст. продукты ",
-     "sz": 9.33
-    },
-    {
-     "t": "● ",
-     "sz": 10.67
-    },
-    {
-     "t": "Продукты и напитки ",
-     "sz": 9.33
-    }
-   ]
-  ],
-  "p2-school_enrollment_primary": [
-   [
-    "103%"
-   ]
-  ],
-  "p2-primary_sub_saharan_africa": [
-   [
-    "96%"
-   ]
-  ],
-  "p2-school_enrollment_primary_year": [
-   [
-    "2022 г."
-   ]
-  ],
-  "p2-school_enrollment_secondary": [
-   [
-    "96%"
-   ]
-  ],
-  "p2-secondary_sub_saharan_africa": [
-   [
-    "45%"
-   ]
-  ],
-  "p2-school_enrollment_secondary_year": [
-   [
-    "2022 г."
-   ]
-  ],
-  "p2-school_enrollment_tertiary": [
-   [
-    "24%"
-   ]
-  ],
-  "p2-tertiary_sub_saharan_africa": [
-   [
-    "9,1%"
-   ]
-  ],
-  "p2-school_enrollment_tertiary_year": [
-   [
-    "2018 г."
-   ]
-  ],
-  "p2-tertiary_sub_saharan_africa_caption": [
-   [
-    "среднее по Африке ниже Сахары в 2018 г."
-   ]
-  ],
-  "p2-gov_exp_on_edu_%_gdp": [
-   [
-    "4% ВВП"
-   ]
-  ],
-  "p2-gov_sub_saharan_africa": [
-   [
-    "3,3%"
-   ]
-  ],
-  "p2-gov_exp_on_edu_%_gdp_year": [
-   [
-    "2023 г."
-   ]
-  ],
-  "p2-gov_sub_saharan_africa_caption": [
-   [
-    "среднее по Африке ниже Сахары в 2023 г."
-   ]
-  ],
-  "p2-h_spend_sh_gdp": [
-   [
-    "5,8%"
-   ]
-  ],
-  "p2-h_spend_sh_gdp_rank": [
-   [
-    "20/54"
-   ]
-  ],
-  "p2-h_spend_year": [
-   [
-    "2023 ",
-    "г."
-   ]
-  ],
-  "p2-fert_rate": [
-   [
-    "1,5"
-   ]
-  ],
-  "p2-fert_rate_rank": [
-   [
-    "53/54"
-   ]
-  ],
-  "p2-fert_rate_year": [
-   [
-    "202",
-    "4",
-    " ",
-    "г."
-   ]
-  ],
-  "p2-inf_mort": [
-   [
-    "11"
-   ]
-  ],
-  "p2-inf_mort_year": [
-   [
-    "202",
-    "4",
-    " ",
-    "г."
-   ]
-  ],
-  "p2-basic_sanit": [
-   [
-    "83%"
-   ]
-  ],
-  "p2-basic_sanit_rank": [
-   [
-    "8",
-    "/54"
-   ]
-  ],
-  "p2-basic_sanit_year": [
-   [
-    "2024 ",
-    "г."
-   ]
-  ],
-  "p2-out_pocket_exp": [
-   [
-    "26%"
-   ]
-  ],
-  "p2-out_pocket_exp_rank": [
-   [
-    "39",
-    "/54"
-   ]
-  ],
-  "p2-out_pocket_exp_year": [
-   [
-    "2023 ",
-    "г."
-   ]
-  ],
-  "p2-beds_per_10000": [
-   [
-    "22,1"
-   ]
-  ],
-  "p2-beds_per_10000_year": [
-   [
-    "2022 ",
-    "г."
-   ]
-  ],
-  "p3-pr_1_title": [
-   [
-    "Проект 1."
-   ]
-  ],
-  "p3-pr_2_title": [
-   [
-    "Проект 2."
-   ]
-  ],
-  "p3-pr_3_title": [
-   [
-    "Проект 3."
-   ]
-  ],
-  "p3-pr_4_title": [
-   [
-    "Проект 4."
-   ]
-  ],
-  "p3-pr_5_title": [
-   [
-    "Проект 5."
-   ]
-  ],
-  "p3-pr_6_title": [
-   [
-    "Проект 6."
-   ]
-  ],
-  "p2-pr_ru_list": [
-   [
-    {
-     "t": "Проекты России в Кабо-Верде:",
-     "sz": 12.0
-    }
-   ],
-   [
-    {
-     "t": "Институт Пушкина ",
-     "u": false,
-     "b": false,
-     "color": "#000000",
-     "sz": 10.67
-    },
-    {
-     "t": "обучает",
-     "u": true,
-     "color": "#AD1B66",
-     "href": "https://www.pushkin.institute/news/vstrecha-rektora-s-poslom-kabo-verde/",
-     "sz": 10.67
-    },
-    {
-     "t": " русскому языку по соглашению 2024 г. с Университетом Сантьягу (Universidade de Santiago): к июню 2026 г. курсы прошли более 600 человек в университете и школах Abrolhos и Pedro Gomes; при поддержке Минобрнауки России в 2026 г. туда планируется направить четырех преподавателей.",
-     "u": false,
-     "b": false,
-     "color": "#000000",
-     "sz": 10.67
-    }
-   ],
-   [
-    {
-     "t": "Россия ",
-     "u": false,
-     "b": false,
-     "color": "#000000",
-     "sz": 10.67
-    },
-    {
-     "t": "предоставляет",
-     "u": true,
-     "color": "#AD1B66",
-     "href": "https://minedu.gov.cv/concursos102",
-     "sz": 10.67
-    },
-    {
-     "t": " гражданам Кабо-Верде государственные стипендии для учебы в российских вузах (бесплатное обучение, стипендия, общежитие); набор на 2026/27 учебный год Минобразования Кабо-Верде и посольство России провели через education-in-russia.com с 15 ноября 2025 г. по 15 января 2026 г.",
-     "u": false,
-     "b": false,
-     "color": "#000000",
-     "sz": 10.67
-    }
-   ]
-  ],
-  "p1-inv_pr_list": [
-   [
-    {
-     "t": "VINCI Airports (Франция) завершила в 2025 г. первую программу модернизации аэропортов Кабо-Верде за 80 млн евро и начала новый трехлетний этап на 142 млн евро. Он расширит терминалы и взлетную полосу аэропорта Боа-Вишта. На новую фазу привлечен кредит 120 млн евро от IFC, DEG и EAAIF.",
-     "u": false,
-     "color": "#000000",
-     "sz": 8.34
-    }
-   ],
-   [
-    {
-     "t": "Правительство готовит крупную гидроаккумулирующую электростанцию на острове Сантьягу стоимостью около 60 млн евро. Строительство планировали начать в 2025 г., ввод объекта намечен на 2028 г.",
-     "u": false,
-     "color": "#000000",
-     "sz": 8.34
-    }
-   ],
-   [
-    {
-     "t": "Правительство расширяет порт Palmeira на острове Сал: вторая очередь стоит около 10 млн евро, а две очереди вместе около 30 млн евро. Проект добавляет пассажирский терминал, контейнерную площадку и обновляет портовую инфраструктуру.",
-     "u": false,
-     "color": "#000000",
-     "sz": 8.34
-    }
-   ],
-   [
-    {
-     "t": "В июне 2025 г. Кабо-Верде открыл круизный терминал Mindelo на острове Сан-Висенти. Проект оценивался примерно в 38 млн евро, включая 12 млн евро финансирования Нидерландов. Первые коммерческие круизные операции начались осенью 2025 г.",
-     "u": false,
-     "color": "#000000",
-     "sz": 8.34
-    }
-   ]
-  ],
-  "p1-el_text": [
-   [
-    {
-     "t": "Кабо-Верде почти ",
-     "sz": 9.84
-    },
-    {
-     "t": "завершило",
-     "u": true,
-     "color": "#AD1B66",
-     "href": "https://africa-energy-portal.org/aep/country/cape-verde",
-     "sz": 9.84
-    },
-    {
-     "t": " электрификацию страны: в 2023 г. доступ к электричеству имели 98,6% населения. Основная задача теперь – сделать энергоснабжение более чистым и снизить зависимость домохозяйств от традиционного топлива: в сельской местности 43,4% домохозяйств все еще используют дрова для приготовления пищи. Доля возобновляемой энергетики в выработке выросла примерно до 24%; цель – 50% к 2030 г. и 100% к 2040 г.",
-     "sz": 9.84
-    }
-   ]
-  ],
-  "p1-pol_text": [
-   [
-    {
-     "t": "Фактический лидер",
-     "sz": 10.67
-    }
-   ],
-   [
-    {
-     "t": "Премьер-министр Франсишку Авелину Виейра де Карвалью",
-     "sz": 10.67
-    }
-   ],
-   [
-    {
-     "t": "На посту с 19.06.2026 г. (менее года)",
-     "sz": 10.67
-    }
-   ],
-   [
-    {
-     "t": "Пришел к власти через конкурентные выборы",
-     "sz": 10.67
-    }
-   ],
-   [],
-   [
-    {
-     "t": "Следующие выборы",
-     "sz": 10.67
-    }
-   ],
-   [
-    {
-     "t": "15.11.2026 г. - президентские выборы",
-     "sz": 10.67
-    }
-   ],
-   [
-    {
-     "t": "(назнает премьера)",
-     "sz": 10.67
-    }
-   ]
-  ],
-  "p1-pol_territory": [
-   [
-    "99%"
-   ],
-   [
-    "территорий под эффективным контролем государства*"
-   ]
-  ],
-  "p1-import_total": [
-   [
-    "294"
-   ],
-   [
-    "207"
-   ],
-   [
-    "133"
-   ],
-   [
-    "93"
-   ],
-   [
-    "55"
-   ],
-   [
-    "31"
-   ],
-   [
-    "27"
-   ],
-   [
-    "24"
-   ],
-   [
-    "11"
-   ],
-   [
-    "24"
-   ]
-  ],
-  "p1-export_total": [
-   [
-    "58"
-   ],
-   [
-    "5"
-   ],
-   [
-    "3"
-   ],
-   [
-    "1"
-   ],
-   [
-    "1"
-   ],
-   [
-    ""
-   ],
-   [
-    ""
-   ],
-   [
-    ""
-   ],
-   [
-    ""
-   ],
-   [
-    ""
-   ]
-  ],
-  "p2-roads_km_1": [
-   [
-    "75"
-   ]
-  ],
-  "p2-roads_km_2": [
-   [
-    "388"
-   ]
-  ],
-  "p2-roads_km_3": [
-   [
-    "280"
-   ]
-  ],
-  "p2-roads_km_4": [
-   [
-    "6"
-   ]
-  ],
-  "p1-pol_note": [
-   [
-    "*Территория, где государство ",
-    "сохраняет",
-    " верховную власть и способно подавить конкурирующие центры контроля"
-   ]
-  ],
-  "p1-debt_note": [
-   [
-    "Прим: Кредиты от международных организаций, как правило, низкорисковые и предоставляются по льготным ставкам"
-   ]
-  ],
-  "p1-investors_info": [
-   [
-    "Основные инвесторы в 2024 г., доля в %"
-   ]
-  ],
-  "p1-agro_info": [
-   [
-    "Топ-4 культуры по объему производства, 2023 г.",
-    ",",
-    " тыс. тонн"
-   ]
-  ],
-  "p1-debt_source": [
-   [
-    "Источник: МВФ"
-   ]
-  ],
-  "p1-res_comment": [
-   [
-    ""
-   ]
-  ],
-  "p2-tr_ru_source": [
-   [
-    "Источник: ",
-    "UN Comtrade ",
-    "по данным",
-    " Кабо-Верде"
-   ]
-  ],
-  "p2-TextBox 48": [
-   [
-    "тыс. чел."
-   ]
-  ],
-  "p2-tour_dir_gdp": [
-   [
-    "11,7%"
-   ]
-  ],
-  "p2-tour_dir_empl": [
-   [
-    "16,8%"
-   ]
-  ],
-  "p2-rail_km": [
-   [
-    ""
-   ],
-   [
-    ""
-   ]
-  ],
-  "p2-rail_km_rank": [
-   [
-    ""
-   ]
-  ],
-  "p2-TextBox 3630": [
-   [
-    ""
-   ]
-  ],
-  "p2-mode_IPS_ru": [
-   [
-    {
-     "t": "Нет",
-     "sz": 10.67
-    }
-   ]
-  ],
-  "p2-status_id": [
-   [
-    {
-     "t": "Введено",
-     "sz": 10.67
-    }
-   ]
-  ],
-  "p2-status_dpi": [
-   [
-    {
-     "t": "План/пилот",
-     "sz": 10.66
-    }
-   ]
-  ],
-  "p2-status_dpi_year": [
-   [
-    "на 2024 г."
-   ]
-  ],
-  "p2-datacenters": [
-   [
-    "0"
-   ]
-  ],
-  "p2-mode_IPS_ru_year": [
-   [
-    "2026 г."
-   ]
-  ],
-  "p2-status_id_year": [
-   [
-    "на 2024 г."
-   ]
-  ],
-  "p2-median_speed_fixed_internet_ookla": [
-   [
-    "39"
-   ]
-  ],
-  "p2-edu_source": [
-   [
-    "Источник: Всемирный банк"
-   ]
-  ],
-  "p2-water_comment_brief": [
-   [
-    {
-     "t": "На главном острове Сантьягу в 2021 г. 64% воды терялось или не оплачивалось, что критично для страны, зависящей от дорогого опреснения.",
-     "sz": 12.0
-    }
-   ]
-  ],
-  "p2-food_comment_brief": [
-   [
-    {
-     "t": "Урожай кукурузы в 2025 г. оценен всего в 1,1 тыс. т, почти на 40% ниже среднего. Острую нехватку продовольствия испытывали около 37,8 тыс. человек.",
-     "sz": 12.0
-    }
-   ]
-  ],
-  "p1-TextBox 3467": [
-   [
-    "202",
-    "4",
-    " ",
-    "г."
-   ]
-  ],
-  "p2-TextBox 3992": [
-   [
-    "3%"
-   ]
-  ],
-  "p2-TextBox 3994": [
-   [
-    "202",
-    "5",
-    " ",
-    "г."
-   ]
-  ],
-  "p2-TextBox 3993": [
-   [
-    "среднее ",
-    "по Африке "
-   ]
-  ],
-  "p2-TextBox 3998": [
-   [
-    "2,1%"
-   ]
-  ],
-  "p2-TextBox 3997": [
-   [
-    "202",
-    "5",
-    " ",
-    "г."
-   ]
-  ],
-  "p2-TextBox 3996": [
-   [
-    "Прямой вклад туризма в занятость, % общей занятости"
-   ]
-  ],
-  "p2-TextBox 3999": [
-   [
-    "среднее ",
-    "по Африке "
-   ]
-  ],
-  "p1-gdp_str_year": [
-   [
-    "Структура ВВП по добавленной стоимости в 2022 г."
-   ]
-  ],
-  "p1-gdp_str_source": [
-   [
-    "Источник: Африканский банк развития"
+    "(по российской юрисдикции, не учитываются вложения через др. страны)"
    ]
   ],
   "p1-gdp_ppp": [
@@ -1063,43 +478,18 @@
   ],
   "p1-gdp_ppp_rank": [
    [
-    "51",
-    "/54"
+    "162",
+    "/34"
    ]
   ],
   "p1-gdp_n_rank": [
    [
-    "47/54"
-   ]
-  ],
-  "p1-pop_rank": [
-   [
-    "52/54"
-   ]
-  ],
-  "p1-fert_rank": [
-   [
-    "53/54"
-   ]
-  ],
-  "p1-sur_rank": [
-   [
-    "50/54"
+    "159/34"
    ]
   ],
   "p1-gdp_pc_ppp_rank": [
    [
-    "12/54"
-   ]
-  ],
-  "p1-sov_r": [
-   [
-    "B"
-   ]
-  ],
-  "p1-sov_sour": [
-   [
-    "Fitch"
+    "118/34"
    ]
   ],
   "p1-res_year": [
@@ -1118,8 +508,18 @@
   ],
   "p1-sources_explanation": [
    [
-    "X/54 – ",
-    "рейтинг среди стран Африки (без Западной Сахары)"
+    "X/34 – ",
+    "рейтинг среди стран выборки"
+   ]
+  ],
+  "p2-languages_religions_title": [
+   [
+    "Языки"
+   ]
+  ],
+  "p1-ethnic_groups_title": [
+   [
+    "Этнический состав"
    ]
   ],
   "p1-el_access": [
@@ -1132,6 +532,11 @@
     "40%"
    ]
   ],
+  "p1-el_losses": [
+   [
+    "23%"
+   ]
+  ],
   "p1-el_firms_year": [
    [
     "202",
@@ -1140,55 +545,240 @@
     "г."
    ]
   ],
-  "p2-TextBox 3598": [
+  "p1-el_losses_year": [
    [
-    ""
+    "2024 ",
+    "г."
    ]
   ],
-  "p2-TextBox 3626": [
+  "p2-edu_subtitle": [
    [
-    ""
+    "Валовой коэффициент охвата*"
    ]
   ],
-  "p2-islands_text_1": [
+  "p2-school_enrollment_primary": [
    [
-    "Всего островов – 18",
-    ", "
-   ],
-   [
-    "обитаемых – 9"
+    "103%"
    ]
   ],
-  "p2-isl_text": [
+  "p2-school_enrollment_primary_year": [
    [
-    "Все 9 крупных населенных островов ",
-    {
-     "t": "включены",
-     "u": true,
-     "color": "#AD1B66",
-     "href": "https://www.cvinterilhas.cv/routesschedules"
-    },
-    " в маршрутную сеть (время в пути 1-13 часов). Между частью островов установлено авиасообщение (время в пути 20-30 минут). Главная проблема - ненадежность сообщения между более удаленными островами. Рейсы ",
-    {
-     "t": "отменяются",
-     "u": true,
-     "color": "#AD1B66",
-     "href": "https://expressodasilhas.cv/economia/2026/10/04/cv-interilhas-suspende-viagens-de-hoje-devido-a-inoperacionalidade-do-navio-liberdadi/104932"
-    },
-    " из-за неблагоприятной погоды и технических неисправностей судов. У основного оператора CV Interilhas всего 4 ",
-    {
-     "t": "судна",
-     "u": true,
-     "color": "#AD1B66",
-     "href": "https://www.cvinterilhas.cv/fleet"
-    },
-    " на 9 населенных островов (2 катамарана и 2 грузопассажирских судна)."
-   ],
+    "2022 г."
+   ]
+  ],
+  "p2-school_enrollment_secondary": [
    [
-    ""
-   ],
+    "96,4%"
+   ]
+  ],
+  "p2-school_enrollment_secondary_year": [
    [
-    ""
+    "2022 г."
+   ]
+  ],
+  "p2-school_enrollment_tertiary": [
+   [
+    "24,3%"
+   ]
+  ],
+  "p2-school_enrollment_tertiary_year": [
+   [
+    "2018 г."
+   ]
+  ],
+  "p2-gov_exp_on_edu_%_gdp": [
+   [
+    "4,3% ВВП"
+   ]
+  ],
+  "p2-gov_exp_on_edu_%_gdp_year": [
+   [
+    "2023 г."
+   ]
+  ],
+  "p2-edu_explanation": [
+   [
+    "Валовой охват учитывает учащихся всех возрастов и может превышать 100%."
+   ]
+  ],
+  "p2-h_spend_sh_gdp": [
+   [
+    "5,8%"
+   ]
+  ],
+  "p2-h_spend_year": [
+   [
+    "2023 г."
+   ]
+  ],
+  "p2-fert_rate": [
+   [
+    "1,5"
+   ]
+  ],
+  "p2-fert_rate_year": [
+   [
+    "2024 г."
+   ]
+  ],
+  "p2-inf_mort": [
+   [
+    "10,6"
+   ]
+  ],
+  "p2-inf_mort_year": [
+   [
+    "2024 г."
+   ]
+  ],
+  "p2-basic_sanit": [
+   [
+    "83%"
+   ]
+  ],
+  "p2-basic_sanit_year": [
+   [
+    "2024 г."
+   ]
+  ],
+  "p2-out_pocket_exp": [
+   [
+    "26%"
+   ]
+  ],
+  "p2-out_pocket_exp_year": [
+   [
+    "2023 г."
+   ]
+  ],
+  "p2-beds_per_10000": [
+   [
+    "22,1"
+   ]
+  ],
+  "p2-beds_per_10000_year": [
+   [
+    "2022 г."
+   ]
+  ],
+  "p2-h_life_exp_value": [
+   [
+    "65,9"
+   ]
+  ],
+  "p2-h_life_exp_year": [
+   [
+    "2023 г."
+   ]
+  ],
+  "p2-h_life_exp_caption": [
+   [
+    "Ожидаемая продолжительность активной жизни, лет, 2023 г."
+   ]
+  ],
+  "p2-inf_mort_5_value": [
+   [
+    "11,1"
+   ]
+  ],
+  "p2-inf_mort_5_year": [
+   [
+    "2024 г."
+   ]
+  ],
+  "p2-inf_mort_5_caption": [
+   [
+    "Смертность до 5 лет (на 1 000 живорождений), 2024 г."
+   ]
+  ],
+  "p2-TextBox 3996": [
+   [
+    "Прямой вклад туризма в занятость, % общей занятости"
+   ]
+  ],
+  "p1-gdp_n_year": [
+   [
+    "2025"
+   ]
+  ],
+  "p1-title": [
+   [
+    {
+     "t": "КАБО-ВЕРДЕ: ",
+     "sz": 26.0
+    },
+    {
+     "t": "ТУРИСТИЧЕСКАЯ ЭКОНОМИКА АРХИПЕЛАГА С ВАЛЮТНОЙ ПРИВЯЗКОЙ К ЕВРО",
+     "sz": 26.0
+    }
+   ]
+  ],
+  "p1-description": [
+   [
+    {
+     "t": "Гостиницы, транспорт и другие услуги для иностранных посетителей служат основой экономики Кабо-Верде. Привязка валюты к евро упрощает расчёты с европейскими партнёрами, но спад спроса на поездки быстро затрагивает доходы островов. Высокий государственный долг и обязательства государственных предприятий уменьшают бюджетные возможности. Для жителей отдельных островов рост туристических доходов сочетается с проблемами доступа к воде и устойчивой занятости. Всемирный банк, Macro Poverty Outlook, октябрь 2026.",
+     "sz": 12.0
+    }
+   ]
+  ],
+  "p1-res_comment": [
+   [
+    "0"
+   ]
+  ],
+  "p1-res_star": [
+   [
+    "*"
+   ]
+  ],
+  "p1-gdp_note": [
+   [
+    "Среднегодовой темп роста в 2021–2025 гг. – 8,1%."
+   ]
+  ],
+  "p2-TextBox 48": [
+   [
+    "млн чел."
+   ]
+  ],
+  "p2-pop_subtitle": [
+   [
+    "Население будет расти"
+   ]
+  ],
+  "p2-pop_source": [
+   [
+    "Слева – млн человек, справа – лет. 2050 г. – прогноз."
+   ]
+  ],
+  "p1-top_com_source": [
+   [
+    "Нет исходных данных о мировой добыче для выбранной страны."
+   ]
+  ],
+  "p1-gdp_str_year": [
+   [
+    "Структура экономики, % ВВП"
+   ]
+  ],
+  "p1-TextBox 11": [
+   [
+    "Структура экономики, % ВВП"
+   ]
+  ],
+  "p1-gdp_str_source": [
+   [
+    "Источник: Статотдел ООН, National Accounts Official Country Data, табл. 2.4 (ISIC Rev.4), серия 1000 · 2025. Указанные доли – 107% ВВП."
+   ]
+  ],
+  "p1-Прямоугольник 39": [
+   [
+    "Источник: Статотдел ООН, National Accounts Official Country Data, табл. 2.4 (ISIC Rev.4), серия 1000 · 2025. Указанные доли – 107% ВВП."
+   ]
+  ],
+  "p1-econ_str_source": [
+   [
+    "Источник: Статотдел ООН, National Accounts Official Country Data, табл. 2.4 (ISIC Rev.4), серия 1000 · 2025. Указанные доли – 107% ВВП."
    ]
   ],
   "p1-generation_title": [
@@ -1199,886 +789,284 @@
     }
    ]
   ],
-  "p1-gdp_note": [
+  "p2-generation_source": [
    [
-    {
-     "t": "Среднегодовой темп роста в 2021–2025 гг. составил 8,1%.",
-     "sz": 10.67
-    }
-   ],
-   [
-    {
-     "t": "В 2025 г. рост ",
-     "sz": 10.67
-    },
-    {
-     "t": "замедлился",
-     "u": true,
-     "color": "#AD1B66",
-     "href": "https://www.afdb.org/en/countries/west-africa/cabo-verde/cabo-verde-economic-outlook",
-     "sz": 10.67
-    },
-    {
-     "t": " из-за перебоев в энергоснабжении и сокращения международной помощи.",
-     "sz": 10.67
-    }
-   ],
-   [
-    {
-     "t": "АфБР ожидает рост ВВП на 4,7% г./г. в 2026 г. и 5,0% г./г. в 2027 г. Рост поддержат туристический спрос и инвестиции в инфраструктуру.",
-     "sz": 10.67
-    }
+    "Доли в выработке электроэнергии, %"
    ]
   ],
-  "p1-debt_caption": [
+  "p1-top_1_production_name": [
    [
-    "Уровень внешнего долга в 2024 г. – 68% ВВП"
-   ],
-   [
-    "Риск невыплаты - ",
-    "умеренный"
+    "Сахарный тростник"
    ]
   ],
-  "p1-import_info": [
+  "p1-top_2_production_name": [
    [
-    "Импорт, 2024 г."
+    "Томаты"
    ]
   ],
-  "p1-export_title": [
+  "p1-top_3_production_name": [
    [
-    "Экспорт, 2024 г."
+    "Кокосы"
    ]
   ],
-  "p1-import_subtitle": [
+  "p1-top_4_production_name": [
    [
-    {
-     "t": "Главная группа импорта – продукты растительного происхождения",
-     "sz": 13.33
-    }
+    "Other pulses n.e.c."
    ]
   ],
-  "p1-TextBox 3613": [
+  "p1-agro_others": [
    [
-    {
-     "t": "Главная группа экспорта – готовые продукты из мяса",
-     "sz": 13.33
-    }
+    "Остальные"
    ]
   ],
-  "p1-investors_title": [
+  "p1-agro_info": [
    [
-    "Ключевые инвесторы – Португалия и Испания"
+    "Топ-4 культуры, 2023 г., млн тонн"
    ]
   ],
-  "p2-tourism_note": [
+  "p1-agro_source": [
    [
-    "Прим: Въездные туристические прибытия включают отдых, посещение родственников, шопинг и деловые поездки, но исключают трудовую миграцию."
-   ],
-   [
-    "Источник:",
-    " World Travel & Tourism Council "
+    "Источник: ФАО, FAOSTAT SCL."
    ]
   ],
-  "p2-metrics_18_alt_name": [
+  "p1-fdi_stock": [
    [
-    "Место в индексе цифровых финуслуг"
+    "98% ВВП"
    ]
   ],
-  "p2-gsma_dig_cons_rank": [
+  "p1-fdi_stock_year": [
    [
-    "13/54"
+    "Накопленные ПИИ, 2025 г."
    ]
   ],
-  "p2-metrics_18_alt_year": [
+  "p1-fdi_year": [
    [
-    "2025 г."
+    "Накопленные ПИИ, 2025 г."
    ]
   ],
-  "p2-metrics_18_alt_comment": [
-   [
-    "Входит в рейтинг Digital Africa Index от ",
-    "GSMA"
-   ]
-  ],
-  "p1-fishing_catch_info#2": [
-   [
-    "Вылов",
-    ", "
-   ],
-   [
-    "тыс. тонн",
-    ", 2024",
-    " г."
-   ]
-  ],
-  "p1-fishing_catch_chart_source#2": [
-   [
-    "Источник: ",
-    "FAO ",
-    "FishStat"
-   ]
-  ],
-  "p1-fishing_title#2": [
+  "p1-fishing_title": [
    [
     "Рыболовство"
    ]
   ],
-  "p1-fishing_processed_info#2": [
+  "p1-fishing_catch_info": [
    [
-    "Переработанная продукция, "
+    "Вылов,"
    ],
    [
-    "тыс. тонн",
-    ", 2024",
-    " г."
+    "тыс. тонн"
    ]
   ],
-  "p2-inbound_arrivals_title": [
+  "p1-fishing_processed_info": [
    [
+    "Переработанная продукция,"
+   ],
+   [
+    "тыс. тонн"
+   ]
+  ],
+  "p1-fishing_catch_chart_source": [
+   [
+    "Источник: FAO FishStat"
+   ]
+  ],
+  "p1-fishing_processed_chart_source": [
+   [
+    "Источник: FAO FishStat"
+   ]
+  ],
+  "p2-ind_internet": [
+   [
+    "75%"
+   ]
+  ],
+  "p2-ind_internet_year": [
+   [
+    "2024 г."
+   ]
+  ],
+  "p2-ind_internet_rank": [
+   [
+    ""
+   ]
+  ],
+  "p2-ind_internet_caption": [
+   [
+    "Интернет, 2024 г."
+   ]
+  ],
+  "p2-ind_internet_source": [
+   [
+    "Источник: ",
     {
-     "t": "Больше всего поездок из Великобритании и Португалии",
-     "sz": 12.25
+     "t": null,
+     "href": "https://data.worldbank.org/indicator/IT.NET.USER.ZS"
     }
    ]
   ],
-  "p2-total_visitors_mln": [
+  "p2-datacenters": [
    [
-    "Всего"
+    "1"
+   ]
+  ],
+  "p2-datacenters_caption": [
+   [
+    "ЦОДы в каталоге"
+   ]
+  ],
+  "p2-datacenters_rank": [
+   [
+    "167-е"
+   ]
+  ],
+  "p2-median_speed_fixed_internet_ookla": [
+   [
+    "49"
+   ]
+  ],
+  "p2-median_speed_fixed_internet_ookla_caption": [
+   [
+    "Медианная скорость загрузки по ШПД, Мбит/с"
+   ]
+  ],
+  "p2-median_speed_fixed_internet_ookla_source": [
+   [
+    "Источник: Ookla"
+   ]
+  ],
+  "p2-made_rec_paym": [
+   [
+    "0%"
+   ]
+  ],
+  "p2-made_rec_paym_year": [
+   [
+    ""
+   ]
+  ],
+  "p2-made_rec_paym_caption": [
+   [
+    "Доля населения 15+, получавшего цифровые платежи"
+   ]
+  ],
+  "p2-made_rec_paym_source": [
+   [
+    "Источник: Global Findex"
+   ]
+  ],
+  "p2-benchmark_made_rec_paym_value": [
+   [
+    "47%"
+   ]
+  ],
+  "p2-benchmark_made_rec_paym_name": [
+   [
+    "Страны с доходом"
    ],
    [
-    "1,0"
+    "выше среднего"
+   ]
+  ],
+  "p2-benchmark_made_rec_paym_year": [
+   [
+    "2021 г."
+   ]
+  ],
+  "p2-benchmark_made_rec_paym_caption": [
+   [
+    "Страны с доходом выше среднего, 2021 г."
+   ]
+  ],
+  "p2-digit_source": [
+   [
+    "Источник: пользователи Интернета – ",
+    {
+     "t": "World Bank",
+     "href": "https://data.worldbank.org/indicator/IT.NET.USER.ZS"
+    },
+    ", цифровые платежи – Global Findex, ЦОДы – Data Center Map,"
    ],
    [
-    "млн чел."
+    "Цены – Bestbroadbanddeals, медианная скорость – Ookla"
    ]
   ],
-  "p2-water_caption": [
+  "p2-price_mob_internet": [
    [
-    "Доступ к улучшенным источникам воды (менее 30 мин. на поход туда-обратно), доля населения, 2024 г."
+    "3"
    ]
   ],
-  "p2-water_title": [
+  "p2-price_mob_internet_caption": [
    [
-    "Доступ к воде – высокий"
+    "мобильные данные, 1 ГБ"
    ]
   ],
-  "p2-imp_ru_title": [
+  "p2-price_mob_internet_year": [
    [
-    "Экспорт России, тыс. долл. США, 2024 г. "
+    "2023 г."
    ]
   ],
-  "p2-isExportTitle": [
+  "p2-price_mob_internet_rank": [
    [
-    "Импорт не превышал 50 тыс. долл. США"
+    ""
    ]
   ],
-  "p2-exp_ru_title_alt": [
+  "p2-price_mob_internet_source": [
    [
-    "Импорт России, тыс. долл. США, 2014-2021 гг. "
-   ]
-  ],
-  "p2-food_africa_total": [
-   [
-    "2556 ккал "
-   ]
-  ],
-  "p2-food_country_total": [
-   [
-    "2794 ккал "
+    "Источник: Bestbroadbanddeals"
    ]
   ],
   "p2-food_title": [
    [
-    {
-     "t": "Основа потребления – рис",
-     "sz": 12.33
-    }
+    "Основа потребления – рис"
    ]
   ],
   "p2-food_info": [
    [
-    "Источники пищевой энергии, "
-   ],
-   [
-    "ккал на душу населения в день, 2023 г."
+    "Калорийность рациона, ккал на человека в сутки, 2023 г."
    ]
   ],
-  "p1-title": [
+  "p2-food_world_total": [
    [
-    {
-     "t": "КАБО-ВЕРДЕ: ",
-     "sz": 26.0
-    },
-    {
-     "t": "ТУРИСТИЧЕСКАЯ ОСТРОВНАЯ ЭКОНОМИКА С ВЫСОКОЙ ИМПОРТНОЙ И ДОЛГОВОЙ ЗАВИСИМОСТЬЮ",
-     "sz": 26.0
-    }
+    "3 016"
    ]
   ],
-  "p1-description": [
+  "p2-food_africa_total": [
    [
-    {
-     "t": "Туризм является главным источником роста, валютной выручки и занятости Кабо-Верде, а основная туристическая активность сосредоточена на нескольких островах. Страна импортирует большую часть топлива, продовольствия и оборудования, поэтому чувствительна к внешним ценам и спросу из Европы. Высокий госдолг и дорогая межостровная логистика ограничивают инвестиции и развитие внутренних цепочек поставок.",
-     "sz": 13.5
-    }
+    "3 016"
    ]
   ],
-  "p1-top_com_1_rank": [
+  "p2-food_country_total": [
    [
-    "94-е"
+    "2 794"
    ]
   ],
-  "p1-top_com_2_rank": [
+  "p2-food_source": [
+   [
+    "Источник: ФАО, FAOSTAT."
+   ]
+  ],
+  "p2-food_comment": [
    [
     ""
    ]
   ],
-  "p1-top_com_3_rank": [
+  "p2-food_comment_brief": [
    [
     ""
    ]
   ],
-  "p1-top_com_4_rank": [
+  "p2-food_comment_full": [
    [
     ""
    ]
   ],
-  "p1-top_com_5_rank": [
+  "p2-food_comment_source": [
    [
     ""
-   ]
-  ],
-  "p1-top_com_6_rank": [
-   [
-    ""
-   ]
-  ],
-  "p1-top_com_7_rank": [
-   [
-    ""
-   ]
-  ],
-  "p1-top_com_8_rank": [
-   [
-    ""
-   ]
-  ],
-  "p1-top_com_9_rank": [
-   [
-    ""
-   ]
-  ],
-  "p1-top_com_10_rank": [
-   [
-    ""
-   ]
-  ],
-  "p1-top_com_info": [
-   [
-    "Доля мировой добычи, 2024 г."
    ]
   ]
  },
  "charts": {
-  "p1-agro_chart": {
-   "categories": [
-    "Ресурсы",
-    "Использование",
-    "Ресурсы",
-    "Использование",
-    "Ресурсы",
-    "Использование",
-    "Ресурсы",
-    "Использование",
-    "Ресурсы",
-    "Использование"
-   ],
-   "labelNumFmt": "0",
-   "series": [
-    {
-     "values": [
-      null,
-      86.62,
-      null,
-      5.82,
-      null,
-      6.53,
-      null,
-      10.4,
-      null,
-      18.76
-     ],
-     "labels": {
-      "points": {
-       "3": {
-        "delete": true
-       },
-       "5": {
-        "delete": true
-       }
-      }
-     },
-     "name": "Потребление и др.",
-     "color": "#112C3F"
-    },
-    {
-     "values": [
-      null,
-      46.41,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      4.18
-     ],
-     "labels": {
-      "points": {
-       "9": {
-        "delete": true
-       }
-      }
-     },
-     "name": "Переработка ",
-     "color": "#4190CB"
-    },
-    {
-     "values": [
-      null,
-      0.01,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null
-     ],
-     "labels": {
-      "points": {
-       "1": {
-        "delete": true
-       }
-      }
-     },
-     "name": "Экспорт",
-     "color": "#C0DAEE"
-    },
-    {
-     "values": [
-      30.11,
-      null,
-      6.05,
-      null,
-      6.5,
-      null,
-      9.99,
-      null,
-      22.94,
-      null
-     ],
-     "labels": {
-      "points": {
-       "2": {
-        "delete": true
-       },
-       "4": {
-        "delete": true
-       }
-      }
-     },
-     "name": "Производство",
-     "color": "#808080"
-    },
-    {
-     "values": [
-      13.93,
-      null,
-      null,
-      0.23,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null
-     ],
-     "labels": {
-      "points": {
-       "3": {
-        "delete": true
-       }
-      }
-     },
-     "name": "Изменение запасов",
-     "color": "#BFBFBF"
-    },
-    {
-     "values": [
-      89.01,
-      null,
-      null,
-      null,
-      0.03,
-      null,
-      0.41,
-      null,
-      null,
-      null
-     ],
-     "labels": {
-      "points": {
-       "4": {
-        "delete": true
-       },
-       "6": {
-        "delete": true
-       }
-      }
-     },
-     "name": "Импорт",
-     "color": "#D9D9D9"
-    }
-   ],
-   "valUnit": 20,
-   "valMax": 140
-  },
-  "p1-debt_treemap": {
-   "nodes": [
-    {
-     "path": [
-      "Международные организации",
-      "Международные организации"
-     ],
-     "value": 0.4095557562661613,
-     "color": "#80B5DC"
-    },
-    {
-     "path": [
-      "Облигации",
-      "Облигации"
-     ],
-     "value": 0.0,
-     "color": "#C0DAEE"
-    },
-    {
-     "path": [
-      "Двусторонние\nорганизации",
-      "Португалия"
-     ],
-     "value": 0.2,
-     "color": "#112C3F"
-    },
-    {
-     "path": [
-      "Двусторонние\nорганизации",
-      "Япония"
-     ],
-     "value": 0.02297787797601966,
-     "color": "#112C3F"
-    },
-    {
-     "path": [
-      "Двусторонние\nорганизации",
-      "Другие"
-     ],
-     "value": 0.04740443825195381,
-     "color": "#112C3F"
-    }
-   ],
-   "empty": false
-  },
-  "p1-import_chart": {
-   "categories": [
-    "Прочее",
-    "Текстиль",
-    "Стройматериалы",
-    "Минпродукты*",
-    "Древесина",
-    "Металлы",
-    "Химпром",
-    "Нефтепродукты, газ",
-    "Машины и оборуд.",
-    "Растит. продукты"
-   ],
-   "series": [
-    {
-     "name": "Португалия",
-     "values": [
-      0.5449,
-      0.482652,
-      0.6312,
-      0.978598,
-      0.7523,
-      0.7705,
-      0.743,
-      0.1098,
-      0.4899,
-      0.423642
-     ],
-     "color": "#173A54"
-    },
-    {
-     "name": "Испания",
-     "values": [
-      0.1044,
-      0.209479,
-      0.1201,
-      0.0033,
-      0.097,
-      0.053,
-      0.0793,
-      0.0848,
-      0.0696,
-      0.159116
-     ],
-     "color": "#4190CB"
-    },
-    {
-     "name": "Нидерланды",
-     "values": [
-      0.0532,
-      0.010899,
-      0.0031,
-      0.0,
-      0.0036,
-      0.0043,
-      0.0088,
-      0.1399,
-      0.0293,
-      0.074507
-     ],
-     "color": "#80B5DC"
-    },
-    {
-     "name": "Китай",
-     "values": [
-      0.1194,
-      0.10379,
-      0.159,
-      0.0004,
-      0.0272,
-      0.097,
-      0.0546,
-      0.0,
-      0.1292,
-      0.006301
-     ],
-     "color": "#C0DAEE"
-    },
-    {
-     "name": "Бразилия",
-     "values": [
-      0.0456,
-      0.0038,
-      0.0074,
-      0.0,
-      0.0074,
-      0.0026,
-      0.0139,
-      0.0,
-      0.0022,
-      0.134013
-     ],
-     "color": "#C0DAEECC"
-    },
-    {
-     "name": "Прочие",
-     "values": [
-      0.1325,
-      0.189381,
-      0.0792,
-      0.017702,
-      0.1125,
-      0.0726,
-      0.1004,
-      0.6655,
-      0.2798,
-      0.20242
-     ],
-     "color": "#D9D9D9B8"
-    }
-   ]
-  },
-  "p1-export_chart": {
-   "categories": [
-    "Прочее",
-    "Растит. продукты",
-    "Обувь, шляпы и галантерея",
-    "Текстиль",
-    "Готовые продукты из мяса"
-   ],
-   "series": [
-    {
-     "name": "Португалия",
-     "values": [
-      0.0828,
-      0.0,
-      1.0,
-      0.9953,
-      0.0
-     ],
-     "color": "#173A54"
-    },
-    {
-     "name": "Испания",
-     "values": [
-      0.9172,
-      0.8904,
-      0.0,
-      0.0,
-      0.7845
-     ],
-     "color": "#4190CB"
-    },
-    {
-     "name": "Нидерланды",
-     "values": [
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0
-     ],
-     "color": "#80B5DC"
-    },
-    {
-     "name": "Китай",
-     "values": [
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0
-     ],
-     "color": "#C0DAEE"
-    },
-    {
-     "name": "Прочие",
-     "values": [
-      0.0,
-      0.1096,
-      0.0,
-      0.0047,
-      0.2155
-     ],
-     "color": "#D9D9D9B8"
-    }
-   ]
-  },
-  "p1-investors_chart": {
-   "categories": [
-    "Португалия",
-    "Испания",
-    "Маврикий",
-    "Нидерланды",
-    "Италия",
-    "Другие страны"
-   ],
-   "series": [
-    {
-     "values": [
-      0.44521,
-      0.39414,
-      0.09022,
-      0.03965,
-      0.02578,
-      0.005
-     ]
-    }
-   ]
-  },
-  "p2-water_chart": {
-   "categories": [
-    "Африка\nюжнее Сахары",
-    "Мир",
-    "Кабо-Верде"
-   ],
-   "series": [
-    {
-     "values": [
-      0.675358,
-      0.914529,
-      0.922801
-     ],
-     "points": {
-      "0": "#4190CB99",
-      "1": "#4190CB99",
-      "2": "#4190CB"
-     }
-    }
-   ]
-  },
-  "p2-pop_chart": {
-   "categories": [
-    "2000",
-    "2025",
-    "2050"
-   ],
-   "labelNumFmt": "#,##0,",
-   "series": [
-    {
-     "name": "Люди до 15 лет",
-     "values": [
-      189405.0,
-      130224.0,
-      88469.0
-     ],
-     "labels": {
-      "points": {
-       "0": {
-        "numFmt": "#,##0,"
-       },
-       "1": {
-        "numFmt": "#,##0,"
-       },
-       "2": {
-        "numFmt": "#,##0,"
-       }
-      }
-     }
-    },
-    {
-     "name": "Люди в возрасте 15-59 лет",
-     "values": [
-      233448.5,
-      339308.0,
-      343788.0
-     ],
-     "labels": {
-      "points": {
-       "0": {
-        "numFmt": "#,##0,"
-       },
-       "1": {
-        "numFmt": "#,##0,"
-       },
-       "2": {
-        "numFmt": "#,##0,"
-       }
-      }
-     }
-    },
-    {
-     "name": "Люди старше 60 лет",
-     "values": [
-      30464.0,
-      57794.0,
-      133877.0
-     ],
-     "labels": {
-      "points": {
-       "0": {
-        "numFmt": "#,##0,"
-       },
-       "1": {
-        "numFmt": "#,##0,"
-       },
-       "2": {
-        "numFmt": "#,##0,"
-       }
-      }
-     }
-    },
-    {
-     "name": "Медианный возраст, лет (пр. ось)",
-     "values": [
-      17.45,
-      28.97,
-      40.8
-     ]
-    }
-   ],
-   "valUnit": 200000
-  },
-  "p2-imp_ru_chart": {
-   "categories": [
-    "Жиры и масла",
-    "Мукомольно-крупяная продукция"
-   ],
-   "valNumFmt": "#,##0",
-   "valUnit": 10,
-   "labelNumFmt": "#,##0",
-   "series": [
-    {
-     "values": [
-      20.0,
-      50.0
-     ],
-     "name": "2024",
-     "labels": {
-      "points": {
-       "0": {
-        "numFmt": "#,##0"
-       },
-       "1": {
-        "numFmt": "#,##0"
-       }
-      }
-     }
-    }
-   ]
-  },
-  "p1-generation_chart": {
-   "categories": [
-    "Кабо-Верде"
-   ],
-   "series": [
-    {
-     "name": "Нефтепродукты и прочее ископаемое топливо",
-     "values": [
-      0.692303
-     ],
-     "color": "#0C1D2A"
-    },
-    {
-     "name": "Ветроэнергетика",
-     "values": [
-      0.153848
-     ],
-     "color": "#4190CB"
-    },
-    {
-     "name": "Солнечная энергетика",
-     "values": [
-      0.153848
-     ],
-     "color": "#C0DAEE"
-    }
-   ]
-  },
-  "p2-roads_chart": {
-   "categories": [
-    "Прочие дороги",
-    "Региональные дороги",
-    "Национальные дороги",
-    "Магистрали"
-   ],
-   "series": [
-    {
-     "values": [
-      0.16363636363636364,
-      0.5073240443015363,
-      1.0,
-      1.0
-     ],
-     "labels": {
-      "points": {}
-     }
-    },
-    {
-     "values": [
-      0.8363636363636364,
-      0.4926759556984637,
-      0.0,
-      0.0
-     ]
-    }
-   ]
-  },
   "p1-gdp_chart": {
    "categories": [
     "2021",
@@ -2095,23 +1083,7 @@
    ],
    "series": [
     {
-     "name": "Кабо-Верде,\nАБР, май 2026 г.",
-     "values": [
-      null,
-      null,
-      null,
-      null,
-      6.3,
-      4.7172,
-      4.9993,
-      null,
-      null,
-      null,
-      null
-     ]
-    },
-    {
-     "name": "Кабо-Верде,\nМВФ, окт. 2026 г.",
+     "name": "Кабо-Верде, МВФ",
      "values": [
       7.0,
       15.8,
@@ -2124,261 +1096,538 @@
       5.1,
       5.1,
       5.1
-     ]
+     ],
+     "kind": "line",
+     "color": "#4190CB"
     },
     {
-     "name": "Африка,\nМВФ, окт. 2026 г.",
+     "name": "Мир, МВФ",
      "values": [
-      4.1,
-      4.5,
-      3.4,
+      6.7,
+      3.8,
+      3.3,
       3.5,
-      4.5,
-      4.6,
-      4.5,
-      4.5,
-      4.7,
-      4.6,
-      4.6
-     ]
+      3.5,
+      3.1,
+      3.4,
+      3.3,
+      3.2,
+      3.1,
+      3.1
+     ],
+     "kind": "line",
+     "color": "#112C3F"
     }
    ],
-   "valUnit": 2
+   "valAuto": false
+  },
+  "p2-pop_chart": {
+   "categories": [
+    "2000",
+    "2025",
+    "2050"
+   ],
+   "series": [
+    {
+     "name": "Люди до 15 лет",
+     "values": [
+      189.405,
+      130.224,
+      88.469
+     ],
+     "color": "#4190CB",
+     "kind": "bar"
+    },
+    {
+     "name": "Люди в возрасте 15–59 лет",
+     "values": [
+      233.44850000000002,
+      339.30799999999994,
+      343.788
+     ],
+     "color": "#80B5DC",
+     "kind": "bar"
+    },
+    {
+     "name": "Люди старше 60 лет",
+     "values": [
+      30.463999999999995,
+      57.794,
+      133.877
+     ],
+     "color": "#C0DAEE",
+     "kind": "bar"
+    },
+    {
+     "name": "Медианный возраст, лет (пр. ось)",
+     "values": [
+      17.446,
+      28.969,
+      40.796
+     ],
+     "kind": "line",
+     "axis": "secondary",
+     "color": "#112C3F"
+    }
+   ],
+   "valAuto": true,
+   "valNumFmt": "#,##0.0",
+   "labelNumFmt": "#,##0.0,",
+   "valUnit": 200
   },
   "p1-gdp_structure_treemap": {
    "nodes": [
     {
      "path": [
-      "Сельское хозяйство"
+      "Сельское, лесное и рыбное хозяйство"
      ],
-     "value": 0.069387,
+     "value": 0.05,
      "color": "#173A54"
-    },
-    {
-     "path": [
-      "Добыча"
-     ],
-     "value": 0.003813,
-     "color": "#112C3F"
     },
     {
      "path": [
       "Промышленность"
      ],
-     "value": 0.076058,
+     "value": 0.07,
      "color": "#4190CB"
     },
     {
      "path": [
-      "ЖКХ"
+      "Добыча"
      ],
-     "value": 0.031503,
+     "value": 0.0,
+     "color": "#112C3F"
+    },
+    {
+     "path": [
+      "Обрабатывающая промышленность"
+     ],
+     "value": 0.05,
+     "color": "#4190CB"
+    },
+    {
+     "path": [
+      "Электроэнергетика, газо- и водоснабжение"
+     ],
+     "value": 0.02,
      "color": "#26587E"
     },
     {
      "path": [
       "Строительство"
      ],
-     "value": 0.113855,
+     "value": 0.04,
      "color": "#326F9F"
     },
     {
      "path": [
-      "Услуги",
-      "Торговля, гостиницы и рестораны"
+      "Налоги на продукты за вычетом субсидий"
      ],
-     "value": 0.185954,
+     "value": 0.16,
+     "color": "#A6B9C6"
+    },
+    {
+     "path": [
+      "Сфера услуг",
+      "Транспорт и хранение"
+     ],
+     "value": 0.1,
      "color": "#80B5DC"
     },
     {
      "path": [
-      "Услуги",
-      "Транспорт, склады и коммуникации"
+      "Сфера услуг",
+      "Торговля и ремонт автотранспорта"
      ],
-     "value": 0.144041,
+     "value": 0.1,
      "color": "#80B5DC"
     },
     {
      "path": [
-      "Услуги",
-      "Финансы, страхование, бизнес и недвижимость"
+      "Сфера услуг",
+      "Госуправление, оборона и обязательное соцобеспечение"
      ],
-     "value": 0.184153,
+     "value": 0.1,
      "color": "#80B5DC"
     },
     {
      "path": [
-      "Услуги",
-      "Гос. услуги и безопасность"
+      "Сфера услуг",
+      "Гостиницы и общепит"
      ],
-     "value": 0.096278,
+     "value": 0.09,
      "color": "#80B5DC"
     },
     {
      "path": [
-      "Услуги",
-      "Образование"
+      "Сфера услуг",
+      "Операции с недвижимостью"
      ],
-     "value": 0.055566,
+     "value": 0.08,
      "color": "#80B5DC"
     },
     {
      "path": [
-      "Услуги",
-      "Здравоохранение"
+      "Сфера услуг",
+      "Финансы и страхование"
      ],
-     "value": 0.023642,
+     "value": 0.06,
      "color": "#80B5DC"
     },
     {
      "path": [
-      "Услуги",
-      "Искусство, развлечения и отдых"
+      "Сфера услуг",
+      "Прочие услуги"
      ],
-     "value": 0.015749,
-     "color": "#80B5DC"
-    },
-    {
-     "path": [
-      "Услуги",
-      "Фин. посредничество"
-     ],
-     "value": 0,
+     "value": 0.15,
      "color": "#80B5DC"
     }
    ],
-   "empty": false
+   "empty": false,
+   "econSharePrecision": 1,
+   "totalShare": 107.0,
+   "partial": true,
+   "coveragePrecision": 1
   },
-  "p2-food_chart": {
+  "p1-generation_chart": {
    "categories": [
-    "Африка",
     "Кабо-Верде"
    ],
    "series": [
     {
-     "name": "Прочее",
+     "name": "Нефтепродукты и прочее ископаемое топливо",
      "values": [
-      null,
-      1162.92
+      0.742268
      ],
-     "color": "#D9D9D980"
+     "color": "#0C1D2A"
     },
     {
-     "name": "Сахар",
+     "name": "Ветроэнергетика",
      "values": [
-      null,
-      175.83
-     ],
-     "color": "#B3C5CE"
-    },
-    {
-     "name": "Молоко",
-     "values": [
-      null,
-      179.76
-     ],
-     "color": "#C0DAEE"
-    },
-    {
-     "name": "Пшеница",
-     "values": [
-      null,
-      315.64
-     ],
-     "color": "#80B5DC"
-    },
-    {
-     "name": "Кукуруза",
-     "values": [
-      null,
-      401.28
+      0.164948
      ],
      "color": "#4190CB"
     },
     {
-     "name": "Рис",
+     "name": "Солнечная энергетика",
      "values": [
-      null,
-      558.18
-     ],
-     "color": "#112C3F"
-    },
-    {
-     "name": "",
-     "values": [
-      2556.0
+      0.092784
      ],
      "color": "#C0DAEE"
     }
    ]
   },
-  "p2-inbound_arrivals_chart": {
+  "p1-agro_chart": {
    "categories": [
-    "Великобритания",
-    "Португалия",
-    "Германия",
-    "Бельгия",
-    "Франция",
-    "Прочие"
+    "Ресурсы",
+    "Использование",
+    "Ресурсы",
+    "Использование",
+    "Ресурсы",
+    "Использование",
+    "Ресурсы",
+    "Использование",
+    "Ресурсы",
+    "Использование"
    ],
    "series": [
     {
+     "name": "Потребление и др.",
+     "color": "#112C3F",
      "values": [
-      0.3,
-      0.12,
-      0.12,
-      0.08,
-      0.08,
-      0.3
-     ]
-    }
-   ]
-  },
-  "p1-top_com_chart": {
-   "categories": [
-    "Соль"
-   ],
-   "series": [
+      null,
+      0.08652335000000001,
+      null,
+      0.00581823,
+      null,
+      0.00652601,
+      null,
+      0.0104007,
+      null,
+      0.01875596
+     ],
+     "labels": {
+      "points": {
+       "3": {
+        "delete": true
+       },
+       "5": {
+        "delete": true
+       }
+      }
+     }
+    },
     {
-     "name": "Share in %",
+     "name": "Переработка ",
+     "color": "#4190CB",
      "values": [
-      1e-05
-     ]
+      null,
+      0.04641233,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      0.00418413
+     ],
+     "labels": {
+      "points": {
+       "9": {
+        "delete": true
+       }
+      }
+     }
+    },
+    {
+     "name": "Экспорт",
+     "color": "#C0DAEE",
+     "values": [
+      null,
+      1.396e-05,
+      null,
+      4.33e-06,
+      null,
+      7e-07,
+      null,
+      1e-08,
+      null,
+      null
+     ],
+     "labels": {
+      "points": {
+       "1": {
+        "delete": true
+       },
+       "3": {
+        "delete": true
+       },
+       "5": {
+        "delete": true
+       },
+       "7": {
+        "delete": true
+       }
+      }
+     }
+    },
+    {
+     "name": "Производство",
+     "color": "#808080",
+     "values": [
+      0.03011457,
+      null,
+      0.00605361,
+      null,
+      0.00649997,
+      null,
+      0.00998737,
+      null,
+      0.02294,
+      null
+     ],
+     "labels": {
+      "points": {
+       "2": {
+        "delete": true
+       },
+       "4": {
+        "delete": true
+       }
+      }
+     }
+    },
+    {
+     "name": "Изменение запасов",
+     "color": "#BFBFBF",
+     "values": [
+      0.01392708,
+      null,
+      -0.00023125999999999998,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "labels": {
+      "points": {
+       "2": {
+        "delete": true
+       }
+      }
+     }
+    },
+    {
+     "name": "Импорт",
+     "color": "#D9D9D9",
+     "values": [
+      0.08890799,
+      null,
+      2.1e-07,
+      null,
+      2.6739999999999998e-05,
+      null,
+      0.00041334,
+      null,
+      9e-08,
+      null
+     ],
+     "labels": {
+      "points": {
+       "2": {
+        "delete": true
+       },
+       "4": {
+        "delete": true
+       },
+       "6": {
+        "delete": true
+       },
+       "8": {
+        "delete": true
+       }
+      }
+     }
     }
    ],
-   "valCeiling": 1,
-   "valHeadroom": 0.5,
-   "rankChars": 4,
-   "valNumFmt": "0.000%",
-   "labelNumFmt": "0.000%",
-   "valUnit": 1e-05
+   "valAuto": true,
+   "labelNumFmt": "0.0",
+   "sourceUnit": "million-tonnes",
+   "valueScale": 1.0,
+   "valUnit": 0.05,
+   "valMin": -0.05,
+   "valMax": 0.15000000000000002,
+   "stockLayout": "signed-resource-adjustment",
+   "valueUnit": "млн тонн",
+   "sourceYear": 2023,
+   "cropGroups": [
+    "Сахарный тростник",
+    "Томаты",
+    "Кокосы",
+    "Other pulses n.e.c.",
+    "Остальные"
+   ],
+   "sourceGroups": [
+    {
+     "prefix": "top_1",
+     "sourceName": "Sugar cane",
+     "name": "Сахарный тростник",
+     "prod": 0.02294,
+     "imp": 9e-08,
+     "proc": 0.00418413,
+     "exp": 0.0,
+     "stockSupply": 0.0,
+     "stockUse": 0,
+     "rest": 0.01875596,
+     "rawStock": 0.0,
+     "residual": 0.01875596,
+     "supply": 0.02294009,
+     "positiveSupply": 0.02294009,
+     "use": 0.02294009
+    },
+    {
+     "prefix": "top_2",
+     "sourceName": "Tomatoes",
+     "name": "Томаты",
+     "prod": 0.00998737,
+     "imp": 0.00041334,
+     "proc": 0.0,
+     "exp": 1e-08,
+     "stockSupply": 0.0,
+     "stockUse": 0,
+     "rest": 0.0104007,
+     "rawStock": 0.0,
+     "residual": 0.0104007,
+     "supply": 0.01040071,
+     "positiveSupply": 0.01040071,
+     "use": 0.01040071
+    },
+    {
+     "prefix": "top_3",
+     "sourceName": "Coconuts, in shell",
+     "name": "Кокосы",
+     "prod": 0.00649997,
+     "imp": 2.6739999999999998e-05,
+     "proc": 0.0,
+     "exp": 7e-07,
+     "stockSupply": 0.0,
+     "stockUse": 0,
+     "rest": 0.00652601,
+     "rawStock": 0.0,
+     "residual": 0.00652601,
+     "supply": 0.00652671,
+     "positiveSupply": 0.00652671,
+     "use": 0.00652671
+    },
+    {
+     "prefix": "top_4",
+     "sourceName": "Other pulses n.e.c.",
+     "name": "Other pulses n.e.c.",
+     "prod": 0.00605361,
+     "imp": 2.1e-07,
+     "proc": 0.0,
+     "exp": 4.33e-06,
+     "stockSupply": -0.00023125999999999998,
+     "stockUse": 0,
+     "rest": 0.00581823,
+     "rawStock": -0.00023125999999999998,
+     "residual": 0.00581823,
+     "supply": 0.00582256,
+     "positiveSupply": 0.00605382,
+     "use": 0.00582256
+    },
+    {
+     "prefix": "others",
+     "sourceName": "Остальные",
+     "name": "Остальные",
+     "prod": 0.03011457,
+     "imp": 0.08890799,
+     "proc": 0.04641233,
+     "exp": 1.396e-05,
+     "stockSupply": 0.01392708,
+     "stockUse": 0,
+     "rest": 0.08652335000000001,
+     "rawStock": 0.01392708,
+     "residual": 0.08652335000000001,
+     "supply": 0.13294964,
+     "positiveSupply": 0.13294964,
+     "use": 0.13294964
+    }
+   ],
+   "nativeTitle": "Сельское хозяйство, млн тонн, 2023 г."
   },
-  "p2-rail_usage_chart": null,
-  "p2-rail_status_chart": null,
-  "p1-fishing_catch_chart#2": {
+  "p1-fishing_catch_chart": {
+   "kind": "bar",
+   "barDir": "bar",
+   "grouping": "clustered",
    "categories": [
     "Прочие",
     "Моллюски без уточнения группы",
+    "Другие рыбы",
     "Скумбрии и макрели",
     "Рыбы без уточнения вида",
     "Тунцы и пеламиды"
    ],
    "series": [
     {
+     "name": "Вылов",
      "values": [
-      0.10805000000000055,
-      0.03631,
-      0.17325,
-      1.72388,
-      3.5054399999999997
+      0.027656,
+      0.036312,
+      0.080402,
+      0.173249,
+      1.723881,
+      3.505433
      ],
-     "name": "#REF!",
-     "color": "#4190CB",
      "format": "0",
      "labels": {
       "points": {
        "0": {
-        "numFmt": "0.0"
+        "numFmt": "0.00"
        },
        "1": {
         "numFmt": "0.00"
@@ -2391,32 +1640,55 @@
        },
        "4": {
         "numFmt": "0.0"
+       },
+       "5": {
+        "numFmt": "0.0"
        }
       }
      }
     }
    ],
+   "valMin": 0,
+   "valMax": 4.0,
    "valUnit": 1.0,
+   "valAuto": true,
    "labelNumFmt": "0",
-   "valNumFmt": "0"
+   "valNumFmt": "0.0",
+   "sourceUnit": "tonnes",
+   "valueScale": 0.001,
+   "valueUnit": "тыс. тонн",
+   "sourceYear": null,
+   "sourceIndices": [
+    6,
+    5,
+    4,
+    3,
+    2,
+    1
+   ],
+   "nativeTitle": "Вылов, тыс. тонн"
   },
-  "p1-fishing_processed_chart#2": {
+  "p1-fishing_processed_chart": {
+   "kind": "bar",
+   "barDir": "bar",
+   "grouping": "clustered",
    "categories": [
-    "Прочие",
+    "Скумбрия замороженная",
+    "Рыбий жир",
     "Мука из тунца",
     "Тунцы и пеламиды готовые/консерв.",
     "Тунцы замороженные"
    ],
    "series": [
     {
+     "name": "Переработанная продукция",
      "values": [
-      0.975,
+      0.375,
+      0.6,
       1.099,
       2.293,
       5.415
      ],
-     "name": "v",
-     "color": "#4190CB",
      "format": "0",
      "labels": {
       "points": {
@@ -2428,689 +1700,268 @@
        },
        "2": {
         "numFmt": "0.0"
+       },
+       "3": {
+        "numFmt": "0.0"
+       },
+       "4": {
+        "numFmt": "0"
        }
       }
      }
     }
    ],
-   "plot": {
-    "x": 0.5581981641578572,
-    "y": 0.011321348452830761,
-    "w": 0.39556585232960567,
-    "h": 0.8899011111111113
-   },
-   "plotLayout": true,
+   "valMin": 0,
+   "valMax": 8,
    "valUnit": 2,
+   "valAuto": true,
    "labelNumFmt": "0",
-   "valNumFmt": "0"
-  },
-  "p2-exp_ru_chart_alt": {
-   "categories": [
-    "2014",
-    "2015",
-    "2016",
-    "2017",
-    "2018",
-    "2019",
-    "2020",
-    "2021"
+   "valNumFmt": "0",
+   "sourceUnit": "tonnes",
+   "valueScale": 0.001,
+   "valueUnit": "тыс. тонн",
+   "sourceYear": null,
+   "sourceIndices": [
+    5,
+    4,
+    3,
+    2,
+    1
    ],
-   "valNumFmt": "#,##0",
+   "nativeTitle": "Переработанная продукция, тыс. тонн"
+  },
+  "p2-food_chart": {
+   "categories": [
+    "Мир",
+    "Кабо-Верде"
+   ],
    "series": [
     {
+     "name": "Прочее",
+     "color": "#D9D9D980",
      "values": [
-      4.42,
-      18.87,
-      0.81,
-      0.27,
-      39.29,
-      6.35,
-      0.04,
-      24.28
+      null,
+      1162.92
+     ]
+    },
+    {
+     "name": "Сахар",
+     "color": "#B3C5CE",
+     "values": [
+      null,
+      175.83
+     ]
+    },
+    {
+     "name": "Молоко и молочные продукты",
+     "color": "#C0DAEE",
+     "values": [
+      null,
+      179.76
+     ]
+    },
+    {
+     "name": "Пшеница",
+     "color": "#80B5DC",
+     "values": [
+      null,
+      315.64
+     ]
+    },
+    {
+     "name": "Кукуруза",
+     "color": "#4190CB",
+     "values": [
+      null,
+      401.28
+     ]
+    },
+    {
+     "name": "Рис",
+     "color": "#112C3F",
+     "values": [
+      null,
+      558.18
+     ]
+    },
+    {
+     "name": "",
+     "color": "#C0DAEE",
+     "values": [
+      3016,
+      null
      ]
     }
    ],
-   "valUnit": 10
+   "benchmarkScope": "world",
+   "benchmarkCategoryIndex": 0,
+   "countryCategoryIndex": 1,
+   "totals": [
+    3016,
+    2793.61
+   ],
+   "sourceUnit": "kcal/capita/day",
+   "sourceYear": 2023,
+   "valAuto": true,
+   "nativeTitle": "Калорийность рациона, ккал на человека в сутки, 2023 г."
   }
  },
- "boxes": {
-  "p2-pr_ru_list": [
-   712.0,
-   1299.31,
-   355.83,
-   220.23
-  ],
-  "p1-header_map#4": [
-   784.07,
-   53.61,
-   311.79,
-   220.48
-  ],
-  "p1-Oval 43": [
-   811.92,
-   118.15,
-   17.33,
-   17.33
-  ],
-  "p2-status_dpi": [
-   995.49,
-   663.47,
-   80.2,
-   22.62
-  ],
-  "p2-isl_text": [
-   930.1899999999999,
-   107.10999999999999,
-   134.21,
-   218.3
-  ],
-  "p2-islands_title": [
-   781.4,
-   83.14,
-   282.93,
-   24.23
-  ],
-  "p2-islands_text_1": [
-   781.4,
-   100.81,
-   148.8,
-   32.31
-  ],
-  "p2-rails_alt_islands_pop_share": [
-   791.3100000000001,
-   130.48,
-   139.25,
-   167.43
-  ],
-  "p2-infra_legend_capital_icon": [
-   53.5,
-   531.87,
-   7.56,
-   7.56
-  ],
-  "p2-infra_legend_capital_text": [
-   59.65,
-   524.84,
-   108.4,
-   21.0
-  ],
-  "p2-infra_legend_auto_icon": [
-   53.5,
-   550.21,
-   8.74,
-   0.0
-  ],
-  "p2-infra_legend_auto_text": [
-   59.65,
-   539.84,
-   110.09,
-   21.0
-  ],
-  "p2-infra_legend_avia_text": [
-   201.31,
-   524.84,
-   107.03,
-   21.0
-  ],
-  "p2-infra_legend_avia_rect": [
-   194.3,
-   529.11,
-   11.17,
-   11.17
-  ],
-  "p2-Graphic 3802": [
-   196.11,
-   530.91,
-   7.56,
-   7.56
-  ],
-  "p2-infra_legend_ports_text": [
-   201.31,
-   539.84,
-   101.21,
-   21.0
-  ],
-  "p2-Rectangle 3809": [
-   194.3,
-   544.11,
-   11.17,
-   11.17
-  ],
-  "p2-Graphic 3810": [
-   195.45,
-   545.25,
-   8.88,
-   8.88
-  ],
-  "p2-metrics_18_alt_name": [
-   731.9,
-   760.94,
-   166.66,
-   35.54
-  ],
-  "p2-gsma_dig_cons_rank": [
-   731.9,
-   788.97,
-   67.32,
-   26.66
-  ],
-  "p2-metrics_18_alt_year": [
-   731.9,
-   807.5600000000001,
-   116.62,
-   16.16
-  ],
-  "p2-metrics_18_alt_comment": [
-   731.9,
-   816.2900000000001,
-   136.33,
-   16.16
-  ],
-  "p1-fishing_catch_info#2": [
-   48.180000000000064,
-   1016.72,
-   168.6,
-   28.73
-  ],
-  "p1-fishing_catch_chart_source#2": [
-   62.60000000000002,
-   1234.1,
-   298.28,
-   24.09
-  ],
-  "p1-fishing_catch_chart#2": [
-   47.620000000000005,
-   1054.8999999999999,
-   219.21,
-   188.97
-  ],
-  "p1-fishing_title#2": [
-   48.07000000000005,
-   996.28,
-   96.44,
-   21.19
-  ],
-  "p1-fishing_processed_info#2": [
-   266.59000000000003,
-   1016.72,
-   189.8,
-   28.73
-  ],
-  "p1-fishing_processed_chart#2": [
-   259.94000000000005,
-   1054.8999999999999,
-   182.71815353425077,
-   188.98
-  ],
-  "p2-median_speed_fixed_internet_ookla_source": [
-   850.6,
-   819.75,
-   93.65,
-   19.39
-  ],
-  "p2-isExportTitle": [
-   408.03,
-   1299.31,
-   308.27,
-   24.23
-  ],
-  "p2-exp_ru_title_alt": [
-   416.4399999999998,
-   1325.2099999999998,
-   329.89,
-   22.62
-  ],
-  "p2-exp_ru_chart_alt": [
-   396.03,
-   1345.36,
-   307.46,
-   160.83
-  ],
-  "p2-gov_exp_on_edu_%_gdp": [
-   424.37,
-   919.6,
-   83.6,
-   29.08
-  ],
-  "p1-el_rank": [
-   495.00600000000003,
-   1312.09,
-   59.32,
-   29.08
-  ],
-  "p1-el_firms_rank": [
-   604.836,
-   1312.09,
-   59.32,
-   29.08
-  ],
-  "p1-el_losses": [
-   671.27,
-   1312.09,
-   53.21600000000001,
-   29.08
-  ],
-  "p1-el_losses_africa": [
-   711.286,
-   1312.09,
-   72.63,
-   29.08
-  ],
-  "p1-el_losses_africa#2": [
-   711.286,
-   1331.48,
-   94.31,
-   29.08
-  ],
-  "p2-ind_internet_rank": [
-   771.9159999999999,
-   608.89,
-   72.18,
-   29.08
-  ],
-  "p2-ind_mob": [
-   863.8,
-   608.89,
-   62.11200000000001,
-   29.08
-  ],
-  "p2-ind_mob_rank": [
-   912.712,
-   608.89,
-   66.87,
-   29.08
-  ],
-  "p2-broad_mob_conn": [
-   731.9,
-   722.75,
-   53.21600000000001,
-   29.08
-  ],
-  "p2-broad_mob_conn_rank": [
-   771.9159999999999,
-   722.75,
-   65.54,
-   29.08
-  ],
-  "p2-h_spend_sh_gdp_rank": [
-   107.8,
-   1160.2,
-   61.232000000000006,
-   29.08
-  ],
-  "p2-fert_rate": [
-   213.87,
-   1160.2,
-   43.440000000000005,
-   29.08
-  ],
-  "p2-fert_rate_rank": [
-   260.7,
-   1160.2,
-   61.232000000000006,
-   29.08
-  ],
-  "p2-out_pocket_exp_rank": [
-   260.7,
-   1218.59,
-   61.232000000000006,
-   29.08
-  ],
-  "p2-beds_per_10000": [
-   393.46,
-   1218.59,
-   52.336000000000006,
-   29.08
-  ],
-  "p2-tour_dir_gdp": [
-   337.96,
-   662.43,
-   66.56,
-   29.08
-  ],
-  "p2-TextBox 3992": [
-   391.32,
-   662.43,
-   58.93,
-   29.08
-  ],
-  "p2-TextBox 3993": [
-   391.32,
-   682.93,
-   67.84,
-   25.85
-  ],
-  "p2-tour_dir_empl": [
-   337.96,
-   750.65,
-   66.56,
-   29.08
-  ],
-  "p2-TextBox 3998": [
-   391.32,
-   750.65,
-   58.93,
-   29.08
-  ],
-  "p2-TextBox 3999": [
-   391.32,
-   769.54,
-   67.84,
-   25.85
-  ]
- },
- "hidden": [
-  "p1-Chart 3596",
-  "p1-Oval 15",
-  "p1-Oval 3588",
-  "p1-Oval 3594",
-  "p1-Oval 38",
-  "p1-TextBox 3598",
-  "p1-TextBox 3599",
-  "p1-TextBox 3600",
-  "p1-agro_alt_equatorial_guinea_graph",
-  "p1-agro_alt_equatorial_guinea_info",
-  "p1-agro_alt_equatorial_guinea_source",
-  "p1-agro_alt_equatorial_guinea_title",
-  "p1-debt_title#3",
-  "p1-fishing_catch_chart",
-  "p1-fishing_catch_chart_source",
-  "p1-fishing_catch_info",
-  "p1-fishing_processed_alt_comoros",
-  "p1-fishing_processed_alt_guinea_bissau",
-  "p1-fishing_processed_alt_san_tome",
-  "p1-fishing_processed_alt_somalia",
-  "p1-fishing_processed_chart",
-  "p1-fishing_processed_info",
-  "p1-fishing_title",
-  "p1-header_map",
-  "p1-header_map#2",
-  "p1-header_map#3",
-  "p1-header_map#5",
-  "p1-header_map#6",
-  "p1-poll_fuels_hh",
-  "p1-poll_fuels_hh_comment",
-  "p1-poll_fuels_hh_rank",
-  "p1-poll_fuels_hh_year",
-  "p1-poll_fuels_hh_year#2",
-  "p1-res_comment",
-  "p1-res_star",
-  "p1-sources_metrics_alt_south_sudan",
-  "p1-top_com_10_rank",
-  "p1-top_com_10_rank#2",
-  "p1-top_com_10_rank#3",
-  "p1-top_com_1_rank",
-  "p1-top_com_1_rank#2",
-  "p1-top_com_1_rank#3",
-  "p1-top_com_1_rank#4",
-  "p1-top_com_1_rank#5",
-  "p1-top_com_1_rank#6",
-  "p1-top_com_1_rank#7",
-  "p1-top_com_1_share",
-  "p1-top_com_1_share#2",
-  "p1-top_com_1_share#3",
-  "p1-top_com_1_share#4",
-  "p1-top_com_2_rank",
-  "p1-top_com_2_rank#2",
-  "p1-top_com_2_rank#3",
-  "p1-top_com_3_rank",
-  "p1-top_com_4_rank",
-  "p1-top_com_5_rank",
-  "p1-top_com_5_rank#2",
-  "p1-top_com_5_rank#3",
-  "p1-top_com_6_rank",
-  "p1-top_com_7_rank",
-  "p1-top_com_7_rank#2",
-  "p1-top_com_7_rank#3",
-  "p1-top_com_8_rank",
-  "p1-top_com_9_rank",
-  "p1-top_com_alt_chad_prod",
-  "p1-top_com_alt_chad_text",
-  "p1-top_com_alt_djibouti",
-  "p1-top_com_alt_djibouti#2",
-  "p1-top_com_alt_eswatini_prod",
-  "p1-top_com_alt_eswatini_text",
-  "p1-top_com_alt_lesotho_prod",
-  "p1-top_com_alt_lesotho_text",
-  "p1-top_com_alt_source",
-  "p1-top_com_alt_source#2",
-  "p1-top_com_alt_source#3",
-  "p1-top_com_alt_source#4",
-  "p1-top_com_alt_source_djibouti",
-  "p1-top_com_alt_source_djibouti#2",
-  "p1-top_com_alt_south_sudan_prod",
-  "p1-top_com_alt_south_sudan_text",
-  "p1-top_com_chart",
-  "p1-top_com_chart_alt_djibouti",
-  "p1-top_com_chart_alt_djibouti#2",
-  "p1-top_com_info",
-  "p1-top_com_info_alt_chad_prod",
-  "p1-top_com_info_alt_djibouti",
-  "p1-top_com_info_alt_djibouti#2",
-  "p1-top_com_info_alt_eswatini_prod",
-  "p1-top_com_info_alt_lesotho_prod",
-  "p1-top_com_info_alt_south_sudan_prod",
-  "p1-top_com_info_com_1",
-  "p1-top_com_info_com_1#2",
-  "p1-top_com_info_com_1#3",
-  "p1-top_com_info_com_1#4",
-  "p1-top_com_source",
-  "p1-top_com_source#2",
-  "p1-top_com_source#3",
-  "p1-top_com_source#4",
-  "p1-top_com_source#5",
-  "p1-top_com_subtitle",
-  "p1-top_com_subtitle#2",
-  "p1-top_com_subtitle#3",
-  "p1-top_com_subtitle#4",
-  "p1-top_com_subtitle#5",
-  "p1-top_com_subtitle#6",
-  "p1-top_com_subtitle#7",
-  "p1-top_com_text",
-  "p1-top_com_text#2",
-  "p1-top_com_text#3",
-  "p1-top_com_text#4",
-  "p1-top_com_text#5",
-  "p2-ExportTitle_liberia",
-  "p2-ExportTitle_senegal",
-  "p2-TextBox 3484",
-  "p2-TextBox 3485",
-  "p2-TextBox 3598",
-  "p2-TextBox 3626",
-  "p2-TextBox 3630",
-  "p2-TextBox 3738",
-  "p2-TextBox 3742",
-  "p2-TextBox 3744",
-  "p2-TextBox 3746",
-  "p2-TextBox 3754",
-  "p2-TextBox 3756",
-  "p2-TextBox 3758",
-  "p2-TextBox 3760",
-  "p2-TextBox 3761",
-  "p2-TextBox 3782",
-  "p2-TextBox 3784",
-  "p2-TextBox 3786",
-  "p2-TextBox 3788",
-  "p2-TextBox 3793",
-  "p2-TextBox 3795",
-  "p2-TextBox 3797",
-  "p2-TextBox 3799",
-  "p2-TextBox 4021",
-  "p2-TextBox 4024",
-  "p2-TextBox 49",
-  "p2-average_speed_fixed_internet_ispreview",
-  "p2-average_speed_fixed_internet_ispreview_rankaverage_speed_fixed_internet_ispreview_rank",
-  "p2-average_speed_fixed_internet_ispreview_source",
-  "p2-benchmark_made_rec_paym_value",
-  "p2-edu_explanation_south_sudan",
-  "p2-exp_ru_chart",
-  "p2-exp_ru_chart_alt_liberia",
-  "p2-exp_ru_chart_alt_senegal",
-  "p2-exp_ru_title",
-  "p2-exp_ru_title_alt_liberia",
-  "p2-exp_ru_title_alt_senegal",
-  "p2-food_comment_alt_equatorial_guinea",
-  "p2-food_info_alt_equatorial_guinea",
-  "p2-food_info_alt_equatorial_guinea#2",
-  "p2-food_source_alt_equatorial_guinea",
-  "p2-food_title_alt_equatorial_guinea",
-  "p2-imp_ru_chart_alt",
-  "p2-imp_ru_title_alt",
-  "p2-inbound_arrivals_chart_alt_djibouti",
-  "p2-inbound_arrivals_title_alt_djibouti",
-  "p2-inbound_arrivals_title_alt_liberia",
-  "p2-inbound_arrivals_title_alt_mauritania",
-  "p2-inbound_arrivals_title_alt_somalia",
-  "p2-inbound_arrivals_title_alt_south_sudan",
-  "p2-infra_legend_rails_exist_text",
-  "p2-infra_legend_rails_exist_text#2",
-  "p2-infra_legend_rails_prop_text",
-  "p2-isImportTitle",
-  "p2-landlocked_ports_alternative_1",
-  "p2-landlocked_ports_alternative_2",
-  "p2-landlocked_ports_comments_ru",
-  "p2-landlocked_ports_general",
-  "p2-made_rec_paym",
-  "p2-made_rec_paym_year",
-  "p2-port_1_card#2",
-  "p2-port_comment_djibouti",
-  "p2-ports_alt_caption",
-  "p2-ports_alt_caption#2",
-  "p2-ports_alt_title",
-  "p2-ports_title#2",
-  "p2-rail_km",
-  "p2-rail_km_rank",
-  "p2-rail_status_chart",
-  "p2-rail_title",
-  "p2-rail_usage_chart",
-  "p2-rails_alt_burundi_text",
-  "p2-rails_alt_burundi_title",
-  "p2-rails_alt_car_text",
-  "p2-rails_alt_car_title",
-  "p2-rails_alt_chad_text",
-  "p2-rails_alt_chad_title",
-  "p2-rails_alt_eq_guinea_text",
-  "p2-rails_alt_eq_guinea_title",
-  "p2-rails_alt_gambia_subtitle",
-  "p2-rails_alt_gambia_subtitle#2",
-  "p2-rails_alt_gambia_text",
-  "p2-rails_alt_gambia_text#2",
-  "p2-rails_alt_guinea_bissau_text",
-  "p2-rails_alt_guinea_bissau_title",
-  "p2-rails_alt_lybia_text",
-  "p2-rails_alt_lybia_title",
-  "p2-rails_alt_mali_text",
-  "p2-rails_alt_mali_title",
-  "p2-rails_alt_mali_title#2",
-  "p2-rails_alt_niger_text",
-  "p2-rails_alt_niger_title",
-  "p2-rails_alt_rwanda_text",
-  "p2-rails_alt_rwanda_title",
-  "p2-rails_alt_somalia_text",
-  "p2-rails_alt_somalia_title",
-  "p2-rails_alt_south_sudan_text",
-  "p2-rails_alt_south_sudan_title",
-  "p2-rem_chart_alt_equatorial_guinea",
-  "p2-rem_chart_alt_equatorial_guinea#2",
-  "p2-toc_back",
-  "p2-total_visitors_mln_alt_djibouti",
-  "p2-total_visitors_mln_alt_somalia",
-  "p2-tour_dir_empl_alt_djibouti",
-  "p2-tour_dir_empl_alt_guinea_bissau",
-  "p2-tour_dir_gdp_alt_djibouti",
-  "p2-tour_dir_gdp_alt_guinea_bissau",
-  "p2-tourism_alt_chart_mauritania",
-  "p2-tourism_alt_chart_south_sudan",
-  "p2-tourism_alt_info_equatorial_guinea",
-  "p2-tourism_alt_info_guinea_bissau",
-  "p2-tourism_alt_info_liberia",
-  "p2-tourism_alt_info_mauritania",
-  "p2-tourism_alt_info_somalia",
-  "p2-tourism_alt_info_south_sudan",
-  "p2-tourism_alt_subtitle_equatorial_guinea",
-  "p2-tourism_alt_title_djibouti",
-  "p2-tourism_alt_title_equatorial_guinea",
-  "p2-tourism_alt_title_guinea_bissau",
-  "p2-tourism_alt_title_liberia",
-  "p2-tourism_alt_title_mauritania",
-  "p2-tourism_alt_title_somalia",
-  "p2-tourism_alt_title_south_sudan",
-  "p2-tourism_chart_somalia",
-  "p2-tourism_info_alt_djibouti",
-  "p2-tourism_info_alt_mauritania",
-  "p2-tourism_info_alt_somalia",
-  "p2-tourism_info_alt_south_sudan",
-  "p2-tourism_note_alt_djibouti",
-  "p2-tourism_note_alt_mauritania",
-  "p2-tourism_note_alt_somalia",
-  "p2-tourism_note_alt_south_sudan",
-  "p2-tourism_note_burundi",
-  "p2-tourism_note_gabon",
-  "p2-tr_ru_source#2",
-  "p2-tr_ru_source#3",
-  "p2-tr_ru_source#4",
-  "p2-tr_ru_source#5",
-  "p2-Прямая соединительная линия 3632",
-  "p2-Прямая соединительная линия 3632#2",
-  "p2-Прямая соединительная линия 3633",
-  "p2-Прямая соединительная линия 3644",
-  "p2-Прямая соединительная линия 3646",
-  "p2-Рисунок 134",
-  "p2-Рисунок 140",
-  "p2-Рисунок 55#2",
-  "p2-Рисунок 92"
- ],
  "tables": {
-  "p3-pr_1_table": {
-   "name": "",
-   "values": [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
-   ]
-  },
-  "p3-pr_2_table": {
-   "name": "",
-   "values": [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
-   ]
-  },
-  "p2-rails_alt_islands_pop_share": {
+  "p2-domestic_agenda_table": {
    "cells": [
-    null,
     [
-     "Сантьягу",
-     "56%"
+     "Дата",
+     "Событие и контекст"
     ],
     [
-     "Сан-Висенти",
-     "15%"
+     "",
+     ""
     ],
     [
-     "Сал",
-     "7%"
+     "",
+     ""
     ],
     [
-     "Прочие",
-     "22%"
+     "",
+     ""
+    ],
+    [
+     "",
+     ""
+    ],
+    [
+     "",
+     ""
     ]
    ],
-   "rowHeights": [
-    36.91,
-    32.63,
-    32.63,
-    32.63,
-    32.63
+   "cellRuns": [
+    [
+     [
+      "Дата"
+     ],
+     [
+      "Событие и контекст"
+     ]
+    ],
+    [
+     [
+      ""
+     ],
+     [
+      ""
+     ]
+    ],
+    [
+     [
+      ""
+     ],
+     [
+      ""
+     ]
+    ],
+    [
+     [
+      ""
+     ],
+     [
+      ""
+     ]
+    ],
+    [
+     [
+      ""
+     ],
+     [
+      ""
+     ]
+    ],
+    [
+     [
+      ""
+     ],
+     [
+      ""
+     ]
+    ]
+   ]
+  },
+  "p3-international_agenda_table": {
+   "cells": [
+    [
+     "Дата",
+     "Событие и контекст"
+    ],
+    [
+     "",
+     ""
+    ],
+    [
+     "",
+     ""
+    ],
+    [
+     "",
+     ""
+    ],
+    [
+     "",
+     ""
+    ],
+    [
+     "",
+     ""
+    ]
+   ],
+   "cellRuns": [
+    [
+     [
+      "Дата"
+     ],
+     [
+      "Событие и контекст"
+     ]
+    ],
+    [
+     [
+      ""
+     ],
+     [
+      ""
+     ]
+    ],
+    [
+     [
+      ""
+     ],
+     [
+      ""
+     ]
+    ],
+    [
+     [
+      ""
+     ],
+     [
+      ""
+     ]
+    ],
+    [
+     [
+      ""
+     ],
+     [
+      ""
+     ]
+    ],
+    [
+     [
+      ""
+     ],
+     [
+      ""
+     ]
+    ]
    ]
   }
- },
- "sheet3": 2
+ }
 }

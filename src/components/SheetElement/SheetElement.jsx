@@ -91,67 +91,77 @@ const SheetElement = ({ element }) => {
       // заливками, границами и полями. Объединений в шаблоне нет.
       const table = element.table;
       if (!table) return null;
-      const border = (line) => (line ? `${line.w}px solid ${line.color}` : undefined);
+      const fiscal = element.name === 'public_finances_table' && table.rows.length > 1;
+      // PowerPoint отводит шапке госфинансов остаток высоты рамки,
+      // сохраняя исходную высоту всех строк с данными.
+      const headerHeight = fiscal
+        ? Math.max(table.rows[0].h, h - table.rows.slice(1).reduce((sum, row) => sum + row.h, 0))
+        : undefined;
+      const border = (line) => (line ? line.w + 'px solid ' + line.color : undefined);
       return (
-        // Высота карточки зафиксирована рамкой из раскладки и одинакова
-        // у всех стран: свободное место распределяется по строкам поровну
-        // (flexGrow), как это делает PowerPoint при растянутой таблице.
         <div
           className="sheet-el"
           style={{ ...style, display: 'flex', flexDirection: 'column' }}
         >
-          {table.rows.map((row, rowIndex) => (
-            // высота строки в шаблоне — минимум (h="0"), излишек рамки
-            // делится между строками поровну
-            // eslint-disable-next-line react/no-array-index-key
-            <div
-              key={rowIndex}
-              style={{
-                display: 'flex',
-                // высоты строк считает импорт — те же числа уходят
-                // в tr/@h обеих выгрузок; при переполнении строка
-                // растёт, ничего не срезается молча
-                height: table.rowHeights?.[rowIndex],
-                minHeight: table.rowHeights?.[rowIndex] ?? (row.h || undefined),
-                flexShrink: 0,
-              }}
-            >
-              {row.cells.map((cell, cellIndex) => (cell.merged ? null : (
-                <div
-                  // eslint-disable-next-line react/no-array-index-key
-                  key={cellIndex}
-                  style={{
-                    // слитая ячейка забирает ширину всех своих колонок
-                    width: cell.span > 1
-                      ? table.cols
-                        .slice(cellIndex, cellIndex + cell.span)
-                        .reduce((sum, col) => sum + col, 0)
-                      : table.cols[cellIndex],
-                    boxSizing: 'border-box',
-                    background: cell.fill || undefined,
-                    // общую границу PowerPoint рисует один раз, поэтому
-                    // сторона, уже нарисованная соседом, не повторяется
-                    borderLeft: row.cells[cellIndex - 1]?.lines?.r
-                      ? undefined : border(cell.lines.l),
+          {table.rows.map((row, rowIndex) => {
+            const height = table.rowHeights?.[rowIndex]
+              ?? (fiscal ? (rowIndex === 0 ? headerHeight : row.h) : undefined);
+            return (
+              <div
+                // eslint-disable-next-line react/no-array-index-key
+                key={rowIndex}
+                style={{ display: 'flex', height, minHeight: height ?? (row.h || undefined), flexShrink: 0 }}
+              >
+                {row.cells.map((cell, cellIndex) => {
+                  if (cell.merged) return null;
+                  const borders = {
+                    borderLeft: row.cells[cellIndex - 1]?.lines?.r ? undefined : border(cell.lines.l),
                     borderRight: border(cell.lines.r),
-                    borderTop: table.rows[rowIndex - 1]?.cells[cellIndex]?.lines?.b
-                      ? undefined : border(cell.lines.t),
+                    borderTop: table.rows[rowIndex - 1]?.cells[cellIndex]?.lines?.b ? undefined : border(cell.lines.t),
                     borderBottom: border(cell.lines.b),
-                    padding: cell.margins.map((m) => `${m}px`).join(' '),
-                    overflow: 'hidden',
-                    position: 'relative',
-                  }}
-                >
-                  {cell.text && (
-                    <SheetText text={cell.text} elementId={`${element.id}-r${rowIndex}c${cellIndex}`} />
-                  )}
-                </div>
-              )))}
-            </div>
-          ))}
+                  };
+                  return (
+                    <div
+                      // eslint-disable-next-line react/no-array-index-key
+                      key={cellIndex}
+                      style={{
+                        width: cell.span > 1
+                          ? table.cols.slice(cellIndex, cellIndex + cell.span).reduce((sum, col) => sum + col, 0)
+                          : table.cols[cellIndex],
+                        boxSizing: 'border-box',
+                        background: cell.fill || undefined,
+                        ...(fiscal ? {} : borders),
+                        padding: cell.margins.map((margin) => margin + 'px').join(' '),
+                        overflow: 'hidden',
+                        position: 'relative',
+                      }}
+                    >
+                      {/* Линии таблицы в PowerPoint не сдвигают текст внутри ячеек. */}
+                      {fiscal && (
+                        <div aria-hidden="true" className="sheet-el__overlay" style={{ inset: 0, ...borders }} />
+                      )}
+                      {cell.text && (
+                        <SheetText
+                          elementId={element.id + '-r' + rowIndex + 'c' + cellIndex}
+                          text={fiscal ? {
+                            ...cell.text,
+                            // Процентный интервал PPTX считается от обычной высоты строки Arial.
+                            paragraphs: cell.text.paragraphs.map((paragraph) => (
+                              paragraph.lineSpacing ? { ...paragraph, lineSpacing: 1.2 * paragraph.lineSpacing } : paragraph
+                            )),
+                          } : cell.text}
+                        />
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+            );
+          })}
         </div>
       );
     }
+
 
     case 'line': {
       const { headEnd, tailEnd } = element.line || {};

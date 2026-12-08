@@ -37,8 +37,10 @@ export const digitalMetricValue = (element, replacement, data) => {
     && data.median_speed_fixed_internet_ookla_source_sheet === 'Sheet1') {
     return [styledLine(lines[0], datedCaption(authored, data.median_speed_fixed_internet_ookla_year))];
   }
-  if (name === 'made_rec_paym_caption' && fromDigitalSource(data, 'made_rec_paym') && authored.includes('совершавшего')) {
-    return [styledLine(lines[0], datedCaption('Доля населения 15+, совершавшего цифровые платежи', data.made_rec_paym_year))];
+  if (name === 'made_rec_paym_caption' && fromDigitalSource(data, 'made_rec_paym')) {
+    const label = authored.replace(/,\s*(?:19|20)\d{2}\s*г\.\s*$/u, '');
+    const year = Number.isFinite(data.made_rec_paym) ? data.made_rec_paym_year : null;
+    return [styledLine(lines[0], datedCaption(label, year)), ...lines.slice(1)];
   }
   if (name === 'benchmark_made_rec_paym_value' && fromDigitalSource(data, 'benchmark_made_rec_paym') && lines.length > 1) {
     return [styledLine(lines[0], text), ...lines.slice(1)];

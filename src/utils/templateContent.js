@@ -13,6 +13,7 @@ import { template3Text, template3TourismText } from './template3Content';
 import { arialTextWidth, fitTemplateText, fitFilledTemplateNode, measureTemplateTextWidth } from './templateTextFit';
 import { populationTrendTitle } from './populationTitle';
 import { applyContent } from './content';
+import { WORLD_MAP_ID } from './worldMap';
 import { growthPointLabels } from './growthPointLabels';
 import { niceScale, rankColumnRight, RESOURCE_BAR_LABEL_FORMAT, RUSSIA_TRADE_SMALL_LABEL_FORMAT, textWidth } from './sheetChart';
 
@@ -529,8 +530,8 @@ const digitalPlatformsTable = (element, input) => {
   };
 };
 
-const publicFinancesFields = { доходы: 'rev', расходы: 'exp', балансбюджета: 'def' };
-const publicFinancesAmounts = { rev: 'rev_$_bln', exp: 'exp_$_mln', def: 'def_$_mln' };
+const publicFinancesFields = { доходы: 'rev', расходы: 'exp', балансбюджета: 'def', госдолг: 'debt' };
+const publicFinancesAmounts = { rev: 'rev_$_bln', exp: 'exp_$_mln', def: 'def_$_mln', debt: 'debt_$_bln' };
 const publicFinancesLabel = (cell) => scalar(cell?.text?.paragraphs).replace(/\s+/gu, '').toLowerCase();
 const publicFinancesPercent = (value) => {
   if (!Number.isFinite(value)) return '';
@@ -922,8 +923,9 @@ export const prepareTemplateContent = (country, canonicalContent, targetLayout, 
     const name = element.semanticName || element.name || id.replace(/^p\d+-/, '');
     if (element.hiddenDuplicate) { local.hidden.push(id); continue; }
     const infraLegend = targetLayout.templateId === 'template_3' && selectedProfile && page === 1
-      && (element.groupPath || []).includes('infra_map_legend');
-    if (infraLegend && name === 'infra_map_source' && !canonical.images?.['p2-infra_map']) {
+      && (/^infra_legend_/.test(name) || (element.groupPath || []).includes('infra_map_legend'));
+    const mapImage = canonical.images?.[WORLD_MAP_ID];
+    if (infraLegend && name === 'infra_map_source' && (!mapImage || mapImage.worldMap)) {
       local.hidden.push(id);
       continue;
     }

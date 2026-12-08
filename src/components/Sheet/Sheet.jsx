@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import SheetElement from '../SheetElement/SheetElement';
+import WorldMap from '../WorldMap/WorldMap';
 import { foodTotalWebBox } from '../../utils/foodTotalPositions';
 import { useSheet } from '../../contexts/SheetContext';
 import {
@@ -374,7 +375,7 @@ export const sheetElements = (page, content, country, sheetLayout = layout) => {
 
 const Sheet = ({ page, children }) => {
   const {
-    sheetContent: content, sheetLayout, country, isEditing, selectedId, setSelectedId, edits,
+    sheetContent: content, sheetLayout, country, isEditing, selectedId, setSelectedId, edits, worldMapViews, printing,
   } = useSheet();
   const holderRef = useRef(null);
   const [scale, setScale] = useState(1);
@@ -441,9 +442,9 @@ const Sheet = ({ page, children }) => {
           background,
         }}
       >
-        {shownElements.map((element) => (
-          <SheetElement key={element.id} element={element} />
-        ))}
+        {shownElements.map((element) => (element.image?.worldMap && worldMapViews
+          ? <WorldMap key={country.code} country={country} box={element.box} views={worldMapViews} printing={printing} />
+          : <SheetElement key={element.id} element={element} />))}
 
         {/* В режиме правки поверх листа лежат рамки текстовых блоков.
             Берутся из макета, а не из нарисованного: пустой блок тоже

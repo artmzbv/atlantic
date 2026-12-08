@@ -67,11 +67,11 @@
   "fdi_stock_year_header": "inward_FDI_stock_GDP_%_2025",
   "fdi_stock_number_format": "0",
   "availableSourceProfile": "available-source-rows",
-  "gdp_ppp_rank": 10,
-  "gdp_n_rank": 14,
+  "gdp_ppp_rank": 11,
+  "gdp_n_rank": 16,
   "pop_rank": 10,
   "sur_rank": 12,
-  "gdp_pc_ppp_rank": 13,
+  "gdp_pc_ppp_rank": 46,
   "inv_1": "Netherlands, The",
   "sh_inv_1": 19.538,
   "inv_2": "Germany",
@@ -261,7 +261,7 @@
   "ru_trade_source_sheet": "tr_ru",
   "ru_trade_source_book": "C:\\Users\\artem\\Desktop\\atlantic\\data.xlsx",
   "ind_internet": 89.77024003,
-  "ind_internet_year": 2025,
+  "ind_internet_year": "2025",
   "ind_internet_unit": "percent-population",
   "ind_internet_source": "Всемирный банк",
   "ind_internet_source_url": "https://data.worldbank.org/indicator/IT.NET.USER.ZS",
@@ -307,7 +307,7 @@
   "made_rec_paym_source": "Global Findex",
   "made_rec_paym_source_url": null,
   "made_rec_paym_unit": "fraction-population-15plus",
-  "made_rec_paym_year": 2024,
+  "made_rec_paym_year": "2024",
   "made_rec_paym_number_format": "0",
   "benchmark_made_rec_paym_value": 0.47,
   "benchmark_made_rec_paym_source_sheet": "Sheet1",
@@ -412,8 +412,8 @@
     "name": "Сельди, сардины и анчоусы",
     "tonnes": 189299,
     "cells": {
-     "name": "fish!H17",
-     "value": "fish!B17"
+     "name": "fish!H231",
+     "value": "fish!B231"
     }
    },
    {
@@ -421,8 +421,8 @@
     "name": "Тунцы и пеламиды",
     "tonnes": 54038.9,
     "cells": {
-     "name": "fish!I17",
-     "value": "fish!C17"
+     "name": "fish!I231",
+     "value": "fish!C231"
     }
    },
    {
@@ -430,8 +430,8 @@
     "name": "Карпы, караси и толстолобики",
     "tonnes": 22747,
     "cells": {
-     "name": "fish!J17",
-     "value": "fish!D17"
+     "name": "fish!J231",
+     "value": "fish!D231"
     }
    },
    {
@@ -439,8 +439,8 @@
     "name": "Ставриды, каранксы и сериолы",
     "tonnes": 19841.4,
     "cells": {
-     "name": "fish!K17",
-     "value": "fish!E17"
+     "name": "fish!K231",
+     "value": "fish!E231"
     }
    },
    {
@@ -448,17 +448,17 @@
     "name": "Мидии, устрицы и двустворчатые моллюски",
     "tonnes": 18220,
     "cells": {
-     "name": "fish!L17",
-     "value": "fish!F17"
+     "name": "fish!L231",
+     "value": "fish!F231"
     }
    },
    {
     "sourceIndex": 6,
     "name": "Прочие",
-    "tonnes": 51848.19999999995,
+    "tonnes": 51848.2,
     "cells": {
-     "name": "fish!M17",
-     "value": "fish!G17"
+     "name": "fish!M231",
+     "value": "fish!G231"
     }
    }
   ],
@@ -468,8 +468,8 @@
     "name": "Морская рыба замороженная",
     "tonnes": 88000,
     "cells": {
-     "name": "fish!V17",
-     "value": "fish!P17"
+     "name": "fish!V231",
+     "value": "fish!P231"
     }
    },
    {
@@ -477,8 +477,8 @@
     "name": "Рыбное филе свежее/охлажденное",
     "tonnes": 86265.921,
     "cells": {
-     "name": "fish!W17",
-     "value": "fish!Q17"
+     "name": "fish!W231",
+     "value": "fish!Q231"
     }
    },
    {
@@ -486,8 +486,8 @@
     "name": "Рыбное филе замороженное",
     "tonnes": 77086.518,
     "cells": {
-     "name": "fish!X17",
-     "value": "fish!R17"
+     "name": "fish!X231",
+     "value": "fish!R231"
     }
    },
    {
@@ -495,8 +495,8 @@
     "name": "Рыба готовая/консерв.",
     "tonnes": 26523,
     "cells": {
-     "name": "fish!Y17",
-     "value": "fish!S17"
+     "name": "fish!Y231",
+     "value": "fish!S231"
     }
    },
    {
@@ -504,17 +504,17 @@
     "name": "Рыбная мука",
     "tonnes": 23404.488,
     "cells": {
-     "name": "fish!Z17",
-     "value": "fish!T17"
+     "name": "fish!Z231",
+     "value": "fish!T231"
     }
    },
    {
     "sourceIndex": 6,
     "name": "Прочие",
-    "tonnes": 20955.14300000004,
+    "tonnes": 20955.143,
     "cells": {
-     "name": "fish!AA17",
-     "value": "fish!U17"
+     "name": "fish!AA231",
+     "value": "fish!U231"
     }
    }
   ],
@@ -542,7 +542,7 @@
   "sov_r_moodys_source": "Документ правительства Турции в SEC",
   "sov_r_fitch_source": "Fitch, 17.07.2026",
   "sov_r_checked_at": "2026-11-20",
-  "sov_r": "BB-",
+  "sov_r": "Ba3",
   "sov_sour": "Fitch",
   "sov_r_display_source": "Fitch",
   "sov_r_source_sheet": "sov_r",
@@ -666,8 +666,8 @@
   "generation_source": "Ember",
   "generation_source_url": "https://ember-energy.org/data/electricity-data-explorer/",
   "water_country": 95.9866257794699,
-  "water_sub_africa": 67.53578987119008,
-  "water_world": 91.45292314646265,
+  "water_sub_africa": 67.5357898711901,
+  "water_world": 91.4529231464627,
   "water_name_ru": "Турция",
   "water_year": 2024,
   "water_world year": 2024,
@@ -701,75 +701,75 @@
   "import_c8": "Автомобили и транспорт без легковых автомобилей",
   "import_c9": "Органическая химия",
   "import_c10": "Прочее",
-  "import_c1_p1": 3.125548689637392,
-  "import_c1_p2": 0.024748490170192903,
-  "import_c1_p3": 47.75439361908616,
-  "import_c1_p4": 1.7485422844632048,
-  "import_c1_p5": 0.12756989521686307,
-  "import_c1_other": 47.21919702142619,
+  "import_c1_p1": 0.03125548689637392,
+  "import_c1_p2": 0.000247484901701929,
+  "import_c1_p3": 0.4775439361908616,
+  "import_c1_p4": 0.01748542284463205,
+  "import_c1_p5": 0.0012756989521686306,
+  "import_c1_other": 0.4721919702142619,
   "import_c1_total": 62527.806317,
-  "import_c2_p1": 44.214381872772144,
-  "import_c2_p2": 27.768411115724216,
-  "import_c2_p3": 0.823722739183267,
-  "import_c2_p4": 5.479050214708961,
-  "import_c2_p5": 5.887941700864102,
-  "import_c2_other": 15.826492356747309,
+  "import_c2_p1": 0.44214381872772146,
+  "import_c2_p2": 0.2776841111572422,
+  "import_c2_p3": 0.00823722739183267,
+  "import_c2_p4": 0.05479050214708961,
+  "import_c2_p5": 0.05887941700864102,
+  "import_c2_other": 0.1582649235674731,
   "import_c2_total": 41644.614223,
-  "import_c3_p1": 30.178765907227923,
-  "import_c3_p2": 42.385221962723406,
-  "import_c3_p3": 0.6561408386605236,
-  "import_c3_p4": 3.721322275260281,
-  "import_c3_p5": 1.5693506566371827,
-  "import_c3_other": 21.489198359490686,
+  "import_c3_p1": 0.3017876590722792,
+  "import_c3_p2": 0.4238522196272341,
+  "import_c3_p3": 0.006561408386605236,
+  "import_c3_p4": 0.03721322275260281,
+  "import_c3_p5": 0.015693506566371827,
+  "import_c3_other": 0.21489198359490685,
   "import_c3_total": 29985.149591,
-  "import_c4_p1": 2.535158290672297,
-  "import_c4_p2": 0.003918355162655917,
-  "import_c4_p3": 0.0002234955698671309,
-  "import_c4_p4": 2.2320011424858013,
-  "import_c4_p5": 0.1268640596906727,
-  "import_c4_other": 95.1018346564187,
+  "import_c4_p1": 0.02535158290672297,
+  "import_c4_p2": 3.918355162655916e-05,
+  "import_c4_p3": 2.234955698671309e-06,
+  "import_c4_p4": 0.022320011424858014,
+  "import_c4_p5": 0.0012686405969067269,
+  "import_c4_other": 0.951018346564187,
   "import_c4_total": 23132.002138,
-  "import_c5_p1": 76.71050600367863,
-  "import_c5_p2": 7.885398075035098,
-  "import_c5_p3": 0.0038150034386945234,
-  "import_c5_p4": 0.048322573406722934,
-  "import_c5_p5": 3.2860806581211994,
-  "import_c5_other": 12.065877686319652,
+  "import_c5_p1": 0.7671050600367864,
+  "import_c5_p2": 0.07885398075035098,
+  "import_c5_p3": 3.8150034386945235e-05,
+  "import_c5_p4": 0.00048322573406722936,
+  "import_c5_p5": 0.032860806581211995,
+  "import_c5_other": 0.12065877686319652,
   "import_c5_total": 22319.481848,
-  "import_c6_p1": 29.935403199591654,
-  "import_c6_p2": 13.909531133676566,
-  "import_c6_p3": 15.461792397977709,
-  "import_c6_p4": 6.523040626323801,
-  "import_c6_p5": 4.1221141172398665,
-  "import_c6_other": 30.048118525190404,
+  "import_c6_p1": 0.29935403199591654,
+  "import_c6_p2": 0.13909531133676567,
+  "import_c6_p3": 0.15461792397977708,
+  "import_c6_p4": 0.065230406263238,
+  "import_c6_p5": 0.04122114117239867,
+  "import_c6_other": 0.30048118525190404,
   "import_c6_total": 22203.008213,
-  "import_c7_p1": 38.79372157272384,
-  "import_c7_p2": 13.513727055059995,
-  "import_c7_p3": 2.107166300565809,
-  "import_c7_p4": 7.588671423778852,
-  "import_c7_p5": 1.4835956689901446,
-  "import_c7_other": 36.51311797888136,
+  "import_c7_p1": 0.3879372157272384,
+  "import_c7_p2": 0.13513727055059996,
+  "import_c7_p3": 0.02107166300565809,
+  "import_c7_p4": 0.07588671423778852,
+  "import_c7_p5": 0.014835956689901446,
+  "import_c7_other": 0.3651311797888136,
   "import_c7_total": 15625.163705,
-  "import_c8_p1": 68.48735142786902,
-  "import_c8_p2": 9.85893630489979,
-  "import_c8_p3": 0.10289446342613576,
-  "import_c8_p4": 4.088952687735869,
-  "import_c8_p5": 1.4735998575558726,
-  "import_c8_other": 15.988265258513323,
+  "import_c8_p1": 0.6848735142786901,
+  "import_c8_p2": 0.0985893630489979,
+  "import_c8_p3": 0.0010289446342613576,
+  "import_c8_p4": 0.04088952687735869,
+  "import_c8_p5": 0.014735998575558726,
+  "import_c8_other": 0.15988265258513323,
   "import_c8_total": 14523.443247,
-  "import_c9_p1": 21.14313401417022,
-  "import_c9_p2": 25.208686469598412,
-  "import_c9_p3": 5.295400764648972,
-  "import_c9_p4": 13.254457247526364,
-  "import_c9_p5": 0.48632437714348115,
-  "import_c9_other": 34.611997126912556,
+  "import_c9_p1": 0.21143134014170217,
+  "import_c9_p2": 0.2520868646959841,
+  "import_c9_p3": 0.05295400764648971,
+  "import_c9_p4": 0.13254457247526363,
+  "import_c9_p5": 0.004863243771434812,
+  "import_c9_other": 0.3461199712691256,
   "import_c9_total": 8933.588165,
-  "import_c10_p1": 35.46361789616378,
-  "import_c10_p2": 11.754384473967946,
-  "import_c10_p3": 6.25364688360564,
-  "import_c10_p4": 6.946942832040792,
-  "import_c10_p5": 1.67490335256207,
-  "import_c10_other": 37.90650456165977,
+  "import_c10_p1": 0.35463617896163785,
+  "import_c10_p2": 0.11754384473967945,
+  "import_c10_p3": 0.0625364688360564,
+  "import_c10_p4": 0.06946942832040792,
+  "import_c10_p5": 0.0167490335256207,
+  "import_c10_other": 0.3790650456165977,
   "import_c10_total": 124512.043803,
   "import_date": 2025,
   "import_source": null,
@@ -861,8 +861,8 @@
   "export_date": 2025,
   "export_source": null,
   "CAGR_w": 4.1522265850150175,
-  "gdp_n_world_rank": 17,
-  "gdp_ppp_world_rank": 12,
+  "gdp_n_world_rank": 16,
+  "gdp_ppp_world_rank": 11,
   "gdp_pc_ppp_world_rank": 46,
   "el_rank": 1,
   "el_firms_rank": 17,
@@ -908,29 +908,6 @@
   "agro_data_available": true,
   "agro_source_sheet": "Sheet1",
   "agro_source_book": "data.xlsx",
-  "top_1_food_name_ru": "Пшеница",
-  "top_2_food_name_ru": "Молоко и молочные продукты",
-  "top_3_food_name_ru": "Сахар",
-  "top_4_food_name_ru": "Подсолнечное масло",
-  "top_5_food_name_ru": "Пальмовое масло",
-  "top_6_food_name_ru": "Прочее",
-  "top_1_food_value": 1192.93,
-  "top_2_food_value": 395.04,
-  "top_3_food_Value": 271.31,
-  "top_4_food_value": 270.48,
-  "top_5_food_value": 165.92,
-  "top_6_food_value": 1596.55,
-  "food_country_total": 3892.23,
-  "food_world_total": 3016,
-  "food_year": 2023,
-  "food_comment": null,
-  "food_comment_brief": null,
-  "food_benchmark_scope": "world",
-  "food_source_unit": "kcal/capita/day",
-  "food_source": "FAOSTAT",
-  "food_data_available": true,
-  "food_source_sheet": "Sheet1",
-  "food_source_book": "data.xlsx",
   "rev_av": 27.7132041433928,
   "exp_av": 31.364390805861596,
   "def_av": -3.65118666246888,
@@ -944,7 +921,7 @@
   "resources_rank_scope": "world",
   "resources_source_sheet": "Sheet1",
   "resources_source_book": "C:\\Users\\artem\\Desktop\\atlantic\\data.xlsx",
-  "resources_selected_count": 20,
+  "resources_selected_count": 19,
   "resources_source_schema": "sheet1-typed-resource-blocks",
   "com_1": "Борные минералы",
   "top_1_res_type": "Крупнотоннажное",
@@ -980,7 +957,7 @@
   "top_com_8_rank": 6,
   "com_9": "Диатомит",
   "top_9_res_type": "Крупнотоннажное",
-  "top_com_9_share": 0.04584592847246001,
+  "top_com_9_share": 0.06,
   "top_com_9_rank": 6,
   "com_10": "Тальк, стеатит и пирофиллит",
   "top_10_res_type": "Крупнотоннажное",
@@ -1031,15 +1008,15 @@
   "h_spend_sh_gdp": 4.27524424,
   "h_spend_year": 2023,
   "fert_rate": 1.48,
-  "fert_rate_year": 2024,
+  "fert_rate_year": "2024",
   "inf_mort": 8,
-  "inf_mort_year": 2024,
+  "inf_mort_year": "2024",
   "basic_sanit": 99.28,
-  "basic_sanit_year": 2024,
+  "basic_sanit_year": "2024",
   "out_pocket_exp": 19.04723183,
-  "out_pocket_exp_year": 2023,
+  "out_pocket_exp_year": "2023",
   "beds_per_10000": 30.55,
-  "beds_per_10000_year": 2023,
+  "beds_per_10000_year": "2023",
   "h_life_exp_value": 65.1,
   "h_life_exp_year": 2023,
   "inf_mort_5_value": 9.6,
@@ -1059,13 +1036,13 @@
   "fert_rank": 16,
   "education_source_sheet": "Sheet1",
   "school_enrollment_primary": 102.43807220459,
-  "school_enrollment_primary_year": 2023,
+  "school_enrollment_primary_year": "2023",
   "school_enrollment_secondary": 118.411979675293,
-  "school_enrollment_secondary_year": 2023,
+  "school_enrollment_secondary_year": "2023",
   "school_enrollment_tertiary": 105.88606262207,
-  "school_enrollment_tertiary_year": 2023,
+  "school_enrollment_tertiary_year": "2023",
   "gov_exp_on_edu_%_gdp": 3.09571003913879,
-  "gov_exp_on_edu_%_gdp_year": 2022,
+  "gov_exp_on_edu_%_gdp_year": "2022",
   "primary_world": 102.159400939941,
   "primary_world_year": 2024,
   "secondary_world": 77.2785720825195,
@@ -1075,7 +1052,7 @@
   "gov_world": 3.569274751380525,
   "gov_world_year": 2023,
   "education_benchmark_scope": "world",
-  "edu_source": "ЮНЕСКО",
+  "edu_source": 0,
   "news_internal_1": "Турция представила программу стимулирования внутреннего производства на 2027–2029 гг., предусматривающую расширение льготного финансирования высокотехнологичных производств, поддержку локализации критических компонентов, развитие агропромышленной переработки и увеличение кредитных гарантий для МСП.",
   "news_internal_2": "Турция направит 1 млрд долл. США на развитие промышленных зон в 2027 г.",
   "news_internal_3": "Правительство выделило 3 млрд долл. США на развитие ИИ и ЦОД. Планируется привлечь 10 млрд долл. США частных инвестиций. В рамках инициативы планируется подготовить 100 тыс. специалистов по ИИ, обучить основам использования ИИ 5 млн граждан и создать специальные зоны развития искусственного интеллекта.",
@@ -1095,7 +1072,7 @@
   "news_international_2": "Турция и Китай договорились о привлечении 15 млрд долл. США в проекты солнечной и ветровой энергетики: строительство солнечных и ветровых электростанций общей мощностью 7 ГВт, развитие систем накопления энергии и модернизацию электросетей.",
   "news_international_3": "Турция намерена расширить сеть соглашений о свободной торговле с Канадой, Японией, странами Персидского залива и Сирией с целью диверсификации экспортных рынков и расширение доступа турецких компаний к зарубежным рынкам..",
   "news_international_4": "Турция расширяет экспорт вооружений и военной техники, осуществляя поставки в 40 стран мира. Анкара рассчитывает использовать рост оборонных расходов европейских стран для расширения экспорта беспилотников и другой военной продукции, а также для заключения соглашений о совместном производстве.",
-  "news_international_5": "Экспорт Турции в Африку вырос на 12% г./г. до 11 млрд долл. США в I полугодии 2026 г. Марокко стало крупнейшим рынком для турецких товаров в Африке – 2,2 млрд долл. США, далее следовали Египет (2 млрд долл. США) и Ливия (1,3 млрд долл. США).",
+  "news_international_5": "Экспорт Турции в Африку вырос на 12% г./г. до 11 млрд долл. США в I полугодии 2026 г. Марокко стало крупнейшим рынком для турецких товаров в Африке — 2,2 млрд долл. США, далее следовали Египет (2 млрд долл. США) и Ливия (1,3 млрд долл. США).",
   "date_international_1": "2026-03-31T00:00:00",
   "date_international_2": "2026-11-13T00:00:00",
   "date_international_3": "2026-11-03T00:00:00",
@@ -1141,7 +1118,134 @@
   "inv_pr_4_link": "https://www.saritas.com.tr/en/corporate/press-releases/saritas-launches-a-domestic-strategic-investment-construction-begins-on-an-800-000-ton-capacity-integrated-stainless-steel-production-facility-in-yalova",
   "inv_pr_5": "Турецкая Togg построила построила интегрированный комплекс по разработке и производству электромобилей. Объем инвестиций в проект на этапе создания оценивался 2 млрд долл. США. Серийное производство началось в 2022 г. Проектная мощность комплекса — 175 тыс. автомобилей в год",
   "inv_pr_5_link": "https://data.anadolugroup.com/media-data/docs/2024/11/04/anadolu-group-investor-presentation-october-2024-ohrhs5qo.pdf",
-  "el_access_year": 2024
+  "el_access_year": 2024,
+  "debt": 23.7,
+  "debt_av": 28.779999999999994,
+  "debt_$_bln": 378.5584953410191,
+  "name_UN": "Turkiye",
+  "res_comment": 0,
+  "gdp_str": 100,
+  "Промышленность": 0,
+  "Налоги на продукты за вычетом субсидий": 0,
+  "top_1_res": "Борные минералы",
+  "top_2_res": "Перлит",
+  "top_3_res": "Полевой шпат",
+  "top_4_res": "Бентонит",
+  "top_5_res": "Бурый уголь",
+  "top_6_res": "Хром",
+  "top_7_res": "Магнезит",
+  "top_8_res": "Гипс и ангидрит",
+  "top_9_res": "Диатомит",
+  "top_10_res": "Тальк, стеатит и пирофиллит",
+  "top_11_res": "Каолин",
+  "top_12_res": "Сурьма",
+  "top_13_res": "Соль",
+  "top_14_res": "Барит",
+  "top_15_res": "Вермикулит",
+  "top_16_res": "Графит",
+  "top_17_res": "Цинк",
+  "top_18_res": "Свинец",
+  "top_19_res": "Золото",
+  "top_20_res": "Бокситы",
+  "top_1_share": 44.86180559413352,
+  "top_2_share": 27.20122197341739,
+  "top_3_share": 24.71086709818224,
+  "top__share": 13.3265712233709,
+  "top_5_share": 12.331504122627,
+  "top_6_share": 7.803500959519718,
+  "top_7_share": 7.623473505145645,
+  "top_8_share": 5.322960148508446,
+  "top_9_share": 6,
+  "top_10_share": 4.088542346006149,
+  "top_11_share": 4.082972361624547,
+  "top_12_share": 3.220256176052,
+  "top_13_share": 3.19128348360342,
+  "top_14_share": 2.779064900302067,
+  "top_15_share": 2.461249627950638,
+  "top_16_share": 1.564167403698029,
+  "top_17_share": 1.415122184564339,
+  "top_18_share": 1.36622701860251,
+  "top_19_share": 0.9510254894644208,
+  "top_20_share": 0.8839383054897333,
+  "top_1_rank": 1,
+  "top_2_rank": 2,
+  "top_3_rank": 1,
+  "top_4_rank": 3,
+  "top_5_rank": 3,
+  "top_6_rank": 4,
+  "top_7_rank": 2,
+  "top_8_rank": 6,
+  "top_10_rank": 7,
+  "top_11_rank": 9,
+  "top_12_rank": 6,
+  "top_13_rank": 8,
+  "top_14_rank": 9,
+  "top_15_rank": 8,
+  "top_16_rank": 7,
+  "top_17_rank": 13,
+  "top_18_rank": 11,
+  "top_19_rank": 25,
+  "top_20_rank": 12,
+  "date": 2025,
+  "total_visitors_mln": 0,
+  "water_comment": 0,
+  "datacenters": 87,
+  "fixed_speed_median_ookla": 89.85,
+  "fixed_speed_median_ookla_year": 2026,
+  "price": 0.44,
+  "price_year": 2023,
+  "primary_sub_saharan_africa": 102.159400939941,
+  "secondary_sub_saharan_africa": 77.2785720825195,
+  "tertiary_sub_saharan_africa": 43.6151390075684,
+  "gov_sub_saharan_africa": 3.569274751380525,
+  "value_1_catch": 189.299,
+  "value_2_catch": 54.0389,
+  "value_3_catch": 22.747,
+  "value_4_catch": 19.8414,
+  "value_5_catch": 18.22,
+  "value_others": 51.8482,
+  "name_1_catch": "Сельди, сардины и анчоусы",
+  "name_2_catch": "Тунцы и пеламиды",
+  "name_3_catch": "Карпы, караси и толстолобики",
+  "name_4_catch": "Ставриды, каранксы и сериолы",
+  "name_5_catch": "Мидии, устрицы и двустворчатые моллюски",
+  "name_others": "Прочие",
+  "value_1_processed": 88,
+  "value_2_processed": 86.265921,
+  "value_3_processed": 77.086518,
+  "value_4_others": 70.882631,
+  "name_1_processed": "Морская рыба замороженная",
+  "name_2_processed": "Рыбное филе свежее/охлажденное",
+  "name_3_processed": "Рыбное филе замороженное",
+  "name_others_processed": "Прочие",
+  "eth_value_3": 0,
+  "eth_value_4": 0,
+  "eth_value_5": 0,
+  "Международние": "|",
+  "gg_external_debt_usd": 98982000000,
+  "top_1_food_name_ru": "Пшеница",
+  "top_2_food_name_ru": "Молоко и молочные продукты",
+  "top_3_food_name_ru": "Сахар",
+  "top_4_food_name_ru": "Подсолнечное масло",
+  "top_5_food_name_ru": "Пальмовое масло",
+  "top_6_food_name_ru": "Прочее",
+  "top_1_food_value": 1192.93,
+  "top_2_food_value": 395.04,
+  "top_3_food_Value": 271.31,
+  "top_4_food_value": 270.48,
+  "top_5_food_value": 165.92,
+  "top_6_food_value": 1596.55,
+  "food_country_total": 3892.23,
+  "food_world_total": 3016,
+  "food_year": 2023,
+  "food_comment": null,
+  "food_comment_brief": null,
+  "food_benchmark_scope": "world",
+  "food_source_unit": "kcal/capita/day",
+  "food_source": "FAOSTAT",
+  "food_data_available": true,
+  "food_source_sheet": "Sheet1",
+  "food_source_book": "data.xlsx"
  },
  "text": {
   "p1-investors_source": [
@@ -1253,13 +1357,13 @@
   ],
   "p1-gdp_ppp_rank": [
    [
-    "10",
-    "/24"
+    "11",
+    "/34"
    ]
   ],
   "p1-gdp_n_rank": [
    [
-    "14/24"
+    "16/34"
    ]
   ],
   "p1-pop_rank": [
@@ -1274,7 +1378,7 @@
   ],
   "p1-gdp_pc_ppp_rank": [
    [
-    "13/24"
+    "46/34"
    ]
   ],
   "p1-investors_title": [
@@ -1607,7 +1711,7 @@
   ],
   "p2-made_rec_paym_caption": [
    [
-    "Доля населения, исп. цифровые платежи, %, 15+, 2024 г."
+    "Доля населения 15+, получавшего цифровые платежи, 2024 г."
    ]
   ],
   "p2-made_rec_paym_source": [
@@ -1775,7 +1879,7 @@
   ],
   "p1-sov_r": [
    [
-    "BB-"
+    "Ba3"
    ]
   ],
   "p1-sov_sour": [
@@ -2446,56 +2550,6 @@
     "Источник: ФАО, FAOSTAT SCL."
    ]
   ],
-  "p2-food_title": [
-   [
-    "Основа потребления – пшеница"
-   ]
-  ],
-  "p2-food_info": [
-   [
-    "Калорийность рациона, ккал на человека в сутки, 2023 г."
-   ]
-  ],
-  "p2-food_world_total": [
-   [
-    "3 016"
-   ]
-  ],
-  "p2-food_africa_total": [
-   [
-    "3 016"
-   ]
-  ],
-  "p2-food_country_total": [
-   [
-    "3 892"
-   ]
-  ],
-  "p2-food_source": [
-   [
-    "Источник: ФАО, FAOSTAT."
-   ]
-  ],
-  "p2-food_comment": [
-   [
-    ""
-   ]
-  ],
-  "p2-food_comment_brief": [
-   [
-    ""
-   ]
-  ],
-  "p2-food_comment_full": [
-   [
-    ""
-   ]
-  ],
-  "p2-food_comment_source": [
-   [
-    ""
-   ]
-  ],
   "p1-top_com_1_rank": [
    [
     "1-е"
@@ -2823,7 +2877,7 @@
   ],
   "p2-edu_explanation": [
    [
-    "Валовой охват учитывает учащихся всех возрастов и может превышать 100%. Источник: ЮНЕСКО."
+    "Валовой охват учитывает учащихся всех возрастов и может превышать 100%."
    ]
   ],
   "p1-news_internal_1": [
@@ -2993,7 +3047,7 @@
      "color": "#AD1B66",
      "href": "https://www.aa.com.tr/en/africa/turkiye-s-exports-to-africa-surge-in-h1-as-trade-diplomacy-economic-cooperation-strengthen/3990452"
     },
-    " на 12% г./г. до 11 млрд долл. США в I полугодии 2026 г. Марокко стало крупнейшим рынком для турецких товаров в Африке – 2,2 млрд долл. США, далее следовали Египет (2 млрд долл. США) и Ливия (1,3 млрд долл. США)."
+    " на 12% г./г. до 11 млрд долл. США в I полугодии 2026 г. Марокко стало крупнейшим рынком для турецких товаров в Африке — 2,2 млрд долл. США, далее следовали Египет (2 млрд долл. США) и Ливия (1,3 млрд долл. США)."
    ]
   ],
   "p1-date_international_5": [
@@ -3019,6 +3073,66 @@
   "p1-TextBox 3588": [
    [
     "2024 г."
+   ]
+  ],
+  "p1-res_comment": [
+   [
+    "0"
+   ]
+  ],
+  "p1-res_star": [
+   [
+    "*"
+   ]
+  ],
+  "p2-food_title": [
+   [
+    "Основа потребления – пшеница"
+   ]
+  ],
+  "p2-food_info": [
+   [
+    "Калорийность рациона, ккал на человека в сутки, 2023 г."
+   ]
+  ],
+  "p2-food_world_total": [
+   [
+    "3 016"
+   ]
+  ],
+  "p2-food_africa_total": [
+   [
+    "3 016"
+   ]
+  ],
+  "p2-food_country_total": [
+   [
+    "3 892"
+   ]
+  ],
+  "p2-food_source": [
+   [
+    "Источник: ФАО, FAOSTAT."
+   ]
+  ],
+  "p2-food_comment": [
+   [
+    ""
+   ]
+  ],
+  "p2-food_comment_brief": [
+   [
+    ""
+   ]
+  ],
+  "p2-food_comment_full": [
+   [
+    ""
+   ]
+  ],
+  "p2-food_comment_source": [
+   [
+    ""
    ]
   ]
  },
@@ -3445,142 +3559,6 @@
    "valueUnit": "млн долл. США",
    "sourceUnit": "million-usd"
   },
-  "p1-fishing_catch_chart": {
-   "kind": "bar",
-   "barDir": "bar",
-   "grouping": "clustered",
-   "categories": [
-    "Прочие",
-    "Мидии, устрицы и двустворчатые моллюски",
-    "Ставриды, каранксы и сериолы",
-    "Карпы, караси и толстолобики",
-    "Тунцы и пеламиды",
-    "Сельди, сардины и анчоусы"
-   ],
-   "series": [
-    {
-     "name": "Вылов",
-     "values": [
-      51.848199999999956,
-      18.22,
-      19.8414,
-      22.747,
-      54.0389,
-      189.299
-     ],
-     "format": "0",
-     "labels": {
-      "points": {
-       "0": {
-        "numFmt": "0"
-       },
-       "1": {
-        "numFmt": "0"
-       },
-       "2": {
-        "numFmt": "0"
-       },
-       "3": {
-        "numFmt": "0"
-       },
-       "4": {
-        "numFmt": "0"
-       },
-       "5": {
-        "numFmt": "0"
-       }
-      }
-     }
-    }
-   ],
-   "valMin": 0,
-   "valMax": 300,
-   "valUnit": 100,
-   "valAuto": true,
-   "labelNumFmt": "0",
-   "valNumFmt": "0",
-   "sourceUnit": "tonnes",
-   "valueScale": 0.001,
-   "valueUnit": "тыс. тонн",
-   "sourceYear": null,
-   "sourceIndices": [
-    6,
-    5,
-    4,
-    3,
-    2,
-    1
-   ],
-   "nativeTitle": "Вылов, тыс. тонн"
-  },
-  "p1-fishing_processed_chart": {
-   "kind": "bar",
-   "barDir": "bar",
-   "grouping": "clustered",
-   "categories": [
-    "Прочие",
-    "Рыбная мука",
-    "Рыба готовая/консерв.",
-    "Рыбное филе замороженное",
-    "Рыбное филе свежее/охлажденное",
-    "Морская рыба замороженная"
-   ],
-   "series": [
-    {
-     "name": "Переработанная продукция",
-     "values": [
-      20.95514300000004,
-      23.404488,
-      26.523,
-      77.086518,
-      86.265921,
-      88.0
-     ],
-     "format": "0",
-     "labels": {
-      "points": {
-       "0": {
-        "numFmt": "0"
-       },
-       "1": {
-        "numFmt": "0"
-       },
-       "2": {
-        "numFmt": "0"
-       },
-       "3": {
-        "numFmt": "0"
-       },
-       "4": {
-        "numFmt": "0"
-       },
-       "5": {
-        "numFmt": "0"
-       }
-      }
-     }
-    }
-   ],
-   "valMin": 0,
-   "valMax": 100.0,
-   "valUnit": 25.0,
-   "valAuto": true,
-   "labelNumFmt": "0",
-   "valNumFmt": "0",
-   "sourceUnit": "tonnes",
-   "valueScale": 0.001,
-   "valueUnit": "тыс. тонн",
-   "sourceYear": null,
-   "sourceIndices": [
-    6,
-    5,
-    4,
-    3,
-    2,
-    1
-   ],
-   "nativeTitle": "Переработанная продукция, тыс. тонн"
-  },
   "p1-ethnic_groups_chart": {
    "categories": [
     "Турки",
@@ -3626,6 +3604,13 @@
     },
     {
      "path": [
+      "Промышленность"
+     ],
+     "value": 0.0,
+     "color": "#4190CB"
+    },
+    {
+     "path": [
       "Добыча"
      ],
      "value": 0.009000000000000001,
@@ -3651,6 +3636,13 @@
      ],
      "value": 0.059000000000000004,
      "color": "#326F9F"
+    },
+    {
+     "path": [
+      "Налоги на продукты за вычетом субсидий"
+     ],
+     "value": 0.0,
+     "color": "#A6B9C6"
     },
     {
      "path": [
@@ -3712,7 +3704,8 @@
    "empty": false,
    "econSharePrecision": 1,
    "totalShare": 100.0,
-   "partial": false
+   "partial": false,
+   "coveragePrecision": 1
   },
   "p1-generation_chart": {
    "categories": [
@@ -3808,8 +3801,8 @@
     {
      "name": "Доступ к питьевой воде",
      "values": [
-      0.6753578987119008,
-      0.9145292314646265,
+      0.675357898711901,
+      0.914529231464627,
       0.959866257794699
      ],
      "format": "0%",
@@ -3831,8 +3824,8 @@
    "regionalBenchmarkCategoryIndex": 0,
    "regionalBenchmarkScope": "sub-saharan-africa",
    "sourceValuesPercent": [
-    67.53578987119008,
-    91.45292314646265,
+    67.5357898711901,
+    91.4529231464627,
     95.9866257794699
    ],
    "sourceUnit": "percent-population",
@@ -4344,6 +4337,221 @@
    ],
    "nativeTitle": "Сельское хозяйство, млн тонн, 2023 г."
   },
+  "p1-top_com_chart": {
+   "categories": [
+    "Золото",
+    "Свинец",
+    "Цинк",
+    "Графит",
+    "Вермикулит",
+    "Барит",
+    "Соль",
+    "Сурьма",
+    "Каолин",
+    "Тальк, стеатит и пирофиллит",
+    "Диатомит",
+    "Гипс и ангидрит",
+    "Магнезит",
+    "Хром",
+    "Бурый уголь",
+    "Бентонит",
+    "Полевой шпат",
+    "Перлит",
+    "Борные минералы"
+   ],
+   "series": [
+    {
+     "name": "Share in %",
+     "values": [
+      0.009510254894644209,
+      0.0136622701860251,
+      0.014151221845643389,
+      0.01564167403698029,
+      0.02461249627950638,
+      0.02779064900302067,
+      0.0319128348360342,
+      0.03220256176052,
+      0.04082972361624547,
+      0.04088542346006149,
+      0.06,
+      0.05322960148508446,
+      0.07623473505145645,
+      0.07803500959519717,
+      0.12331504122627,
+      0.133265712233709,
+      0.2471086709818224,
+      0.2720122197341739,
+      0.4486180559413352
+     ]
+    }
+   ],
+   "valCeiling": 1,
+   "valHeadroom": 0.5,
+   "rankChars": 4,
+   "valNumFmt": "0%",
+   "valUnit": 0.2,
+   "labelNumFmt": "0.0%",
+   "sourceIndices": [
+    19,
+    18,
+    17,
+    16,
+    15,
+    14,
+    13,
+    12,
+    11,
+    10,
+    9,
+    8,
+    7,
+    6,
+    5,
+    4,
+    3,
+    2,
+    1
+   ],
+   "valAuto": true,
+   "rankScope": "world",
+   "nativeTitle": "Доля мировой добычи, %, 2024 г."
+  },
+  "p1-fishing_catch_chart": {
+   "kind": "bar",
+   "barDir": "bar",
+   "grouping": "clustered",
+   "categories": [
+    "Прочие",
+    "Мидии, устрицы и двустворчатые моллюски",
+    "Ставриды, каранксы и сериолы",
+    "Карпы, караси и толстолобики",
+    "Тунцы и пеламиды",
+    "Сельди, сардины и анчоусы"
+   ],
+   "series": [
+    {
+     "name": "Вылов",
+     "values": [
+      51.8482,
+      18.22,
+      19.8414,
+      22.747,
+      54.0389,
+      189.299
+     ],
+     "format": "0",
+     "labels": {
+      "points": {
+       "0": {
+        "numFmt": "0"
+       },
+       "1": {
+        "numFmt": "0"
+       },
+       "2": {
+        "numFmt": "0"
+       },
+       "3": {
+        "numFmt": "0"
+       },
+       "4": {
+        "numFmt": "0"
+       },
+       "5": {
+        "numFmt": "0"
+       }
+      }
+     }
+    }
+   ],
+   "valMin": 0,
+   "valMax": 300,
+   "valUnit": 100,
+   "valAuto": true,
+   "labelNumFmt": "0",
+   "valNumFmt": "0",
+   "sourceUnit": "tonnes",
+   "valueScale": 0.001,
+   "valueUnit": "тыс. тонн",
+   "sourceYear": null,
+   "sourceIndices": [
+    6,
+    5,
+    4,
+    3,
+    2,
+    1
+   ],
+   "nativeTitle": "Вылов, тыс. тонн"
+  },
+  "p1-fishing_processed_chart": {
+   "kind": "bar",
+   "barDir": "bar",
+   "grouping": "clustered",
+   "categories": [
+    "Прочие",
+    "Рыбная мука",
+    "Рыба готовая/консерв.",
+    "Рыбное филе замороженное",
+    "Рыбное филе свежее/охлажденное",
+    "Морская рыба замороженная"
+   ],
+   "series": [
+    {
+     "name": "Переработанная продукция",
+     "values": [
+      20.955143,
+      23.404488,
+      26.523,
+      77.086518,
+      86.265921,
+      88.0
+     ],
+     "format": "0",
+     "labels": {
+      "points": {
+       "0": {
+        "numFmt": "0"
+       },
+       "1": {
+        "numFmt": "0"
+       },
+       "2": {
+        "numFmt": "0"
+       },
+       "3": {
+        "numFmt": "0"
+       },
+       "4": {
+        "numFmt": "0"
+       },
+       "5": {
+        "numFmt": "0"
+       }
+      }
+     }
+    }
+   ],
+   "valMin": 0,
+   "valMax": 100.0,
+   "valUnit": 25.0,
+   "valAuto": true,
+   "labelNumFmt": "0",
+   "valNumFmt": "0",
+   "sourceUnit": "tonnes",
+   "valueScale": 0.001,
+   "valueUnit": "тыс. тонн",
+   "sourceYear": null,
+   "sourceIndices": [
+    6,
+    5,
+    4,
+    3,
+    2,
+    1
+   ],
+   "nativeTitle": "Переработанная продукция, тыс. тонн"
+  },
   "p2-food_chart": {
    "categories": [
     "Мир",
@@ -4418,88 +4626,6 @@
    "sourceYear": 2023,
    "valAuto": true,
    "nativeTitle": "Калорийность рациона, ккал на человека в сутки, 2023 г."
-  },
-  "p1-top_com_chart": {
-   "categories": [
-    "Бокситы",
-    "Золото",
-    "Свинец",
-    "Цинк",
-    "Графит",
-    "Вермикулит",
-    "Барит",
-    "Соль",
-    "Сурьма",
-    "Каолин",
-    "Тальк, стеатит и пирофиллит",
-    "Диатомит",
-    "Гипс и ангидрит",
-    "Магнезит",
-    "Хром",
-    "Бурый уголь",
-    "Бентонит",
-    "Полевой шпат",
-    "Перлит",
-    "Борные минералы"
-   ],
-   "series": [
-    {
-     "name": "Share in %",
-     "values": [
-      0.008839383054897332,
-      0.009510254894644209,
-      0.0136622701860251,
-      0.014151221845643389,
-      0.01564167403698029,
-      0.02461249627950638,
-      0.02779064900302067,
-      0.0319128348360342,
-      0.03220256176052,
-      0.04082972361624547,
-      0.04088542346006149,
-      0.04584592847246001,
-      0.05322960148508446,
-      0.07623473505145645,
-      0.07803500959519717,
-      0.12331504122627,
-      0.133265712233709,
-      0.2471086709818224,
-      0.2720122197341739,
-      0.4486180559413352
-     ]
-    }
-   ],
-   "valCeiling": 1,
-   "valHeadroom": 0.5,
-   "rankChars": 4,
-   "valNumFmt": "0%",
-   "valUnit": 0.2,
-   "labelNumFmt": "0.0%",
-   "sourceIndices": [
-    20,
-    19,
-    18,
-    17,
-    16,
-    15,
-    14,
-    13,
-    12,
-    11,
-    10,
-    9,
-    8,
-    7,
-    6,
-    5,
-    4,
-    3,
-    2,
-    1
-   ],
-   "valAuto": true,
-   "rankScope": "world",
-   "nativeTitle": "Доля мировой добычи, %, 2024 г."
   }
  },
  "images": {},
@@ -4641,7 +4767,7 @@
     ],
     [
      "08.07.2026",
-     "Экспорт Турции в Африку вырос на 12% г./г. до 11 млрд долл. США в I полугодии 2026 г. Марокко стало крупнейшим рынком для турецких товаров в Африке – 2,2 млрд долл. США, далее следовали Египет (2 млрд долл. США) и Ливия (1,3 млрд долл. США)."
+     "Экспорт Турции в Африку вырос на 12% г./г. до 11 млрд долл. США в I полугодии 2026 г. Марокко стало крупнейшим рынком для турецких товаров в Африке — 2,2 млрд долл. США, далее следовали Египет (2 млрд долл. США) и Ливия (1,3 млрд долл. США)."
     ]
    ],
    "cellRuns": [
@@ -4725,7 +4851,7 @@
        "color": "#AD1B66",
        "href": "https://www.aa.com.tr/en/africa/turkiye-s-exports-to-africa-surge-in-h1-as-trade-diplomacy-economic-cooperation-strengthen/3990452"
       },
-      " на 12% г./г. до 11 млрд долл. США в I полугодии 2026 г. Марокко стало крупнейшим рынком для турецких товаров в Африке – 2,2 млрд долл. США, далее следовали Египет (2 млрд долл. США) и Ливия (1,3 млрд долл. США)."
+      " на 12% г./г. до 11 млрд долл. США в I полугодии 2026 г. Марокко стало крупнейшим рынком для турецких товаров в Африке — 2,2 млрд долл. США, далее следовали Египет (2 млрд долл. США) и Ливия (1,3 млрд долл. США)."
      ]
     ]
    ]

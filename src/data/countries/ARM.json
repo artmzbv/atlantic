@@ -12,13 +12,13 @@
   "gdp_n_year": "2025",
   "gdp_n_rank": 112,
   "gdp_ppp": 76.40882566197399,
-  "gdp_ppp_rank": 108,
+  "gdp_ppp_rank": 107,
   "gdp_pc_ppp": 24754.211832045225,
   "gdp_pc_ppp_rank": 78,
   "pop": 3.0867,
   "sur": 29.74,
   "fert": 0,
-  "sov_r": "нет",
+  "sov_r": "Ba3",
   "res": 3.4070722615034352,
   "res_year": "2025",
   "tr_b": -5.508130954650824,
@@ -134,7 +134,7 @@
   "Гидроэнергетика": 0.22857142857142856,
   "Атомная энергетика": 0.30057142857142854,
   "Прочие возобновляемые источники": 0,
-  "date": 0,
+  "date": 2025,
   "sh_others": 45.720000000000006,
   "tr_ru_country_source": "Армения",
   "tr_ru_year": 2025,
@@ -194,7 +194,7 @@
   "tfr_2050": 1.687,
   "urb_2025": 65.9287015589872,
   "ind_internet": 81.33930206,
-  "ind_internet_year": 2024,
+  "ind_internet_year": "2024",
   "datacenters": 4,
   "datacenters_rank": 120,
   "datacenters_year": 2026,
@@ -205,44 +205,44 @@
   "price": 0.98,
   "price_year": 2023,
   "made_rec_paym": 0.49455073156545,
-  "made_rec_paym_year": 2024,
+  "made_rec_paym_year": "2024",
   "benchmark_made_rec_paym_name": "Страны с доходом\nвыше среднего",
   "benchmark_made_rec_paym_value": 0.47,
   "benchmark_made_rec_paym_year": 2021,
   "school_enrollment_primary": 101.990554375733,
-  "school_enrollment_primary_year": 2024,
+  "school_enrollment_primary_year": "2024",
   "primary_sub_saharan_africa": 102.159400939941,
   "school_enrollment_secondary": 90.9458714101262,
-  "school_enrollment_secondary_year": 2024,
+  "school_enrollment_secondary_year": "2024",
   "secondary_sub_saharan_africa": 77.2785720825195,
   "school_enrollment_tertiary": 52.7748065090859,
-  "school_enrollment_tertiary_year": 2024,
+  "school_enrollment_tertiary_year": "2024",
   "tertiary_sub_saharan_africa_year": 0,
   "tertiary_sub_saharan_africa": 43.6151390075684,
   "gov_exp_on_edu_%_gdp": 2.43869996070862,
-  "gov_exp_on_edu_%_gdp_year": 2023,
+  "gov_exp_on_edu_%_gdp_year": "2023",
   "gov_sub_saharan_africa_year": 0,
   "gov_sub_saharan_africa": 3.569274751380525,
-  "edu_source": "ЮНЕСКО",
+  "edu_source": 0,
   "h_spend_sh_gdp": 9.32119179,
   "h_spend_year": 2023,
   "h_spend_sh_gdp_world": 10.060446599469854,
   "fert_rate": 1.7,
-  "fert_rate_year": 2014,
+  "fert_rate_year": "2014",
   "inf_mort": 8.5,
-  "inf_mort_year": 2024,
+  "inf_mort_year": "2024",
   "inf_mort_world": 27.7,
   "inf_mort_world_year": 2024,
   "basic_sanit": 93.66,
-  "basic_sanit_year": 2024,
+  "basic_sanit_year": "2024",
   "basic_sanit_world": 82,
   "basic_sanit_world_year": 2024,
   "out_pocket_exp": 80.47196306000001,
-  "out_pocket_exp_year": 2023,
+  "out_pocket_exp_year": "2023",
   "out_pocket_exp_world": 30.26,
   "out_pocket_exp_world_year": 2023,
   "beds_per_10000": 42.4,
-  "beds_per_10000_year": 2023,
+  "beds_per_10000_year": "2023",
   "h_life_exp_value": 66.4,
   "h_life_exp_year": 2023,
   "inf_mort_5_value": 9.6,
@@ -271,7 +271,7 @@
   "population_fert_rate": 1.7,
   "population_fert_rate_year": 2014,
   "gdp_n_world_rank": 112,
-  "gdp_ppp_world_rank": 108,
+  "gdp_ppp_world_rank": 107,
   "gdp_pc_ppp_world_rank": 78,
   "gdp_ppp_year": 2025,
   "gdp_pc_ppp_year": 2025,
@@ -297,7 +297,7 @@
   "resources_rank_scope": "world",
   "resources_source_sheet": "Sheet1",
   "resources_source_book": "C:\\Users\\artem\\.codex\\visualizations\\2026\\11\\05\\01a1aa96-49f7-7012-8b61-d840535fd0e0\\new-countries-04dec\\input\\data.xlsx",
-  "resources_selected_count": 20,
+  "resources_selected_count": 9,
   "resources_source_schema": "sheet1-typed-resource-blocks",
   "com_1": "Молибден",
   "top_com_1_share": 0.030400974997861853,
@@ -324,7 +324,7 @@
   "top_com_8_share": 0.0006349175852958491,
   "top_com_8_rank": 64,
   "com_9": "Соль",
-  "top_com_9_share": 0.0002138834823784635,
+  "top_com_9_share": 0.73,
   "top_com_9_rank": 73,
   "com_10": "Сера",
   "top_com_10_share": 0.00016959081438822798,
@@ -358,8 +358,8 @@
   "gdp_forecast_provider": "world-bank",
   "gdp_forecast_edition": "2026-06",
   "water_country": 99.93157215091681,
-  "water_world": 91.45292314646265,
-  "water_sub_africa": 67.53578987119008,
+  "water_world": 91.4529231464627,
+  "water_sub_africa": 67.5357898711901,
   "water_name_ru": "Армения",
   "water_year": 2024,
   "water_world year": 2024,
@@ -413,29 +413,6 @@
   "agro_data_available": true,
   "agro_source_sheet": "Sheet1",
   "agro_source_book": "data.xlsx",
-  "top_1_food_name_ru": "Пшеница",
-  "top_2_food_name_ru": "Молоко и молочные продукты",
-  "top_3_food_name_ru": "Сахар",
-  "top_4_food_name_ru": "Подсолнечное масло",
-  "top_5_food_name_ru": "Говядина",
-  "top_6_food_name_ru": "Прочее",
-  "top_1_food_value": 973.31,
-  "top_2_food_value": 354.65,
-  "top_3_food_Value": 238.65,
-  "top_4_food_value": 197.26,
-  "top_5_food_value": 119.73,
-  "top_6_food_value": 1245.65,
-  "food_country_total": 3129.25,
-  "food_world_total": 3016,
-  "food_year": 2023,
-  "food_comment": null,
-  "food_comment_brief": null,
-  "food_benchmark_scope": "world",
-  "food_source_unit": "kcal/capita/day",
-  "food_source": "FAOSTAT",
-  "food_data_available": true,
-  "food_source_sheet": "Sheet1",
-  "food_source_book": "data.xlsx",
   "fishing_catch_items": [
    {
     "sourceIndex": 1,
@@ -660,75 +637,75 @@
   "import_c8": "Табак и табачные изделия",
   "import_c9": "Приборы и оптика",
   "import_c10": "Прочее",
-  "import_c1_p1": 98.31587992640428,
+  "import_c1_p1": 0.9831587992640428,
   "import_c1_p2": 0,
-  "import_c1_p3": 0.005999618699367422,
-  "import_c1_p4": 1.214878326253536,
+  "import_c1_p3": 5.999618699367421e-05,
+  "import_c1_p4": 0.012148783262535361,
   "import_c1_p5": 0,
-  "import_c1_other": 0.46324212864281833,
+  "import_c1_other": 0.0046324212864281835,
   "import_c1_total": 2294.71782956,
-  "import_c2_p1": 60.09879445121601,
-  "import_c2_p2": 0.031736844341743585,
-  "import_c2_p3": 11.502563798198892,
-  "import_c2_p4": 0.22412871925439598,
+  "import_c2_p1": 0.6009879445121601,
+  "import_c2_p2": 0.00031736844341743585,
+  "import_c2_p3": 0.11502563798198892,
+  "import_c2_p4": 0.0022412871925439597,
   "import_c2_p5": 0,
-  "import_c2_other": 28.142776186988954,
+  "import_c2_other": 0.28142776186988955,
   "import_c2_total": 1133.4630378699999,
-  "import_c3_p1": 0.728598823457704,
-  "import_c3_p2": 16.85934948517767,
-  "import_c3_p3": 1.4303987697840979,
-  "import_c3_p4": 0.004507369127686414,
-  "import_c3_p5": 78.48313663360165,
-  "import_c3_other": 2.4940089188511934,
+  "import_c3_p1": 0.00728598823457704,
+  "import_c3_p2": 0.16859349485177672,
+  "import_c3_p3": 0.014303987697840978,
+  "import_c3_p4": 4.507369127686414e-05,
+  "import_c3_p5": 0.7848313663360165,
+  "import_c3_other": 0.024940089188511934,
   "import_c3_total": 1085.16983221,
-  "import_c4_p1": 8.064325460494874,
-  "import_c4_p2": 38.45440808402233,
-  "import_c4_p3": 23.127606748003277,
-  "import_c4_p4": 0.024748148961031606,
-  "import_c4_p5": 7.691127837715693,
-  "import_c4_other": 22.637783720802787,
+  "import_c4_p1": 0.08064325460494874,
+  "import_c4_p2": 0.38454408084022335,
+  "import_c4_p3": 0.23127606748003277,
+  "import_c4_p4": 0.0002474814896103161,
+  "import_c4_p5": 0.07691127837715693,
+  "import_c4_other": 0.22637783720802787,
   "import_c4_total": 933.1668819500001,
-  "import_c5_p1": 3.3678193851497076,
-  "import_c5_p2": 40.65048524827478,
-  "import_c5_p3": 15.353006928802124,
-  "import_c5_p4": 0.004556543361138922,
-  "import_c5_p5": 0.007991132006186636,
-  "import_c5_other": 40.61614076240607,
+  "import_c5_p1": 0.033678193851497076,
+  "import_c5_p2": 0.40650485248274776,
+  "import_c5_p3": 0.15353006928802124,
+  "import_c5_p4": 4.556543361138922e-05,
+  "import_c5_p5": 7.991132006186636e-05,
+  "import_c5_other": 0.40616140762406067,
   "import_c5_total": 687.57142239,
-  "import_c6_p1": 11.682273220788876,
-  "import_c6_p2": 42.00419824848806,
-  "import_c6_p3": 9.015090256896553,
-  "import_c6_p4": 0.12870139171734465,
-  "import_c6_p5": 10.764776212369584,
-  "import_c6_other": 26.40496066973958,
+  "import_c6_p1": 0.11682273220788876,
+  "import_c6_p2": 0.4200419824848806,
+  "import_c6_p3": 0.09015090256896553,
+  "import_c6_p4": 0.0012870139171734466,
+  "import_c6_p5": 0.10764776212369584,
+  "import_c6_other": 0.2640496066973958,
   "import_c6_total": 592.9550876,
-  "import_c7_p1": 41.47280620692787,
-  "import_c7_p2": 4.367237704186357,
-  "import_c7_p3": 2.877369051401812,
-  "import_c7_p4": 3.5685640670014314,
-  "import_c7_p5": 0.04595915371761079,
-  "import_c7_other": 47.66806381676492,
+  "import_c7_p1": 0.4147280620692787,
+  "import_c7_p2": 0.043672377041863567,
+  "import_c7_p3": 0.02877369051401812,
+  "import_c7_p4": 0.03568564067001431,
+  "import_c7_p5": 0.00045959153717610793,
+  "import_c7_other": 0.4766806381676492,
   "import_c7_total": 319.79579280999997,
-  "import_c8_p1": 0.9748140827178222,
-  "import_c8_p2": 0.41491431905884923,
-  "import_c8_p3": 11.617543553108115,
-  "import_c8_p4": 5.935226590605415,
+  "import_c8_p1": 0.009748140827178222,
+  "import_c8_p2": 0.004149143190588492,
+  "import_c8_p3": 0.11617543553108116,
+  "import_c8_p4": 0.05935226590605416,
   "import_c8_p5": 0,
-  "import_c8_other": 81.0575014545098,
+  "import_c8_other": 0.8105750145450981,
   "import_c8_total": 287.17053022000005,
-  "import_c9_p1": 5.668565811580672,
-  "import_c9_p2": 19.11501154431129,
-  "import_c9_p3": 26.910361601823652,
-  "import_c9_p4": 0.0009415156101604324,
-  "import_c9_p5": 5.064585653352412,
-  "import_c9_other": 43.240533873321816,
+  "import_c9_p1": 0.05668565811580672,
+  "import_c9_p2": 0.1911501154431129,
+  "import_c9_p3": 0.2691036160182365,
+  "import_c9_p4": 9.415156101604323e-06,
+  "import_c9_p5": 0.050645856533524124,
+  "import_c9_other": 0.4324053387332182,
   "import_c9_total": 280.90559216,
-  "import_c10_p1": 27.71101151066914,
-  "import_c10_p2": 12.666029005875792,
-  "import_c10_p3": 20.64445697553163,
-  "import_c10_p4": 0.36338393346401293,
-  "import_c10_p5": 0.7920679733171815,
-  "import_c10_other": 37.82305060114224,
+  "import_c10_p1": 0.2771101151066914,
+  "import_c10_p2": 0.12666029005875792,
+  "import_c10_p3": 0.20644456975531628,
+  "import_c10_p4": 0.0036338393346401292,
+  "import_c10_p5": 0.007920679733171815,
+  "import_c10_other": 0.37823050601142244,
   "import_c10_total": 5170.1013776,
   "import_date": 2025,
   "import_source": "UN Comtrade",
@@ -848,7 +825,7 @@
   "investors_others_source": "Sheet1!OL28",
   "news_source_sheet": "Sheet1",
   "news_source_book": "data.xlsx",
-  "news_internal_1": "Правительство Армении одобрило уточнённый проект бюджета на 2027 г. для второго чтения в парламенте. План налоговых поступлений – 3,462 трлн драмов.",
+  "news_internal_1": "Правительство Армении одобрило уточнённый проект бюджета на 2027 г. для второго чтения в парламенте. План налоговых поступлений — 3,462 трлн драмов.",
   "news_internal_2": "По оперативным данным Армстата, потребительские цены в октябре выросли на 4,3% г./г. и на 0,3% к сентябрю.",
   "news_internal_3": "По предварительной оценке Армстата, в III кв. реальный ВВП вырос на 5,8% г./г. В текущих ценах ВВП составил 3,380 трлн драмов.",
   "news_internal_4": "Центральный банк Армении повысил ключевую ставку на 0,25 п. п. до 7,0%.",
@@ -1031,7 +1008,7 @@
   "inbound_arrivals_country_4_percent": 0.04,
   "inbound_arrivals_country_5_percent": 0.03,
   "inbound_arrivals_country_rest_percent": 0.27,
-  "outbound_departures_country_1": "Грузия",
+  "outbound_departures_country_1": "Georgia",
   "outbound_departures_country_2": "Россия",
   "outbound_departures_country_3": "Египет",
   "outbound_departures_country_4": "Иран",
@@ -1047,11 +1024,11 @@
   "outbound_departures_source_sheet": "tour",
   "outbound_departures_source_book": "data.xlsx",
   "outbound_departures_unit": "fraction",
-  "total_visitors_mln": null,
+  "total_visitors_mln": 0,
   "total_visitors_mln_year": null,
-  "tour_dir_gdp": null,
+  "tour_dir_gdp": 0,
   "tour_dir_gdp_year": 2025,
-  "tour_dir_empl": null,
+  "tour_dir_empl": 0,
   "tour_dir_empl_year": 2025,
   "tour_source_urls": [
    "https://researchhub.wttc.org/product/armenia-economic-impact-report",
@@ -1064,23 +1041,23 @@
   "title": "СЕРВИСНАЯ ЭКОНОМИКА С РАЗВИВАЮЩИМСЯ СЕКТОРОМ ИТ",
   "description": "В экономике Армении преобладают услуги, в том числе торговля, финансы и операции с недвижимостью. Внутреннее потребление и строительство поддерживают деловую активность, а развитие информационных технологий и туризма расширяет экспорт услуг. Минеральная продукция и металлы остаются важными статьями товарного экспорта. Денежные переводы из-за рубежа дополняют доходы домохозяйств. Небольшой внутренний рынок, ограниченные транспортные связи и зависимость от спроса на нескольких внешних рынках повышают чувствительность экономики к торговым сбоям. Для роста производительности важны упрощение таможенных процедур, развитие конкуренции и улучшение условий для частных инвестиций.",
   "inv_pr_1": "Автодорога Сисиан — Каджаран. 1,349 млрд евро — общая оценка ЕИБ. План АБР от ноября 2025 года оценивает программу из трёх участков в 1,11 млрд евро. Северный участок оценён в 438,5 млн евро, южный — в 447,6 млн евро по закупочной документации ЕБРР. Закупки. Первый этап южного строительного тендера завершился 16.03.2026. По северному участку 06.10.2026 вскрыли технические предложения по технадзору. Присуждение строительных контрактов к 04.12 не подтверждено.",
-  "inv_pr_1_link": "https://www.adb.org/sites/default/files/project-documents/56317/56317-001-pam-en_0.pdf#page=17",
+  "inv_pr_1_link": "https://www.adb.org/sites/default/files/project-documents/56317/56317-001-pam-en_0.pdf#page=17\nhttps://www.eib.org/en/projects/all/20230365\nhttps://ecepp.ebrd.com/delta/viewNotice.html?displayNoticeId=38128450&locale=fr\nhttps://armroad.am/en/news/inner/News_06.10.2026\nhttps://www.eib.org/en/about/procurement/call-projects-non-eu/construction-of-24-km-southern-section-of-sisian-kajaran-road-copy",
   "inv_pr_2": "Амулсарский золотой рудник. Около 750 млн долл. США инвестиций, включая 150 млн долл. США финансирования под госгарантию. Первая фаза эксплуатации началась 10.10.2026 с первой плавкой золота. Оператор подтвердил запуск 03.11.2026.",
-  "inv_pr_2_link": "https://www.primeminister.am/ru/press-release/item/2026/10/10/Nikol-Pashinyan-Amulsar-Lydian-Armenia",
+  "inv_pr_2_link": "https://www.primeminister.am/ru/press-release/item/2026/10/10/Nikol-Pashinyan-Amulsar-Lydian-Armenia\nhttps://lydianarmenia.com/en/amulsars-first-gold-becomes-a-reality-as-lydian-armenia-marks-the-start-of-mine-operations/",
   "inv_pr_3": "Вычислительный центр Firebird AI. Около 500 млн долл. США — инвестиции в первую очередь по оценке правительства. Первую очередь открыли 08.08.2026. На следующую очередь оператор 21.11.2026 выбрал Dell поставщиком инфраструктуры.",
-  "inv_pr_3_link": "https://www.primeminister.am/ru/press-release/item/2026/08/08/Nikol-Pashinyan-visit-to-AI-factory/",
+  "inv_pr_3_link": "https://www.primeminister.am/ru/press-release/item/2026/08/08/Nikol-Pashinyan-visit-to-AI-factory/\nhttps://www.firebird.ai/news-firebird-selects-dell-technologies-to-support-next-phase-of-ai-infrastructure-ex.html",
   "inv_pr_4": "Модернизация аэропорта Звартноц. 425 млн долл. США — программа капиталовложений до 2033 года по дополнению к концессии. Она включает учитываемые программой вложения с 01.01.2023. Концессионное дополнение подписано 23.01.2026, оператор подал новый мастер-план 26.01.2026. Публичного подтверждения его утверждения к 04.12 не найдено.",
-  "inv_pr_4_link": "https://investors.corporacionamericaairports.com/files/doc_downloads/2026/5-CAAP-Consolidated-Financial-Statements-IFRS-issued-by-IASB-and-audit-report.pdf#page=84",
+  "inv_pr_4_link": "https://investors.corporacionamericaairports.com/files/doc_downloads/2026/5-CAAP-Consolidated-Financial-Statements-IFRS-issued-by-IASB-and-audit-report.pdf#page=84\nhttps://www.sec.gov/Archives/edgar/data/1717393/000110465926029442/caap-20251231x20f.htm",
   "inv_pr_5": "Солнечная электростанция Ayg‑1. Около 174 млн долл. США — оценка Masdar при присуждении тендера в 2021 году. ЕБРР в карточке финансирования указывал оценку 181,7 млн долл. США. Станция на 200 МВт числится у Masdar в разработке. Предложенная операция финансирования ЕБРР имеет статус Cancelled.",
-  "inv_pr_5_link": "https://masdar.ae/en/news/newsroom/masdar-wins-tender-for-200-mw-solar-power-project-in-armenia",
+  "inv_pr_5_link": "https://masdar.ae/en/news/newsroom/masdar-wins-tender-for-200-mw-solar-power-project-in-armenia\nhttps://masdar.ae/en/renewables/our-projects/ayg-1-solar-photovoltaic-plant\nhttps://www.ebrd.com/home/work-with-us/projects/psd/53283.html",
   "inv_pr_6": "Водохранилище Веди. 90 млн евро — общая стоимость проекта по данным правительства. Основные строительные работы завершены. 30.07.2026 премьер сообщил о наполнении водой. 25.11 Водный комитет и AFD обсудили завершающие работы и продление договора технадзора.",
-  "inv_pr_6_link": "https://www.primeminister.am/ru/domestic-visits/item/2026/07/04/Nikol-Pashinyan-visit-to-Vedi/",
+  "inv_pr_6_link": "https://www.primeminister.am/ru/domestic-visits/item/2026/07/04/Nikol-Pashinyan-visit-to-Vedi/\nhttps://www.primeminister.am/ru/press-release/item/2026/07/30/Prime-Minister-Nikol-Pashinyan-cabinet-meeting/\nhttps://water.mtad.gov.am/en/articles/%D5%B6%D5%B8%D6%80%D5%B8%D6%82%D5%A9%D5%B5%D5%B8%D6%82%D5%B6%D5%B6%D5%A5%D6%80/the-progress-of-programs-implemented-with-the-support-of-the-afd-and-upcoming-actions-were-discussed-at-the-water-committee",
   "el_access": 100,
   "el_access_year": 2024,
   "el_firms": 56.13683701,
-  "el_firms_year": 2024,
+  "el_firms_year": "2024",
   "el_losses": 6.699977288212583,
-  "el_losses_year": 2023,
+  "el_losses_year": "2023",
   "ru_trade_share": 0.3603898759326784,
   "ru_trade_share_year": 2025,
   "ru_trade_share_rank": 1,
@@ -1091,22 +1068,55 @@
   "good_from_russia": "Золото",
   "good_from_russia_share": 0.9831587992640428,
   "good_from_russia_rank": 1,
-  "pr_ru_1": "Модернизация Армянской АЭС. «Росатом Сервис» выполняет работы по контракту на продление эксплуатации блока № 2 до 2036 года. По сообщению правительства от 28.11.2026, выполнено около 60% работ. $160 млн выделены Арменией на всю программу. 20,11 млрд драмов – бюджетный кредит на работы по программе по решению от 09.07.2026. Цена российского контракта отдельно не подтверждена.",
-  "pr_ru_1_link": "https://www.primeminister.am/ru/press-release/item/2026/11/28/Prime-Minister-Nikol-Pashinyan-meeting-Nuclear-Energy-Safety-Council/",
+  "pr_ru_1": "Модернизация Армянской АЭС. «Росатом Сервис» выполняет работы по контракту на продление эксплуатации блока № 2 до 2036 года. По сообщению правительства от 28.11.2026, выполнено около 60% работ. $160 млн выделены Арменией на всю программу. 20,11 млрд драмов — бюджетный кредит на работы по программе по решению от 09.07.2026. Цена российского контракта отдельно не подтверждена.",
+  "pr_ru_1_link": "https://www.primeminister.am/ru/press-release/item/2026/11/28/Prime-Minister-Nikol-Pashinyan-meeting-Nuclear-Energy-Safety-Council/\nhttps://armeniannpp.am/en/info/noroutyounner/storagrvel-e-hay-rousakan-hamatex-paymanagir.html\nhttps://www.arlis.am/hy/acts/227718",
   "pr_ru_2": "Газовая инфраструктура «Газпром Армения». Российское участие обеспечивается через дочернюю компанию «Газпрома». После корректировки от 29.07.2026 сумма шести разделов инвестпрограммы на 2026–2030 годы составляет 151,12 млрд драмов без НДС. Это плановый объём вложений, в том числе в Абовянское газохранилище и газовые сети.",
-  "pr_ru_2_link": "https://www.psrc.am/contents/document/12756",
-  "pr_ru_3": "Севано-Разданский каскад ГЭС. МЭК раскрывает контроль «Ташир Капитал» через Разданскую энергетическую компанию. 54,79 млрд драмов без НДС – первоначально утверждённый объём программы ГЭС на 2024–2033 годы. В мае 2026 года правительство приняло решение, позволяющее залог оборудования Ереванской ГЭС‑1 для финансирования. Доля выполненных работ по всей программе не подтверждена.",
-  "pr_ru_3_link": "https://www.psrc.am/contents/document/11316",
+  "pr_ru_2_link": "https://www.psrc.am/contents/document/12756\nhttps://www.psrc.am/uploads/document/12756/b051d88c0c415cf0be55f9cdb560d05c.pdf\nhttps://www.psrc.am/contents/document/12486\nhttps://sustainability.gazpromreport.ru/2024/environmental-protection/annex/",
+  "pr_ru_3": "Севано-Разданский каскад ГЭС. МЭК раскрывает контроль «Ташир Капитал» через Разданскую энергетическую компанию. 54,79 млрд драмов без НДС — первоначально утверждённый объём программы ГЭС на 2024–2033 годы. В мае 2026 года правительство приняло решение, позволяющее залог оборудования Ереванской ГЭС‑1 для финансирования. Доля выполненных работ по всей программе не подтверждена.",
+  "pr_ru_3_link": "https://www.psrc.am/contents/document/11316\nhttps://www.mek.am/ru/pages/index/share-capital/\nhttps://www.gov.am/am/news/item/16355/",
   "pr_ru_4": "Новый энергоблок Разданской ТЭС. Компания H Energy Solutions группы «Ташир» получила от ЕАБР кредит на $26 млн для проекта блока мощностью 50 МВт. В мае 2026 года принято решение, позволяющее внести участок в капитал компании. По лицензии строительный период предусмотрен до 15.05.2027. Ввод блока к 04.12 публично не подтверждён.",
-  "pr_ru_4_link": "https://eabr.org/press/releases/eabr-vydelil-26-mln-doll-ssha-dlya-finansirovaniya-stroitelstva-novogo-energobloka-razdanskoy-tes-v-/",
-  "pr_ru_5": "Железнодорожные участки Гюмри и Ерасх. 14.10.2026 премьер Армении обсуждал с главой РЖД восстановление участков Гюмри – Ахурик – граница Турции и Ерасх – Нахчыван. Армянская сторона объявляла закупку проектирования. На 02.11 стороны установили трёхмесячный срок для определения исполнителей и условий. Строительный контракт и его стоимость к 04.12 не подтверждены.",
-  "pr_ru_5_link": "https://www.primeminister.am/ru/press-release/item/2026/10/14/Nikol-Pashinyan-meeting/",
+  "pr_ru_4_link": "https://eabr.org/press/releases/eabr-vydelil-26-mln-doll-ssha-dlya-finansirovaniya-stroitelstva-novogo-energobloka-razdanskoy-tes-v-/\nhttps://www.psrc.am/contents/document/12276\nhttps://www.gov.am/am/news/item/16355/",
+  "pr_ru_5": "Железнодорожные участки Гюмри и Ерасх. 14.10.2026 премьер Армении обсуждал с главой РЖД восстановление участков Гюмри — Ахурик — граница Турции и Ерасх — Нахчыван. Армянская сторона объявляла закупку проектирования. На 02.11 стороны установили трёхмесячный срок для определения исполнителей и условий. Строительный контракт и его стоимость к 04.12 не подтверждены.",
+  "pr_ru_5_link": "https://www.primeminister.am/ru/press-release/item/2026/10/14/Nikol-Pashinyan-meeting/\nhttps://www.primeminister.am/ru/statements-and-messages/item/2026/11/02/Nikol-Pashinyan-Speech\nhttps://armeps.am/epps/cft/listContractDocuments.do?resourceId=12435127",
   "pr_ru_6": "Логистический комплекс Wildberries в Ереване. Российская РВБ открыла комплекс площадью около 23 тыс. м². С 30.03.2026 он принимает товары продавцов на хранение и для поставок по модели маркетплейса. Компания не привела стоимость комплекса в сообщении об открытии.",
   "pr_ru_6_link": "https://t.me/rwb_press_service/1392",
   "pr_ru_7": "Логистическая инфраструктура Ozon в Ереване. Российский Ozon открыл собственный сортировочный центр площадью 2 тыс. м² в июле 2023 года. Действующие адреса складов для продавцов есть в документации Ozon. Дату открытия и площадь сортировочного центра компания приводит отдельно от адресов складов. Стоимость не опубликована.",
-  "pr_ru_7_link": "https://corp.ozon.ru/ru/sth/ayk-karapetyan-vozglavil-ozon-armeniya-0875b8c3",
+  "pr_ru_7_link": "https://corp.ozon.ru/ru/sth/ayk-karapetyan-vozglavil-ozon-armeniya-0875b8c3\nhttps://docs.ozon.ru/global/fulfillment/fbo/warehouses/fbo-warehouses-addresses-am/",
   "pr_ru_8": "Электронная очередь на Верхнем Ларсе. Российская система электронной очереди начала работу 01.10.2025. Армянские перевозчики могут ею пользоваться, а 28.05.2026 представители армянской таможни ознакомились с её работой. Российская сторона организовала сервис. Совместные капиталовложения по этому проекту не подтверждены.",
-  "pr_ru_8_link": "https://mintrans.gov.ru/file/557795#page=7"
+  "pr_ru_8_link": "https://mintrans.gov.ru/file/557795#page=7\nhttps://rosgranstroy.ru/press-center/news/predstaviteli-tamozhennyh-sluzhb-armenii-poznakomilis-s-rabotoy-elektronnoy-ocheredi-na%C2%A0verhnem-larse",
+  "debt": 46.9,
+  "debt_av": 50.28,
+  "debt_$_bln": 13.715179401824242,
+  "sov_sour": "Fitch",
+  "res_comment": 0,
+  "gdp_str": 118.98436955803272,
+  "water_comment": 0,
+  "rel_value_3": 0,
+  "Международние": "|",
+  "gg_external_debt_usd": 6618561797.98337,
+  "top_1_food_name_ru": "Пшеница",
+  "top_2_food_name_ru": "Молоко и молочные продукты",
+  "top_3_food_name_ru": "Сахар",
+  "top_4_food_name_ru": "Подсолнечное масло",
+  "top_5_food_name_ru": "Говядина",
+  "top_6_food_name_ru": "Прочее",
+  "top_1_food_value": 973.31,
+  "top_2_food_value": 354.65,
+  "top_3_food_Value": 238.65,
+  "top_4_food_value": 197.26,
+  "top_5_food_value": 119.73,
+  "top_6_food_value": 1245.65,
+  "food_country_total": 3129.25,
+  "food_world_total": 3016,
+  "food_year": 2023,
+  "food_comment": null,
+  "food_comment_brief": null,
+  "food_benchmark_scope": "world",
+  "food_source_unit": "kcal/capita/day",
+  "food_source": "FAOSTAT",
+  "food_data_available": true,
+  "food_source_sheet": "Sheet1",
+  "food_source_book": "data.xlsx"
  },
  "text": {
   "p1-investors_source": [
@@ -1163,8 +1173,8 @@
   ],
   "p1-gdp_ppp_rank": [
    [
-    "108",
-    "/28"
+    "107",
+    "/34"
    ]
   ],
   "p1-gdp_n_rank": [
@@ -1179,7 +1189,7 @@
   ],
   "p1-sov_r": [
    [
-    "нет"
+    "Ba3"
    ]
   ],
   "p1-res_year": [
@@ -1315,7 +1325,7 @@
   ],
   "p2-edu_explanation": [
    [
-    "Валовой охват учитывает учащихся всех возрастов и может превышать 100%. Источник: ЮНЕСКО."
+    "Валовой охват учитывает учащихся всех возрастов и может превышать 100%."
    ]
   ],
   "p2-imp_ru_title": [
@@ -1600,56 +1610,6 @@
     "Источник: ФАО, FAOSTAT SCL."
    ]
   ],
-  "p2-food_title": [
-   [
-    "Основа потребления – пшеница"
-   ]
-  ],
-  "p2-food_info": [
-   [
-    "Калорийность рациона, ккал на человека в сутки, 2023 г."
-   ]
-  ],
-  "p2-food_world_total": [
-   [
-    "3 016"
-   ]
-  ],
-  "p2-food_africa_total": [
-   [
-    "3 016"
-   ]
-  ],
-  "p2-food_country_total": [
-   [
-    "3 129"
-   ]
-  ],
-  "p2-food_source": [
-   [
-    "Источник: ФАО, FAOSTAT."
-   ]
-  ],
-  "p2-food_comment": [
-   [
-    ""
-   ]
-  ],
-  "p2-food_comment_brief": [
-   [
-    ""
-   ]
-  ],
-  "p2-food_comment_full": [
-   [
-    ""
-   ]
-  ],
-  "p2-food_comment_source": [
-   [
-    ""
-   ]
-  ],
   "p1-fishing_title": [
    [
     "Рыболовство"
@@ -1767,7 +1727,7 @@
   ],
   "p2-made_rec_paym_caption": [
    [
-    "Доля населения, исп. цифровые платежи, %, 15+, 2024 г."
+    "Доля населения 15+, получавшего цифровые платежи, 2024 г."
    ]
   ],
   "p2-made_rec_paym_source": [
@@ -2056,7 +2016,7 @@
      "color": "#AD1B66",
      "href": "https://www.primeminister.am/hy/press-release/item/2026/12/03/Cabinet-meeting/"
     },
-    " уточнённый проект бюджета на 2027 г. для второго чтения в парламенте. План налоговых поступлений – 3,462 трлн драмов."
+    " уточнённый проект бюджета на 2027 г. для второго чтения в парламенте. План налоговых поступлений — 3,462 трлн драмов."
    ]
   ],
   "p1-date_internal_1": [
@@ -2534,12 +2494,12 @@
   ],
   "p2-tour_dir_gdp": [
    [
-    ""
+    "0%"
    ]
   ],
   "p2-TextBox 3994": [
    [
-    ""
+    "2025 г."
    ]
   ],
   "p2-TextBox 3992": [
@@ -2554,12 +2514,12 @@
   ],
   "p2-tour_dir_empl": [
    [
-    ""
+    "0%"
    ]
   ],
   "p2-TextBox 3997": [
    [
-    ""
+    "2025 г."
    ]
   ],
   "p2-TextBox 3998": [
@@ -2584,7 +2544,7 @@
   ],
   "p2-outbound_arrivals_text": [
    [
-    "Грузия – 50%"
+    "Georgia – 50%"
    ],
    [
     "Россия – 24%"
@@ -2814,9 +2774,9 @@
      "t": "выполняет",
      "u": true,
      "color": "#AD1B66",
-     "href": "https://www.primeminister.am/ru/press-release/item/2026/11/28/Prime-Minister-Nikol-Pashinyan-meeting-Nuclear-Energy-Safety-Council/"
+     "href": "https://www.primeminister.am/ru/press-release/item/2026/11/28/Prime-Minister-Nikol-Pashinyan-meeting-Nuclear-Energy-Safety-Council/\nhttps://armeniannpp.am/en/info/noroutyounner/storagrvel-e-hay-rousakan-hamatex-paymanagir.html\nhttps://www.arlis.am/hy/acts/227718"
     },
-    " работы по контракту на продление эксплуатации блока № 2 до 2036 года. По сообщению правительства от 28.11.2026, выполнено около 60% работ. $160 млн выделены Арменией на всю программу. 20,11 млрд драмов – бюджетный кредит на работы по программе по решению от 09.07.2026. Цена российского контракта отдельно не подтверждена."
+    " работы по контракту на продление эксплуатации блока № 2 до 2036 года. По сообщению правительства от 28.11.2026, выполнено около 60% работ. $160 млн выделены Арменией на всю программу. 20,11 млрд драмов — бюджетный кредит на работы по программе по решению от 09.07.2026. Цена российского контракта отдельно не подтверждена."
    ],
    [
     "Газовая инфраструктура «Газпром Армения». Российское участие ",
@@ -2824,7 +2784,7 @@
      "t": "обеспечивается",
      "u": true,
      "color": "#AD1B66",
-     "href": "https://www.psrc.am/contents/document/12756"
+     "href": "https://www.psrc.am/contents/document/12756\nhttps://www.psrc.am/uploads/document/12756/b051d88c0c415cf0be55f9cdb560d05c.pdf\nhttps://www.psrc.am/contents/document/12486\nhttps://sustainability.gazpromreport.ru/2024/environmental-protection/annex/"
     },
     " через дочернюю компанию «Газпрома». После корректировки от 29.07.2026 сумма шести разделов инвестпрограммы на 2026–2030 годы составляет 151,12 млрд драмов без НДС. Это плановый объём вложений, в том числе в Абовянское газохранилище и газовые сети."
    ],
@@ -2834,9 +2794,9 @@
      "t": "раскрывает",
      "u": true,
      "color": "#AD1B66",
-     "href": "https://www.psrc.am/contents/document/11316"
+     "href": "https://www.psrc.am/contents/document/11316\nhttps://www.mek.am/ru/pages/index/share-capital/\nhttps://www.gov.am/am/news/item/16355/"
     },
-    " контроль «Ташир Капитал» через Разданскую энергетическую компанию. 54,79 млрд драмов без НДС – первоначально утверждённый объём программы ГЭС на 2024–2033 годы. В мае 2026 года правительство приняло решение, позволяющее залог оборудования Ереванской ГЭС‑1 для финансирования. Доля выполненных работ по всей программе не подтверждена."
+    " контроль «Ташир Капитал» через Разданскую энергетическую компанию. 54,79 млрд драмов без НДС — первоначально утверждённый объём программы ГЭС на 2024–2033 годы. В мае 2026 года правительство приняло решение, позволяющее залог оборудования Ереванской ГЭС‑1 для финансирования. Доля выполненных работ по всей программе не подтверждена."
    ],
    [
     "Новый энергоблок Разданской ТЭС. Компания H Energy Solutions группы «Ташир» ",
@@ -2844,7 +2804,7 @@
      "t": "получила",
      "u": true,
      "color": "#AD1B66",
-     "href": "https://eabr.org/press/releases/eabr-vydelil-26-mln-doll-ssha-dlya-finansirovaniya-stroitelstva-novogo-energobloka-razdanskoy-tes-v-/"
+     "href": "https://eabr.org/press/releases/eabr-vydelil-26-mln-doll-ssha-dlya-finansirovaniya-stroitelstva-novogo-energobloka-razdanskoy-tes-v-/\nhttps://www.psrc.am/contents/document/12276\nhttps://www.gov.am/am/news/item/16355/"
     },
     " от ЕАБР кредит на $26 млн для проекта блока мощностью 50 МВт. В мае 2026 года принято решение, позволяющее внести участок в капитал компании. По лицензии строительный период предусмотрен до 15.05.2027. Ввод блока к 04.12 публично не подтверждён."
    ],
@@ -2854,9 +2814,9 @@
      "t": "обсуждал",
      "u": true,
      "color": "#AD1B66",
-     "href": "https://www.primeminister.am/ru/press-release/item/2026/10/14/Nikol-Pashinyan-meeting/"
+     "href": "https://www.primeminister.am/ru/press-release/item/2026/10/14/Nikol-Pashinyan-meeting/\nhttps://www.primeminister.am/ru/statements-and-messages/item/2026/11/02/Nikol-Pashinyan-Speech\nhttps://armeps.am/epps/cft/listContractDocuments.do?resourceId=12435127"
     },
-    " с главой РЖД восстановление участков Гюмри – Ахурик – граница Турции и Ерасх – Нахчыван. Армянская сторона объявляла закупку проектирования. На 02.11 стороны установили трёхмесячный срок для определения исполнителей и условий. Строительный контракт и его стоимость к 04.12 не подтверждены."
+    " с главой РЖД восстановление участков Гюмри — Ахурик — граница Турции и Ерасх — Нахчыван. Армянская сторона объявляла закупку проектирования. На 02.11 стороны установили трёхмесячный срок для определения исполнителей и условий. Строительный контракт и его стоимость к 04.12 не подтверждены."
    ],
    [
     "Логистический комплекс Wildberries в Ереване. Российская РВБ ",
@@ -2874,7 +2834,7 @@
      "t": "открыл",
      "u": true,
      "color": "#AD1B66",
-     "href": "https://corp.ozon.ru/ru/sth/ayk-karapetyan-vozglavil-ozon-armeniya-0875b8c3"
+     "href": "https://corp.ozon.ru/ru/sth/ayk-karapetyan-vozglavil-ozon-armeniya-0875b8c3\nhttps://docs.ozon.ru/global/fulfillment/fbo/warehouses/fbo-warehouses-addresses-am/"
     },
     " собственный сортировочный центр площадью 2 тыс. м² в июле 2023 года. Действующие адреса складов для продавцов есть в документации Ozon. Дату открытия и площадь сортировочного центра компания приводит отдельно от адресов складов. Стоимость не опубликована."
    ],
@@ -2884,7 +2844,7 @@
      "t": "могут",
      "u": true,
      "color": "#AD1B66",
-     "href": "https://mintrans.gov.ru/file/557795#page=7"
+     "href": "https://mintrans.gov.ru/file/557795#page=7\nhttps://rosgranstroy.ru/press-center/news/predstaviteli-tamozhennyh-sluzhb-armenii-poznakomilis-s-rabotoy-elektronnoy-ocheredi-na%C2%A0verhnem-larse"
     },
     " ею пользоваться, а 28.05.2026 представители армянской таможни ознакомились с её работой. Российская сторона организовала сервис. Совместные капиталовложения по этому проекту не подтверждены."
    ]
@@ -2896,9 +2856,9 @@
      "t": "выполняет",
      "u": true,
      "color": "#AD1B66",
-     "href": "https://www.primeminister.am/ru/press-release/item/2026/11/28/Prime-Minister-Nikol-Pashinyan-meeting-Nuclear-Energy-Safety-Council/"
+     "href": "https://www.primeminister.am/ru/press-release/item/2026/11/28/Prime-Minister-Nikol-Pashinyan-meeting-Nuclear-Energy-Safety-Council/\nhttps://armeniannpp.am/en/info/noroutyounner/storagrvel-e-hay-rousakan-hamatex-paymanagir.html\nhttps://www.arlis.am/hy/acts/227718"
     },
-    " работы по контракту на продление эксплуатации блока № 2 до 2036 года. По сообщению правительства от 28.11.2026, выполнено около 60% работ. $160 млн выделены Арменией на всю программу. 20,11 млрд драмов – бюджетный кредит на работы по программе по решению от 09.07.2026. Цена российского контракта отдельно не подтверждена."
+    " работы по контракту на продление эксплуатации блока № 2 до 2036 года. По сообщению правительства от 28.11.2026, выполнено около 60% работ. $160 млн выделены Арменией на всю программу. 20,11 млрд драмов — бюджетный кредит на работы по программе по решению от 09.07.2026. Цена российского контракта отдельно не подтверждена."
    ],
    [
     "Газовая инфраструктура «Газпром Армения». Российское участие ",
@@ -2906,7 +2866,7 @@
      "t": "обеспечивается",
      "u": true,
      "color": "#AD1B66",
-     "href": "https://www.psrc.am/contents/document/12756"
+     "href": "https://www.psrc.am/contents/document/12756\nhttps://www.psrc.am/uploads/document/12756/b051d88c0c415cf0be55f9cdb560d05c.pdf\nhttps://www.psrc.am/contents/document/12486\nhttps://sustainability.gazpromreport.ru/2024/environmental-protection/annex/"
     },
     " через дочернюю компанию «Газпрома». После корректировки от 29.07.2026 сумма шести разделов инвестпрограммы на 2026–2030 годы составляет 151,12 млрд драмов без НДС. Это плановый объём вложений, в том числе в Абовянское газохранилище и газовые сети."
    ],
@@ -2916,9 +2876,9 @@
      "t": "раскрывает",
      "u": true,
      "color": "#AD1B66",
-     "href": "https://www.psrc.am/contents/document/11316"
+     "href": "https://www.psrc.am/contents/document/11316\nhttps://www.mek.am/ru/pages/index/share-capital/\nhttps://www.gov.am/am/news/item/16355/"
     },
-    " контроль «Ташир Капитал» через Разданскую энергетическую компанию. 54,79 млрд драмов без НДС – первоначально утверждённый объём программы ГЭС на 2024–2033 годы. В мае 2026 года правительство приняло решение, позволяющее залог оборудования Ереванской ГЭС‑1 для финансирования. Доля выполненных работ по всей программе не подтверждена."
+    " контроль «Ташир Капитал» через Разданскую энергетическую компанию. 54,79 млрд драмов без НДС — первоначально утверждённый объём программы ГЭС на 2024–2033 годы. В мае 2026 года правительство приняло решение, позволяющее залог оборудования Ереванской ГЭС‑1 для финансирования. Доля выполненных работ по всей программе не подтверждена."
    ],
    [
     "Новый энергоблок Разданской ТЭС. Компания H Energy Solutions группы «Ташир» ",
@@ -2926,7 +2886,7 @@
      "t": "получила",
      "u": true,
      "color": "#AD1B66",
-     "href": "https://eabr.org/press/releases/eabr-vydelil-26-mln-doll-ssha-dlya-finansirovaniya-stroitelstva-novogo-energobloka-razdanskoy-tes-v-/"
+     "href": "https://eabr.org/press/releases/eabr-vydelil-26-mln-doll-ssha-dlya-finansirovaniya-stroitelstva-novogo-energobloka-razdanskoy-tes-v-/\nhttps://www.psrc.am/contents/document/12276\nhttps://www.gov.am/am/news/item/16355/"
     },
     " от ЕАБР кредит на $26 млн для проекта блока мощностью 50 МВт. В мае 2026 года принято решение, позволяющее внести участок в капитал компании. По лицензии строительный период предусмотрен до 15.05.2027. Ввод блока к 04.12 публично не подтверждён."
    ],
@@ -2936,9 +2896,9 @@
      "t": "обсуждал",
      "u": true,
      "color": "#AD1B66",
-     "href": "https://www.primeminister.am/ru/press-release/item/2026/10/14/Nikol-Pashinyan-meeting/"
+     "href": "https://www.primeminister.am/ru/press-release/item/2026/10/14/Nikol-Pashinyan-meeting/\nhttps://www.primeminister.am/ru/statements-and-messages/item/2026/11/02/Nikol-Pashinyan-Speech\nhttps://armeps.am/epps/cft/listContractDocuments.do?resourceId=12435127"
     },
-    " с главой РЖД восстановление участков Гюмри – Ахурик – граница Турции и Ерасх – Нахчыван. Армянская сторона объявляла закупку проектирования. На 02.11 стороны установили трёхмесячный срок для определения исполнителей и условий. Строительный контракт и его стоимость к 04.12 не подтверждены."
+    " с главой РЖД восстановление участков Гюмри — Ахурик — граница Турции и Ерасх — Нахчыван. Армянская сторона объявляла закупку проектирования. На 02.11 стороны установили трёхмесячный срок для определения исполнителей и условий. Строительный контракт и его стоимость к 04.12 не подтверждены."
    ],
    [
     "Логистический комплекс Wildberries в Ереване. Российская РВБ ",
@@ -2956,7 +2916,7 @@
      "t": "открыл",
      "u": true,
      "color": "#AD1B66",
-     "href": "https://corp.ozon.ru/ru/sth/ayk-karapetyan-vozglavil-ozon-armeniya-0875b8c3"
+     "href": "https://corp.ozon.ru/ru/sth/ayk-karapetyan-vozglavil-ozon-armeniya-0875b8c3\nhttps://docs.ozon.ru/global/fulfillment/fbo/warehouses/fbo-warehouses-addresses-am/"
     },
     " собственный сортировочный центр площадью 2 тыс. м² в июле 2023 года. Действующие адреса складов для продавцов есть в документации Ozon. Дату открытия и площадь сортировочного центра компания приводит отдельно от адресов складов. Стоимость не опубликована."
    ],
@@ -2966,9 +2926,74 @@
      "t": "могут",
      "u": true,
      "color": "#AD1B66",
-     "href": "https://mintrans.gov.ru/file/557795#page=7"
+     "href": "https://mintrans.gov.ru/file/557795#page=7\nhttps://rosgranstroy.ru/press-center/news/predstaviteli-tamozhennyh-sluzhb-armenii-poznakomilis-s-rabotoy-elektronnoy-ocheredi-na%C2%A0verhnem-larse"
     },
     " ею пользоваться, а 28.05.2026 представители армянской таможни ознакомились с её работой. Российская сторона организовала сервис. Совместные капиталовложения по этому проекту не подтверждены."
+   ]
+  ],
+  "p1-sov_sour": [
+   [
+    "Fitch"
+   ]
+  ],
+  "p1-res_comment": [
+   [
+    "0"
+   ]
+  ],
+  "p1-res_star": [
+   [
+    "*"
+   ]
+  ],
+  "p2-food_title": [
+   [
+    "Основа потребления – пшеница"
+   ]
+  ],
+  "p2-food_info": [
+   [
+    "Калорийность рациона, ккал на человека в сутки, 2023 г."
+   ]
+  ],
+  "p2-food_world_total": [
+   [
+    "3 016"
+   ]
+  ],
+  "p2-food_africa_total": [
+   [
+    "3 016"
+   ]
+  ],
+  "p2-food_country_total": [
+   [
+    "3 129"
+   ]
+  ],
+  "p2-food_source": [
+   [
+    "Источник: ФАО, FAOSTAT."
+   ]
+  ],
+  "p2-food_comment": [
+   [
+    ""
+   ]
+  ],
+  "p2-food_comment_brief": [
+   [
+    ""
+   ]
+  ],
+  "p2-food_comment_full": [
+   [
+    ""
+   ]
+  ],
+  "p2-food_comment_source": [
+   [
+    ""
    ]
   ]
  },
@@ -3229,7 +3254,6 @@
   },
   "p1-top_com_chart": {
    "categories": [
-    "Сера",
     "Соль",
     "Золото",
     "Цинк",
@@ -3244,8 +3268,7 @@
     {
      "name": "Share in %",
      "values": [
-      0.00016959081438822798,
-      0.0002138834823784635,
+      0.73,
       0.0006349175852958491,
       0.000641120372914822,
       0.000961697190807621,
@@ -3261,10 +3284,9 @@
    "valHeadroom": 0.5,
    "rankChars": 4,
    "valNumFmt": "0%",
-   "valUnit": 0.01,
-   "labelNumFmt": "0.00%",
+   "valUnit": 0.2,
+   "labelNumFmt": "0.0%",
    "sourceIndices": [
-    10,
     9,
     8,
     7,
@@ -3324,8 +3346,8 @@
     {
      "name": "Доступ к питьевой воде",
      "values": [
-      0.6753578987119008,
-      0.9145292314646265,
+      0.675357898711901,
+      0.914529231464627,
       0.999315721509168
      ],
      "format": "0%",
@@ -3347,8 +3369,8 @@
    "regionalBenchmarkCategoryIndex": 0,
    "regionalBenchmarkScope": "sub-saharan-africa",
    "sourceValuesPercent": [
-    67.53578987119008,
-    91.45292314646265,
+    67.5357898711901,
+    91.4529231464627,
     99.93157215091681
    ],
    "sourceUnit": "percent-population",
@@ -3638,81 +3660,6 @@
    ],
    "nativeTitle": "Сельское хозяйство, млн тонн, 2023 г."
   },
-  "p2-food_chart": {
-   "categories": [
-    "Мир",
-    "Армения"
-   ],
-   "series": [
-    {
-     "name": "Прочее",
-     "color": "#D9D9D980",
-     "values": [
-      null,
-      1245.65
-     ]
-    },
-    {
-     "name": "Говядина",
-     "color": "#B3C5CE",
-     "values": [
-      null,
-      119.73
-     ]
-    },
-    {
-     "name": "Подсолнечное масло",
-     "color": "#C0DAEE",
-     "values": [
-      null,
-      197.26
-     ]
-    },
-    {
-     "name": "Сахар",
-     "color": "#80B5DC",
-     "values": [
-      null,
-      238.65
-     ]
-    },
-    {
-     "name": "Молоко и молочные продукты",
-     "color": "#4190CB",
-     "values": [
-      null,
-      354.65
-     ]
-    },
-    {
-     "name": "Пшеница",
-     "color": "#112C3F",
-     "values": [
-      null,
-      973.31
-     ]
-    },
-    {
-     "name": "",
-     "color": "#C0DAEE",
-     "values": [
-      3016,
-      null
-     ]
-    }
-   ],
-   "benchmarkScope": "world",
-   "benchmarkCategoryIndex": 0,
-   "countryCategoryIndex": 1,
-   "totals": [
-    3016,
-    3129.25
-   ],
-   "sourceUnit": "kcal/capita/day",
-   "sourceYear": 2023,
-   "valAuto": true,
-   "nativeTitle": "Калорийность рациона, ккал на человека в сутки, 2023 г."
-  },
   "p1-fishing_catch_chart": {
    "kind": "bar",
    "barDir": "bar",
@@ -3830,7 +3777,7 @@
       0.4147280620692787,
       0.11682273220788876,
       0.033678193851497076,
-      0.08064325460494874,
+      0.08064325460494876,
       0.00728598823457704,
       0.6009879445121601,
       0.9831587992640428
@@ -3846,10 +3793,10 @@
       0.043672377041863567,
       0.4200419824848806,
       0.40650485248274776,
-      0.38454408084022335,
+      0.3845440808402234,
       0.16859349485177672,
       0.00031736844341743585,
-      0
+      0.0
      ],
      "color": "#4190CB"
     },
@@ -3862,7 +3809,7 @@
       0.02877369051401812,
       0.09015090256896553,
       0.15353006928802124,
-      0.23127606748003277,
+      0.2312760674800328,
       0.014303987697840978,
       0.11502563798198892,
       5.999618699367421e-05
@@ -3878,7 +3825,7 @@
       0.03568564067001431,
       0.0012870139171734466,
       4.556543361138922e-05,
-      0.0002474814896103161,
+      0.00024748148961031613,
       4.507369127686414e-05,
       0.0022412871925439597,
       0.012148783262535361
@@ -3890,14 +3837,14 @@
      "values": [
       0.007920679733171815,
       0.050645856533524124,
-      0,
+      0.0,
       0.00045959153717610793,
       0.10764776212369584,
       7.991132006186636e-05,
-      0.07691127837715693,
+      0.07691127837715694,
       0.7848313663360165,
-      0,
-      0
+      0.0,
+      0.0
      ],
      "color": "#AD1B66"
     },
@@ -3910,7 +3857,7 @@
       0.4766806381676492,
       0.2640496066973958,
       0.40616140762406067,
-      0.22637783720802787,
+      0.2263778372080279,
       0.024940089188511934,
       0.28142776186988955,
       0.0046324212864281835
@@ -4310,7 +4257,7 @@
   },
   "p2-outbound_arrivals_chart": {
    "categories": [
-    "Грузия",
+    "Georgia",
     "Россия",
     "Египет",
     "Иран",
@@ -4341,7 +4288,7 @@
    "sourceYear": null,
    "sourceBook": "data.xlsx",
    "sourceSheet": "tour",
-   "sourceSumFraction": 1,
+   "sourceSumFraction": 1.0,
    "preserveSourceFractions": true,
    "sourceIndices": [
     1,
@@ -4353,6 +4300,81 @@
    ],
    "labelNumFmt": "0%",
    "nativeTitle": "Выездные поездки, доля в %"
+  },
+  "p2-food_chart": {
+   "categories": [
+    "Мир",
+    "Армения"
+   ],
+   "series": [
+    {
+     "name": "Прочее",
+     "color": "#D9D9D980",
+     "values": [
+      null,
+      1245.65
+     ]
+    },
+    {
+     "name": "Говядина",
+     "color": "#B3C5CE",
+     "values": [
+      null,
+      119.73
+     ]
+    },
+    {
+     "name": "Подсолнечное масло",
+     "color": "#C0DAEE",
+     "values": [
+      null,
+      197.26
+     ]
+    },
+    {
+     "name": "Сахар",
+     "color": "#80B5DC",
+     "values": [
+      null,
+      238.65
+     ]
+    },
+    {
+     "name": "Молоко и молочные продукты",
+     "color": "#4190CB",
+     "values": [
+      null,
+      354.65
+     ]
+    },
+    {
+     "name": "Пшеница",
+     "color": "#112C3F",
+     "values": [
+      null,
+      973.31
+     ]
+    },
+    {
+     "name": "",
+     "color": "#C0DAEE",
+     "values": [
+      3016,
+      null
+     ]
+    }
+   ],
+   "benchmarkScope": "world",
+   "benchmarkCategoryIndex": 0,
+   "countryCategoryIndex": 1,
+   "totals": [
+    3016,
+    3129.25
+   ],
+   "sourceUnit": "kcal/capita/day",
+   "sourceYear": 2023,
+   "valAuto": true,
+   "nativeTitle": "Калорийность рациона, ккал на человека в сутки, 2023 г."
   }
  },
  "images": {},
@@ -4365,7 +4387,7 @@
     ],
     [
      "03.12.2026",
-     "Правительство Армении одобрило уточнённый проект бюджета на 2027 г. для второго чтения в парламенте. План налоговых поступлений – 3,462 трлн драмов."
+     "Правительство Армении одобрило уточнённый проект бюджета на 2027 г. для второго чтения в парламенте. План налоговых поступлений — 3,462 трлн драмов."
     ],
     [
      "25.11.2026",
@@ -4405,7 +4427,7 @@
        "color": "#AD1B66",
        "href": "https://www.primeminister.am/hy/press-release/item/2026/12/03/Cabinet-meeting/"
       },
-      " уточнённый проект бюджета на 2027 г. для второго чтения в парламенте. План налоговых поступлений – 3,462 трлн драмов."
+      " уточнённый проект бюджета на 2027 г. для второго чтения в парламенте. План налоговых поступлений — 3,462 трлн драмов."
      ]
     ],
     [

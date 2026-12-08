@@ -119,8 +119,8 @@ def _read_sheet1_education(sheet):
                 value = None
             record[metric] = value
             record[year_field] = period if value is not None else None
-            cells[metric] = value_cell.coordinate
-            cells[year_field] = row[indices[year_field]].coordinate
+            cells[metric] = f'{get_column_letter(indices[metric]+1)}{row_number}'
+            cells[year_field] = f'{get_column_letter(indices[year_field]+1)}{row_number}'
         provider = source_text(row[indices['edu_source']]) if 'edu_source' in indices else None
         legacy_matches = 0
         for group, (reference, decimals, reference_year) in TEMPLATE_BENCHMARKS.items():
@@ -137,7 +137,7 @@ def _read_sheet1_education(sheet):
                 else:
                     value, period = None, None
             record[key], record[key + '_year'] = value, period if value is not None else None
-            cells[key] = row[indices[column]].coordinate if column in indices else None
+            cells[key] = f'{get_column_letter(indices[column]+1)}{row_number}' if column in indices else None
         record['education_benchmark_scope'] = 'world' if any(
             record[group + '_world'] is not None for group in TEMPLATE_BENCHMARKS) else None
         record['edu_source'] = provider or ('ЮНЕСКО' if legacy_matches == len(TEMPLATE_BENCHMARKS) else None)

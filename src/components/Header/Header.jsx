@@ -2,6 +2,7 @@ import React from 'react';
 import CountrySelect from '../CountrySelect/CountrySelect';
 import CountryNotes from '../CountryNotes/CountryNotes';
 import ExportButton from '../ExportButton/ExportButton';
+import DebtRefresh from './DebtRefresh';
 import CountryThemes from '../CountryThemes/CountryThemes';
 import { useSheet } from '../../contexts/SheetContext';
 import { PAGES } from '../../utils/constants/constants';
@@ -10,9 +11,11 @@ import { ui } from "../../utils/labels";
 import { showRoute } from '../../utils/route';
 import './Header.css';
 
+import TradeRefresh from './TradeRefresh';
+
 const Header = ({ view = 'sheet', setView }) => {
   const {
-    country, countries, setCountry, page, setPage,
+    country, countries, setCountry, setDebtSnapshot, setTradeRows, page, setPage,
     isEditing, edits, resetAll, templateId, setTemplateId, templates,
   } = useSheet();
 
@@ -106,6 +109,8 @@ const Header = ({ view = 'sheet', setView }) => {
           )}
 
         </div>
+        <DebtRefresh onSnapshot={setDebtSnapshot} />
+        <TradeRefresh onRows={setTradeRows} />
       </div>
     </header>
   );

@@ -2,6 +2,7 @@ import JSZip from 'jszip';
 import template1 from '../data/templates/template_1/layout.json';
 import template3 from '../data/templates/template_3/layout.json';
 import { exportTemplate } from './exportPptx';
+import { worldMapContent } from './worldMap';
 import { prepareTemplateContent, prepareTemplateLayout } from './templateContent';
 
 const base = process.env.PUBLIC_URL || '';
@@ -24,7 +25,9 @@ export const countryTemplatesFileName = (country) => `${country.name}_брифы
 export const renderTemplate = async (country, content, template) => {
   const active = TEMPLATES.find((entry) => entry.id === template?.id);
   if (!active) throw new Error('Шаблон недоступен для выгрузки');
-  const prepared = prepareTemplateContent(country, content, active.layout, { forPowerPoint: true });
+  const snapshot = Object.prototype.hasOwnProperty.call(country, 'mapView')
+    ? worldMapContent(content, country, active.layout, country.mapView, { editableLabels: true }) : content;
+  const prepared = prepareTemplateContent(country, snapshot, active.layout, { forPowerPoint: true });
   return exportTemplate({ ...country, ...prepared }, active.url, active.layout);
 };
 

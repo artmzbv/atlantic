@@ -7104,65 +7104,15 @@
      "structural": true
     },
     {
-     "id": "p1-infra_map_source",
-     "name": "infra_map_source",
-     "nameIndex": 1,
-     "groupPath": [
-      "infra_map_legend"
-     ],
-     "group": "infra_map_legend",
-     "box": [
-      55.72,
-      546.61,
-      203.49,
-      58.16
-     ],
-     "kind": "text",
-     "geom": "rect",
-     "text": {
-      "paragraphs": [
-       {
-        "align": "left",
-        "runs": [
-         {
-          "t": "Источник: ATSD, 2026; ТРИМ. Месторождения: Minerals Commission, LUSPA; положение схематично. Столица – Аккра. Площадь страны 239 тыс. км².",
-          "sz": 8.0,
-          "b": false,
-          "i": false,
-          "u": false,
-          "color": "#111111",
-          "font": "Arial",
-          "spc": null
-         }
-        ],
-        "lineSpacing": null,
-        "spaceBefore": 0,
-        "spaceAfter": 0,
-        "bullet": null,
-        "marginLeft": 0
-       }
-      ],
-      "anchor": "flex-start",
-      "pad": [
-       9.6,
-       4.8,
-       9.6,
-       4.8
-      ],
-      "wrap": true
-     }
-    },
-    {
      "id": "p1-infra_legend_limestone_text",
      "name": "infra_legend_limestone_text",
      "nameIndex": 1,
      "groupPath": [
-      "infra_map_legend",
       "infra_legend_limestone"
      ],
      "group": "infra_legend_limestone",
      "box": [
-      527.55,
+      445.18,
       561.78,
       109.35,
       19.39
@@ -7218,12 +7168,11 @@
      "name": "infra_legend_limestone_icon",
      "nameIndex": 1,
      "groupPath": [
-      "infra_map_legend",
       "infra_legend_limestone"
      ],
      "group": "infra_legend_limestone",
      "box": [
-      520.17,
+      437.79,
       566.17,
       11.38,
       11.34
@@ -7237,13 +7186,12 @@
      "name": "infra_legend_iron_text",
      "nameIndex": 1,
      "groupPath": [
-      "infra_map_legend",
       "infra_legend_iron"
      ],
      "group": "infra_legend_iron",
      "box": [
-      527.55,
-      543.95,
+      303.86,
+      562.78,
       136.57,
       19.39
      ],
@@ -7298,13 +7246,12 @@
      "name": "infra_legend_iron_icon",
      "nameIndex": 1,
      "groupPath": [
-      "infra_map_legend",
       "infra_legend_iron"
      ],
      "group": "infra_legend_iron",
      "box": [
-      520.73,
-      546.75,
+      297.04,
+      565.58,
       11.33,
       11.25
      ],
@@ -7317,12 +7264,11 @@
      "name": "infra_legend_auto_icon",
      "nameIndex": 1,
      "groupPath": [
-      "infra_map_legend",
       "infra_legend_auto"
      ],
      "group": "infra_legend_auto",
      "box": [
-      376.43,
+      170.11,
       555.26,
       14.22,
       0.0
@@ -7341,12 +7287,11 @@
      "name": "infra_legend_auto_text",
      "nameIndex": 1,
      "groupPath": [
-      "infra_map_legend",
       "infra_legend_auto"
      ],
      "group": "infra_legend_auto",
      "box": [
-      387.69,
+      181.37,
       543.95,
       97.32,
       19.39
@@ -7392,13 +7337,12 @@
      "name": "infra_legend_rails_exist_line_1",
      "nameIndex": 1,
      "groupPath": [
-      "infra_map_legend",
       "infra_legend_rails_exist",
       "infra_legend_rails_exist_icon"
      ],
      "group": "infra_legend_rails_exist_icon",
      "box": [
-      376.06,
+      169.73,
       571.42,
       14.22,
       0.0
@@ -7417,13 +7361,12 @@
      "name": "infra_legend_rails_exist_line_2",
      "nameIndex": 1,
      "groupPath": [
-      "infra_map_legend",
       "infra_legend_rails_exist",
       "infra_legend_rails_exist_icon"
      ],
      "group": "infra_legend_rails_exist_icon",
      "box": [
-      376.06,
+      169.73,
       574.75,
       14.22,
       0.0
@@ -7442,12 +7385,11 @@
      "name": "infra_legend_rails_exist_text",
      "nameIndex": 1,
      "groupPath": [
-      "infra_map_legend",
       "infra_legend_rails_exist"
      ],
      "group": "infra_legend_rails_exist",
      "box": [
-      387.69,
+      181.37,
       561.78,
       123.82,
       19.39
@@ -7493,12 +7435,11 @@
      "name": "infra_legend_capital_text",
      "nameIndex": 1,
      "groupPath": [
-      "infra_map_legend",
       "infra_legend_capital"
      ],
      "group": "infra_legend_capital",
      "box": [
-      280.71,
+      74.39,
       543.95,
       87.27,
       19.39
@@ -7544,12 +7485,11 @@
      "name": "infra_legend_capital_icon",
      "nameIndex": 1,
      "groupPath": [
-      "infra_map_legend",
       "infra_legend_capital"
      ],
      "group": "infra_legend_capital",
      "box": [
-      273.86,
+      67.53,
       547.96,
       11.34,
       11.04
@@ -7654,8 +7594,8 @@
      "name": "port_icon",
      "nameIndex": 1,
      "box": [
-      374.23,
-      587.15,
+      434.47,
+      545.11,
       16.94,
       15.12
      ],
@@ -7670,8 +7610,8 @@
      "name": "aero_icon",
      "nameIndex": 1,
      "box": [
-      271.44,
-      589.35,
+      293.54,
+      547.3,
       15.6,
       15.12
      ],
@@ -7686,8 +7626,8 @@
      "name": "port_text",
      "nameIndex": 1,
      "box": [
-      387.03,
-      585.14,
+      447.28,
+      543.09,
       47.15,
       19.39
      ],
@@ -7732,8 +7672,8 @@
      "name": "aero_text",
      "nameIndex": 1,
      "box": [
-      281.51,
-      587.72,
+      303.61,
+      545.67,
       61.01,
       19.39
      ],
@@ -14160,7 +14100,7 @@
              "align": "left",
              "runs": [
               {
-               "t": "Госдолг",
+               "t": "Госдол",
                "sz": 9.33,
                "b": false,
                "i": false,
@@ -14170,17 +14110,7 @@
                "spc": null
               },
               {
-               "t": " с ",
-               "sz": 9.33,
-               "b": false,
-               "i": false,
-               "u": false,
-               "color": "#111111",
-               "font": "Arial",
-               "spc": null
-              },
-              {
-               "t": "гарантиями",
+               "t": "г",
                "sz": 9.33,
                "b": false,
                "i": false,
@@ -14743,7 +14673,7 @@
         "align": "left",
         "runs": [
          {
-          "t": "Доля населения 15+, совершавшего цифровые платежи, 2024 г.",
+          "t": "Доля населения 15+, получавшего цифровые платежи, 2024 г.",
           "sz": 9.33,
           "b": false,
           "i": false,

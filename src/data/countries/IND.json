@@ -71,7 +71,7 @@
   "gdp_n_rank": 6,
   "pop_rank": 1,
   "sur_rank": 6,
-  "gdp_pc_ppp_rank": 24,
+  "gdp_pc_ppp_rank": 120,
   "inv_1": "United States",
   "sh_inv_1": 20.007,
   "inv_2": "Singapore",
@@ -261,7 +261,7 @@
   "ru_trade_source_sheet": "tr_ru",
   "ru_trade_source_book": "C:\\Users\\artem\\Desktop\\atlantic\\data.xlsx",
   "ind_internet": 70,
-  "ind_internet_year": 2025,
+  "ind_internet_year": "2025",
   "ind_internet_unit": "percent-population",
   "ind_internet_source": "Всемирный банк",
   "ind_internet_source_url": "https://data.worldbank.org/indicator/IT.NET.USER.ZS",
@@ -307,7 +307,7 @@
   "made_rec_paym_source": "Global Findex",
   "made_rec_paym_source_url": null,
   "made_rec_paym_unit": "fraction-population-15plus",
-  "made_rec_paym_year": 2024,
+  "made_rec_paym_year": "2024",
   "made_rec_paym_number_format": "0",
   "benchmark_made_rec_paym_value": 0.47,
   "benchmark_made_rec_paym_source_sheet": "Sheet1",
@@ -412,8 +412,8 @@
     "name": "Рыбы без уточнения вида",
     "tonnes": 1102791.457,
     "cells": {
-     "name": "fish!H15",
-     "value": "fish!B15"
+     "name": "fish!H108",
+     "value": "fish!B108"
     }
    },
    {
@@ -421,8 +421,8 @@
     "name": "Другие рыбы",
     "tonnes": 1065944.771,
     "cells": {
-     "name": "fish!I15",
-     "value": "fish!C15"
+     "name": "fish!I108",
+     "value": "fish!C108"
     }
    },
    {
@@ -430,8 +430,8 @@
     "name": "Карпы, караси и толстолобики",
     "tonnes": 846227.885,
     "cells": {
-     "name": "fish!J15",
-     "value": "fish!D15"
+     "name": "fish!J108",
+     "value": "fish!D108"
     }
    },
    {
@@ -439,8 +439,8 @@
     "name": "Сельди, сардины и анчоусы",
     "tonnes": 810952.9709999999,
     "cells": {
-     "name": "fish!K15",
-     "value": "fish!E15"
+     "name": "fish!K108",
+     "value": "fish!E108"
     }
    },
    {
@@ -448,17 +448,17 @@
     "name": "Скумбрии и макрели",
     "tonnes": 432514.581,
     "cells": {
-     "name": "fish!L15",
-     "value": "fish!F15"
+     "name": "fish!L108",
+     "value": "fish!F108"
     }
    },
    {
     "sourceIndex": 6,
     "name": "Прочие",
-    "tonnes": 2098060.0490000006,
+    "tonnes": 2098060.0489999996,
     "cells": {
-     "name": "fish!M15",
-     "value": "fish!G15"
+     "name": "fish!M108",
+     "value": "fish!G108"
     }
    }
   ],
@@ -468,8 +468,8 @@
     "name": "Креветки замороженные",
     "tonnes": 692804,
     "cells": {
-     "name": "fish!V15",
-     "value": "fish!P15"
+     "name": "fish!V108",
+     "value": "fish!P108"
     }
    },
    {
@@ -477,8 +477,8 @@
     "name": "Морская рыба замороженная",
     "tonnes": 607120,
     "cells": {
-     "name": "fish!W15",
-     "value": "fish!Q15"
+     "name": "fish!W108",
+     "value": "fish!Q108"
     }
    },
    {
@@ -486,8 +486,8 @@
     "name": "Рыба сушеная/соленая/копченая",
     "tonnes": 511712,
     "cells": {
-     "name": "fish!X15",
-     "value": "fish!R15"
+     "name": "fish!X108",
+     "value": "fish!R108"
     }
    },
    {
@@ -495,8 +495,8 @@
     "name": "Рыбная мука",
     "tonnes": 380789,
     "cells": {
-     "name": "fish!Y15",
-     "value": "fish!S15"
+     "name": "fish!Y108",
+     "value": "fish!S108"
     }
    },
    {
@@ -504,8 +504,8 @@
     "name": "Рыба сушеная несоленая",
     "tonnes": 350189,
     "cells": {
-     "name": "fish!Z15",
-     "value": "fish!T15"
+     "name": "fish!Z108",
+     "value": "fish!T108"
     }
    },
    {
@@ -513,8 +513,8 @@
     "name": "Прочие",
     "tonnes": 746655,
     "cells": {
-     "name": "fish!AA15",
-     "value": "fish!U15"
+     "name": "fish!AA108",
+     "value": "fish!U108"
     }
    }
   ],
@@ -542,7 +542,7 @@
   "sov_r_moodys_source": "Релиз Moody’s на NSE, 19.11.2026*",
   "sov_r_fitch_source": "Fitch, 11.08.2026",
   "sov_r_checked_at": "2026-11-20",
-  "sov_r": "BBB-",
+  "sov_r": "Baa3",
   "sov_sour": "Fitch",
   "sov_r_display_source": "Fitch",
   "sov_r_source_sheet": "sov_r",
@@ -670,8 +670,8 @@
   "generation_source": "Ember",
   "generation_source_url": "https://ember-energy.org/data/electricity-data-explorer/",
   "water_country": 95.7247373523918,
-  "water_sub_africa": 67.53578987119008,
-  "water_world": 91.45292314646265,
+  "water_sub_africa": 67.5357898711901,
+  "water_world": 91.4529231464627,
   "water_name_ru": "Индия",
   "water_year": 2024,
   "water_world year": 2024,
@@ -706,74 +706,74 @@
   "import_c9": "Жиры и масла",
   "import_c10": "Прочее",
   "import_c1_p1": 0,
-  "import_c1_p2": 5.720531893745728,
-  "import_c1_p3": 1.0620250929720897e-06,
-  "import_c1_p4": 10.782798309117764,
-  "import_c1_p5": 32.68249291903052,
-  "import_c1_other": 50.81417581608089,
+  "import_c1_p2": 0.05720531893745728,
+  "import_c1_p3": 1.0620250929720896e-08,
+  "import_c1_p4": 0.10782798309117764,
+  "import_c1_p5": 0.3268249291903052,
+  "import_c1_other": 0.5081417581608089,
   "import_c1_total": 138860.184166925,
-  "import_c2_p1": 56.672308765177846,
-  "import_c2_p2": 2.3955819835966357,
-  "import_c2_p3": 5.06439021445107,
-  "import_c2_p4": 0.1226434191886235,
-  "import_c2_p5": 0.04066874809647272,
-  "import_c2_other": 35.70440686948935,
+  "import_c2_p1": 0.5667230876517785,
+  "import_c2_p2": 0.023955819835966355,
+  "import_c2_p3": 0.0506439021445107,
+  "import_c2_p4": 0.001226434191886235,
+  "import_c2_p5": 0.0004066874809647272,
+  "import_c2_other": 0.35704406869489347,
   "import_c2_total": 100537.83502754601,
-  "import_c3_p1": 44.57817199497337,
-  "import_c3_p2": 10.253563263448351,
-  "import_c3_p3": 19.671843864162998,
-  "import_c3_p4": 0.17223829316602657,
-  "import_c3_p5": 0.390559907955365,
-  "import_c3_other": 24.933622676293894,
+  "import_c3_p1": 0.44578171994973365,
+  "import_c3_p2": 0.10253563263448351,
+  "import_c3_p3": 0.19671843864162997,
+  "import_c3_p4": 0.0017223829316602656,
+  "import_c3_p5": 0.0039055990795536497,
+  "import_c3_other": 0.24933622676293893,
   "import_c3_total": 70691.278272616,
-  "import_c4_p1": 0.4408211874024433,
-  "import_c4_p2": 10.598719826588368,
-  "import_c4_p3": 0.7682749265802216,
-  "import_c4_p4": 12.093243780287729,
-  "import_c4_p5": 12.034565504955332,
-  "import_c4_other": 64.06437477418591,
+  "import_c4_p1": 0.004408211874024433,
+  "import_c4_p2": 0.10598719826588368,
+  "import_c4_p3": 0.007682749265802215,
+  "import_c4_p4": 0.12093243780287728,
+  "import_c4_p5": 0.12034565504955332,
+  "import_c4_other": 0.6406437477418591,
   "import_c4_total": 70241.42129863602,
-  "import_c5_p1": 0.8070989316081177,
-  "import_c5_p2": 2.643026305019675,
-  "import_c5_p3": 0.2679599775531157,
-  "import_c5_p4": 27.537110262269422,
-  "import_c5_p5": 0.08617710069351206,
-  "import_c5_other": 68.65862742285616,
+  "import_c5_p1": 0.008070989316081177,
+  "import_c5_p2": 0.026430263050196752,
+  "import_c5_p3": 0.0026795997755311566,
+  "import_c5_p4": 0.2753711026226942,
+  "import_c5_p5": 0.0008617710069351206,
+  "import_c5_other": 0.6865862742285616,
   "import_c5_total": 58902.262106181,
-  "import_c6_p1": 13.297041080295832,
-  "import_c6_p2": 4.061788481321143,
-  "import_c6_p3": 4.085064043533623,
-  "import_c6_p4": 13.42617716556126,
-  "import_c6_p5": 1.659399436763158,
-  "import_c6_other": 63.470529792524985,
+  "import_c6_p1": 0.13297041080295832,
+  "import_c6_p2": 0.04061788481321143,
+  "import_c6_p3": 0.04085064043533623,
+  "import_c6_p4": 0.1342617716556126,
+  "import_c6_p5": 0.01659399436763158,
+  "import_c6_other": 0.6347052979252499,
   "import_c6_total": 35059.190246431,
-  "import_c7_p1": 44.71925892330267,
-  "import_c7_p2": 6.640877876587134,
-  "import_c7_p3": 8.056180782021642,
-  "import_c7_p4": 0.23151076369700807,
-  "import_c7_p5": 0.39888579050683226,
-  "import_c7_other": 39.953285863884716,
+  "import_c7_p1": 0.4471925892330267,
+  "import_c7_p2": 0.06640877876587134,
+  "import_c7_p3": 0.08056180782021642,
+  "import_c7_p4": 0.0023151076369700807,
+  "import_c7_p5": 0.0039888579050683225,
+  "import_c7_other": 0.39953285863884713,
   "import_c7_total": 25731.507387261,
-  "import_c8_p1": 31.044793011453464,
-  "import_c8_p2": 7.753721060529525,
-  "import_c8_p3": 10.667310819722845,
-  "import_c8_p4": 4.312390717374511,
-  "import_c8_p5": 0.30377439967476233,
-  "import_c8_other": 45.918009991244894,
+  "import_c8_p1": 0.31044793011453464,
+  "import_c8_p2": 0.07753721060529525,
+  "import_c8_p3": 0.10667310819722844,
+  "import_c8_p4": 0.043123907173745105,
+  "import_c8_p5": 0.003037743996747623,
+  "import_c8_other": 0.45918009991244896,
   "import_c8_total": 22010.286826535,
-  "import_c9_p1": 1.1377550746127862,
-  "import_c9_p2": 1.3994907256283966,
-  "import_c9_p3": 0.49409623576897077,
-  "import_c9_p4": 0.1495776695784876,
-  "import_c9_p5": 10.8945606556834,
-  "import_c9_other": 85.92451963872796,
+  "import_c9_p1": 0.011377550746127863,
+  "import_c9_p2": 0.013994907256283965,
+  "import_c9_p3": 0.004940962357689708,
+  "import_c9_p4": 0.0014957766957848758,
+  "import_c9_p5": 0.108945606556834,
+  "import_c9_other": 0.8592451963872796,
   "import_c9_total": 18846.748172666,
-  "import_c10_p1": 17.466874286883165,
-  "import_c10_p2": 7.316932723190877,
-  "import_c10_p3": 14.570824561662604,
-  "import_c10_p4": 4.7751875003039235,
-  "import_c10_p5": 2.764617540709269,
-  "import_c10_other": 53.10556338725016,
+  "import_c10_p1": 0.17466874286883166,
+  "import_c10_p2": 0.07316932723190878,
+  "import_c10_p3": 0.14570824561662604,
+  "import_c10_p4": 0.047751875003039235,
+  "import_c10_p5": 0.027646175407092688,
+  "import_c10_other": 0.5310556338725015,
   "import_c10_total": 211850.368436258,
   "import_date": 2025,
   "import_source": null,
@@ -865,8 +865,8 @@
   "export_date": 2025,
   "export_source": null,
   "CAGR_w": 4.1522265850150175,
-  "gdp_n_world_rank": 7,
-  "gdp_ppp_world_rank": 4,
+  "gdp_n_world_rank": 6,
+  "gdp_ppp_world_rank": 3,
   "gdp_pc_ppp_world_rank": 120,
   "el_rank": 18,
   "el_firms_rank": 11,
@@ -950,7 +950,7 @@
   "resources_rank_scope": "world",
   "resources_source_sheet": "Sheet1",
   "resources_source_book": "C:\\Users\\artem\\Desktop\\atlantic\\data.xlsx",
-  "resources_selected_count": 20,
+  "resources_selected_count": 19,
   "resources_source_schema": "sheet1-typed-resource-blocks",
   "com_1": "Тальк, стеатит и пирофиллит",
   "top_1_res_type": "Крупнотоннажное",
@@ -986,7 +986,7 @@
   "top_com_8_rank": 4,
   "com_9": "Хром",
   "top_9_res_type": "Крупнотоннажное",
-  "top_com_9_share": 0.09196876713934228,
+  "top_com_9_share": 0.03,
   "top_com_9_rank": 3,
   "com_10": "Бурый уголь",
   "top_10_res_type": "Крупнотоннажное",
@@ -1037,15 +1037,15 @@
   "h_spend_sh_gdp": 3.33944035,
   "h_spend_year": 2023,
   "fert_rate": 1.962,
-  "fert_rate_year": 2024,
+  "fert_rate_year": "2024",
   "inf_mort": 23.3,
-  "inf_mort_year": 2024,
+  "inf_mort_year": "2024",
   "basic_sanit": 83.38,
-  "basic_sanit_year": 2024,
+  "basic_sanit_year": "2024",
   "out_pocket_exp": 43.885104440000006,
-  "out_pocket_exp_year": 2023,
+  "out_pocket_exp_year": "2023",
   "beds_per_10000": 15.95,
-  "beds_per_10000_year": 2021,
+  "beds_per_10000_year": "2021",
   "h_life_exp_value": 60.6,
   "h_life_exp_year": 2023,
   "inf_mort_5_value": 26.6,
@@ -1065,13 +1065,13 @@
   "fert_rank": 4,
   "education_source_sheet": "Sheet1",
   "school_enrollment_primary": 111.033783181676,
-  "school_enrollment_primary_year": 2025,
+  "school_enrollment_primary_year": "2025",
   "school_enrollment_secondary": 79.594985086469,
-  "school_enrollment_secondary_year": 2025,
+  "school_enrollment_secondary_year": "2025",
   "school_enrollment_tertiary": 34.4465039692543,
-  "school_enrollment_tertiary_year": 2025,
+  "school_enrollment_tertiary_year": "2025",
   "gov_exp_on_edu_%_gdp": 4.09865814174589,
-  "gov_exp_on_edu_%_gdp_year": 2022,
+  "gov_exp_on_edu_%_gdp_year": "2022",
   "primary_world": 102.159400939941,
   "primary_world_year": 2024,
   "secondary_world": 77.2785720825195,
@@ -1081,8 +1081,8 @@
   "gov_world": 3.569274751380525,
   "gov_world_year": 2023,
   "education_benchmark_scope": "world",
-  "edu_source": "ЮНЕСКО",
-  "news_internal_1": "Правительство заложило 140 млрд долл. США государственных капитальных расходов на инфраструктуру на фоне планов ускорить экономический рост. Среди приоритетов – промышленность, транспорт, здравоохранение, биофармацевтика и поддержка малого бизнеса.",
+  "edu_source": 0,
+  "news_internal_1": "Правительство заложило 140 млрд долл. США государственных капитальных расходов на инфраструктуру на фоне планов ускорить экономический рост. Среди приоритетов — промышленность, транспорт, здравоохранение, биофармацевтика и поддержка малого бизнеса.",
   "news_internal_2": "Индия запустила вторую фазу программы развития полупроводниковой промышленности с бюджетом 14 млрд долл. США. Цель: сформировать полноценную национальную производственную цепочку и снизить зависимость от импорта технологий.",
   "news_internal_3": "Резервный банк Индии повысил ставку РЕПО до 5,5%, изменив денежно-кредитную политику в сторону ужесточения. Решение принято на фоне усиления инфляционных рисков и вследствие подорожания энергоносителей и внешней неопределенности.",
   "news_internal_4": "Индия продлила программу прямой поддержки фермеров PM-KISAN до 2031 г. с общим финансированием 34 млрд долл. США. В рамках 23-го транша поддержку получили 95 млн фермеров, которым перечислили 2 млрд долл. США.",
@@ -1137,7 +1137,120 @@
   "h_spend_sh_gdp_world_year": 2023,
   "basic_sanit_world": 82,
   "basic_sanit_world_year": 2024,
-  "el_access_year": 2024
+  "el_access_year": 2024,
+  "debt": 84.3,
+  "debt_av": 84.74000000000001,
+  "debt_$_bln": 3334.9645785954854,
+  "name_UN": "India",
+  "res_comment": 0,
+  "gdp_str": 100,
+  "Промышленность": 0,
+  "Налоги на продукты за вычетом субсидий": 0,
+  "name_service_4": 0,
+  "name_service_5": 0,
+  "name_service_6": 0,
+  "name_service_7": 0,
+  "value_service_4": 0,
+  "value_service_5": 0,
+  "value_service_6": 0,
+  "value_service_7": 0,
+  "top_1_res": "Тальк, стеатит и пирофиллит",
+  "top_2_res": "Барит",
+  "top_3_res": "Бентонит",
+  "top_4_res": "Каолин",
+  "top_5_res": "Полевой шпат",
+  "top_6_res": "Уголь (энерг.)",
+  "top_7_res": "Соль",
+  "top_8_res": "Железо",
+  "top_9_res": "Хром",
+  "top_10_res": "Бурый уголь",
+  "top_11_res": "Цинк",
+  "top_12_res": "Графит",
+  "top_13_res": "Коксующийся уголь",
+  "top_14_res": "Бокситы",
+  "top_15_res": "Марганец",
+  "top_16_res": "Алюминий",
+  "top_17_res": "Свинец",
+  "top_18_res": "Сера",
+  "top_19_res": "Серебро",
+  "top_20_res": "Гипс и ангидрит",
+  "top_1_share": 20.17007948893859,
+  "top_2_share": 19.19575134037,
+  "top_3_share": 18.97495000891296,
+  "top__share": 17.17671384803234,
+  "top_5_share": 16.50470734884473,
+  "top_6_share": 13.57002916547394,
+  "top_7_share": 12.92927664250889,
+  "top_8_share": 10.89790255778481,
+  "top_9_share": 3,
+  "top_10_share": 7.327128323182897,
+  "top_11_share": 6.976275533571494,
+  "top_12_share": 6.903596297818802,
+  "top_13_share": 6.257329980607381,
+  "top_14_share": 6.052884750383752,
+  "top_15_share": 6.008300669032542,
+  "top_16_share": 5.717765092736864,
+  "top_17_share": 4.801443484898969,
+  "top_18_share": 4.727045375694412,
+  "top_19_share": 2.582262091073499,
+  "top_20_share": 1.837089097420444,
+  "top_1_rank": 1,
+  "top_2_rank": 2,
+  "top_3_rank": 2,
+  "top_4_rank": 2,
+  "top_5_rank": 2,
+  "top_6_rank": 2,
+  "top_7_rank": 3,
+  "top_8_rank": 4,
+  "top_10_rank": 4,
+  "top_11_rank": 5,
+  "top_12_rank": 2,
+  "top_13_rank": 5,
+  "top_14_rank": 5,
+  "top_15_rank": 5,
+  "top_16_rank": 2,
+  "top_17_rank": 7,
+  "top_18_rank": 8,
+  "top_19_rank": 12,
+  "top_20_rank": 13,
+  "date": 2025,
+  "total_visitors_mln": 0,
+  "water_comment": 0,
+  "datacenters": 367,
+  "fixed_speed_median_ookla": 64.86,
+  "fixed_speed_median_ookla_year": 2026,
+  "price": 0.16,
+  "price_year": 2023,
+  "primary_sub_saharan_africa": 102.159400939941,
+  "secondary_sub_saharan_africa": 77.2785720825195,
+  "tertiary_sub_saharan_africa": 43.6151390075684,
+  "gov_sub_saharan_africa": 3.569274751380525,
+  "value_1_catch": 1102.791457,
+  "value_2_catch": 1065.944771,
+  "value_3_catch": 846.227885,
+  "value_4_catch": 810.9529709999999,
+  "value_5_catch": 432.514581,
+  "value_others": 2098.0600489999997,
+  "name_1_catch": "Рыбы без уточнения вида",
+  "name_2_catch": "Другие рыбы",
+  "name_3_catch": "Карпы, караси и толстолобики",
+  "name_4_catch": "Сельди, сардины и анчоусы",
+  "name_5_catch": "Скумбрии и макрели",
+  "name_others": "Прочие",
+  "value_1_processed": 692.804,
+  "value_2_processed": 607.12,
+  "value_3_processed": 511.712,
+  "value_4_others": 1477.633,
+  "name_1_processed": "Креветки замороженные",
+  "name_2_processed": "Морская рыба замороженная",
+  "name_3_processed": "Рыба сушеная/соленая/копченая",
+  "name_others_processed": "Прочие",
+  "eth_value_5": 0,
+  "eth_value_6": 0,
+  "Международние": "|",
+  "gg_external_debt_usd": 168741501200.521,
+  "inv_pr_6": "JSW Steel одобрила строительство нового металлургического предприятия мощностью 5 млн т стали в год. Инвестиции в первую очередь проекта составят 3,38 млрд долл. США. Реализация запланирована в рамках расширения индийских мощностей компании, которая намерена довести совокупную мощность производства стали в стране до 78 млн т к 2032 г.",
+  "inv_pr_6_link": "https://www.jswsteel.in/jsw-steel-annual-report-2025-26/grow.html"
  },
  "text": {
   "p1-investors_source": [
@@ -1270,7 +1383,7 @@
   ],
   "p1-gdp_pc_ppp_rank": [
    [
-    "24/24"
+    "120/34"
    ]
   ],
   "p1-investors_title": [
@@ -1606,7 +1719,7 @@
   ],
   "p2-made_rec_paym_caption": [
    [
-    "Доля населения, исп. цифровые платежи, %, 15+, 2024 г."
+    "Доля населения 15+, получавшего цифровые платежи, 2024 г."
    ]
   ],
   "p2-made_rec_paym_source": [
@@ -1774,7 +1887,7 @@
   ],
   "p1-sov_r": [
    [
-    "BBB-"
+    "Baa3"
    ]
   ],
   "p1-sov_sour": [
@@ -2033,20 +2146,20 @@
      "t": "Hyundai ",
      "u": false,
      "color": "#000000",
-     "sz": 6.99
+     "sz": 6.67
     },
     {
      "t": "инвестирует",
      "u": true,
      "color": "#AD1B66",
      "href": "https://www.hyundai.com/in/en/hyundai-story/media-center/press-release/hmil-to-accelerate-india-growth-with-automotive-ecosystem-investment",
-     "sz": 6.99
+     "sz": 6.67
     },
     {
      "t": " 15,5 млрд долл. США в Индию в 2026-2032 гг. Средства направят на расширение производственных мощностей, научно-исследовательскую инфраструктуру, развитие местных поставщиков и технологии мобильности нового поколения.",
      "u": false,
      "color": "#000000",
-     "sz": 6.99
+     "sz": 6.67
     }
    ],
    [
@@ -2054,20 +2167,20 @@
      "t": "Tata Electronics ",
      "u": false,
      "color": "#000000",
-     "sz": 6.99
+     "sz": 6.67
     },
     {
      "t": "реализует",
      "u": true,
      "color": "#AD1B66",
      "href": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2108602&lang=2&reg=48",
-     "sz": 6.99
+     "sz": 6.67
     },
     {
      "t": " проект строительства первой в Индии коммерческой фабрики по производству полупроводниковых пластин. Инвестиции составят 10 млрд долл. США, проектная мощность – 50 тыс. пластин в месяц.",
      "u": false,
      "color": "#000000",
-     "sz": 6.99
+     "sz": 6.67
     }
    ],
    [
@@ -2075,20 +2188,20 @@
      "t": "Reliance Consumer Products ",
      "u": false,
      "color": "#000000",
-     "sz": 6.99
+     "sz": 6.67
     },
     {
      "t": "подписала",
      "u": true,
      "color": "#AD1B66",
      "href": "https://www.business-standard.com/amp/industry/news/1-02-trillion-investment-lined-up-in-indian-food-processing-sector-govt-125092800515_1.html",
-     "sz": 6.99
+     "sz": 6.67
     },
     {
      "t": " меморандум с Министерством пищевой промышленности Индии об инвестициях 4,3 млрд долл. США в создание интегрированных предприятий по производству продуктов питания в разных регионах страны. Проект предполагает расширение переработки сельскохозяйственного сырья и производства потребительских товаров.",
      "u": false,
      "color": "#000000",
-     "sz": 6.99
+     "sz": 6.67
     }
    ],
    [
@@ -2096,20 +2209,20 @@
      "t": "3 индийских партнера Coca-Cola – SLMG Beverages, Hindustan Coca-Cola Beverages и Kandhari Group – ",
      "u": false,
      "color": "#000000",
-     "sz": 6.99
+     "sz": 6.67
     },
     {
      "t": "объявили",
      "u": true,
      "color": "#AD1B66",
      "href": "https://www.moneycontrol.com/news/business/companies/coca-cola-bottlers-to-invest-rs-25-760-crore-in-india-s-food-processing-sector-13580319.html",
-     "sz": 6.99
+     "sz": 6.67
     },
     {
      "t": " о совместных инвестициях в размере 3 млрд долл. США в строительство новых и расширение действующих производственных мощностей.",
      "u": false,
      "color": "#000000",
-     "sz": 6.99
+     "sz": 6.67
     }
    ],
    [
@@ -2117,20 +2230,41 @@
      "t": "Американская Micron Technology ",
      "u": false,
      "color": "#000000",
-     "sz": 6.99
+     "sz": 6.67
     },
     {
      "t": "создает",
      "u": true,
      "color": "#AD1B66",
      "href": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2247814&lang=1&reg=3",
-     "sz": 6.99
+     "sz": 6.67
     },
     {
      "t": " предприятие по сборке и тестированию микросхем памяти DRAM и NAND. Объем инвестиций составляет около 2,4 млрд долл. США, производственная мощность – порядка 14 млн изделий в неделю. Проект должен обеспечить локализацию части производственной цепочки полупроводников и обслуживать индийский и международные рынки.",
      "u": false,
      "color": "#000000",
-     "sz": 6.99
+     "sz": 6.67
+    }
+   ],
+   [
+    {
+     "t": "JSW Steel ",
+     "u": false,
+     "color": "#000000",
+     "sz": 6.67
+    },
+    {
+     "t": "одобрила",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://www.jswsteel.in/jsw-steel-annual-report-2025-26/grow.html",
+     "sz": 6.67
+    },
+    {
+     "t": " строительство нового металлургического предприятия мощностью 5 млн т стали в год. Инвестиции в первую очередь проекта составят 3,38 млрд долл. США. Реализация запланирована в рамках расширения индийских мощностей компании, которая намерена довести совокупную мощность производства стали в стране до 78 млн т к 2032 г.",
+     "u": false,
+     "color": "#000000",
+     "sz": 6.67
     }
    ]
   ],
@@ -2883,7 +3017,7 @@
   ],
   "p2-edu_explanation": [
    [
-    "Валовой охват учитывает учащихся всех возрастов и может превышать 100%. Источник: ЮНЕСКО."
+    "Валовой охват учитывает учащихся всех возрастов и может превышать 100%."
    ]
   ],
   "p1-news_internal_1": [
@@ -2895,7 +3029,7 @@
      "color": "#AD1B66",
      "href": "https://www.pib.gov.in/unionbudget/2026/en/index.aspx?lang=2&reg=3"
     },
-    " 140 млрд долл. США государственных капитальных расходов на инфраструктуру на фоне планов ускорить экономический рост. Среди приоритетов – промышленность, транспорт, здравоохранение, биофармацевтика и поддержка малого бизнеса."
+    " 140 млрд долл. США государственных капитальных расходов на инфраструктуру на фоне планов ускорить экономический рост. Среди приоритетов — промышленность, транспорт, здравоохранение, биофармацевтика и поддержка малого бизнеса."
    ]
   ],
   "p1-date_internal_1": [
@@ -3079,6 +3213,16 @@
   "p1-TextBox 3588": [
    [
     "2024 г."
+   ]
+  ],
+  "p1-res_comment": [
+   [
+    "0"
+   ]
+  ],
+  "p1-res_star": [
+   [
+    "*"
    ]
   ]
  },
@@ -3505,142 +3649,6 @@
    "valueUnit": "млн долл. США",
    "sourceUnit": "million-usd"
   },
-  "p1-fishing_catch_chart": {
-   "kind": "bar",
-   "barDir": "bar",
-   "grouping": "clustered",
-   "categories": [
-    "Прочие",
-    "Скумбрии и макрели",
-    "Сельди, сардины и анчоусы",
-    "Карпы, караси и толстолобики",
-    "Другие рыбы",
-    "Рыбы без уточнения вида"
-   ],
-   "series": [
-    {
-     "name": "Вылов",
-     "values": [
-      2098.0600490000006,
-      432.514581,
-      810.9529709999999,
-      846.227885,
-      1065.944771,
-      1102.791457
-     ],
-     "format": "0",
-     "labels": {
-      "points": {
-       "0": {
-        "numFmt": "0"
-       },
-       "1": {
-        "numFmt": "0"
-       },
-       "2": {
-        "numFmt": "0"
-       },
-       "3": {
-        "numFmt": "0"
-       },
-       "4": {
-        "numFmt": "0"
-       },
-       "5": {
-        "numFmt": "0"
-       }
-      }
-     }
-    }
-   ],
-   "valMin": 0,
-   "valMax": 3000,
-   "valUnit": 1000,
-   "valAuto": true,
-   "labelNumFmt": "0",
-   "valNumFmt": "0",
-   "sourceUnit": "tonnes",
-   "valueScale": 0.001,
-   "valueUnit": "тыс. тонн",
-   "sourceYear": null,
-   "sourceIndices": [
-    6,
-    5,
-    4,
-    3,
-    2,
-    1
-   ],
-   "nativeTitle": "Вылов, тыс. тонн"
-  },
-  "p1-fishing_processed_chart": {
-   "kind": "bar",
-   "barDir": "bar",
-   "grouping": "clustered",
-   "categories": [
-    "Прочие",
-    "Рыба сушеная несоленая",
-    "Рыбная мука",
-    "Рыба сушеная/соленая/копченая",
-    "Морская рыба замороженная",
-    "Креветки замороженные"
-   ],
-   "series": [
-    {
-     "name": "Переработанная продукция",
-     "values": [
-      746.655,
-      350.189,
-      380.789,
-      511.712,
-      607.12,
-      692.804
-     ],
-     "format": "0",
-     "labels": {
-      "points": {
-       "0": {
-        "numFmt": "0"
-       },
-       "1": {
-        "numFmt": "0"
-       },
-       "2": {
-        "numFmt": "0"
-       },
-       "3": {
-        "numFmt": "0"
-       },
-       "4": {
-        "numFmt": "0"
-       },
-       "5": {
-        "numFmt": "0"
-       }
-      }
-     }
-    }
-   ],
-   "valMin": 0,
-   "valMax": 1000.0,
-   "valUnit": 250.0,
-   "valAuto": true,
-   "labelNumFmt": "0",
-   "valNumFmt": "0",
-   "sourceUnit": "tonnes",
-   "valueScale": 0.001,
-   "valueUnit": "тыс. тонн",
-   "sourceYear": null,
-   "sourceIndices": [
-    6,
-    5,
-    4,
-    3,
-    2,
-    1
-   ],
-   "nativeTitle": "Переработанная продукция, тыс. тонн"
-  },
   "p1-ethnic_groups_chart": {
    "categories": [
     "Индо-арийцы",
@@ -3689,6 +3697,13 @@
     },
     {
      "path": [
+      "Промышленность"
+     ],
+     "value": 0.0,
+     "color": "#4190CB"
+    },
+    {
+     "path": [
       "Добыча"
      ],
      "value": 0.02,
@@ -3714,6 +3729,13 @@
      ],
      "value": 0.08,
      "color": "#326F9F"
+    },
+    {
+     "path": [
+      "Налоги на продукты за вычетом субсидий"
+     ],
+     "value": 0.0,
+     "color": "#A6B9C6"
     },
     {
      "path": [
@@ -3743,7 +3765,8 @@
    "empty": false,
    "econSharePrecision": 1,
    "totalShare": 100.0,
-   "partial": false
+   "partial": false,
+   "coveragePrecision": 1
   },
   "p1-generation_chart": {
    "categories": [
@@ -3853,8 +3876,8 @@
     {
      "name": "Доступ к питьевой воде",
      "values": [
-      0.6753578987119008,
-      0.9145292314646265,
+      0.675357898711901,
+      0.914529231464627,
       0.957247373523918
      ],
      "format": "0%",
@@ -3876,8 +3899,8 @@
    "regionalBenchmarkCategoryIndex": 0,
    "regionalBenchmarkScope": "sub-saharan-africa",
    "sourceValuesPercent": [
-    67.53578987119008,
-    91.45292314646265,
+    67.5357898711901,
+    91.4529231464627,
     95.7247373523918
    ],
    "sourceUnit": "percent-population",
@@ -4476,7 +4499,6 @@
   },
   "p1-top_com_chart": {
    "categories": [
-    "Гипс и ангидрит",
     "Серебро",
     "Сера",
     "Свинец",
@@ -4501,7 +4523,6 @@
     {
      "name": "Share in %",
      "values": [
-      0.01837089097420444,
       0.025822620910734992,
       0.04727045375694412,
       0.048014434848989686,
@@ -4512,7 +4533,7 @@
       0.06903596297818802,
       0.06976275533571494,
       0.07327128323182898,
-      0.09196876713934228,
+      0.03,
       0.10897902557784811,
       0.1292927664250889,
       0.1357002916547394,
@@ -4531,7 +4552,6 @@
    "valUnit": 0.05,
    "labelNumFmt": "0%",
    "sourceIndices": [
-    20,
     19,
     18,
     17,
@@ -4555,6 +4575,142 @@
    "valAuto": true,
    "rankScope": "world",
    "nativeTitle": "Доля мировой добычи, %, 2024 г."
+  },
+  "p1-fishing_catch_chart": {
+   "kind": "bar",
+   "barDir": "bar",
+   "grouping": "clustered",
+   "categories": [
+    "Прочие",
+    "Скумбрии и макрели",
+    "Сельди, сардины и анчоусы",
+    "Карпы, караси и толстолобики",
+    "Другие рыбы",
+    "Рыбы без уточнения вида"
+   ],
+   "series": [
+    {
+     "name": "Вылов",
+     "values": [
+      2098.0600489999997,
+      432.514581,
+      810.9529709999999,
+      846.227885,
+      1065.944771,
+      1102.791457
+     ],
+     "format": "0",
+     "labels": {
+      "points": {
+       "0": {
+        "numFmt": "0"
+       },
+       "1": {
+        "numFmt": "0"
+       },
+       "2": {
+        "numFmt": "0"
+       },
+       "3": {
+        "numFmt": "0"
+       },
+       "4": {
+        "numFmt": "0"
+       },
+       "5": {
+        "numFmt": "0"
+       }
+      }
+     }
+    }
+   ],
+   "valMin": 0,
+   "valMax": 3000,
+   "valUnit": 1000,
+   "valAuto": true,
+   "labelNumFmt": "0",
+   "valNumFmt": "0",
+   "sourceUnit": "tonnes",
+   "valueScale": 0.001,
+   "valueUnit": "тыс. тонн",
+   "sourceYear": null,
+   "sourceIndices": [
+    6,
+    5,
+    4,
+    3,
+    2,
+    1
+   ],
+   "nativeTitle": "Вылов, тыс. тонн"
+  },
+  "p1-fishing_processed_chart": {
+   "kind": "bar",
+   "barDir": "bar",
+   "grouping": "clustered",
+   "categories": [
+    "Прочие",
+    "Рыба сушеная несоленая",
+    "Рыбная мука",
+    "Рыба сушеная/соленая/копченая",
+    "Морская рыба замороженная",
+    "Креветки замороженные"
+   ],
+   "series": [
+    {
+     "name": "Переработанная продукция",
+     "values": [
+      746.655,
+      350.189,
+      380.789,
+      511.712,
+      607.12,
+      692.804
+     ],
+     "format": "0",
+     "labels": {
+      "points": {
+       "0": {
+        "numFmt": "0"
+       },
+       "1": {
+        "numFmt": "0"
+       },
+       "2": {
+        "numFmt": "0"
+       },
+       "3": {
+        "numFmt": "0"
+       },
+       "4": {
+        "numFmt": "0"
+       },
+       "5": {
+        "numFmt": "0"
+       }
+      }
+     }
+    }
+   ],
+   "valMin": 0,
+   "valMax": 1000.0,
+   "valUnit": 250.0,
+   "valAuto": true,
+   "labelNumFmt": "0",
+   "valNumFmt": "0",
+   "sourceUnit": "tonnes",
+   "valueScale": 0.001,
+   "valueUnit": "тыс. тонн",
+   "sourceYear": null,
+   "sourceIndices": [
+    6,
+    5,
+    4,
+    3,
+    2,
+    1
+   ],
+   "nativeTitle": "Переработанная продукция, тыс. тонн"
   }
  },
  "images": {},
@@ -4567,7 +4723,7 @@
     ],
     [
      "01.02.2026",
-     "Правительство заложило 140 млрд долл. США государственных капитальных расходов на инфраструктуру на фоне планов ускорить экономический рост. Среди приоритетов – промышленность, транспорт, здравоохранение, биофармацевтика и поддержка малого бизнеса."
+     "Правительство заложило 140 млрд долл. США государственных капитальных расходов на инфраструктуру на фоне планов ускорить экономический рост. Среди приоритетов — промышленность, транспорт, здравоохранение, биофармацевтика и поддержка малого бизнеса."
     ],
     [
      "15.07.2026",
@@ -4607,7 +4763,7 @@
        "color": "#AD1B66",
        "href": "https://www.pib.gov.in/unionbudget/2026/en/index.aspx?lang=2&reg=3"
       },
-      " 140 млрд долл. США государственных капитальных расходов на инфраструктуру на фоне планов ускорить экономический рост. Среди приоритетов – промышленность, транспорт, здравоохранение, биофармацевтика и поддержка малого бизнеса."
+      " 140 млрд долл. США государственных капитальных расходов на инфраструктуру на фоне планов ускорить экономический рост. Среди приоритетов — промышленность, транспорт, здравоохранение, биофармацевтика и поддержка малого бизнеса."
      ]
     ],
     [

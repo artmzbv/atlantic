@@ -67,11 +67,11 @@
   "fdi_stock_year_header": "inward_FDI_stock_GDP_%_2025",
   "fdi_stock_number_format": "0",
   "availableSourceProfile": "available-source-rows",
-  "gdp_ppp_rank": 15,
-  "gdp_n_rank": 16,
+  "gdp_ppp_rank": 17,
+  "gdp_n_rank": 19,
   "pop_rank": 20,
   "sur_rank": 8,
-  "gdp_pc_ppp_rank": 5,
+  "gdp_pc_ppp_rank": 17,
   "inv_1": "Luxembourg",
   "sh_inv_1": 19.86,
   "inv_2": "United States",
@@ -261,7 +261,7 @@
   "ru_trade_source_sheet": "tr_ru",
   "ru_trade_source_book": "C:\\Users\\artem\\Desktop\\atlantic\\data.xlsx",
   "ind_internet": 100,
-  "ind_internet_year": 2021,
+  "ind_internet_year": "2021",
   "ind_internet_unit": "percent-population",
   "ind_internet_source": "Всемирный банк",
   "ind_internet_source_url": "https://data.worldbank.org/indicator/IT.NET.USER.ZS",
@@ -307,7 +307,7 @@
   "made_rec_paym_source": "Global Findex",
   "made_rec_paym_source_url": null,
   "made_rec_paym_unit": "fraction-population-15plus",
-  "made_rec_paym_year": 2021,
+  "made_rec_paym_year": "2021",
   "made_rec_paym_number_format": "0",
   "benchmark_made_rec_paym_value": 0.47,
   "benchmark_made_rec_paym_source_sheet": "Sheet1",
@@ -410,19 +410,19 @@
    {
     "sourceIndex": 1,
     "name": "Креветки",
-    "tonnes": 15776.975999999999,
+    "tonnes": 15776.976,
     "cells": {
-     "name": "fish!H16",
-     "value": "fish!B16"
+     "name": "fish!H197",
+     "value": "fish!B197"
     }
    },
    {
     "sourceIndex": 2,
     "name": "Рыбы без уточнения вида",
-    "tonnes": 12253.117999999999,
+    "tonnes": 12253.118,
     "cells": {
-     "name": "fish!I16",
-     "value": "fish!C16"
+     "name": "fish!I197",
+     "value": "fish!C197"
     }
    },
    {
@@ -430,8 +430,8 @@
     "name": "Летрины",
     "tonnes": 8828.704,
     "cells": {
-     "name": "fish!J16",
-     "value": "fish!D16"
+     "name": "fish!J197",
+     "value": "fish!D197"
     }
    },
    {
@@ -439,8 +439,8 @@
     "name": "Ставриды, каранксы и сериолы",
     "tonnes": 7713.322,
     "cells": {
-     "name": "fish!K16",
-     "value": "fish!E16"
+     "name": "fish!K197",
+     "value": "fish!E197"
     }
    },
    {
@@ -448,17 +448,17 @@
     "name": "Другие рыбы",
     "tonnes": 7355.153999999999,
     "cells": {
-     "name": "fish!L16",
-     "value": "fish!F16"
+     "name": "fish!L197",
+     "value": "fish!F197"
     }
    },
    {
     "sourceIndex": 6,
     "name": "Прочие",
-    "tonnes": 33397.09900000002,
+    "tonnes": 33397.098999999995,
     "cells": {
-     "name": "fish!M16",
-     "value": "fish!G16"
+     "name": "fish!M197",
+     "value": "fish!G197"
     }
    }
   ],
@@ -468,8 +468,8 @@
     "name": "Рыба готовая/консерв.",
     "tonnes": 7507,
     "cells": {
-     "name": "fish!V16",
-     "value": "fish!P16"
+     "name": "fish!V197",
+     "value": "fish!P197"
     }
    },
    {
@@ -477,8 +477,8 @@
     "name": "Креветки замороженные",
     "tonnes": 5944,
     "cells": {
-     "name": "fish!W16",
-     "value": "fish!Q16"
+     "name": "fish!W197",
+     "value": "fish!Q197"
     }
    },
    {
@@ -486,8 +486,8 @@
     "name": "Рыба замороженная",
     "tonnes": 4411,
     "cells": {
-     "name": "fish!X16",
-     "value": "fish!R16"
+     "name": "fish!X197",
+     "value": "fish!R197"
     }
    },
    {
@@ -495,8 +495,8 @@
     "name": "Креветки готовые/консерв.",
     "tonnes": 871,
     "cells": {
-     "name": "fish!Y16",
-     "value": "fish!S16"
+     "name": "fish!Y197",
+     "value": "fish!S197"
     }
    },
    {
@@ -504,8 +504,8 @@
     "name": "Черная икра",
     "tonnes": 6,
     "cells": {
-     "name": "fish!Z16",
-     "value": "fish!T16"
+     "name": "fish!Z197",
+     "value": "fish!T197"
     }
    },
    {
@@ -513,8 +513,8 @@
     "name": "Прочие",
     "tonnes": 0,
     "cells": {
-     "name": "fish!AA16",
-     "value": "fish!U16"
+     "name": "fish!AA197",
+     "value": "fish!U197"
     }
    }
   ],
@@ -542,7 +542,7 @@
   "sov_r_moodys_source": "Минфин – сообщение о Moody’s",
   "sov_r_fitch_source": "Fitch, 10.07.2026",
   "sov_r_checked_at": "2026-11-20",
-  "sov_r": "A+",
+  "sov_r": "Aa3",
   "sov_sour": "Fitch",
   "sov_r_display_source": "Fitch",
   "sov_r_source_sheet": "sov_r",
@@ -663,8 +663,8 @@
   "generation_source": "Ember",
   "generation_source_url": "https://ember-energy.org/data/electricity-data-explorer/",
   "water_country": 99.0407817713525,
-  "water_sub_africa": 67.53578987119008,
-  "water_world": 91.45292314646265,
+  "water_sub_africa": 67.5357898711901,
+  "water_world": 91.4529231464627,
   "water_name_ru": "Саудовская Аравия",
   "water_year": 2024,
   "water_world year": 2024,
@@ -698,75 +698,75 @@
   "import_c8": "Изделия из чёрных металлов",
   "import_c9": "Автомобили и транспорт без легковых автомобилей",
   "import_c10": "Прочее",
-  "import_c1_p1": 0.6995013533468479,
-  "import_c1_p2": 28.96483268572535,
-  "import_c1_p3": 30.160264573882323,
-  "import_c1_p4": 2.039512582809281,
+  "import_c1_p1": 0.006995013533468479,
+  "import_c1_p2": 0.2896483268572535,
+  "import_c1_p3": 0.3016026457388232,
+  "import_c1_p4": 0.02039512582809281,
   "import_c1_p5": 0,
-  "import_c1_other": 38.135888804236195,
+  "import_c1_other": 0.38135888804236195,
   "import_c1_total": 37430.068169743,
-  "import_c2_p1": 1.6008808283033134,
-  "import_c2_p2": 19.900216139244584,
-  "import_c2_p3": 10.77749938697937,
-  "import_c2_p4": 3.946399944349139e-06,
+  "import_c2_p1": 0.016008808283033134,
+  "import_c2_p2": 0.19900216139244584,
+  "import_c2_p3": 0.1077749938697937,
+  "import_c2_p4": 3.9463999443491395e-08,
   "import_c2_p5": 0,
-  "import_c2_other": 67.72139969907279,
+  "import_c2_other": 0.6772139969907279,
   "import_c2_total": 21244.678994092,
-  "import_c3_p1": 0.7145329897858136,
-  "import_c3_p2": 52.480470807563215,
-  "import_c3_p3": 17.700266522382538,
-  "import_c3_p4": 1.4054054305801873,
+  "import_c3_p1": 0.007145329897858136,
+  "import_c3_p2": 0.5248047080756322,
+  "import_c3_p3": 0.17700266522382538,
+  "import_c3_p4": 0.014054054305801873,
   "import_c3_p5": 0,
-  "import_c3_other": 27.699324249688246,
+  "import_c3_other": 0.27699324249688245,
   "import_c3_total": 18749.105908763995,
-  "import_c4_p1": 0.9209279976018394,
-  "import_c4_p2": 77.1751984511896,
-  "import_c4_p3": 1.8278192358319563,
-  "import_c4_p4": 0.2187994229300333,
+  "import_c4_p1": 0.009209279976018394,
+  "import_c4_p2": 0.771751984511896,
+  "import_c4_p3": 0.018278192358319564,
+  "import_c4_p4": 0.002187994229300333,
   "import_c4_p5": 0,
-  "import_c4_other": 19.857254892446576,
+  "import_c4_other": 0.19857254892446577,
   "import_c4_total": 17204.288369187,
-  "import_c5_p1": 0.0010106730739333442,
-  "import_c5_p2": 3.4770889957441193,
-  "import_c5_p3": 3.4651611618799234,
-  "import_c5_p4": 45.5640425692405,
+  "import_c5_p1": 1.0106730739333441e-05,
+  "import_c5_p2": 0.034770889957441195,
+  "import_c5_p3": 0.03465161161879923,
+  "import_c5_p4": 0.455640425692405,
   "import_c5_p5": 0,
-  "import_c5_other": 47.49269660006153,
+  "import_c5_other": 0.4749269660006153,
   "import_c5_total": 12005.148363930999,
-  "import_c6_p1": 0.03943399414848248,
-  "import_c6_p2": 0.7873970757140445,
-  "import_c6_p3": 10.926512899597178,
-  "import_c6_p4": 16.539715804020748,
+  "import_c6_p1": 0.00039433994148482484,
+  "import_c6_p2": 0.007873970757140445,
+  "import_c6_p3": 0.10926512899597178,
+  "import_c6_p4": 0.1653971580402075,
   "import_c6_p5": 0,
-  "import_c6_other": 71.70694022651955,
+  "import_c6_other": 0.7170694022651954,
   "import_c6_total": 11423.010071054001,
-  "import_c7_p1": 0.014307556859473675,
-  "import_c7_p2": 1.0580994736019178,
-  "import_c7_p3": 60.82635742144067,
-  "import_c7_p4": 3.000947229040529,
+  "import_c7_p1": 0.00014307556859473675,
+  "import_c7_p2": 0.010580994736019178,
+  "import_c7_p3": 0.6082635742144067,
+  "import_c7_p4": 0.03000947229040529,
   "import_c7_p5": 0,
-  "import_c7_other": 35.10028831905741,
+  "import_c7_other": 0.3510028831905741,
   "import_c7_total": 9649.263655282,
-  "import_c8_p1": 0.806845317376577,
-  "import_c8_p2": 33.71225340716074,
-  "import_c8_p3": 17.6591748080105,
-  "import_c8_p4": 9.104399817288384,
+  "import_c8_p1": 0.00806845317376577,
+  "import_c8_p2": 0.33712253407160736,
+  "import_c8_p3": 0.17659174808010503,
+  "import_c8_p4": 0.09104399817288383,
   "import_c8_p5": 0,
-  "import_c8_other": 38.7173266501638,
+  "import_c8_other": 0.38717326650163797,
   "import_c8_total": 8007.2659550240005,
-  "import_c9_p1": 0.7271967409238815,
-  "import_c9_p2": 37.407061808308,
-  "import_c9_p3": 15.552759474832136,
-  "import_c9_p4": 2.907168498505523,
+  "import_c9_p1": 0.007271967409238815,
+  "import_c9_p2": 0.37407061808308,
+  "import_c9_p3": 0.15552759474832137,
+  "import_c9_p4": 0.029071684985055232,
   "import_c9_p5": 0,
-  "import_c9_other": 43.405813477430456,
+  "import_c9_other": 0.43405813477430455,
   "import_c9_total": 7351.013894820999,
-  "import_c10_p1": 0.4386027840588006,
-  "import_c10_p2": 23.058017016082108,
-  "import_c10_p3": 17.84997110282796,
-  "import_c10_p4": 4.286988758620606,
+  "import_c10_p1": 0.004386027840588006,
+  "import_c10_p2": 0.23058017016082108,
+  "import_c10_p3": 0.1784997110282796,
+  "import_c10_p4": 0.042869887586206065,
   "import_c10_p5": 0,
-  "import_c10_other": 54.36642033841052,
+  "import_c10_other": 0.5436642033841053,
   "import_c10_total": 110222.871752722,
   "import_date": 2025,
   "import_source": null,
@@ -858,8 +858,8 @@
   "export_date": 2025,
   "export_source": null,
   "CAGR_w": 4.1522265850150175,
-  "gdp_n_world_rank": 20,
-  "gdp_ppp_world_rank": 18,
+  "gdp_n_world_rank": 19,
+  "gdp_ppp_world_rank": 17,
   "gdp_pc_ppp_world_rank": 17,
   "el_rank": 1,
   "el_firms_rank": 2,
@@ -943,7 +943,7 @@
   "resources_rank_scope": "world",
   "resources_source_sheet": "Sheet1",
   "resources_source_book": "C:\\Users\\artem\\Desktop\\atlantic\\data.xlsx",
-  "resources_selected_count": 20,
+  "resources_selected_count": 16,
   "resources_source_schema": "sheet1-typed-resource-blocks",
   "com_1": "Нефть",
   "top_1_res_type": "Крупнотоннажное",
@@ -979,7 +979,7 @@
   "top_com_8_rank": 8,
   "com_9": "Алюминий",
   "top_9_res_type": "Крупнотоннажное",
-  "top_com_9_share": 0.0130178108007949,
+  "top_com_9_share": 0.11,
   "top_com_9_rank": 11,
   "com_10": "Соль",
   "top_10_res_type": "Крупнотоннажное",
@@ -1018,15 +1018,15 @@
   "h_spend_sh_gdp": 5.68722248,
   "h_spend_year": 2023,
   "fert_rate": 2.308,
-  "fert_rate_year": 2024,
+  "fert_rate_year": "2024",
   "inf_mort": 4.7,
-  "inf_mort_year": 2024,
+  "inf_mort_year": "2024",
   "basic_sanit": 97.61,
-  "basic_sanit_year": 2024,
+  "basic_sanit_year": "2024",
   "out_pocket_exp": 14.116039719999998,
-  "out_pocket_exp_year": 2023,
+  "out_pocket_exp_year": "2023",
   "beds_per_10000": 24.07,
-  "beds_per_10000_year": 2023,
+  "beds_per_10000_year": "2023",
   "h_life_exp_value": 66.5,
   "h_life_exp_year": 2023,
   "inf_mort_5_value": 6,
@@ -1046,13 +1046,13 @@
   "fert_rank": 1,
   "education_source_sheet": "Sheet1",
   "school_enrollment_primary": 103.984471859469,
-  "school_enrollment_primary_year": 2024,
+  "school_enrollment_primary_year": "2024",
   "school_enrollment_secondary": 110.66346516974,
-  "school_enrollment_secondary_year": 2024,
+  "school_enrollment_secondary_year": "2024",
   "school_enrollment_tertiary": 83.884129573915,
-  "school_enrollment_tertiary_year": 2024,
+  "school_enrollment_tertiary_year": "2024",
   "gov_exp_on_edu_%_gdp": 4.48087978363037,
-  "gov_exp_on_edu_%_gdp_year": 2023,
+  "gov_exp_on_edu_%_gdp_year": "2023",
   "primary_world": 102.159400939941,
   "primary_world_year": 2024,
   "secondary_world": 77.2785720825195,
@@ -1062,7 +1062,7 @@
   "gov_world": 3.569274751380525,
   "gov_world_year": 2023,
   "education_benchmark_scope": "world",
-  "edu_source": "ЮНЕСКО",
+  "edu_source": 0,
   "news_internal_1": "Саудовское управление по рынку капитала объявило об открытии фондового рынка для всех категорий иностранных инвесторов с 1 февраля 2026 года. Реформа направлена на расширение базы инвесторов, повышение ликвидности биржи Tadawul и привлечение иностранного капитала.",
   "news_internal_2": "Государственный инвестиционный фонд Саудовской Аравии утвердил стратегию на 2026–2030 гг., предусматривающую переход от ускоренного наращивания инвестиций к повышению их эффективности и финансовой отдачи. Приоритетными станут 6 внутренних экономических экосистем: туризм и развлечения, городское развитие, передовое производство, промышленность и логистика, чистая энергетика и водная инфраструктура.",
   "news_internal_3": "Саудовская Аравия одобрила 19 проектов в рамках программы Hospitality Investment Enablers. Совокупный объем предполагаемых инвестиций составляет 1,8 млрд долл. США, ожидается создание более 17 тыс. рабочих мест и появление свыше 3 тыс. гостиничных номеров. К 2030 г. проекты должны обеспечивать ежегодный прямой вклад в ВВП >640 млн долл. США.",
@@ -1118,7 +1118,122 @@
   "h_spend_sh_gdp_world_year": 2023,
   "basic_sanit_world": 82,
   "basic_sanit_world_year": 2024,
-  "el_access_year": 2024
+  "el_access_year": 2024,
+  "debt": 31.8,
+  "debt_av": 25.499999999999996,
+  "debt_$_bln": 406.0678528,
+  "name_UN": "Saudi Arabia",
+  "res_comment": 0,
+  "gdp_str": 99,
+  "Обрабатывающая промышленность": 0,
+  "Электроэнергетика, газо- и водоснабжение": 0,
+  "Налоги на продукты за вычетом субсидий": 0,
+  "name_service_2": 0,
+  "name_service_3": 0,
+  "name_service_4": 0,
+  "name_service_5": 0,
+  "name_service_6": 0,
+  "value_service_2": 0,
+  "value_service_3": 0,
+  "value_service_4": 0,
+  "value_service_5": 0,
+  "value_service_6": 0,
+  "top_1_res": "Нефть",
+  "top_2_res": "Сера",
+  "top_3_res": "Фосфатное сырье",
+  "top_4_res": "Природный газ",
+  "top_5_res": "Тальк, стеатит и пирофиллит",
+  "top_6_res": "Полевой шпат",
+  "top_7_res": "Гипс и ангидрит",
+  "top_8_res": "Бокситы",
+  "top_9_res": "Алюминий",
+  "top_10_res": "Соль",
+  "top_11_res": "Каолин",
+  "top_12_res": "Золото",
+  "top_13_res": "Магнезит",
+  "top_14_res": "Медь",
+  "top_15_res": "Цинк",
+  "top_16_res": "Серебро",
+  "top_17_res": "Железо",
+  "top_18_res_type": 0,
+  "top_19_res_type": 0,
+  "top_20_res_type": 0,
+  "top_1_share": 11.13451392112632,
+  "top_2_share": 9.375266851743591,
+  "top_3_share": 4.205533887350958,
+  "top__share": 2.43459188768362,
+  "top_5_share": 2.420409538672631,
+  "top_6_share": 1.788009962791513,
+  "top_7_share": 1.745234642549422,
+  "top_8_share": 1.425003791838479,
+  "top_9_share": 11,
+  "top_10_share": 0.8865789697720383,
+  "top_11_share": 0.6339025348678601,
+  "top_12_share": 0.4961963483383021,
+  "top_13_share": 0.427702743931706,
+  "top_14_share": 0.308627089567108,
+  "top_15_share": 0.2430460138621721,
+  "top_16_share": 0.06308025302190379,
+  "top_17_share": 0.02205990631396035,
+  "top_18_share": 0,
+  "top_19_share": 0,
+  "top_20_share": 0,
+  "top_1_rank": 3,
+  "top_2_rank": 3,
+  "top_3_rank": 6,
+  "top_4_rank": 10,
+  "top_5_rank": 12,
+  "top_6_rank": 13,
+  "top_7_rank": 14,
+  "top_8_rank": 8,
+  "top_10_rank": 21,
+  "top_11_rank": 17,
+  "top_12_rank": 34,
+  "top_13_rank": 14,
+  "top_14_rank": 26,
+  "top_15_rank": 30,
+  "top_16_rank": 44,
+  "top_17_rank": 33,
+  "date": 2025,
+  "total_visitors_mln": 0,
+  "water_comment": 0,
+  "datacenters": 61,
+  "fixed_speed_median_ookla": 183.35,
+  "fixed_speed_median_ookla_year": 2026,
+  "price": 1.49,
+  "price_year": 2023,
+  "primary_sub_saharan_africa": 102.159400939941,
+  "secondary_sub_saharan_africa": 77.2785720825195,
+  "tertiary_sub_saharan_africa": 43.6151390075684,
+  "gov_sub_saharan_africa": 3.569274751380525,
+  "value_1_catch": 15.776976000000001,
+  "value_2_catch": 12.253118,
+  "value_3_catch": 8.828704,
+  "value_4_catch": 7.713322,
+  "value_5_catch": 7.355153999999999,
+  "value_others": 33.397099,
+  "name_1_catch": "Креветки",
+  "name_2_catch": "Рыбы без уточнения вида",
+  "name_3_catch": "Летрины",
+  "name_4_catch": "Ставриды, каранксы и сериолы",
+  "name_5_catch": "Другие рыбы",
+  "name_others": "Прочие",
+  "value_1_processed": 7.507,
+  "value_2_processed": 5.944,
+  "value_3_processed": 4.411,
+  "value_4_others": 0.877,
+  "name_1_processed": "Рыба готовая/консерв.",
+  "name_2_processed": "Креветки замороженные",
+  "name_3_processed": "Рыба замороженная",
+  "name_others_processed": "Прочие",
+  "eth_value_3": 0,
+  "eth_value_4": 0,
+  "eth_value_5": 0,
+  "eth_value_6": 0,
+  "Международние": "|",
+  "gg_external_debt_usd": 139988445404.885,
+  "inv_pr_6": "Dalipal Holdings инвестирует 2,1 млрд долл. США в создание промышленной площадки на территории энергетического парка King Salman Energy Park. Предприятие будет выпускать бесшовные стальные трубы для нефтяных и газовых скважин, буровые трубы и трубопроводы для транспортировки водорода. Инвестиции в первую очередь оцениваются в 600 млн долл. США.",
+  "inv_pr_6_link": "https://www.arabnews.com/business/saudi-arabias-spark-dalipal-sign-21bn-energy-equipment-manufacturing-deal-3006265"
  },
  "text": {
   "p1-investors_source": [
@@ -1230,13 +1345,13 @@
   ],
   "p1-gdp_ppp_rank": [
    [
-    "15",
-    "/24"
+    "17",
+    "/34"
    ]
   ],
   "p1-gdp_n_rank": [
    [
-    "16/24"
+    "19/34"
    ]
   ],
   "p1-pop_rank": [
@@ -1251,7 +1366,7 @@
   ],
   "p1-gdp_pc_ppp_rank": [
    [
-    "5/24"
+    "17/34"
    ]
   ],
   "p1-investors_title": [
@@ -1590,7 +1705,7 @@
   ],
   "p2-made_rec_paym_caption": [
    [
-    "Доля населения, исп. цифровые платежи, %, 15+, 2021 г."
+    "Доля населения 15+, получавшего цифровые платежи, 2021 г."
    ]
   ],
   "p2-made_rec_paym_source": [
@@ -1758,7 +1873,7 @@
   ],
   "p1-sov_r": [
    [
-    "A+"
+    "Aa3"
    ]
   ],
   "p1-sov_sour": [
@@ -1992,6 +2107,27 @@
     },
     {
      "t": " построить в Рас-эль-Хайре металлургический комплекс Green Steel Arabia стоимостью около 4,5 млрд долл. США. Проект предусматривает выпуск до 5 млн тонн плоского стального проката в год с использованием технологий производства стали с пониженным углеродным следом.",
+     "u": false,
+     "color": "#000000",
+     "sz": 6.67
+    }
+   ],
+   [
+    {
+     "t": "Dalipal Holdings ",
+     "u": false,
+     "color": "#000000",
+     "sz": 6.67
+    },
+    {
+     "t": "инвестирует",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://www.arabnews.com/business/saudi-arabias-spark-dalipal-sign-21bn-energy-equipment-manufacturing-deal-3006265",
+     "sz": 6.67
+    },
+    {
+     "t": " 2,1 млрд долл. США в создание промышленной площадки на территории энергетического парка King Salman Energy Park. Предприятие будет выпускать бесшовные стальные трубы для нефтяных и газовых скважин, буровые трубы и трубопроводы для транспортировки водорода. Инвестиции в первую очередь оцениваются в 600 млн долл. США.",
      "u": false,
      "color": "#000000",
      "sz": 6.67
@@ -2726,7 +2862,7 @@
   ],
   "p2-edu_explanation": [
    [
-    "Валовой охват учитывает учащихся всех возрастов и может превышать 100%. Источник: ЮНЕСКО."
+    "Валовой охват учитывает учащихся всех возрастов и может превышать 100%."
    ]
   ],
   "p1-news_internal_1": [
@@ -2922,6 +3058,16 @@
   "p1-TextBox 3588": [
    [
     "2024 г."
+   ]
+  ],
+  "p1-res_comment": [
+   [
+    "0"
+   ]
+  ],
+  "p1-res_star": [
+   [
+    "*"
    ]
   ]
  },
@@ -3297,136 +3443,6 @@
    "valueUnit": "млн долл. США",
    "sourceUnit": "million-usd"
   },
-  "p1-fishing_catch_chart": {
-   "kind": "bar",
-   "barDir": "bar",
-   "grouping": "clustered",
-   "categories": [
-    "Прочие",
-    "Другие рыбы",
-    "Ставриды, каранксы и сериолы",
-    "Летрины",
-    "Рыбы без уточнения вида",
-    "Креветки"
-   ],
-   "series": [
-    {
-     "name": "Вылов",
-     "values": [
-      33.39709900000002,
-      7.355153999999999,
-      7.713322,
-      8.828704,
-      12.253117999999999,
-      15.776976
-     ],
-     "format": "0",
-     "labels": {
-      "points": {
-       "0": {
-        "numFmt": "0"
-       },
-       "1": {
-        "numFmt": "0"
-       },
-       "2": {
-        "numFmt": "0"
-       },
-       "3": {
-        "numFmt": "0"
-       },
-       "4": {
-        "numFmt": "0"
-       },
-       "5": {
-        "numFmt": "0"
-       }
-      }
-     }
-    }
-   ],
-   "valMin": 0,
-   "valMax": 40,
-   "valUnit": 10,
-   "valAuto": true,
-   "labelNumFmt": "0",
-   "valNumFmt": "0",
-   "sourceUnit": "tonnes",
-   "valueScale": 0.001,
-   "valueUnit": "тыс. тонн",
-   "sourceYear": null,
-   "sourceIndices": [
-    6,
-    5,
-    4,
-    3,
-    2,
-    1
-   ],
-   "nativeTitle": "Вылов, тыс. тонн"
-  },
-  "p1-fishing_processed_chart": {
-   "kind": "bar",
-   "barDir": "bar",
-   "grouping": "clustered",
-   "categories": [
-    "Черная икра",
-    "Креветки готовые/консерв.",
-    "Рыба замороженная",
-    "Креветки замороженные",
-    "Рыба готовая/консерв."
-   ],
-   "series": [
-    {
-     "name": "Переработанная продукция",
-     "values": [
-      0.006,
-      0.871,
-      4.411,
-      5.944,
-      7.507
-     ],
-     "format": "0",
-     "labels": {
-      "points": {
-       "0": {
-        "numFmt": "0.00"
-       },
-       "1": {
-        "numFmt": "0.0"
-       },
-       "2": {
-        "numFmt": "0.0"
-       },
-       "3": {
-        "numFmt": "0"
-       },
-       "4": {
-        "numFmt": "0"
-       }
-      }
-     }
-    }
-   ],
-   "valMin": 0,
-   "valMax": 10.0,
-   "valUnit": 2.5,
-   "valAuto": true,
-   "labelNumFmt": "0",
-   "valNumFmt": "0",
-   "sourceUnit": "tonnes",
-   "valueScale": 0.001,
-   "valueUnit": "тыс. тонн",
-   "sourceYear": null,
-   "sourceIndices": [
-    5,
-    4,
-    3,
-    2,
-    1
-   ],
-   "nativeTitle": "Переработанная продукция, тыс. тонн"
-  },
   "p1-ethnic_groups_chart": {
    "categories": [
     "Арабы",
@@ -3483,10 +3499,31 @@
     },
     {
      "path": [
+      "Обрабатывающая промышленность"
+     ],
+     "value": 0.0,
+     "color": "#4190CB"
+    },
+    {
+     "path": [
+      "Электроэнергетика, газо- и водоснабжение"
+     ],
+     "value": 0.0,
+     "color": "#26587E"
+    },
+    {
+     "path": [
       "Строительство"
      ],
      "value": 0.08,
      "color": "#326F9F"
+    },
+    {
+     "path": [
+      "Налоги на продукты за вычетом субсидий"
+     ],
+     "value": 0.0,
+     "color": "#A6B9C6"
     },
     {
      "path": [
@@ -3508,7 +3545,8 @@
    "empty": false,
    "econSharePrecision": 1,
    "totalShare": 99.0,
-   "partial": true
+   "partial": true,
+   "coveragePrecision": 1
   },
   "p1-generation_chart": {
    "categories": [
@@ -3569,8 +3607,8 @@
     {
      "name": "Доступ к питьевой воде",
      "values": [
-      0.6753578987119008,
-      0.9145292314646265,
+      0.675357898711901,
+      0.914529231464627,
       0.990407817713525
      ],
      "format": "0%",
@@ -3592,8 +3630,8 @@
    "regionalBenchmarkCategoryIndex": 0,
    "regionalBenchmarkScope": "sub-saharan-africa",
    "sourceValuesPercent": [
-    67.53578987119008,
-    91.45292314646265,
+    67.5357898711901,
+    91.4529231464627,
     99.0407817713525
    ],
    "sourceUnit": "percent-population",
@@ -4193,7 +4231,6 @@
   },
   "p1-top_com_chart": {
    "categories": [
-    "Железо",
     "Серебро",
     "Цинк",
     "Медь",
@@ -4215,7 +4252,6 @@
     {
      "name": "Share in %",
      "values": [
-      0.00022059906313960352,
       0.0006308025302190379,
       0.002430460138621721,
       0.0030862708956710797,
@@ -4223,7 +4259,7 @@
       0.004961963483383021,
       0.006339025348678601,
       0.008865789697720384,
-      0.0130178108007949,
+      0.11,
       0.01425003791838479,
       0.01745234642549422,
       0.01788009962791513,
@@ -4240,9 +4276,8 @@
    "rankChars": 4,
    "valNumFmt": "0%",
    "valUnit": 0.05,
-   "labelNumFmt": "0.00%",
+   "labelNumFmt": "0.0%",
    "sourceIndices": [
-    17,
     16,
     15,
     14,
@@ -4263,6 +4298,136 @@
    "valAuto": true,
    "rankScope": "world",
    "nativeTitle": "Доля мировой добычи, %, 2024 г."
+  },
+  "p1-fishing_catch_chart": {
+   "kind": "bar",
+   "barDir": "bar",
+   "grouping": "clustered",
+   "categories": [
+    "Прочие",
+    "Другие рыбы",
+    "Ставриды, каранксы и сериолы",
+    "Летрины",
+    "Рыбы без уточнения вида",
+    "Креветки"
+   ],
+   "series": [
+    {
+     "name": "Вылов",
+     "values": [
+      33.397099,
+      7.355153999999999,
+      7.713322,
+      8.828704,
+      12.253118,
+      15.776976000000001
+     ],
+     "format": "0",
+     "labels": {
+      "points": {
+       "0": {
+        "numFmt": "0"
+       },
+       "1": {
+        "numFmt": "0"
+       },
+       "2": {
+        "numFmt": "0"
+       },
+       "3": {
+        "numFmt": "0"
+       },
+       "4": {
+        "numFmt": "0"
+       },
+       "5": {
+        "numFmt": "0"
+       }
+      }
+     }
+    }
+   ],
+   "valMin": 0,
+   "valMax": 40,
+   "valUnit": 10,
+   "valAuto": true,
+   "labelNumFmt": "0",
+   "valNumFmt": "0",
+   "sourceUnit": "tonnes",
+   "valueScale": 0.001,
+   "valueUnit": "тыс. тонн",
+   "sourceYear": null,
+   "sourceIndices": [
+    6,
+    5,
+    4,
+    3,
+    2,
+    1
+   ],
+   "nativeTitle": "Вылов, тыс. тонн"
+  },
+  "p1-fishing_processed_chart": {
+   "kind": "bar",
+   "barDir": "bar",
+   "grouping": "clustered",
+   "categories": [
+    "Черная икра",
+    "Креветки готовые/консерв.",
+    "Рыба замороженная",
+    "Креветки замороженные",
+    "Рыба готовая/консерв."
+   ],
+   "series": [
+    {
+     "name": "Переработанная продукция",
+     "values": [
+      0.006,
+      0.871,
+      4.411,
+      5.944,
+      7.507
+     ],
+     "format": "0",
+     "labels": {
+      "points": {
+       "0": {
+        "numFmt": "0.00"
+       },
+       "1": {
+        "numFmt": "0.0"
+       },
+       "2": {
+        "numFmt": "0.0"
+       },
+       "3": {
+        "numFmt": "0"
+       },
+       "4": {
+        "numFmt": "0"
+       }
+      }
+     }
+    }
+   ],
+   "valMin": 0,
+   "valMax": 10.0,
+   "valUnit": 2.5,
+   "valAuto": true,
+   "labelNumFmt": "0",
+   "valNumFmt": "0",
+   "sourceUnit": "tonnes",
+   "valueScale": 0.001,
+   "valueUnit": "тыс. тонн",
+   "sourceYear": null,
+   "sourceIndices": [
+    5,
+    4,
+    3,
+    2,
+    1
+   ],
+   "nativeTitle": "Переработанная продукция, тыс. тонн"
   }
  },
  "images": {},

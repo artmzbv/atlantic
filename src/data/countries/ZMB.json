@@ -1,981 +1,526 @@
 {
- "_comment": "Контент страны — только отличия от макета листа. Ключ: id объекта в src/data/sheet/layout.json.",
  "code": "ZMB",
  "name": "Замбия",
+ "data": {
+  "№": 79,
+  "name_IMF": "Zambia",
+  "name_WB": "Zambia",
+  "name_UN": "Zambia",
+  "name_ru": "Замбия",
+  "gdp_n": 28.87980622012635,
+  "gdp_n_year": "2025",
+  "gdp_n_rank": 113,
+  "gdp_ppp": 95.96658056330566,
+  "gdp_ppp_rank": 99,
+  "gdp_pc_ppp": 4379.261310131912,
+  "gdp_pc_ppp_rank": 156,
+  "pop": 21.913874,
+  "sur": 752.61,
+  "fert": 4.036,
+  "res": 3.2929114606172534,
+  "res_year": "2024",
+  "res_comment": 0,
+  "tr_b": 7.42885809181654,
+  "tr_b_year": "2024",
+  "gdp_2021_imf_world": 6.7,
+  "gdp_2022_imf_world": 3.8,
+  "gdp_2023_imf_world": 3.3,
+  "gdp_2024_imf_world": 3.5,
+  "gdp_2025_imf_world": 3.5,
+  "gdp_2026_imf_world": 3.1,
+  "gdp_2027_imf_world": 3.4,
+  "gdp_2028_imf_world": 3.3,
+  "gdp_2029_imf_world": 3.2,
+  "gdp_2030_imf_world": 3.1,
+  "gdp_2031_imf_world": 3.1,
+  "gdp_2021_imf": 6.2,
+  "gdp_2022": 5.2,
+  "gdp_2023_imf": 5.4,
+  "gdp_2024_imf": 3.8,
+  "gdp_2025_imf": 3.8,
+  "gdp_2026_imf": 5.6,
+  "gdp_2027_imf": 4.9,
+  "gdp_2028_imf": 5,
+  "gdp_2029_imf": 5.3,
+  "gdp_2030_imf": 5.3,
+  "gdp_2031_imf": 5.3,
+  "CAGR": 4.87575851632851,
+  "CAGR_w": 4.1522265850150175,
+  "rev": 25.886777844586,
+  "rev_av": 22.7191509421136,
+  "rev_$_bln": 7.476051278151038,
+  "exp": 29.72111961016,
+  "exp_av": 28.463908022707802,
+  "def": -3.8343417655742,
+  "def_av": -5.7447570805941,
+  "debt": 100.6,
+  "debt_av": 114.67999999999999,
+  "debt_$_bln": 29.05308505744711,
+  "gdp_str": 124,
+  "Сельское, лесное и рыбное хозяйство": 2,
+  "Промышленность": 24,
+  "Добыча": 14,
+  "Обрабатывающая промышленность": 8,
+  "Электроэнергетика, газо- и водоснабжение": 2,
+  "Строительство": 11,
+  "Налоги на продукты за вычетом субсидий": 6,
+  "Сфера услуг": 57,
+  "name_service_1": "Торговля и ремонт автотранспорта",
+  "name_service_2": "Транспорт и хранение",
+  "name_service_3": "Финансы и страхование",
+  "name_service_4": "Госуправление, оборона и обязательное соцобеспечение",
+  "name_service_5": "Образование",
+  "name_service_6": "Информация и связь",
+  "name_service_7": "Прочие услуги",
+  "value_service_1": 19,
+  "value_service_2": 12,
+  "value_service_3": 7,
+  "value_service_4": 4,
+  "value_service_5": 4,
+  "value_service_6": 3,
+  "value_service_7": 8,
+  "econ_str_source": "Статотдел ООН, National Accounts Official Country Data, табл. 2.4 (ISIC Rev.4), серия 1000 · 2023",
+  "title": "МЕДЕДОБЫВАЮЩАЯ ЭКОНОМИКА С ЧУВСТВИТЕЛЬНОЙ К ЗАСУХАМ ЭНЕРГЕТИКОЙ",
+  "description": "В Замбии медь обеспечивает значительную часть экспортных доходов и привлекает капитал в рудники. Для сельских семей важнее урожай, а засушливые годы создают дополнительную проблему, ограничивая выработку гидроэлектростанций. Перебои электроснабжения затрагивают и шахты, и небольшие предприятия. Число молодых людей, выходящих на рынок труда, превышает возможности формального сектора, поэтому рост добычи лишь частично улучшает занятость. Всемирный банк, Macro Poverty Outlook, октябрь 2026.",
+  "top_1_res": "Медь",
+  "top_1_res_type": "Крупнотоннажное",
+  "top_2_res": "Сера",
+  "top_2_res_type": "Крупнотоннажное",
+  "top_3_res": "Никель",
+  "top_3_res_type": "Крупнотоннажное",
+  "top_4_res": "Кобальт",
+  "top_4_res_type": "Малотоннажное",
+  "top_5_res": "Марганец",
+  "top_5_res_type": "Крупнотоннажное",
+  "top_6_res": "Золото",
+  "top_6_res_type": "Малотоннажное",
+  "top_7_res": "Бериллий (конц.)",
+  "top_7_res_type": "Малотоннажное",
+  "top_8_res": "Уголь (энерг.)",
+  "top_8_res_type": "Крупнотоннажное",
+  "top_9_res_type": 0,
+  "top_10_res_type": 0,
+  "top_11_res_type": 0,
+  "top_12_res_type": 0,
+  "top_13_res_type": 0,
+  "top_14_res_type": 0,
+  "top_15_res_type": 0,
+  "top_16_res_type": 0,
+  "top_17_res_type": 0,
+  "top_18_res_type": 0,
+  "top_19_res_type": 0,
+  "top_20_res_type": 0,
+  "top_1_share": 3.591370051562242,
+  "top_2_share": 0.7614866426333393,
+  "top_3_share": 0.5686884568406275,
+  "top__share": 0.5246414020204275,
+  "top_5_share": 0.3083060093899957,
+  "top_6_share": 0.09813454308898963,
+  "top_7_share": 0.08265316664944726,
+  "top_8_share": 0.01072250409825873,
+  "top_9_share": 0,
+  "top_10_share": 0,
+  "top_11_share": 0,
+  "top_12_share": 0,
+  "top_13_share": 0,
+  "top_14_share": 0,
+  "top_15_share": 0,
+  "top_16_share": 0,
+  "top_17_share": 0,
+  "top_18_share": 0,
+  "top_19_share": 0,
+  "top_20_share": 0,
+  "top_1_rank": 8,
+  "top_2_rank": 20,
+  "top_3_rank": 16,
+  "top_4_rank": 12,
+  "top_5_rank": 17,
+  "top_6_rank": 57,
+  "top_7_rank": 8,
+  "top_8_rank": 32,
+  "Газ": 0,
+  "Уголь": 0.10734263972181625,
+  "Нефтепродукты и прочее ископаемое топливо": 0.017134505871088043,
+  "Ветроэнергетика": 0,
+  "Биоэнергетика": 0.00403164844025601,
+  "Солнечная энергетика": 0.014765912412437635,
+  "Гидроэнергетика": 0.8567252935544021,
+  "Атомная энергетика": 0,
+  "Прочие возобновляемые источники": 0,
+  "el_access": 53.6,
+  "el_firms": 89.64607239,
+  "el_firms_year": "2025",
+  "el_losses": 5.342099856174235,
+  "el_losses_year": "2023",
+  "pop_0-15_2000": 4810.6305,
+  "pop_15-59_2000": 4848.714,
+  "pop_60+_2000": 358.28700000000003,
+  "pop_0-15_2025": 8978.339,
+  "pop_15-59_2025": 12182.623,
+  "pop_60+_2025": 752.914,
+  "pop_0-15_2050": 12183.814999999999,
+  "pop_15-59_2050": 22987.423000000003,
+  "pop_60+_2050": 2912.147000000001,
+  "median_2000": 14.798,
+  "median_2025": 17.935,
+  "median_2050": 23.587,
+  "pop_2050": 38.08338499999999,
+  "tfr_2050": 2.811,
+  "urb_2025": 45.9171510161461,
+  "ind_internet": 17.10099983,
+  "ind_internet_year": "2024",
+  "datacenters": 5,
+  "datacenters_rank": 111,
+  "datacenters_year": 2026,
+  "fixed_speed_median_ookla": 34.66,
+  "fixed_speed_median_ookla_year": 2026,
+  "fixed_speed_average_ispreview": 8.99,
+  "fixed_speed_average_ispreview_year": 2024,
+  "price": 8.01,
+  "price_year": 2023,
+  "made_rec_paym": 0.520187967231673,
+  "made_rec_paym_year": "2024",
+  "benchmark_made_rec_paym_name": "Страны с доходом\nвыше среднего",
+  "benchmark_made_rec_paym_value": 0.47,
+  "benchmark_made_rec_paym_year": 2021,
+  "school_enrollment_primary": 115.550919335782,
+  "school_enrollment_primary_year": "2024",
+  "primary_sub_saharan_africa": 102.159400939941,
+  "school_enrollment_secondary": 56.7889289855957,
+  "school_enrollment_secondary_year": "2024",
+  "secondary_sub_saharan_africa": 77.2785720825195,
+  "school_enrollment_tertiary": 3.96159738763825,
+  "school_enrollment_tertiary_year": "2012",
+  "tertiary_sub_saharan_africa": 43.6151390075684,
+  "gov_exp_on_edu_%_gdp": 4.07374933049157,
+  "gov_exp_on_edu_%_gdp_year": "2023",
+  "gov_sub_saharan_africa": 3.569274751380525,
+  "edu_source": 0,
+  "h_spend_sh_gdp": 5.97841072,
+  "h_spend_year": 2023,
+  "h_spend_sh_gdp_world": 10.060446599469854,
+  "fert_rate": 4.036,
+  "fert_rate_year": "2024",
+  "inf_mort": 34.6,
+  "inf_mort_year": "2024",
+  "inf_mort_world": 27.7,
+  "inf_mort_world_year": 2024,
+  "basic_sanit": 37.48,
+  "basic_sanit_year": "2024",
+  "basic_sanit_world": 82,
+  "basic_sanit_world_year": 2024,
+  "out_pocket_exp": 10.28683262,
+  "out_pocket_exp_year": "2023",
+  "out_pocket_exp_world": 30.26,
+  "out_pocket_exp_world_year": 2023,
+  "beds_per_10000": 10.8,
+  "beds_per_10000_year": "2023",
+  "h_life_exp_value": 56.2,
+  "h_life_exp_year": 2023,
+  "inf_mort_5_value": 48.4,
+  "inf_mort_5_year": 2024,
+  "value_1_catch": 97.55,
+  "value_2_catch": 10.45,
+  "value_3_catch": 0,
+  "value_4_catch": 0,
+  "value_5_catch": 0,
+  "value_others": 0,
+  "name_1_catch": "Рыбы без уточнения вида",
+  "name_2_catch": "Сельди, сардины и анчоусы",
+  "name_3_catch": 0,
+  "name_4_catch": 0,
+  "name_5_catch": 0,
+  "name_others": "Прочие",
+  "value_1_processed": 39.39,
+  "value_2_processed": 0,
+  "value_3_processed": 0,
+  "value_4_others": 0,
+  "name_1_processed": "Пресноводная рыба сушеная",
+  "name_2_processed": 0,
+  "name_3_processed": 0,
+  "name_others_processed": "Прочие",
+  "rel_name_1": "христиане",
+  "rel_name_6": "прочие",
+  "rel_value_1": 98.28038024902344,
+  "rel_value_6": 1.7196197509765625,
+  "Международние": "|",
+  "fdi_stock": 61.62,
+  "gg_external_debt_usd": 17513900000,
+  "exp_$_mln": 8.58340174986618,
+  "def_$_mln": -1.1073504717152005,
+  "gdp_2022_imf": 5.2,
+  "population_fert_rate": 4.036,
+  "population_fert_rate_year": 2024,
+  "gdp_n_world_rank": 113,
+  "gdp_ppp_world_rank": 99,
+  "gdp_pc_ppp_world_rank": 156,
+  "com_1": "Медь",
+  "top_com_1_share": 0.03591370051562242,
+  "top_com_1_rank": 8,
+  "com_2": "Сера",
+  "top_com_2_share": 0.007614866426333394,
+  "top_com_2_rank": 20,
+  "com_3": "Никель",
+  "top_com_3_share": 0.005686884568406275,
+  "top_com_3_rank": 16,
+  "com_5": "Марганец",
+  "top_com_5_share": 0.003083060093899957,
+  "top_com_5_rank": 17,
+  "com_6": "Золото",
+  "top_com_6_share": 0.0009813454308898962,
+  "top_com_6_rank": 57,
+  "com_7": "Бериллий (конц.)",
+  "top_com_7_share": 0.0008265316664944726,
+  "top_com_7_rank": 8,
+  "com_8": "Уголь (энерг.)",
+  "top_com_8_share": 0.0001072250409825873,
+  "top_com_8_rank": 32,
+  "resources_data_available": true,
+  "resources_source_sheet": "Sheet1",
+  "resources_selected_count": 7,
+  "investors_source": "МВФ",
+  "investors_russia_note": "(по российской юрисдикции, не учитываются вложения через др. страны)",
+  "tourism_source_urls": [],
+  "sourceProfile": "selected-countries",
+  "sourceSheet": "Sheet1",
+  "rankTotal": 34,
+  "rankScope": "selected-countries",
+  "gdp_forecast_provider": "world-bank",
+  "gdp_forecast_edition": "2026-06",
+  "top_1_production_name": "Sugar cane",
+  "top_2_production_name": "Cassava, fresh",
+  "top_3_production_name": "Maize (corn)",
+  "top_4_production_name": "Soya beans",
+  "top_1_production_value": 4.75,
+  "top_1_export_value": 2.0000000000000002e-07,
+  "top_1_processed_value": 4.41862949,
+  "top_1_import_value": 2.5e-07,
+  "top_1_stock_value": 0,
+  "top_2_production_value": 4.450019360000001,
+  "top_2_export_value": 0,
+  "top_2_processed_value": 4.22751,
+  "top_2_import_value": 0,
+  "top_2_stock_value": 0,
+  "top_3_production_value": 3.2616856800000003,
+  "top_3_export_value": 0.059405730000000004,
+  "top_3_processed_value": 2.2671962999999997,
+  "top_3_import_value": 0.0020738600000000003,
+  "top_3_stock_value": 0.24637635,
+  "top_4_production_value": 0.76006709,
+  "top_4_export_value": 0.09190208999999999,
+  "top_4_processed_value": 0.36333333,
+  "top_4_import_value": 0.00031167,
+  "top_4_stock_value": 0.08924797,
+  "others_production_value": 1.73303885,
+  "others_export_value": 0.04596968,
+  "others_processed_value": 0.80710141,
+  "others_import_value": 0.11602601,
+  "others_stock_value": 0.20338617,
+  "agro_year": 2023,
+  "agro_source_unit": "million-tonnes",
+  "agro_value_scale": 1,
+  "agro_display_unit": "million-tonnes",
+  "agro_source": "FAOSTAT SCL",
+  "agro_data_available": true,
+  "agro_source_sheet": "Sheet1",
+  "agro_source_book": "data.xlsx",
+  "fdi_stock_year": 2025,
+  "fdi_stock_unit": "percent-gdp",
+  "fdi_stock_source": null,
+  "fdi_stock_source_url": null,
+  "fdi_stock_source_sheet": "fdi_s",
+  "fdi_stock_source_book": "data.xlsx",
+  "fdi_stock_source_cell": "fdi_s!C185",
+  "fdi_stock_year_header": "inward_FDI_stock_GDP_%_2025",
+  "fdi_stock_number_format": "0",
+  "fishing_catch_items": [
+   {
+    "sourceIndex": 1,
+    "name": "Рыбы без уточнения вида",
+    "tonnes": 97550,
+    "cells": {
+     "name": "fish!H249",
+     "value": "fish!B249"
+    }
+   },
+   {
+    "sourceIndex": 2,
+    "name": "Сельди, сардины и анчоусы",
+    "tonnes": 10450,
+    "cells": {
+     "name": "fish!I249",
+     "value": "fish!C249"
+    }
+   },
+   {
+    "sourceIndex": 3,
+    "name": null,
+    "tonnes": 0,
+    "cells": {
+     "name": "fish!J249",
+     "value": "fish!D249"
+    }
+   },
+   {
+    "sourceIndex": 4,
+    "name": null,
+    "tonnes": 0,
+    "cells": {
+     "name": "fish!K249",
+     "value": "fish!E249"
+    }
+   },
+   {
+    "sourceIndex": 5,
+    "name": null,
+    "tonnes": 0,
+    "cells": {
+     "name": "fish!L249",
+     "value": "fish!F249"
+    }
+   },
+   {
+    "sourceIndex": 6,
+    "name": "Прочие",
+    "tonnes": 0,
+    "cells": {
+     "name": "fish!M249",
+     "value": "fish!G249"
+    }
+   }
+  ],
+  "fishing_processed_items": [
+   {
+    "sourceIndex": 1,
+    "name": "Пресноводная рыба сушеная",
+    "tonnes": 39390,
+    "cells": {
+     "name": "fish!V249",
+     "value": "fish!P249"
+    }
+   },
+   {
+    "sourceIndex": 2,
+    "name": null,
+    "tonnes": 0,
+    "cells": {
+     "name": "fish!W249",
+     "value": "fish!Q249"
+    }
+   },
+   {
+    "sourceIndex": 3,
+    "name": null,
+    "tonnes": 0,
+    "cells": {
+     "name": "fish!X249",
+     "value": "fish!R249"
+    }
+   },
+   {
+    "sourceIndex": 4,
+    "name": null,
+    "tonnes": 0,
+    "cells": {
+     "name": "fish!Y249",
+     "value": "fish!S249"
+    }
+   },
+   {
+    "sourceIndex": 5,
+    "name": null,
+    "tonnes": 0,
+    "cells": {
+     "name": "fish!Z249",
+     "value": "fish!T249"
+    }
+   },
+   {
+    "sourceIndex": 6,
+    "name": "Прочие",
+    "tonnes": 0,
+    "cells": {
+     "name": "fish!AA249",
+     "value": "fish!U249"
+    }
+   }
+  ],
+  "fishing_source_sheet": "fish",
+  "fishing_source_book": "data.xlsx",
+  "fishing_source_unit": "tonnes",
+  "fishing_display_unit": "тыс. тонн",
+  "fishing_value_scale": 0.001,
+  "fishing_year": null,
+  "fishing_source": "FAO FishStat",
+  "fishing_source_authority": "authored user template",
+  "fishing_source_urls": [],
+  "fishing_catch_available": true,
+  "fishing_processed_available": true,
+  "data_centers": 5.0,
+  "median_speed_fixed_internet_ookla": 34.66,
+  "price_mob_internet": 8.01,
+  "ind_internet_rank": null,
+  "ind_internet_rank_scope": null,
+  "price_mob_internet_rank": null,
+  "price_mob_internet_rank_scope": null,
+  "price_mob_internet_year": 2023,
+  "ind_internet_source": null,
+  "ind_internet_source_url": "https://data.worldbank.org/indicator/IT.NET.USER.ZS",
+  "ind_internet_source_sheet": "Sheet1",
+  "ind_internet_unit": null,
+  "data_centers_year": 2026,
+  "data_centers_source_sheet": "Sheet1",
+  "data_centers_source": "Data Center Map",
+  "data_centers_unit": "count",
+  "median_speed_fixed_internet_ookla_year": 2026,
+  "median_speed_fixed_internet_ookla_source_sheet": "Sheet1",
+  "median_speed_fixed_internet_ookla_source": "Ookla",
+  "median_speed_fixed_internet_ookla_unit": "Mbps",
+  "fixed_speed_average_ispreview_source_sheet": "Sheet1",
+  "fixed_speed_average_ispreview_source": null,
+  "fixed_speed_average_ispreview_unit": null,
+  "price_mob_internet_source_sheet": "Sheet1",
+  "price_mob_internet_source": "Bestbroadbanddeals",
+  "price_mob_internet_unit": "USD-per-GB",
+  "made_rec_paym_source_sheet": "Sheet1",
+  "made_rec_paym_source": "Global Findex",
+  "made_rec_paym_unit": "fraction-population-15plus",
+  "benchmark_made_rec_paym_source_sheet": "Sheet1",
+  "benchmark_made_rec_paym_source": "Global Findex",
+  "benchmark_made_rec_paym_unit": "fraction-population-15plus",
+  "top_1_food_name_ru": "Кукуруза",
+  "top_2_food_name_ru": "Маниок",
+  "top_3_food_name_ru": "Сахар",
+  "top_4_food_name_ru": "Соевое масло",
+  "top_5_food_name_ru": "Арахис",
+  "top_6_food_name_ru": "Прочее",
+  "top_1_food_value": 856.78,
+  "top_2_food_value": 507.93,
+  "top_3_food_Value": 101.21,
+  "top_4_food_value": 93.38,
+  "top_5_food_value": 76.08,
+  "top_6_food_value": 534.39,
+  "food_country_total": 2169.77,
+  "food_world_total": 3016,
+  "food_year": 2023,
+  "food_comment": null,
+  "food_comment_brief": null,
+  "food_benchmark_scope": "world",
+  "food_source_unit": "kcal/capita/day",
+  "food_source": "FAOSTAT",
+  "food_data_available": true,
+  "food_source_sheet": "Sheet1",
+  "food_source_book": "data.xlsx"
+ },
  "text": {
-  "p1-TextBox 3588": [
+  "p1-investors_source": [
    [
-    "2024 г."
+    "Источник: МВФ (IMF DIP), 2024 г."
    ]
   ],
-  "p1-TextBox 3671": [
+  "p1-investors_russia_note": [
    [
-    "* Минпродукты - без топливно-энергетических товаров"
-   ]
-  ],
-  "p2-water_comment": [
-   [
-    {
-     "t": "Засуха 2024 г. затронула 84 из 116 районов и нарушила водоснабжение; для ответа пришлось восстановить 526 скважин.",
-     "sz": 12.0
-    }
-   ]
-  ],
-  "p2-food_comment": [
-   [
-    {
-     "t": "Около 35% жителей не получают минимально необходимого количества калорий. Засуха 2023-2024 гг. принесла ряду регионов менее половины обычных осадков.",
-     "sz": 12.0
-    }
-   ]
-  ],
-  "p1-el_losses": [
-   [
-    "5%"
-   ]
-  ],
-  "p1-el_rank": [
-   [
-    "37/54"
-   ]
-  ],
-  "p1-el_firms_rank": [
-   [
-    "44",
-    "/54"
-   ]
-  ],
-  "p1-el_losses_rank": [
-   [
-    "18/54"
-   ]
-  ],
-  "p1-el_losses_year": [
-   [
-    "2023 ",
-    "г."
-   ]
-  ],
-  "p2-ind_internet": [
-   [
-    "17%"
-   ]
-  ],
-  "p2-ind_mob": [
-   [
-    "106%"
-   ]
-  ],
-  "p2-broad_mob_conn": [
-   [
-    "92%"
-   ]
-  ],
-  "p2-social_users": [
-   [
-    "19%"
-   ]
-  ],
-  "p2-ind_internet_rank": [
-   [
-    "47/54"
-   ]
-  ],
-  "p2-ind_mob_rank": [
-   [
-    "22/54"
-   ]
-  ],
-  "p2-broad_mob_conn_rank": [
-   [
-    "18/54"
-   ]
-  ],
-  "p2-social_users_rank": [
-   [
-    "28",
-    "/54"
-   ]
-  ],
-  "p2-ind_internet_year": [
-   [
-    "202",
-    "4",
-    " ",
-    "г."
-   ]
-  ],
-  "p2-ind_mob_year": [
-   [
-    "2025 ",
-    "г."
-   ]
-  ],
-  "p2-broad_mob_conn_year": [
-   [
-    "2025 ",
-    "г."
-   ]
-  ],
-  "p2-social_users_year": [
-   [
-    "2025 ",
-    "г."
-   ]
-  ],
-  "p2-price_mob_internet_rank": [
-   [
-    "50",
-    "/54"
-   ]
-  ],
-  "p2-price_mob_internet": [
-   [
-    "8,0"
-   ]
-  ],
-  "p2-price_mob_internet_year": [
-   [
-    "2025 г."
-   ]
-  ],
-  "p2-made_rec_paym": [
-   [
-    "52%"
-   ]
-  ],
-  "p2-made_rec_paym_year": [
-   [
-    "2024 ",
-    "г."
-   ]
-  ],
-  "p2-benchmark_made_rec_paym_value": [
-   [
-    "36%"
-   ]
-  ],
-  "p1-top_1_production_name": [
-   [
-    "Сахарный тростник"
-   ]
-  ],
-  "p1-top_2_production_name": [
-   [
-    "Маниока"
-   ]
-  ],
-  "p1-top_3_production_name": [
-   [
-    "Кукуруза"
-   ]
-  ],
-  "p1-top_4_production_name": [
-   [
-    "Соя"
-   ]
-  ],
-  "p1-agro_others": [
-   [
-    "Остальные"
-   ]
-  ],
-  "p2-airports_title": [
-   [
-    "В стране действует ",
-    "4 ",
-    "крупных коммерческих аэропорта, среди которых 3 международных: "
-   ]
-  ],
-  "p2-airports_caption": [
-   [
-    "Топ-3 аэропорта"
-   ]
-  ],
-  "p2-airport_1_card": [
-   [
-    "г. Лусака"
-   ],
-   [
-    "Статус: международный*"
-   ],
-   [
-    "Провозная емкость** ",
-    "- 580 ",
-    "тыс. чел."
-   ],
-   [
-    ""
-   ]
-  ],
-  "p2-airport_2_card": [
-   [
-    "г. Ливингстон"
-   ],
-   [
-    "Статус: международный"
-   ],
-   [
-    "Провозная емкость ",
-    "- 143 ",
-    "тыс. чел."
-   ],
-   [
-    ""
-   ]
-  ],
-  "p2-airport_3_card": [
-   [
-    "г. Ндола"
-   ],
-   [
-    "Статус: международный"
-   ],
-   [
-    "Провозная емкость ",
-    "- 102 ",
-    "тыс. чел."
-   ],
-   [
-    ""
-   ]
-  ],
-  "p2-ports_title": [
-   [
-    ""
-   ]
-  ],
-  "p2-ports_caption": [
-   [
-    ""
-   ]
-  ],
-  "p2-port_1_card": [
-   [
-    ""
-   ],
-   [
-    ""
-   ],
-   [
-    ""
-   ],
-   [
-    ""
-   ]
-  ],
-  "p2-port_2_card": [
-   [
-    ""
-   ],
-   [
-    ""
-   ],
-   [
-    ""
-   ],
-   [
-    ""
-   ]
-  ],
-  "p2-port_3_card": [
-   [
-    ""
-   ],
-   [
-    ""
-   ],
-   [
-    ""
-   ],
-   [
-    ""
-   ]
-  ],
-  "p2-school_enrollment_primary": [
-   [
-    "116%"
-   ]
-  ],
-  "p2-primary_sub_saharan_africa": [
-   [
-    "97%"
-   ]
-  ],
-  "p2-school_enrollment_primary_year": [
-   [
-    "2024 г."
-   ]
-  ],
-  "p2-school_enrollment_secondary": [
-   [
-    "57%"
-   ]
-  ],
-  "p2-secondary_sub_saharan_africa": [
-   [
-    "46%"
-   ]
-  ],
-  "p2-school_enrollment_secondary_year": [
-   [
-    "2024 г."
-   ]
-  ],
-  "p2-school_enrollment_tertiary": [
-   [
-    "4%"
-   ]
-  ],
-  "p2-tertiary_sub_saharan_africa": [
-   [
-    "8,2%"
-   ]
-  ],
-  "p2-school_enrollment_tertiary_year": [
-   [
-    "2012 г."
-   ]
-  ],
-  "p2-tertiary_sub_saharan_africa_caption": [
-   [
-    "среднее по Африке ниже Сахары в 2012 г."
-   ]
-  ],
-  "p2-gov_exp_on_edu_%_gdp": [
-   [
-    "4% ВВП"
-   ]
-  ],
-  "p2-gov_sub_saharan_africa": [
-   [
-    "3,3%"
-   ]
-  ],
-  "p2-gov_exp_on_edu_%_gdp_year": [
-   [
-    "2023 г."
-   ]
-  ],
-  "p2-gov_sub_saharan_africa_caption": [
-   [
-    "среднее по Африке ниже Сахары в 2023 г."
-   ]
-  ],
-  "p2-h_spend_sh_gdp": [
-   [
-    "6%"
-   ]
-  ],
-  "p2-h_spend_sh_gdp_rank": [
-   [
-    "19/54"
-   ]
-  ],
-  "p2-h_spend_year": [
-   [
-    "2023 ",
-    "г."
-   ]
-  ],
-  "p2-fert_rate": [
-   [
-    "4"
-   ]
-  ],
-  "p2-fert_rate_rank": [
-   [
-    "23/54"
-   ]
-  ],
-  "p2-fert_rate_year": [
-   [
-    "202",
-    "4",
-    " ",
-    "г."
-   ]
-  ],
-  "p2-inf_mort": [
-   [
-    "35"
-   ]
-  ],
-  "p2-inf_mort_year": [
-   [
-    "202",
-    "4",
-    " ",
-    "г."
-   ]
-  ],
-  "p2-basic_sanit": [
-   [
-    "37%"
-   ]
-  ],
-  "p2-basic_sanit_rank": [
-   [
-    "34",
-    "/54"
-   ]
-  ],
-  "p2-basic_sanit_year": [
-   [
-    "2024 ",
-    "г."
-   ]
-  ],
-  "p2-out_pocket_exp": [
-   [
-    "10%"
-   ]
-  ],
-  "p2-out_pocket_exp_rank": [
-   [
-    "50",
-    "/54"
-   ]
-  ],
-  "p2-out_pocket_exp_year": [
-   [
-    "2023 ",
-    "г."
-   ]
-  ],
-  "p2-beds_per_10000": [
-   [
-    "10,8"
-   ]
-  ],
-  "p2-beds_per_10000_year": [
-   [
-    "2023 ",
-    "г."
-   ]
-  ],
-  "p3-pr_1_title": [
-   [
-    "Проект 1."
-   ]
-  ],
-  "p3-pr_2_title": [
-   [
-    "Проект 2."
-   ]
-  ],
-  "p3-pr_3_title": [
-   [
-    "Проект 3."
-   ]
-  ],
-  "p3-pr_4_title": [
-   [
-    "Проект 4."
-   ]
-  ],
-  "p3-pr_5_title": [
-   [
-    "Проект 5."
-   ]
-  ],
-  "p3-pr_6_title": [
-   [
-    "Проект 6."
-   ]
-  ],
-  "p2-pr_ru_list": [
-   [
-    {
-     "t": "Проекты России в Замбии:",
-     "sz": 12.0
-    }
-   ],
-   [
-    {
-     "t": "Россия и Замбия по соглашению 2017 г. ",
-     "u": false,
-     "b": false,
-     "color": "#000000",
-     "sz": 10.67
-    },
-    {
-     "t": "предусматривают",
-     "u": true,
-     "color": "#AD1B66",
-     "href": "https://nucleus.iaea.org/sites/INPRO/df25/Day-1/Plenary-1/1-1_Zambia_Mwape.pdf",
-     "sz": 10.67
-    },
-    {
-     "t": " АЭС мощностью 2000 МВт, начиная с Центра ядерной науки и технологий; начало его строительства в 2020 г. приостановили, но в 2025 г. Замбия сохранила соглашение в ядерной программе.",
-     "u": false,
-     "b": false,
-     "color": "#000000",
-     "sz": 10.67
-    }
-   ],
-   [
-    {
-     "t": "«Яндекс» в апреле 2022 г. ",
-     "u": false,
-     "b": false,
-     "color": "#000000",
-     "sz": 10.67
-    },
-    {
-     "t": "запустил",
-     "u": true,
-     "color": "#AD1B66",
-     "href": "https://zambia.mid.ru/ru/countries/bilateral-relations/trade-economic-cooperation/",
-     "sz": 10.67
-    },
-    {
-     "t": " в Замбии сервис такси Yango, затем открыл его в других крупных городах и добавил доставку продуктов; в 2026 г. сервис работает.",
-     "u": false,
-     "b": false,
-     "color": "#000000",
-     "sz": 10.67
-    }
-   ],
-   [
-    {
-     "t": "Россия в декабре 2025 г. ",
-     "u": false,
-     "b": false,
-     "color": "#000000",
-     "sz": 10.67
-    },
-    {
-     "t": "передала",
-     "u": true,
-     "color": "#AD1B66",
-     "href": "https://www.zambiamonitor.com/?p=77240",
-     "sz": 10.67
-    },
-    {
-     "t": " Замбии продовольственную помощь на 2 млн долл. США – 648 т желтого колотого гороха и 93,8 т растительного масла для пострадавших от засухи 2024 г.",
-     "u": false,
-     "b": false,
-     "color": "#000000",
-     "sz": 10.67
-    }
-   ],
-   [
-    {
-     "t": "Sputnik Africa (МИА «Россия сегодня») с марта 2025 г. ",
-     "u": false,
-     "b": false,
-     "color": "#000000",
-     "sz": 10.67
-    },
-    {
-     "t": "транслирует",
-     "u": true,
-     "color": "#AD1B66",
-     "href": "https://ria.ru/20250303/sputnik-2002783492.html",
-     "sz": 10.67
-    },
-    {
-     "t": " англоязычные программы в FM-диапазоне через частную радиостанцию SUN FM в Лусаке и других городах.",
-     "u": false,
-     "b": false,
-     "color": "#000000",
-     "sz": 10.67
-    }
-   ]
-  ],
-  "p1-inv_pr_list": [
-   [
-    {
-     "t": "First Quantum Minerals (Канада) в июле 2025 г. подала первую руду на расширение S3 медного рудника Kansanshi стоимостью 1,25 млрд долл. США, а в августе получила первый концентрат. Новая линия рассчитана примерно на 27,5 млн т сульфидной руды в год; расширение должно поддержать средний выпуск меди около 250 тыс. т в год и продлить работу рудника до 2044 г.",
-     "u": false,
-     "color": "#000000",
-     "sz": 7.93
-    }
-   ],
-   [
-    {
-     "t": "KoBold Metals (США) и ZCCM-IH в апреле 2026 г. начали строительство шахт медного рудника Mingomba в Chililabombwe. Инвестиции оцениваются более чем в 2 млрд долл. США, проект рассчитан примерно на 300 тыс. т меди в год, первую продукцию компания ожидает в начале 2030-х гг. Еще до старта основной стройки KoBold вложила в экономику Замбии более 200 млн долл.",
-     "u": false,
-     "color": "#000000",
-     "sz": 7.93
-    }
-   ],
-   [
-    {
-     "t": "Barrick Gold (Канада) развивает расширение Super Pit на медном руднике Lumwana стоимостью 2 млрд долл. США. Первую продукцию планируют получить в 2028 г.; после выхода на проектный режим расширение должно добавить около 240 тыс. т меди в год и поддерживать добычу примерно 30 лет, создавая новые рабочие места и заказы для местного бизнеса.",
-     "u": false,
-     "color": "#000000",
-     "sz": 7.93
-    }
-   ],
-   [
-    ""
-   ]
-  ],
-  "p1-el_text": [
-   [
-    {
-     "t": "Замбия почти полностью зависит от гидроэнергетики, поэтому засухи и снижение уровня воды напрямую ",
-     "sz": 9.92
-    },
-    {
-     "t": "сокращают",
-     "u": true,
-     "color": "#AD1B66",
-     "href": "https://africa-energy-portal.org/aep/country/zambia",
-     "sz": 9.92
-    },
-    {
-     "t": " выработку. Доступ к электричеству имеют 51,1% населения, но в сельской местности – лишь 17,6%. Дополнительные проблемы – слабое управление, тарифы ниже себестоимости, большие потери в сетях, нехватка специалистов и тяжелое финансовое положение государственной энергокомпании, что сдерживает новые инвестиции.",
-     "sz": 9.92
-    }
-   ]
-  ],
-  "p1-pol_text": [
-   [
-    {
-     "t": "Фактический лидер",
-     "sz": 10.67
-    }
-   ],
-   [
-    {
-     "t": "Президент Хакаинде Хичилема",
-     "sz": 10.67
-    }
-   ],
-   [
-    {
-     "t": "На посту с 24.08.2021 г. (5 лет)",
-     "sz": 10.67
-    }
-   ],
-   [
-    {
-     "t": "Пришел к власти через конкурентные выборы",
-     "sz": 10.67
-    }
-   ],
-   [],
-   [
-    {
-     "t": "Следующие выборы",
-     "sz": 10.67
-    }
-   ],
-   [
-    {
-     "t": "14 авг. 2031 г. - всеобщие выборы",
-     "sz": 10.67
-    }
-   ],
-   [
-    {
-     "t": "",
-     "sz": 10.67
-    }
-   ]
-  ],
-  "p1-pol_territory": [
-   [
-    "94%"
-   ],
-   [
-    "территорий под эффективным контролем государства*"
-   ]
-  ],
-  "p1-import_total": [
-   [
-    "2565"
-   ],
-   [
-    "2542"
-   ],
-   [
-    "1780"
-   ],
-   [
-    "1191"
-   ],
-   [
-    "907"
-   ],
-   [
-    "675"
-   ],
-   [
-    "626"
-   ],
-   [
-    "414"
-   ],
-   [
-    "168"
-   ],
-   [
-    "380"
-   ]
-  ],
-  "p1-export_total": [
-   [
-    "7591"
-   ],
-   [
-    "1001"
-   ],
-   [
-    "802"
-   ],
-   [
-    "548"
-   ],
-   [
-    "537"
-   ],
-   [
-    "304"
-   ],
-   [
-    "233"
-   ],
-   [
-    "142"
-   ],
-   [
-    "48"
-   ],
-   [
-    "68"
-   ]
-  ],
-  "p2-roads_km_1": [
-   [
-    "4 017"
-   ]
-  ],
-  "p2-roads_km_2": [
-   [
-    "3 724"
-   ]
-  ],
-  "p2-roads_km_3": [
-   [
-    "5 930"
-   ]
-  ],
-  "p2-roads_km_4": [
-   [
-    "1 776"
-   ]
-  ],
-  "p1-pol_note": [
-   [
-    "*Территория, где государство ",
-    "сохраняет",
-    " верховную власть и способно подавить конкурирующие центры контроля"
-   ]
-  ],
-  "p1-debt_note": [
-   [
-    "Прим: Кредиты от международных организаций, как правило, низкорисковые и предоставляются по льготным ставкам"
-   ]
-  ],
-  "p1-investors_info": [
-   [
-    "Основные инвесторы в 2024 г., доля в %"
-   ]
-  ],
-  "p1-agro_info": [
-   [
-    "Топ-4 культуры по объему производства, 2023 г.",
-    ",",
-    " млн тонн"
-   ]
-  ],
-  "p1-debt_source": [
-   [
-    "Источник: МВФ"
-   ]
-  ],
-  "p1-res_comment": [
-   [
-    ""
-   ]
-  ],
-  "p2-tr_ru_source": [
-   [
-    "Источник: ",
-    "UN Comtrade ",
-    "по данным",
-    " Замбии"
-   ]
-  ],
-  "p2-TextBox 48": [
-   [
-    "млн чел."
-   ]
-  ],
-  "p2-tour_dir_gdp": [
-   [
-    "3%"
-   ]
-  ],
-  "p2-tour_dir_empl": [
-   [
-    "2,3%"
-   ]
-  ],
-  "p2-rail_km": [
-   [
-    {
-     "t": "2,2 тыс. км",
-     "sz": 16.0
-    }
-   ],
-   [
-    "действующих ж/д"
-   ]
-  ],
-  "p2-rail_km_rank": [
-   [
-    "12/54"
-   ]
-  ],
-  "p2-TextBox 3630": [
-   [
-    ""
-   ]
-  ],
-  "p2-mode_IPS_ru": [
-   [
-    {
-     "t": "Межсекторная",
-     "sz": 10.66
-    }
-   ]
-  ],
-  "p2-status_id": [
-   [
-    {
-     "t": "Введено",
-     "sz": 10.67
-    }
-   ]
-  ],
-  "p2-status_dpi": [
-   [
-    {
-     "t": "План/пилот",
-     "sz": 10.66
-    }
-   ]
-  ],
-  "p2-status_dpi_year": [
-   [
-    "на 2024 г."
-   ]
-  ],
-  "p2-datacenters": [
-   [
-    "3"
-   ]
-  ],
-  "p2-mode_IPS_ru_year": [
-   [
-    "2026 г."
-   ]
-  ],
-  "p2-status_id_year": [
-   [
-    "на 2024 г."
-   ]
-  ],
-  "p2-median_speed_fixed_internet_ookla": [
-   [
-    "33"
-   ]
-  ],
-  "p2-edu_source": [
-   [
-    "Источник: Всемирный банк"
-   ]
-  ],
-  "p2-water_comment_brief": [
-   [
-    {
-     "t": "В 2024 г. базовая питьевая вода была у 90,3% горожан, но лишь у 58,5% сельских жителей, а воду в нужный момент имели 46,6%.",
-     "sz": 12.0
-    }
-   ]
-  ],
-  "p2-food_comment_brief": [
-   [
-    {
-     "t": "Около 35% жителей не получают минимально необходимого количества калорий.",
-     "sz": 12.0
-    }
-   ]
-  ],
-  "p1-TextBox 3467": [
-   [
-    "202",
-    "4",
-    " ",
-    "г."
-   ]
-  ],
-  "p2-TextBox 3992": [
-   [
-    "3%"
-   ]
-  ],
-  "p2-TextBox 3994": [
-   [
-    "202",
-    "5",
-    " ",
-    "г."
-   ]
-  ],
-  "p2-TextBox 3993": [
-   [
-    "среднее ",
-    "по Африке "
-   ]
-  ],
-  "p2-TextBox 3998": [
-   [
-    "2,1%"
-   ]
-  ],
-  "p2-TextBox 3997": [
-   [
-    "202",
-    "5",
-    " ",
-    "г."
-   ]
-  ],
-  "p2-TextBox 3996": [
-   [
-    "Прямой вклад туризма в занятость, % общей занятости"
-   ]
-  ],
-  "p2-TextBox 3999": [
-   [
-    "среднее ",
-    "по Африке "
-   ]
-  ],
-  "p1-gdp_str_year": [
-   [
-    "Структура ВВП по добавленной стоимости в 2022 г."
-   ]
-  ],
-  "p1-gdp_str_source": [
-   [
-    "Источник: Африканский банк развития"
+    "(по российской юрисдикции, не учитываются вложения через др. страны)"
    ]
   ],
   "p1-gdp_ppp": [
@@ -1007,7 +552,7 @@
   ],
   "p1-fert": [
    [
-    "4,0"
+    "4"
    ]
   ],
   "p1-res": [
@@ -1022,43 +567,18 @@
   ],
   "p1-gdp_ppp_rank": [
    [
-    "20",
-    "/54"
+    "99",
+    "/34"
    ]
   ],
   "p1-gdp_n_rank": [
    [
-    "21/54"
-   ]
-  ],
-  "p1-pop_rank": [
-   [
-    "22/54"
-   ]
-  ],
-  "p1-fert_rank": [
-   [
-    "23/54"
-   ]
-  ],
-  "p1-sur_rank": [
-   [
-    "17/54"
+    "113/34"
    ]
   ],
   "p1-gdp_pc_ppp_rank": [
    [
-    "30/54"
-   ]
-  ],
-  "p1-sov_r": [
-   [
-    "B-"
-   ]
-  ],
-  "p1-sov_sour": [
-   [
-    "Fitch"
+    "156/34"
    ]
   ],
   "p1-res_year": [
@@ -1077,8 +597,23 @@
   ],
   "p1-sources_explanation": [
    [
-    "X/54 – ",
-    "рейтинг среди стран Африки (без Западной Сахары)"
+    "X/34 – ",
+    "рейтинг среди стран выборки"
+   ]
+  ],
+  "p2-languages_religions_text": [
+   [
+    "Религии: христиане 98,3%, прочие 1,7%"
+   ]
+  ],
+  "p2-languages_religions_title": [
+   [
+    "Языки и религии"
+   ]
+  ],
+  "p1-ethnic_groups_title": [
+   [
+    "Этнический состав"
    ]
   ],
   "p1-el_access": [
@@ -1091,6 +626,11 @@
     "90%"
    ]
   ],
+  "p1-el_losses": [
+   [
+    "5%"
+   ]
+  ],
   "p1-el_firms_year": [
    [
     "202",
@@ -1099,206 +639,210 @@
     "г."
    ]
   ],
-  "p2-landlocked_ports_general": [
+  "p1-el_losses_year": [
    [
-    "Замбия → Зимбабве → ЮАР (Дурбан)"
+    "2023 ",
+    "г."
    ]
   ],
-  "p2-landlocked_ports_alternative_1": [
+  "p2-edu_subtitle": [
    [
-    "Замбия → Ботсвана → ЮАР (Дурбан)"
+    "Валовой коэффициент охвата*"
    ]
   ],
-  "p2-landlocked_ports_alternative_2": [
+  "p2-school_enrollment_primary": [
    [
-    "Замбия → Намибия (Уолфиш-Бей)"
+    "115,6%"
    ]
   ],
-  "p2-landlocked_ports_comments_ru": [
+  "p2-school_enrollment_primary_year": [
    [
-    "Текущие источники прямо называют Дурбан, Уолфиш-Бей и Дар-эс-Салам тремя наиболее часто используемыми морскими портами Замбии. К другим действующим выходам относятся Гкеберха (Порт-Элизабет), Ист-Лондон, Бейра и Накала."
-   ],
-   [
-    ""
-   ],
-   [
-    ""
-   ],
-   [
-    ""
+    "2024 г."
    ]
   ],
-  "p1-generation_title": [
+  "p2-school_enrollment_secondary": [
    [
-    {
-     "t": "Основные источники энергии – гидроэнергетика и уголь",
-     "sz": 10.67
-    }
+    "56,8%"
    ]
   ],
-  "p1-gdp_note": [
+  "p2-school_enrollment_secondary_year": [
    [
-    {
-     "t": "Среднегодовой темп роста в 2021–2025 гг. составил 4,9%.",
-     "sz": 10.67
-    }
-   ],
-   [
-    {
-     "t": "По обновленной оценке властей, в 2025 г. экономика ",
-     "sz": 10.67
-    },
-    {
-     "t": "выросла",
-     "u": true,
-     "color": "#AD1B66",
-     "href": "https://www.afdb.org/en/countries-southern-africa-republic-zambia/zambia-economic-outlook",
-     "sz": 10.67
-    },
-    {
-     "t": " на 3,8% г./г., как и в 2024 г. Слабая динамика ИКТ, торговли, финансов и страхования не позволила реализовать первоначальную оценку роста на 5,2% г./г.",
-     "sz": 10.67
-    }
-   ],
-   [
-    {
-     "t": "АфБР ожидает рост ВВП на 5,0% г./г. в 2026 г. и 6,3% г./г. в 2027 г. благодаря восстановлению добывающей промышленности, сельского хозяйства и энергетики.",
-     "sz": 10.67
-    }
+    "2024 г."
    ]
   ],
-  "p1-debt_caption": [
+  "p2-school_enrollment_tertiary": [
    [
-    "Уровень внешнего долга в 2024 г. – 61% ВВП"
-   ],
-   [
-    "Риск невыплаты - ",
-    "высокий"
+    "4%"
    ]
   ],
-  "p1-import_info": [
+  "p2-school_enrollment_tertiary_year": [
    [
-    "Импорт, 2024 г."
+    "2012 г."
    ]
   ],
-  "p1-export_title": [
+  "p2-gov_exp_on_edu_%_gdp": [
    [
-    "Экспорт, 2024 г."
+    "4,1% ВВП"
    ]
   ],
-  "p1-import_subtitle": [
+  "p2-gov_exp_on_edu_%_gdp_year": [
    [
-    {
-     "t": "Главная группа импорта – нефтепродукты и природный газ",
-     "sz": 13.33
-    }
+    "2023 г."
    ]
   ],
-  "p1-TextBox 3613": [
+  "p2-edu_explanation": [
    [
-    {
-     "t": "Главная группа экспорта – медь",
-     "sz": 13.33
-    }
+    "Валовой охват учитывает учащихся всех возрастов и может превышать 100%."
    ]
   ],
-  "p1-investors_title": [
+  "p2-h_spend_sh_gdp": [
    [
-    "Ключевые инвесторы – Канада и Брит. Виргинские о-ва"
+    "6%"
    ]
   ],
-  "p2-tourism_note": [
+  "p2-h_spend_year": [
    [
-    "Прим: Въездные туристические прибытия включают отдых, посещение родственников, шопинг и деловые поездки, но исключают трудовую миграцию."
-   ],
-   [
-    "Источник:",
-    " World Travel & Tourism Council "
+    "2023 г."
    ]
   ],
-  "p2-inbound_arrivals_title": [
+  "p2-fert_rate": [
    [
-    {
-     "t": "Больше всего поездок из Зимбабве и Танзании",
-     "sz": 13.33
-    }
+    "4"
    ]
   ],
-  "p2-total_visitors_mln": [
+  "p2-fert_rate_year": [
    [
-    "Всего"
-   ],
-   [
-    "1,5"
-   ],
-   [
-    "млн чел."
+    "2024 г."
    ]
   ],
-  "p2-water_caption": [
+  "p2-inf_mort": [
    [
-    "Доступ к улучшенным источникам воды (менее 30 мин. на поход туда-обратно), доля населения, 2024 г."
+    "34,6"
    ]
   ],
-  "p2-water_title": [
+  "p2-inf_mort_year": [
    [
-    "Доступ к воде – средний"
+    "2024 г."
    ]
   ],
-  "p2-imp_ru_title": [
+  "p2-basic_sanit": [
    [
-    "Экспорт России, млн долл. США, 2024 г. "
+    "37%"
    ]
   ],
-  "p2-exp_ru_title": [
+  "p2-basic_sanit_year": [
    [
-    "Импорт России, тыс. долл. США, 2024 г. "
+    "2024 г."
    ]
   ],
-  "p2-food_africa_total": [
+  "p2-out_pocket_exp": [
    [
-    "2556 ккал "
+    "10%"
    ]
   ],
-  "p2-food_country_total": [
+  "p2-out_pocket_exp_year": [
    [
-    "2170 ккал "
+    "2023 г."
    ]
   ],
-  "p2-food_title": [
+  "p2-beds_per_10000": [
    [
-    {
-     "t": "Основа потребления – кукуруза",
-     "sz": 9.83
-    }
+    "10,8"
    ]
   ],
-  "p2-food_info": [
+  "p2-beds_per_10000_year": [
    [
-    "Источники пищевой энергии, "
-   ],
+    "2023 г."
+   ]
+  ],
+  "p2-h_life_exp_value": [
    [
-    "ккал на душу населения в день, 2023 г."
+    "56,2"
+   ]
+  ],
+  "p2-h_life_exp_year": [
+   [
+    "2023 г."
+   ]
+  ],
+  "p2-h_life_exp_caption": [
+   [
+    "Ожидаемая продолжительность активной жизни, лет, 2023 г."
+   ]
+  ],
+  "p2-inf_mort_5_value": [
+   [
+    "48,4"
+   ]
+  ],
+  "p2-inf_mort_5_year": [
+   [
+    "2024 г."
+   ]
+  ],
+  "p2-inf_mort_5_caption": [
+   [
+    "Смертность до 5 лет (на 1 000 живорождений), 2024 г."
+   ]
+  ],
+  "p2-TextBox 3996": [
+   [
+    "Прямой вклад туризма в занятость, % общей занятости"
+   ]
+  ],
+  "p1-gdp_n_year": [
+   [
+    "2025"
    ]
   ],
   "p1-title": [
    [
     {
      "t": "ЗАМБИЯ: ",
-     "sz": 26.0
+     "sz": 27.0
     },
     {
-     "t": "МЕДНОЗАВИСИМАЯ ЭКОНОМИКА С ЭНЕРГЕТИЧЕСКИМИ И ДОЛГОВЫМИ ОГРАНИЧЕНИЯМИ",
-     "sz": 26.0
+     "t": "МЕДЕДОБЫВАЮЩАЯ ЭКОНОМИКА С ЧУВСТВИТЕЛЬНОЙ К ЗАСУХАМ ЭНЕРГЕТИКОЙ",
+     "sz": 27.0
     }
    ]
   ],
   "p1-description": [
    [
     {
-     "t": "Медь обеспечивает около 70% экспорта Замбии, поэтому рост и валютные поступления сильно зависят от горнодобычи и мировых цен. Реструктуризация внешнего долга улучшает макроэкономическую устойчивость, но засуха 2024 г. показала критическую зависимость страны от гидроэнергетики и привела к длительным отключениям электричества. Расширение добычи и переработки меди требует надежной энергетики, транспортной инфраструктуры и более доступного финансирования.",
+     "t": "В Замбии медь обеспечивает значительную часть экспортных доходов и привлекает капитал в рудники. Для сельских семей важнее урожай, а засушливые годы создают дополнительную проблему, ограничивая выработку гидроэлектростанций. Перебои электроснабжения затрагивают и шахты, и небольшие предприятия. Число молодых людей, выходящих на рынок труда, превышает возможности формального сектора, поэтому рост добычи лишь частично улучшает занятость. Всемирный банк, Macro Poverty Outlook, октябрь 2026.",
      "sz": 12.5
     }
+   ]
+  ],
+  "p1-res_comment": [
+   [
+    "0"
+   ]
+  ],
+  "p1-res_star": [
+   [
+    "*"
+   ]
+  ],
+  "p1-gdp_note": [
+   [
+    "Среднегодовой темп роста в 2021–2025 гг. – 4,9%."
+   ]
+  ],
+  "p2-TextBox 48": [
+   [
+    "млн чел."
+   ]
+  ],
+  "p2-pop_subtitle": [
+   [
+    "Население будет расти"
+   ]
+  ],
+  "p2-pop_source": [
+   [
+    "Слева – млн человек, справа – лет. 2050 г. – прогноз."
    ]
   ],
   "p1-top_com_1_rank": [
@@ -1314,11 +858,6 @@
   "p1-top_com_3_rank": [
    [
     "16-е"
-   ]
-  ],
-  "p1-top_com_4_rank": [
-   [
-    "12-е"
    ]
   ],
   "p1-top_com_5_rank": [
@@ -1341,698 +880,327 @@
     "32-е"
    ]
   ],
-  "p1-top_com_9_rank": [
-   [
-    ""
-   ]
-  ],
-  "p1-top_com_10_rank": [
-   [
-    ""
-   ]
-  ],
   "p1-top_com_info": [
    [
-    "Доля мировой добычи, 2024 г."
+    "Доля мировой добычи, %"
+   ]
+  ],
+  "p1-top_com_text": [
+   [
+    "Место в мире"
+   ]
+  ],
+  "p1-gdp_str_year": [
+   [
+    "Структура экономики, % ВВП"
+   ]
+  ],
+  "p1-TextBox 11": [
+   [
+    "Структура экономики, % ВВП"
+   ]
+  ],
+  "p1-gdp_str_source": [
+   [
+    "Источник: Статотдел ООН, National Accounts Official Country Data, табл. 2.4 (ISIC Rev.4), серия 1000 · 2023. Указанные доли – 124% ВВП."
+   ]
+  ],
+  "p1-Прямоугольник 39": [
+   [
+    "Источник: Статотдел ООН, National Accounts Official Country Data, табл. 2.4 (ISIC Rev.4), серия 1000 · 2023. Указанные доли – 124% ВВП."
+   ]
+  ],
+  "p1-econ_str_source": [
+   [
+    "Источник: Статотдел ООН, National Accounts Official Country Data, табл. 2.4 (ISIC Rev.4), серия 1000 · 2023. Указанные доли – 124% ВВП."
+   ]
+  ],
+  "p1-generation_title": [
+   [
+    {
+     "t": "Основные источники энергии – гидроэнергетика и уголь",
+     "sz": 10.67
+    }
+   ]
+  ],
+  "p2-generation_source": [
+   [
+    "Доли в выработке электроэнергии, %"
+   ]
+  ],
+  "p1-top_1_production_name": [
+   [
+    "Сахарный тростник"
+   ]
+  ],
+  "p1-top_2_production_name": [
+   [
+    "Маниок"
+   ]
+  ],
+  "p1-top_3_production_name": [
+   [
+    "Кукуруза"
+   ]
+  ],
+  "p1-top_4_production_name": [
+   [
+    "Соя"
+   ]
+  ],
+  "p1-agro_others": [
+   [
+    "Остальные"
+   ]
+  ],
+  "p1-agro_info": [
+   [
+    "Топ-4 культуры, 2023 г., млн тонн"
+   ]
+  ],
+  "p1-agro_source": [
+   [
+    "Источник: ФАО, FAOSTAT SCL."
+   ]
+  ],
+  "p1-fdi_stock": [
+   [
+    "62% ВВП"
+   ]
+  ],
+  "p1-fdi_stock_year": [
+   [
+    "Накопленные ПИИ, 2025 г."
+   ]
+  ],
+  "p1-fdi_year": [
+   [
+    "Накопленные ПИИ, 2025 г."
+   ]
+  ],
+  "p1-fishing_title": [
+   [
+    "Рыболовство"
+   ]
+  ],
+  "p1-fishing_catch_info": [
+   [
+    "Вылов,"
+   ],
+   [
+    "тыс. тонн"
+   ]
+  ],
+  "p1-fishing_processed_info": [
+   [
+    "Переработанная продукция,"
+   ],
+   [
+    "тыс. тонн"
+   ]
+  ],
+  "p1-fishing_catch_chart_source": [
+   [
+    "Источник: FAO FishStat"
+   ]
+  ],
+  "p1-fishing_processed_chart_source": [
+   [
+    "Источник: FAO FishStat"
+   ]
+  ],
+  "p2-ind_internet": [
+   [
+    "17%"
+   ]
+  ],
+  "p2-ind_internet_year": [
+   [
+    "2024 г."
+   ]
+  ],
+  "p2-ind_internet_rank": [
+   [
+    ""
+   ]
+  ],
+  "p2-ind_internet_caption": [
+   [
+    "Интернет, 2024 г."
+   ]
+  ],
+  "p2-ind_internet_source": [
+   [
+    "Источник: ",
+    {
+     "t": null,
+     "href": "https://data.worldbank.org/indicator/IT.NET.USER.ZS"
+    }
+   ]
+  ],
+  "p2-datacenters": [
+   [
+    "5"
+   ]
+  ],
+  "p2-datacenters_caption": [
+   [
+    "ЦОДы в каталоге"
+   ]
+  ],
+  "p2-datacenters_rank": [
+   [
+    "111-е"
+   ]
+  ],
+  "p2-median_speed_fixed_internet_ookla": [
+   [
+    "35"
+   ]
+  ],
+  "p2-median_speed_fixed_internet_ookla_caption": [
+   [
+    "Медианная скорость загрузки по ШПД, Мбит/с"
+   ]
+  ],
+  "p2-median_speed_fixed_internet_ookla_source": [
+   [
+    "Источник: Ookla"
+   ]
+  ],
+  "p2-made_rec_paym": [
+   [
+    "52%"
+   ]
+  ],
+  "p2-made_rec_paym_year": [
+   [
+    "2024 г."
+   ]
+  ],
+  "p2-made_rec_paym_caption": [
+   [
+    "Доля населения 15+, получавшего цифровые платежи, 2024 г."
+   ]
+  ],
+  "p2-made_rec_paym_source": [
+   [
+    "Источник: Global Findex"
+   ]
+  ],
+  "p2-benchmark_made_rec_paym_value": [
+   [
+    "47%"
+   ]
+  ],
+  "p2-benchmark_made_rec_paym_name": [
+   [
+    "Страны с доходом"
+   ],
+   [
+    "выше среднего"
+   ]
+  ],
+  "p2-benchmark_made_rec_paym_year": [
+   [
+    "2021 г."
+   ]
+  ],
+  "p2-benchmark_made_rec_paym_caption": [
+   [
+    "Страны с доходом выше среднего, 2021 г."
+   ]
+  ],
+  "p2-digit_source": [
+   [
+    "Источник: пользователи Интернета – ",
+    {
+     "t": "World Bank",
+     "href": "https://data.worldbank.org/indicator/IT.NET.USER.ZS"
+    },
+    ", цифровые платежи – Global Findex, ЦОДы – Data Center Map,"
+   ],
+   [
+    "Цены – Bestbroadbanddeals, медианная скорость – Ookla"
+   ]
+  ],
+  "p2-price_mob_internet": [
+   [
+    "8"
+   ]
+  ],
+  "p2-price_mob_internet_caption": [
+   [
+    "мобильные данные, 1 ГБ"
+   ]
+  ],
+  "p2-price_mob_internet_year": [
+   [
+    "2023 г."
+   ]
+  ],
+  "p2-price_mob_internet_rank": [
+   [
+    ""
+   ]
+  ],
+  "p2-price_mob_internet_source": [
+   [
+    "Источник: Bestbroadbanddeals"
+   ]
+  ],
+  "p2-food_title": [
+   [
+    "Основа потребления – кукуруза"
+   ]
+  ],
+  "p2-food_info": [
+   [
+    "Калорийность рациона, ккал на человека в сутки, 2023 г."
+   ]
+  ],
+  "p2-food_world_total": [
+   [
+    "3 016"
+   ]
+  ],
+  "p2-food_africa_total": [
+   [
+    "3 016"
+   ]
+  ],
+  "p2-food_country_total": [
+   [
+    "2 170"
+   ]
+  ],
+  "p2-food_source": [
+   [
+    "Источник: ФАО, FAOSTAT."
+   ]
+  ],
+  "p2-food_comment": [
+   [
+    ""
+   ]
+  ],
+  "p2-food_comment_brief": [
+   [
+    ""
+   ]
+  ],
+  "p2-food_comment_full": [
+   [
+    ""
+   ]
+  ],
+  "p2-food_comment_source": [
+   [
+    ""
    ]
   ]
  },
  "charts": {
-  "p1-agro_chart": {
-   "categories": [
-    "Ресурсы",
-    "Использование",
-    "Ресурсы",
-    "Использование",
-    "Ресурсы",
-    "Использование",
-    "Ресурсы",
-    "Использование",
-    "Ресурсы",
-    "Использование"
-   ],
-   "labelNumFmt": "0.0",
-   "series": [
-    {
-     "values": [
-      null,
-      1.2,
-      null,
-      0.39,
-      null,
-      1.18,
-      null,
-      0.22,
-      null,
-      0.33
-     ],
-     "labels": {
-      "points": {
-       "7": {
-        "delete": true
-       },
-       "9": {
-        "delete": true
-       }
-      }
-     },
-     "name": "Потребление и др.",
-     "color": "#112C3F"
-    },
-    {
-     "values": [
-      null,
-      0.81,
-      null,
-      0.36,
-      null,
-      2.27,
-      null,
-      4.23,
-      null,
-      4.42
-     ],
-     "name": "Переработка ",
-     "color": "#4190CB"
-    },
-    {
-     "values": [
-      null,
-      0.05,
-      null,
-      0.09,
-      null,
-      0.06,
-      null,
-      null,
-      null,
-      null
-     ],
-     "labels": {
-      "points": {
-       "1": {
-        "delete": true
-       },
-       "3": {
-        "delete": true
-       },
-       "5": {
-        "delete": true
-       }
-      }
-     },
-     "name": "Экспорт",
-     "color": "#C0DAEE"
-    },
-    {
-     "values": [
-      1.73,
-      null,
-      0.76,
-      null,
-      3.26,
-      null,
-      4.45,
-      null,
-      4.75,
-      null
-     ],
-     "name": "Производство",
-     "color": "#808080"
-    },
-    {
-     "values": [
-      0.2,
-      null,
-      0.09,
-      null,
-      0.25,
-      null,
-      null,
-      null,
-      null,
-      null
-     ],
-     "labels": {
-      "points": {
-       "0": {
-        "delete": true
-       },
-       "2": {
-        "delete": true
-       },
-       "4": {
-        "delete": true
-       }
-      }
-     },
-     "name": "Изменение запасов",
-     "color": "#BFBFBF"
-    },
-    {
-     "values": [
-      0.12,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null
-     ],
-     "labels": {
-      "points": {
-       "0": {
-        "delete": true
-       }
-      }
-     },
-     "name": "Импорт",
-     "color": "#D9D9D9"
-    }
-   ],
-   "valUnit": 1.0,
-   "valMax": 5.0
-  },
-  "p1-debt_treemap": {
-   "nodes": [
-    {
-     "path": [
-      "Международные организации",
-      "Международные организации"
-     ],
-     "value": 0.1791959029967969,
-     "color": "#80B5DC"
-    },
-    {
-     "path": [
-      "Облигации",
-      "Облигации"
-     ],
-     "value": 0.10822925900270723,
-     "color": "#C0DAEE"
-    },
-    {
-     "path": [
-      "Двусторонние\nорганизации",
-      "Китай"
-     ],
-     "value": 0.21,
-     "color": "#112C3F"
-    },
-    {
-     "path": [
-      "Двусторонние\nорганизации",
-      "Великобритания"
-     ],
-     "value": 0.03932504104684693,
-     "color": "#112C3F"
-    },
-    {
-     "path": [
-      "Двусторонние\nорганизации",
-      "Другие"
-     ],
-     "value": 0.07476390057770349,
-     "color": "#112C3F"
-    }
-   ],
-   "empty": false
-  },
-  "p1-import_chart": {
-   "categories": [
-    "Прочее",
-    "Древесина",
-    "Минпродукты*",
-    "Машины и оборуд.",
-    "Металлы",
-    "Растит. продукты",
-    "Транспортные средства",
-    "Мех.оборудование",
-    "Химпром",
-    "Нефтепродукты, газ"
-   ],
-   "series": [
-    {
-     "name": "Швейцария",
-     "values": [
-      0.0123,
-      0.0058,
-      0.0011,
-      0.0019,
-      0.0003,
-      0.0001,
-      0.0002,
-      0.0033,
-      0.0059,
-      0.0095
-     ],
-     "color": "#173A54"
-    },
-    {
-     "name": "Китай",
-     "values": [
-      0.3295,
-      0.1063,
-      0.0158,
-      0.3073,
-      0.3658,
-      0.0096,
-      0.2269,
-      0.3498,
-      0.1665,
-      0.0021
-     ],
-     "color": "#4190CB"
-    },
-    {
-     "name": "ЮАР",
-     "values": [
-      0.3091,
-      0.5042,
-      0.1375,
-      0.2634,
-      0.4435,
-      0.4276,
-      0.2797,
-      0.1966,
-      0.3214,
-      0.11
-     ],
-     "color": "#80B5DC"
-    },
-    {
-     "name": "ДР Конго",
-     "values": [
-      0.0001,
-      0.0,
-      0.5941,
-      0.0,
-      0.005,
-      0.0,
-      0.0002,
-      0.0004,
-      0.0275,
-      0.0
-     ],
-     "color": "#C0DAEE"
-    },
-    {
-     "name": "ОАЭ",
-     "values": [
-      0.0328,
-      0.0047,
-      0.0505,
-      0.0236,
-      0.0077,
-      0.0057,
-      0.0086,
-      0.0402,
-      0.0432,
-      0.14
-     ],
-     "color": "#C0DAEECC"
-    },
-    {
-     "name": "Прочие",
-     "values": [
-      0.3162,
-      0.379,
-      0.201,
-      0.4038,
-      0.1777,
-      0.557,
-      0.4844,
-      0.4097,
-      0.4355,
-      0.7384
-     ],
-     "color": "#D9D9D9B8"
-    }
-   ]
-  },
-  "p1-export_chart": {
-   "categories": [
-    "Прочее",
-    "Древесина",
-    "Стройматериалы",
-    "Машины и оборуд.",
-    "Топливо и энергия",
-    "Химпром",
-    "Металлы",
-    "Минпродукты*",
-    "Растит. продукты",
-    "Медь"
-   ],
-   "series": [
-    {
-     "name": "Швейцария",
-     "values": [
-      0.0208,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.012501,
-      0.0855,
-      0.0582,
-      0.6143
-     ],
-     "color": "#173A54"
-    },
-    {
-     "name": "Китай",
-     "values": [
-      0.0038,
-      0.054505,
-      0.0001,
-      0.039896,
-      0.0,
-      0.0024,
-      0.022102,
-      0.0609,
-      0.0,
-      0.2988
-     ],
-     "color": "#4190CB"
-    },
-    {
-     "name": "ЮАР",
-     "values": [
-      0.1314,
-      0.006301,
-      0.1796,
-      0.177182,
-      0.0009,
-      0.1614,
-      0.244924,
-      0.0273,
-      0.1223,
-      0.004
-     ],
-     "color": "#80B5DC"
-    },
-    {
-     "name": "ДР Конго",
-     "values": [
-      0.1738,
-      0.109211,
-      0.0603,
-      0.440756,
-      0.2816,
-      0.5518,
-      0.113511,
-      0.2464,
-      0.431,
-      0.0
-     ],
-     "color": "#C0DAEE"
-    },
-    {
-     "name": "Прочие",
-     "values": [
-      0.6702,
-      0.829983,
-      0.76,
-      0.342166,
-      0.7175,
-      0.2844,
-      0.606961,
-      0.5799,
-      0.3885,
-      0.0829
-     ],
-     "color": "#D9D9D9B8"
-    }
-   ]
-  },
-  "p1-investors_chart": {
-   "categories": [
-    "Канада",
-    "Брит. Виргинские о-ва",
-    "Китай",
-    "ОАЭ",
-    "Ирландия",
-    "Другие страны"
-   ],
-   "series": [
-    {
-     "values": [
-      0.29923,
-      0.13586,
-      0.09417,
-      0.06662,
-      0.06002,
-      0.3441
-     ]
-    }
-   ]
-  },
-  "p2-water_chart": {
-   "categories": [
-    "Африка\nюжнее Сахары",
-    "Замбия",
-    "Мир"
-   ],
-   "series": [
-    {
-     "values": [
-      0.675358,
-      0.73412,
-      0.914529
-     ],
-     "points": {
-      "0": "#4190CB99",
-      "1": "#4190CB",
-      "2": "#4190CB99"
-     }
-    }
-   ]
-  },
-  "p2-pop_chart": {
-   "categories": [
-    "2000",
-    "2025",
-    "2050"
-   ],
-   "labelNumFmt": "#,##0,",
-   "series": [
-    {
-     "name": "Люди до 15 лет",
-     "values": [
-      4810.63,
-      8978.34,
-      12183.81
-     ],
-     "labels": {
-      "points": {
-       "0": {
-        "numFmt": "#,##0,"
-       },
-       "1": {
-        "numFmt": "#,##0,"
-       },
-       "2": {
-        "numFmt": "#,##0,"
-       }
-      }
-     }
-    },
-    {
-     "name": "Люди в возрасте 15-59 лет",
-     "values": [
-      4848.71,
-      12182.62,
-      22987.42
-     ],
-     "labels": {
-      "points": {
-       "0": {
-        "numFmt": "#,##0,"
-       },
-       "1": {
-        "numFmt": "#,##0,"
-       },
-       "2": {
-        "numFmt": "#,##0,"
-       }
-      }
-     }
-    },
-    {
-     "name": "Люди старше 60 лет",
-     "values": [
-      358.29,
-      752.91,
-      2912.15
-     ],
-     "labels": {
-      "points": {
-       "0": {
-        "numFmt": "#,##0.0,"
-       },
-       "1": {
-        "numFmt": "#,##0.0,"
-       },
-       "2": {
-        "numFmt": "#,##0,"
-       }
-      }
-     }
-    },
-    {
-     "name": "Медианный возраст, лет (пр. ось)",
-     "values": [
-      14.8,
-      17.93,
-      23.59
-     ]
-    }
-   ],
-   "valUnit": 10000
-  },
-  "p2-imp_ru_chart": {
-   "categories": [
-    "Древесина и изделия",
-    "Химпром",
-    "Машины и оборуд.",
-    "Злаки",
-    "Удобрения"
-   ],
-   "valNumFmt": "#,##0",
-   "valUnit": 10,
-   "labelNumFmt": "#,##0",
-   "series": [
-    {
-     "values": [
-      0.02,
-      0.07,
-      0.19,
-      5.68,
-      32.71
-     ],
-     "name": "2024",
-     "labels": {
-      "points": {
-       "0": {
-        "numFmt": "#,##0.00"
-       },
-       "1": {
-        "numFmt": "#,##0.0"
-       },
-       "2": {
-        "numFmt": "#,##0.0"
-       },
-       "3": {
-        "numFmt": "#,##0"
-       },
-       "4": {
-        "numFmt": "#,##0"
-       }
-      }
-     }
-    }
-   ]
-  },
-  "p1-generation_chart": {
-   "categories": [
-    "Замбия"
-   ],
-   "series": [
-    {
-     "name": "Уголь",
-     "values": [
-      0.10801
-     ],
-     "color": "#0C1D2A"
-    },
-    {
-     "name": "Нефтепродукты и прочее ископаемое топливо",
-     "values": [
-      0.01724
-     ],
-     "color": "#112C3F",
-     "labels": {
-      "points": {
-       "0": {
-        "delete": true
-       }
-      }
-     }
-    },
-    {
-     "name": "Биоэнергетика",
-     "values": [
-      0.00406
-     ],
-     "color": "#4190CB",
-     "labels": {
-      "points": {
-       "0": {
-        "delete": true
-       }
-      }
-     }
-    },
-    {
-     "name": "Солнечная энергетика",
-     "values": [
-      0.00862
-     ],
-     "color": "#80B5DC",
-     "labels": {
-      "points": {
-       "0": {
-        "delete": true
-       }
-      }
-     }
-    },
-    {
-     "name": "Гидроэнергетика",
-     "values": [
-      0.86207
-     ],
-     "color": "#C0DAEE"
-    }
-   ]
-  },
-  "p2-roads_chart": {
-   "categories": [
-    "Прочие дороги",
-    "Региональные дороги",
-    "Национальные дороги",
-    "Магистрали"
-   ],
-   "series": [
-    {
-     "values": [
-      0.009740442542649627,
-      0.39010034572898217,
-      0.892415089273728,
-      0.9752035252819479
-     ],
-     "labels": {
-      "points": {
-       "0": {
-        "delete": true
-       }
-      }
-     }
-    },
-    {
-     "values": [
-      0.9902595574573504,
-      0.6098996542710178,
-      0.10758491072627197,
-      0.02479647471805213
-     ]
-    }
-   ]
-  },
   "p1-gdp_chart": {
    "categories": [
     "2021",
@@ -2049,23 +1217,7 @@
    ],
    "series": [
     {
-     "name": "Замбия,\nАБР, май 2026 г.",
-     "values": [
-      null,
-      null,
-      null,
-      null,
-      3.8,
-      5.0278,
-      6.2537,
-      null,
-      null,
-      null,
-      null
-     ]
-    },
-    {
-     "name": "Замбия,\nМВФ, окт. 2026 г.",
+     "name": "Замбия, МВФ",
      "values": [
       6.2,
       5.2,
@@ -2078,251 +1230,90 @@
       5.3,
       5.3,
       5.3
-     ]
+     ],
+     "kind": "line",
+     "color": "#4190CB"
     },
     {
-     "name": "Африка,\nМВФ, окт. 2026 г.",
+     "name": "Мир, МВФ",
      "values": [
-      4.1,
-      4.5,
-      3.4,
+      6.7,
+      3.8,
+      3.3,
       3.5,
-      4.5,
-      4.6,
-      4.5,
-      4.5,
-      4.7,
-      4.6,
-      4.6
-     ]
-    }
-   ],
-   "valUnit": 1
-  },
-  "p1-gdp_structure_treemap": {
-   "nodes": [
-    {
-     "path": [
-      "Сельское хозяйство"
+      3.5,
+      3.1,
+      3.4,
+      3.3,
+      3.2,
+      3.1,
+      3.1
      ],
-     "value": 0.035591,
-     "color": "#173A54"
-    },
-    {
-     "path": [
-      "Добыча"
-     ],
-     "value": 0.135432,
+     "kind": "line",
      "color": "#112C3F"
-    },
-    {
-     "path": [
-      "Промышленность"
-     ],
-     "value": 0.084859,
-     "color": "#4190CB"
-    },
-    {
-     "path": [
-      "ЖКХ"
-     ],
-     "value": 0.02083,
-     "color": "#26587E"
-    },
-    {
-     "path": [
-      "Строительство"
-     ],
-     "value": 0.114233,
-     "color": "#326F9F"
-    },
-    {
-     "path": [
-      "Услуги",
-      "Торговля, гостиницы и рестораны"
-     ],
-     "value": 0.195136,
-     "color": "#80B5DC"
-    },
-    {
-     "path": [
-      "Услуги",
-      "Транспорт, склады и коммуникации"
-     ],
-     "value": 0.188774,
-     "color": "#80B5DC"
-    },
-    {
-     "path": [
-      "Услуги",
-      "Финансы, страхование, бизнес и недвижимость"
-     ],
-     "value": 0.117287,
-     "color": "#80B5DC"
-    },
-    {
-     "path": [
-      "Услуги",
-      "Гос. услуги и безопасность"
-     ],
-     "value": 0.045114,
-     "color": "#80B5DC"
-    },
-    {
-     "path": [
-      "Услуги",
-      "Образование"
-     ],
-     "value": 0.034731,
-     "color": "#80B5DC"
-    },
-    {
-     "path": [
-      "Услуги",
-      "Здравоохранение"
-     ],
-     "value": 0.020643,
-     "color": "#80B5DC"
-    },
-    {
-     "path": [
-      "Услуги",
-      "Искусство, развлечения и отдых"
-     ],
-     "value": 0.00737,
-     "color": "#80B5DC"
-    },
-    {
-     "path": [
-      "Услуги",
-      "Фин. посредничество"
-     ],
-     "value": 0,
-     "color": "#80B5DC"
     }
    ],
-   "empty": false
+   "valAuto": false
   },
-  "p2-food_chart": {
+  "p2-pop_chart": {
    "categories": [
-    "Африка",
-    "Замбия"
+    "2000",
+    "2025",
+    "2050"
    ],
    "series": [
     {
-     "name": "Прочее",
+     "name": "Люди до 15 лет",
      "values": [
-      null,
-      534.38
+      4810.6305,
+      8978.339,
+      12183.814999999999
      ],
-     "color": "#D9D9D980"
+     "color": "#4190CB",
+     "kind": "bar"
     },
     {
-     "name": "Арахис",
+     "name": "Люди в возрасте 15–59 лет",
      "values": [
-      null,
-      76.08
+      4848.714,
+      12182.623,
+      22987.423000000003
      ],
-     "color": "#B3C5CE"
+     "color": "#80B5DC",
+     "kind": "bar"
     },
     {
-     "name": "Соевое масло",
+     "name": "Люди старше 60 лет",
      "values": [
-      null,
-      93.38
+      358.28700000000003,
+      752.914,
+      2912.147000000001
      ],
-     "color": "#C0DAEE"
+     "color": "#C0DAEE",
+     "kind": "bar"
     },
     {
-     "name": "Сахар",
+     "name": "Медианный возраст, лет (пр. ось)",
      "values": [
-      null,
-      101.21
+      14.798,
+      17.935,
+      23.587
      ],
-     "color": "#80B5DC"
-    },
-    {
-     "name": "Маниок",
-     "values": [
-      null,
-      507.93
-     ],
-     "color": "#4190CB"
-    },
-    {
-     "name": "Кукуруза",
-     "values": [
-      null,
-      856.78
-     ],
+     "kind": "line",
+     "axis": "secondary",
      "color": "#112C3F"
-    },
-    {
-     "name": "",
-     "values": [
-      2556.0
-     ],
-     "color": "#C0DAEE"
     }
-   ]
-  },
-  "p2-inbound_arrivals_chart": {
-   "categories": [
-    "Зимбабве",
-    "Танзания",
-    "ДР Конго",
-    "ЮАР",
-    "США",
-    "Прочие"
    ],
-   "series": [
-    {
-     "values": [
-      0.30303,
-      0.191919,
-      0.090909,
-      0.060606,
-      0.040404,
-      0.313131
-     ]
-    }
-   ]
-  },
-  "p2-exp_ru_chart": {
-   "categories": [
-    "Прочее",
-    "Табак"
-   ],
-   "valNumFmt": "#,##0",
-   "valUnit": 100,
-   "labelNumFmt": "#,##0",
-   "series": [
-    {
-     "values": [
-      26.85,
-      456.63
-     ],
-     "name": "2024",
-     "labels": {
-      "points": {
-       "0": {
-        "numFmt": "#,##0"
-       },
-       "1": {
-        "numFmt": "#,##0"
-       }
-      }
-     }
-    }
-   ]
+   "valAuto": true,
+   "valNumFmt": "#,##0.0",
+   "labelNumFmt": "#,##0.0,",
+   "valUnit": 10000
   },
   "p1-top_com_chart": {
    "categories": [
-    "Уголь (энерг.)",
     "Бериллий (конц.)",
     "Золото",
     "Марганец",
-    "Кобальт",
     "Никель",
     "Сера",
     "Медь"
@@ -2331,39 +1322,163 @@
     {
      "name": "Share in %",
      "values": [
-      0.000107,
-      0.000827,
-      0.000981,
-      0.003083,
-      0.005246,
-      0.005687,
-      0.007615,
-      0.035914
-     ],
-     "labels": {
-      "points": {
-       "0": {
-        "delete": true
-       }
-      }
-     }
+      0.0008265316664944726,
+      0.0009813454308898962,
+      0.003083060093899957,
+      0.005686884568406275,
+      0.007614866426333394,
+      0.03591370051562242
+     ]
     }
    ],
    "valCeiling": 1,
    "valHeadroom": 0.5,
    "rankChars": 4,
    "valNumFmt": "0%",
-   "valUnit": 0.01
+   "valUnit": 0.01,
+   "labelNumFmt": "0.0%",
+   "sourceIndices": [
+    7,
+    6,
+    5,
+    3,
+    2,
+    1
+   ],
+   "valAuto": true,
+   "rankScope": "world",
+   "nativeTitle": "Доля мировой добычи, %"
   },
-  "p2-rail_usage_chart": {
+  "p1-gdp_structure_treemap": {
+   "nodes": [
+    {
+     "path": [
+      "Сельское, лесное и рыбное хозяйство"
+     ],
+     "value": 0.02,
+     "color": "#173A54"
+    },
+    {
+     "path": [
+      "Промышленность"
+     ],
+     "value": 0.24,
+     "color": "#4190CB"
+    },
+    {
+     "path": [
+      "Добыча"
+     ],
+     "value": 0.14,
+     "color": "#112C3F"
+    },
+    {
+     "path": [
+      "Обрабатывающая промышленность"
+     ],
+     "value": 0.08,
+     "color": "#4190CB"
+    },
+    {
+     "path": [
+      "Электроэнергетика, газо- и водоснабжение"
+     ],
+     "value": 0.02,
+     "color": "#26587E"
+    },
+    {
+     "path": [
+      "Строительство"
+     ],
+     "value": 0.11,
+     "color": "#326F9F"
+    },
+    {
+     "path": [
+      "Налоги на продукты за вычетом субсидий"
+     ],
+     "value": 0.06,
+     "color": "#A6B9C6"
+    },
+    {
+     "path": [
+      "Сфера услуг",
+      "Торговля и ремонт автотранспорта"
+     ],
+     "value": 0.19,
+     "color": "#80B5DC"
+    },
+    {
+     "path": [
+      "Сфера услуг",
+      "Транспорт и хранение"
+     ],
+     "value": 0.12,
+     "color": "#80B5DC"
+    },
+    {
+     "path": [
+      "Сфера услуг",
+      "Финансы и страхование"
+     ],
+     "value": 0.07,
+     "color": "#80B5DC"
+    },
+    {
+     "path": [
+      "Сфера услуг",
+      "Госуправление, оборона и обязательное соцобеспечение"
+     ],
+     "value": 0.04,
+     "color": "#80B5DC"
+    },
+    {
+     "path": [
+      "Сфера услуг",
+      "Образование"
+     ],
+     "value": 0.04,
+     "color": "#80B5DC"
+    },
+    {
+     "path": [
+      "Сфера услуг",
+      "Информация и связь"
+     ],
+     "value": 0.03,
+     "color": "#80B5DC"
+    },
+    {
+     "path": [
+      "Сфера услуг",
+      "Прочие услуги"
+     ],
+     "value": 0.08,
+     "color": "#80B5DC"
+    }
+   ],
+   "empty": false,
+   "econSharePrecision": 1,
+   "totalShare": 124.0,
+   "partial": true,
+   "coveragePrecision": 1
+  },
+  "p1-generation_chart": {
    "categories": [
     "Замбия"
    ],
    "series": [
     {
-     "name": "грузовые",
+     "name": "Уголь",
      "values": [
-      0.009444
+      0.107343
+     ],
+     "color": "#0C1D2A"
+    },
+    {
+     "name": "Нефтепродукты и прочее ископаемое топливо",
+     "values": [
+      0.017135
      ],
      "color": "#112C3F",
      "labels": {
@@ -2375,30 +1490,23 @@
      }
     },
     {
-     "name": "смешанные",
+     "name": "Биоэнергетика",
      "values": [
-      0.990556
+      0.004032
      ],
-     "color": "#C0DAEE"
-    }
-   ]
-  },
-  "p2-rail_status_chart": {
-   "categories": [
-    "Замбия"
-   ],
-   "series": [
-    {
-     "name": "активно",
-     "values": [
-      0.812705
-     ],
-     "color": "#C0DAEE"
+     "color": "#4190CB",
+     "labels": {
+      "points": {
+       "0": {
+        "delete": true
+       }
+      }
+     }
     },
     {
-     "name": "заброшено",
+     "name": "Солнечная энергетика",
      "values": [
-      0.059354
+      0.014766
      ],
      "color": "#80B5DC",
      "labels": {
@@ -2410,533 +1518,606 @@
      }
     },
     {
-     "name": "предложено",
+     "name": "Гидроэнергетика",
      "values": [
-      0.127941
+      0.856725
      ],
-     "color": "#089FDC"
+     "color": "#C0DAEE"
     }
    ]
+  },
+  "p1-agro_chart": {
+   "categories": [
+    "Ресурсы",
+    "Использование",
+    "Ресурсы",
+    "Использование",
+    "Ресурсы",
+    "Использование",
+    "Ресурсы",
+    "Использование",
+    "Ресурсы",
+    "Использование"
+   ],
+   "series": [
+    {
+     "name": "Потребление и др.",
+     "color": "#112C3F",
+     "values": [
+      null,
+      1.1993799399999998,
+      null,
+      0.3943913099999999,
+      null,
+      1.1835338600000003,
+      null,
+      0.222509360000001,
+      null,
+      0.3313705600000004
+     ],
+     "labels": {
+      "points": {
+       "7": {
+        "delete": true
+       },
+       "9": {
+        "delete": true
+       }
+      }
+     }
+    },
+    {
+     "name": "Переработка ",
+     "color": "#4190CB",
+     "values": [
+      null,
+      0.80710141,
+      null,
+      0.36333333,
+      null,
+      2.2671962999999997,
+      null,
+      4.22751,
+      null,
+      4.41862949
+     ],
+     "labels": {
+      "points": {}
+     }
+    },
+    {
+     "name": "Экспорт",
+     "color": "#C0DAEE",
+     "values": [
+      null,
+      0.04596968,
+      null,
+      0.09190208999999999,
+      null,
+      0.059405730000000004,
+      null,
+      null,
+      null,
+      2.0000000000000002e-07
+     ],
+     "labels": {
+      "points": {
+       "1": {
+        "delete": true
+       },
+       "3": {
+        "delete": true
+       },
+       "5": {
+        "delete": true
+       },
+       "9": {
+        "delete": true
+       }
+      }
+     }
+    },
+    {
+     "name": "Производство",
+     "color": "#808080",
+     "values": [
+      1.73303885,
+      null,
+      0.76006709,
+      null,
+      3.2616856800000003,
+      null,
+      4.450019360000001,
+      null,
+      4.75,
+      null
+     ],
+     "labels": {
+      "points": {}
+     }
+    },
+    {
+     "name": "Изменение запасов",
+     "color": "#BFBFBF",
+     "values": [
+      0.20338617,
+      null,
+      0.08924797,
+      null,
+      0.24637635,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "labels": {
+      "points": {
+       "0": {
+        "delete": true
+       },
+       "2": {
+        "delete": true
+       },
+       "4": {
+        "delete": true
+       }
+      }
+     }
+    },
+    {
+     "name": "Импорт",
+     "color": "#D9D9D9",
+     "values": [
+      0.11602601,
+      null,
+      0.00031167,
+      null,
+      0.0020738600000000003,
+      null,
+      null,
+      null,
+      2.5e-07,
+      null
+     ],
+     "labels": {
+      "points": {
+       "0": {
+        "delete": true
+       },
+       "2": {
+        "delete": true
+       },
+       "4": {
+        "delete": true
+       },
+       "8": {
+        "delete": true
+       }
+      }
+     }
+    }
+   ],
+   "valAuto": true,
+   "labelNumFmt": "0.0",
+   "sourceUnit": "million-tonnes",
+   "valueScale": 1.0,
+   "valUnit": 1.0,
+   "valMin": 0.0,
+   "valMax": 5.0,
+   "stockLayout": "signed-resource-adjustment",
+   "valueUnit": "млн тонн",
+   "sourceYear": 2023,
+   "cropGroups": [
+    "Сахарный тростник",
+    "Маниок",
+    "Кукуруза",
+    "Соя",
+    "Остальные"
+   ],
+   "sourceGroups": [
+    {
+     "prefix": "top_1",
+     "sourceName": "Sugar cane",
+     "name": "Сахарный тростник",
+     "prod": 4.75,
+     "imp": 2.5e-07,
+     "proc": 4.41862949,
+     "exp": 2.0000000000000002e-07,
+     "stockSupply": 0.0,
+     "stockUse": 0,
+     "rest": 0.3313705600000004,
+     "rawStock": 0.0,
+     "residual": 0.3313705600000004,
+     "supply": 4.75000025,
+     "positiveSupply": 4.75000025,
+     "use": 4.75000025
+    },
+    {
+     "prefix": "top_2",
+     "sourceName": "Cassava, fresh",
+     "name": "Маниок",
+     "prod": 4.450019360000001,
+     "imp": 0.0,
+     "proc": 4.22751,
+     "exp": 0.0,
+     "stockSupply": 0.0,
+     "stockUse": 0,
+     "rest": 0.222509360000001,
+     "rawStock": 0.0,
+     "residual": 0.222509360000001,
+     "supply": 4.450019360000001,
+     "positiveSupply": 4.450019360000001,
+     "use": 4.450019360000001
+    },
+    {
+     "prefix": "top_3",
+     "sourceName": "Maize (corn)",
+     "name": "Кукуруза",
+     "prod": 3.2616856800000003,
+     "imp": 0.0020738600000000003,
+     "proc": 2.2671962999999997,
+     "exp": 0.059405730000000004,
+     "stockSupply": 0.24637635,
+     "stockUse": 0,
+     "rest": 1.1835338600000003,
+     "rawStock": 0.24637635,
+     "residual": 1.1835338600000003,
+     "supply": 3.51013589,
+     "positiveSupply": 3.51013589,
+     "use": 3.51013589
+    },
+    {
+     "prefix": "top_4",
+     "sourceName": "Soya beans",
+     "name": "Соя",
+     "prod": 0.76006709,
+     "imp": 0.00031167,
+     "proc": 0.36333333,
+     "exp": 0.09190208999999999,
+     "stockSupply": 0.08924797,
+     "stockUse": 0,
+     "rest": 0.3943913099999999,
+     "rawStock": 0.08924797,
+     "residual": 0.3943913099999999,
+     "supply": 0.8496267299999999,
+     "positiveSupply": 0.8496267299999999,
+     "use": 0.8496267299999999
+    },
+    {
+     "prefix": "others",
+     "sourceName": "Остальные",
+     "name": "Остальные",
+     "prod": 1.73303885,
+     "imp": 0.11602601,
+     "proc": 0.80710141,
+     "exp": 0.04596968,
+     "stockSupply": 0.20338617,
+     "stockUse": 0,
+     "rest": 1.1993799399999998,
+     "rawStock": 0.20338617,
+     "residual": 1.1993799399999998,
+     "supply": 2.05245103,
+     "positiveSupply": 2.05245103,
+     "use": 2.05245103
+    }
+   ],
+   "nativeTitle": "Сельское хозяйство, млн тонн, 2023 г."
+  },
+  "p1-fishing_catch_chart": {
+   "kind": "bar",
+   "barDir": "bar",
+   "grouping": "clustered",
+   "categories": [
+    "Сельди, сардины и анчоусы",
+    "Рыбы без уточнения вида"
+   ],
+   "series": [
+    {
+     "name": "Вылов",
+     "values": [
+      10.45,
+      97.55
+     ],
+     "format": "0",
+     "labels": {
+      "points": {
+       "0": {
+        "numFmt": "0"
+       },
+       "1": {
+        "numFmt": "0"
+       }
+      }
+     }
+    }
+   ],
+   "valMin": 0,
+   "valMax": 150,
+   "valUnit": 50,
+   "valAuto": true,
+   "labelNumFmt": "0",
+   "valNumFmt": "0",
+   "sourceUnit": "tonnes",
+   "valueScale": 0.001,
+   "valueUnit": "тыс. тонн",
+   "sourceYear": null,
+   "sourceIndices": [
+    2,
+    1
+   ],
+   "nativeTitle": "Вылов, тыс. тонн"
+  },
+  "p1-fishing_processed_chart": {
+   "kind": "bar",
+   "barDir": "bar",
+   "grouping": "clustered",
+   "categories": [
+    "Пресноводная рыба сушеная"
+   ],
+   "series": [
+    {
+     "name": "Переработанная продукция",
+     "values": [
+      39.39
+     ],
+     "format": "0",
+     "labels": {
+      "points": {
+       "0": {
+        "numFmt": "0"
+       }
+      }
+     }
+    }
+   ],
+   "valMin": 0,
+   "valMax": 60,
+   "valUnit": 20,
+   "valAuto": true,
+   "labelNumFmt": "0",
+   "valNumFmt": "0",
+   "sourceUnit": "tonnes",
+   "valueScale": 0.001,
+   "valueUnit": "тыс. тонн",
+   "sourceYear": null,
+   "sourceIndices": [
+    1
+   ],
+   "nativeTitle": "Переработанная продукция, тыс. тонн"
+  },
+  "p2-food_chart": {
+   "categories": [
+    "Мир",
+    "Замбия"
+   ],
+   "series": [
+    {
+     "name": "Прочее",
+     "color": "#D9D9D980",
+     "values": [
+      null,
+      534.39
+     ]
+    },
+    {
+     "name": "Арахис",
+     "color": "#B3C5CE",
+     "values": [
+      null,
+      76.08
+     ]
+    },
+    {
+     "name": "Соевое масло",
+     "color": "#C0DAEE",
+     "values": [
+      null,
+      93.38
+     ]
+    },
+    {
+     "name": "Сахар",
+     "color": "#80B5DC",
+     "values": [
+      null,
+      101.21
+     ]
+    },
+    {
+     "name": "Маниок",
+     "color": "#4190CB",
+     "values": [
+      null,
+      507.93
+     ]
+    },
+    {
+     "name": "Кукуруза",
+     "color": "#112C3F",
+     "values": [
+      null,
+      856.78
+     ]
+    },
+    {
+     "name": "",
+     "color": "#C0DAEE",
+     "values": [
+      3016,
+      null
+     ]
+    }
+   ],
+   "benchmarkScope": "world",
+   "benchmarkCategoryIndex": 0,
+   "countryCategoryIndex": 1,
+   "totals": [
+    3016,
+    2169.77
+   ],
+   "sourceUnit": "kcal/capita/day",
+   "sourceYear": 2023,
+   "valAuto": true,
+   "nativeTitle": "Калорийность рациона, ккал на человека в сутки, 2023 г."
   }
  },
- "boxes": {
-  "p2-pr_ru_list": [
-   712.0,
-   1299.31,
-   355.83,
-   220.23
-  ],
-  "p2-mode_IPS_ru": [
-   863.8,
-   784.03,
-   95.5,
-   22.62
-  ],
-  "p2-status_dpi": [
-   995.49,
-   663.47,
-   80.2,
-   22.62
-  ],
-  "p2-TextBox 49": [
-   471.9200000000001,
-   314.31,
-   146.88,
-   24.23
-  ],
-  "p2-ports_alt_title": [
-   471.9200000000001,
-   331.32,
-   205.1,
-   21.0
-  ],
-  "p2-ports_alt_caption": [
-   471.9200000000001,
-   349.03000000000003,
-   227.96,
-   21.0
-  ],
-  "p2-ports_alt_caption#2": [
-   471.9200000000001,
-   387.34,
-   258.74,
-   21.0
-  ],
-  "p2-landlocked_ports_general": [
-   502.5999999999999,
-   366.87,
-   193.96,
-   21.0
-  ],
-  "p2-Рисунок 92": [
-   485.1299999999999,
-   370.01,
-   17.18,
-   15.12
-  ],
-  "p2-landlocked_ports_alternative_1": [
-   502.5999999999999,
-   408.34,
-   264.12,
-   21.0
-  ],
-  "p2-Рисунок 134": [
-   485.1299999999999,
-   411.48,
-   17.18,
-   15.12
-  ],
-  "p2-landlocked_ports_alternative_2": [
-   502.5999999999999,
-   434.97,
-   264.12,
-   21.0
-  ],
-  "p2-Рисунок 140": [
-   485.1299999999999,
-   438.11,
-   17.18,
-   15.12
-  ],
-  "p2-landlocked_ports_comments_ru": [
-   471.9200000000001,
-   466.47,
-   248.85,
-   54.93
-  ],
-  "p2-infra_legend_capital_icon": [
-   53.5,
-   546.87,
-   7.56,
-   7.56
-  ],
-  "p2-infra_legend_capital_text": [
-   59.65,
-   539.84,
-   108.4,
-   21.0
-  ],
-  "p2-infra_legend_auto_icon": [
-   194.3,
-   535.21,
-   8.74,
-   0.0
-  ],
-  "p2-infra_legend_auto_text": [
-   200.45,
-   524.84,
-   110.09,
-   21.0
-  ],
-  "p2-infra_legend_avia_text": [
-   201.31,
-   539.84,
-   107.03,
-   21.0
-  ],
-  "p2-infra_legend_avia_rect": [
-   194.3,
-   544.11,
-   11.17,
-   11.17
-  ],
-  "p2-Graphic 3802": [
-   196.11,
-   545.91,
-   7.56,
-   7.56
-  ],
-  "p2-gov_exp_on_edu_%_gdp": [
-   424.37,
-   919.6,
-   83.6,
-   29.08
-  ],
-  "p1-el_rank": [
-   495.00600000000003,
-   1312.09,
-   61.232000000000006,
-   29.08
-  ],
-  "p1-el_firms_rank": [
-   604.836,
-   1312.09,
-   61.232000000000006,
-   29.08
-  ],
-  "p1-el_losses_africa": [
-   702.39,
-   1312.09,
-   72.63,
-   29.08
-  ],
-  "p1-el_losses_africa#2": [
-   702.39,
-   1331.48,
-   94.31,
-   29.08
-  ],
-  "p2-ind_internet_rank": [
-   771.9159999999999,
-   608.89,
-   72.18,
-   29.08
-  ],
-  "p2-benchmark_made_rec_paym_value": [
-   771.9159999999999,
-   781.92,
-   55.17,
-   29.08
-  ],
-  "p2-TextBox 4024": [
-   771.9159999999999,
-   800.9,
-   93.65,
-   25.85
-  ],
-  "p2-ind_mob": [
-   863.8,
-   608.89,
-   62.11200000000001,
-   29.08
-  ],
-  "p2-ind_mob_rank": [
-   912.712,
-   608.89,
-   66.87,
-   29.08
-  ],
-  "p2-broad_mob_conn": [
-   731.9,
-   722.75,
-   53.21600000000001,
-   29.08
-  ],
-  "p2-broad_mob_conn_rank": [
-   771.9159999999999,
-   722.75,
-   65.54,
-   29.08
-  ],
-  "p2-h_spend_sh_gdp_rank": [
-   107.8,
-   1160.2,
-   61.232000000000006,
-   29.08
-  ],
-  "p2-fert_rate_rank": [
-   260.7,
-   1160.2,
-   61.232000000000006,
-   29.08
-  ],
-  "p2-basic_sanit_rank": [
-   105.22,
-   1218.59,
-   61.232000000000006,
-   29.08
-  ],
-  "p2-out_pocket_exp_rank": [
-   260.7,
-   1218.59,
-   61.232000000000006,
-   29.08
-  ],
-  "p2-beds_per_10000": [
-   393.46,
-   1218.59,
-   52.336000000000006,
-   29.08
-  ],
-  "p2-tour_dir_empl": [
-   337.96,
-   750.65,
-   57.664,
-   29.08
-  ],
-  "p2-TextBox 3998": [
-   382.424,
-   750.65,
-   58.93,
-   29.08
-  ],
-  "p2-TextBox 3999": [
-   382.424,
-   769.54,
-   67.84,
-   25.85
-  ]
- },
- "hidden": [
-  "p1-Chart 3596",
-  "p1-Oval 15",
-  "p1-Oval 3588",
-  "p1-Oval 3594",
-  "p1-Oval 38",
-  "p1-Oval 43",
-  "p1-TextBox 3598",
-  "p1-TextBox 3599",
-  "p1-TextBox 3600",
-  "p1-agro_alt_equatorial_guinea_graph",
-  "p1-agro_alt_equatorial_guinea_info",
-  "p1-agro_alt_equatorial_guinea_source",
-  "p1-agro_alt_equatorial_guinea_title",
-  "p1-debt_title#3",
-  "p1-fishing_catch_chart",
-  "p1-fishing_catch_chart#2",
-  "p1-fishing_catch_chart_source",
-  "p1-fishing_catch_chart_source#2",
-  "p1-fishing_catch_info",
-  "p1-fishing_catch_info#2",
-  "p1-fishing_processed_alt_comoros",
-  "p1-fishing_processed_alt_guinea_bissau",
-  "p1-fishing_processed_alt_san_tome",
-  "p1-fishing_processed_alt_somalia",
-  "p1-fishing_processed_chart",
-  "p1-fishing_processed_chart#2",
-  "p1-fishing_processed_info",
-  "p1-fishing_processed_info#2",
-  "p1-fishing_title",
-  "p1-fishing_title#2",
-  "p1-header_map#2",
-  "p1-header_map#3",
-  "p1-header_map#4",
-  "p1-header_map#5",
-  "p1-header_map#6",
-  "p1-poll_fuels_hh",
-  "p1-poll_fuels_hh_comment",
-  "p1-poll_fuels_hh_rank",
-  "p1-poll_fuels_hh_year",
-  "p1-poll_fuels_hh_year#2",
-  "p1-res_comment",
-  "p1-res_star",
-  "p1-sources_metrics_alt_south_sudan",
-  "p1-top_com_10_rank#2",
-  "p1-top_com_10_rank#3",
-  "p1-top_com_1_rank#2",
-  "p1-top_com_1_rank#3",
-  "p1-top_com_1_rank#4",
-  "p1-top_com_1_rank#5",
-  "p1-top_com_1_rank#6",
-  "p1-top_com_1_rank#7",
-  "p1-top_com_1_share",
-  "p1-top_com_1_share#2",
-  "p1-top_com_1_share#3",
-  "p1-top_com_1_share#4",
-  "p1-top_com_2_rank#2",
-  "p1-top_com_2_rank#3",
-  "p1-top_com_5_rank#2",
-  "p1-top_com_5_rank#3",
-  "p1-top_com_7_rank#2",
-  "p1-top_com_7_rank#3",
-  "p1-top_com_alt_chad_prod",
-  "p1-top_com_alt_chad_text",
-  "p1-top_com_alt_djibouti",
-  "p1-top_com_alt_djibouti#2",
-  "p1-top_com_alt_eswatini_prod",
-  "p1-top_com_alt_eswatini_text",
-  "p1-top_com_alt_lesotho_prod",
-  "p1-top_com_alt_lesotho_text",
-  "p1-top_com_alt_source",
-  "p1-top_com_alt_source#2",
-  "p1-top_com_alt_source#3",
-  "p1-top_com_alt_source#4",
-  "p1-top_com_alt_source_djibouti",
-  "p1-top_com_alt_source_djibouti#2",
-  "p1-top_com_alt_south_sudan_prod",
-  "p1-top_com_alt_south_sudan_text",
-  "p1-top_com_chart_alt_djibouti",
-  "p1-top_com_chart_alt_djibouti#2",
-  "p1-top_com_info_alt_chad_prod",
-  "p1-top_com_info_alt_djibouti",
-  "p1-top_com_info_alt_djibouti#2",
-  "p1-top_com_info_alt_eswatini_prod",
-  "p1-top_com_info_alt_lesotho_prod",
-  "p1-top_com_info_alt_south_sudan_prod",
-  "p1-top_com_info_com_1",
-  "p1-top_com_info_com_1#2",
-  "p1-top_com_info_com_1#3",
-  "p1-top_com_info_com_1#4",
-  "p1-top_com_source#2",
-  "p1-top_com_source#3",
-  "p1-top_com_source#4",
-  "p1-top_com_source#5",
-  "p1-top_com_subtitle#2",
-  "p1-top_com_subtitle#3",
-  "p1-top_com_subtitle#4",
-  "p1-top_com_subtitle#5",
-  "p1-top_com_subtitle#6",
-  "p1-top_com_subtitle#7",
-  "p1-top_com_text#2",
-  "p1-top_com_text#3",
-  "p1-top_com_text#4",
-  "p1-top_com_text#5",
-  "p2-ExportTitle_liberia",
-  "p2-ExportTitle_senegal",
-  "p2-Graphic 3810",
-  "p2-Rectangle 3809",
-  "p2-TextBox 3484",
-  "p2-TextBox 3485",
-  "p2-TextBox 3604",
-  "p2-TextBox 3738",
-  "p2-TextBox 3742",
-  "p2-TextBox 3744",
-  "p2-TextBox 3746",
-  "p2-TextBox 3754",
-  "p2-TextBox 3756",
-  "p2-TextBox 3758",
-  "p2-TextBox 3760",
-  "p2-TextBox 3761",
-  "p2-TextBox 3782",
-  "p2-TextBox 3784",
-  "p2-TextBox 3786",
-  "p2-TextBox 3788",
-  "p2-TextBox 3793",
-  "p2-TextBox 3795",
-  "p2-TextBox 3797",
-  "p2-TextBox 3799",
-  "p2-average_speed_fixed_internet_ispreview",
-  "p2-average_speed_fixed_internet_ispreview_rankaverage_speed_fixed_internet_ispreview_rank",
-  "p2-average_speed_fixed_internet_ispreview_source",
-  "p2-edu_explanation_south_sudan",
-  "p2-exp_ru_chart_alt",
-  "p2-exp_ru_chart_alt_liberia",
-  "p2-exp_ru_chart_alt_senegal",
-  "p2-exp_ru_title_alt",
-  "p2-exp_ru_title_alt_liberia",
-  "p2-exp_ru_title_alt_senegal",
-  "p2-food_comment_alt_equatorial_guinea",
-  "p2-food_info_alt_equatorial_guinea",
-  "p2-food_info_alt_equatorial_guinea#2",
-  "p2-food_source_alt_equatorial_guinea",
-  "p2-food_title_alt_equatorial_guinea",
-  "p2-gsma_dig_cons_rank",
-  "p2-imp_ru_chart_alt",
-  "p2-imp_ru_title_alt",
-  "p2-inbound_arrivals_chart_alt_djibouti",
-  "p2-inbound_arrivals_title_alt_djibouti",
-  "p2-inbound_arrivals_title_alt_liberia",
-  "p2-inbound_arrivals_title_alt_mauritania",
-  "p2-inbound_arrivals_title_alt_somalia",
-  "p2-inbound_arrivals_title_alt_south_sudan",
-  "p2-infra_legend_ports_text",
-  "p2-infra_legend_rails_exist_text#2",
-  "p2-infra_legend_rails_prop_text",
-  "p2-isExportTitle",
-  "p2-isImportTitle",
-  "p2-isl_text",
-  "p2-islands_text_1",
-  "p2-islands_title",
-  "p2-metrics_18_alt_comment",
-  "p2-metrics_18_alt_name",
-  "p2-metrics_18_alt_year",
-  "p2-port_1_card",
-  "p2-port_1_card#2",
-  "p2-port_2_card",
-  "p2-port_3_card",
-  "p2-port_comment_djibouti",
-  "p2-ports_caption",
-  "p2-ports_title",
-  "p2-ports_title#2",
-  "p2-rails_alt_burundi_text",
-  "p2-rails_alt_burundi_title",
-  "p2-rails_alt_car_text",
-  "p2-rails_alt_car_title",
-  "p2-rails_alt_chad_text",
-  "p2-rails_alt_chad_title",
-  "p2-rails_alt_eq_guinea_text",
-  "p2-rails_alt_eq_guinea_title",
-  "p2-rails_alt_gambia_subtitle",
-  "p2-rails_alt_gambia_subtitle#2",
-  "p2-rails_alt_gambia_text",
-  "p2-rails_alt_gambia_text#2",
-  "p2-rails_alt_guinea_bissau_text",
-  "p2-rails_alt_guinea_bissau_title",
-  "p2-rails_alt_islands_pop_share",
-  "p2-rails_alt_lybia_text",
-  "p2-rails_alt_lybia_title",
-  "p2-rails_alt_mali_text",
-  "p2-rails_alt_mali_title",
-  "p2-rails_alt_mali_title#2",
-  "p2-rails_alt_niger_text",
-  "p2-rails_alt_niger_title",
-  "p2-rails_alt_rwanda_text",
-  "p2-rails_alt_rwanda_title",
-  "p2-rails_alt_somalia_text",
-  "p2-rails_alt_somalia_title",
-  "p2-rails_alt_south_sudan_text",
-  "p2-rails_alt_south_sudan_title",
-  "p2-rem_chart_alt_equatorial_guinea",
-  "p2-rem_chart_alt_equatorial_guinea#2",
-  "p2-toc_back",
-  "p2-total_visitors_mln_alt_djibouti",
-  "p2-total_visitors_mln_alt_somalia",
-  "p2-tour_dir_empl_alt_djibouti",
-  "p2-tour_dir_empl_alt_guinea_bissau",
-  "p2-tour_dir_gdp_alt_djibouti",
-  "p2-tour_dir_gdp_alt_guinea_bissau",
-  "p2-tourism_alt_chart_mauritania",
-  "p2-tourism_alt_chart_south_sudan",
-  "p2-tourism_alt_info_equatorial_guinea",
-  "p2-tourism_alt_info_guinea_bissau",
-  "p2-tourism_alt_info_liberia",
-  "p2-tourism_alt_info_mauritania",
-  "p2-tourism_alt_info_somalia",
-  "p2-tourism_alt_info_south_sudan",
-  "p2-tourism_alt_subtitle_equatorial_guinea",
-  "p2-tourism_alt_title_djibouti",
-  "p2-tourism_alt_title_equatorial_guinea",
-  "p2-tourism_alt_title_guinea_bissau",
-  "p2-tourism_alt_title_liberia",
-  "p2-tourism_alt_title_mauritania",
-  "p2-tourism_alt_title_somalia",
-  "p2-tourism_alt_title_south_sudan",
-  "p2-tourism_chart_somalia",
-  "p2-tourism_info_alt_djibouti",
-  "p2-tourism_info_alt_mauritania",
-  "p2-tourism_info_alt_somalia",
-  "p2-tourism_info_alt_south_sudan",
-  "p2-tourism_note_alt_djibouti",
-  "p2-tourism_note_alt_mauritania",
-  "p2-tourism_note_alt_somalia",
-  "p2-tourism_note_alt_south_sudan",
-  "p2-tourism_note_burundi",
-  "p2-tourism_note_gabon",
-  "p2-tr_ru_source#2",
-  "p2-tr_ru_source#3",
-  "p2-tr_ru_source#4",
-  "p2-tr_ru_source#5",
-  "p2-Прямая соединительная линия 3632#2",
-  "p2-Прямая соединительная линия 3644",
-  "p2-Прямая соединительная линия 3646",
-  "p2-Рисунок 3618",
-  "p2-Рисунок 3621",
-  "p2-Рисунок 55",
-  "p2-Рисунок 55#2"
- ],
  "tables": {
-  "p3-pr_1_table": {
-   "name": "",
-   "values": [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+  "p2-domestic_agenda_table": {
+   "cells": [
+    [
+     "Дата",
+     "Событие и контекст"
+    ],
+    [
+     "",
+     ""
+    ],
+    [
+     "",
+     ""
+    ],
+    [
+     "",
+     ""
+    ],
+    [
+     "",
+     ""
+    ],
+    [
+     "",
+     ""
+    ]
+   ],
+   "cellRuns": [
+    [
+     [
+      "Дата"
+     ],
+     [
+      "Событие и контекст"
+     ]
+    ],
+    [
+     [
+      ""
+     ],
+     [
+      ""
+     ]
+    ],
+    [
+     [
+      ""
+     ],
+     [
+      ""
+     ]
+    ],
+    [
+     [
+      ""
+     ],
+     [
+      ""
+     ]
+    ],
+    [
+     [
+      ""
+     ],
+     [
+      ""
+     ]
+    ],
+    [
+     [
+      ""
+     ],
+     [
+      ""
+     ]
+    ]
    ]
   },
-  "p3-pr_2_table": {
-   "name": "",
-   "values": [
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+  "p3-international_agenda_table": {
+   "cells": [
+    [
+     "Дата",
+     "Событие и контекст"
+    ],
+    [
+     "",
+     ""
+    ],
+    [
+     "",
+     ""
+    ],
+    [
+     "",
+     ""
+    ],
+    [
+     "",
+     ""
+    ],
+    [
+     "",
+     ""
+    ]
+   ],
+   "cellRuns": [
+    [
+     [
+      "Дата"
+     ],
+     [
+      "Событие и контекст"
+     ]
+    ],
+    [
+     [
+      ""
+     ],
+     [
+      ""
+     ]
+    ],
+    [
+     [
+      ""
+     ],
+     [
+      ""
+     ]
+    ],
+    [
+     [
+      ""
+     ],
+     [
+      ""
+     ]
+    ],
+    [
+     [
+      ""
+     ],
+     [
+      ""
+     ]
+    ],
+    [
+     [
+      ""
+     ],
+     [
+      ""
+     ]
+    ]
    ]
   }
- },
- "sheet3": 2
+ }
 }

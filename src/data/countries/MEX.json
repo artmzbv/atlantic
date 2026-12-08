@@ -9,11 +9,11 @@
   "name_ru": "Мексика",
   "gdp_n": 1832.641364775521,
   "gdp_n_year": "2025",
-  "gdp_n_rank": 12,
+  "gdp_n_rank": 14,
   "gdp_ppp": 3413.2655790505733,
-  "gdp_ppp_rank": 12,
+  "gdp_ppp_rank": 13,
   "gdp_pc_ppp": 25868.478752062936,
-  "gdp_pc_ppp_rank": 18,
+  "gdp_pc_ppp_rank": 75,
   "pop": 131.9469,
   "pop_rank": 6,
   "sur": 1957.1939,
@@ -171,7 +171,7 @@
   "sov_r_moodys_source": "Минфин Мексики",
   "sov_r_fitch_source": "Минфин Мексики",
   "sov_r_checked_at": "2026-11-05",
-  "sov_r": "BBB-",
+  "sov_r": "Baa3",
   "sov_sour": "Fitch",
   "sov_r_display_source": "Fitch",
   "sov_r_source_sheet": "sov_r",
@@ -300,17 +300,17 @@
     "name": "Сельди, сардины и анчоусы",
     "tonnes": 984801.9460000001,
     "cells": {
-     "name": "fish!H13",
-     "value": "fish!B13"
+     "name": "fish!H146",
+     "value": "fish!B146"
     }
    },
    {
     "sourceIndex": 2,
     "name": "Тунцы и пеламиды",
-    "tonnes": 189248.34300000005,
+    "tonnes": 189248.3430000001,
     "cells": {
-     "name": "fish!I13",
-     "value": "fish!C13"
+     "name": "fish!I146",
+     "value": "fish!C146"
     }
    },
    {
@@ -318,8 +318,8 @@
     "name": "Скумбрии и макрели",
     "tonnes": 91330.747,
     "cells": {
-     "name": "fish!J13",
-     "value": "fish!D13"
+     "name": "fish!J146",
+     "value": "fish!D146"
     }
    },
    {
@@ -327,8 +327,8 @@
     "name": "Другие водные беспозвоночные",
     "tonnes": 83019.834,
     "cells": {
-     "name": "fish!K13",
-     "value": "fish!E13"
+     "name": "fish!K146",
+     "value": "fish!E146"
     }
    },
    {
@@ -336,17 +336,17 @@
     "name": "Акулы, скаты и химеры",
     "tonnes": 64343.729,
     "cells": {
-     "name": "fish!L13",
-     "value": "fish!F13"
+     "name": "fish!L146",
+     "value": "fish!F146"
     }
    },
    {
     "sourceIndex": 6,
     "name": "Прочие",
-    "tonnes": 508082.5170000002,
+    "tonnes": 508082.51699999993,
     "cells": {
-     "name": "fish!M13",
-     "value": "fish!G13"
+     "name": "fish!M146",
+     "value": "fish!G146"
     }
    }
   ],
@@ -356,8 +356,8 @@
     "name": "Морская рыба замороженная",
     "tonnes": 566120,
     "cells": {
-     "name": "fish!V13",
-     "value": "fish!P13"
+     "name": "fish!V146",
+     "value": "fish!P146"
     }
    },
    {
@@ -365,8 +365,8 @@
     "name": "Креветки замороженные",
     "tonnes": 214187,
     "cells": {
-     "name": "fish!W13",
-     "value": "fish!Q13"
+     "name": "fish!W146",
+     "value": "fish!Q146"
     }
    },
    {
@@ -374,8 +374,8 @@
     "name": "Тунец консерв.",
     "tonnes": 154423,
     "cells": {
-     "name": "fish!X13",
-     "value": "fish!R13"
+     "name": "fish!X146",
+     "value": "fish!R146"
     }
    },
    {
@@ -383,8 +383,8 @@
     "name": "Рыбная мука",
     "tonnes": 149428,
     "cells": {
-     "name": "fish!Y13",
-     "value": "fish!S13"
+     "name": "fish!Y146",
+     "value": "fish!S146"
     }
    },
    {
@@ -392,8 +392,8 @@
     "name": "Сардины готовые/консерв.",
     "tonnes": 69898,
     "cells": {
-     "name": "fish!Z13",
-     "value": "fish!T13"
+     "name": "fish!Z146",
+     "value": "fish!T146"
     }
    },
    {
@@ -401,8 +401,8 @@
     "name": "Прочие",
     "tonnes": 225250,
     "cells": {
-     "name": "fish!AA13",
-     "value": "fish!U13"
+     "name": "fish!AA146",
+     "value": "fish!U146"
     }
    }
   ],
@@ -489,7 +489,7 @@
    "debt_alt_comment": "debt!Q13"
   },
   "ind_internet": 83.12233799,
-  "ind_internet_year": 2024,
+  "ind_internet_year": "2024",
   "ind_internet_unit": "percent-population",
   "ind_internet_source": "Всемирный банк",
   "ind_internet_source_url": "https://data.worldbank.org/indicator/IT.NET.USER.ZS",
@@ -537,7 +537,7 @@
   "made_rec_paym_source": "Global Findex",
   "made_rec_paym_source_url": null,
   "made_rec_paym_unit": "fraction-population-15plus",
-  "made_rec_paym_year": 2024,
+  "made_rec_paym_year": "2024",
   "made_rec_paym_number_format": "0",
   "benchmark_made_rec_paym_value": 0.47,
   "benchmark_made_rec_paym_source_sheet": "Sheet1",
@@ -599,8 +599,8 @@
   "ru_import_share": 0.0014210151301606911,
   "ru_import_share_rank": 37,
   "water_country": 99.5413676283293,
-  "water_sub_africa": 67.53578987119008,
-  "water_world": 91.45292314646265,
+  "water_sub_africa": 67.5357898711901,
+  "water_world": 91.4529231464627,
   "water_name_ru": "Мексика",
   "water_year": 2024,
   "water_world year": 2024,
@@ -634,75 +634,75 @@
   "import_c8": "Приборы и оптика",
   "import_c9": "Чёрные металлы",
   "import_c10": "Прочее",
-  "import_c1_p1": 19.300969260235547,
-  "import_c1_p2": 32.182669786804766,
-  "import_c1_p3": 6.3280005921962035,
-  "import_c1_p4": 7.85285642461232,
-  "import_c1_p5": 0.6389695187561704,
-  "import_c1_other": 33.696534417395,
+  "import_c1_p1": 0.19300969260235548,
+  "import_c1_p2": 0.3218266978680477,
+  "import_c1_p3": 0.06328000592196203,
+  "import_c1_p4": 0.0785285642461232,
+  "import_c1_p5": 0.006389695187561704,
+  "import_c1_other": 0.33696534417395,
   "import_c1_total": 139747.265525,
-  "import_c2_p1": 41.67962588970393,
-  "import_c2_p2": 21.20749966943312,
-  "import_c2_p3": 18.171945767887237,
-  "import_c2_p4": 0.6953230838348378,
-  "import_c2_p5": 2.064184446087708,
-  "import_c2_other": 16.18142114305317,
+  "import_c2_p1": 0.4167962588970393,
+  "import_c2_p2": 0.2120749966943312,
+  "import_c2_p3": 0.18171945767887238,
+  "import_c2_p4": 0.006953230838348378,
+  "import_c2_p5": 0.020641844460877082,
+  "import_c2_other": 0.1618142114305317,
   "import_c2_total": 76435.417629,
-  "import_c3_p1": 38.84026880591362,
-  "import_c3_p2": 24.920683851896637,
-  "import_c3_p3": 10.744657519247982,
-  "import_c3_p4": 0.3527921571415136,
-  "import_c3_p5": 3.2816957453554276,
-  "import_c3_other": 21.859901920444827,
+  "import_c3_p1": 0.3884026880591362,
+  "import_c3_p2": 0.24920683851896638,
+  "import_c3_p3": 0.10744657519247981,
+  "import_c3_p4": 0.0035279215714151355,
+  "import_c3_p5": 0.03281695745355428,
+  "import_c3_other": 0.21859901920444827,
   "import_c3_total": 62732.602616,
-  "import_c4_p1": 93.26880364619116,
-  "import_c4_p2": 1.4811252258232173,
-  "import_c4_p3": 0.3136791048589244,
-  "import_c4_p4": 0.37614610255312403,
-  "import_c4_p5": 0.9340703938303526,
-  "import_c4_other": 3.626175526743225,
+  "import_c4_p1": 0.9326880364619116,
+  "import_c4_p2": 0.014811252258232172,
+  "import_c4_p3": 0.003136791048589244,
+  "import_c4_p4": 0.00376146102553124,
+  "import_c4_p5": 0.009340703938303526,
+  "import_c4_other": 0.03626175526743225,
   "import_c4_total": 36996.200959,
-  "import_c5_p1": 2.7636878211027964,
-  "import_c5_p2": 18.070445524302887,
-  "import_c5_p3": 0.1553615847698511,
-  "import_c5_p4": 46.88827540429209,
-  "import_c5_p5": 0.11173373415684273,
-  "import_c5_other": 32.01049593137553,
+  "import_c5_p1": 0.027636878211027963,
+  "import_c5_p2": 0.18070445524302886,
+  "import_c5_p3": 0.001553615847698511,
+  "import_c5_p4": 0.4688827540429209,
+  "import_c5_p5": 0.0011173373415684273,
+  "import_c5_other": 0.3201049593137553,
   "import_c5_total": 34817.287092,
-  "import_c6_p1": 7.937805831891313,
-  "import_c6_p2": 12.461931007774158,
-  "import_c6_p3": 0.5695619689503493,
-  "import_c6_p4": 46.62568808315467,
-  "import_c6_p5": 0.02991405915190607,
-  "import_c6_other": 32.375099049077605,
+  "import_c6_p1": 0.07937805831891313,
+  "import_c6_p2": 0.12461931007774157,
+  "import_c6_p3": 0.005695619689503492,
+  "import_c6_p4": 0.4662568808315467,
+  "import_c6_p5": 0.0002991405915190607,
+  "import_c6_other": 0.32375099049077605,
   "import_c6_total": 33221.880553,
-  "import_c7_p1": 60.87531824281719,
-  "import_c7_p2": 14.48733594438259,
-  "import_c7_p3": 8.96152243225934,
-  "import_c7_p4": 1.2590044321335905,
-  "import_c7_p5": 2.5860859961239115,
-  "import_c7_other": 11.830732952283384,
+  "import_c7_p1": 0.6087531824281719,
+  "import_c7_p2": 0.1448733594438259,
+  "import_c7_p3": 0.0896152243225934,
+  "import_c7_p4": 0.012590044321335904,
+  "import_c7_p5": 0.025860859961239116,
+  "import_c7_other": 0.11830732952283383,
   "import_c7_total": 30703.144257,
-  "import_c8_p1": 43.91708865036797,
-  "import_c8_p2": 16.010191885497182,
-  "import_c8_p3": 16.75783912204273,
-  "import_c8_p4": 1.9291432394718193,
-  "import_c8_p5": 1.2153290804078465,
-  "import_c8_other": 20.170408022212456,
+  "import_c8_p1": 0.43917088650367975,
+  "import_c8_p2": 0.16010191885497183,
+  "import_c8_p3": 0.16757839122042728,
+  "import_c8_p4": 0.019291432394718193,
+  "import_c8_p5": 0.012153290804078464,
+  "import_c8_other": 0.20170408022212455,
   "import_c8_total": 18479.894427,
-  "import_c9_p1": 38.73969638671945,
-  "import_c9_p2": 5.956715849615109,
-  "import_c9_p3": 9.168013376109519,
-  "import_c9_p4": 1.8950014558955623,
-  "import_c9_p5": 2.3859842317936995,
-  "import_c9_other": 41.85458869986666,
+  "import_c9_p1": 0.3873969638671945,
+  "import_c9_p2": 0.05956715849615109,
+  "import_c9_p3": 0.09168013376109518,
+  "import_c9_p4": 0.018950014558955623,
+  "import_c9_p5": 0.023859842317936995,
+  "import_c9_other": 0.4185458869986666,
   "import_c9_total": 16362.694975,
-  "import_c10_p1": 44.59160368643631,
-  "import_c10_p2": 17.31091099466481,
-  "import_c10_p3": 12.459745506741218,
-  "import_c10_p4": 0.8469244956135386,
-  "import_c10_p5": 2.8956805630261795,
-  "import_c10_other": 21.89513475351795,
+  "import_c10_p1": 0.4459160368643631,
+  "import_c10_p2": 0.17310910994664808,
+  "import_c10_p3": 0.12459745506741218,
+  "import_c10_p4": 0.008469244956135385,
+  "import_c10_p5": 0.028956805630261796,
+  "import_c10_other": 0.2189513475351795,
   "import_c10_total": 214109.179554,
   "import_date": 2025,
   "import_source": "UN Comtrade",
@@ -794,14 +794,14 @@
   "export_date": 2025,
   "export_source": "UN Comtrade",
   "CAGR_w": 4.1522265850150175,
-  "gdp_n_world_rank": 15,
-  "gdp_ppp_world_rank": 14,
+  "gdp_n_world_rank": 14,
+  "gdp_ppp_world_rank": 13,
   "gdp_pc_ppp_world_rank": 75,
   "inbound_arrivals_country_1": "США",
   "inbound_arrivals_country_2": "Канада",
   "inbound_arrivals_country_3": "Великобритания",
   "inbound_arrivals_country_4": "Колумбия",
-  "inbound_arrivals_country_5": "Аргентина",
+  "inbound_arrivals_country_5": "Арегентина",
   "inbound_arrivals_country_rest": "Прочие",
   "inbound_arrivals_country_1_percent": 0.85,
   "inbound_arrivals_country_2_percent": 0.06,
@@ -907,7 +907,7 @@
   "resources_rank_scope": "world",
   "resources_source_sheet": "Sheet1",
   "resources_source_book": "C:\\Users\\artem\\Desktop\\atlantic\\data.xlsx",
-  "resources_selected_count": 20,
+  "resources_selected_count": 19,
   "resources_source_schema": "sheet1-typed-resource-blocks",
   "com_1": "Серебро",
   "top_1_res_type": "Малотоннажное",
@@ -943,7 +943,7 @@
   "top_com_8_rank": 5,
   "com_9": "Диатомит",
   "top_9_res_type": "Крупнотоннажное",
-  "top_com_9_share": 0.03780242506978822,
+  "top_com_9_share": 0.08,
   "top_com_9_rank": 8,
   "com_10": "Золото",
   "top_10_res_type": "Малотоннажное",
@@ -994,15 +994,15 @@
   "h_spend_sh_gdp": 5.50398684,
   "h_spend_year": 2023,
   "fert_rate": 1.892,
-  "fert_rate_year": 2024,
+  "fert_rate_year": "2024",
   "inf_mort": 12.1,
-  "inf_mort_year": 2024,
+  "inf_mort_year": "2024",
   "basic_sanit": 92.99,
-  "basic_sanit_year": 2024,
+  "basic_sanit_year": "2024",
   "out_pocket_exp": 41.235728280000004,
-  "out_pocket_exp_year": 2023,
+  "out_pocket_exp_year": "2023",
   "beds_per_10000": 10.14,
-  "beds_per_10000_year": 2014,
+  "beds_per_10000_year": "2014",
   "h_life_exp_value": 63.1,
   "h_life_exp_year": 2023,
   "inf_mort_5_value": 13.1,
@@ -1022,13 +1022,13 @@
   "fert_rank": 7,
   "education_source_sheet": "Sheet1",
   "school_enrollment_primary": 102.280960083008,
-  "school_enrollment_primary_year": 2024,
+  "school_enrollment_primary_year": "2024",
   "school_enrollment_secondary": 103.093322753906,
-  "school_enrollment_secondary_year": 2024,
+  "school_enrollment_secondary_year": "2024",
   "school_enrollment_tertiary": 48.203441619873,
-  "school_enrollment_tertiary_year": 2024,
+  "school_enrollment_tertiary_year": "2024",
   "gov_exp_on_edu_%_gdp": 4.05987977981567,
-  "gov_exp_on_edu_%_gdp_year": 2022,
+  "gov_exp_on_edu_%_gdp_year": "2022",
   "primary_world": 102.159400939941,
   "primary_world_year": 2024,
   "secondary_world": 77.2785720825195,
@@ -1038,7 +1038,7 @@
   "gov_world": 3.569274751380525,
   "gov_world_year": 2023,
   "education_benchmark_scope": "world",
-  "edu_source": "ЮНЕСКО",
+  "edu_source": 0,
   "news_internal_1": "Расходы бюджета Мексики на 2027 г. составят 628 млрд долл. США, дефицит снизится до 3,9% ВВП.",
   "news_internal_2": "Банк Мексики снизил ставку до 6,5%, завершив цикл снижения.",
   "news_internal_3": "ВВП Мексики в III кв. вырос на 3,2% г./г. – максимум за три года.",
@@ -1094,7 +1094,123 @@
   "h_spend_sh_gdp_world_year": 2023,
   "basic_sanit_world": 82,
   "basic_sanit_world_year": 2024,
-  "el_access_year": 2024
+  "el_access_year": 2024,
+  "debt": 61.7,
+  "debt_av": 56.779999999999994,
+  "debt_$_bln": 1130.7397220664964,
+  "name_UN": "Mexico",
+  "res_comment": 0,
+  "gdp_str": 93.60000000000001,
+  "Обрабатывающая промышленность": 0,
+  "Электроэнергетика, газо- и водоснабжение": 0,
+  "Строительство": 0,
+  "top_1_res": "Серебро",
+  "top_2_res": "Плавиковый шпат",
+  "top_3_res": "Ртуть",
+  "top_4_res": "Цинк",
+  "top_5_res": "Свинец",
+  "top_6_res": "Барит",
+  "top_7_res": "Молибден",
+  "top_8_res": "Кадмий",
+  "top_9_res": "Диатомит",
+  "top_10_res": "Золото",
+  "top_11_res": "Медь",
+  "top_12_res": "Гипс и ангидрит",
+  "top_13_res": "Соль",
+  "top_14_res": "Нефть",
+  "top_15_res": "Селен",
+  "top_16_res": "Полевой шпат",
+  "top_17_res": "Марганец",
+  "top_18_res": "Природный газ",
+  "top_19_res": "Железо",
+  "top_20_res": "Каолин",
+  "top_1_share": 26.63766942442958,
+  "top_2_share": 15.44816502419192,
+  "top_3_share": 12.47920133111481,
+  "top__share": 8.219547494732986,
+  "top_5_share": 7.63707525410861,
+  "top_6_share": 7.384456240352136,
+  "top_7_share": 7.215554351854492,
+  "top_8_share": 5.128315907716236,
+  "top_9_share": 8,
+  "top_10_share": 3.588199959113109,
+  "top_11_share": 3.391825244875365,
+  "top_12_share": 3.186042495131656,
+  "top_13_share": 2.497318966725014,
+  "top_14_share": 2.043661591386308,
+  "top_15_share": 1.840925182912438,
+  "top_16_share": 1.02014495809386,
+  "top_17_share": 0.9738739617189361,
+  "top_18_share": 0.7216344579141591,
+  "top_19_share": 0.5546805871885945,
+  "top_20_share": 0.5130745771813859,
+  "top_1_rank": 1,
+  "top_2_rank": 2,
+  "top_3_rank": 3,
+  "top_4_rank": 4,
+  "top_5_rank": 3,
+  "top_6_rank": 6,
+  "top_7_rank": 5,
+  "top_8_rank": 5,
+  "top_10_rank": 9,
+  "top_11_rank": 9,
+  "top_12_rank": 8,
+  "top_13_rank": 11,
+  "top_14_rank": 12,
+  "top_15_rank": 11,
+  "top_16_rank": 17,
+  "top_17_rank": 11,
+  "top_18_rank": 25,
+  "top_19_rank": 17,
+  "top_20_rank": 20,
+  "date": 2025,
+  "total_visitors_mln": 0,
+  "outbound_departures_country_1": 0,
+  "outbound_departures_country_2": 0,
+  "outbound_departures_country_3": 0,
+  "outbound_departures_country_4": 0,
+  "outbound_departures_country_5": 0,
+  "outbound_departures_country_rest": 0,
+  "outbound_departures_country_1_percent": 0,
+  "outbound_departures_country_2_percent": 0,
+  "outbound_departures_country_3_percent": 0,
+  "outbound_departures_country_4_percent": 0,
+  "outbound_departures_country_5_percent": 0,
+  "outbound_departures_country_rest_percent": 0,
+  "water_comment": 0,
+  "datacenters": 73,
+  "fixed_speed_median_ookla": 128.2,
+  "fixed_speed_median_ookla_year": 2026,
+  "price": 2.03,
+  "price_year": 2023,
+  "primary_sub_saharan_africa": 102.159400939941,
+  "secondary_sub_saharan_africa": 77.2785720825195,
+  "tertiary_sub_saharan_africa": 43.6151390075684,
+  "gov_sub_saharan_africa": 3.569274751380525,
+  "value_1_catch": 984.8019460000002,
+  "value_2_catch": 189.24834300000012,
+  "value_3_catch": 91.330747,
+  "value_4_catch": 83.019834,
+  "value_5_catch": 64.343729,
+  "value_others": 508.08251699999994,
+  "name_1_catch": "Сельди, сардины и анчоусы",
+  "name_2_catch": "Тунцы и пеламиды",
+  "name_3_catch": "Скумбрии и макрели",
+  "name_4_catch": "Другие водные беспозвоночные",
+  "name_5_catch": "Акулы, скаты и химеры",
+  "name_others": "Прочие",
+  "value_1_processed": 566.12,
+  "value_2_processed": 214.187,
+  "value_3_processed": 154.423,
+  "value_4_others": 444.576,
+  "name_1_processed": "Морская рыба замороженная",
+  "name_2_processed": "Креветки замороженные",
+  "name_3_processed": "Тунец консерв.",
+  "name_others_processed": "Прочие",
+  "eth_value_4": 0,
+  "eth_value_5": 0,
+  "Международние": "|",
+  "gg_external_debt_usd": 244997764255.609
  },
  "text": {
   "p1-gdp_ppp": [
@@ -1136,13 +1252,13 @@
   ],
   "p1-gdp_ppp_rank": [
    [
-    "12",
-    "/24"
+    "13",
+    "/34"
    ]
   ],
   "p1-gdp_n_rank": [
    [
-    "12/24"
+    "14/34"
    ]
   ],
   "p1-pop_rank": [
@@ -1157,7 +1273,7 @@
   ],
   "p1-gdp_pc_ppp_rank": [
    [
-    "18/24"
+    "75/34"
    ]
   ],
   "p1-res_year": [
@@ -1330,7 +1446,7 @@
   ],
   "p1-sov_r": [
    [
-    "BBB-"
+    "Baa3"
    ]
   ],
   "p1-sov_sour": [
@@ -1907,7 +2023,7 @@
   ],
   "p2-made_rec_paym_caption": [
    [
-    "Доля населения, исп. цифровые платежи, %, 15+, 2024 г."
+    "Доля населения 15+, получавшего цифровые платежи, 2024 г."
    ]
   ],
   "p2-made_rec_paym_source": [
@@ -2599,7 +2715,7 @@
   ],
   "p2-edu_explanation": [
    [
-    "Валовой охват учитывает учащихся всех возрастов и может превышать 100%. Источник: ЮНЕСКО."
+    "Валовой охват учитывает учащихся всех возрастов и может превышать 100%."
    ]
   ],
   "p1-pol_territory": [
@@ -2810,6 +2926,16 @@
   "p1-TextBox 3588": [
    [
     "2024 г."
+   ]
+  ],
+  "p1-res_comment": [
+   [
+    "0"
+   ]
+  ],
+  "p1-res_star": [
+   [
+    "*"
    ]
   ]
  },
@@ -3205,6 +3331,27 @@
     },
     {
      "path": [
+      "Обрабатывающая промышленность"
+     ],
+     "value": 0.0,
+     "color": "#4190CB"
+    },
+    {
+     "path": [
+      "Электроэнергетика, газо- и водоснабжение"
+     ],
+     "value": 0.0,
+     "color": "#26587E"
+    },
+    {
+     "path": [
+      "Строительство"
+     ],
+     "value": 0.0,
+     "color": "#326F9F"
+    },
+    {
+     "path": [
       "Налоги на продукты за вычетом субсидий"
      ],
      "value": 0.065,
@@ -3270,7 +3417,8 @@
    "empty": false,
    "econSharePrecision": 1,
    "totalShare": 93.60000000000001,
-   "partial": true
+   "partial": true,
+   "coveragePrecision": 1
   },
   "p1-ethnic_groups_chart": {
    "categories": [
@@ -3305,142 +3453,6 @@
    ],
    "ethnicityRawShareLabels": true,
    "ethnicityTotalShare": 93.0
-  },
-  "p1-fishing_catch_chart": {
-   "kind": "bar",
-   "barDir": "bar",
-   "grouping": "clustered",
-   "categories": [
-    "Прочие",
-    "Акулы, скаты и химеры",
-    "Другие водные беспозвоночные",
-    "Скумбрии и макрели",
-    "Тунцы и пеламиды",
-    "Сельди, сардины и анчоусы"
-   ],
-   "series": [
-    {
-     "name": "Вылов",
-     "values": [
-      508.0825170000002,
-      64.343729,
-      83.019834,
-      91.330747,
-      189.24834300000006,
-      984.8019460000002
-     ],
-     "format": "0",
-     "labels": {
-      "points": {
-       "0": {
-        "numFmt": "0"
-       },
-       "1": {
-        "numFmt": "0"
-       },
-       "2": {
-        "numFmt": "0"
-       },
-       "3": {
-        "numFmt": "0"
-       },
-       "4": {
-        "numFmt": "0"
-       },
-       "5": {
-        "numFmt": "0"
-       }
-      }
-     }
-    }
-   ],
-   "valMin": 0,
-   "valMax": 1500,
-   "valUnit": 500,
-   "valAuto": true,
-   "labelNumFmt": "0",
-   "valNumFmt": "0",
-   "sourceUnit": "tonnes",
-   "valueScale": 0.001,
-   "valueUnit": "тыс. тонн",
-   "sourceYear": null,
-   "sourceIndices": [
-    6,
-    5,
-    4,
-    3,
-    2,
-    1
-   ],
-   "nativeTitle": "Вылов, тыс. тонн"
-  },
-  "p1-fishing_processed_chart": {
-   "kind": "bar",
-   "barDir": "bar",
-   "grouping": "clustered",
-   "categories": [
-    "Прочие",
-    "Сардины готовые/консерв.",
-    "Рыбная мука",
-    "Тунец консерв.",
-    "Креветки замороженные",
-    "Морская рыба замороженная"
-   ],
-   "series": [
-    {
-     "name": "Переработанная продукция",
-     "values": [
-      225.25,
-      69.898,
-      149.428,
-      154.423,
-      214.187,
-      566.12
-     ],
-     "format": "0",
-     "labels": {
-      "points": {
-       "0": {
-        "numFmt": "0"
-       },
-       "1": {
-        "numFmt": "0"
-       },
-       "2": {
-        "numFmt": "0"
-       },
-       "3": {
-        "numFmt": "0"
-       },
-       "4": {
-        "numFmt": "0"
-       },
-       "5": {
-        "numFmt": "0"
-       }
-      }
-     }
-    }
-   ],
-   "valMin": 0,
-   "valMax": 800,
-   "valUnit": 200,
-   "valAuto": true,
-   "labelNumFmt": "0",
-   "valNumFmt": "0",
-   "sourceUnit": "tonnes",
-   "valueScale": 0.001,
-   "valueUnit": "тыс. тонн",
-   "sourceYear": null,
-   "sourceIndices": [
-    6,
-    5,
-    4,
-    3,
-    2,
-    1
-   ],
-   "nativeTitle": "Переработанная продукция, тыс. тонн"
   },
   "p1-investors_chart": {
    "kind": "doughnut",
@@ -3549,8 +3561,8 @@
     {
      "name": "Доступ к питьевой воде",
      "values": [
-      0.6753578987119008,
-      0.9145292314646265,
+      0.675357898711901,
+      0.914529231464627,
       0.995413676283293
      ],
      "format": "0%",
@@ -3572,8 +3584,8 @@
    "regionalBenchmarkCategoryIndex": 0,
    "regionalBenchmarkScope": "sub-saharan-africa",
    "sourceValuesPercent": [
-    67.53578987119008,
-    91.45292314646265,
+    67.5357898711901,
+    91.4529231464627,
     99.5413676283293
    ],
    "sourceUnit": "percent-population",
@@ -3610,7 +3622,7 @@
       0.9326880364619116,
       0.3884026880591362,
       0.4167962588970393,
-      0.19300969260235548
+      0.19300969260235543
      ],
      "color": "#173A54"
     },
@@ -3626,7 +3638,7 @@
       0.014811252258232172,
       0.24920683851896638,
       0.2120749966943312,
-      0.3218266978680477
+      0.32182669786804763
      ],
      "color": "#4190CB"
     },
@@ -3642,7 +3654,7 @@
       0.003136791048589244,
       0.10744657519247981,
       0.18171945767887238,
-      0.06328000592196203
+      0.06328000592196202
      ],
      "color": "#80B5DC"
     },
@@ -3658,7 +3670,7 @@
       0.00376146102553124,
       0.0035279215714151355,
       0.006953230838348378,
-      0.0785285642461232
+      0.07852856424612319
      ],
      "color": "#C0DAEE"
     },
@@ -3674,7 +3686,7 @@
       0.009340703938303526,
       0.03281695745355428,
       0.020641844460877082,
-      0.006389695187561704
+      0.006389695187561702
      ],
      "color": "#AD1B66"
     },
@@ -3690,7 +3702,7 @@
       0.03626175526743225,
       0.21859901920444827,
       0.1618142114305317,
-      0.33696534417395
+      0.33696534417394997
      ],
      "color": "#D9D9D9B8"
     }
@@ -3816,7 +3828,7 @@
     "Канада",
     "Великобритания",
     "Колумбия",
-    "Аргентина",
+    "Арегентина",
     "Прочие"
    ],
    "series": [
@@ -4179,7 +4191,6 @@
   },
   "p1-top_com_chart": {
    "categories": [
-    "Каолин",
     "Железо",
     "Природный газ",
     "Марганец",
@@ -4204,7 +4215,6 @@
     {
      "name": "Share in %",
      "values": [
-      0.005130745771813859,
       0.005546805871885945,
       0.007216344579141592,
       0.009738739617189362,
@@ -4215,7 +4225,7 @@
       0.03186042495131656,
       0.033918252448753655,
       0.035881999591131086,
-      0.03780242506978822,
+      0.08,
       0.05128315907716236,
       0.07215554351854492,
       0.07384456240352136,
@@ -4234,7 +4244,6 @@
    "valUnit": 0.1,
    "labelNumFmt": "0.0%",
    "sourceIndices": [
-    20,
     19,
     18,
     17,
@@ -4258,6 +4267,142 @@
    "valAuto": true,
    "rankScope": "world",
    "nativeTitle": "Доля мировой добычи, %, 2024 г."
+  },
+  "p1-fishing_catch_chart": {
+   "kind": "bar",
+   "barDir": "bar",
+   "grouping": "clustered",
+   "categories": [
+    "Прочие",
+    "Акулы, скаты и химеры",
+    "Другие водные беспозвоночные",
+    "Скумбрии и макрели",
+    "Тунцы и пеламиды",
+    "Сельди, сардины и анчоусы"
+   ],
+   "series": [
+    {
+     "name": "Вылов",
+     "values": [
+      508.08251699999994,
+      64.343729,
+      83.019834,
+      91.330747,
+      189.24834300000012,
+      984.8019460000002
+     ],
+     "format": "0",
+     "labels": {
+      "points": {
+       "0": {
+        "numFmt": "0"
+       },
+       "1": {
+        "numFmt": "0"
+       },
+       "2": {
+        "numFmt": "0"
+       },
+       "3": {
+        "numFmt": "0"
+       },
+       "4": {
+        "numFmt": "0"
+       },
+       "5": {
+        "numFmt": "0"
+       }
+      }
+     }
+    }
+   ],
+   "valMin": 0,
+   "valMax": 1500,
+   "valUnit": 500,
+   "valAuto": true,
+   "labelNumFmt": "0",
+   "valNumFmt": "0",
+   "sourceUnit": "tonnes",
+   "valueScale": 0.001,
+   "valueUnit": "тыс. тонн",
+   "sourceYear": null,
+   "sourceIndices": [
+    6,
+    5,
+    4,
+    3,
+    2,
+    1
+   ],
+   "nativeTitle": "Вылов, тыс. тонн"
+  },
+  "p1-fishing_processed_chart": {
+   "kind": "bar",
+   "barDir": "bar",
+   "grouping": "clustered",
+   "categories": [
+    "Прочие",
+    "Сардины готовые/консерв.",
+    "Рыбная мука",
+    "Тунец консерв.",
+    "Креветки замороженные",
+    "Морская рыба замороженная"
+   ],
+   "series": [
+    {
+     "name": "Переработанная продукция",
+     "values": [
+      225.25,
+      69.898,
+      149.428,
+      154.423,
+      214.187,
+      566.12
+     ],
+     "format": "0",
+     "labels": {
+      "points": {
+       "0": {
+        "numFmt": "0"
+       },
+       "1": {
+        "numFmt": "0"
+       },
+       "2": {
+        "numFmt": "0"
+       },
+       "3": {
+        "numFmt": "0"
+       },
+       "4": {
+        "numFmt": "0"
+       },
+       "5": {
+        "numFmt": "0"
+       }
+      }
+     }
+    }
+   ],
+   "valMin": 0,
+   "valMax": 800,
+   "valUnit": 200,
+   "valAuto": true,
+   "labelNumFmt": "0",
+   "valNumFmt": "0",
+   "sourceUnit": "tonnes",
+   "valueScale": 0.001,
+   "valueUnit": "тыс. тонн",
+   "sourceYear": null,
+   "sourceIndices": [
+    6,
+    5,
+    4,
+    3,
+    2,
+    1
+   ],
+   "nativeTitle": "Переработанная продукция, тыс. тонн"
   }
  },
  "images": {},

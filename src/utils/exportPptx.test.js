@@ -9,7 +9,10 @@ import bindings from '../data/bindings';
 import layout from '../data/sheet/layout.json';
 import kenya from '../data/countries/KEN.json';
 import { applyContent, buildContent } from './content';
-import { SHEET3_PAGES, exportSheet } from './exportPptx';
+import { SHEET3_PAGES, exportSheet, exportTemplate } from './exportPptx';
+import { baseContent } from './countryContent';
+import { prepareTemplateContent } from './templateContent';
+import { TEMPLATE_CATALOG } from './templates';
 import {
   labelColorOn,
   layoutTreemap,
@@ -1023,6 +1026,42 @@ const chartPartOf = async (zip, page, name) => {
     .find((node) => node.getAttribute('Id') === rId).getAttribute('Target');
   return `ppt/charts/${target.split('/').pop()}`;
 };
+
+test('keeps native import and export legends when stale slide legend data is present', async () => {
+  const country = require('../data/countries/IND.json');
+  const template = TEMPLATE_CATALOG.template_3;
+  const source = fs.readFileSync(path.join(process.cwd(), 'public', template.url.replace(/^\//, '')));
+  global.fetch = jest.fn(async (url) => (url === template.url
+    ? { ok: true, arrayBuffer: async () => Uint8Array.from(source) } : { ok: false }));
+  const prepared = prepareTemplateContent(country, baseContent(country), template.layout, { forPowerPoint: true });
+  const flows = ['export', 'import'];
+  const sheet = template.layout.sheets.find(({ elements }) => elements.some(element => element.name === 'export_chart'));
+  const page = prepared.pageOverrides[sheet.index];
+  for (const flow of flows) {
+    const element = sheet.elements.find(item => item.name === flow + '_chart');
+    page.charts[element.id] = {
+      ...page.charts[element.id],
+      preserveAuthoredLegend: false,
+      nativeLegendItems: { box: element.chart.legend.box, columns: 1, items: [{ name: 'Старая легенда' }] },
+    };
+  }
+  const blob = await exportTemplate({ ...country, ...prepared }, template.url, template.layout);
+  const zip = await JSZip.loadAsync(await blobToArrayBuffer(blob));
+  const part = await pagePart(zip, sheet.index);
+  const slide = xml(await zip.file(part.slide).async('string'));
+  const names = Array.from(slide.getElementsByTagNameNS(P, 'cNvPr'), node => node.getAttribute('name'));
+  expect(names.some(name => /(?:import|export)_chart_native_legend_/u.test(name))).toBe(false);
+  const charts = await Promise.all(flows.map(async flow => {
+    const chart = await chartPartOf(zip, { part, slide }, flow + '_chart');
+    return xml(await zip.file(chart).async('string'));
+  }));
+  for (const [index, chart] of charts.entries()) {
+    expect(chart.getElementsByTagNameNS(C, 'legend')).toHaveLength(1);
+    expect(chart.getElementsByTagNameNS(C, 'externalData')).toHaveLength(1);
+    expect(names).toContain('sum_1_' + flows[index].slice(0, 3));
+  }
+});
+
 
 const exportPages = async (country, options) => {
   const source = fs.readFileSync(path.join(process.cwd(), 'public', 'sheet', 'template.pptx'));

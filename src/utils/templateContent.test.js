@@ -533,7 +533,7 @@ test('uses raw fields for new text, table, chart and image blocks', () => {
 test('fills public finances by row and clears unrelated sample values', () => {
   const target = prepareTemplateLayout(template3);
   const input = { ...country, data: { ...country.data, rev: 15.18, exp: 0, def: -0.044,
-    rev_av: 20.338, exp_av: 29.894, def_av: -9.556,
+    rev_av: 20.338, exp_av: 29.894, def_av: -9.556, debt: 124.4, debt_av: 122.18, 'debt_$_bln': 38277.5068,
     'rev_$_bln': 1000, 'exp_$_mln': 2500, 'def_$_mln': -1500 } };
   const result = prepareTemplateContent(input, {}, target).pageOverrides[2];
   const table = target.sheets[1].elements.find(item => item.name === 'public_finances_table');
@@ -545,7 +545,7 @@ test('fills public finances by row and clears unrelated sample values', () => {
     ['20,3%', '15,2%', '1 000,0'],
     ['29,9%', '0,0%', '2,5 трлн'],
     ['-9,6%', '-0,04%', '-1,5 трлн'],
-    ['', '', ''],
+    ['122,2%', '124,4%', '38,3 трлн'],
   ]);
   expect(plain(result.text['p2-public_finances_source'])).toBe('Источник: МВФ');
 });

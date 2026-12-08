@@ -20,7 +20,7 @@ def number(cell):
     return value if cell.data_type not in ('e','f') and isinstance(value,(int,float)) and not isinstance(value,bool) and math.isfinite(value) and value>=0 else None
 
 
-def read_fishing(path):
+def read_fishing(path, required_codes=COUNTRY_CODES):
     path=Path(path);before=hashlib.sha256(path.read_bytes()).hexdigest()
     workbook=openpyxl.load_workbook(path,read_only=True,data_only=True)
     try:
@@ -32,13 +32,16 @@ def read_fishing(path):
                 break
         else:
             raise ValueError('Missing direct fish headers; current country JSON preserved')
-        records={code:{'fishing_catch_items':None,'fishing_processed_items':None} for code in COUNTRY_CODES}
+        records={code:{'fishing_catch_items':None,'fishing_processed_items':None} for code in required_codes}
         audit=[];errors=[];links=_hyperlinks(path,'fish')
         for kind,country_column in [('catch',0),('processed',14)]:
             for row_number,row in enumerate(rows[header_index + 1:], header_index + 2):
                 code=COUNTRY_ALIASES.get(normalized(row[country_column].value))
                 if not code:continue
                 key=f'fishing_{kind}_items'
+                if code not in records:
+                    if required_codes: continue
+                    records[code]={'fishing_catch_items':None,'fishing_processed_items':None}
                 if records[code][key] is not None:raise ValueError(f'Duplicate fish {kind} source row for {code}')
                 items=[]
                 for index in range(1,7):
@@ -58,7 +61,10 @@ def read_fishing(path):
                 records[code][key]=items
                 audit.append({'code':code,'kind':kind,'row':row_number,'items':items})
         for code,record in records.items():
-            if any(value is None for value in record.values()):raise ValueError(f'Missing fish country row: {code}')
+            for field,items in record.items():
+                if items is not None: continue
+                if required_codes: raise ValueError(f'Missing fish country row: {code}')
+                record[field]=[]
             record.update({'fishing_source_sheet':'fish','fishing_source_book':path.name,'fishing_source_unit':'tonnes',
                            'fishing_display_unit':'тыс. тонн','fishing_value_scale':.001,'fishing_year':None,
                            'fishing_source':'FAO FishStat','fishing_source_authority':'authored user template',

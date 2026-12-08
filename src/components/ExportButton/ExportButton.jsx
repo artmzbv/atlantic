@@ -17,7 +17,7 @@ import './ExportButton.css';
 const ExportButton = ({ view = 'sheet' }) => {
   const {
     country, countryName, countries, content, setPrinting,
-    sheetLayout, templateId,
+    sheetLayout, templateId, worldMapViews,
   } = useSheet();
   // Имя файла включает название страны.
   const named = { ...country, name: countryName };
@@ -60,12 +60,13 @@ const ExportButton = ({ view = 'sheet' }) => {
   };
 
   const pptx = () => run('one', async () => {
+    const snapshot = worldMapViews ? { ...named, mapView: worldMapViews.current[named.code] } : named;
     if (singleTemplate) {
-      const blob = await renderTemplate(named, content, activeTemplate);
+      const blob = await renderTemplate(snapshot, content, activeTemplate);
       saveBlob(blob, templateFileName(named, activeTemplate));
       return;
     }
-    const blob = await exportCountryTemplates({ country: named, content });
+    const blob = await exportCountryTemplates({ country: snapshot, content });
     saveBlob(blob, countryTemplatesFileName(named));
   });
 
@@ -94,6 +95,7 @@ const ExportButton = ({ view = 'sheet' }) => {
       const result = await exportAllOne({
         view,
         countries,
+        worldMapViews: worldMapViews ? { ...worldMapViews.current } : undefined,
         onProgress: (done, total) => setJob({ kind: 'allOne', done, total }),
         isStopped: () => stopped.current,
       });
@@ -110,6 +112,7 @@ const ExportButton = ({ view = 'sheet' }) => {
       const result = await exportAllTemplate({
         template,
         countries,
+        worldMapViews: worldMapViews ? { ...worldMapViews.current } : undefined,
         onProgress: (done, total) => setJob({ kind: 'templateAll', done, total, templateLabel: template.label }),
         isStopped: () => stopped.current,
       });
@@ -123,6 +126,7 @@ const ExportButton = ({ view = 'sheet' }) => {
     stopped.current = false;
     return run('all', async () => {
       const result = await exportEverything({
+        worldMapViews: worldMapViews ? { ...worldMapViews.current } : undefined,
         onProgress: (done, total) => setJob({ kind: 'all', done, total }),
         isStopped: () => stopped.current,
       });

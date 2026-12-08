@@ -15,7 +15,7 @@ export const everythingFileName = allFileName;
 
 export const exportAll = async ({
   countries = COUNTRIES, onProgress = () => {}, isStopped = () => false,
-  templates = TEMPLATES, flat = false,
+  templates = TEMPLATES, flat = false, worldMapViews,
 }) => {
   const list = exportableCountries(countries);
   const total = list.length * templates.length;
@@ -29,7 +29,7 @@ export const exportAll = async ({
       onProgress(done, total);
       try {
         zip.file(`${flat ? '' : `${country.name}/`}${templateFileName(country, template)}`,
-          await renderTemplate(country, content, template));
+          await renderTemplate(worldMapViews ? { ...country, mapView: worldMapViews[country.code] } : country, content, template));
       } catch (error) {
         failed.push(`${country.name} · ${template.label}: ${error.message}`);
       }
@@ -52,7 +52,7 @@ export const exportEverything = exportAll;
 
 // Для каждого макета собирается своя общая презентация всех стран.
 export const exportAllOne = async ({
-  countries, onProgress = () => {}, isStopped = () => false,
+  countries, onProgress = () => {}, isStopped = () => false, worldMapViews,
 }) => {
   const list = [...exportableCountries(countries)].sort((a, b) => a.name.localeCompare(b.name, 'ru'));
   const total = list.length * TEMPLATES.length;
@@ -67,7 +67,7 @@ export const exportAllOne = async ({
       onProgress(done, total);
       try {
         const content = baseContent(country, loadEdits(country.code));
-        const file = await renderTemplate(country, content, template);
+        const file = await renderTemplate(worldMapViews ? { ...country, mapView: worldMapViews[country.code] } : country, content, template);
         if (merger) await merger.append(file, { sectionName: country.name });
         else merger = await createMerger(file, { sectionName: country.name, offSlide: true });
       } catch (error) {

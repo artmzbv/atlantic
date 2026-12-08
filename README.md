@@ -57,13 +57,14 @@ python scripts/import_gdp.py --gdp-only
 python scripts/import_gdp.py --energy-only
 ```
 
-Обновление данных приложения:
+Обновление локального дашборда из сохранённой книги:
 
-```sh
-python scripts/import_countries.py
-python scripts/import_gdp.py
-npm run build:deploy
+```powershell
+npm.cmd run data:update
 ```
+
+Команда читает Sheet1, обновляет профили стран и пересобирает папку `build`.
+На открытом дашборде обновите страницу после завершения сборки.
 
 Результаты импорта находятся в `src/data/countries`. Поле `data` каждого
 файла содержит валидные исходные показатели для подключения новых блоков.
@@ -188,5 +189,10 @@ node scripts/export_pptx.cjs VNM --out Вьетнам_брифы.zip
 ```
 
 Параметр `--template 1` или `--template 2` позволяет проверить отдельный PPTX.
+Для запуска собранного дашборда с кнопкой обновления внешнего долга выполните
+`npm run build`, затем `npm run dashboard` и откройте http://127.0.0.1:3002.
+При следующих запусках достаточно `npm run dashboard`. Повторная сборка нужна
+после изменения интерфейса.
+
 Пакет для сервера создаётся командой `npm run build:deploy` в
 `dist/af-deploy.tar.gz`. Публикация выполняется отдельно.

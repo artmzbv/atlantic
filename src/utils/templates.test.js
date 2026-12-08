@@ -1,6 +1,7 @@
 import JSZip from 'jszip';
 import { exportTemplate } from './exportPptx';
 import { prepareTemplateContent } from './templateContent';
+import { initialMapView, worldMapSvg } from './worldMap';
 import { TEMPLATE_CATALOG, TEMPLATES, exportCountryTemplates, renderTemplate, resolveTemplate } from './templates';
 
 jest.mock('./exportPptx', () => ({ exportTemplate: jest.fn() }));
@@ -72,4 +73,64 @@ test('restoring the dormant entry restores both-template selection and export be
   } finally {
     TEMPLATES.shift();
   }
+});
+
+test('passes the current camera and layer visibility to the PPTX picture', async () => {
+  const active = TEMPLATES[0];
+  const slot = active.layout.sheets[0].elements.find(element => element.name === 'infra_map');
+  const [, , width, height] = slot.box;
+  const initial = initialMapView('AUT', width, height);
+  const mapView = { ...initial, x: initial.x + 1, scale: initial.scale * 1.35, angle: 30, borders: false, labels: false };
+  const country = { code: 'AUT', name: 'Австрия', mapView };
+  const content = { images: { other: { url: '/other.png' } } };
+  await renderTemplate(country, content, active);
+  const { images } = exportTemplate.mock.calls[0][0];
+  const snapshot = images[slot.id];
+  expect(snapshot.svg).toBe(worldMapSvg(country, width, height, mapView));
+  expect(snapshot.svg).toContain('rotate(30)');
+  expect(snapshot.svg).not.toContain('stroke=');
+  expect(snapshot.svg).not.toContain('<text ');
+  expect(snapshot).toMatchObject({ worldMap: true, crop: null, width, height, mapLabels: [] });
+  expect(images.other).toEqual(content.images.other);
+});
+
+test('keeps Laos visible near Vietnam and passes map labels separately from the PPTX picture', async () => {
+  const active = TEMPLATES[0];
+  const { box: [, , width, height], id } = active.layout.sheets[0].elements.find(element => element.name === 'infra_map');
+  const country = { code: 'VNM', name: 'Вьетнам', mapView: undefined };
+  const web = worldMapSvg(country, width, height);
+  expect(web).toContain('>ЛАОС</text>');
+
+  await renderTemplate(country, {}, active);
+  const snapshot = exportTemplate.mock.calls[0][0].images[id];
+  expect(snapshot.svg).not.toContain('<text ');
+  expect(snapshot.mapLabels.map(label => label.text)).toEqual(
+    Array.from(web.matchAll(/<text [^>]+>([^<]+)<\/text>/g), match => match[1]),
+  );
+});
+
+test.each([
+  ['IRL', 'Ирландия', 'ВЕЛИКОБРИТАНИЯ'],
+  ['PNG', 'Папуа-Новая Гвинея', 'ИНДОНЕЗИЯ'],
+])('places a neighboring label entirely in the visible area near %s', (code, name, label) => {
+  const { box: [, , width, height] } = TEMPLATES[0].layout.sheets[0].elements.find(element => element.name === 'infra_map');
+  expect(worldMapSvg({ code, name }, width, height)).toContain('>' + label + '</text>');
+});
+
+test('moves the white fill as the selected country changes in the same viewport', () => {
+  const view = initialMapView('IND', 576, 402);
+  const shapes = (country, fill) => {
+    const svg = worldMapSvg(country, 576, 402, view);
+    const doc = new DOMParser().parseFromString(svg, 'image/svg+xml');
+    return Array.from(doc.querySelectorAll('g[fill="' + fill + '"] > path'), path => path.getAttribute('d'));
+  };
+  const india = { code: 'IND', name: 'Индия' };
+  const nepal = { code: 'NPL', name: 'Непал' };
+  const [indiaShape] = shapes(india, '#FFFFFF');
+  const [nepalShape] = shapes(nepal, '#FFFFFF');
+  expect(indiaShape).toBeTruthy();
+  expect(nepalShape).toBeTruthy();
+  expect(nepalShape).not.toBe(indiaShape);
+  expect(shapes(nepal, '#E3E3E3')).toContain(indiaShape);
+  expect(shapes(india, '#E3E3E3')).toContain(nepalShape);
 });

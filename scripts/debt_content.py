@@ -12,7 +12,7 @@ CREDITORS = {'Japan': 'Япония', 'Russian Federation': 'Россия', 'Ger
 
 
 def debt_data_key(key):
-    return key in RAW_KEYS or key.startswith('debt_')
+    return key in RAW_KEYS or (key.startswith('debt_') and key not in {'debt_av', 'debt_$_mln', 'debt_$_bln'})
 
 
 def debt_text_key(key):

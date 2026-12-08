@@ -44,7 +44,7 @@ def build_extended_digital(record):
         'p2-median_speed_fixed_internet_ookla_source': [['Источник: Ookla']],
         'p2-made_rec_paym': [[formatted(Decimal(str(payment))*100, suffix='%') if payment is not None else '']],
         'p2-made_rec_paym_year': [[f'{payment_year} г.' if payment_year else '']],
-        'p2-made_rec_paym_caption': [[f'Доля населения, исп. цифровые платежи, %, 15+{", "+str(payment_year)+" г." if payment_year else ""}']],
+        'p2-made_rec_paym_caption': [[f'Доля населения 15+, получавшего цифровые платежи{", "+str(payment_year)+" г." if payment_year else ""}']],
         'p2-made_rec_paym_source': [['Источник: Global Findex']],
         'p2-benchmark_made_rec_paym_value': [[formatted(Decimal(str(benchmark))*100, suffix='%') if benchmark is not None else '']],
         'p2-benchmark_made_rec_paym_name': [[line] for line in benchmark_name.split('\n')],

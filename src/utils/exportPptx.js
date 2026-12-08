@@ -2568,6 +2568,10 @@ const transparentChartBackground = (doc) => {
   });
 };
 
+const shouldDrawSlideLegend = (id, data) => data?.nativeLegendItems && !data.preserveAuthoredLegend
+  && !/^(?:p\d+-)?(?:import|export)_chart$/.test(id || '');
+
+
 const setChart = (doc, data, box, id, avoid = []) => {
   if (data.nodes) {
     setTreemap(doc, data, box);
@@ -2594,7 +2598,7 @@ const setChart = (doc, data, box, id, avoid = []) => {
   if (data.legendSize && !data.keepTemplateFonts && !preserveLegend) setLegendFont(doc, data.legendSize);
   if (data.legendBox && (!preserveLegend || data.authoredLegendBoxAdjusted)) setLegendLayout(doc, data.legendBox);
   if (data.nativeLegendPos && !preserveLegend) setNativeLegendPosition(doc, data.nativeLegendPos);
-  if (data.nativeLegendItems && !preserveLegend) {
+  if (shouldDrawSlideLegend(id, data)) {
     const legend = doc.getElementsByTagNameNS(NS.c, 'legend')[0];
     if (legend) legend.parentNode.removeChild(legend);
   }
@@ -3409,7 +3413,7 @@ const walk = (nodes, prefix, seen, content, onChart, onImage, onHyperlink,
     if (imageData && tag === 'pic') {
       const blip = node.getElementsByTagNameNS(NS.a, 'blip')[0];
       const rId = blip?.getAttributeNS(NS.r, 'embed');
-      if (rId) onImage(rId, imageData);
+      if (rId) onImage(rId, imageData, blip, node);
 
       // У картинки может быть векторный слой: PowerPoint рисует его, а не
       // растровый, и подменённая карта страны осталась бы невидимой под
@@ -3937,7 +3941,7 @@ const pieAvoid = (id, box, content) => {
 // Подстановка контента в один слайд пакета: тексты, рамки, скрытие по id,
 // диаграммы и картинки. Так заполняются листы дашборда и слайд.
 const appendNativeLegendItems = (doc, spTree, edit) => {
-  if (edit.data?.preserveAuthoredLegend) return;
+  if (!shouldDrawSlideLegend(edit.id, edit.data)) return;
   const legend = edit.data?.nativeLegendItems;
   if (!legend?.items?.length || !edit.box) return;
   const ids = Array.from(doc.getElementsByTagNameNS(NS.p, 'cNvPr'))
@@ -3981,6 +3985,97 @@ const appendNativeLegendItems = (doc, spTree, edit) => {
   });
 };
 
+const SVG_DRAWING_NS = 'http://schemas.microsoft.com/office/drawing/2016/SVG/main';
+const IMAGE_REL = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships/image';
+
+const mapRaster = async (data) => {
+  const img = new Image();
+  img.src = data.url;
+  await img.decode();
+  const canvas = document.createElement('canvas');
+  canvas.width = Math.round(data.width * 2);
+  canvas.height = Math.round(data.height * 2);
+  canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+  const png = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
+  if (!png) throw new Error('Не удалось создать PNG для карты.');
+  return new Uint8Array(await png.arrayBuffer());
+};
+
+const addMapMedia = (zip, relationships, stem, extension, data) => {
+  const matches = Array.from(relationships.getElementsByTagNameNS(PACKAGE_REL_NS, 'Relationship'));
+  const ids = new Set(matches.map(item => item.getAttribute('Id')));
+  let number = matches.length + 1;
+  while (ids.has('rId' + number) || zip.file('ppt/media/' + stem + '-' + number + '.' + extension)) {
+    number += 1;
+  }
+  const id = 'rId' + number;
+  const name = stem + '-' + number + '.' + extension;
+  const relation = relationships.createElementNS(PACKAGE_REL_NS, 'Relationship');
+  relation.setAttribute('Id', id);
+  relation.setAttribute('Type', IMAGE_REL);
+  relation.setAttribute('Target', '../media/' + name);
+  relationships.documentElement.appendChild(relation);
+  zip.file('ppt/media/' + name, data);
+  return id;
+};
+
+const appendMapLabels = (picture, data) => {
+  if (!data.mapLabels?.length) return;
+  const transform = child(child(picture, NS.p, 'spPr'), NS.a, 'xfrm');
+  const off = child(transform, NS.a, 'off');
+  const extent = child(transform, NS.a, 'ext');
+  const left = Number(off.getAttribute('x'));
+  const top = Number(off.getAttribute('y'));
+  const scaleX = Number(extent.getAttribute('cx')) / data.width;
+  const scaleY = Number(extent.getAttribute('cy')) / data.height;
+  const doc = picture.ownerDocument;
+  const nextId = nextShapeId(doc);
+  const abovePicture = picture.nextSibling;
+  for (const { text, box: [x1, y1, x2, y2], size, color } of data.mapLabels) {
+    const box = { x: left + x1 * scaleX, y: top + y1 * scaleY, w: (x2 - x1) * scaleX, h: (y2 - y1) * scaleY };
+    const shape = createTextShape(doc, nextId(), 'Карта – ' + text, box, [text], {
+      color, fontSize: size * scaleY / EMU_PER_PX, align: 'ctr', anchor: 'ctr', lineHeight: 1,
+    });
+    picture.parentNode.insertBefore(shape, abovePicture);
+  }
+};
+
+const embedMapSnapshot = async (zip, relationships, slidePath, { data, blip, rId }) => {
+  const stem = slidePath.split('/').pop().replace(/\.xml$/, '') + '-world-map-' + rId;
+  let png;
+  if (data.svg) png = await mapRaster(data);
+  else {
+    const response = await fetch(data.url);
+    if (!response.ok) throw new Error('Не удалось открыть снимок карты.');
+    png = new Uint8Array(await response.arrayBuffer());
+  }
+  blip.setAttributeNS(NS.r, 'r:embed', addMapMedia(zip, relationships, stem, 'png', png));
+  if (!data.svg) return;
+
+  // PNG is the picture fallback. PowerPoint uses the attached SVG when supported.
+  const svgId = addMapMedia(zip, relationships, stem, 'svg', data.svg);
+  const doc = blip.ownerDocument;
+  const list = child(blip, NS.a, 'extLst') || blip.appendChild(doc.createElementNS(NS.a, 'a:extLst'));
+  const ext = doc.createElementNS(NS.a, 'a:ext');
+  ext.setAttribute('uri', SVG_BLIP_URI);
+  const vector = doc.createElementNS(SVG_DRAWING_NS, 'asvg:svgBlip');
+  vector.setAttributeNS(NS.r, 'r:embed', svgId);
+  ext.appendChild(vector);
+  list.appendChild(ext);
+
+  const typePart = '[Content_Types].xml';
+  const types = parse(await zip.file(typePart).async('string'));
+  const typeNs = types.documentElement.namespaceURI;
+  if (!children(types.documentElement, typeNs, 'Default').some(type => type.getAttribute('Extension') === 'svg')) {
+    const svgType = types.createElementNS(typeNs, 'Default');
+    svgType.setAttribute('Extension', 'svg');
+    svgType.setAttribute('ContentType', 'image/svg+xml');
+    const before = child(types.documentElement, typeNs, 'Override') || null;
+    types.documentElement.insertBefore(svgType, before);
+    zip.file(typePart, serialize(types));
+  }
+};
+
 const fillSlidePart = async (zip, slidePath, prefix, content) => {
   const slideFile = slidePath && zip.file(slidePath);
   if (!slideFile) return;
@@ -4000,9 +4095,9 @@ const fillSlidePart = async (zip, slidePath, prefix, content) => {
   walk(nodes, prefix, {}, content, (rId, data, box, id) => {
     const target = rels[rId];
     if (target) chartEdits.push({ target, data, box, id });
-  }, (rId, data) => {
+  }, (rId, data, blip, picture) => {
     const target = rels[rId];
-    if (target) imageEdits.push({ target, data });
+    if (target) imageEdits.push({ target, rId, data, blip, picture });
   }, (href) => {
     const relationships = Array.from(relsDoc.getElementsByTagName('Relationship'));
     // Клонированные абзацы могут ссылаться на одну связь шаблона.
@@ -4044,6 +4139,11 @@ const fillSlidePart = async (zip, slidePath, prefix, content) => {
   }
 
   for (const edit of imageEdits) {
+    if (edit.data.worldMap) {
+      await embedMapSnapshot(zip, relsDoc, slidePath, edit);
+      appendMapLabels(edit.picture, edit.data);
+      continue;
+    }
     const imageResponse = await fetch(edit.data.url);
     if (!imageResponse.ok) {
       throw new Error(`карта не найдена (${imageResponse.status})`);

@@ -2,18 +2,92 @@
 # Создан из ноутбука внешнего долга (World Bank). Для изменений откройте .ipynb.
 
 
-COUNTRIES = ["DEU", "ITA", "GBR", "FRA", "CAN", "AUS", "ARG"]
-YEAR = 2024             # Последний допустимый отчётный год
+from pathlib import Path
+
+DEBT_DIRECTORY = Path(__file__).resolve().parent
+
+
+import csv
+import re
+import unicodedata
+from pathlib import Path
+
+
+_COLUMNS = {
+    "Страна или территория": "ru", "ISO-2": "iso2", "ISO-3": "iso3",
+    "Всемирный банк": "wb", "Код WB": "wb_code", "МВФ DataMapper": "imf",
+    "Код IMF": "imf_code", "ООН (англ.)": "un", "ООН M49": "m49",
+}
+
+
+def _read_countries(path):
+    countries = {}
+    wb_codes = set()
+    with path.open(encoding="utf-8-sig", newline="") as stream:
+        rows = csv.DictReader(stream, delimiter="\t")
+        if rows.fieldnames != list(_COLUMNS):
+            raise ValueError("Неизвестная структура словаря стран.")
+        for row in rows:
+            country = {key: row[column].strip() for column, key in _COLUMNS.items()}
+            code, wb_code = country["iso3"], country["wb_code"]
+            if code in countries or not re.fullmatch(r"[A-Z]{3}", code) or not country["ru"]:
+                raise ValueError(f"Некорректная запись ISO-3 в словаре, строка {rows.line_num}.")
+            if wb_code and (wb_code in wb_codes or not re.fullmatch(r"[A-Z]{3}", wb_code)):
+                raise ValueError(f"Некорректный код Всемирного банка для {code}.")
+            if wb_code:
+                wb_codes.add(wb_code)
+            countries[code] = country
+    if not countries:
+        raise ValueError("Словарь стран пуст.")
+    return countries
+
+
+COUNTRY_DICTIONARY = _read_countries(DEBT_DIRECTORY / "debt_countries.tsv")
+
+
+def country_name(code):
+    country = COUNTRY_DICTIONARY[code]
+    return country["wb"] or country["un"] or country["ru"]
+
+
+def country_aliases(code):
+    country = COUNTRY_DICTIONARY[code]
+    keys = ("iso3", "iso2", "ru", "wb", "wb_code", "imf", "imf_code", "un")
+    return list(dict.fromkeys(country[key] for key in keys if country[key]))
+
+
+def _key(value):
+    return "".join(char for char in unicodedata.normalize("NFKD", value).casefold() if char.isalnum())
+
+
+_ALIASES = {}
+for _code in COUNTRY_DICTIONARY:
+    for _value in country_aliases(_code):
+        if _ALIASES.setdefault(_key(_value), _code) != _code:
+            raise ValueError(f"Неоднозначное название или код в словаре стран: {_value}.")
+
+
+def sheet_country_code(values):
+    codes = {_ALIASES[_key(value)] for value in values if isinstance(value, str) and _key(value) in _ALIASES}
+    if len(codes) > 1:
+        raise ValueError(f"Названия и коды в одной строке относятся к разным странам: {sorted(codes)}.")
+    return next(iter(codes), None)
+
+
+from datetime import date
+
+COUNTRIES = list(COUNTRY_DICTIONARY)
+YEAR = date.today().year             # Последний допустимый отчётный год
 EXACT_YEAR = False      # True – взять ровно YEAR
 FORCE_DOWNLOAD = False  # True – запросить детализацию заново
 OFFLINE = False         # True – собрать Excel из кэша без интернета
+OUTPUT_DIR = None       # При необходимости укажи папку для Excel
 
 
 import argparse
 import json
 import re
 import sys
-from datetime import date
 from pathlib import Path
 
 
@@ -302,6 +376,9 @@ DEBT_COUNTRY_LABELS = {
     'ZMB': ('Zambia', 'Замбия'),
     'ZWE': ('Zimbabwe', 'Зимбабве'),
 }
+
+DEBT_COUNTRY_LABELS.update({code: (country_name(code), country["ru"])
+                            for code, country in COUNTRY_DICTIONARY.items()})
 
 
 from concurrent.futures import ThreadPoolExecutor
@@ -623,13 +700,14 @@ def _debt_select(client, catalog, countries, upper, exact):
         if exact:
             break
     for code in remaining:
-        if code not in best:
-            raise ValueError(f"{code}: не найдено ни долга, ни ВВП в выбранном периоде.")
-        selections[code] = best[code]
+        selections[code] = best.get(code) or _empty_observation(
+            code, catalog["names"][code], upper, "В выбранном периоде нет наблюдений долга и ВВП в базах Всемирного банка."
+        )
     return selections
 
 
 def _debt_attach_creditors(client, catalog, selected):
+    selected = {c: p for c, p in selected.items() if not p.get("unavailable_reason")}
     for year in sorted({p["year"] for p in selected.values()}, reverse=True):
         codes = [c for c, p in selected.items() if p["year"] == year]
         client.status(f"Проверяю детализацию IDS по кредиторам за {year} г.")
@@ -684,6 +762,12 @@ def _debt_offline(cache, code, year, exact):
             newest[candidate[0]] = candidate
     return max(newest.values(), key=lambda choice: (choice[2], choice[0]))[3]
 
+def _empty_observation(code, name, upper, reason):
+    return {"code": code, "name": name, "year": upper, "gdp": None, "ppg": None,
+            "multilateral": None, "bonds": None, "bilateral": None, "gg": None,
+            "gg_source_id": None, "creditors": [], "retrieved_utc": _wb_now(),
+            "unavailable_reason": reason}
+
 
 def fetch_debt(root, countries, year, exact_year=False, force=False, offline=False, progress=None):
     """Получить опубликованные долговые показатели Всемирного банка, годовой ВВП и двусторонние позиции."""
@@ -694,50 +778,101 @@ def fetch_debt(root, countries, year, exact_year=False, force=False, offline=Fal
     codes = [str(c).strip().upper() for c in countries]
     if not codes or len(set(codes)) != len(codes) or any(not re.fullmatch(r"[A-Z]{3}", c) for c in codes):
         raise ValueError("Укажи непустой список уникальных трёхбуквенных кодов стран.")
+    latest_period = year == date.today().year and not exact_year
     callback = progress or (lambda message, done: None)
     cache = Path(root) / ".wb-debt-cache"
     results = {}
     def status(message):
         callback(message, len(results))
+    wb_to_iso = {}
+    for iso in codes:
+        wb_code = COUNTRY_DICTIONARY[iso]["wb_code"] if iso in COUNTRY_DICTIONARY else iso
+        if not wb_code:
+            results[iso] = _empty_observation(iso, country_name(iso), year, "В словаре страны отсутствует код Всемирного банка.")
+            status(f"{iso} · нет кода Всемирного банка в словаре")
+        else:
+            if wb_code in wb_to_iso:
+                raise ValueError(f"Две строки запроса ссылаются на одинаковый код ВБ: {wb_code}.")
+            wb_to_iso[wb_code] = iso
     if offline:
-        for code in codes:
-            results[code] = _debt_offline(cache, code, year, exact_year)
-            status(f"{code} · {results[code]['year']} · из локального кэша")
-        return {"results":list(results.values()), "offline":True}
+        for code, iso in wb_to_iso.items():
+            results[iso] = dict(_debt_offline(cache, code, year, exact_year), code=iso)
+            status(f"{iso} · {results[iso]['year']} · из локального кэша")
+        return {"results":[results[iso] for iso in codes], "offline":True, "latest_period":latest_period}
     status("Сверяю даты выпусков IDS, QEDS и WDI")
     releases = _wb_releases(status)
     client = _DebtWB(cache, releases, force, status)
     catalog = client.catalog()
-    if unknown := [code for code in codes if code not in catalog["names"]]:
-        raise ValueError("В справочнике стран Всемирного банка нет: " + ", ".join(unknown))
     release_key = _wb_hash(releases)[:24]
     mode = "exact" if exact_year else "latest"
     missing = []
-    for code in codes:
+    for code, iso in wb_to_iso.items():
+        if code not in catalog["names"]:
+            if iso not in COUNTRY_DICTIONARY:
+                raise ValueError(f"В справочнике стран Всемирного банка нет: {code}")
+            item = _empty_observation(code, country_name(iso), year, "Экономика отсутствует в текущем каталоге Всемирного банка.")
+            _wb_write(cache / "countries" / code / release_key / f"{year}-{mode}.json",
+                      {"releases": releases, "result": item})
+            results[iso] = dict(item, code=iso)
+            status(f"{iso} · нет в каталоге Всемирного банка")
+            continue
         path = cache / "countries" / code / release_key / f"{year}-{mode}.json"
         saved = None if force else _wb_read(path)
         if saved and saved["releases"] == releases and saved["result"]["code"] == code:
-            results[code] = saved["result"]
-            status(f"{code} · {results[code]['year']} · кэш сверён с выпуском ВБ")
+            results[iso] = dict(saved["result"], code=iso)
+            status(f"{code} · {results[iso]['year']} · кэш сверён с выпуском ВБ")
         else:
             missing.append(code)
-    for start in range(0, len(missing), 12):
-        selected = _debt_select(client, catalog, missing[start:start+12], year, exact_year)
+    def load_group(group):
+        selected = _debt_select(client, catalog, group, year, exact_year)
         _debt_attach_creditors(client, catalog, selected)
         if _wb_releases(status) != releases:
             raise RuntimeError("Во время загрузки Всемирный банк обновил один из источников. Повтори запуск.")
-        for code, item in selected.items():
-            path = cache / "countries" / code / release_key / f"{year}-{mode}.json"
-            _wb_write(path, {"releases": releases, "result": item})
-            results[code] = item
-            status(f"{code} · {item['year']} · данные готовы")
-    return {"results": [results[code] for code in codes], "offline":False, "releases":releases}
+        return selected
+
+    groups = [missing[start:start + 12] for start in range(0, len(missing), 12)]
+    # Одновременно загружаются две группы: до восьми запросов к ВБ.
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        for selected in pool.map(load_group, groups):
+            for code, item in selected.items():
+                path = cache / "countries" / code / release_key / f"{year}-{mode}.json"
+                _wb_write(path, {"releases": releases, "result": item})
+                results[wb_to_iso[code]] = dict(item, code=wb_to_iso[code])
+                status(f"{code} · {item['year']} · данные готовы")
+    return {"results": [results[code] for code in codes], "offline":False, "releases":releases, "latest_period":latest_period}
 
 
 # Реестр вручную проверенных выводов страновых докладов МВФ.
 # Дата проверки и год публикации хранятся отдельно от периода денежной статистики.
 # Поля записи: общий риск, год и номер доклада, первичный источник, место в тексте, дата проверки.
 DEBT_RISK_REPORTS = {
+    "KGZ": (
+        "умеренный", 2026, "26/163",
+        "https://www.elibrary.imf.org/view/journals/002/2026/163/article-A003-en.xml",
+        "Debt Sustainability Analysis, сводная таблица: общий и внешний риск долговых затруднений – умеренный.", "2026-12-08",
+    ),
+    "TJK": (
+        "высокий", 2026, "26/001",
+        "https://www.imf.org/-/media/files/publications/cr/2026/english/1tjkea2026001-source-pdf.pdf#page=13",
+        "Обзор МВФ, стр. 13 PDF. Подтверждён высокий риск долговых затруднений по DSA из доклада 25/169.", "2026-12-08",
+    ),
+    "AZE": (
+        "низкий", 2026, "26/112",
+        "https://www.elibrary.imf.org/view/journals/002/2026/112/article-A001-en.xml",
+        "Annex III, Table III.1. Общий риск суверенного стресса – низкий.", "2026-12-08",
+    ),
+    "TKM": (
+        None, None, None, "https://www.imf.org/en/countries/tkm",
+        "Консультации завершены в сентябре 2026 года. Власти не дали согласия на публикацию доклада.", "2026-12-08",
+    ),
+    "BLR": (
+        None, None, None, "https://www.imf.org/en/countries/blr",
+        "Последние консультации по статье IV рассмотрены Советом МВФ в январе 2019 года. Актуальная оценка отсутствует.", "2026-12-08",
+    ),
+    "CUB": (
+        None, None, None, "https://www.imf.org/external/np/sec/memdir/memdate.htm",
+        "Куба прекратила членство в МВФ в 1964 году. Сноска 7 справочника МВФ.", "2026-12-08",
+    ),
     "BRN": (
         None, 2026, '26/253',
         'https://www.elibrary.imf.org/view/journals/002/2026/253/article-A001-en.xml',
@@ -868,9 +1003,12 @@ def debt_risk(code):
     if report is None:
         report = (None, None, None, None, "Для этой страны доклад МВФ ещё не проверен.", None)
     rating, year, number, url, locator, checked = report
+    framework = None
+    if rating is not None:
+        framework = "IMF / World Bank LIC DSF" if code in {"KGZ", "TJK"} else "IMF SRDSF"
     return {
         "rating": rating, "rating_year": year, "rating_report": number, "rating_url": url,
-        "rating_locator": locator, "rating_framework": "IMF SRDSF" if rating is not None else None,
+        "rating_locator": locator, "rating_framework": framework,
         "rating_checked": checked,
     }
 
@@ -934,6 +1072,9 @@ def prepare_debt_rows(dataset):
         if (code, year) == ("BRN", 2024) and row["gg"] is None:
             row.update(gg=0, gg_zero_inferred=True, gg_source="https://www.elibrary.imf.org/view/journals/002/2026/253/article-A001-en.xml")
             notes.append("Ноль по сектору госуправления выведен из указания об отсутствии госдолга в IMF 26/253, Table 1, footnote 2. Гарантии отдельно не оценены.")
+        row["debt_year"] = year if row["ppg"] is not None or row["gg"] is not None else None
+        if row["debt_year"] is None and row["gdp"] is not None:
+            notes.append(f"Данные о долге отсутствуют. За {year} год в строке приведён только ВВП.")
         if row["ppg"] is None:
             row["source"] = "PPG недоступен" if row["gg"] is None else "PPG недоступен; см. внешний долг госуправления"
             notes.append(f"За {year} год в IDS нет опубликованного итога PPG.")
@@ -955,6 +1096,9 @@ def prepare_debt_rows(dataset):
         if not row["complete_split"] and row["ppg"] is not None:
             notes.append("Нет полной сверенной разбивки двустороннего долга. Показаны доступные позиции по кредиторам.")
         row["note"] = " ".join(notes) or None
+        if row.get("unavailable_reason"):
+            row["note"] = row["unavailable_reason"]
+            row["year"] = None
         result.append(row)
     return result
 
@@ -1007,11 +1151,11 @@ def _debt_ratio(sheet, cache, row, column, numerator_ref, denominator_ref, numer
         _debt_formula(sheet, cache, row, column, formula, numerator / denominator * 100)
 
 
-def _debt_save(book, cache, folder, rows):
+def _debt_save(book, cache, folder, rows, *, full_export):
     """Записать формулы и вычисленные значения в одной книге, затем опубликовать готовый файл."""
     stamp = datetime.now().strftime("%Y%m%d_%H%M%S_%f")
-    years = sorted({r["year"] for r in rows})
-    period = str(years[0]) if len(years) == 1 else f"{years[0]}-{years[-1]}"
+    years = sorted({r["year"] for r in rows if r["year"] is not None})
+    period = "-".join(map(str, sorted(set(years[:1] + years[-1:])))) if years else "без_наблюдений"
     folder.mkdir(exist_ok=True, parents=True)
     prefix = f"Внешний_долг_{len(rows)}_{period}_{stamp}"
     with TemporaryDirectory(prefix=".долг-", dir=folder) as work:
@@ -1037,14 +1181,14 @@ def _debt_save(book, cache, folder, rows):
                         raise ValueError("Не удалось записать результаты формул.")
                     data = ElementTree.tostring(parsed, encoding="utf-8")
                 dest.writestr(info, data)
-        target = folder / f"{prefix}.xlsx"
-        if target.exists():
+        target = folder / ("Внешний_долг_все_страны.xlsx" if full_export else f"{prefix}.xlsx")
+        if not full_export and target.exists():
             target = folder / f"{prefix}_{Path(work).name.split('-')[-1]}.xlsx"
         os.replace(final, target)
     return target
 
 
-def write_debt_workbook(root, rows, dataset):
+def write_debt_workbook(root, rows, dataset, *, latest_file=False, output_dir=None):
     """Сохранить шаблон debt, обзор, исходные суммы, кредиторов и описание источников."""
     if not rows:
         raise ValueError("Нет строк для книги внешнего долга.")
@@ -1054,7 +1198,13 @@ def write_debt_workbook(root, rows, dataset):
     overview, data, cred, guide = [book.create_sheet(title) for title in ("Обзор", "Данные", "Кредиторы", "Методика")]
     cache = {s.title: {} for s in book}
     widths = [24,18,23,23,19,29,24,29,23,21,50,4,15,78,4,29,23,29,23,28,28] + [28]*70 + [14,26,25,17,44,30]
-    _debt_header(debt, zip(DEBT_HEADERS, widths, strict=True))
+    headers = DEBT_HEADERS.copy()
+    latest_debt_year = max((r["debt_year"] for r in rows if r["debt_year"] is not None), default=None)
+    if latest_debt_year is None:
+        headers[0] = f"country_name, {date.today().year} (год выгрузки, данных о долге нет)"
+    else:
+        headers[0] = f"country_name, {latest_debt_year}"
+    _debt_header(debt, zip(headers, widths, strict=True))
     _debt_header(overview, [("Страна",24),("PPG, млрд долл. США",23),("PPG, % ВВП",19),
         ("Внешний долг госуправления, млрд долл. США",28),("Внешний долг госуправления, % ВВП",28),
         ("Оценка долгового риска МВФ",25),("Год отчёта МВФ",17),("Год данных",16),("Примечание",85)])
@@ -1073,7 +1223,7 @@ def write_debt_workbook(root, rows, dataset):
         ("Тип кредитора",24),("Двусторонний долг, долл. США",28),("Доля PPG, %",23),(None,4),("Источник",65)])
     _debt_header(guide, [("Показатель",32),("Определение и источник",108)], "A2")
     guidance = [
-        ("Шаблон", "Лист debt повторяет все 97 полей шаблона A:CS. Фактический год каждой строки записан в CN (debt_year)."),
+        ("Шаблон", "Лист debt повторяет все 97 полей шаблона A:CS. В CN (debt_year) указан год наблюдения по долгу. Если имеется только ВВП, его год указан на листе «Данные», а CN оставлен пустым."),
         ("PPG", "Долгосрочный внешний государственный и гарантированный государством долг перед нерезидентами. Источник – International Debt Statistics Всемирного банка."),
         ("Госуправление", "QEDS, долг сектора General Government перед нерезидентами на конец IV квартала, все сроки. На листе debt это CO (доллары США) и CP (% ВВП)."),
         ("ВВП", "Номинальный ВВП за тот же календарный год в текущих долларах США: WDI, NY.GDP.MKTP.CD."),
@@ -1081,9 +1231,10 @@ def write_debt_workbook(root, rows, dataset):
         ("Кредиторы", "В топ входят до двух отдельных стран с положительной суммой. Совместные и нераспределённые кредиторы учитываются в сумме позиций и остаются в прочих."),
         ("Прочие", "Из PPG вычтены долг международным организациям, облигации и позиции двух крупнейших стран-кредиторов. Расчёт выполняется при доступной разбивке."),
         ("Пропуски", "Пустая ячейка означает отсутствие опубликованного значения или данных, необходимых для расчёта. Опубликованное нулевое значение сохраняется числом."),
-        ("Риск МВФ", "Используется опубликованная оценка долгового риска из странового отчёта. Её год и источник приводятся отдельно от года долговой статистики. Список проверенных документов встроен в загрузчик."),
+        ("Риск МВФ", "Используется опубликованная оценка долгового риска из странового отчёта. Её год и источник приводятся отдельно от года долговой статистики. Список проверенных документов встроен в загрузчик и обновляется вручную. Методика указана отдельно в rating_framework: SRDSF для риска суверенного стресса, LIC DSF для общего риска долговых затруднений."),
         ("Режим выгрузки", "Использован локальный кэш без проверки новых публикаций." if dataset.get("offline") else "При сборке проверены публикации Всемирного банка."),
     ]
+    guidance.append(("Год в A1", "Заголовок A1 листа debt показывает самый свежий год наблюдения по долгу среди выбранных стран. Год для каждой страны указан в CN. Если наблюдений нет по всем странам, в A1 указан год формирования книги с пояснением."))
     for j, (label, text) in enumerate(guidance, 2):
         _debt_put(guide, j, 1, label)
         _debt_put(guide, j, 2, text, wrap=True)
@@ -1104,7 +1255,7 @@ def write_debt_workbook(root, rows, dataset):
         data.row_dimensions[n].height = 70
         for i, value in ((1,row["name"]),(2,row.get("rating")),(6,one.get("name")),(8,two.get("name")),
                          (11,row["source"]),(13,("yes" if ppg == 0 else "no") if ppg is not None else None),
-                         (14,row["note"]),(16,one.get("name")),(18,two.get("name")),(92,row["year"]),
+                         (14,row["note"]),(16,one.get("name")),(18,two.get("name")),(92,row["debt_year"]),
                          (95,row.get("rating_year")),(96,row.get("rating_framework"))):
             _debt_put(debt,n,i,value,wrap=i in (6,8,11,14,16,18,96))
         debt.row_dimensions[n].height = 60
@@ -1125,7 +1276,7 @@ def write_debt_workbook(root, rows, dataset):
             if residual < -max(1, abs(ppg) * 1e-9):
                 raise ValueError(f"{row['code']}: сумма частей PPG выше итога.")
             _debt_formula(debt,cache,n,10,f'C{n}-SUM(D{n}:E{n},G{n},I{n})',residual / gdp * 100)
-        for i,v in ((1,row["name_ru"]),(6,row.get("rating")),(7,row.get("rating_year")),(8,row["year"]),(9,row["note"])):
+        for i,v in ((1,row["name_ru"]),(6,row.get("rating")),(7,row.get("rating_year")),(8,row["debt_year"]),(9,row["note"])):
             _debt_put(overview,n,i,v,wrap=i==9)
         overview.row_dimensions[n].height = 56
         for col, raw_col, val in ((2,"E",ppg),(4,"O",gg)):
@@ -1147,19 +1298,785 @@ def write_debt_workbook(root, rows, dataset):
     for s in book:
         s.auto_filter.ref = s.dimensions
     try:
-        return _debt_save(book, cache, Path(root)/"outputs", rows)
+        full_export = (dataset.get("latest_period", latest_file)
+                       and len(rows) == len(COUNTRY_DICTIONARY)
+                       and {row["code"] for row in rows} == COUNTRY_DICTIONARY.keys())
+        if output_dir is None:
+            output_dir = Path(root) if full_export else Path.home() / "Downloads"
+        return _debt_save(book, cache, Path(output_dir).expanduser().resolve(), rows, full_export=full_export)
     finally:
         book.close()
 
 
-def run_export(root, selected, year, exact_year, force, offline, phase, note):
+from decimal import Decimal, ROUND_HALF_UP
+from openpyxl import load_workbook
+
+SOURCE_COLUMNS = {'debt_level': 'rating', 'ppg_debt_to_gdp_pct': 'ppg_debt_to_gdp_pct',
+                  'multilateral_gdp': 'multilateral_gdp', 'bonds_gdp': 'bonds_gdp',
+                  'top1_debt_country': 'top1_debt_country', 'top1_debt_value': 'top1_debt_value',
+                  'top2_debt_country': 'top2_debt_country', 'top2_debt_value': 'top2_debt_value',
+                  'debt_others': 'others', 'debt_source': 'source',
+                  'debt_is_zero': 'isDebtZero', 'debt_alt_comment': 'debt_alt_comment'}
+
+NUMERIC_KEYS = ('ppg_debt_to_gdp_pct', 'multilateral_gdp', 'bonds_gdp',
+                'top1_debt_value', 'top2_debt_value', 'debt_others')
+
+CHART_ID = 'p1-debt_treemap'
+
+CREDITORS = {'Japan': 'Япония', 'Russian Federation': 'Россия', 'Germany, Fed. Rep. of': 'Германия',
+             'France': 'Франция', 'Kuwait': 'Кувейт', 'China': 'Китай', 'Sweden': 'Швеция',
+             'United Arab Emirates': 'ОАЭ'}
+
+def build_debt_chart(record):
+    if record['debt_status'] != 'reported':
+        return None
+    nodes = []
+    for path, key, color in [(['Международные организации', 'Международные организации'], 'multilateral_gdp', '#80B5DC'),
+                             (['Облигации', 'Облигации'], 'bonds_gdp', '#C0DAEE')]:
+        if record[key] > 0:
+            nodes.append({'path': path, 'value': record[key] / 100, 'color': color})
+    for index in (1, 2):
+        value = record[f'top{index}_debt_value']
+        if value > 0:
+            raw = record[f'top{index}_debt_country']
+            nodes.append({'path': ['Двусторонние кредиты', CREDITORS.get(raw, raw)],
+                          'value': value / 100, 'color': '#112C3F'})
+    if record['debt_others'] > 0:
+        nodes.append({'path': ['Двусторонние кредиты', 'Другие'], 'value': record['debt_others'] / 100, 'color': '#112C3F'})
+    return {'kind': 'treemap', 'nodes': nodes, 'empty': False,
+            'sourceYear': record['debt_year'], 'sourceUnit': 'percent-gdp', 'valueScale': .01,
+            'totalShare': record['ppg_debt_to_gdp_pct'] / 100,
+            'nativeTitle': f'Внешний публичный и гарантированный долг, {record["debt_year"]} г., % ВВП'}
+
+def build_debt_text(record):
+    year = record['debt_year']
+    total = record['ppg_debt_to_gdp_pct']
+    level = 'нет данных' if total is None else f'{Decimal(str(total)).quantize(Decimal("1"), rounding=ROUND_HALF_UP)}% ВВП'
+    caption = [[f'Внешний публичный и гарантированный долг в {year} г. – {level}']]
+    if record.get('debt_level'):
+        caption.append(['Риск невыплаты – ', record['debt_level']])
+    source = record.get('debt_source') or ''
+    urls = record.get('debt_source_urls') or []
+    source_text = [['Источник: ', {'t': source, 'href': urls[0]}]] if source and urls else [[f'Источник: {source}' if source else '']]
+    note = [[record.get('debt_alt_comment') or '']]
+    gg_value = record.get('debt_gg_external_debt_gdp_pct')
+    gg_year = record.get('debt_gg_year')
+    if record['debt_status'] == 'unavailable' and gg_value is not None and gg_year is not None:
+        amount = Decimal(str(gg_value)).quantize(Decimal('1'), rounding=ROUND_HALF_UP)
+        note = [[f'Внешний долг сектора госуправления – {amount}% ВВП, {gg_year} г.']]
+        comment = record.get('debt_alt_comment') or ''
+        note.extend([[part] for part in re.split(r'(?<=\.)\s+(?=[А-ЯA-Z])', comment, maxsplit=1) if part])
+        if record.get('debt_gg_source'):
+            period = record.get('debt_gg_period') or f'{gg_year} г.'
+            source_text = [[f'Источник: {record["debt_gg_source"]}, {period}, сектор госуправления. PPG – нет данных.']]
+    return {'p1-debt_title': [['Финансы']], 'p1-debt_caption': caption,
+            'p1-debt_source': source_text, 'p1-debt_note': note}
+
+
+SHEET_COLUMNS = {
+    source: key for key, source in SOURCE_COLUMNS.items() if key != "debt_is_zero"
+}
+SHEET_COLUMNS.update({key: key for key in (
+    "isDebtZero", "debt_year", "gg_external_debt_usd", "gg_external_debt_gdp_pct",
+    "rating_report_year", "rating_framework", "source_ppg_url", "source_gg_url",
+)})
+PERCENT_COLUMNS = {*NUMERIC_KEYS, "gg_external_debt_gdp_pct"}
+NUMBER_COLUMNS = {*PERCENT_COLUMNS, "gg_external_debt_usd", "debt_year", "rating_report_year"}
+
+
+def country_scope():
+    return [{"code": code, "name": country["ru"], "nameWb": country["wb"], "nameImf": country["imf"]}
+            for code, country in COUNTRY_DICTIONARY.items()]
+
+
+def make_brief(debt, code):
+    record = {key: debt[column] for key, column in SOURCE_COLUMNS.items()}
+    total, year = record["ppg_debt_to_gdp_pct"], debt["debt_year"]
+    gg = debt["gg_external_debt_gdp_pct"]
+    ppg_url = debt["source_ppg_url"]
+    gg_url = debt["source_gg_url"]
+    urls = [url for url in (ppg_url, gg_url) if url]
+    record.update(
+        debt_status="unavailable" if total is None else "zero" if total == 0 else "reported",
+        debt_source_sheet="debt", debt_year=year, debt_source_urls=urls,
+        debt_gg_external_debt_gdp_pct=gg, debt_gg_external_debt_usd=debt["gg_external_debt_usd"],
+        debt_gg_year=year if gg is not None else None, debt_gg_source="QEDS" if gg_url else None,
+        debt_source_unit="percent-gdp", debt_is_zero=record["debt_is_zero"] == "yes",
+    )
+    text = build_debt_text(record)
+    if year is None:
+        text["p1-debt_caption"] = [["Внешний государственный и гарантированный государством долг – нет данных."]]
+        text["p1-debt_note"] = [["В IDS и QEDS нет опубликованных значений по внешнему долгу."]]
+    if debt["rating"] and debt["rating_framework"]:
+        risk = "Риск суверенного стресса" if "SRDSF" in debt["rating_framework"] else "Риск долговых затруднений"
+        text["p1-debt_caption"] = [text["p1-debt_caption"][0], [f"{risk} – {debt['rating']} (МВФ, {debt['rating_report_year']} г.)"]]
+    if not ppg_url and not gg_url:
+        text["p1-debt_source"] = [["Источник: Всемирный банк, IDS и QEDS."]]
+    if not COUNTRY_DICTIONARY[code]["wb_code"] and year is None:
+        text["p1-debt_note"] = [["В словаре для этой страны отсутствует код Всемирного банка."]]
+        text["p1-debt_source"] = [["Источник: словарь стран и территорий."]]
+    chart = None
+    if record["debt_status"] == "reported":
+        keys = ("multilateral_gdp", "bonds_gdp", "top1_debt_value", "top2_debt_value", "debt_others")
+        parts = [record[key] for key in keys]
+        if all(value is not None for value in parts):
+            if not math.isclose(sum(parts), total, abs_tol=1e-8):
+                raise ValueError(f"Сумма компонентов долга расходится с итогом для {code}.")
+            chart = build_debt_chart(record)
+        else:
+            text["p1-debt_note"] = [["Полная разбивка долга по кредиторам отсутствует."]]
+    return {"data": record, "text": text, "charts": {CHART_ID: chart}}
+
+
+def prepare_payload(path):
+    workbook = load_workbook(path, data_only=True, read_only=True)
+    try:
+        raw_rows = iter(workbook["Данные"].values)
+        raw_headers = next(raw_rows)
+        by_name = {}
+        for row in raw_rows:
+            raw = dict(zip(raw_headers, row))
+            if raw["Страна"] in by_name:
+                raise ValueError("Название страны повторяется на листе «Данные».")
+            by_name[raw["Страна"]] = raw
+        debt_rows = iter(workbook["debt"].rows)
+        headers = [cell.value for cell in next(debt_rows)]
+        if not str(headers[0]).startswith("country_name"):
+            raise ValueError("Не найден заголовок страны в выгрузке.")
+        records = {}
+        for row in debt_rows:
+            raw = by_name.pop(row[0].value)
+            code = raw["Код"]
+            if code not in COUNTRY_DICTIONARY or code in records:
+                raise ValueError(f"Неожиданная или повторяющаяся страна в выгрузке: {code}.")
+            values = {}
+            for key, cell in zip(headers[1:], row[1:]):
+                if key is None:
+                    continue
+                if cell.data_type == "e" or key in values:
+                    raise ValueError(f"Ошибка Excel или повтор заголовка {key} для {code}.")
+                values[key] = cell.value
+            country = COUNTRY_DICTIONARY[code]
+            records[code] = {"code": code, "country": country_name(code), "name_ru": country["ru"],
+                             "iso2": country["iso2"], "imf_name": country["imf"], "un_name": country["un"],
+                             "wb_code": country["wb_code"], "aliases": country_aliases(code), "debt": values,
+                             "source_ppg_url": raw["Источник PPG"],
+                             "source_gg_url": raw["Источник долга госуправления"]}
+        if set(records) != COUNTRY_DICTIONARY.keys() or by_name:
+            missing = ", ".join(sorted(COUNTRY_DICTIONARY.keys() - records))
+            raise ValueError(f"Состав долговой выгрузки расходится со словарём. Отсутствуют: {missing}.")
+        return {"version": 2, "rows": [records[code] for code in COUNTRY_DICTIONARY]}
+    finally:
+        workbook.close()
+
+
+def sheet_value(cell, column):
+    if cell.data_type == "e":
+        raise ValueError(f"Ошибка в Sheet1!{cell.coordinate}: {cell.value}")
+    value = cell.value
+    if value in (None, ""):
+        return None
+    if column not in NUMBER_COLUMNS:
+        if not isinstance(value, str):
+            raise ValueError(f"Ожидался текст в Sheet1!{cell.coordinate}.")
+        return value
+    if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value):
+        raise ValueError(f"Ожидалось число в Sheet1!{cell.coordinate}.")
+    if column in PERCENT_COLUMNS:
+        if "%" not in cell.number_format:
+            raise ValueError(f"Ожидался процентный формат в Sheet1!{cell.coordinate}.")
+        return value * 100
+    return value
+
+
+def dashboard_rows(path):
+    workbook = load_workbook(path, data_only=True, read_only=True)
+    try:
+        rows = iter(workbook["Sheet1"].rows)
+        headers = [cell.value for cell in next(rows)]
+        identities = ("debt_iso3", "ISO", "name_IMF", "name_WB", "name_UN", "name_ru")
+        wanted = {*identities, *SHEET_COLUMNS.values()}
+        if any(headers.count(key) != 1 for key in wanted):
+            raise ValueError("На Sheet1 отсутствуют или повторяются поля внешнего долга. Обновите данные кнопкой.")
+        indexes = {key: headers.index(key) for key in wanted}
+        records = {}
+        for row in rows:
+            code = sheet_country_code(row[indexes[key]].value for key in identities)
+            if code is None:
+                continue
+            debt = {key: sheet_value(row[indexes[column]], column) for key, column in SHEET_COLUMNS.items()}
+            if not debt["source"]:
+                raise ValueError(f"В Sheet1 нет рассчитанных данных о долге для {code}. Обновите данные кнопкой.")
+            if code in records and records[code] != debt:
+                raise ValueError(f"Значения долга в строках {code} на Sheet1 расходятся. Обновите данные кнопкой.")
+            records[code] = debt
+        if set(records) != COUNTRY_DICTIONARY.keys():
+            missing = ", ".join(sorted(COUNTRY_DICTIONARY.keys() - records))
+            raise ValueError(f"В Sheet1 отсутствуют страны словаря: {missing}. Обновите данные кнопкой.")
+        result = []
+        for country in country_scope():
+            debt = records[country["code"]]
+            result.append({**country, "year": debt["debt_year"], "ppgPct": debt["ppg_debt_to_gdp_pct"],
+                           "ggPct": debt["gg_external_debt_gdp_pct"], "brief": make_brief(debt, country["code"])})
+        return result
+    finally:
+        workbook.close()
+
+
+EXCEL_SYNC_POWERSHELL = r"""param(
+    [Parameter(Mandatory)][string]$Workbook,
+    [Parameter(Mandatory)][string]$Payload,
+    [Parameter(Mandatory)][string]$DictionaryPath
+)
+# Run with Windows PowerShell 5.1 -STA in the desktop user's session.
+$ErrorActionPreference = 'Stop'
+[Console]::OutputEncoding = [Text.UTF8Encoding]::new($false)
+$fullPath = (Resolve-Path -LiteralPath $Workbook).ProviderPath
+$inputData = Get-Content -LiteralPath $Payload -Raw -Encoding UTF8 | ConvertFrom-Json
+$dictionary = @(Import-Csv -LiteralPath $DictionaryPath -Delimiter ([char]9) -Encoding UTF8)
+$countryCodes = @($dictionary | ForEach-Object { $_.'ISO-3' })
+# Existing Sheet1 names use a different prefix for some of the native debt fields.
+$fieldMap = [ordered]@{
+    rating='debt_level'; ppg_debt_to_gdp_pct='ppg_debt_to_gdp_pct'
+    multilateral_gdp='multilateral_gdp'; bonds_gdp='bonds_gdp'
+    top1_debt_country='top1_debt_country'; top1_debt_value='top1_debt_value'
+    top2_debt_country='top2_debt_country'; top2_debt_value='top2_debt_value'
+    others='debt_others'; source='debt_source'; debt_year='debt_year'
+    gg_external_debt_usd='gg_external_debt_usd'; gg_external_debt_gdp_pct='gg_external_debt_gdp_pct'
+    rating_report_year='rating_report_year'; rating_framework='rating_framework'
+    isDebtZero='isDebtZero'; debt_alt_comment='debt_alt_comment'
+    source_ppg_url='source_ppg_url'; source_gg_url='source_gg_url'
+}
+$percentFields = @('ppg_debt_to_gdp_pct','multilateral_gdp','bonds_gdp','top1_debt_value',
+    'top2_debt_value','others','gg_external_debt_gdp_pct')
+$urls = @('source_ppg_url','source_gg_url')
+$uniqueCodes = @($inputData.rows | ForEach-Object { $_.code } | Sort-Object -Unique)
+if ($inputData.version -ne 2 -or !$countryCodes.Count -or $inputData.rows.Count -ne $countryCodes.Count -or
+    (Compare-Object $countryCodes $uniqueCodes)) {
+    throw 'Набор кодов в выгрузке отличается от словаря стран.'
+}
+$aliases = @{}
+function NameKey([string]$name) {
+    return ($name.Normalize([Text.NormalizationForm]::FormKD).ToLowerInvariant() -replace '[^\p{L}\p{Nd}]','')
+}
+foreach($row in $inputData.rows) {
+    foreach ($alias in $row.aliases) {
+        $key = NameKey $alias
+        if (!$key) { continue }
+        if ($aliases.ContainsKey($key) -and $aliases[$key] -ne $row.code) { throw "Неоднозначное название в словаре: $alias." }
+        $aliases[$key] = $row.code
+    }
+}
+
+# Find a workbook open in any Excel instance, without opening or activating it.
+Add-Type -TypeDefinition @'
+using System;
+using System.Collections.Generic;
+using System.Runtime.InteropServices;
+using System.Runtime.InteropServices.ComTypes;
+using System.Text;
+public static class DebtRunningBook {
+    [DllImport("ole32.dll")] static extern int GetRunningObjectTable(int reserved, out IRunningObjectTable table);
+    [DllImport("ole32.dll")] static extern int CreateBindCtx(int reserved, out IBindCtx context);
+    public static object Find(string fullPath) {
+        IRunningObjectTable table; IBindCtx context; IEnumMoniker enumerator;
+        Marshal.ThrowExceptionForHR(GetRunningObjectTable(0, out table));
+        Marshal.ThrowExceptionForHR(CreateBindCtx(0, out context));
+        table.EnumRunning(out enumerator);
+        var item = new IMoniker[1];
+        while (enumerator.Next(1, item, IntPtr.Zero) == 0) {
+            try {
+                string name; item[0].GetDisplayName(context, null, out name);
+                if (String.Equals(name, fullPath, StringComparison.OrdinalIgnoreCase)) {
+                    object book; table.GetObject(item[0], out book); return book;
+                }
+            } catch (COMException) { /* An unrelated app may already have closed. */ }
+            finally { if (item[0] != null) Marshal.ReleaseComObject(item[0]); }
+        }
+        return null;
+    }
+    delegate bool EnumWindow(IntPtr handle, IntPtr param);
+    [DllImport("user32.dll")] static extern bool EnumWindows(EnumWindow callback, IntPtr param);
+    [DllImport("user32.dll")] static extern bool EnumChildWindows(IntPtr parent, EnumWindow callback, IntPtr param);
+    [DllImport("user32.dll", CharSet=CharSet.Unicode)] static extern int GetClassName(IntPtr handle, StringBuilder name, int length);
+    [DllImport("oleacc.dll")] static extern int AccessibleObjectFromWindow(IntPtr window, uint objectId,
+        ref Guid iid, [MarshalAs(UnmanagedType.IDispatch)] out object result);
+    static string ClassName(IntPtr handle) {
+        var name = new StringBuilder(80); GetClassName(handle, name, name.Capacity); return name.ToString();
+    }
+    // A second Excel process may not have a registered file moniker yet.
+    // NativeOM exposes each Excel window's own object model without activating it.
+    public static object[] ExcelWindows() {
+        var windows = new List<object>();
+        EnumWindows(delegate(IntPtr top, IntPtr unused) {
+            if (ClassName(top) == "XLMAIN") EnumChildWindows(top, delegate(IntPtr child, IntPtr ignored) {
+                if (ClassName(child) != "EXCEL7") return true;
+                Guid iid = new Guid("00020400-0000-0000-C000-000000000046"); object found;
+                if (AccessibleObjectFromWindow(child, 0xfffffff0, ref iid, out found) == 0 && found != null)
+                    windows.Add(found);
+                return false;
+            }, IntPtr.Zero);
+            return true;
+        }, IntPtr.Zero);
+        return windows.ToArray();
+    }
+}
+'@
+
+function ColumnName([int]$index) {
+    $letters = ''
+    while ($index -gt 0) {
+        $index--
+        $letters = [char](65 + $index % 26) + $letters
+        $index = [math]::Floor($index / 26)
+    }
+    return $letters
+}
+
+function Headers($sheet, [int]$row, $wanted) {
+    $used = $sheet.UsedRange
+    $last = $used.Column + $used.Columns.Count - 1
+    $range = $sheet.Range("A${row}:$(ColumnName $last)$row")
+    $cells = $range.Value2
+    $columns = @{}
+    for ($i=1; $i -le $last; $i++) {
+        $name = [string]$cells[1,$i]
+        if ($name -and $wanted -contains $name) {
+            if ($columns.ContainsKey($name)) { throw "Повторяющийся заголовок $name на листе $($sheet.Name)." }
+            $columns[$name] = $i
+        }
+    }
+    return @{ Columns=$columns; Last=$last }
+}
+
+function CountryRows($sheet, [int]$start, [int]$width, [int]$isoColumn) {
+    $used = $sheet.UsedRange
+    $last = $used.Row + $used.Rows.Count - 1
+    $items = $sheet.Range("A1:$(ColumnName ([Math]::Max(2,$width)))$last").Value2
+    $iso = if ($isoColumn -gt 0) { ,$sheet.Range("$(ColumnName $isoColumn)1:$(ColumnName $isoColumn)$last").Value2 }
+    $found = @{}
+    $lastName = $start-1
+    $maxNumber = 0
+    for ($i=$start; $i -le $last; $i++) {
+        $code = $null
+        if ($iso -and $iso[$i,1]) { $code = $aliases[(NameKey $iso[$i,1])] }
+        for ($j=1; $j -le $width; $j++) {
+            $v = $items[$i,$j]
+            if ($null -eq $v -or $v -ceq '') { continue }
+            $lastName = $i
+            if ($width -gt 1 -and $j -eq 1) {
+                if ($v -is [double]) { $maxNumber = [Math]::Max($maxNumber, [int]$v) }
+                continue
+            }
+            $candidate = $aliases[(NameKey ([string]$v))]
+            if (!$candidate) { continue }
+            if ($code -and $code -ne $candidate) { throw "Разные страны в строке $i листа $($sheet.Name)." }
+            $code = $candidate
+        }
+        if ($code) { $found[$code] = @($found[$code] | Where-Object { $_ }) + $i }
+    }
+    return @{ Rows=$found; Last=$last; LastName=$lastName; MaxNumber=$maxNumber }
+}
+
+function DebtValue($row, [string]$key) {
+    if ($urls -contains $key) { return $row.$key }
+    return $row.debt.$key
+}
+
+function SameValue($left, $right) {
+    if ($null -eq $left) { return ($null -eq $right -or ($right -is [string] -and $right.Length -eq 0)) }
+    if ($left -is [string]) { return ($right -is [string] -and $left -ceq $right) }
+    if ($null -eq $right -or $right -is [string] -or $right -is [bool]) { return $false }
+    return ([Math]::Abs([double]$left-[double]$right) -le [Math]::Max(1e-14, [Math]::Abs([double]$left)*1e-14))
+}
+
+# Log each individual change in the open workbook so a calculation/validation/save
+# failure can restore only our cells. Group adjacent cells into single COM writes.
+function SetRangeProperty($range, [string]$property, $value) {
+    $argsForExcel = [object[]]::new(1)
+    $argsForExcel[0] = $value.PSObject.BaseObject
+    try {
+        $null = $range.GetType().InvokeMember($property, [Reflection.BindingFlags]::SetProperty,
+            $null, $range, $argsForExcel, [Globalization.CultureInfo]::GetCultureInfo('en-US'))
+    } catch {
+        if ($value -isnot [array] -or $value.Rank -ne 2) {
+            throw ("Excel: {0}!{1} ({2}): {3}" -f $range.Worksheet.Name,$range.Address(),$property,$_.Exception.GetBaseException().Message)
+        }
+        # Some Excel builds reject a mixed SAFEARRAY. Use the same values cell by cell.
+        for ($r = 0; $r -lt $value.GetLength(0); $r++) {
+            for ($c = 0; $c -lt $value.GetLength(1); $c++) {
+                $cell = $range.Cells.Item($r+1,$c+1)
+                $item = $value[($r+$value.GetLowerBound(0)),($c+$value.GetLowerBound(1))]
+                if ($null -eq $item) { $null = $cell.ClearContents() }
+                else { SetRangeProperty $cell $property $item }
+            }
+        }
+    }
+}
+
+function SetBlock($sheet, [int]$row, [int]$start, [int]$end, $values, [bool]$formula) {
+    $range = $sheet.Range("$(ColumnName $start)${row}:$(ColumnName $end)${row}")
+    if (!$ownExcel) { $journal.Add(@{ Range=$range; Formula=$range.Formula }) }
+    $width = $end - $start + 1
+    $matrix = New-Object 'object[,]' 1,$width
+    for ($i=0; $i -lt $width; $i++) {
+        $v = $values[($i+$start)]
+        if ($null -ne $v -and $v -isnot [string]) { $v = [double]$v }
+        if ($null -ne $v) { $matrix[0,$i] = $v.PSObject.BaseObject }
+    }
+    if ($width -eq 1) {
+        $scalar = $matrix[0,0]
+        if ($null -eq $scalar) { $null = $range.ClearContents() }
+        elseif ($formula) { SetRangeProperty $range 'Formula' $scalar }
+        else { SetRangeProperty $range 'Value2' $scalar }
+    } elseif ($formula) { SetRangeProperty $range 'Formula' $matrix }
+    else { SetRangeProperty $range 'Value2' $matrix }
+}
+
+function WriteColumns($sheet, [int]$row, $values, [bool]$formula) {
+    $numbers = @($values.Keys | Sort-Object)
+    if ($numbers.Count -eq 0) { return }
+    $start = $prev = $numbers[0]
+    foreach ($c in $numbers | Select-Object -Skip 1) {
+        if ($c -ne $prev+1) {
+            SetBlock $sheet $row $start $prev $values $formula
+            $start = $c
+        }
+        $prev = $c
+    }
+    SetBlock $sheet $row $start $prev $values $formula
+}
+
+function SheetFormula([int]$row, [int]$source, [int]$summaryKey, [int]$debtKey, [int]$last, [bool]$percent) {
+    $letter = ColumnName $source
+    $ref = ('INDEX(debt!${0}$3:${0}${4},MATCH(${1}{2},debt!${3}$3:${3}${4},0))' -f $letter,(ColumnName $summaryKey),$row,(ColumnName $debtKey),$last)
+    $result = if ($percent) { "$ref/100" } else { $ref }
+    return ('=IF(ISBLANK({0}),"",{1})' -f $ref,$result)
+}
+
+$app = $null
+$book = $null
+$ownExcel = $false
+$lockedUI = $false
+$journal = [Collections.Generic.List[object]]::new()
+$formats = [Collections.Generic.List[object]]::new()
+$saved = $false
+$priorCalculation = $null
+$errorText = ''
+$hash = [BitConverter]::ToString([Security.Cryptography.SHA256]::Create().ComputeHash(
+    [Text.Encoding]::UTF8.GetBytes($fullPath.ToUpperInvariant()))).Replace('-','')
+$mutex = [Threading.Mutex]::new($false, "Local\AtlanticDebt-$hash")
+$owned = $false
+try {
+    try { $owned = $mutex.WaitOne(0) } catch [Threading.AbandonedMutexException] { $owned = $true }
+    if (!$owned) { throw 'Уже идёт обновление основной книги.' }
+    $book = [DebtRunningBook]::Find($fullPath)
+    if (!$book) {
+        try { $active = [Runtime.InteropServices.Marshal]::GetActiveObject('Excel.Application') }
+        catch [Runtime.InteropServices.COMException] { $active = $null }
+        if ($active) {
+            foreach ($item in $active.Workbooks) {
+                if ($item.FullName -eq $fullPath) { $book = $item; break }
+            }
+        }
+    }
+    if (!$book) {
+        foreach ($window in [DebtRunningBook]::ExcelWindows()) {
+            foreach ($item in $window.Application.Workbooks) {
+                if ($item.FullName -eq $fullPath) { $book = $item; break }
+            }
+            if ($book) { break }
+        }
+    }
+    if ($book) {
+        $app = $book.Application
+    } else {
+        $app = New-Object -ComObject Excel.Application
+        $ownExcel = $true
+        $app.Visible = $false
+        $app.DisplayAlerts = $false
+        $app.EnableEvents = $false
+        $app.AutomationSecurity = 3
+        $book = $app.Workbooks.Open($fullPath,0,$false)
+    }
+    if ($book.FullName -ne $fullPath -or $book.ReadOnly) { throw 'Книга занята или доступна только для чтения. Проверьте data.xlsx в Excel.' }
+    if (!$ownExcel -and !$book.Saved) { throw 'Сохраните изменения в открытой data.xlsx (Ctrl+S) и повторите обновление.' }
+    $debt = $book.Worksheets.Item('debt')
+    $summary = $book.Worksheets.Item('Sheet1')
+    $localPercentFormat = '0' + $app.International(3) + '00%'
+    if ($debt.ProtectContents -or $summary.ProtectContents) { throw 'Лист debt или Sheet1 защищён от записи.' }
+    $sourceNames = @($inputData.rows[0].debt.PSObject.Properties.Name)
+    if ($sourceNames.Count -lt 15 -or @($sourceNames | Where-Object { $_ -like 'country_name*' }).Count) { throw 'Некорректные поля листа debt.' }
+    foreach ($row in $inputData.rows) {
+        if (Compare-Object $sourceNames @($row.debt.PSObject.Properties.Name)) { throw "Различный состав полей для $($row.code)." }
+    }
+    $debtMeta = Headers $debt 2 ($sourceNames + $urls + @('debt_iso3','debt_historical_note'))
+    $summaryMeta = Headers $summary 1 (@($fieldMap.Values) + 'debt_iso3')
+    $dc = $debtMeta.Columns
+    $sc = $summaryMeta.Columns
+    foreach($key in $sourceNames) { if (!$dc.ContainsKey($key)) { throw "В основной книге отсутствует заголовок debt '$key'." } }
+    foreach($key in $fieldMap.Keys) {
+        if ($key -notin $urls -and $key -notin $sourceNames) { throw "В выгрузке отсутствует поле '$key'." }
+    }
+    $debtHeaders = @{}
+    $summaryHeaders = @{}
+    $debtIndex = CountryRows $debt 3 1 $dc['debt_iso3']
+    $summaryIndex = CountryRows $summary 2 6 $sc['debt_iso3']
+    foreach($key in ($urls + @('debt_iso3','debt_historical_note'))) {
+        if (!$dc.ContainsKey($key)) { $debtMeta.Last++; $dc[$key]=$debtMeta.Last; $debtHeaders[$debtMeta.Last]=$key }
+    }
+    foreach($key in (@($fieldMap.Values) + 'debt_iso3')) {
+        if (!$sc.ContainsKey($key)) { $summaryMeta.Last++; $sc[$key]=$summaryMeta.Last; $summaryHeaders[$summaryMeta.Last]=$key }
+    }
+    $plans = @()
+    $formatPlan = @()
+    $needsCalculate = $false
+    $checks = @{}
+    # Keep unmatched rows outside the refresh. New identities go below the used
+    # range so template formulas or annotations in otherwise empty rows survive.
+    $lastDebt = $debtIndex.Last
+    $lastSummary = $summaryIndex.Last
+    $maxNumber = $summaryIndex.MaxNumber
+    $oldHeader = [string]$debt.Range('A2').Value2
+    $oldYear = [regex]::Match($oldHeader,'20\d{2}').Value
+    $maxYear = ($inputData.rows.debt.debt_year | Measure-Object -Maximum).Maximum
+    $title = if ($maxYear) { "country_name, $maxYear (год по каждой стране – debt_year)" } else { 'country_name (год по каждой стране – debt_year)' }
+    $headerChanged = ($oldHeader -cne $title)
+    $missing = @($inputData.rows | Where-Object { !$debtIndex.Rows.ContainsKey($_.code) }).Count
+    $lookupEnd = if ($missing) { $lastDebt + $missing } else { $debtIndex.LastName }
+    foreach ($row in $inputData.rows) {
+        $code = $row.code
+        $debtRows = $debtIndex.Rows[$code]
+        if (!$debtRows) { $lastDebt++; $debtRows = @($lastDebt) }
+        $summaryRows = $summaryIndex.Rows[$code]
+        if (!$summaryRows) { $lastSummary++; $summaryRows = @($lastSummary) }
+        # MATCH on ISO always points to the first occurrence. Source and summary
+        # may both contain deliberately retained alternate country spellings.
+        $primary = $debt.Range("A$($debtRows[0]):$(ColumnName $debtMeta.Last)$($debtRows[0])").Value2
+        $effective = @{}
+        foreach ($key in ($sourceNames + $urls)) { $effective[$key] = DebtValue $row $key }
+        $shifted = !$primary[1,$dc.debt_iso3] -and !$primary[1,$dc.isDebtZero] -and !$primary[1,$dc.debt_alt_comment] -and
+            (($primary[1,16] -is [string] -and $primary[1,16] -in @('yes','no')) -or
+             ($primary[1,17] -is [string] -and $primary[1,17].Length -gt 15) -or
+             ($primary[1,99] -is [string] -and $primary[1,99] -match 'IMF|DSA|SRDSF'))
+        $shift = if ($shifted) { 3 } else { 0 }
+        # The World Bank does not publish an IMF risk rating. Retain the
+        # previous manual rating and its metadata when the report list lacks one.
+        $previousRatingYear = $primary[1,($dc.rating_report_year+$shift)]
+        if ($primary[1,$dc.rating] -and (!$effective.rating -or
+            ($previousRatingYear -is [double] -and $effective.rating_report_year -and $previousRatingYear -gt $effective.rating_report_year))) {
+            $effective.rating = $primary[1,$dc.rating]
+            foreach ($key in @('rating_report_year','rating_framework')) {
+                $effective[$key] = $primary[1,($dc[$key]+$shift)]
+            }
+        }
+        $checks[$code] = @{ Rows=$summaryRows; Values=$effective }
+        foreach ($dr in $debtRows) {
+            $debtValues = if ($dr -eq $debtRows[0]) { ,$primary } else { ,$debt.Range("A${dr}:$(ColumnName $debtMeta.Last)$dr").Value2 }
+            $changes = @{}
+            if (!$debtIndex.Rows.ContainsKey($code)) { $changes[1] = $row.country }
+            if ($debtValues[1,$dc.debt_iso3] -cne $code) { $changes[$dc.debt_iso3] = $code }
+            if (!$debtValues[1,$dc.debt_iso3] -and !$debtValues[1,$dc.debt_historical_note]) {
+                $priorNote = $debtValues[1,($dc.debt_alt_comment+$shift)]
+                $priorYear = $debtValues[1,($dc.debt_year+$shift)]
+                if (!$priorYear) { $priorYear = $oldYear }
+                $history = @()
+                if ($priorNote -and $priorNote -cne $effective.debt_alt_comment) { $history += [string]$priorNote }
+                foreach($key in @('ppg_debt_to_gdp_pct','gg_external_debt_usd','gg_external_debt_gdp_pct')) {
+                    $i = $dc[$key]
+                    if ($key -ne 'ppg_debt_to_gdp_pct') { $i += $shift }
+                    if ($null -ne $debtValues[1,$i] -and $null -eq $effective[$key]) {
+                        $history += "$key = $($debtValues[1,$i])."
+                    }
+                }
+                if ($history.Count) {
+                    $changes[$dc.debt_historical_note] = ("$priorYear г. " + ($history -join ' ') + ' ' + $debtValues[1,$dc.source]).Trim()
+                }
+            }
+            foreach ($key in ($sourceNames + $urls)) {
+                $c = $dc[$key]
+                $desired = $effective[$key]
+                if (!(SameValue $desired $debtValues[1,$c])) { $changes[$c] = $desired }
+            }
+            if ($changes.Count) { $plans += @{ Sheet=$debt; Row=$dr; Values=$changes; Formula=$false } }
+        }
+        foreach ($sr in $summaryRows) {
+        $summaryRange = $summary.Range("A${sr}:$(ColumnName $summaryMeta.Last)$sr")
+        $summaryValues = $summaryRange.Value2
+        $summaryFormulas = $summaryRange.Formula
+        $identity = @{}
+        if (!$summaryIndex.Rows.ContainsKey($code)) {
+            $maxNumber++
+            $identity = @{ 1=$maxNumber; 2=$code; 3=$row.imf_name; 4=$row.country; 5=$row.un_name; 6=$row.name_ru }
+        }
+        if ($summaryValues[1,$sc.debt_iso3] -cne $code) { $identity[$sc.debt_iso3] = $code }
+        if ($identity.Count) { $plans += @{ Sheet=$summary; Row=$sr; Values=$identity; Formula=$false } }
+        $formulas = @{}
+        foreach ($key in $fieldMap.Keys) {
+            $c = $sc[$fieldMap[$key]]
+            $isPercent = $percentFields -contains $key
+            $formula = SheetFormula $sr $dc[$key] $sc.debt_iso3 $dc.debt_iso3 $lookupEnd $isPercent
+            if ($formula -cne $summaryFormulas[1,$c]) { $formulas[$c] = $formula }
+            $desired = $effective[$key]
+            if ($null -ne $desired -and $isPercent) { $desired = [double]$desired / 100 }
+            if (!(SameValue $desired $summaryValues[1,$c])) { $needsCalculate = $true }
+            if ($isPercent) {
+                $cell = $summary.Cells.Item($sr,$c)
+                $format = $cell.NumberFormatLocal
+                if ($format -cne $localPercentFormat) { $formatPlan += @{ Range=$cell; Format=$format } }
+            }
+        }
+        if ($formulas.Count) { $plans += @{ Sheet=$summary; Row=$sr; Values=$formulas; Formula=$true } }
+        }
+    }
+    if (!$headerChanged -and !$plans.Count -and !$debtHeaders.Count -and !$summaryHeaders.Count -and !$formatPlan.Count -and !$needsCalculate) {
+        [Console]::WriteLine('UNCHANGED')
+        return
+    }
+    # A saved workbook can become dirty while we compare values. Freeze user input
+    # only for the short critical section and always restore it on exit.
+    if (!$ownExcel) {
+        if (!$app.Interactive -or !$app.Ready) { throw 'Excel занят. Завершите текущую операцию и повторите обновление.' }
+        $app.Interactive = $false
+        $lockedUI = $true
+        if (!$book.Saved) { throw 'Сохраните изменения в открытой data.xlsx (Ctrl+S) и повторите обновление.' }
+    }
+    $priorCalculation = $app.Calculation
+    if ($priorCalculation -ne -4135) { $app.Calculation = -4135 }
+    WriteColumns $debt 2 $debtHeaders $false
+    WriteColumns $summary 1 $summaryHeaders $false
+    foreach ($plan in $plans) {
+        WriteColumns $plan.Sheet $plan.Row $plan.Values $plan.Formula
+    }
+    if ($headerChanged) { SetBlock $debt 2 1 1 @{1=$title} $false }
+    foreach ($entry in $formatPlan) {
+        if (!$ownExcel) { $formats.Add($entry) }
+        $entry.Range.NumberFormatLocal = $localPercentFormat
+    }
+    $null = $summary.Calculate()
+    foreach($row in $inputData.rows) {
+      foreach ($r in $checks[$row.code].Rows) {
+        $actual = $summary.Range("A${r}:$(ColumnName $summaryMeta.Last)$r").Value2
+        foreach($key in $fieldMap.Keys) {
+            $expectedValue = $checks[$row.code].Values[$key]
+            $value = $actual[1,$sc[$fieldMap[$key]]]
+            if ($null -ne $expectedValue -and $percentFields -contains $key) { $expectedValue = [double]$expectedValue / 100 }
+            if (!(SameValue $expectedValue $value)) { throw "Проверка Sheet1 после пересчёта: $($row.code), поле '$key'." }
+        }
+      }
+    }
+    if ($priorCalculation -ne -4135) { $app.Calculation = $priorCalculation }
+    $priorCalculation = $null
+    $book.Save()
+    $saved = $true
+    [Console]::WriteLine('UPDATED')
+} catch {
+    $errorText = $_.Exception.Message
+    if (!$ownExcel -and !$saved -and ($journal.Count -or $formats.Count)) {
+        try {
+            for ($i=$journal.Count-1; $i -ge 0; $i--) { $entry=$journal[$i]; SetRangeProperty $entry.Range 'Formula' $entry.Formula }
+            for ($i=$formats.Count-1; $i -ge 0; $i--) { $entry=$formats[$i]; $entry.Range.NumberFormatLocal=$entry.Format }
+            $null = $summary.Calculate()
+            $book.Saved = $true
+        } catch { $errorText += ' Не удалось восстановить ячейки в окне Excel. Закройте книгу без сохранения и откройте сохранённую версию.' }
+    }
+} finally {
+    if ($null -ne $priorCalculation -and $priorCalculation -ne -4135) { $app.Calculation = $priorCalculation }
+    if ($lockedUI) { $app.Interactive = $true }
+    if ($ownExcel) {
+        try { if ($book) { $book.Close($false) } } finally { if ($app) { $app.Quit() } }
+    }
+    if ($owned) { $mutex.ReleaseMutex() }
+    $mutex.Dispose()
+}
+if ($errorText) { [Console]::Error.WriteLine($errorText); exit 1 }
+"""
+
+
+import subprocess
+from contextlib import contextmanager
+from zipfile import BadZipFile
+
+
+@contextmanager
+def single_writer(directory):
+    import msvcrt
+
+    directory.mkdir(parents=True, exist_ok=True)
+    with (directory / "dashboard-refresh.lock").open("a+b") as lock:
+        lock.seek(0)
+        try:
+            msvcrt.locking(lock.fileno(), msvcrt.LK_NBLCK, 1)
+        except OSError:
+            raise RuntimeError("Обновление уже запущено в другом окне дашборда.") from None
+        try:
+            yield
+        finally:
+            lock.seek(0)
+            msvcrt.locking(lock.fileno(), msvcrt.LK_UNLCK, 1)
+
+
+def refresh_dashboard(main_book):
+    if os.name != "nt":
+        raise RuntimeError("Для записи в data.xlsx требуется Excel для Windows.")
+    root = DEBT_DIRECTORY
+    if not main_book.is_file():
+        raise FileNotFoundError(f"Основная книга не найдена: {main_book}")
+    cache = root / ".wb-debt-cache"
+    with single_writer(cache), TemporaryDirectory(prefix="debt-update-", dir=cache) as temp:
+        stage = Path(temp)
+        total = len(COUNTRY_DICTIONARY)
+        def progress(note, done):
+            print(f"PROGRESS Проверка Всемирного банка · {done}/{total}. {note}", flush=True)
+
+        dataset = fetch_debt(root, list(COUNTRY_DICTIONARY), datetime.now().year, force=True, progress=progress)
+        print(f"PROGRESS Сверяю записи словаря ({total}) с листом debt и пересчитываю Sheet1.", flush=True)
+        export = write_debt_workbook(stage, prepare_debt_rows(dataset), dataset, latest_file=True)
+        payload = prepare_payload(export)
+        payload_path = stage / "rows.json"
+        payload_path.write_text(json.dumps(payload, ensure_ascii=False, allow_nan=False), encoding="utf-8")
+        # Windows PowerShell 5.1 reads the Cyrillic Excel labels from UTF-8 with a BOM.
+        writer = stage / "sync_debt_excel.ps1"
+        writer.write_text(EXCEL_SYNC_POWERSHELL, encoding="utf-8-sig")
+        ps = Path(os.environ["SystemRoot"]) / "System32/WindowsPowerShell/v1.0/powershell.exe"
+        result = subprocess.run(
+            [str(ps), "-NoProfile", "-NonInteractive", "-STA", "-ExecutionPolicy", "RemoteSigned",
+             "-File", str(writer), "-Workbook", str(main_book),
+             "-Payload", str(payload_path), "-DictionaryPath", str(root / "debt_countries.tsv")],
+            capture_output=True, encoding="utf-8", errors="replace", check=False,
+        )
+        if result.returncode:
+            raise RuntimeError((result.stderr or result.stdout).strip() or "Excel не подтвердил обновление.")
+        marker = result.stdout.strip().splitlines()[-1] if result.stdout.strip() else ""
+        if marker not in {"UPDATED", "UNCHANGED"}:
+            raise RuntimeError("Excel не подтвердил результат сравнения. Проверьте состояние книги.")
+        # Only a saved, readable Sheet1 may be reported as the new dashboard data.
+        dashboard_rows(main_book)
+        destination = root / "Внешний_долг_все_страны.xlsx"
+        message = (f"Sheet1 обновлён. Проверено стран и территорий: {total}." if marker == "UPDATED"
+                   else f"Изменений нет. Проверено стран и территорий: {total}.")
+        try:
+            if marker == "UNCHANGED" and destination.is_file():
+                try:
+                    if prepare_payload(destination) == payload:
+                        return message
+                except (OSError, ValueError, KeyError, BadZipFile):
+                    pass
+            os.replace(export, destination)
+        except OSError:
+            return message + " Не удалось сохранить выгрузку «Внешний_долг_все_страны.xlsx». Проверьте, закрыт ли этот файл в Excel, и повторите запуск."
+    return message
+
+
+def run_export(root, selected, year, exact_year, force, offline, phase, note, *, latest_file=False, output_dir=None):
     dataset = rows = output = None
     with phase("Данные Всемирного банка", len(selected)) as progress:
         dataset = fetch_debt(root, selected, year, exact_year=exact_year, force=force, offline=offline, progress=progress)
     for item in dataset["results"]:
         ppg = "есть" if item["ppg"] is not None else "нет данных"
         gg = "есть" if item["gg"] is not None else "нет данных"
-        note(f'{item["code"]} · {item["year"]} · PPG: {ppg} · госуправление: {gg}')
+        period = "нет наблюдений" if item.get("unavailable_reason") else item["year"]
+        note(f'{item["code"]} · {period} · PPG: {ppg} · госуправление: {gg}')
 
     if dataset is None:
         raise RuntimeError("Сначала выполни загрузку из Всемирного банка.")
@@ -1168,7 +2085,7 @@ def run_export(root, selected, year, exact_year, force, offline, phase, note):
 
     if rows is None:
         raise RuntimeError("Сначала выполни расчёт долей и кредиторов.")
-    output = write_debt_workbook(root, rows, dataset)
+    output = write_debt_workbook(root, rows, dataset, latest_file=latest_file, output_dir=output_dir)
     note("Excel сохранён.")
 
     return output
@@ -1181,11 +2098,35 @@ def main(argv=None):
             stream.reconfigure(encoding="utf-8")
     parser = argparse.ArgumentParser(description="Внешний долг по странам. Всемирный банк, IDS / QEDS / WDI.")
     parser.add_argument("--countries", nargs="+", default=COUNTRIES, metavar="ISO3", help="Коды стран через пробел.")
-    parser.add_argument("--year", type=int, default=YEAR, help="Год или верхняя граница периода.")
+    parser.add_argument("--year", type=int, help="Год или верхняя граница периода.")
     parser.add_argument("--exact-year", action=argparse.BooleanOptionalAction, default=EXACT_YEAR, help="Только указанный год.")
     parser.add_argument("--force", action=argparse.BooleanOptionalAction, default=FORCE_DOWNLOAD, help="Повторно скачать данные.")
     parser.add_argument("--offline", action=argparse.BooleanOptionalAction, default=OFFLINE, help="Собрать книгу из локального кэша.")
+    parser.add_argument("--latest-file", action="store_true", help="Использовать текущий год по умолчанию, даже если в настройках ноутбука указан другой.")
+    parser.add_argument("--output-dir", type=Path, default=OUTPUT_DIR, help="Папка для Excel. По умолчанию полная книга лежит рядом со скриптом, выборки – в ~/Downloads.")
+    commands = parser.add_subparsers(dest="operation", title="Команды дашборда")
+    commands.add_parser("scope", help="Вывести список стран из словаря.")
+    commands.add_parser("read", help="Прочитать карточки из сохранённого Sheet1.").add_argument("workbook", type=Path)
+    commands.add_parser("refresh", help="Обновить debt, пересчитать Sheet1 и сохранить Excel.").add_argument("workbook", type=Path)
+    payload_command = commands.add_parser("payload", help="Подготовить записи для Excel из полной выгрузки.")
+    payload_command.add_argument("export", type=Path)
+    payload_command.add_argument("json_file", type=Path)
     args = parser.parse_args(argv)
+    if args.operation:
+        try:
+            if args.operation == "scope":
+                print(json.dumps(country_scope(), ensure_ascii=False))
+            elif args.operation == "read":
+                print(json.dumps(dashboard_rows(args.workbook), ensure_ascii=False, allow_nan=False))
+            elif args.operation == "payload":
+                args.json_file.write_text(json.dumps(prepare_payload(args.export), ensure_ascii=False, allow_nan=False), encoding="utf-8")
+            else:
+                print(refresh_dashboard(args.workbook.resolve()), flush=True)
+        except Exception as error:
+            parser.exit(1, f"{error}\n")
+        return
+    if args.year is None:
+        args.year = date.today().year if args.latest_file else YEAR
     try:
         selected = validate_debt_settings(args.countries, args.year, args.exact_year, args.force, args.offline)
     except ValueError as exc:
@@ -1198,7 +2139,7 @@ def main(argv=None):
         def progress(message, done):
             note(f"[{done}/{total}] {message}")
         yield progress
-    output = run_export(Path(__file__).resolve().parent, selected, args.year, args.exact_year, args.force, args.offline, phase, note)
+    output = run_export(DEBT_DIRECTORY, selected, args.year, args.exact_year, args.force, args.offline, phase, note, latest_file=args.latest_file, output_dir=args.output_dir)
     print(output, flush=True)
 
 

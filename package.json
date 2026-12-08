@@ -15,6 +15,8 @@
   },
   "scripts": {
     "start": "react-scripts start",
+    "dashboard": "node scripts/serve_dashboard.cjs",
+    "data:update": "node scripts/refresh_dashboard_data.cjs",
     "build": "react-scripts build",
     "build:deploy": "node scripts/package-deploy.cjs",
     "start:pdf": "node src/server/index.js",

@@ -48,6 +48,12 @@ COUNTRY_NAMES = {
     'KAZ': ('Казахстан', 'Kazakhstan', 'Kazakhstan'),
     'ARM': ('Армения', 'Armenia', 'Armenia'),
     'ARE': ('Объединенные Арабские Эмираты', 'United Arab Emirates', 'United Arab Emirates'),
+    'KGZ': ('Кыргызстан', 'Kyrgyz Republic', 'Kyrgyz Republic'),
+    'TJK': ('Таджикистан', 'Tajikistan', 'Tajikistan'),
+    'TKM': ('Туркменистан', 'Turkmenistan', 'Turkmenistan'),
+    'AZE': ('Азербайджан', 'Azerbaijan', 'Azerbaijan'),
+    'BLR': ('Беларусь', 'Belarus', 'Belarus'),
+    'CUB': ('Куба', 'Cuba', 'Cuba'),
 }
 COUNTRY_CODES = tuple(COUNTRY_NAMES)
 
@@ -65,6 +71,7 @@ ISO3 = {
 ISO3.update({
     normalize(name): code
     for name, code in {
+        'Kyrgyzstan': 'KGZ', 'Киргизия': 'KGZ', 'Белоруссия': 'BLR',
         'ОАЭ': 'ARE', 'United Arab Emirates (the)': 'ARE',
         'Turkey': 'TUR', 'Türkiye': 'TUR', 'Republic of Türkiye': 'TUR',
         'Republic of South Africa': 'ZAF', 'Южно-Африканская Республика': 'ZAF',

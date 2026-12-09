@@ -9,6 +9,7 @@ from pathlib import Path
 import re
 from shutil import copyfile
 from tempfile import TemporaryDirectory
+from time import sleep
 
 from openpyxl import load_workbook
 
@@ -169,7 +170,7 @@ def apply_generated(current, identity, record):
     for collection in COLLECTIONS:
         old_generated = current_fields.get(collection, {})
         changes = {key: value for key, value in new_fields.get(collection, {}).items()
-                   if old_generated.get(key) != value}
+                   if old_generated.get(key) != value or (collection == 'charts' and key == 'p1-ethnic_groups_chart')}
         updated[collection] = {**current.get(collection, {}), **changes}
     return updated
 
@@ -238,13 +239,26 @@ def merge_supplements(profile, incoming, prior, supplements):
     return profile
 
 
+def copy_workbook_snapshot(source, snapshot):
+    for attempt in range(3):
+        try:
+            before = digest(source)
+            copyfile(source, snapshot)
+            if digest(snapshot) == before == digest(source):
+                return
+        except (FileNotFoundError, PermissionError):
+            if attempt == 2:
+                raise
+        if attempt < 2:
+            sleep(0.25)
+    raise ValueError('Книга менялась во время копирования. Дождитесь окончания сохранения и повторите команду.')
+
+
 def build_profiles(source, current, destination):
-    before = digest(source)
     with TemporaryDirectory(prefix='atlantic-excel-') as folder:
         snapshot = Path(folder) / source.name
-        copyfile(source, snapshot)
-        if digest(snapshot) != before:
-            raise ValueError('Книга изменилась во время копирования. Повторите команду.')
+        copy_workbook_snapshot(source, snapshot)
+        # Once the copy is verified, later saves apply to the next import.
         listing, with_data = read_identities(snapshot)
         registered = {country['code'] for country in json.loads((current / 'list.json').read_bytes())}
         records = table_from_workbook(snapshot)
@@ -275,8 +289,6 @@ def build_profiles(source, current, destination):
             generated += 1
         if not generated:
             raise ValueError('В Sheet1 не найдено ни одной строки с данными брифа.')
-        if digest(source) != before:
-            raise ValueError('Книга изменилась во время импорта. Повторите команду.')
         (destination / 'list.json').write_text(json.dumps(listing, ensure_ascii=False, indent=2) + '\n',
                                                 encoding='utf-8')
         print(f'Excel прочитан. Обновлено профилей: {generated}, стран в списке: {len(listing)}.')

@@ -48,6 +48,15 @@ const economySourceName = (value) => {
     .replace(/^Источники?\s*:\s*/iu, '').replace(/\.$/u, '');
   return label.match(/^https?:\/\/(?:www\.)?([^/?#\s]+)/iu)?.[1] || label;
 };
+const economyPublisher = (value) => {
+  const name = economySourceName(value).split(/\s*[·,;]\s*|\.\s+/u, 1)[0].trim();
+  return /\p{L}/u.test(name) && !/^(?:н\/д|n\/a|нет данных|no data)$/iu.test(name) ? name : '';
+};
+const taggedEconomyPeriod = (value) => {
+  const tag = flat(value).split(/[·\r\n]/u).map(part => part.trim())
+    .find(part => /^(?:19|20)\d{2}(?:\/\d{2}\s+фин\.\s+год|\s*г\.?)?$/u.test(part));
+  return tag?.includes('/') ? tag : tag ? year(tag) + ' г.' : '';
+};
 const withUnit = (element, value, unit) => {
   if (!value) return paragraphs('');
   const runs = (element.text?.paragraphs || []).flatMap((p) => p.runs || []);
@@ -214,23 +223,23 @@ export const template3Text = (country, element, { source = {}, charts = {}, curr
   if (name === 'gdp_str_year') {
     const period = year(data.econ_str_year) || year(data.gdp_str_year)
       || year(economy?.sourceYear) || year(flat(byName(source, name)));
-    const captionPeriod = data.econ_str_period || (period ? period + ' г.' : '');
+    const captionPeriod = data.econ_str_period || (period ? period + ' г.'
+      : taggedEconomyPeriod(data.econ_str_source) || taggedEconomyPeriod(data.gdp_str_source));
     return paragraphs('Структура добавленной стоимости, % ВВП' + (captionPeriod ? ', ' + captionPeriod : ''));
   }
   if (name === 'gdp_str_source') {
     const valueAdded = economy?.nodes?.length && [data.econ_str_source, data.gdp_str_source,
-      economy.source, byName(source, name)].map(economySourceName).find(Boolean);
+      economy.source, byName(source, name)].map(economyPublisher).find(Boolean);
     const consumption = economySourceName(charts['p2-consumption_chart']?.source);
     const providers = [...new Set([valueAdded, consumption].filter(Boolean))];
     const citation = providers.length
       ? (providers.length === 1 ? 'Источник: ' : 'Источники: ') + providers.join(', ') + '.' : '';
     const coverage = economy?.partial && numeric(economy.totalShare)
+      && economy.totalShare > 0 && economy.totalShare < 100
       ? 'Показано ' + economy.totalShare.toLocaleString('ru-RU', {
         maximumFractionDigits: economy.coveragePrecision ?? 1,
       }) + '% ВВП.' : '';
-    const coverageNote = economy?.partial && typeof data.econ_coverage_note === 'string'
-      ? data.econ_coverage_note.trim() : '';
-    return paragraphs([citation, coverageNote || coverage].filter(Boolean).join(' '));
+    return paragraphs([citation, coverage].filter(Boolean).join(' '));
   }
   const tradeTotal = name.match(/^total_(import|export)_(value|year)$/u);
   if (tradeTotal) {

@@ -1,0 +1,4724 @@
+{
+ "_comment": "Данные страны из текущей выборки Sheet1.",
+ "code": "ARG",
+ "name": "Аргентина",
+ "data": {
+  "№": 24,
+  "name_IMF": "Argentina",
+  "name_WB": "Argentina",
+  "name_UN": "Argentina",
+  "name_ru": "Аргентина",
+  "gdp_n": 683.0978916185966,
+  "gdp_n_year": "2025",
+  "gdp_n_rank": 24,
+  "gdp_ppp": 1494.1419452957052,
+  "gdp_ppp_rank": 28,
+  "gdp_pc_ppp": 32586.631208678293,
+  "gdp_pc_ppp_rank": 64,
+  "pop": 45.851378,
+  "sur": 2780.4,
+  "sov_r": "B3",
+  "sov_sour": "Fitch",
+  "res": 4.053670560047851,
+  "res_year": "2025",
+  "tr_b": 0.7466885585253544,
+  "tr_b_year": "2025",
+  "gdp_2021_imf_world": 6.7,
+  "gdp_2022_imf_world": 3.8,
+  "gdp_2023_imf_world": 3.3,
+  "gdp_2024_imf_world": 3.5,
+  "gdp_2025_imf_world": 3.5,
+  "gdp_2026_imf_world": 3.1,
+  "gdp_2027_imf_world": 3.4,
+  "gdp_2028_imf_world": 3.3,
+  "gdp_2029_imf_world": 3.2,
+  "gdp_2030_imf_world": 3.1,
+  "gdp_2031_imf_world": 3.1,
+  "gdp_2021_imf": 10.4,
+  "gdp_2022": 6,
+  "gdp_2023_imf": -1.9,
+  "gdp_2024_imf": -1.4,
+  "gdp_2025_imf": 4.5,
+  "gdp_2026_imf": 2.1,
+  "gdp_2027_imf": 3.5,
+  "gdp_2028_imf": 4.2,
+  "gdp_2029_imf": 3.8,
+  "gdp_2030_imf": 3.3,
+  "gdp_2031_imf": 3,
+  "CAGR": 3.415927249591544,
+  "CAGR_w": 4.1522265850150175,
+  "rev": 30.975733281335,
+  "def": -0.15602148746002,
+  "gdp_2022_imf": 6,
+  "gdp_n_world_rank": 24,
+  "gdp_ppp_world_rank": 28,
+  "gdp_pc_ppp_world_rank": 64,
+  "el_access": 98.4,
+  "el_access_year": 2024,
+  "el_firms": 65.10769653,
+  "el_firms_year": "2017",
+  "el_losses": 21.83601294565955,
+  "el_losses_year": "2024",
+  "sov_r_sp": "B-",
+  "sov_r_moodys": "B3",
+  "sov_r_fitch": "B-",
+  "sov_r_agency_count": 3,
+  "sov_r_display_source": "Fitch",
+  "sov_r_source_sheet": "sov_r",
+  "sov_r_source_book": "data.xlsx",
+  "sov_r_source_country": "Argentina",
+  "investors_source": "МВФ",
+  "investors_source_url": null,
+  "investors_russia_note": "(по российской юрисдикции, не учитываются вложения через др. страны)",
+  "sourceProfile": "selected-countries",
+  "sourceSheet": "Sheet1",
+  "rankTotal": 24,
+  "rankScope": "selected-countries",
+  "gdp_forecast_provider": "world-bank",
+  "gdp_forecast_edition": "2026-06",
+  "water_country": 99.0413738458383,
+  "water_world": 91.4529231464627,
+  "water_sub_africa": 67.5357898711901,
+  "water_name_ru": "Аргентина",
+  "water_year": 2024,
+  "water_world year": 2016,
+  "water_unit": "percent-population",
+  "water_metric": "at-least-basic-drinking-water-services",
+  "water_source": "Всемирный банк",
+  "water_source_url": "https://data.worldbank.org/indicator/SH.H2O.BASW.ZS",
+  "water_indicator_code": "SH.H2O.BASW.ZS",
+  "water_indicator_name": "People using at least basic drinking water services (% of population)",
+  "water_source_sheet": "water",
+  "water_source_book": "data.xlsx",
+  "water_source_cells": {
+   "water_country": "water!K12",
+   "water_world": "water!K261",
+   "water_sub_africa": "water!K219"
+  },
+  "availableSourceProfile": "available-source-rows",
+  "pop_rank": 18,
+  "sur_rank": 7,
+  "el_rank": 22,
+  "el_firms_rank": 23,
+  "el_losses_rank": 24,
+  "trade_source_sheet": "imp, exp",
+  "trade_source_book": "C:\\Users\\artem\\Desktop\\atlantic\\data.xlsx",
+  "import_p1": "Китай",
+  "import_p2": "США",
+  "import_p3": "Неуказанные территории",
+  "import_p4": "ЕС-27",
+  "import_p5": "Япония",
+  "import_c1": "Механическое оборудование",
+  "import_c2": "Электрооборудование",
+  "import_c3": "Нефтепродукты",
+  "import_c4": "Легковые автомобили",
+  "import_c5": "Автомобили и транспорт без легковых автомобилей",
+  "import_c6": "Драгоценные металлы и камни",
+  "import_c7": "Фармацевтика",
+  "import_c8": "Приборы и оптика",
+  "import_c9": "Пластмассы",
+  "import_c10": "Прочее",
+  "import_c1_p1": 0.3054198558730291,
+  "import_c1_p2": 0.19013112007009383,
+  "import_c1_p3": 0.006151256322203968,
+  "import_c1_p4": 0.20343222506848518,
+  "import_c1_p5": 0.03881488569090394,
+  "import_c1_other": 0.256050656975284,
+  "import_c1_total": 44489.897656215,
+  "import_c2_p1": 0.5329637210134102,
+  "import_c2_p2": 0.10497103378966914,
+  "import_c2_p3": 0.002447565487554089,
+  "import_c2_p4": 0.09970450281618676,
+  "import_c2_p5": 0.012173866365036012,
+  "import_c2_other": 0.2477393105281439,
+  "import_c2_total": 35290.101471122005,
+  "import_c3_p1": 0.06558440322242798,
+  "import_c3_p2": 0.0014961642899191134,
+  "import_c3_p3": 0,
+  "import_c3_p4": 0.0020979864339336868,
+  "import_c3_p5": 0.04264907831994142,
+  "import_c3_other": 0.8881723677337778,
+  "import_c3_total": 29694.437183367,
+  "import_c4_p1": 0.21765538628178832,
+  "import_c4_p2": 0.04982879822717786,
+  "import_c4_p3": 0,
+  "import_c4_p4": 0.12326416612974969,
+  "import_c4_p5": 0.3315437657611912,
+  "import_c4_other": 0.2777078836000929,
+  "import_c4_total": 23100.921649384,
+  "import_c5_p1": 0.191411348326982,
+  "import_c5_p2": 0.18460771931084835,
+  "import_c5_p3": 0,
+  "import_c5_p4": 0.12142904350908172,
+  "import_c5_p5": 0.11753186705595443,
+  "import_c5_other": 0.3850200217971335,
+  "import_c5_total": 18106.580351879,
+  "import_c6_p1": 0.018904156329624947,
+  "import_c6_p2": 0.06539604166944414,
+  "import_c6_p3": 0,
+  "import_c6_p4": 0.042120241480394865,
+  "import_c6_p5": 0.019623401678110438,
+  "import_c6_other": 0.8539561588424256,
+  "import_c6_total": 16566.047138281,
+  "import_c7_p1": 0.01805328970984684,
+  "import_c7_p2": 0.19155044685265332,
+  "import_c7_p3": 0,
+  "import_c7_p4": 0.5302595367302658,
+  "import_c7_p5": 0.0203269004895541,
+  "import_c7_other": 0.23980982621767993,
+  "import_c7_total": 11863.04999815,
+  "import_c8_p1": 0.14231037953151274,
+  "import_c8_p2": 0.2888194468917151,
+  "import_c8_p3": 0,
+  "import_c8_p4": 0.25071379573229935,
+  "import_c8_p5": 0.0339533054669346,
+  "import_c8_other": 0.28420307237753817,
+  "import_c8_total": 10832.504542781,
+  "import_c9_p1": 0.4137627111457617,
+  "import_c9_p2": 0.0722401100930906,
+  "import_c9_p3": 0.13766614219742582,
+  "import_c9_p4": 0.10603363279463161,
+  "import_c9_p5": 0.008712854830208358,
+  "import_c9_other": 0.2615845489388819,
+  "import_c9_total": 7592.682446015,
+  "import_c10_p1": 0.3098616863723533,
+  "import_c10_p2": 0.0917919106213996,
+  "import_c10_p3": 0.043071326511103916,
+  "import_c10_p4": 0.13183439354525356,
+  "import_c10_p5": 0.02015070949616967,
+  "import_c10_other": 0.40328997345372,
+  "import_c10_total": 112426.352162073,
+  "import_date": 2025,
+  "export_p1": "Китай",
+  "export_p2": "США",
+  "export_p3": "Неуказанные территории",
+  "export_p4": "ЕС-27",
+  "export_p5": "Япония",
+  "export_c1": "Железные руды и концентраты",
+  "export_c2": "Каменный уголь",
+  "export_c3": "Газообразные углеводороды (включая природный газ)",
+  "export_c4": "Золото",
+  "export_c5": "Мясо",
+  "export_c6": "Руды без железных руд и концентратов",
+  "export_c7": "Злаки",
+  "export_c8": "Топливо и энергия без каменного угля и газа",
+  "export_c9": "Неорганическая химия",
+  "export_c10": "Прочее",
+  "export_c1_p1": 85.94387751093257,
+  "export_c1_p2": 0.012057025263239426,
+  "export_c1_p3": 0,
+  "export_c1_p4": 0.010133405153950158,
+  "export_c1_p5": 5.32756954547868,
+  "export_c1_other": 8.70636251317157,
+  "export_c1_total": 77983.70752914701,
+  "export_c2_p1": 14.753436585491894,
+  "export_c2_p2": 0,
+  "export_c2_p3": 0,
+  "export_c2_p4": 6.732534144444763,
+  "export_c2_p5": 30.52615337083622,
+  "export_c2_other": 47.98787589922712,
+  "export_c2_total": 41409.603527185995,
+  "export_c3_p1": 1.4425921998316975,
+  "export_c3_p2": 0,
+  "export_c3_p3": 97.01557637041724,
+  "export_c3_p4": 0.0019880791686151048,
+  "export_c3_p5": 0.7586902966463349,
+  "export_c3_other": 0.7811530539361229,
+  "export_c3_total": 39635.329942565004,
+  "export_c4_p1": 5.938293643748246,
+  "export_c4_p2": 25.848599918962563,
+  "export_c4_p3": 0,
+  "export_c4_p4": 0.2464085321128765,
+  "export_c4_p5": 0.02402419095765501,
+  "export_c4_other": 67.94267371421866,
+  "export_c4_total": 38361.551709459,
+  "export_c5_p1": 16.586342457322814,
+  "export_c5_p2": 29.156061902136248,
+  "export_c5_p3": 0,
+  "export_c5_p4": 1.0691897956588876,
+  "export_c5_p5": 11.417098884742407,
+  "export_c5_other": 41.77130696013965,
+  "export_c5_total": 17417.56386435,
+  "export_c6_p1": 41.1135631028203,
+  "export_c6_p2": 0.06898246663304461,
+  "export_c6_p3": 16.241952561564084,
+  "export_c6_p4": 1.1494810003589455,
+  "export_c6_p5": 11.079569636894506,
+  "export_c6_other": 30.34645123172912,
+  "export_c6_total": 17250.20647971399,
+  "export_c7_p1": 28.093844353986245,
+  "export_c7_p2": 0.0006462032203399912,
+  "export_c7_p3": 2.4786371493715262,
+  "export_c7_p4": 0.3651820985164604,
+  "export_c7_p5": 4.983481408417739,
+  "export_c7_other": 64.07820878648769,
+  "export_c7_total": 9648.959806668,
+  "export_c8_p1": 4.4066102992100245,
+  "export_c8_p2": 0.0009163042498204728,
+  "export_c8_p3": 17.97646435807937,
+  "export_c8_p4": 0.006769862255445552,
+  "export_c8_p5": 1.9434347874110418,
+  "export_c8_other": 75.6658043887943,
+  "export_c8_total": 9278.095023203994,
+  "export_c9_p1": 3.7100487691991098,
+  "export_c9_p2": 1.453470694836744,
+  "export_c9_p3": 0,
+  "export_c9_p4": 1.8330525871809005,
+  "export_c9_p5": 2.010197536307705,
+  "export_c9_other": 90.99323041247554,
+  "export_c9_total": 6865.005601314,
+  "export_c10_p1": 15.91006622302952,
+  "export_c10_p2": 12.444125610828289,
+  "export_c10_p3": 4.78754352560326,
+  "export_c10_p4": 7.1456772283235,
+  "export_c10_p5": 4.419186107376132,
+  "export_c10_other": 55.2934013048393,
+  "export_c10_total": 77991.088356163,
+  "export_date": 2025,
+  "inbound_arrivals_country_1": "Бразилия",
+  "inbound_arrivals_country_2": "Уругвай",
+  "inbound_arrivals_country_3": "Чили",
+  "inbound_arrivals_country_4": "США",
+  "inbound_arrivals_country_5": "Парагвай",
+  "inbound_arrivals_country_rest": "Прочие",
+  "inbound_arrivals_country_1_percent": 0.22,
+  "inbound_arrivals_country_2_percent": 0.14,
+  "inbound_arrivals_country_3_percent": 0.13,
+  "inbound_arrivals_country_4_percent": 0.09,
+  "inbound_arrivals_country_5_percent": 0.08,
+  "inbound_arrivals_country_rest_percent": 0.34,
+  "outbound_departures_country_1": "Бразилия",
+  "outbound_departures_country_2": "Чили",
+  "outbound_departures_country_3": "Уругвай",
+  "outbound_departures_country_4": "Парагвай",
+  "outbound_departures_country_5": "Испания",
+  "outbound_departures_country_rest": "Прочие",
+  "outbound_departures_country_1_percent": 0.24,
+  "outbound_departures_country_2_percent": 0.21,
+  "outbound_departures_country_3_percent": 0.14,
+  "outbound_departures_country_4_percent": 0.08,
+  "outbound_departures_country_5_percent": 0.06,
+  "outbound_departures_country_rest_percent": 0.27,
+  "outbound_departures_source_sheet": "tour",
+  "outbound_departures_source_book": "data.xlsx",
+  "outbound_departures_unit": "fraction",
+  "tour_dir_gdp": 0.018,
+  "tour_dir_gdp_year": 2025,
+  "tour_dir_empl": 0.022,
+  "tour_dir_empl_year": 2025,
+  "tour_source_urls": [
+   "https://researchhub.wttc.org/product/argentina-economic-impact-report",
+   "https://drive.google.com/file/d/1gjQ_c9r5t88aENdKQ3Du_U-3VPQAHCSz/view"
+  ],
+  "tourism_source": "WTTC",
+  "tourism_metric_unit": "fraction",
+  "tourism_source_url": "https://researchhub.wttc.org/product/argentina-economic-impact-report",
+  "tourism_source_urls": [
+   "https://researchhub.wttc.org/product/argentina-economic-impact-report",
+   "https://drive.google.com/file/d/1gjQ_c9r5t88aENdKQ3Du_U-3VPQAHCSz/view"
+  ],
+  "fdi_stock": 20.3,
+  "fdi_stock_year": 2025,
+  "fdi_stock_unit": "percent-gdp",
+  "fdi_stock_source": null,
+  "fdi_stock_source_url": null,
+  "fdi_stock_source_sheet": "fdi_s",
+  "fdi_stock_source_book": "data.xlsx",
+  "fdi_stock_source_cell": "fdi_s!C8",
+  "fdi_stock_year_header": "inward_FDI_stock_GDP_%_2025",
+  "fdi_stock_number_format": "0",
+  "Газ": 0.5394004491748853,
+  "Уголь": 0.008631969534225173,
+  "Нефтепродукты и прочее ископаемое топливо": 0.041304560101552576,
+  "Ветроэнергетика": 0.10523060899000747,
+  "Биоэнергетика": 0.017081665201965954,
+  "Солнечная энергетика": 0.02840868404778179,
+  "Гидроэнергетика": 0.19192136184617387,
+  "Атомная энергетика": 0.06802070110340787,
+  "Прочие возобновляемые источники": 0,
+  "generation_source": "Ember",
+  "generation_source_url": "https://ember-energy.org/data/electricity-data-explorer/",
+  "generation_year": 2025,
+  "review_source_sheet": "brief",
+  "title": "ДИВЕРСИФИЦИРОВАННАЯ ЭКОНОМИКА В ПРОЦЕССЕ МАКРОЭКОНОМИЧЕСКОЙ СТАБИЛИЗАЦИИ",
+  "description": "Аргентина сочетает развитые услуги и обрабатывающую промышленность с конкурентоспособным сельским хозяйством. Агропродовольственный экспорт обеспечивает важные валютные поступления, а развитие нефтегазовой отрасли, добычи полезных ископаемых и услуг, основанных на знаниях, расширяет экспортный потенциал. Бюджетная консолидация и изменение денежно-валютной политики поддерживают снижение инфляции и восстановление устойчивости. Закрепление результатов требует накопления валютных резервов, предсказуемых правил для бизнеса и дальнейших реформ. Инвестиции в энергетику, добычу и транспорт создают возможности роста, но необходимы также повышение производительности и расширение формальной занятости. МВФ, 01.10.2026, ОЭСР, 04.11.2026",
+  "ru_trade_share": 5.426295025231046e-06,
+  "ru_trade_share_year": 2025,
+  "ru_trade_share_rank": 167,
+  "ru_import_share": 5.3489555896982005e-06,
+  "ru_import_share_rank": 135,
+  "ru_export_share": 5.497675001388497e-06,
+  "ru_export_share_rank": 163,
+  "good_from_russia": "Гидроксид и пероксид магния, оксиды, гидроксиды и пероксиды стронция и бария",
+  "good_from_russia_share": 0.2541020707457181,
+  "good_from_russia_rank": 2,
+  "ru_trade_source_sheet": "tr_ru",
+  "ru_trade_source_book": "C:\\Users\\artem\\Desktop\\atlantic\\data.xlsx",
+  "imp_ru_name_1": "Гидроксид и пероксид магния, оксиды, гидроксиды и пероксиды стронция и бария",
+  "imp_ru_name_2": "Обувь с текстильным верхом и подошвой из резины, пластика или кожи",
+  "imp_ru_name_3": "Стабильные изотопы и их соединения",
+  "imp_ru_name_4": "Приборы и оптика без медицинских приборов",
+  "imp_ru_name_5": "Медицинские приборы",
+  "imp_ru_name_6": "Средства для волос",
+  "imp_ru_name_7": "Электронные лампы и трубки",
+  "imp_ru_name_8": "Напитки",
+  "imp_ru_name_9": "Каучук и резина",
+  "imp_ru_name_10": "Прочее",
+  "imp_ru_value_1": 0.240286299,
+  "imp_ru_value_2": 0.19926338899999999,
+  "imp_ru_value_3": 0.18707490599999999,
+  "imp_ru_value_4": 0.11047125800000002,
+  "imp_ru_value_5": 0.101483662,
+  "imp_ru_value_6": 0.09687928999999999,
+  "imp_ru_value_7": 0.087025266,
+  "imp_ru_value_8": 0.060582299,
+  "imp_ru_value_9": 0.053004358,
+  "imp_ru_value_10": 0.521905319,
+  "exp_ru_name_1": "Баранина и козлятина",
+  "exp_ru_name_2": "Прочие животные материалы, включая непригодные в пищу туши",
+  "exp_ru_name_3": "Диагностические и лабораторные реагенты, сертифицированные эталонные материалы",
+  "exp_ru_name_4": "Фармацевтика",
+  "exp_ru_name_5": "Автомобили и транспорт",
+  "exp_ru_name_6": "Стекло",
+  "exp_ru_name_7": "Разные готовые изделия",
+  "exp_ru_name_8": "Кожевенное сырьё",
+  "exp_ru_name_9": "Масличные семена",
+  "exp_ru_name_10": "Прочее",
+  "exp_ru_value_1": 1.38731889,
+  "exp_ru_value_2": 0.193299231,
+  "exp_ru_value_3": 0.114165103,
+  "exp_ru_value_4": 0.08043567600000001,
+  "exp_ru_value_5": 0.021306086,
+  "exp_ru_value_6": 0.021160467000000002,
+  "exp_ru_value_7": 0.013507106,
+  "exp_ru_value_8": 0.00889112,
+  "exp_ru_value_9": 0.003479386,
+  "exp_ru_value_10": 0.0027822199999999997,
+  "imp_ru_total_mln": 356.59062151999996,
+  "exp_ru_total_mln": 445.2803106,
+  "tr_ru_year": 2025,
+  "tr_ru_country_source": "Австралии",
+  "eth_name_1": "Белые",
+  "eth_name_2": "Метисы",
+  "eth_name_3": "Коренные народы",
+  "eth_name_4": "Чернокожие",
+  "eth_name_5": "Мулаты",
+  "eth_name_6": "Прочие и без ответа",
+  "eth_value_1": 55.50761,
+  "eth_value_2": 30.2513,
+  "eth_value_3": 1.65533,
+  "eth_value_4": 1.10231,
+  "eth_value_5": 1.02748,
+  "eth_value_6": 10.45597,
+  "eth_source_sheet": "eth",
+  "eth_value_unit": "percent",
+  "eth_value_unit_evidence": "unformatted-values-above-one",
+  "eth_total_share": 100.1,
+  "eth_complete_share": 100.1,
+  "eth_partial": true,
+  "eth_incomplete_pairs": [],
+  "inv_1": "United States",
+  "sh_inv_1": 17.614,
+  "inv_2": "Spain",
+  "sh_inv_2": 14.971,
+  "inv_3": "Netherlands, The",
+  "sh_inv_3": 12.062,
+  "inv_4": "Brazil",
+  "sh_inv_4": 7.688,
+  "inv_5": "Uruguay",
+  "sh_inv_5": 5.043,
+  "sh_others": 42.622,
+  "investors_year": 2024,
+  "investors_total_mln": 178663.181292134,
+  "investors_total_basis": "official_reported",
+  "investors_reported": 81,
+  "investors_amounts_mln": [
+   31469.9572615023,
+   26748.2223399627,
+   21550.2713311666,
+   13735.9957760257,
+   9010.09404413498,
+   76148.64053934171
+  ],
+  "investors_russia_share_pct": null,
+  "investors_source_sheet": "fdi",
+  "investors_source_book": "data.xlsx",
+  "investors_share_unit": "percent",
+  "investors_others_source": "Sheet1!OF25",
+  "pr_ru_1": "ГЭС «Сальто-Гранде» на границе Аргентины и Уругвая. Советский завод «Электросила» поставил генераторы для 14 гидроагрегатов общей мощностью 1 890 МВт. В 2012 г. российские «Силовые машины» заключили договор на диагностику одного из агрегатов.",
+  "pr_ru_1_link": "https://power-m.ru/press-center/news/power-machines-will-run-diagnostics-of-the-equipment-at-hpp-salto-grande-argentina-uruguay/",
+  "pr_ru_2": "ГЭС «Чиуидо I» в провинции Неукен. Для проекта мощностью 637 МВт консорциум предложил привлечь средства российского Внешэкономбанка. Российское финансирование осталось на стадии переговоров.",
+  "pr_ru_2_link": "https://www.senado.gob.ar/bundles/senadoparlamentario/pdf/estadisticas/105.pdf",
+  "pr_ru_3": "Железнодорожные мастерские Мечита. Российский «Трансмашхолдинг» возобновил работу ремонтного предприятия. В ноябре 2018 г. правительство Аргентины сообщило о плане расширения за 50 млн долл. США.",
+  "pr_ru_3_link": "https://www.argentina.gob.ar/node/120657",
+  "pr_ru_4": "Производство «Спутника V». Аргентинская Laboratorios Richmond при российском партнёрстве начала выпуск вакцины в 2021 г. Одна из партий составила около 1,04 млн доз, произведённых на аргентинской площадке.",
+  "pr_ru_4_link": "https://www.argentina.gob.ar/noticias/argentina-recibio-ayer-1044250-dosis-de-sputnik-v-desarrolladas-por-el-laboratorio-richmond",
+  "debt_level": "высокий",
+  "ppg_debt_to_gdp_pct": 17.329492341118737,
+  "multilateral_gdp": 5.471473497574332,
+  "bonds_gdp": 10.763488680680542,
+  "top1_debt_country": "China",
+  "top1_debt_value": 0.8206009514110735,
+  "top2_debt_country": "Germany, Fed. Rep. of",
+  "top2_debt_value": 0.0654633554657807,
+  "debt_others": 0.20846585598700784,
+  "debt_source": "Всемирный банк IDS",
+  "debt_is_zero": false,
+  "debt_alt_comment": null,
+  "debt_gg_year": 2024,
+  "debt_gg_external_debt_usd": 148384858988.123,
+  "debt_gg_external_debt_gdp_pct": 23.244500113039855,
+  "debt_gg_measure": "general-government-external-debt",
+  "debt_gg_share_unit": "percent-gdp",
+  "debt_gg_amount_unit": "USD",
+  "debt_gg_period": null,
+  "debt_gg_source": null,
+  "debt_gg_source_sheet": "debt",
+  "debt_gg_source_book": "data.xlsx",
+  "debt_gg_source_cells": {
+   "debt_gg_year": "debt!CN26",
+   "debt_gg_external_debt_usd": "debt!CO26",
+   "debt_gg_external_debt_gdp_pct": "debt!CP26",
+   "debt_rating_report_year": "debt!CQ26",
+   "debt_rating_framework": "debt!CR26",
+   "debt_bilateral_unallocated_usd": "debt!CS26"
+  },
+  "debt_gg_column_shift": 0,
+  "debt_gg_number_formats": {
+   "debt_gg_year": "General",
+   "debt_gg_external_debt_usd": "General",
+   "debt_gg_external_debt_gdp_pct": "General"
+  },
+  "debt_rating_report_year": 2026,
+  "debt_rating_framework": "IMF SRDSF",
+  "debt_bilateral_unallocated_usd": null,
+  "debt_year": 2024,
+  "debt_source_unit": "percent-gdp",
+  "debt_measure": "public-and-publicly-guaranteed-external-debt",
+  "debt_status": "reported",
+  "debt_source_urls": [],
+  "debt_source_sheet": "debt",
+  "debt_source_book": "data.xlsx",
+  "debt_source_cells": {
+   "debt_level": "debt!B26",
+   "ppg_debt_to_gdp_pct": "debt!C26",
+   "multilateral_gdp": "debt!D26",
+   "bonds_gdp": "debt!E26",
+   "top1_debt_country": "debt!F26",
+   "top1_debt_value": "debt!G26",
+   "top2_debt_country": "debt!H26",
+   "top2_debt_value": "debt!I26",
+   "debt_others": "debt!J26",
+   "debt_source": "debt!K26",
+   "debt_is_zero": "debt!M26",
+   "debt_alt_comment": "debt!N26",
+   "debt_gg_year": "debt!CN26",
+   "debt_gg_external_debt_usd": "debt!CO26",
+   "debt_gg_external_debt_gdp_pct": "debt!CP26",
+   "debt_rating_report_year": "debt!CQ26",
+   "debt_rating_framework": "debt!CR26",
+   "debt_bilateral_unallocated_usd": "debt!CS26"
+  },
+  "Сельское, лесное и рыбное хозяйство": 5.482874373754027,
+  "Промышленность": 18.90269831852778,
+  "Добыча": 3.873414662248026,
+  "Обрабатывающая промышленность": 13.426190383998,
+  "Электроэнергетика, газо- и водоснабжение": 1.603093272281757,
+  "Строительство": 3.597801475766722,
+  "Налоги на продукты за вычетом субсидий": 15.17917889795133,
+  "Сфера услуг": 56.83744693400014,
+  "name_service_1": "Торговля и ремонт",
+  "name_service_2": "Недвижимость, бизнес-услуги и аренда",
+  "name_service_3": "Госуправление и оборона",
+  "name_service_4": "Транспорт, хранение и связь",
+  "name_service_5": "Образование",
+  "name_service_6": "Финансовое посредничество",
+  "name_service_7": "Прочие услуги",
+  "value_service_1": 15.01826323589713,
+  "value_service_2": 11.91000424094474,
+  "value_service_3": 6.026598039815586,
+  "value_service_4": 4.774480104964458,
+  "value_service_5": 4.659029381261685,
+  "value_service_6": 4.485901164555932,
+  "value_service_7": 9.963170766560612,
+  "structure": 100.0,
+  "econ_total_share": 100.0,
+  "econ_partial": false,
+  "econ_industry_breakdown": true,
+  "econ_services_total": 56.83744693400014,
+  "econ_services_match": true,
+  "econ_str_source": "INDEC, таблица 12 · 2025 · предварительно",
+  "econ_str_year": 2025,
+  "econ_source_name_raw": "INDEC, таблица 12 · 2025 · предварительно",
+  "econ_source_url": "https://www.indec.gob.ar/uploads/informesdeprensa/pib_09_26065D6A3612.pdf#page=15",
+  "econ_source_sheet": "gdp_str",
+  "econ_source_book": "C:\\Users\\artem\\Desktop\\atlantic\\data.xlsx",
+  "pop_0-15_2000": 10481.9185,
+  "pop_0-15_2025": 9635.994999999999,
+  "pop_0-15_2050": 7472.764999999999,
+  "pop_15-59_2000": 21799.409499999998,
+  "pop_15-59_2025": 28384.407,
+  "pop_15-59_2050": 28179.329,
+  "pop_60+_2000": 4932.656,
+  "pop_60+_2025": 7830.981,
+  "pop_60+_2050": 12656.845999999998,
+  "median_2000": 26.837,
+  "median_2025": 32.923,
+  "median_2050": 41.864,
+  "pop_2050": 48.30893999999999,
+  "tfr_2050": 1.537,
+  "urb_2025": 92.3519221615173,
+  "population_fert_rate": 1.504,
+  "population_fert_rate_year": 2024,
+  "top_1_production_name": "Maize (corn)",
+  "top_2_production_name": "Soya beans",
+  "top_3_production_name": "Sugar cane",
+  "top_4_production_name": "Wheat",
+  "top_1_production_value": 41.409448,
+  "top_1_export_value": 23.629982,
+  "top_1_processed_value": 2.51847588,
+  "top_1_import_value": 0.0157842,
+  "top_1_stock_value": -1.7,
+  "top_2_production_value": 25.044978,
+  "top_2_export_value": 1.8537758100000001,
+  "top_2_processed_value": 29.97523295,
+  "top_2_import_value": 10.36769533,
+  "top_2_stock_value": -3.5,
+  "top_3_production_value": 15.436339449999998,
+  "top_3_export_value": 0,
+  "top_3_processed_value": 14.930895880000001,
+  "top_3_import_value": 0,
+  "top_3_stock_value": 0,
+  "top_4_production_value": 12.55586,
+  "top_4_export_value": 2.8445955400000003,
+  "top_4_processed_value": 6.36866851,
+  "top_4_import_value": 5.575e-05,
+  "top_4_stock_value": 2.65667002,
+  "others_production_value": 30.41832061,
+  "others_export_value": 5.40813451,
+  "others_processed_value": 12.239108060000001,
+  "others_import_value": 0.6237566600000001,
+  "others_stock_value": -0.02234966,
+  "agro_year": 2023,
+  "agro_source_unit": "million-tonnes",
+  "agro_value_scale": 1,
+  "agro_display_unit": "million-tonnes",
+  "agro_source": "FAOSTAT SCL",
+  "agro_data_available": true,
+  "agro_source_sheet": "Sheet1",
+  "agro_source_book": "data.xlsx",
+  "rev_av": 32.36870964122,
+  "exp": 31.131754768795,
+  "exp_av": 34.9983023950874,
+  "def_av": -2.62959275386758,
+  "rev_$_bln": 211.59458095819932,
+  "exp_$_mln": 212.66036044951053,
+  "def_$_mln": -1.0657794913113696,
+  "resources_source": "World Mining Data",
+  "resources_source_url": "https://www.bmf.gv.at/en/topics/mining/mineral-resources-policy/wmd.html",
+  "resources_year": 2024,
+  "resources_edition": 2026,
+  "resources_rank_scope": "world",
+  "resources_source_sheet": "Sheet1",
+  "resources_source_book": "C:\\Users\\artem\\Desktop\\atlantic\\data.xlsx",
+  "resources_selected_count": 19,
+  "resources_source_schema": "sheet1-typed-resource-blocks",
+  "com_1": "Диатомит",
+  "top_1_res_type": "Крупнотоннажное",
+  "top_com_1_share": 0.07209627713009975,
+  "top_com_1_rank": 4,
+  "com_2": "Литий",
+  "top_2_res_type": "Малотоннажное",
+  "top_com_2_share": 0.049342597115202495,
+  "top_com_2_rank": 5,
+  "com_3": "Борные минералы",
+  "top_3_res_type": "Крупнотоннажное",
+  "top_com_3_share": 0.03634207145855657,
+  "top_com_3_rank": 7,
+  "com_4": "Серебро",
+  "top_4_res_type": "Малотоннажное",
+  "top_com_4_share": 0.02624175414748052,
+  "top_com_4_rank": 10,
+  "com_5": "Бентонит",
+  "top_5_res_type": "Крупнотоннажное",
+  "top_com_5_share": 0.01291877846440157,
+  "top_com_5_rank": 13,
+  "com_6": "Золото",
+  "top_6_res_type": "Малотоннажное",
+  "top_com_6_share": 0.01196286797826931,
+  "top_com_6_rank": 22,
+  "com_7": "Природный газ",
+  "top_7_res_type": "Крупнотоннажное",
+  "top_com_7_share": 0.01154376575817063,
+  "top_com_7_rank": 15,
+  "com_8": "Свинец",
+  "top_8_res_type": "Крупнотоннажное",
+  "top_com_8_share": 0.007961366043071268,
+  "top_com_8_rank": 15,
+  "com_9": "Нефть",
+  "top_9_res_type": "Крупнотоннажное",
+  "top_com_9_share": 0.22,
+  "top_com_9_rank": 22,
+  "com_10": "Алюминий",
+  "top_10_res_type": "Крупнотоннажное",
+  "top_com_10_share": 0.006091705431042983,
+  "top_com_10_rank": 18,
+  "com_11": "Соль",
+  "top_11_res_type": "Крупнотоннажное",
+  "top_com_11_share": 0.0052998951997164315,
+  "top_com_11_rank": 28,
+  "com_12": "Перлит",
+  "top_12_res_type": "Крупнотоннажное",
+  "top_com_12_share": 0.004324719133518495,
+  "top_com_12_rank": 11,
+  "com_13": "Гипс и ангидрит",
+  "top_13_res_type": "Крупнотоннажное",
+  "top_com_13_share": 0.00161787844087075,
+  "top_com_13_rank": 41,
+  "com_14": "Полевой шпат",
+  "top_14_res_type": "Крупнотоннажное",
+  "top_com_14_share": 0.001100313823256315,
+  "top_com_14_rank": 30,
+  "com_15": "Каолин",
+  "top_15_res_type": "Крупнотоннажное",
+  "top_com_15_share": 0.0007974902858015014,
+  "top_com_15_rank": 34,
+  "com_16": "Барит",
+  "top_16_res_type": "Крупнотоннажное",
+  "top_com_16_share": 0.0005150859942999283,
+  "top_com_16_rank": 23,
+  "com_17": "Цинк",
+  "top_17_res_type": "Крупнотоннажное",
+  "top_com_17_share": 0.0003877337078766043,
+  "top_com_17_rank": 44,
+  "com_18": "Плавиковый шпат",
+  "top_18_res_type": "Крупнотоннажное",
+  "top_com_18_share": 5.1320386294706085e-05,
+  "top_com_18_rank": 21,
+  "com_19": "Медь",
+  "top_19_res_type": "Крупнотоннажное",
+  "top_com_19_share": 8.729376030748354e-06,
+  "top_com_19_rank": 56,
+  "com_20": "Уголь (энерг.)",
+  "top_20_res_type": "Крупнотоннажное",
+  "top_com_20_share": 2.368745804857997e-07,
+  "top_com_20_rank": 51,
+  "resources_data_available": true,
+  "health_source_sheet": "Sheet1",
+  "h_spend_sh_gdp": 10.2695179,
+  "h_spend_year": 2023,
+  "fert_rate": 1.504,
+  "fert_rate_year": "2024",
+  "inf_mort": 8,
+  "inf_mort_year": "2024",
+  "basic_sanit": 94.82,
+  "basic_sanit_year": "2016",
+  "out_pocket_exp": 24.469617179999993,
+  "out_pocket_exp_year": "2023",
+  "beds_per_10000": 33.6,
+  "beds_per_10000_year": "2022",
+  "h_life_exp_value": 66.4,
+  "h_life_exp_year": 2023,
+  "inf_mort_5_value": 9.5,
+  "inf_mort_5_year": 2024,
+  "inf_mort_world": 27.7,
+  "inf_mort_world_year": 2024,
+  "h_spend_sh_gdp_rank": 8,
+  "h_spend_sh_gdp_rank_scope": 24,
+  "fert_rate_rank": 14,
+  "fert_rate_rank_scope": 24,
+  "basic_sanit_rank": 18,
+  "basic_sanit_rank_scope": 24,
+  "out_pocket_exp_rank": 11,
+  "out_pocket_exp_rank_scope": 24,
+  "fert": 1.504,
+  "fert_year": 2024,
+  "fert_rank": 14,
+  "education_source_sheet": "Sheet1",
+  "school_enrollment_primary": 102.535244031037,
+  "school_enrollment_primary_year": "2023",
+  "school_enrollment_secondary": 105.574584297051,
+  "school_enrollment_secondary_year": "2023",
+  "school_enrollment_tertiary": 107.822574129434,
+  "school_enrollment_tertiary_year": "2023",
+  "gov_exp_on_edu_%_gdp": 5.00324010848999,
+  "gov_exp_on_edu_%_gdp_year": "2023",
+  "primary_world": 102.159400939941,
+  "primary_world_year": 2024,
+  "secondary_world": 77.2785720825195,
+  "secondary_world_year": 2024,
+  "tertiary_world": 43.6151390075684,
+  "tertiary_world_year": 2024,
+  "gov_world": 3.569274751380525,
+  "gov_world_year": 2023,
+  "education_benchmark_scope": "world",
+  "edu_source": 0,
+  "news_internal_1": "Казначейство Аргентины разместило долговые бумаги в песо и с привязкой к доллару на сумму, эквивалентную 26,71 трлн песо. Заявки составили 29,16 трлн песо.",
+  "news_internal_2": "В сентябре экономическая активность Аргентины снизилась на 1,2% г./г. По предварительной оценке INDEC, к августу она выросла на 1,1% с сезонной корректировкой.",
+  "news_internal_3": "Национальный госсектор Аргентины завершил октябрь с финансовым профицитом 1,58 трлн песо. За январь–октябрь профицит составил около 0,4% ВВП.",
+  "news_internal_4": "Потребительские цены в Аргентине в октябре выросли на 2,2% м./м. С начала года инфляция составила 26,3%.",
+  "news_internal_5": "Кредитование частного сектора в октябре выросло на 0,4% м./м. в реальном выражении с сезонной корректировкой. Основной вклад дали кредиты в песо.",
+  "date_internal_1": "2026-11-26T00:00:00",
+  "date_internal_2": "2026-11-24T00:00:00",
+  "date_internal_3": "2026-11-16T00:00:00",
+  "date_internal_4": "2026-11-12T00:00:00",
+  "date_internal_5": "2026-11-11T00:00:00",
+  "source_internal_1": "https://www.argentina.gob.ar/noticias/resultado-de-la-licitacion-por-efectivo-de-instrumentos-del-tesoro-nacional-denominados-18",
+  "source_internal_2": "https://www.indec.gob.ar/uploads/informesdeprensa/emae_11_26C3D902DB86.pdf#page=3",
+  "source_internal_3": "https://www.argentina.gob.ar/node/521334",
+  "source_internal_4": "https://www.indec.gob.ar/uploads/informesdeprensa/ipc_11_269335F5BA6B.pdf#page=3",
+  "source_internal_5": "https://www.bcra.gob.ar/publicaciones/informe-monetario-mensual-octubre-de-2026/",
+  "news_international_1": "Аргентинская YPF, итальянская Eni и эмиратская XRG приняли окончательное инвестиционное решение по проекту Argentina LNG стоимостью 51 млрд долл. США и мощностью 12 млн т СПГ в год.",
+  "news_international_2": "Аргентина объявила о соглашениях по либерализации авиасообщения с Японией и Австралией. Число двусторонних соглашений страны в этой сфере достигло 74.",
+  "news_international_3": "Аргентина и ОАЭ подписали меморандум о сотрудничестве в туризме. Он охватывает продвижение направлений, инвестиции и инновации в отрасли.",
+  "news_international_4": "Профицит торговли товарами Аргентины в октябре составил 3,39 млрд долл. США. Экспорт вырос на 26,4% г./г. до 10,06 млрд долл. США, импорт снизился на 6,7%.",
+  "news_international_5": "МВФ завершил второй обзор программы расширенного финансирования и одобрил выделение около 1 млрд долл. США. С учётом этого транша общий объём выплат оценивался в 15,8 млрд долл. США.",
+  "date_international_1": "2026-11-30T00:00:00",
+  "date_international_2": "2026-11-25T00:00:00",
+  "date_international_3": "2026-11-24T00:00:00",
+  "date_international_4": "2026-11-19T00:00:00",
+  "date_international_5": "2026-05-21T00:00:00",
+  "source_international_1": "https://www.argentina.gob.ar/noticias/milei-encabezo-el-anuncio-de-inversion-del-proyecto-argentina-lng-marcara-un-antes-y-un",
+  "source_international_2": "https://www.argentina.gob.ar/noticias/argentina-amplia-su-politica-de-cielos-abiertos-con-nuevos-acuerdos-con-japon-y-australia",
+  "source_international_3": "https://www.argentina.gob.ar/noticias/argentina-firmo-un-memorando-de-cooperacion-en-turismo-con-emiratos-arabes-unidos",
+  "source_international_4": "https://www.indec.gob.ar/ftp/ica_digital/ica_d_11_262BEEC7410A/",
+  "source_international_5": "https://www.imf.org/en/news/articles/2026/05/21/pr26165-argentina-imf-completes-2nd-rev-of-extended-arr-under-eff-concludes-2026-aiv-consultation",
+  "news_source_sheet": "Sheet1",
+  "news_source_book": "data.xlsx",
+  "pol_leader": "Хавьер Милей",
+  "pol_post": "Президент",
+  "pol_post_date": "2023-12-10T00:00:00",
+  "pol_post_elections": "2027 год – президентские выборы и частичное обновление обеих палат Конгресса.",
+  "pol_post_years": 2,
+  "pol_post_entry": "Прямые президентские выборы",
+  "pol_territory": 100,
+  "rel_name_1": "христиане",
+  "rel_name_2": "нерелигиозные",
+  "rel_name_3": 0,
+  "rel_name_4": null,
+  "rel_name_5": null,
+  "rel_name_6": "прочие",
+  "rel_value_1": 88.45394134521484,
+  "rel_value_2": 9.232909202575684,
+  "rel_value_3": 0,
+  "rel_value_4": null,
+  "rel_value_5": null,
+  "rel_value_6": 2.3131494522094727,
+  "rel_source_sheet": "Sheet1",
+  "digital_metrics_source_sheet": "Sheet1",
+  "digital_metrics_profile": "named-Sheet1-digital-metrics",
+  "digital_metric_sources_template_sha256": "f7be88fa04113c8cab3b6be4a46f5da93ab7666f792a041133a28616a75560fb",
+  "ind_internet": 89.66715228,
+  "ind_internet_year": "2024",
+  "ind_internet_source_sheet": "Sheet1",
+  "ind_internet_source_book": "data.xlsx",
+  "ind_internet_source_cell": "Sheet1!UW25",
+  "ind_internet_year_source_cell": "Sheet1!UX25",
+  "ind_internet_source_header": "ind_internet",
+  "ind_internet_number_format": "0",
+  "ind_internet_source": "Всемирный банк",
+  "ind_internet_unit": "percent-population",
+  "data_centers": 50,
+  "data_centers_year": 2026,
+  "data_centers_source_sheet": "Sheet1",
+  "data_centers_source_book": "data.xlsx",
+  "data_centers_source_cell": "Sheet1!UY25",
+  "data_centers_year_source_cell": "Sheet1!VA25",
+  "data_centers_source_header": "datacenters",
+  "data_centers_number_format": "0",
+  "data_centers_source": "Data Center Map",
+  "data_centers_unit": "count",
+  "median_speed_fixed_internet_ookla": 151.01,
+  "median_speed_fixed_internet_ookla_year": 2026,
+  "median_speed_fixed_internet_ookla_source_sheet": "Sheet1",
+  "median_speed_fixed_internet_ookla_source_book": "data.xlsx",
+  "median_speed_fixed_internet_ookla_source_cell": "Sheet1!VB25",
+  "median_speed_fixed_internet_ookla_year_source_cell": "Sheet1!VC25",
+  "median_speed_fixed_internet_ookla_source_header": "fixed_speed_median_ookla",
+  "median_speed_fixed_internet_ookla_number_format": "0",
+  "median_speed_fixed_internet_ookla_source": "Ookla",
+  "median_speed_fixed_internet_ookla_unit": "Mbps",
+  "fixed_speed_average_ispreview": 59.7,
+  "fixed_speed_average_ispreview_year": 2024,
+  "fixed_speed_average_ispreview_source_sheet": "Sheet1",
+  "fixed_speed_average_ispreview_source_book": "data.xlsx",
+  "fixed_speed_average_ispreview_source_cell": "Sheet1!VD25",
+  "fixed_speed_average_ispreview_year_source_cell": "Sheet1!VE25",
+  "fixed_speed_average_ispreview_source_header": "fixed_speed_average_ispreview",
+  "fixed_speed_average_ispreview_number_format": "0",
+  "fixed_speed_average_ispreview_source": null,
+  "fixed_speed_average_ispreview_unit": "Mbps",
+  "made_rec_paym": 0.454521522444136,
+  "made_rec_paym_year": "2024",
+  "made_rec_paym_source_sheet": "Sheet1",
+  "made_rec_paym_source_book": "data.xlsx",
+  "made_rec_paym_source_cell": "Sheet1!VH25",
+  "made_rec_paym_year_source_cell": "Sheet1!VI25",
+  "made_rec_paym_source_header": "made_rec_paym",
+  "made_rec_paym_number_format": "0",
+  "made_rec_paym_source": "Global Findex",
+  "made_rec_paym_unit": "fraction-population-15plus",
+  "benchmark_made_rec_paym_value": 0.47,
+  "benchmark_made_rec_paym_year": 2021,
+  "benchmark_made_rec_paym_source_sheet": "Sheet1",
+  "benchmark_made_rec_paym_source_book": "data.xlsx",
+  "benchmark_made_rec_paym_source_cell": "Sheet1!VK25",
+  "benchmark_made_rec_paym_year_source_cell": "Sheet1!VL25",
+  "benchmark_made_rec_paym_source_header": "benchmark_made_rec_paym_value",
+  "benchmark_made_rec_paym_number_format": "0",
+  "benchmark_made_rec_paym_source": "Global Findex",
+  "benchmark_made_rec_paym_unit": "fraction-population-15plus",
+  "ind_internet_source_url": "https://data.worldbank.org/indicator/IT.NET.USER.ZS",
+  "datacenters_year": 2026,
+  "datacenters_source_sheet": "Sheet1",
+  "datacenters_rank": 40,
+  "datacenters_rank_scope": "world",
+  "datacenters_rank_source_cell": "Sheet1!UZ25",
+  "benchmark_made_rec_paym_name": "Страны с доходом\nвыше среднего",
+  "ind_internet_rank": 14,
+  "ind_internet_rank_scope": 24,
+  "datacenters_us_count": 5256,
+  "price_mob_internet": 1.11,
+  "price_mob_internet_year": 2023,
+  "price_mob_internet_source_sheet": "Sheet1",
+  "price_mob_internet_source_book": "data.xlsx",
+  "price_mob_internet_source_cell": "Sheet1!VF25",
+  "price_mob_internet_year_source_cell": "Sheet1!VG25",
+  "price_mob_internet_source_header": "price",
+  "price_mob_internet_number_format": "0.00",
+  "price_mob_internet_source": "Bestbroadbanddeals",
+  "price_mob_internet_unit": "USD-per-GB",
+  "price_mob_internet_rank": 15,
+  "price_mob_internet_rank_scope": 24,
+  "off_lang_1": "испанский (де-факто)",
+  "off_lang_2": null,
+  "off_lang_3": null,
+  "off_lang_4": null,
+  "local_lang_1": "гуарани",
+  "local_lang_2": "кечуа (группа)",
+  "local_lang_3": "ком (qom)",
+  "local_lang_4": "вичи",
+  "local_lang_5": "мокови (moqoit)",
+  "local_lang_6": "мапудунгун",
+  "local_lang_7": "аймара",
+  "lang_source_sheet": "Sheet1",
+  "out_pocket_exp_world": 30.26,
+  "out_pocket_exp_world_year": 2023,
+  "h_spend_sh_gdp_world": 10.060446599469854,
+  "h_spend_sh_gdp_world_year": 2023,
+  "basic_sanit_world": 82,
+  "basic_sanit_world_year": 2024,
+  "inv_pr_1": "Southern Energy реализует долгосрочный проект производства и экспорта СПГ с плавучими установками в заливе Сан-Матиас, провинция Рио-Негро. В утверждённом в 2025 году плане RIGI заявлено 6,878 млрд долларов США инвестиций в два этапа. экспорт ожидается с 2027 года, сумма относится к плану проекта, а не цене одного судна.",
+  "inv_pr_1_link": "https://www.boletinoficial.gob.ar/pdf/aviso/primera/324772/20250919#page=3\nhttps://www.pan-energy.com/Obligaciones%20Negociables/PAE_PS_ON%20Clase%2043.pdf",
+  "inv_pr_2": "POSCO реализует литиевый комплекс Sal de Oro в провинциях Сальта и Катамарка. объявленная многоэтапная программа предусматривает до 4 млрд долларов США к 2030 году. Вторая промышленная установка открыта в октябре 2026 года с проектной мощностью около 23 тыс. тонн карбоната лития в год, а последующее наращивание и поздние очереди относятся к планам развития.",
+  "inv_pr_2_link": "https://www.argentina.gob.ar/node/383945\nhttps://www.argentina.gob.ar/noticias/inauguracion-de-la-planta-ii-del-proyecto-sal-de-oro",
+  "inv_pr_3": "McEwen Copper развивает медный проект Los Azules в провинции Сан-Хуан с начальными капитальными затратами около 3,17 млрд долларов США по ТЭО 2025 года. Проект принят в RIGI и ведёт инжиниринг и ранние работы. по состоянию на 2026 год полное финансирование ещё привлекается, FID ожидается в середине 2027 года, коммерческое производство – в 2030 году.",
+  "inv_pr_3_link": "https://www.mcewenmining.com/investor-relations/press-releases/press-release-details/2025/Los-Azules-Feasibility-Study-Confirms-Economically-Robust-Copper-Project-With-Leading-ESG-Performance/\nhttps://www.mcewenmining.com/operations/los-azules/",
+  "inv_pr_4": "YPF и партнёры через VMOS строят нефтепровод Vaca Muerta Oil Sur и экспортный терминал Punta Colorada в Рио-Негро. Инвестиции оцениваются примерно в 3 млрд долларов США. проект рассчитан на механическую готовность в IV квартале 2026 года и начало коммерческой работы в июле 2027 года.",
+  "inv_pr_4_link": "https://www.sec.gov/Archives/edgar/data/1762506/000119312526187099/d936340d20f.htm\nhttps://inversores.ypf.com/documents/emisiones/internacionales/YPF-Suplemento-ON-XXXIV-Internacional.pdf",
+  "inv_pr_5": "Rio Tinto расширяет литиевый проект Rincón в провинции Сальта с инвестициями 2,5 млрд долларов США. Проект нацелен примерно на 60 тыс. тонн аккумуляторного карбоната лития в год. в 2026 году компания привлекла пакет финансирования на 1,175 млрд долларов для его реализации.",
+  "debt": 80.1,
+  "debt_av": 96.68000000000002,
+  "debt_$_bln": 547.1614111864958,
+  "res_comment": 0,
+  "gdp_str": 118.90269831852777,
+  "top_1_res": "Диатомит",
+  "top_2_res": "Литий",
+  "top_3_res": "Борные минералы",
+  "top_4_res": "Серебро",
+  "top_5_res": "Бентонит",
+  "top_6_res": "Золото",
+  "top_7_res": "Природный газ",
+  "top_8_res": "Свинец",
+  "top_9_res": "Нефть",
+  "top_10_res": "Алюминий",
+  "top_11_res": "Соль",
+  "top_12_res": "Перлит",
+  "top_13_res": "Гипс и ангидрит",
+  "top_14_res": "Полевой шпат",
+  "top_15_res": "Каолин",
+  "top_16_res": "Барит",
+  "top_17_res": "Цинк",
+  "top_18_res": "Плавиковый шпат",
+  "top_19_res": "Медь",
+  "top_20_res": "Уголь (энерг.)",
+  "top_1_share": 7.209627713009976,
+  "top_2_share": 4.93425971152025,
+  "top_3_share": 3.634207145855657,
+  "top__share": 2.624175414748052,
+  "top_5_share": 1.291877846440157,
+  "top_6_share": 1.196286797826931,
+  "top_7_share": 1.154376575817063,
+  "top_8_share": 0.7961366043071268,
+  "top_9_share": 22,
+  "top_10_share": 0.6091705431042983,
+  "top_11_share": 0.5299895199716431,
+  "top_12_share": 0.4324719133518495,
+  "top_13_share": 0.161787844087075,
+  "top_14_share": 0.1100313823256315,
+  "top_15_share": 0.07974902858015014,
+  "top_16_share": 0.05150859942999283,
+  "top_17_share": 0.03877337078766043,
+  "top_18_share": 0.005132038629470609,
+  "top_19_share": 0.0008729376030748354,
+  "top_20_share": 2.368745804857997e-05,
+  "top_1_rank": 4,
+  "top_2_rank": 5,
+  "top_3_rank": 7,
+  "top_4_rank": 10,
+  "top_5_rank": 13,
+  "top_6_rank": 22,
+  "top_7_rank": 15,
+  "top_8_rank": 15,
+  "top_10_rank": 18,
+  "top_11_rank": 28,
+  "top_12_rank": 11,
+  "top_13_rank": 41,
+  "top_14_rank": 30,
+  "top_15_rank": 34,
+  "top_16_rank": 23,
+  "top_17_rank": 44,
+  "top_18_rank": 21,
+  "top_19_rank": 56,
+  "top_20_rank": 51,
+  "date": 2025,
+  "total_visitors_mln": 0,
+  "water_comment": 0,
+  "datacenters": 50,
+  "fixed_speed_median_ookla": 151.01,
+  "fixed_speed_median_ookla_year": 2026,
+  "price": 1.11,
+  "price_year": 2023,
+  "primary_sub_saharan_africa": 102.159400939941,
+  "secondary_sub_saharan_africa": 77.2785720825195,
+  "tertiary_sub_saharan_africa": 43.6151390075684,
+  "gov_sub_saharan_africa": 3.569274751380525,
+  "value_1_catch": 338.044409,
+  "value_2_catch": 222.163445,
+  "value_3_catch": 154.996389,
+  "value_4_catch": 55.248383000000004,
+  "value_5_catch": 46.86836,
+  "value_others": 62.766921,
+  "name_1_catch": "Треска, хеки и макрурусы",
+  "name_2_catch": "Креветки",
+  "name_3_catch": "Кальмары, осьминоги и каракатицы",
+  "name_4_catch": "Мидии, устрицы и двустворчатые моллюски",
+  "name_5_catch": "Горбыли",
+  "name_others": "Прочие",
+  "value_1_processed": 154.03265771,
+  "value_2_processed": 145.94463029,
+  "value_3_processed": 72.10021106,
+  "value_4_others": 166.88010415999997,
+  "name_1_processed": "Креветки замороженные",
+  "name_2_processed": "Кальмары замороженные",
+  "name_3_processed": "Филе аргентинского хека замороженное",
+  "name_others_processed": "Прочие",
+  "Международние": "|",
+  "gg_external_debt_usd": 174803370098.066,
+  "inv_pr_5_link": "https://www.riotinto.com/en/news/releases/2024/rio-tinto-to-invest-2_5-billion-to-expand-rincon-lithium-project-capacity-to-60000-tonnes-per-year",
+  "inv_pr_6": "Ganfeng Lithium / Litio Minera Argentina ввела завод хлорида лития Mariana в провинции Сальта. Подтверждённые инвестиции составили 980 млн долларов США, включая 790 млн в сам проект и 190 млн в солнечную электростанцию. открытие состоялось в феврале 2025 года, проектная мощность – около 20 тыс. тонн хлорида лития в год.",
+  "inv_pr_6_link": "https://www.argentina.gob.ar/noticias/economia-estuvo-presente-en-la-inauguracion-de-la-planta-de-litio-del-proyecto-mariana",
+  "fishing_catch_items": [
+   {
+    "sourceIndex": 1,
+    "name": "Треска, хеки и макрурусы",
+    "tonnes": 338044.409,
+    "cells": {
+     "name": "fish!H12",
+     "value": "fish!B12"
+    }
+   },
+   {
+    "sourceIndex": 2,
+    "name": "Креветки",
+    "tonnes": 222163.445,
+    "cells": {
+     "name": "fish!I12",
+     "value": "fish!C12"
+    }
+   },
+   {
+    "sourceIndex": 3,
+    "name": "Кальмары, осьминоги и каракатицы",
+    "tonnes": 154996.389,
+    "cells": {
+     "name": "fish!J12",
+     "value": "fish!D12"
+    }
+   },
+   {
+    "sourceIndex": 4,
+    "name": "Мидии, устрицы и двустворчатые моллюски",
+    "tonnes": 55248.383,
+    "cells": {
+     "name": "fish!K12",
+     "value": "fish!E12"
+    }
+   },
+   {
+    "sourceIndex": 5,
+    "name": "Горбыли",
+    "tonnes": 46868.36,
+    "cells": {
+     "name": "fish!L12",
+     "value": "fish!F12"
+    }
+   },
+   {
+    "sourceIndex": 6,
+    "name": "Прочие",
+    "tonnes": 62766.921,
+    "cells": {
+     "name": "fish!M12",
+     "value": "fish!G12"
+    }
+   }
+  ],
+  "fishing_processed_items": [
+   {
+    "sourceIndex": 1,
+    "name": "Креветки замороженные",
+    "tonnes": 154032.65771,
+    "cells": {
+     "name": "fish!V12",
+     "value": "fish!P12"
+    }
+   },
+   {
+    "sourceIndex": 2,
+    "name": "Кальмары замороженные",
+    "tonnes": 145944.63029,
+    "cells": {
+     "name": "fish!W12",
+     "value": "fish!Q12"
+    }
+   },
+   {
+    "sourceIndex": 3,
+    "name": "Филе аргентинского хека замороженное",
+    "tonnes": 72100.21106,
+    "cells": {
+     "name": "fish!X12",
+     "value": "fish!R12"
+    }
+   },
+   {
+    "sourceIndex": 4,
+    "name": "Аргентинский хек замороженный",
+    "tonnes": 49804.85791,
+    "cells": {
+     "name": "fish!Y12",
+     "value": "fish!S12"
+    }
+   },
+   {
+    "sourceIndex": 5,
+    "name": "Прибрежная рыба замороженная",
+    "tonnes": 39958.57061,
+    "cells": {
+     "name": "fish!Z12",
+     "value": "fish!T12"
+    }
+   },
+   {
+    "sourceIndex": 6,
+    "name": "Прочие",
+    "tonnes": 77116.67563999999,
+    "cells": {
+     "name": "fish!AA12",
+     "value": "fish!U12"
+    }
+   }
+  ],
+  "fishing_source_sheet": "fish",
+  "fishing_source_book": "data.xlsx",
+  "fishing_source_unit": "tonnes",
+  "fishing_display_unit": "тыс. тонн",
+  "fishing_value_scale": 0.001,
+  "fishing_year": null,
+  "fishing_source": "FAO FishStat",
+  "fishing_source_authority": "authored user template",
+  "fishing_source_urls": [],
+  "fishing_catch_available": true,
+  "fishing_processed_available": true,
+  "top_1_food_name_ru": "Пшеница",
+  "top_2_food_name_ru": "Сахар",
+  "top_3_food_name_ru": "Подсолнечное масло",
+  "top_4_food_name_ru": "Говядина",
+  "top_5_food_name_ru": "Молоко и молочные продукты",
+  "top_6_food_name_ru": "Прочее",
+  "top_1_food_value": 908.86,
+  "top_2_food_value": 355.82,
+  "top_3_food_Value": 292.45,
+  "top_4_food_value": 275.26,
+  "top_5_food_value": 259.45,
+  "top_6_food_value": 1268.59,
+  "food_country_total": 3360.43,
+  "food_world_total": 3016,
+  "food_year": 2023,
+  "food_comment": 0,
+  "food_comment_brief": 0,
+  "food_benchmark_scope": "world",
+  "food_source_unit": "kcal/capita/day",
+  "food_source": "FAOSTAT",
+  "food_data_available": true,
+  "food_source_sheet": "Sheet1",
+  "food_source_book": "data.xlsx"
+ },
+ "text": {
+  "p1-investors_source": [
+   [
+    "Источник: МВФ (IMF DIP), 2024 г."
+   ]
+  ],
+  "p1-investors_russia_note": [
+   [
+    "(по российской юрисдикции, не учитываются вложения через др. страны)"
+   ]
+  ],
+  "p1-gdp_ppp": [
+   [
+    "1494"
+   ]
+  ],
+  "p1-gdp_n": [
+   [
+    "683"
+   ]
+  ],
+  "p1-pop": [
+   [
+    "45,9"
+   ]
+  ],
+  "p1-sur": [
+   [
+    "2780"
+   ]
+  ],
+  "p1-gdp_pc_ppp": [
+   [
+    "32",
+    ",",
+    "6"
+   ]
+  ],
+  "p1-res": [
+   [
+    "4,1"
+   ]
+  ],
+  "p1-tr_b": [
+   [
+    "0,7%"
+   ]
+  ],
+  "p1-gdp_ppp_rank": [
+   [
+    "28",
+    "/34"
+   ]
+  ],
+  "p1-gdp_n_rank": [
+   [
+    "24/34"
+   ]
+  ],
+  "p1-gdp_pc_ppp_rank": [
+   [
+    "64/34"
+   ]
+  ],
+  "p1-sov_r": [
+   [
+    "B3"
+   ]
+  ],
+  "p1-sov_sour": [
+   [
+    "Fitch"
+   ]
+  ],
+  "p1-res_year": [
+   [
+    "2025 ",
+    "г."
+   ]
+  ],
+  "p1-tr_b_year": [
+   [
+    "202",
+    "5",
+    " ",
+    "г."
+   ]
+  ],
+  "p1-sources_explanation": [
+   [
+    "X/24 – ",
+    "рейтинг среди стран выборки"
+   ]
+  ],
+  "p2-languages_religions_title": [
+   [
+    "Языки и религии"
+   ]
+  ],
+  "p1-ethnic_groups_title": [
+   [
+    "Этнический состав"
+   ]
+  ],
+  "p1-el_access": [
+   [
+    "98%"
+   ]
+  ],
+  "p1-el_firms": [
+   [
+    "65%"
+   ]
+  ],
+  "p1-el_losses": [
+   [
+    "22%"
+   ]
+  ],
+  "p1-TextBox 3467": [
+   [
+    "2024 г."
+   ]
+  ],
+  "p1-TextBox 3588": [
+   [
+    "2024 г."
+   ]
+  ],
+  "p1-el_firms_year": [
+   [
+    "201",
+    "7",
+    " ",
+    "г."
+   ]
+  ],
+  "p1-el_losses_year": [
+   [
+    "2024 ",
+    "г."
+   ]
+  ],
+  "p1-el_access_year": [
+   [
+    "2024"
+   ]
+  ],
+  "p1-gdp_n_year": [
+   [
+    "2025"
+   ]
+  ],
+  "p1-gdp_note": [
+   [
+    "Среднегодовой темп роста в 2021–2025 гг. – 3,4%."
+   ]
+  ],
+  "p2-water_title": [
+   [
+    "Доступ к воде"
+   ]
+  ],
+  "p2-water_caption": [
+   [
+    "Население, использующее как минимум базовые услуги питьевого водоснабжения, %, 2024 г."
+   ]
+  ],
+  "p2-water_info": [
+   [
+    "Население, использующее как минимум базовые услуги питьевого водоснабжения, %, 2024 г."
+   ]
+  ],
+  "p2-water_source": [
+   [
+    "Источник: ",
+    {
+     "t": "Всемирный банк",
+     "href": "https://data.worldbank.org/indicator/SH.H2O.BASW.ZS"
+    }
+   ]
+  ],
+  "p1-pop_rank": [
+   [
+    "18/24"
+   ]
+  ],
+  "p1-sur_rank": [
+   [
+    "7/24"
+   ]
+  ],
+  "p1-el_rank": [
+   [
+    "22/24"
+   ]
+  ],
+  "p1-el_firms_rank": [
+   [
+    "23",
+    "/24"
+   ]
+  ],
+  "p1-el_losses_rank": [
+   [
+    "24/24"
+   ]
+  ],
+  "p1-import_total": [
+   [
+    "44490"
+   ],
+   [
+    "35290"
+   ],
+   [
+    "29694"
+   ],
+   [
+    "23101"
+   ],
+   [
+    "18107"
+   ],
+   [
+    "16566"
+   ],
+   [
+    "11863"
+   ],
+   [
+    "10833"
+   ],
+   [
+    "7593"
+   ],
+   [
+    "112426"
+   ]
+  ],
+  "p1-import_info": [
+   [
+    "Импорт, 2025 г."
+   ]
+  ],
+  "p1-import_source": [
+   [
+    "Объёмы товарных групп – млн долл. США; доли партнеров – %."
+   ]
+  ],
+  "p1-import_unit": [
+   [
+    "млн долл. США"
+   ]
+  ],
+  "p1-export_total": [
+   [
+    "77984"
+   ],
+   [
+    "41410"
+   ],
+   [
+    "39635"
+   ],
+   [
+    "38362"
+   ],
+   [
+    "17418"
+   ],
+   [
+    "17250"
+   ],
+   [
+    "9649"
+   ],
+   [
+    "9278"
+   ],
+   [
+    "6865"
+   ],
+   [
+    "77991"
+   ]
+  ],
+  "p1-export_title": [
+   [
+    "Экспорт, 2025 г."
+   ]
+  ],
+  "p1-export_unit": [
+   [
+    "млн долл. США"
+   ]
+  ],
+  "p1-import_subtitle": [
+   [
+    {
+     "t": "Главная группа импорта – механическое оборудование",
+     "sz": 13.33
+    }
+   ]
+  ],
+  "p1-TextBox 3613": [
+   [
+    {
+     "t": "Главная группа экспорта – железные руды и концентраты",
+     "sz": 13.33
+    }
+   ]
+  ],
+  "p1-export_subtitle": [
+   [
+    {
+     "t": "Главная группа экспорта – железные руды и концентраты",
+     "sz": 13.33
+    }
+   ]
+  ],
+  "p1-trade_unit": [
+   [
+    "Объём товарной группы, млн долл. США"
+   ]
+  ],
+  "p1-TextBox 3671": [
+   [
+    "Из групп исключены товары, показанные отдельно."
+   ]
+  ],
+  "p2-tourism_source": [
+   [
+    "Источник: ",
+    {
+     "t": "WTTC",
+     "href": "https://researchhub.wttc.org/product/argentina-economic-impact-report"
+    }
+   ]
+  ],
+  "p2-inbound_arrivals_title": [
+   [
+    "Откуда приезжают туристы"
+   ]
+  ],
+  "p2-tourism_info": [
+   [
+    "Въездные прибытия, доля в %"
+   ]
+  ],
+  "p2-tourism_note": [
+   [
+    "Источник: WTTC."
+   ]
+  ],
+  "p2-tour_dir_gdp": [
+   [
+    "1,8%"
+   ]
+  ],
+  "p2-TextBox 3994": [
+   [
+    "2025 г."
+   ]
+  ],
+  "p2-tour_dir_empl": [
+   [
+    "2,2%"
+   ]
+  ],
+  "p2-TextBox 3997": [
+   [
+    "2025 г."
+   ]
+  ],
+  "p2-TextBox 3996": [
+   [
+    "Прямой вклад туризма в занятость, % общей занятости"
+   ]
+  ],
+  "p2-outbound_arrivals_info": [
+   [
+    "Выездные поездки, доля в %"
+   ]
+  ],
+  "p2-outbound_arrivals_text": [
+   [
+    "Бразилия – 24%"
+   ],
+   [
+    "Чили – 21%"
+   ],
+   [
+    "Уругвай – 14%"
+   ],
+   [
+    "Парагвай – 8%"
+   ],
+   [
+    "Испания – 6%"
+   ],
+   [
+    "Прочие – 27%"
+   ],
+   [
+    "Источник: WTTC."
+   ]
+  ],
+  "p2-outbound_arrivals_note": [
+   [
+    "Источник: WTTC."
+   ]
+  ],
+  "p1-fdi_stock": [
+   [
+    "20% ВВП"
+   ]
+  ],
+  "p1-fdi_stock_year": [
+   [
+    "Накопленные ПИИ, 2025 г."
+   ]
+  ],
+  "p1-fdi_year": [
+   [
+    "Накопленные ПИИ, 2025 г."
+   ]
+  ],
+  "p1-generation_title": [
+   [
+    {
+     "t": "Основные источники энергии – газ и гидроэнергетика",
+     "sz": 10.67
+    }
+   ]
+  ],
+  "p2-generation_source": [
+   [
+    "Источник: Ember, 2025 г."
+   ]
+  ],
+  "p1-TextBox 3451": [
+   [
+    "Источник генерации: Ember, 2025 г."
+   ]
+  ],
+  "p1-title": [
+   [
+    {
+     "t": "АРГЕНТИНА: ",
+     "sz": 26.0
+    },
+    {
+     "t": "ДИВЕРСИФИЦИРОВАННАЯ ЭКОНОМИКА В ПРОЦЕССЕ МАКРОЭКОНОМИЧЕСКОЙ СТАБИЛИЗАЦИИ",
+     "sz": 26.0
+    }
+   ]
+  ],
+  "p1-description": [
+   [
+    {
+     "t": "Аргентина сочетает развитые услуги и обрабатывающую промышленность с конкурентоспособным сельским хозяйством. Агропродовольственный экспорт обеспечивает важные валютные поступления, а развитие нефтегазовой отрасли, добычи полезных ископаемых и услуг, основанных на знаниях, расширяет экспортный потенциал. Бюджетная консолидация и изменение денежно-валютной политики поддерживают снижение инфляции и восстановление устойчивости. Закрепление результатов требует накопления валютных резервов, предсказуемых правил для бизнеса и дальнейших реформ. Инвестиции в энергетику, добычу и транспорт создают возможности роста, но необходимы также повышение производительности и расширение формальной занятости. МВФ, 01.10.2026, ОЭСР, 04.11.2026",
+     "sz": 11.0
+    }
+   ]
+  ],
+  "p2-imp_ru_title": [
+   [
+    "Экспорт России, тыс. долл. США, 2025 г."
+   ]
+  ],
+  "p2-exp_ru_title": [
+   [
+    "Импорт России, тыс. долл. США, 2025 г."
+   ]
+  ],
+  "p2-tr_ru_source": [
+   [
+    "По данным Австралии"
+   ]
+  ],
+  "p1-eth_name_1": [
+   [
+    "Белые"
+   ]
+  ],
+  "p1-eth_value_1": [
+   [
+    "55,5%"
+   ]
+  ],
+  "p1-eth_name_2": [
+   [
+    "Метисы"
+   ]
+  ],
+  "p1-eth_value_2": [
+   [
+    "30,3%"
+   ]
+  ],
+  "p1-eth_name_3": [
+   [
+    "Коренные народы"
+   ]
+  ],
+  "p1-eth_value_3": [
+   [
+    "1,7%"
+   ]
+  ],
+  "p1-eth_name_4": [
+   [
+    "Чернокожие"
+   ]
+  ],
+  "p1-eth_value_4": [
+   [
+    "1,1%"
+   ]
+  ],
+  "p1-eth_name_5": [
+   [
+    "Мулаты"
+   ]
+  ],
+  "p1-eth_value_5": [
+   [
+    "1%"
+   ]
+  ],
+  "p1-eth_name_6": [
+   [
+    "Прочие и без ответа"
+   ]
+  ],
+  "p1-eth_value_6": [
+   [
+    "10,5%"
+   ]
+  ],
+  "p1-ethnic_groups_text": [
+   [
+    "Белые – 55,5%"
+   ],
+   [
+    "Метисы – 30,3%"
+   ],
+   [
+    "Коренные народы – 1,7%"
+   ],
+   [
+    "Чернокожие – 1,1%"
+   ],
+   [
+    "Мулаты – 1%"
+   ],
+   [
+    "Прочие и без ответа – 10,5%"
+   ]
+  ],
+  "p1-ethnic_groups_source": [
+   [
+    "Указанные доли – 100,1% населения."
+   ]
+  ],
+  "p1-investors_title": [
+   [
+    "Ключевые инвесторы"
+   ]
+  ],
+  "p1-investors_info": [
+   [
+    "Основные инвесторы в 2024 г., доля в %"
+   ]
+  ],
+  "p1-investors_caption": [
+   [
+    "Доли партнеров, %"
+   ]
+  ],
+  "p1-inv_others": [
+   [
+    "Другие страны"
+   ]
+  ],
+  "p1-sh_others": [
+   [
+    "42,622%"
+   ]
+  ],
+  "p1-inv_1": [
+   [
+    "США"
+   ]
+  ],
+  "p1-sh_inv_1": [
+   [
+    "17,614%"
+   ]
+  ],
+  "p1-inv_2": [
+   [
+    "Испания"
+   ]
+  ],
+  "p1-sh_inv_2": [
+   [
+    "14,971%"
+   ]
+  ],
+  "p1-inv_3": [
+   [
+    "Нидерланды"
+   ]
+  ],
+  "p1-sh_inv_3": [
+   [
+    "12,062%"
+   ]
+  ],
+  "p1-inv_4": [
+   [
+    "Бразилия"
+   ]
+  ],
+  "p1-sh_inv_4": [
+   [
+    "7,688%"
+   ]
+  ],
+  "p1-inv_5": [
+   [
+    "Уругвай"
+   ]
+  ],
+  "p1-sh_inv_5": [
+   [
+    "5,043%"
+   ]
+  ],
+  "p1-investors_total": [
+   [
+    "178,66"
+   ],
+   [
+    "млрд долл. США"
+   ]
+  ],
+  "p2-pr_ru_list": [
+   [
+    "ГЭС «Сальто-Гранде» на границе Аргентины и Уругвая. Советский завод «Электросила» ",
+    {
+     "t": "поставил",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://power-m.ru/press-center/news/power-machines-will-run-diagnostics-of-the-equipment-at-hpp-salto-grande-argentina-uruguay/"
+    },
+    " генераторы для 14 гидроагрегатов общей мощностью 1 890 МВт. В 2012 г. российские «Силовые машины» заключили договор на диагностику одного из агрегатов."
+   ],
+   [
+    "ГЭС «Чиуидо I» в провинции Неукен. Для проекта мощностью 637 МВт консорциум ",
+    {
+     "t": "предложил",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://www.senado.gob.ar/bundles/senadoparlamentario/pdf/estadisticas/105.pdf"
+    },
+    " привлечь средства российского Внешэкономбанка. Российское финансирование осталось на стадии переговоров."
+   ],
+   [
+    "Железнодорожные мастерские Мечита. Российский «Трансмашхолдинг» ",
+    {
+     "t": "возобновил",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://www.argentina.gob.ar/node/120657"
+    },
+    " работу ремонтного предприятия. В ноябре 2018 г. правительство Аргентины сообщило о плане расширения за 50 млн долл. США."
+   ],
+   [
+    "Производство «Спутника V». Аргентинская Laboratorios Richmond при российском партнёрстве ",
+    {
+     "t": "начала",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://www.argentina.gob.ar/noticias/argentina-recibio-ayer-1044250-dosis-de-sputnik-v-desarrolladas-por-el-laboratorio-richmond"
+    },
+    " выпуск вакцины в 2021 г. Одна из партий составила около 1,04 млн доз, произведённых на аргентинской площадке."
+   ]
+  ],
+  "p2-ru_projects": [
+   [
+    "ГЭС «Сальто-Гранде» на границе Аргентины и Уругвая. Советский завод «Электросила» ",
+    {
+     "t": "поставил",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://power-m.ru/press-center/news/power-machines-will-run-diagnostics-of-the-equipment-at-hpp-salto-grande-argentina-uruguay/"
+    },
+    " генераторы для 14 гидроагрегатов общей мощностью 1 890 МВт. В 2012 г. российские «Силовые машины» заключили договор на диагностику одного из агрегатов."
+   ],
+   [
+    "ГЭС «Чиуидо I» в провинции Неукен. Для проекта мощностью 637 МВт консорциум ",
+    {
+     "t": "предложил",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://www.senado.gob.ar/bundles/senadoparlamentario/pdf/estadisticas/105.pdf"
+    },
+    " привлечь средства российского Внешэкономбанка. Российское финансирование осталось на стадии переговоров."
+   ],
+   [
+    "Железнодорожные мастерские Мечита. Российский «Трансмашхолдинг» ",
+    {
+     "t": "возобновил",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://www.argentina.gob.ar/node/120657"
+    },
+    " работу ремонтного предприятия. В ноябре 2018 г. правительство Аргентины сообщило о плане расширения за 50 млн долл. США."
+   ],
+   [
+    "Производство «Спутника V». Аргентинская Laboratorios Richmond при российском партнёрстве ",
+    {
+     "t": "начала",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://www.argentina.gob.ar/noticias/argentina-recibio-ayer-1044250-dosis-de-sputnik-v-desarrolladas-por-el-laboratorio-richmond"
+    },
+    " выпуск вакцины в 2021 г. Одна из партий составила около 1,04 млн доз, произведённых на аргентинской площадке."
+   ]
+  ],
+  "p1-debt_title": [
+   [
+    "Финансы"
+   ]
+  ],
+  "p1-debt_caption": [
+   [
+    "Внешний публичный и гарантированный долг в 2024 г. – 17% ВВП"
+   ],
+   [
+    "Риск невыплаты – ",
+    "высокий"
+   ]
+  ],
+  "p1-debt_source": [
+   [
+    "Источник: Всемирный банк IDS"
+   ]
+  ],
+  "p1-debt_note": [
+   [
+    ""
+   ]
+  ],
+  "p1-gdp_str_year": [
+   [
+    "Структура экономики, % ВВП"
+   ]
+  ],
+  "p1-TextBox 11": [
+   [
+    "Структура экономики, % ВВП"
+   ]
+  ],
+  "p1-gdp_str_source": [
+   [
+    "Источник: INDEC, таблица 12 · 2025 · предварительно."
+   ]
+  ],
+  "p1-Прямоугольник 39": [
+   [
+    "Источник: INDEC, таблица 12 · 2025 · предварительно."
+   ]
+  ],
+  "p1-econ_str_source": [
+   [
+    "Источник: INDEC, таблица 12 · 2025 · предварительно."
+   ]
+  ],
+  "p2-TextBox 48": [
+   [
+    "млн чел."
+   ]
+  ],
+  "p2-pop_subtitle": [
+   [
+    "Население будет расти"
+   ]
+  ],
+  "p2-pop_source": [
+   [
+    "Слева – млн человек, справа – лет. 2050 г. – прогноз."
+   ]
+  ],
+  "p1-top_1_production_name": [
+   [
+    "Кукуруза"
+   ]
+  ],
+  "p1-top_2_production_name": [
+   [
+    "Соя"
+   ]
+  ],
+  "p1-top_3_production_name": [
+   [
+    "Сахарный тростник"
+   ]
+  ],
+  "p1-top_4_production_name": [
+   [
+    "Пшеница"
+   ]
+  ],
+  "p1-agro_others": [
+   [
+    "Остальные"
+   ]
+  ],
+  "p1-agro_info": [
+   [
+    "Топ-4 культуры, 2023 г., млн тонн"
+   ]
+  ],
+  "p1-agro_source": [
+   [
+    "Источник: ФАО, FAOSTAT SCL."
+   ]
+  ],
+  "p1-top_com_1_rank": [
+   [
+    "4-е"
+   ]
+  ],
+  "p1-top_com_2_rank": [
+   [
+    "5-е"
+   ]
+  ],
+  "p1-top_com_3_rank": [
+   [
+    "7-е"
+   ]
+  ],
+  "p1-top_com_4_rank": [
+   [
+    "10-е"
+   ]
+  ],
+  "p1-top_com_5_rank": [
+   [
+    "13-е"
+   ]
+  ],
+  "p1-top_com_6_rank": [
+   [
+    "22-е"
+   ]
+  ],
+  "p1-top_com_7_rank": [
+   [
+    "15-е"
+   ]
+  ],
+  "p1-top_com_8_rank": [
+   [
+    "15-е"
+   ]
+  ],
+  "p1-top_com_9_rank": [
+   [
+    "22-е"
+   ]
+  ],
+  "p1-top_com_10_rank": [
+   [
+    "18-е"
+   ]
+  ],
+  "p1-top_com_11_rank": [
+   [
+    "28-е"
+   ]
+  ],
+  "p1-top_com_12_rank": [
+   [
+    "11-е"
+   ]
+  ],
+  "p1-top_com_13_rank": [
+   [
+    "41-е"
+   ]
+  ],
+  "p1-top_com_14_rank": [
+   [
+    "30-е"
+   ]
+  ],
+  "p1-top_com_15_rank": [
+   [
+    "34-е"
+   ]
+  ],
+  "p1-top_com_16_rank": [
+   [
+    "23-е"
+   ]
+  ],
+  "p1-top_com_17_rank": [
+   [
+    "44-е"
+   ]
+  ],
+  "p1-top_com_18_rank": [
+   [
+    "21-е"
+   ]
+  ],
+  "p1-top_com_19_rank": [
+   [
+    "56-е"
+   ]
+  ],
+  "p1-top_com_20_rank": [
+   [
+    "51-е"
+   ]
+  ],
+  "p1-top_com_info": [
+   [
+    "Доля мировой добычи, %, 2024 г."
+   ]
+  ],
+  "p1-top_com_text": [
+   [
+    "Место в мире"
+   ]
+  ],
+  "p1-top_com_source": [
+   [
+    "Источник: World Mining Data 2026. Добыча за 2024 г."
+   ]
+  ],
+  "p1-fert": [
+   [
+    "1,5"
+   ]
+  ],
+  "p1-fert_rank": [
+   [
+    "14/24"
+   ]
+  ],
+  "p2-h_spend_sh_gdp": [
+   [
+    "10,3%"
+   ]
+  ],
+  "p2-h_spend_year": [
+   [
+    "2023 г."
+   ]
+  ],
+  "p2-h_spend_sh_gdp_rank": [
+   [
+    "8/24"
+   ]
+  ],
+  "p2-fert_rate": [
+   [
+    "1,5"
+   ]
+  ],
+  "p2-fert_rate_year": [
+   [
+    "2024 г."
+   ]
+  ],
+  "p2-fert_rate_rank": [
+   [
+    "14/24"
+   ]
+  ],
+  "p2-inf_mort": [
+   [
+    "8"
+   ]
+  ],
+  "p2-inf_mort_year": [
+   [
+    "2024 г."
+   ]
+  ],
+  "p2-basic_sanit": [
+   [
+    "95%"
+   ]
+  ],
+  "p2-basic_sanit_year": [
+   [
+    "2016 г."
+   ]
+  ],
+  "p2-basic_sanit_rank": [
+   [
+    "18/24"
+   ]
+  ],
+  "p2-out_pocket_exp": [
+   [
+    "24%"
+   ]
+  ],
+  "p2-out_pocket_exp_year": [
+   [
+    "2023 г."
+   ]
+  ],
+  "p2-out_pocket_exp_rank": [
+   [
+    "11/24"
+   ]
+  ],
+  "p2-beds_per_10000": [
+   [
+    "33,6"
+   ]
+  ],
+  "p2-beds_per_10000_year": [
+   [
+    "2022 г."
+   ]
+  ],
+  "p2-h_life_exp_value": [
+   [
+    "66,4"
+   ]
+  ],
+  "p2-h_life_exp_year": [
+   [
+    "2023 г."
+   ]
+  ],
+  "p2-h_life_exp_caption": [
+   [
+    "Ожидаемая продолжительность активной жизни, лет, 2023 г."
+   ]
+  ],
+  "p2-inf_mort_5_value": [
+   [
+    "9,5"
+   ]
+  ],
+  "p2-inf_mort_5_year": [
+   [
+    "2024 г."
+   ]
+  ],
+  "p2-inf_mort_5_caption": [
+   [
+    "Смертность до 5 лет (на 1 000 живорождений), 2024 г."
+   ]
+  ],
+  "p2-edu_subtitle": [
+   [
+    "Валовой коэффициент охвата*"
+   ]
+  ],
+  "p2-school_enrollment_primary": [
+   [
+    "102,5%"
+   ]
+  ],
+  "p2-school_enrollment_primary_year": [
+   [
+    "2023 г."
+   ]
+  ],
+  "p2-primary_sub_saharan_africa": [
+   [
+    "102,2%"
+   ]
+  ],
+  "p2-TextBox 3843": [
+   [
+    "Мир, 2024 г."
+   ]
+  ],
+  "p2-school_enrollment_secondary": [
+   [
+    "105,6%"
+   ]
+  ],
+  "p2-school_enrollment_secondary_year": [
+   [
+    "2023 г."
+   ]
+  ],
+  "p2-secondary_sub_saharan_africa": [
+   [
+    "77,3%"
+   ]
+  ],
+  "p2-TextBox 3839": [
+   [
+    "Мир, 2024 г."
+   ]
+  ],
+  "p2-school_enrollment_tertiary": [
+   [
+    "107,8%"
+   ]
+  ],
+  "p2-school_enrollment_tertiary_year": [
+   [
+    "2023 г."
+   ]
+  ],
+  "p2-tertiary_sub_saharan_africa": [
+   [
+    "43,6%"
+   ]
+  ],
+  "p2-tertiary_sub_saharan_africa_caption": [
+   [
+    "Мир, 2024 г."
+   ]
+  ],
+  "p2-gov_exp_on_edu_%_gdp": [
+   [
+    "5% ВВП"
+   ]
+  ],
+  "p2-gov_exp_on_edu_%_gdp_year": [
+   [
+    "2023 г."
+   ]
+  ],
+  "p2-gov_sub_saharan_africa": [
+   [
+    "3,6%"
+   ]
+  ],
+  "p2-gov_sub_saharan_africa_caption": [
+   [
+    "Мир, 2023 г."
+   ]
+  ],
+  "p2-edu_source": [
+   [
+    "Источник: ЮНЕСКО"
+   ]
+  ],
+  "p2-edu_explanation": [
+   [
+    "Валовой охват учитывает учащихся всех возрастов и может превышать 100%."
+   ]
+  ],
+  "p1-news_internal_1": [
+   [
+    "Казначейство Аргентины ",
+    {
+     "t": "разместило",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://www.argentina.gob.ar/noticias/resultado-de-la-licitacion-por-efectivo-de-instrumentos-del-tesoro-nacional-denominados-18"
+    },
+    " долговые бумаги в песо и с привязкой к доллару на сумму, эквивалентную 26,71 трлн песо. Заявки составили 29,16 трлн песо."
+   ]
+  ],
+  "p1-date_internal_1": [
+   [
+    "26.11.2026"
+   ]
+  ],
+  "p1-news_internal_2": [
+   [
+    "В сентябре экономическая активность Аргентины ",
+    {
+     "t": "снизилась",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://www.indec.gob.ar/uploads/informesdeprensa/emae_11_26C3D902DB86.pdf#page=3"
+    },
+    " на 1,2% г./г. По предварительной оценке INDEC, к августу она выросла на 1,1% с сезонной корректировкой."
+   ]
+  ],
+  "p1-date_internal_2": [
+   [
+    "24.11.2026"
+   ]
+  ],
+  "p1-news_internal_3": [
+   [
+    "Национальный госсектор Аргентины ",
+    {
+     "t": "завершил",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://www.argentina.gob.ar/node/521334"
+    },
+    " октябрь с финансовым профицитом 1,58 трлн песо. За январь–октябрь профицит составил около 0,4% ВВП."
+   ]
+  ],
+  "p1-date_internal_3": [
+   [
+    "16.11.2026"
+   ]
+  ],
+  "p1-news_internal_4": [
+   [
+    "Потребительские цены в Аргентине в октябре ",
+    {
+     "t": "выросли",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://www.indec.gob.ar/uploads/informesdeprensa/ipc_11_269335F5BA6B.pdf#page=3"
+    },
+    " на 2,2% м./м. С начала года инфляция составила 26,3%."
+   ]
+  ],
+  "p1-date_internal_4": [
+   [
+    "12.11.2026"
+   ]
+  ],
+  "p1-news_internal_5": [
+   [
+    "Кредитование частного сектора в октябре ",
+    {
+     "t": "выросло",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://www.bcra.gob.ar/publicaciones/informe-monetario-mensual-octubre-de-2026/"
+    },
+    " на 0,4% м./м. в реальном выражении с сезонной корректировкой. Основной вклад дали кредиты в песо."
+   ]
+  ],
+  "p1-date_internal_5": [
+   [
+    "11.11.2026"
+   ]
+  ],
+  "p2-domestic_agenda_source": [
+   [
+    ""
+   ]
+  ],
+  "p1-news_international_1": [
+   [
+    "Аргентинская YPF, итальянская Eni и эмиратская XRG ",
+    {
+     "t": "приняли",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://www.argentina.gob.ar/noticias/milei-encabezo-el-anuncio-de-inversion-del-proyecto-argentina-lng-marcara-un-antes-y-un"
+    },
+    " окончательное инвестиционное решение по проекту Argentina LNG стоимостью 51 млрд долл. США и мощностью 12 млн т СПГ в год."
+   ]
+  ],
+  "p1-date_international_1": [
+   [
+    "30.11.2026"
+   ]
+  ],
+  "p1-news_international_2": [
+   [
+    "Аргентина ",
+    {
+     "t": "объявила",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://www.argentina.gob.ar/noticias/argentina-amplia-su-politica-de-cielos-abiertos-con-nuevos-acuerdos-con-japon-y-australia"
+    },
+    " о соглашениях по либерализации авиасообщения с Японией и Австралией. Число двусторонних соглашений страны в этой сфере достигло 74."
+   ]
+  ],
+  "p1-date_international_2": [
+   [
+    "25.11.2026"
+   ]
+  ],
+  "p1-news_international_3": [
+   [
+    "Аргентина и ОАЭ ",
+    {
+     "t": "подписали",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://www.argentina.gob.ar/noticias/argentina-firmo-un-memorando-de-cooperacion-en-turismo-con-emiratos-arabes-unidos"
+    },
+    " меморандум о сотрудничестве в туризме. Он охватывает продвижение направлений, инвестиции и инновации в отрасли."
+   ]
+  ],
+  "p1-date_international_3": [
+   [
+    "24.11.2026"
+   ]
+  ],
+  "p1-news_international_4": [
+   [
+    "Профицит торговли товарами Аргентины в октябре ",
+    {
+     "t": "составил",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://www.indec.gob.ar/ftp/ica_digital/ica_d_11_262BEEC7410A/"
+    },
+    " 3,39 млрд долл. США. Экспорт вырос на 26,4% г./г. до 10,06 млрд долл. США, импорт снизился на 6,7%."
+   ]
+  ],
+  "p1-date_international_4": [
+   [
+    "19.11.2026"
+   ]
+  ],
+  "p1-news_international_5": [
+   [
+    "МВФ ",
+    {
+     "t": "завершил",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://www.imf.org/en/news/articles/2026/05/21/pr26165-argentina-imf-completes-2nd-rev-of-extended-arr-under-eff-concludes-2026-aiv-consultation"
+    },
+    " второй обзор программы расширенного финансирования и одобрил выделение около 1 млрд долл. США. С учётом этого транша общий объём выплат оценивался в 15,8 млрд долл. США."
+   ]
+  ],
+  "p1-date_international_5": [
+   [
+    "21.05.2026"
+   ]
+  ],
+  "p3-international_agenda_source": [
+   [
+    ""
+   ]
+  ],
+  "p1-pol_text": [
+   [
+    "Фактический лидер"
+   ],
+   [
+    "Президент Хавьер Милей"
+   ],
+   [
+    "На посту с 10.12.2023 г. (2 года)"
+   ],
+   [
+    "Пришел к власти через прямые президентские выборы"
+   ],
+   [],
+   [
+    "Следующие выборы"
+   ],
+   [
+    "2027 год – президентские выборы и частичное обновление обеих палат Конгресса."
+   ],
+   [],
+   [],
+   []
+  ],
+  "p1-pol_text_brief": [
+   [
+    "Президент Хавьер Милей. На посту с 10.12.2023 г."
+   ],
+   [
+    "Пришел к власти через прямые президентские выборы. Следующие выборы: 2027 год – президентские выборы и частичное обновление обеих палат Конгресса."
+   ]
+  ],
+  "p1-pol_source": [
+   [
+    "Источники: WhoGov, Allianz Trade, V-Dem"
+   ]
+  ],
+  "p1-pol_territory": [
+   [
+    "100%"
+   ],
+   [
+    "территорий под эффективным контролем государства*"
+   ]
+  ],
+  "p1-pol_note": [
+   [
+    "*Территория, где государство ",
+    "сохраняет",
+    " верховную власть и способно подавить конкурирующие центры контроля"
+   ]
+  ],
+  "p2-languages_religions_text": [
+   [
+    "Официальные языки: испанский (де-факто)"
+   ],
+   [
+    "Местные языки: гуарани, кечуа (группа), ком (qom), вичи, мокови (moqoit), мапудунгун, аймара"
+   ],
+   [
+    "Религии: христиане 88,5%, нерелигиозные 9,2%, прочие 2,3%"
+   ]
+  ],
+  "p2-ind_internet": [
+   [
+    "90%"
+   ]
+  ],
+  "p2-ind_internet_year": [
+   [
+    "2024 г."
+   ]
+  ],
+  "p2-ind_internet_rank": [
+   [
+    "14/24"
+   ]
+  ],
+  "p2-ind_internet_caption": [
+   [
+    "Интернет, 2024 г."
+   ]
+  ],
+  "p2-ind_internet_source": [
+   [
+    "Источник: ",
+    {
+     "t": "Всемирный банк",
+     "href": "https://data.worldbank.org/indicator/IT.NET.USER.ZS"
+    }
+   ]
+  ],
+  "p2-datacenters": [
+   [
+    "50"
+   ]
+  ],
+  "p2-datacenters_caption": [
+   [
+    "ЦОДы в каталоге"
+   ]
+  ],
+  "p2-datacenters_rank": [
+   [
+    "40-е"
+   ]
+  ],
+  "p2-median_speed_fixed_internet_ookla": [
+   [
+    "151"
+   ]
+  ],
+  "p2-median_speed_fixed_internet_ookla_caption": [
+   [
+    "Медианная скорость загрузки по ШПД, Мбит/с"
+   ]
+  ],
+  "p2-median_speed_fixed_internet_ookla_source": [
+   [
+    "Источник: Ookla"
+   ]
+  ],
+  "p2-made_rec_paym": [
+   [
+    "45%"
+   ]
+  ],
+  "p2-made_rec_paym_year": [
+   [
+    "2024 г."
+   ]
+  ],
+  "p2-made_rec_paym_caption": [
+   [
+    "Доля населения 15+, получавшего цифровые платежи, 2024 г."
+   ]
+  ],
+  "p2-made_rec_paym_source": [
+   [
+    "Источник: Global Findex"
+   ]
+  ],
+  "p2-benchmark_made_rec_paym_value": [
+   [
+    "47%"
+   ]
+  ],
+  "p2-benchmark_made_rec_paym_name": [
+   [
+    "Страны с доходом"
+   ],
+   [
+    "выше среднего"
+   ]
+  ],
+  "p2-benchmark_made_rec_paym_year": [
+   [
+    "2021 г."
+   ]
+  ],
+  "p2-benchmark_made_rec_paym_caption": [
+   [
+    "Страны с доходом выше среднего, 2021 г."
+   ]
+  ],
+  "p2-digit_source": [
+   [
+    "Источник: пользователи Интернета – ",
+    {
+     "t": "World Bank",
+     "href": "https://data.worldbank.org/indicator/IT.NET.USER.ZS"
+    },
+    ", цифровые платежи – Global Findex, ЦОДы – Data Center Map,"
+   ],
+   [
+    "Цены – Bestbroadbanddeals, медианная скорость – Ookla"
+   ]
+  ],
+  "p2-price_mob_internet": [
+   [
+    "1,1"
+   ]
+  ],
+  "p2-price_mob_internet_caption": [
+   [
+    "мобильные данные, 1 ГБ"
+   ]
+  ],
+  "p2-price_mob_internet_year": [
+   [
+    "2023 г."
+   ]
+  ],
+  "p2-price_mob_internet_rank": [
+   [
+    "15/24"
+   ]
+  ],
+  "p2-price_mob_internet_source": [
+   [
+    "Источник: Bestbroadbanddeals"
+   ]
+  ],
+  "p1-off_lang_1": [
+   [
+    "испанский (де-факто)"
+   ]
+  ],
+  "p1-off_lang_2": [
+   [
+    ""
+   ]
+  ],
+  "p1-off_lang_3": [
+   [
+    ""
+   ]
+  ],
+  "p1-off_lang_4": [
+   [
+    ""
+   ]
+  ],
+  "p1-local_lang_1": [
+   [
+    "гуарани"
+   ]
+  ],
+  "p1-local_lang_2": [
+   [
+    "кечуа (группа)"
+   ]
+  ],
+  "p1-local_lang_3": [
+   [
+    "ком (qom)"
+   ]
+  ],
+  "p1-local_lang_4": [
+   [
+    "вичи"
+   ]
+  ],
+  "p1-local_lang_5": [
+   [
+    "мокови (moqoit)"
+   ]
+  ],
+  "p1-local_lang_6": [
+   [
+    "мапудунгун"
+   ]
+  ],
+  "p1-local_lang_7": [
+   [
+    "аймара"
+   ]
+  ],
+  "p1-off_lang": [
+   [
+    "испанский (де-факто)"
+   ]
+  ],
+  "p1-local_lang": [
+   [
+    "гуарани, кечуа (группа), ком (qom), вичи, мокови (moqoit), мапудунгун, аймара"
+   ]
+  ],
+  "p1-inv_pr_list": [
+   [
+    {
+     "t": "Southern Energy ",
+     "u": false,
+     "color": "#000000",
+     "sz": 6.67
+    },
+    {
+     "t": "реализует",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://www.boletinoficial.gob.ar/pdf/aviso/primera/324772/20250919#page=3",
+     "sz": 6.67
+    },
+    {
+     "t": " долгосрочный проект производства и экспорта СПГ с плавучими установками в заливе Сан-Матиас, провинция Рио-Негро. В утверждённом в 2025 году плане RIGI заявлено 6,878 млрд долларов США инвестиций в два этапа. экспорт ожидается с 2027 года, сумма относится к плану проекта, а не цене одного судна.",
+     "u": false,
+     "color": "#000000",
+     "sz": 6.67
+    }
+   ],
+   [
+    {
+     "t": "POSCO ",
+     "u": false,
+     "color": "#000000",
+     "sz": 6.67
+    },
+    {
+     "t": "реализует",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://www.argentina.gob.ar/node/383945",
+     "sz": 6.67
+    },
+    {
+     "t": " литиевый комплекс Sal de Oro в провинциях Сальта и Катамарка. объявленная многоэтапная программа предусматривает до 4 млрд долларов США к 2030 году. Вторая промышленная установка открыта в октябре 2026 года с проектной мощностью около 23 тыс. тонн карбоната лития в год, а последующее наращивание и поздние очереди относятся к планам развития.",
+     "u": false,
+     "color": "#000000",
+     "sz": 6.67
+    }
+   ],
+   [
+    {
+     "t": "McEwen Copper ",
+     "u": false,
+     "color": "#000000",
+     "sz": 6.67
+    },
+    {
+     "t": "развивает",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://www.mcewenmining.com/investor-relations/press-releases/press-release-details/2025/Los-Azules-Feasibility-Study-Confirms-Economically-Robust-Copper-Project-With-Leading-ESG-Performance/",
+     "sz": 6.67
+    },
+    {
+     "t": " медный проект Los Azules в провинции Сан-Хуан с начальными капитальными затратами около 3,17 млрд долларов США по ТЭО 2025 года. Проект принят в RIGI и ведёт инжиниринг и ранние работы. по состоянию на 2026 год полное финансирование ещё привлекается, FID ожидается в середине 2027 года, коммерческое производство – в 2030 году.",
+     "u": false,
+     "color": "#000000",
+     "sz": 6.67
+    }
+   ],
+   [
+    {
+     "t": "YPF и партнёры через VMOS ",
+     "u": false,
+     "color": "#000000",
+     "sz": 6.67
+    },
+    {
+     "t": "строят",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://www.sec.gov/Archives/edgar/data/1762506/000119312526187099/d936340d20f.htm",
+     "sz": 6.67
+    },
+    {
+     "t": " нефтепровод Vaca Muerta Oil Sur и экспортный терминал Punta Colorada в Рио-Негро. Инвестиции оцениваются примерно в 3 млрд долларов США. проект рассчитан на механическую готовность в IV квартале 2026 года и начало коммерческой работы в июле 2027 года.",
+     "u": false,
+     "color": "#000000",
+     "sz": 6.67
+    }
+   ],
+   [
+    {
+     "t": "Rio Tinto ",
+     "u": false,
+     "color": "#000000",
+     "sz": 6.67
+    },
+    {
+     "t": "расширяет",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://www.riotinto.com/en/news/releases/2024/rio-tinto-to-invest-2_5-billion-to-expand-rincon-lithium-project-capacity-to-60000-tonnes-per-year",
+     "sz": 6.67
+    },
+    {
+     "t": " литиевый проект Rincón в провинции Сальта с инвестициями 2,5 млрд долларов США. Проект нацелен примерно на 60 тыс. тонн аккумуляторного карбоната лития в год. в 2026 году компания привлекла пакет финансирования на 1,175 млрд долларов для его реализации.",
+     "u": false,
+     "color": "#000000",
+     "sz": 6.67
+    }
+   ],
+   [
+    {
+     "t": "Ganfeng Lithium / Litio Minera Argentina ",
+     "u": false,
+     "color": "#000000",
+     "sz": 6.67
+    },
+    {
+     "t": "ввела",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://www.argentina.gob.ar/noticias/economia-estuvo-presente-en-la-inauguracion-de-la-planta-de-litio-del-proyecto-mariana",
+     "sz": 6.67
+    },
+    {
+     "t": " завод хлорида лития Mariana в провинции Сальта. Подтверждённые инвестиции составили 980 млн долларов США, включая 790 млн в сам проект и 190 млн в солнечную электростанцию. открытие состоялось в феврале 2025 года, проектная мощность – около 20 тыс. тонн хлорида лития в год.",
+     "u": false,
+     "color": "#000000",
+     "sz": 6.67
+    }
+   ]
+  ],
+  "p1-res_comment": [
+   [
+    "0"
+   ]
+  ],
+  "p1-res_star": [
+   [
+    "*"
+   ]
+  ],
+  "p1-fishing_title": [
+   [
+    "Рыболовство"
+   ]
+  ],
+  "p1-fishing_catch_info": [
+   [
+    "Вылов,"
+   ],
+   [
+    "тыс. тонн"
+   ]
+  ],
+  "p1-fishing_processed_info": [
+   [
+    "Переработанная продукция,"
+   ],
+   [
+    "тыс. тонн"
+   ]
+  ],
+  "p1-fishing_catch_chart_source": [
+   [
+    "Источник: FAO FishStat"
+   ]
+  ],
+  "p1-fishing_processed_chart_source": [
+   [
+    "Источник: FAO FishStat"
+   ]
+  ],
+  "p2-food_title": [
+   [
+    "Основа потребления – пшеница"
+   ]
+  ],
+  "p2-food_info": [
+   [
+    "Калорийность рациона, ккал на человека в сутки, 2023 г."
+   ]
+  ],
+  "p2-food_world_total": [
+   [
+    "3 016"
+   ]
+  ],
+  "p2-food_africa_total": [
+   [
+    "3 016"
+   ]
+  ],
+  "p2-food_country_total": [
+   [
+    "3 360"
+   ]
+  ],
+  "p2-food_source": [
+   [
+    "Источник: ФАО, FAOSTAT."
+   ]
+  ],
+  "p2-food_comment": [
+   [
+    ""
+   ]
+  ],
+  "p2-food_comment_brief": [
+   [
+    ""
+   ]
+  ],
+  "p2-food_comment_full": [
+   [
+    ""
+   ]
+  ],
+  "p2-food_comment_source": [
+   [
+    ""
+   ]
+  ]
+ },
+ "charts": {
+  "p1-gdp_chart": {
+   "categories": [
+    "2021",
+    "2022",
+    "2023",
+    "2024",
+    "2025",
+    "2026",
+    "2027",
+    "2028",
+    "2029",
+    "2030",
+    "2031"
+   ],
+   "series": [
+    {
+     "name": "Аргентина, МВФ",
+     "values": [
+      10.4,
+      6.0,
+      -1.9,
+      -1.4,
+      4.5,
+      2.1,
+      3.5,
+      4.2,
+      3.8,
+      3.3,
+      3.0
+     ],
+     "kind": "line",
+     "color": "#4190CB"
+    },
+    {
+     "name": "Мир, МВФ",
+     "values": [
+      6.7,
+      3.8,
+      3.3,
+      3.5,
+      3.5,
+      3.1,
+      3.4,
+      3.3,
+      3.2,
+      3.1,
+      3.1
+     ],
+     "kind": "line",
+     "color": "#112C3F"
+    }
+   ],
+   "valAuto": false
+  },
+  "p2-water_chart": {
+   "categories": [
+    "Африка\nюжнее Сахары",
+    "Мир",
+    "Аргентина"
+   ],
+   "series": [
+    {
+     "name": "Доступ к питьевой воде",
+     "values": [
+      0.675357898711901,
+      0.914529231464627,
+      0.990413738458383
+     ],
+     "format": "0%",
+     "points": {
+      "0": "#4190CB99",
+      "1": "#4190CB99",
+      "2": "#4190CB"
+     }
+    }
+   ],
+   "categoryKeys": [
+    "water_sub_africa",
+    "water_world",
+    "water_country"
+   ],
+   "countryCategoryIndex": 2,
+   "benchmarkCategoryIndex": 1,
+   "benchmarkScope": "world",
+   "regionalBenchmarkCategoryIndex": 0,
+   "regionalBenchmarkScope": "sub-saharan-africa",
+   "sourceValuesPercent": [
+    67.5357898711901,
+    91.4529231464627,
+    99.0413738458383
+   ],
+   "sourceUnit": "percent-population",
+   "valueScale": 0.01,
+   "sourceYear": 2024,
+   "labelNumFmt": "0%",
+   "sourceUrl": "https://data.worldbank.org/indicator/SH.H2O.BASW.ZS",
+   "indicatorCode": "SH.H2O.BASW.ZS",
+   "nativeTitle": "Население, использующее как минимум базовые услуги питьевого водоснабжения, %, 2024 г."
+  },
+  "p1-import_chart": {
+   "categories": [
+    "Прочее",
+    "Пластмассы",
+    "Приборы и оптика",
+    "Фармацевтика",
+    "Драгоценные металлы и камни",
+    "Автомобили и транспорт без легковых автомобилей",
+    "Легковые автомобили",
+    "Нефтепродукты",
+    "Электрооборудование",
+    "Механическое оборудование"
+   ],
+   "series": [
+    {
+     "name": "Китай",
+     "values": [
+      0.3098616863723533,
+      0.4137627111457617,
+      0.14231037953151274,
+      0.01805328970984684,
+      0.018904156329624947,
+      0.191411348326982,
+      0.21765538628178832,
+      0.06558440322242798,
+      0.5329637210134102,
+      0.3054198558730291
+     ],
+     "color": "#173A54"
+    },
+    {
+     "name": "США",
+     "values": [
+      0.0917919106213996,
+      0.0722401100930906,
+      0.2888194468917151,
+      0.19155044685265332,
+      0.06539604166944414,
+      0.18460771931084835,
+      0.04982879822717786,
+      0.0014961642899191134,
+      0.10497103378966914,
+      0.19013112007009383
+     ],
+     "color": "#4190CB"
+    },
+    {
+     "name": "Неуказанные территории",
+     "values": [
+      0.043071326511103916,
+      0.13766614219742582,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.002447565487554089,
+      0.006151256322203968
+     ],
+     "color": "#80B5DC"
+    },
+    {
+     "name": "ЕС-27",
+     "values": [
+      0.13183439354525356,
+      0.10603363279463161,
+      0.25071379573229935,
+      0.5302595367302658,
+      0.042120241480394865,
+      0.12142904350908172,
+      0.12326416612974969,
+      0.0020979864339336868,
+      0.09970450281618676,
+      0.20343222506848518
+     ],
+     "color": "#C0DAEE"
+    },
+    {
+     "name": "Япония",
+     "values": [
+      0.02015070949616967,
+      0.008712854830208358,
+      0.0339533054669346,
+      0.0203269004895541,
+      0.019623401678110438,
+      0.11753186705595443,
+      0.3315437657611912,
+      0.04264907831994142,
+      0.012173866365036012,
+      0.03881488569090394
+     ],
+     "color": "#AD1B66"
+    },
+    {
+     "name": "Прочие",
+     "values": [
+      0.40328997345372,
+      0.2615845489388819,
+      0.28420307237753817,
+      0.23980982621767993,
+      0.8539561588424256,
+      0.3850200217971335,
+      0.2777078836000929,
+      0.8881723677337778,
+      0.2477393105281439,
+      0.256050656975284
+     ],
+     "color": "#D9D9D9B8"
+    }
+   ],
+   "nativeTitle": "Импорт, 2025 г."
+  },
+  "p1-export_chart": {
+   "categories": [
+    "Прочее",
+    "Неорганическая химия",
+    "Топливо и энергия без каменного угля и газа",
+    "Злаки",
+    "Руды без железных руд и концентратов",
+    "Мясо",
+    "Золото",
+    "Газообразные углеводороды (включая природный газ)",
+    "Каменный уголь",
+    "Железные руды и концентраты"
+   ],
+   "series": [
+    {
+     "name": "Китай",
+     "values": [
+      0.1591006622302952,
+      0.0371004876919911,
+      0.044066102992100245,
+      0.28093844353986247,
+      0.411135631028203,
+      0.16586342457322814,
+      0.05938293643748246,
+      0.014425921998316975,
+      0.14753436585491894,
+      0.8594387751093256
+     ],
+     "color": "#173A54"
+    },
+    {
+     "name": "США",
+     "values": [
+      0.12444125610828288,
+      0.01453470694836744,
+      9.163042498204729e-06,
+      6.4620322033999115e-06,
+      0.0006898246663304461,
+      0.2915606190213625,
+      0.2584859991896256,
+      0.0,
+      0.0,
+      0.00012057025263239426
+     ],
+     "color": "#4190CB"
+    },
+    {
+     "name": "Неуказанные территории",
+     "values": [
+      0.0478754352560326,
+      0.0,
+      0.1797646435807937,
+      0.02478637149371526,
+      0.16241952561564083,
+      0.0,
+      0.0,
+      0.9701557637041723,
+      0.0,
+      0.0
+     ],
+     "color": "#80B5DC"
+    },
+    {
+     "name": "ЕС-27",
+     "values": [
+      0.07145677228323499,
+      0.018330525871809004,
+      6.769862255445551e-05,
+      0.003651820985164604,
+      0.011494810003589455,
+      0.010691897956588876,
+      0.002464085321128765,
+      1.9880791686151046e-05,
+      0.06732534144444763,
+      0.00010133405153950158
+     ],
+     "color": "#C0DAEE"
+    },
+    {
+     "name": "Япония",
+     "values": [
+      0.044191861073761315,
+      0.020101975363077052,
+      0.019434347874110417,
+      0.04983481408417739,
+      0.11079569636894507,
+      0.11417098884742406,
+      0.00024024190957655013,
+      0.007586902966463349,
+      0.3052615337083622,
+      0.053275695454786796
+     ],
+     "color": "#AD1B66"
+    },
+    {
+     "name": "Прочие",
+     "values": [
+      0.552934013048393,
+      0.9099323041247555,
+      0.756658043887943,
+      0.6407820878648769,
+      0.3034645123172912,
+      0.4177130696013965,
+      0.6794267371421866,
+      0.007811530539361229,
+      0.4798787589922712,
+      0.0870636251317157
+     ],
+     "color": "#D9D9D9B8"
+    }
+   ],
+   "nativeTitle": "Экспорт, 2025 г."
+  },
+  "p2-inbound_arrivals_chart": {
+   "categories": [
+    "Бразилия",
+    "Уругвай",
+    "Чили",
+    "США",
+    "Парагвай",
+    "Прочие"
+   ],
+   "series": [
+    {
+     "name": "Въездные туристические прибытия",
+     "format": "0%",
+     "values": [
+      0.22,
+      0.14,
+      0.13,
+      0.09,
+      0.08,
+      0.34
+     ]
+    }
+   ],
+   "nativeTitle": "Въездные прибытия, доля в %"
+  },
+  "p2-outbound_arrivals_chart": {
+   "categories": [
+    "Бразилия",
+    "Чили",
+    "Уругвай",
+    "Парагвай",
+    "Испания",
+    "Прочие"
+   ],
+   "series": [
+    {
+     "name": "Выездные туристические поездки",
+     "format": "0%",
+     "values": [
+      0.24,
+      0.21,
+      0.14,
+      0.08,
+      0.06,
+      0.27
+     ],
+     "labels": {
+      "showVal": true,
+      "showPercent": false,
+      "numFmt": "0%"
+     }
+    }
+   ],
+   "sourceUnit": "fraction",
+   "valueScale": 1,
+   "sourceYear": null,
+   "sourceBook": "data.xlsx",
+   "sourceSheet": "tour",
+   "sourceSumFraction": 1.0,
+   "preserveSourceFractions": true,
+   "sourceIndices": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    "rest"
+   ],
+   "labelNumFmt": "0%",
+   "nativeTitle": "Выездные поездки, доля в %"
+  },
+  "p1-generation_chart": {
+   "categories": [
+    "Аргентина"
+   ],
+   "series": [
+    {
+     "name": "Газ",
+     "values": [
+      0.5394
+     ],
+     "color": "#0C1D2A"
+    },
+    {
+     "name": "Уголь",
+     "values": [
+      0.008632
+     ],
+     "color": "#0F2636",
+     "labels": {
+      "points": {
+       "0": {
+        "delete": true
+       }
+      }
+     }
+    },
+    {
+     "name": "Нефтепродукты и прочее ископаемое топливо",
+     "values": [
+      0.041305
+     ],
+     "color": "#183A53"
+    },
+    {
+     "name": "Ветроэнергетика",
+     "values": [
+      0.105231
+     ],
+     "color": "#3373A3"
+    },
+    {
+     "name": "Биоэнергетика",
+     "values": [
+      0.017082
+     ],
+     "color": "#539BD0",
+     "labels": {
+      "points": {
+       "0": {
+        "delete": true
+       }
+      }
+     }
+    },
+    {
+     "name": "Солнечная энергетика",
+     "values": [
+      0.028409
+     ],
+     "color": "#77B0DA",
+     "labels": {
+      "points": {
+       "0": {
+        "delete": true
+       }
+      }
+     }
+    },
+    {
+     "name": "Гидроэнергетика",
+     "values": [
+      0.191921
+     ],
+     "color": "#9BC5E4"
+    },
+    {
+     "name": "Атомная энергетика",
+     "values": [
+      0.068021
+     ],
+     "color": "#C0DAEE"
+    }
+   ]
+  },
+  "p2-imp_ru_chart": {
+   "categories": [
+    "Прочее",
+    "Каучук и резина",
+    "Напитки",
+    "Электронные лампы и трубки",
+    "Средства для волос",
+    "Медицинские приборы",
+    "Приборы и оптика без медицинских приборов",
+    "Стабильные изотопы и их соединения",
+    "Обувь с текстильным верхом и подошвой из резины, пластика или кожи",
+    "Гидроксид и пероксид магния, оксиды, гидроксиды и пероксиды стронция и бария"
+   ],
+   "valNumFmt": "#,##0",
+   "valUnit": 200,
+   "labelNumFmt": "#,##0",
+   "series": [
+    {
+     "values": [
+      521.9053190000001,
+      53.004358,
+      60.582299,
+      87.025266,
+      96.87929,
+      101.483662,
+      110.47125800000002,
+      187.074906,
+      199.263389,
+      240.286299
+     ],
+     "name": "2025",
+     "labels": {
+      "points": {
+       "0": {
+        "numFmt": "#,##0"
+       },
+       "1": {
+        "numFmt": "#,##0"
+       },
+       "2": {
+        "numFmt": "#,##0"
+       },
+       "3": {
+        "numFmt": "#,##0"
+       },
+       "4": {
+        "numFmt": "#,##0"
+       },
+       "5": {
+        "numFmt": "#,##0"
+       },
+       "6": {
+        "numFmt": "#,##0"
+       },
+       "7": {
+        "numFmt": "#,##0"
+       },
+       "8": {
+        "numFmt": "#,##0"
+       },
+       "9": {
+        "numFmt": "#,##0"
+       }
+      }
+     }
+    }
+   ],
+   "nativeTitle": "Экспорт России, тыс. долл. США, 2025 г.",
+   "valAuto": true,
+   "valueScale": 1000,
+   "valueUnit": "тыс. долл. США",
+   "sourceUnit": "million-usd"
+  },
+  "p2-exp_ru_chart": {
+   "categories": [
+    "Прочее",
+    "Масличные семена",
+    "Кожевенное сырьё",
+    "Разные готовые изделия",
+    "Стекло",
+    "Автомобили и транспорт",
+    "Фармацевтика",
+    "Диагностические и лабораторные реагенты, сертифицированные эталонные материалы",
+    "Прочие животные материалы, включая непригодные в пищу туши",
+    "Баранина и козлятина"
+   ],
+   "valNumFmt": "#,##0",
+   "valUnit": 500,
+   "labelNumFmt": "#,##0",
+   "series": [
+    {
+     "values": [
+      2.7822199999999997,
+      3.4793860000000003,
+      8.89112,
+      13.507106,
+      21.160467,
+      21.306085999999997,
+      80.43567600000002,
+      114.165103,
+      193.299231,
+      1387.31889
+     ],
+     "name": "2025",
+     "labels": {
+      "points": {
+       "0": {
+        "numFmt": "#,##0.0"
+       },
+       "1": {
+        "numFmt": "#,##0"
+       },
+       "2": {
+        "numFmt": "#,##0"
+       },
+       "3": {
+        "numFmt": "#,##0"
+       },
+       "4": {
+        "numFmt": "#,##0"
+       },
+       "5": {
+        "numFmt": "#,##0"
+       },
+       "6": {
+        "numFmt": "#,##0"
+       },
+       "7": {
+        "numFmt": "#,##0"
+       },
+       "8": {
+        "numFmt": "#,##0"
+       },
+       "9": {
+        "numFmt": "#,##0"
+       }
+      }
+     }
+    }
+   ],
+   "nativeTitle": "Импорт России, тыс. долл. США, 2025 г.",
+   "valAuto": true,
+   "valueScale": 1000,
+   "valueUnit": "тыс. долл. США",
+   "sourceUnit": "million-usd"
+  },
+  "p1-ethnic_groups_chart": {
+   "categories": [
+    "Белые",
+    "Метисы",
+    "Коренные народы",
+    "Чернокожие",
+    "Мулаты",
+    "Прочие и без ответа"
+   ],
+   "series": [
+    {
+     "name": "Доля населения",
+     "values": [
+      0.5550761,
+      0.30251300000000003,
+      0.0165533,
+      0.0110231,
+      0.010274799999999999,
+      0.1045597
+     ],
+     "kind": "doughnut",
+     "labels": {
+      "showPercent": false,
+      "showVal": false,
+      "numFmt": "0.0%"
+     },
+     "format": "0.0%"
+    }
+   ],
+   "showPercent": false,
+   "showVal": false,
+   "labelNumFmt": "0.0%",
+   "sourceIndices": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "ethnicityRawShareLabels": true,
+   "ethnicityTotalShare": 100.0
+  },
+  "p1-investors_chart": {
+   "kind": "doughnut",
+   "categories": [
+    "США",
+    "Испания",
+    "Нидерланды",
+    "Бразилия",
+    "Уругвай",
+    "Другие страны"
+   ],
+   "series": [
+    {
+     "name": "Доля накопленных ПИИ",
+     "values": [
+      0.17614000000000002,
+      0.14971,
+      0.12061999999999999,
+      0.07688,
+      0.05043,
+      0.42622
+     ],
+     "format": "0%"
+    }
+   ],
+   "sourceIndices": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "sourceYear": 2024,
+   "sourceUnit": "percent",
+   "valueScale": 0.01,
+   "sourceAmountsMln": [
+    31469.9572615023,
+    26748.2223399627,
+    21550.2713311666,
+    13735.9957760257,
+    9010.09404413498,
+    76148.64053934171
+   ],
+   "totalInwardMillionUSD": 178663.181292134,
+   "nativeTitle": "Основные инвесторы в 2024 г., доля в %"
+  },
+  "p1-debt_treemap": {
+   "kind": "treemap",
+   "nodes": [
+    {
+     "path": [
+      "Международные организации",
+      "Международные организации"
+     ],
+     "value": 0.05471473497574333,
+     "color": "#80B5DC"
+    },
+    {
+     "path": [
+      "Облигации",
+      "Облигации"
+     ],
+     "value": 0.10763488680680541,
+     "color": "#C0DAEE"
+    },
+    {
+     "path": [
+      "Двусторонние кредиты",
+      "Китай"
+     ],
+     "value": 0.008206009514110735,
+     "color": "#112C3F"
+    },
+    {
+     "path": [
+      "Двусторонние кредиты",
+      "Германия"
+     ],
+     "value": 0.000654633554657807,
+     "color": "#112C3F"
+    },
+    {
+     "path": [
+      "Двусторонние кредиты",
+      "Другие"
+     ],
+     "value": 0.0020846585598700783,
+     "color": "#112C3F"
+    }
+   ],
+   "empty": false,
+   "sourceYear": 2024,
+   "sourceUnit": "percent-gdp",
+   "valueScale": 0.01,
+   "totalShare": 0.17329492341118738,
+   "nativeTitle": "Внешний публичный и гарантированный долг, 2024 г., % ВВП"
+  },
+  "p1-gdp_structure_treemap": {
+   "nodes": [
+    {
+     "path": [
+      "Сельское, лесное и рыбное хозяйство"
+     ],
+     "value": 0.054828743737540264,
+     "color": "#173A54"
+    },
+    {
+     "path": [
+      "Промышленность",
+      "Добыча"
+     ],
+     "value": 0.03873414662248026,
+     "color": "#112C3F"
+    },
+    {
+     "path": [
+      "Промышленность",
+      "Обрабатывающая промышленность"
+     ],
+     "value": 0.13426190383998,
+     "color": "#4190CB"
+    },
+    {
+     "path": [
+      "Промышленность",
+      "Электроэнергетика, газо- и водоснабжение"
+     ],
+     "value": 0.01603093272281757,
+     "color": "#26587E"
+    },
+    {
+     "path": [
+      "Строительство"
+     ],
+     "value": 0.03597801475766722,
+     "color": "#326F9F"
+    },
+    {
+     "path": [
+      "Налоги на продукты за вычетом субсидий"
+     ],
+     "value": 0.1517917889795133,
+     "color": "#A6B9C6"
+    },
+    {
+     "path": [
+      "Сфера услуг",
+      "Торговля и ремонт"
+     ],
+     "value": 0.1501826323589713,
+     "color": "#80B5DC"
+    },
+    {
+     "path": [
+      "Сфера услуг",
+      "Недвижимость, бизнес-услуги и аренда"
+     ],
+     "value": 0.11910004240944741,
+     "color": "#80B5DC"
+    },
+    {
+     "path": [
+      "Сфера услуг",
+      "Госуправление и оборона"
+     ],
+     "value": 0.060265980398155866,
+     "color": "#80B5DC"
+    },
+    {
+     "path": [
+      "Сфера услуг",
+      "Транспорт, хранение и связь"
+     ],
+     "value": 0.047744801049644583,
+     "color": "#80B5DC"
+    },
+    {
+     "path": [
+      "Сфера услуг",
+      "Образование"
+     ],
+     "value": 0.04659029381261685,
+     "color": "#80B5DC"
+    },
+    {
+     "path": [
+      "Сфера услуг",
+      "Финансовое посредничество"
+     ],
+     "value": 0.04485901164555932,
+     "color": "#80B5DC"
+    },
+    {
+     "path": [
+      "Сфера услуг",
+      "Прочие услуги"
+     ],
+     "value": 0.09963170766560613,
+     "color": "#80B5DC"
+    }
+   ],
+   "empty": false,
+   "econSharePrecision": 1,
+   "totalShare": 100.0,
+   "partial": false,
+   "coveragePrecision": 3
+  },
+  "p2-pop_chart": {
+   "categories": [
+    "2000",
+    "2025",
+    "2050"
+   ],
+   "series": [
+    {
+     "name": "Люди до 15 лет",
+     "values": [
+      10481.9185,
+      9635.994999999999,
+      7472.764999999999
+     ],
+     "color": "#4190CB",
+     "kind": "bar"
+    },
+    {
+     "name": "Люди в возрасте 15–59 лет",
+     "values": [
+      21799.409499999998,
+      28384.407,
+      28179.329
+     ],
+     "color": "#80B5DC",
+     "kind": "bar"
+    },
+    {
+     "name": "Люди старше 60 лет",
+     "values": [
+      4932.656,
+      7830.981,
+      12656.845999999998
+     ],
+     "color": "#C0DAEE",
+     "kind": "bar"
+    },
+    {
+     "name": "Медианный возраст, лет (пр. ось)",
+     "values": [
+      26.837,
+      32.923,
+      41.864
+     ],
+     "kind": "line",
+     "axis": "secondary",
+     "color": "#112C3F"
+    }
+   ],
+   "valAuto": true,
+   "valNumFmt": "#,##0.0",
+   "labelNumFmt": "#,##0.0,",
+   "valUnit": 20000
+  },
+  "p1-agro_chart": {
+   "categories": [
+    "Ресурсы",
+    "Использование",
+    "Ресурсы",
+    "Использование",
+    "Ресурсы",
+    "Использование",
+    "Ресурсы",
+    "Использование",
+    "Ресурсы",
+    "Использование"
+   ],
+   "series": [
+    {
+     "name": "Потребление и др.",
+     "color": "#112C3F",
+     "values": [
+      null,
+      13.372485039999997,
+      null,
+      5.9993217199999975,
+      null,
+      0.5054435699999971,
+      null,
+      0.08366457000000516,
+      null,
+      13.576774319999998
+     ],
+     "labels": {
+      "points": {
+       "5": {
+        "delete": true
+       },
+       "7": {
+        "delete": true
+       }
+      }
+     }
+    },
+    {
+     "name": "Переработка ",
+     "color": "#4190CB",
+     "values": [
+      null,
+      12.239108060000001,
+      null,
+      6.36866851,
+      null,
+      14.930895880000001,
+      null,
+      29.97523295,
+      null,
+      2.51847588
+     ],
+     "labels": {
+      "points": {
+       "9": {
+        "delete": true
+       }
+      }
+     }
+    },
+    {
+     "name": "Экспорт",
+     "color": "#C0DAEE",
+     "values": [
+      null,
+      5.40813451,
+      null,
+      2.8445955400000003,
+      null,
+      null,
+      null,
+      1.8537758100000001,
+      null,
+      23.629982
+     ],
+     "labels": {
+      "points": {
+       "3": {
+        "delete": true
+       },
+       "7": {
+        "delete": true
+       }
+      }
+     }
+    },
+    {
+     "name": "Производство",
+     "color": "#808080",
+     "values": [
+      30.41832061,
+      null,
+      12.55586,
+      null,
+      15.436339449999998,
+      null,
+      25.044978,
+      null,
+      41.409448,
+      null
+     ],
+     "labels": {
+      "points": {}
+     }
+    },
+    {
+     "name": "Изменение запасов",
+     "color": "#BFBFBF",
+     "values": [
+      -0.02234966,
+      null,
+      2.65667002,
+      null,
+      null,
+      null,
+      -3.5,
+      null,
+      -1.7,
+      null
+     ],
+     "labels": {
+      "points": {
+       "0": {
+        "delete": true
+       },
+       "2": {
+        "delete": true
+       },
+       "8": {
+        "delete": true
+       }
+      }
+     }
+    },
+    {
+     "name": "Импорт",
+     "color": "#D9D9D9",
+     "values": [
+      0.6237566600000001,
+      null,
+      5.575e-05,
+      null,
+      null,
+      null,
+      10.36769533,
+      null,
+      0.0157842,
+      null
+     ],
+     "labels": {
+      "points": {
+       "0": {
+        "delete": true
+       },
+       "2": {
+        "delete": true
+       },
+       "8": {
+        "delete": true
+       }
+      }
+     }
+    }
+   ],
+   "valAuto": true,
+   "labelNumFmt": "0",
+   "sourceUnit": "million-tonnes",
+   "valueScale": 1,
+   "valUnit": 20,
+   "valMin": -20,
+   "valMax": 60,
+   "stockLayout": "signed-resource-adjustment",
+   "valueUnit": "млн тонн",
+   "sourceYear": 2023,
+   "cropGroups": [
+    "Кукуруза",
+    "Соя",
+    "Сахарный тростник",
+    "Пшеница",
+    "Остальные"
+   ],
+   "sourceGroups": [
+    {
+     "prefix": "top_1",
+     "sourceName": "Maize (corn)",
+     "name": "Кукуруза",
+     "prod": 41.409448,
+     "imp": 0.0157842,
+     "proc": 2.51847588,
+     "exp": 23.629982,
+     "stockSupply": -1.7,
+     "stockUse": 0,
+     "rest": 13.576774319999998,
+     "rawStock": -1.7,
+     "residual": 13.576774319999998,
+     "supply": 39.725232199999994,
+     "positiveSupply": 41.425232199999996,
+     "use": 39.725232199999994
+    },
+    {
+     "prefix": "top_2",
+     "sourceName": "Soya beans",
+     "name": "Соя",
+     "prod": 25.044978,
+     "imp": 10.36769533,
+     "proc": 29.97523295,
+     "exp": 1.8537758100000001,
+     "stockSupply": -3.5,
+     "stockUse": 0,
+     "rest": 0.08366457000000516,
+     "rawStock": -3.5,
+     "residual": 0.08366457000000516,
+     "supply": 31.912673330000004,
+     "positiveSupply": 35.412673330000004,
+     "use": 31.912673330000004
+    },
+    {
+     "prefix": "top_3",
+     "sourceName": "Sugar cane",
+     "name": "Сахарный тростник",
+     "prod": 15.436339449999998,
+     "imp": 0,
+     "proc": 14.930895880000001,
+     "exp": 0,
+     "stockSupply": 0,
+     "stockUse": 0,
+     "rest": 0.5054435699999971,
+     "rawStock": 0,
+     "residual": 0.5054435699999971,
+     "supply": 15.436339449999998,
+     "positiveSupply": 15.436339449999998,
+     "use": 15.436339449999998
+    },
+    {
+     "prefix": "top_4",
+     "sourceName": "Wheat",
+     "name": "Пшеница",
+     "prod": 12.55586,
+     "imp": 5.575e-05,
+     "proc": 6.36866851,
+     "exp": 2.8445955400000003,
+     "stockSupply": 2.65667002,
+     "stockUse": 0,
+     "rest": 5.9993217199999975,
+     "rawStock": 2.65667002,
+     "residual": 5.9993217199999975,
+     "supply": 15.212585769999999,
+     "positiveSupply": 15.212585769999999,
+     "use": 15.212585769999997
+    },
+    {
+     "prefix": "others",
+     "sourceName": "Остальные",
+     "name": "Остальные",
+     "prod": 30.41832061,
+     "imp": 0.6237566600000001,
+     "proc": 12.239108060000001,
+     "exp": 5.40813451,
+     "stockSupply": -0.02234966,
+     "stockUse": 0,
+     "rest": 13.372485039999997,
+     "rawStock": -0.02234966,
+     "residual": 13.372485039999997,
+     "supply": 31.01972761,
+     "positiveSupply": 31.04207727,
+     "use": 31.01972761
+    }
+   ],
+   "nativeTitle": "Сельское хозяйство, млн тонн, 2023 г."
+  },
+  "p1-top_com_chart": {
+   "categories": [
+    "Медь",
+    "Плавиковый шпат",
+    "Цинк",
+    "Барит",
+    "Каолин",
+    "Полевой шпат",
+    "Гипс и ангидрит",
+    "Перлит",
+    "Соль",
+    "Алюминий",
+    "Нефть",
+    "Свинец",
+    "Природный газ",
+    "Золото",
+    "Бентонит",
+    "Серебро",
+    "Борные минералы",
+    "Литий",
+    "Диатомит"
+   ],
+   "series": [
+    {
+     "name": "Share in %",
+     "values": [
+      8.729376030748354e-06,
+      5.1320386294706085e-05,
+      0.0003877337078766043,
+      0.0005150859942999283,
+      0.0007974902858015014,
+      0.001100313823256315,
+      0.00161787844087075,
+      0.004324719133518495,
+      0.0052998951997164315,
+      0.006091705431042983,
+      0.22,
+      0.007961366043071268,
+      0.01154376575817063,
+      0.01196286797826931,
+      0.01291877846440157,
+      0.02624175414748052,
+      0.03634207145855657,
+      0.049342597115202495,
+      0.07209627713009975
+     ]
+    }
+   ],
+   "valCeiling": 1,
+   "valHeadroom": 0.5,
+   "rankChars": 4,
+   "valNumFmt": "0%",
+   "valUnit": 0.1,
+   "labelNumFmt": "0.000%",
+   "sourceIndices": [
+    19,
+    18,
+    17,
+    16,
+    15,
+    14,
+    13,
+    12,
+    11,
+    10,
+    9,
+    8,
+    7,
+    6,
+    5,
+    4,
+    3,
+    2,
+    1
+   ],
+   "valAuto": true,
+   "rankScope": "world",
+   "nativeTitle": "Доля мировой добычи, %, 2024 г."
+  },
+  "p1-fishing_catch_chart": {
+   "kind": "bar",
+   "barDir": "bar",
+   "grouping": "clustered",
+   "categories": [
+    "Прочие",
+    "Горбыли",
+    "Мидии, устрицы и двустворчатые моллюски",
+    "Кальмары, осьминоги и каракатицы",
+    "Креветки",
+    "Треска, хеки и макрурусы"
+   ],
+   "series": [
+    {
+     "name": "Вылов",
+     "values": [
+      62.766921,
+      46.86836,
+      55.248383000000004,
+      154.996389,
+      222.163445,
+      338.044409
+     ],
+     "format": "0",
+     "labels": {
+      "points": {
+       "0": {
+        "numFmt": "0"
+       },
+       "1": {
+        "numFmt": "0"
+       },
+       "2": {
+        "numFmt": "0"
+       },
+       "3": {
+        "numFmt": "0"
+       },
+       "4": {
+        "numFmt": "0"
+       },
+       "5": {
+        "numFmt": "0"
+       }
+      }
+     }
+    }
+   ],
+   "valMin": 0,
+   "valMax": 400,
+   "valUnit": 100,
+   "valAuto": true,
+   "labelNumFmt": "0",
+   "valNumFmt": "0",
+   "sourceUnit": "tonnes",
+   "valueScale": 0.001,
+   "valueUnit": "тыс. тонн",
+   "sourceYear": null,
+   "sourceIndices": [
+    6,
+    5,
+    4,
+    3,
+    2,
+    1
+   ],
+   "nativeTitle": "Вылов, тыс. тонн"
+  },
+  "p1-fishing_processed_chart": {
+   "kind": "bar",
+   "barDir": "bar",
+   "grouping": "clustered",
+   "categories": [
+    "Прочие",
+    "Прибрежная рыба замороженная",
+    "Аргентинский хек замороженный",
+    "Филе аргентинского хека замороженное",
+    "Кальмары замороженные",
+    "Креветки замороженные"
+   ],
+   "series": [
+    {
+     "name": "Переработанная продукция",
+     "values": [
+      77.11667563999998,
+      39.95857061,
+      49.804857909999996,
+      72.10021106,
+      145.94463029,
+      154.03265771
+     ],
+     "format": "0",
+     "labels": {
+      "points": {
+       "0": {
+        "numFmt": "0"
+       },
+       "1": {
+        "numFmt": "0"
+       },
+       "2": {
+        "numFmt": "0"
+       },
+       "3": {
+        "numFmt": "0"
+       },
+       "4": {
+        "numFmt": "0"
+       },
+       "5": {
+        "numFmt": "0"
+       }
+      }
+     }
+    }
+   ],
+   "valMin": 0,
+   "valMax": 200,
+   "valUnit": 50,
+   "valAuto": true,
+   "labelNumFmt": "0",
+   "valNumFmt": "0",
+   "sourceUnit": "tonnes",
+   "valueScale": 0.001,
+   "valueUnit": "тыс. тонн",
+   "sourceYear": null,
+   "sourceIndices": [
+    6,
+    5,
+    4,
+    3,
+    2,
+    1
+   ],
+   "nativeTitle": "Переработанная продукция, тыс. тонн"
+  },
+  "p2-food_chart": {
+   "categories": [
+    "Мир",
+    "Аргентина"
+   ],
+   "series": [
+    {
+     "name": "Прочее",
+     "color": "#D9D9D980",
+     "values": [
+      null,
+      1268.59
+     ]
+    },
+    {
+     "name": "Молоко и молочные продукты",
+     "color": "#B3C5CE",
+     "values": [
+      null,
+      259.45
+     ]
+    },
+    {
+     "name": "Говядина",
+     "color": "#C0DAEE",
+     "values": [
+      null,
+      275.26
+     ]
+    },
+    {
+     "name": "Подсолнечное масло",
+     "color": "#80B5DC",
+     "values": [
+      null,
+      292.45
+     ]
+    },
+    {
+     "name": "Сахар",
+     "color": "#4190CB",
+     "values": [
+      null,
+      355.82
+     ]
+    },
+    {
+     "name": "Пшеница",
+     "color": "#112C3F",
+     "values": [
+      null,
+      908.86
+     ]
+    },
+    {
+     "name": "",
+     "color": "#C0DAEE",
+     "values": [
+      3016,
+      null
+     ]
+    }
+   ],
+   "benchmarkScope": "world",
+   "benchmarkCategoryIndex": 0,
+   "countryCategoryIndex": 1,
+   "totals": [
+    3016,
+    3360.43
+   ],
+   "sourceUnit": "kcal/capita/day",
+   "sourceYear": 2023,
+   "valAuto": true,
+   "nativeTitle": "Калорийность рациона, ккал на человека в сутки, 2023 г."
+  }
+ },
+ "images": {},
+ "tables": {
+  "p2-domestic_agenda_table": {
+   "cells": [
+    [
+     "Дата",
+     "Событие и контекст"
+    ],
+    [
+     "26.11.2026",
+     "Казначейство Аргентины разместило долговые бумаги в песо и с привязкой к доллару на сумму, эквивалентную 26,71 трлн песо. Заявки составили 29,16 трлн песо."
+    ],
+    [
+     "24.11.2026",
+     "В сентябре экономическая активность Аргентины снизилась на 1,2% г./г. По предварительной оценке INDEC, к августу она выросла на 1,1% с сезонной корректировкой."
+    ],
+    [
+     "16.11.2026",
+     "Национальный госсектор Аргентины завершил октябрь с финансовым профицитом 1,58 трлн песо. За январь–октябрь профицит составил около 0,4% ВВП."
+    ],
+    [
+     "12.11.2026",
+     "Потребительские цены в Аргентине в октябре выросли на 2,2% м./м. С начала года инфляция составила 26,3%."
+    ],
+    [
+     "11.11.2026",
+     "Кредитование частного сектора в октябре выросло на 0,4% м./м. в реальном выражении с сезонной корректировкой. Основной вклад дали кредиты в песо."
+    ]
+   ],
+   "cellRuns": [
+    [
+     [
+      "Дата"
+     ],
+     [
+      "Событие и контекст"
+     ]
+    ],
+    [
+     [
+      "26.11.2026"
+     ],
+     [
+      "Казначейство Аргентины ",
+      {
+       "t": "разместило",
+       "u": true,
+       "color": "#AD1B66",
+       "href": "https://www.argentina.gob.ar/noticias/resultado-de-la-licitacion-por-efectivo-de-instrumentos-del-tesoro-nacional-denominados-18"
+      },
+      " долговые бумаги в песо и с привязкой к доллару на сумму, эквивалентную 26,71 трлн песо. Заявки составили 29,16 трлн песо."
+     ]
+    ],
+    [
+     [
+      "24.11.2026"
+     ],
+     [
+      "В сентябре экономическая активность Аргентины ",
+      {
+       "t": "снизилась",
+       "u": true,
+       "color": "#AD1B66",
+       "href": "https://www.indec.gob.ar/uploads/informesdeprensa/emae_11_26C3D902DB86.pdf#page=3"
+      },
+      " на 1,2% г./г. По предварительной оценке INDEC, к августу она выросла на 1,1% с сезонной корректировкой."
+     ]
+    ],
+    [
+     [
+      "16.11.2026"
+     ],
+     [
+      "Национальный госсектор Аргентины ",
+      {
+       "t": "завершил",
+       "u": true,
+       "color": "#AD1B66",
+       "href": "https://www.argentina.gob.ar/node/521334"
+      },
+      " октябрь с финансовым профицитом 1,58 трлн песо. За январь–октябрь профицит составил около 0,4% ВВП."
+     ]
+    ],
+    [
+     [
+      "12.11.2026"
+     ],
+     [
+      "Потребительские цены в Аргентине в октябре ",
+      {
+       "t": "выросли",
+       "u": true,
+       "color": "#AD1B66",
+       "href": "https://www.indec.gob.ar/uploads/informesdeprensa/ipc_11_269335F5BA6B.pdf#page=3"
+      },
+      " на 2,2% м./м. С начала года инфляция составила 26,3%."
+     ]
+    ],
+    [
+     [
+      "11.11.2026"
+     ],
+     [
+      "Кредитование частного сектора в октябре ",
+      {
+       "t": "выросло",
+       "u": true,
+       "color": "#AD1B66",
+       "href": "https://www.bcra.gob.ar/publicaciones/informe-monetario-mensual-octubre-de-2026/"
+      },
+      " на 0,4% м./м. в реальном выражении с сезонной корректировкой. Основной вклад дали кредиты в песо."
+     ]
+    ]
+   ]
+  },
+  "p3-international_agenda_table": {
+   "cells": [
+    [
+     "Дата",
+     "Событие и контекст"
+    ],
+    [
+     "30.11.2026",
+     "Аргентинская YPF, итальянская Eni и эмиратская XRG приняли окончательное инвестиционное решение по проекту Argentina LNG стоимостью 51 млрд долл. США и мощностью 12 млн т СПГ в год."
+    ],
+    [
+     "25.11.2026",
+     "Аргентина объявила о соглашениях по либерализации авиасообщения с Японией и Австралией. Число двусторонних соглашений страны в этой сфере достигло 74."
+    ],
+    [
+     "24.11.2026",
+     "Аргентина и ОАЭ подписали меморандум о сотрудничестве в туризме. Он охватывает продвижение направлений, инвестиции и инновации в отрасли."
+    ],
+    [
+     "19.11.2026",
+     "Профицит торговли товарами Аргентины в октябре составил 3,39 млрд долл. США. Экспорт вырос на 26,4% г./г. до 10,06 млрд долл. США, импорт снизился на 6,7%."
+    ],
+    [
+     "21.05.2026",
+     "МВФ завершил второй обзор программы расширенного финансирования и одобрил выделение около 1 млрд долл. США. С учётом этого транша общий объём выплат оценивался в 15,8 млрд долл. США."
+    ]
+   ],
+   "cellRuns": [
+    [
+     [
+      "Дата"
+     ],
+     [
+      "Событие и контекст"
+     ]
+    ],
+    [
+     [
+      "30.11.2026"
+     ],
+     [
+      "Аргентинская YPF, итальянская Eni и эмиратская XRG ",
+      {
+       "t": "приняли",
+       "u": true,
+       "color": "#AD1B66",
+       "href": "https://www.argentina.gob.ar/noticias/milei-encabezo-el-anuncio-de-inversion-del-proyecto-argentina-lng-marcara-un-antes-y-un"
+      },
+      " окончательное инвестиционное решение по проекту Argentina LNG стоимостью 51 млрд долл. США и мощностью 12 млн т СПГ в год."
+     ]
+    ],
+    [
+     [
+      "25.11.2026"
+     ],
+     [
+      "Аргентина ",
+      {
+       "t": "объявила",
+       "u": true,
+       "color": "#AD1B66",
+       "href": "https://www.argentina.gob.ar/noticias/argentina-amplia-su-politica-de-cielos-abiertos-con-nuevos-acuerdos-con-japon-y-australia"
+      },
+      " о соглашениях по либерализации авиасообщения с Японией и Австралией. Число двусторонних соглашений страны в этой сфере достигло 74."
+     ]
+    ],
+    [
+     [
+      "24.11.2026"
+     ],
+     [
+      "Аргентина и ОАЭ ",
+      {
+       "t": "подписали",
+       "u": true,
+       "color": "#AD1B66",
+       "href": "https://www.argentina.gob.ar/noticias/argentina-firmo-un-memorando-de-cooperacion-en-turismo-con-emiratos-arabes-unidos"
+      },
+      " меморандум о сотрудничестве в туризме. Он охватывает продвижение направлений, инвестиции и инновации в отрасли."
+     ]
+    ],
+    [
+     [
+      "19.11.2026"
+     ],
+     [
+      "Профицит торговли товарами Аргентины в октябре ",
+      {
+       "t": "составил",
+       "u": true,
+       "color": "#AD1B66",
+       "href": "https://www.indec.gob.ar/ftp/ica_digital/ica_d_11_262BEEC7410A/"
+      },
+      " 3,39 млрд долл. США. Экспорт вырос на 26,4% г./г. до 10,06 млрд долл. США, импорт снизился на 6,7%."
+     ]
+    ],
+    [
+     [
+      "21.05.2026"
+     ],
+     [
+      "МВФ ",
+      {
+       "t": "завершил",
+       "u": true,
+       "color": "#AD1B66",
+       "href": "https://www.imf.org/en/news/articles/2026/05/21/pr26165-argentina-imf-completes-2nd-rev-of-extended-arr-under-eff-concludes-2026-aiv-consultation"
+      },
+      " второй обзор программы расширенного финансирования и одобрил выделение около 1 млрд долл. США. С учётом этого транша общий объём выплат оценивался в 15,8 млрд долл. США."
+     ]
+    ]
+   ]
+  }
+ },
+ "boxes": {},
+ "hidden": []
+}

@@ -1,18 +1,23 @@
-"""По кнопке дашборда: UN Comtrade → tr_ru → Sheet1. Ручные ноутбуки используют те же загрузчики."""
+"""По кнопке дашборда: UN Comtrade → tr_ru. Ручные ноутбуки используют те же загрузчики."""
 import argparse
 from collections import Counter
-from contextlib import contextmanager
-from datetime import date
+from datetime import date, timezone
+from email.utils import parsedate_to_datetime
 import hashlib
 import json
 import math
 import os
+import re
+import time
 from pathlib import Path
 import sys
 from tempfile import NamedTemporaryFile
+from urllib.error import HTTPError
+from urllib.request import urlopen
 
 from openpyxl import Workbook, load_workbook
 from openpyxl.utils import get_column_letter
+from workbook_update import WorkbookBusy, excel_book, same
 from comtrade import download_trade as world
 from comtrade_russia import download_trade_russia as russia
 from debt.download_debt import COUNTRY_DICTIONARY, country_name, sheet_country_code
@@ -53,7 +58,7 @@ def structure_keys():
 
 
 def links(mode):
-    """Поле Sheet1 → заголовок tr_ru (с номером вхождения для сводки)."""
+    """Поле карточки → заголовок tr_ru (с номером вхождения для сводки)."""
     if mode == 'world':
         names = [f'{side}_{key}' for side in ('import', 'export') for key in [*FLAT, 'source']]
         return {key: key for key in names} | {'date': 'export_date', 'trade_world_loaded': 'trade_world_loaded'}
@@ -85,100 +90,6 @@ def collect(mode, code, year, status):
         return {side: dict(zip(table['flat_columns'], table[side][0], strict=True)) for side in ('import', 'export')}
     snap, = russia.download_ru_selected(folder, selected, year, False, False, status)
     return {'structure': russia.structure_row(snap), 'metrics': russia.calculate_metrics(snap, aggregate_eu=False)}
-
-
-def same(a, b):
-    if isinstance(a, (float, int)) and isinstance(b, (float, int)):
-        return math.isclose(a, b, rel_tol=1e-14, abs_tol=1e-14)
-    return a == b or a in (None, '') and b in (None, '')
-
-
-@contextmanager
-def excel_book(path):
-    import pythoncom
-    import win32com.client as com
-    import win32event
-    # То же имя мьютекса, что у кнопки долга: запись в data.xlsx строго по очереди.
-    digest = hashlib.sha256(str(path).upper().encode()).hexdigest().upper()
-    lock = win32event.CreateMutex(None, False, 'Local\\AtlanticDebt-' + digest)
-    if win32event.WaitForSingleObject(lock, 0) not in (0, 128):
-        raise RuntimeError('Книга обновляется другой кнопкой. Повторите запуск после завершения.')
-    app = book = None
-    own = False
-    interactive = calculation = None
-    journal = []
-    try:
-        rot = pythoncom.GetRunningObjectTable()
-        ctx = pythoncom.CreateBindCtx(0)
-        for moniker in rot.EnumRunning():
-            try:
-                if os.path.normcase(moniker.GetDisplayName(ctx, None)) == os.path.normcase(str(path)):
-                    book = com.Dispatch(rot.GetObject(moniker).QueryInterface(pythoncom.IID_IDispatch))
-                    break
-            except pythoncom.com_error:
-                continue
-        if book is None:
-            if path.with_name('~$' + path.name).exists():
-                raise RuntimeError('Excel занят. Сохраните и закройте книгу, затем повторите запуск.')
-            app = com.DispatchEx('Excel.Application')
-            own = True
-            app.Visible = False
-            app.DisplayAlerts = False
-            app.EnableEvents = False
-            app.AutomationSecurity = 3
-            book = app.Workbooks.Open(str(path), 0, False)
-        else:
-            app = book.Application
-        if book.ReadOnly or not book.Saved or not app.Ready or not app.Interactive:
-            raise RuntimeError('Сохраните изменения в Excel и завершите редактирование перед обновлением.')
-        interactive = app.Interactive
-        app.Interactive = False
-        was_saved = book.Saved
-        if not was_saved:
-            raise RuntimeError('В книге есть несохранённые изменения.')
-        calculation = app.Calculation
-
-        def write(area, attr, value):
-            if not journal:
-                app.Calculation = -4135
-            if not own:
-                journal.append((area, area.Formula, area.NumberFormat))
-            elif not journal:
-                journal.append(None)
-            setattr(area, attr, value)
-
-        try:
-            yield book, write
-            if journal:
-                app.Calculation = calculation
-                calculation = None
-                book.Save()
-        except BaseException:
-            if not own and journal:
-                for area, old, fmt in reversed(journal):
-                    area.Formula = old
-                    if fmt is not None:
-                        area.NumberFormat = fmt
-                app.Calculate()
-                book.Saved = True
-            raise
-    finally:
-        try:
-            if calculation is not None and app.Calculation != calculation:
-                app.Calculation = calculation
-            if interactive is not None:
-                app.Interactive = interactive
-        finally:
-            try:
-                if own and app is not None:
-                    try:
-                        if book is not None:
-                            book.Close(False)
-                    finally:
-                        app.Quit()
-            finally:
-                win32event.ReleaseMutex(lock)
-                lock.Close()
 
 
 class Grid:
@@ -236,39 +147,17 @@ def country_rows(grid, columns):
 def sync(path, records):
     if not any(records.values()):
         return False
-    with excel_book(path) as (book, write):
+    with excel_book(path, "tr_ru") as (book, write):
         source = Grid(book.Worksheets('tr_ru'), 2, write)
-        summary = Grid(book.Worksheets('Sheet1'), 1, write)
         if source.headers[1] != 'страна':
             raise ValueError('Не найден заголовок страны в tr_ru.')
-        summary_iso = summary.column('debt_iso3')
-        summary_rows = country_rows(summary, [2,3,4,5,6,summary_iso])
         iso = source.column('trade_iso3')
         source_rows = country_rows(source, [1,2,iso])
         next_row = len(source.values)+1
-        lookup = summary.column('tr_ru_row')
-        # В старой книге второй блок exp_ru_name_N содержит числовые значения.
-        if records.get('russia'):
-            for i in range(1,11):
-                name, value = f'exp_ru_name_{i}', f'exp_ru_value_{i}'
-                cols = [c for c,v in enumerate(summary.headers,1) if v == name]
-                if len(cols)==2 and value not in summary.headers:
-                    col = cols[1]
-                    summary.headers[col-1] = value
-                    summary.set(1,col,value)
-        checks = {}
         for mode, items in records.items():
             if not items:
                 continue
-            fields = links(mode)
-            mapping = {key:(summary.column(key),source.column(label)) for key,label in fields.items()}
-            for key, (col, _) in mapping.items():
-                if str(summary.get(1,col,True)).startswith('='):
-                    summary.changes.setdefault((1,False),{})[col] = key
             for code, item in items.items():
-                if code not in summary_rows:
-                    raise ValueError(f'В Sheet1 не найдена страна {code}.')
-                sr = summary_rows[code]
                 if code not in source_rows:
                     source_rows[code] = next_row
                     next_row += 1
@@ -278,50 +167,50 @@ def sync(path, records):
                 if not source.get(row,2):
                     source.set(row,2,COUNTRY_DICTIONARY[code]['ru'])
                 source.set(row,iso,code)
-                summary.set(sr,summary_iso,code)
                 vals = source_values(mode,item)
                 for label, value in vals.items():
                     source.set(row,source.column(label),value)
-                iso_col = get_column_letter(iso)
-                summary.set(sr,lookup,f'=MATCH(${get_column_letter(summary_iso)}{sr},tr_ru!${iso_col}:${iso_col},0)',True)
-                for key,(sc,dc) in mapping.items():
-                    letter = get_column_letter(dc)
-                    expr = f'INDEX(tr_ru!${letter}:${letter},${get_column_letter(lookup)}{sr})'
-                    # Сохраняем единицу исходных колонок Sheet1: импорт в долях, экспорт в процентах.
-                    scale = key.startswith('import_c') and key.endswith(('_p1','_p2','_p3','_p4','_p5','_other'))
-                    formula = f'=IF(ISBLANK({expr}),"",{expr}{"/100" if scale else ""})'
-                    summary.set(sr,sc,formula,True)
-                    expected = vals[fields[key]]
-                    checks.setdefault(sr,{})[sc] = expected/100 if scale and expected is not None else expected
-        if not source.changes and not summary.changes:
+        if not source.changes:
             return False
         source.flush()
-        summary.flush()
-        summary.sheet.Calculate()
-        for row, fields in checks.items():
-            last = get_column_letter(max(fields))
-            actual = summary.sheet.Range(f'A{row}:{last}{row}').Value2[0]
-            for col, expected in fields.items():
-                if not same(expected, actual[col-1]):
-                    raise ValueError(f'Проверка Sheet1!{get_column_letter(col)}{row}: {expected!r} / {actual[col-1]!r}')
+        for (row, _), cells in source.changes.items():
+            last = get_column_letter(max(cells))
+            actual = source.sheet.Range(f'A{row}:{last}{row}').Value2
+            for col, expected in cells.items():
+                value = actual[0][col-1] if isinstance(actual, tuple) else actual
+                if not same(value, expected):
+                    raise ValueError(f'Проверка tr_ru!{get_column_letter(col)}{row}: {expected!r} / {value!r}')
         return True
 
 
 def saved_rows(path):
     wb = load_workbook(path, read_only=True, data_only=True)
     try:
-        rows = wb['Sheet1'].values
-        headers = next(rows)
-        if not any(f'trade_{m}_loaded' in headers for m in MODES):
-            return
-        cols = {key:i for i,key in enumerate(headers) if key in {'debt_iso3', *links('world'), *links('russia')}}
+        rows = iter(wb['tr_ru'].values)
+        next(rows)
+        counts = Counter()
+        columns = {}
+        for i, label in enumerate(next(rows)):
+            counts[label] += 1
+            columns.setdefault(label, i)
+            columns[label, counts[label]] = i
         for row in rows:
-            record = {key:(None if row[col] == '' else row[col]) for key,col in cols.items()}
-            if any(record.get(f'trade_{m}_loaded') == 1 for m in MODES):
-                code = record.pop('debt_iso3')
-                if code not in COUNTRY_DICTIONARY:
-                    raise ValueError(f'Некорректный ISO в Sheet1: {code}')
-                yield code,record
+            def at(label):
+                return row[columns[label]] if label in columns else None
+            modes = [mode for mode in MODES if at(f'trade_{mode}_loaded') == 1]
+            if not modes:
+                continue
+            code = sheet_country_code((at('trade_iso3'), row[0], row[1]))
+            if code not in COUNTRY_DICTIONARY:
+                raise ValueError(f'Неизвестная страна в tr_ru: {row[:2]}')
+            record = {}
+            for mode in modes:
+                for key, label in links(mode).items():
+                    value = at(label)
+                    if value is not None and key.startswith('import_c') and key.endswith(('_p1','_p2','_p3','_p4','_p5','_other')):
+                        value /= 100
+                    record[key] = value
+            yield code, record
     finally:
         wb.close()
 
@@ -410,32 +299,166 @@ def publish_excel(path, destination):
         book.close()
 
 
-def refresh(path, mode):
+class DownloadStopped(Exception):
+    pass
+
+
+def retry_delay(headers, detail, now):
+    """Retry-After бывает числом секунд или датой. Azure также указывает интервал в тексте."""
+    header = str(headers.get('Retry-After', '')).strip()
+    if header.isdecimal():
+        return int(header)
+    if header:
+        try:
+            dt = parsedate_to_datetime(header)
+            if dt.tzinfo is None:
+                dt = dt.replace(tzinfo=timezone.utc)
+            return max(0, math.ceil(dt.timestamp() - now))
+        except (ValueError, TypeError, OverflowError):
+            pass
+    clock = re.search(r'(?:replenished in|try again in|retry (?:in|after))\s+(?:(\d+)\.)?(\d+):(\d{2}):(\d{2})',detail,re.I)
+    if clock:
+        days,hours,minutes,seconds = (int(v or 0) for v in clock.groups())
+        return days*86400 + hours*3600 + minutes*60 + seconds
+    interval = re.search(r'(?:replenished in|try again in|retry (?:in|after))\s+(\d+)\s*(second|minute|hour|day)',detail,re.I)
+    if interval:
+        return int(interval[1])*{'second':1,'minute':60,'hour':3600,'day':86400}[interval[2].lower()]
+    return None
+
+
+class DownloadControl:
+    def __init__(self, path, resume_at=0):
+        self.path = path
+        self.stop = path.with_suffix('.stop') if path else None
+        self.resume_at = resume_at
+        self.country = ''
+        self.book_notice = ''
+        self.flush_pending = None
+
+    def report(self, state, message):
+        if self.book_notice and state in ('running','waiting'):
+            message = f'{message} · {self.book_notice}'
+        if self.path:
+            tmp = self.path.with_suffix('.tmp')
+            tmp.write_text(json.dumps({'state':state,'message':message,'resumeAt':self.resume_at},ensure_ascii=False),encoding='utf-8')
+            os.replace(tmp,self.path)
+
+    def check(self):
+        if self.stop and self.stop.exists():
+            raise DownloadStopped()
+
+    def wait(self, message):
+        self.report('waiting',message)
+        while True:
+            self.check()
+            if self.flush_pending and self.flush_pending():
+                self.report('waiting',message)
+            remaining = self.resume_at/1000 - time.time()
+            if remaining <= 0:
+                break
+            time.sleep(min(remaining,0.5))
+        self.resume_at = 0
+        self.report('running',f'{self.country} · Продолжаю запрос к Comtrade.'.strip(' ·'))
+
+    def open(self, request, **kwargs):
+        if self.resume_at > time.time()*1000:
+            self.wait(f'{self.country} · Ожидаю разрешённого времени следующего запроса')
+        self.resume_at = 0
+        attempt = 0
+        while True:
+            self.check()
+            try:
+                return urlopen(request,**kwargs)
+            except HTTPError as exc:
+                if exc.code not in (403,408,429,500,502,503,504):
+                    raise
+                detail = str(exc.reason) + ' ' + exc.read(16384).decode('utf-8','replace')
+                if exc.code == 403 and not re.search(r'quota|rate.?limit|too many requests|replenished',detail,re.I):
+                    raise
+                delay = retry_delay(exc.headers,detail,time.time())
+                exc.close()
+                if delay is None:
+                    initial = 900 if exc.code == 403 else 60
+                    delay = min(3600,initial * 2**min(attempt,6))
+                    note = 'Comtrade не указал срок. Следующая проверка'
+                else:
+                    note = 'Повтор по времени Comtrade'
+                self.resume_at = math.ceil((time.time()+max(delay,1))*1000)
+                self.wait(f'{self.country} · HTTP {exc.code}. {note}')
+                attempt += 1
+
+
+def refresh(path, mode, control=None, year=None, country=None):
+    control = control or DownloadControl(None)
     modes = MODES if mode == 'both' else [mode]
-    year = date.today().year-1
+    year = year or date.today().year-1
     output = SCRIPTS/'comtrade'/'outputs'/'Торговля_дашборд.xlsx'
     base = SCRIPTS/'comtrade'/'.comtrade-cache'/'dashboard'
     base.mkdir(exist_ok=True,parents=True)
-    key = hashlib.sha256(f'{path}|{mode}|{year}|{list(COUNTRY_DICTIONARY)}|v1'.encode()).hexdigest()[:20]
-    records = {m:{} for m in modes}
+    if country is not None and country not in COUNTRY_DICTIONARY:
+        raise ValueError(f'В словаре нет страны с ISO-3 {country}.')
+    countries = [country] if country else list(COUNTRY_DICTIONARY)
+    key = hashlib.sha256(f'{path}|{mode}|{year}|{countries}|v1'.encode()).hexdigest()[:20]
+    ready = {m:set() for m in modes}
+    pending = {m:{} for m in modes}
+    changed = False
+    retry_at = 0
     skipped = []
     rejected = []
     with world._cache_lock(base):
         checkpoint = base/key
         checkpoint.mkdir(exist_ok=True)
-        for index,code in enumerate(COUNTRY_DICTIONARY,1):
+        def flush():
+            nonlocal changed, retry_at
+            if not any(pending.values()) or time.monotonic() < retry_at:
+                return False
+            try:
+                written = sync(path,pending)
+            except WorkbookBusy as exc:
+                retry_at = time.monotonic()+15
+                control.book_notice = f'{exc} Полученные данные в кэше. Запись повторится автоматически.'
+                return True
+            changed = changed or written
+            for kind, items in pending.items():
+                for iso in items:
+                    (checkpoint/f'{iso}-{kind}.applied').touch()
+                items.clear()
+            control.book_notice = ''
+            return True
+
+        # При продолжении сначала записываем уже полученные блоки, в том числе во время квоты API.
+        for m in modes:
+            for code in countries:
+                part = checkpoint/f'{code}-{m}.json'
+                if part.exists():
+                    if not part.with_suffix('.applied').exists():
+                        item = json.loads(part.read_text(encoding='utf-8'))
+                        if item is None:
+                            continue
+                        pending[m][code] = item
+                    ready[m].add(code)
+        control.flush_pending = flush
+        control.check()
+        if any(pending.values()):
+            control.report('running','Сверяю сохранённые результаты по странам с листом tr_ru.')
+            flush()
+        for index,code in enumerate(countries,1):
             for m in modes:
+                control.check()
                 label = 'Общая торговля' if m == 'world' else 'Торговля с Россией'
-                prefix = f'{index}/{len(COUNTRY_DICTIONARY)} · {code} · {label}'
+                prefix = f'{index}/{len(countries)} · {code} · {label}'
+                control.country = prefix
                 def status(message, done=0):
+                    control.check()
+                    control.report('running',f'{prefix} · {message}')
                     print(f'PROGRESS {prefix} · {message}',flush=True)
                 if code not in world.REPORTERS_BY_ISO or m=='russia' and code=='RUS':
                     skipped.append(f'{code} ({label})')
                     continue
                 part = checkpoint/f'{code}-{m}.json'
-                if part.exists():
-                    item = json.loads(part.read_text(encoding='utf-8'))
+                if code in ready[m]:
                     status('получено ранее в этом запуске')
+                    continue
                 else:
                     status('проверяю публикации')
                     try:
@@ -456,20 +479,35 @@ def refresh(path, mode):
                 if item is None:
                     skipped.append(f'{code} ({label})')
                 else:
-                    records[m][code] = item
-        if not any(records.values()):
+                    ready[m].add(code)
+                    pending[m][code] = item
+                    status('сверяю строку страны с tr_ru')
+                    flush()
+        if not any(ready.values()):
+            if skipped and not rejected:
+                if not any(checkpoint.iterdir()):
+                    checkpoint.rmdir()
+                return 'Данные не опубликованы или неприменимы: ' + ', '.join(skipped)
             raise RuntimeError('Нет проверенных данных для записи. ' + ' '.join(rejected))
-        print('PROGRESS Сверяю tr_ru с UN Comtrade и пересчитываю Sheet1.',flush=True)
-        changed = sync(path,records)
+        while any(pending.values()):
+            control.check()
+            flush()
+            if any(pending.values()):
+                control.report('running','Ожидаю записи полученных стран в tr_ru.')
+                time.sleep(1)
+        control.report('finishing','Готовлю Excel для скачивания.')
+        control.check()
         publish_excel(path, output)
         for part in checkpoint.glob('*.json'):
             part.unlink()
+            part.with_suffix('.applied').unlink(missing_ok=True)
         checkpoint.rmdir()
-    counts = ', '.join(f'{name} – {len(records[k])}' for k,name in [('world','общая торговля'),('russia','с Россией')] if k in records)
+    counts = ', '.join(f'{name} – {len(ready[k])}' for k,name in [('world','общая торговля'),('russia','с Россией')] if k in ready)
     notice = '. Без данных или неприменимо: ' + ', '.join(skipped) if skipped else ''
     if rejected:
         notice += '. Сохранены прежние значения для рядов, не прошедших проверку: ' + ' | '.join(rejected)
-    return ('Обновлено' if changed else 'Изменений нет') + f'. Проверено {len(COUNTRY_DICTIONARY)} стран и территорий. Строк: {counts}' + notice
+    target = COUNTRY_DICTIONARY[country]['ru'] if country else f'Стран и территорий: {len(countries)}'
+    return ('Обновлено' if changed else 'Изменений нет') + f'. {target}. Строк: {counts}' + notice
 
 
 if __name__ == '__main__':
@@ -477,13 +515,25 @@ if __name__ == '__main__':
     parser.add_argument('action',choices=['read','refresh'])
     parser.add_argument('workbook',type=Path)
     parser.add_argument('--mode',choices=['both',*MODES],default='both')
+    parser.add_argument('--control',type=Path)
+    parser.add_argument('--resume-at',type=int,default=0,help='Момент следующего запроса, Unix-время в миллисекундах.')
+    parser.add_argument('--year',type=int)
+    parser.add_argument('--country',type=str.upper,choices=COUNTRY_DICTIONARY,help='Обновить только страну с указанным ISO-3.')
     args = parser.parse_args()
+    control = DownloadControl(args.control,args.resume_at)
     try:
         path = args.workbook.resolve(strict=True)
         if args.action == 'read':
             print(json.dumps(dashboard_rows(path),ensure_ascii=False,allow_nan=False))
         else:
-            print(refresh(path,args.mode),flush=True)
+            # У обоих существующих загрузчиков один транспорт в процессе дашборда.
+            world.urlopen = russia.urlopen = control.open
+            result = refresh(path,args.mode,control,args.year,args.country)
+            control.report('success',result)
+            print(result,flush=True)
+    except DownloadStopped:
+        control.report('paused',f'{control.country} · Загрузка остановлена. Выполненные страны сохранены.'.strip(' ·'))
     except Exception as exc:
+        control.report('error',str(exc))
         print(str(exc),file=sys.stderr)
         sys.exit(1)

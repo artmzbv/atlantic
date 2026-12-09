@@ -3,6 +3,7 @@ const path = require('path');
 const express = require('express');
 const { installDebtRefresh } = require('../src/server/debtRefresh');
 const { installTradeRefresh } = require('../src/server/tradeRefresh');
+const { installFdiRefresh } = require('../src/server/fdiRefresh');
 
 const host = '127.0.0.1';
 const port = Number(process.env.PORT || 3002);
@@ -20,6 +21,7 @@ const app = express();
 app.disable('x-powered-by');
 installDebtRefresh(app);
 installTradeRefresh(app);
+installFdiRefresh(app);
 app.use(express.static(build));
 
 app.listen(port, host, () => {

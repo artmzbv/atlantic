@@ -1,0 +1,4899 @@
+{
+ "_comment": "Данные страны из текущей выборки Sheet1.",
+ "code": "TUR",
+ "name": "Турция",
+ "data": {
+  "№": 16,
+  "name_IMF": "Türkiye, Republic of",
+  "name_WB": "Turkiye",
+  "name_ru": "Турция",
+  "gdp_n": 1597.2932292870005,
+  "gdp_n_year": "2025",
+  "gdp_ppp": 3889.30883889198,
+  "gdp_pc_ppp": 45288.47502852726,
+  "pop": 85.878556,
+  "sur": 785.35,
+  "res": 4.729612639108764,
+  "res_year": "2024",
+  "tr_b": -0.2351343818415934,
+  "tr_b_year": "2025",
+  "gdp_2021_imf_world": 6.7,
+  "gdp_2022_imf_world": 3.8,
+  "gdp_2023_imf_world": 3.3,
+  "gdp_2024_imf_world": 3.5,
+  "gdp_2025_imf_world": 3.5,
+  "gdp_2026_imf_world": 3.1,
+  "gdp_2027_imf_world": 3.4,
+  "gdp_2028_imf_world": 3.3,
+  "gdp_2029_imf_world": 3.2,
+  "gdp_2030_imf_world": 3.1,
+  "gdp_2031_imf_world": 3.1,
+  "gdp_2021_imf": 11.8,
+  "gdp_2022": 5.4,
+  "gdp_2023_imf": 5,
+  "gdp_2024_imf": 3.5,
+  "gdp_2025_imf": 3.7,
+  "gdp_2026_imf": 2.7,
+  "gdp_2027_imf": 3.6,
+  "gdp_2028_imf": 4,
+  "gdp_2029_imf": 4,
+  "gdp_2030_imf": 4,
+  "gdp_2031_imf": 4,
+  "CAGR": 5.837156665500021,
+  "fdi_stock": 12.86,
+  "gdp_2022_imf": 5.4,
+  "investors_source": "МВФ",
+  "investors_source_url": null,
+  "investors_russia_note": "(по российской юрисдикции, не учитываются вложения через др. страны)",
+  "tourism_source": "WTTC",
+  "tourism_source_url": "https://researchhub.wttc.org/product/turkiye-economic-impact-report",
+  "tourism_source_urls": [
+   "https://researchhub.wttc.org/product/turkiye-economic-impact-report",
+   "https://drive.google.com/file/d/1D_kk43wiXFG_qAdlNdgqmmzFjoczluiK/view"
+  ],
+  "sourceProfile": "selected-countries",
+  "sourceSheet": "Sheet1",
+  "rankTotal": 24,
+  "rankScope": "selected-countries",
+  "gdp_forecast_provider": "world-bank",
+  "gdp_forecast_edition": "2026-06",
+  "fdi_stock_year": 2025,
+  "fdi_stock_unit": "percent-gdp",
+  "fdi_stock_source": null,
+  "fdi_stock_source_url": null,
+  "fdi_stock_source_sheet": "fdi_s",
+  "fdi_stock_source_book": "data.xlsx",
+  "fdi_stock_source_cell": "fdi_s!C171",
+  "fdi_stock_year_header": "inward_FDI_stock_GDP_%_2025",
+  "fdi_stock_number_format": "0",
+  "availableSourceProfile": "available-source-rows",
+  "gdp_ppp_rank": 11,
+  "gdp_n_rank": 16,
+  "pop_rank": 10,
+  "sur_rank": 12,
+  "gdp_pc_ppp_rank": 46,
+  "inv_1": "Netherlands, The",
+  "sh_inv_1": 19.538,
+  "inv_2": "Germany",
+  "sh_inv_2": 10.36,
+  "inv_3": "Spain",
+  "sh_inv_3": 9.715,
+  "inv_4": "Azerbaijan, Republic of",
+  "sh_inv_4": 7.224,
+  "inv_5": "Luxembourg",
+  "sh_inv_5": 5.189,
+  "sh_others": 47.974,
+  "investors_year": 2024,
+  "investors_total_mln": 169123,
+  "investors_total_basis": "official_reported",
+  "investors_reported": 245,
+  "investors_amounts_mln": [
+   33043,
+   17521,
+   16430,
+   12218,
+   8775,
+   81136
+  ],
+  "investors_russia_share_pct": null,
+  "investors_source_sheet": "fdi",
+  "investors_source_book": "data.xlsx",
+  "investors_share_unit": "percent",
+  "investors_others_source": "Sheet1!NM17",
+  "debt_level": "низкий",
+  "ppg_debt_to_gdp_pct": 11.693853391950654,
+  "multilateral_gdp": 1.770504763551024,
+  "bonds_gdp": 7.988456477810618,
+  "top1_debt_country": "United Arab Emirates",
+  "top1_debt_value": 0.28350832318056446,
+  "top2_debt_country": "Japan",
+  "top2_debt_value": 0.1705404689442391,
+  "debt_others": 1.4808433584642078,
+  "debt_source": "Всемирный банк IDS",
+  "debt_is_zero": false,
+  "debt_alt_comment": null,
+  "debt_gg_year": 2024,
+  "debt_gg_external_debt_usd": 90793000000,
+  "debt_gg_external_debt_gdp_pct": 6.680259891407238,
+  "debt_gg_measure": "general-government-external-debt",
+  "debt_gg_share_unit": "percent-gdp",
+  "debt_gg_amount_unit": "USD",
+  "debt_gg_period": null,
+  "debt_gg_source": null,
+  "debt_gg_source_sheet": "debt",
+  "debt_gg_source_book": "data.xlsx",
+  "debt_gg_source_cells": {
+   "debt_gg_year": "debt!CQ17",
+   "debt_gg_external_debt_usd": "debt!CR17",
+   "debt_gg_external_debt_gdp_pct": "debt!CS17",
+   "debt_rating_report_year": "debt!CT17",
+   "debt_rating_framework": "debt!CU17",
+   "debt_bilateral_unallocated_usd": "debt!CV17"
+  },
+  "debt_gg_column_shift": 3,
+  "debt_gg_number_formats": {
+   "debt_gg_year": "General",
+   "debt_gg_external_debt_usd": "General",
+   "debt_gg_external_debt_gdp_pct": "General"
+  },
+  "debt_rating_report_year": 2026,
+  "debt_rating_framework": "IMF SRDSF – overall sovereign stress",
+  "debt_bilateral_unallocated_usd": 0,
+  "debt_year": 2024,
+  "debt_source_unit": "percent-gdp",
+  "debt_measure": "public-and-publicly-guaranteed-external-debt",
+  "debt_status": "reported",
+  "debt_source_urls": [],
+  "debt_source_sheet": "debt",
+  "debt_source_book": "data.xlsx",
+  "debt_source_cells": {
+   "debt_level": "debt!B17",
+   "ppg_debt_to_gdp_pct": "debt!C17",
+   "multilateral_gdp": "debt!D17",
+   "bonds_gdp": "debt!E17",
+   "top1_debt_country": "debt!F17",
+   "top1_debt_value": "debt!G17",
+   "top2_debt_country": "debt!H17",
+   "top2_debt_value": "debt!I17",
+   "debt_others": "debt!J17",
+   "debt_source": "debt!K17",
+   "debt_is_zero": "debt!P17",
+   "debt_alt_comment": "debt!Q17",
+   "debt_gg_year": "debt!CQ17",
+   "debt_gg_external_debt_usd": "debt!CR17",
+   "debt_gg_external_debt_gdp_pct": "debt!CS17",
+   "debt_rating_report_year": "debt!CT17",
+   "debt_rating_framework": "debt!CU17",
+   "debt_bilateral_unallocated_usd": "debt!CV17"
+  },
+  "inbound_arrivals_country_1": "Россия",
+  "inbound_arrivals_country_2": "Германия",
+  "inbound_arrivals_country_3": "Великобритания",
+  "inbound_arrivals_country_4": "Иран",
+  "inbound_arrivals_country_5": "Болгария",
+  "inbound_arrivals_country_rest": "Прочие",
+  "inbound_arrivals_country_1_percent": 0.11,
+  "inbound_arrivals_country_2_percent": 0.11,
+  "inbound_arrivals_country_3_percent": 0.07,
+  "inbound_arrivals_country_4_percent": 0.05,
+  "inbound_arrivals_country_5_percent": 0.05,
+  "inbound_arrivals_country_rest_percent": 0.61,
+  "outbound_departures_country_1": "Греция",
+  "outbound_departures_country_2": "Болгария",
+  "outbound_departures_country_3": "Грузия",
+  "outbound_departures_country_4": "Саудовская Аравия",
+  "outbound_departures_country_5": "Испания",
+  "outbound_departures_country_rest": "Прочие",
+  "outbound_departures_country_1_percent": 0.12,
+  "outbound_departures_country_2_percent": 0.09,
+  "outbound_departures_country_3_percent": 0.09,
+  "outbound_departures_country_4_percent": 0.07,
+  "outbound_departures_country_5_percent": 0.06,
+  "outbound_departures_country_rest_percent": 0.57,
+  "outbound_departures_source_sheet": "tour",
+  "outbound_departures_source_book": "data.xlsx",
+  "outbound_departures_unit": "fraction",
+  "tour_dir_gdp": 0.056,
+  "tour_dir_gdp_year": 2025,
+  "tour_dir_empl": 0.048,
+  "tour_dir_empl_year": 2025,
+  "tour_source_urls": [
+   "https://researchhub.wttc.org/product/turkiye-economic-impact-report",
+   "https://drive.google.com/file/d/1D_kk43wiXFG_qAdlNdgqmmzFjoczluiK/view"
+  ],
+  "tourism_metric_unit": "fraction",
+  "median_2000": 24.017,
+  "median_2025": 33.463,
+  "median_2050": 44.299,
+  "pop_0-15_2000": 19768.6585,
+  "pop_0-15_2025": 18434.022,
+  "pop_0-15_2050": 13614.301,
+  "pop_15-59_2000": 40073.91,
+  "pop_15-59_2025": 55651.965,
+  "pop_15-59_2050": 51327.97800000001,
+  "pop_60+_2000": 5583.393,
+  "pop_60+_2025": 13599.441,
+  "pop_60+_2050": 26315.779000000002,
+  "imp_ru_name_1": "Топливо и энергия без каменного угля и нефтепродуктов",
+  "imp_ru_name_2": "Нефтепродукты",
+  "imp_ru_name_3": "Чёрные металлы",
+  "imp_ru_name_4": "Каменный уголь",
+  "imp_ru_name_5": "Злаки",
+  "imp_ru_name_6": "Медь",
+  "imp_ru_name_7": "Алюминий",
+  "imp_ru_name_8": "Жиры и масла",
+  "imp_ru_name_9": "Корма и пищевые отходы",
+  "imp_ru_name_10": "Прочее",
+  "imp_ru_value_1": 16984.795434,
+  "imp_ru_value_2": 9850.532647,
+  "imp_ru_value_3": 3432.983036,
+  "imp_ru_value_4": 3024.446669,
+  "imp_ru_value_5": 1303.849151,
+  "imp_ru_value_6": 1284.686055,
+  "imp_ru_value_7": 1062.212318,
+  "imp_ru_value_8": 986.161347,
+  "imp_ru_value_9": 718.136904,
+  "imp_ru_value_10": 3789.443228,
+  "exp_ru_name_1": "Механическое оборудование",
+  "exp_ru_name_2": "Пластмассы",
+  "exp_ru_name_3": "Рыба и морепродукты",
+  "exp_ru_name_4": "Цитрусовые",
+  "exp_ru_name_5": "Фрукты и орехи без цитрусовых",
+  "exp_ru_name_6": "Автомобили и транспорт",
+  "exp_ru_name_7": "Электрооборудование",
+  "exp_ru_name_8": "Красители, краски и лаки",
+  "exp_ru_name_9": "Одежда",
+  "exp_ru_name_10": "Прочее",
+  "exp_ru_value_1": 1228.071299,
+  "exp_ru_value_2": 490.692062,
+  "exp_ru_value_3": 465.460875,
+  "exp_ru_value_4": 458.213545,
+  "exp_ru_value_5": 364.983892,
+  "exp_ru_value_6": 302.815829,
+  "exp_ru_value_7": 246.709602,
+  "exp_ru_value_8": 171.900406,
+  "exp_ru_value_9": 163.028356,
+  "exp_ru_value_10": 2832.581956,
+  "imp_ru_total_mln": 42437.246789,
+  "exp_ru_total_mln": 6724.457822,
+  "tr_ru_year": 2025,
+  "tr_ru_country_source": "Турции",
+  "ru_trade_source_sheet": "tr_ru",
+  "ru_trade_source_book": "C:\\Users\\artem\\Desktop\\atlantic\\data.xlsx",
+  "ind_internet": 89.77024003,
+  "ind_internet_year": "2025",
+  "ind_internet_unit": "percent-population",
+  "ind_internet_source": "Всемирный банк",
+  "ind_internet_source_url": "https://data.worldbank.org/indicator/IT.NET.USER.ZS",
+  "ind_internet_source_sheet": "Sheet1",
+  "ind_internet_source_book": "data.xlsx",
+  "ind_internet_source_cell": "Sheet1!UW17",
+  "ind_internet_year_source_cell": "Sheet1!UX17",
+  "data_centers": 87,
+  "data_centers_unit": "count",
+  "data_centers_year": 2026,
+  "datacenters_year": 2026,
+  "datacenters_source_sheet": "Sheet1",
+  "data_centers_source": "Data Center Map",
+  "data_centers_source_url": null,
+  "data_centers_source_sheet": "Sheet1",
+  "data_centers_source_book": "data.xlsx",
+  "data_centers_source_cell": "Sheet1!UY17",
+  "median_speed_fixed_internet_ookla": 89.85,
+  "median_speed_fixed_internet_ookla_source_sheet": "Sheet1",
+  "median_speed_fixed_internet_ookla_source_book": "data.xlsx",
+  "median_speed_fixed_internet_ookla_source_cell": "Sheet1!VB17",
+  "median_speed_fixed_internet_ookla_source_header": "fixed_speed_median_ookla",
+  "median_speed_fixed_internet_ookla_source": "Ookla",
+  "median_speed_fixed_internet_ookla_source_url": null,
+  "median_speed_fixed_internet_ookla_unit": "Mbps",
+  "median_speed_fixed_internet_ookla_year": 2026,
+  "median_speed_fixed_internet_ookla_number_format": "0",
+  "price_mob_internet": 0.44,
+  "price_mob_internet_source_sheet": "Sheet1",
+  "price_mob_internet_source_book": "data.xlsx",
+  "price_mob_internet_source_cell": "Sheet1!VF17",
+  "price_mob_internet_source_header": "price",
+  "price_mob_internet_source": "Bestbroadbanddeals",
+  "price_mob_internet_source_url": null,
+  "price_mob_internet_unit": "USD-per-GB",
+  "price_mob_internet_year": 2023,
+  "price_mob_internet_number_format": "0.00",
+  "made_rec_paym": 0.53342083068247,
+  "made_rec_paym_source_sheet": "Sheet1",
+  "made_rec_paym_source_book": "data.xlsx",
+  "made_rec_paym_source_cell": "Sheet1!VH17",
+  "made_rec_paym_source_header": "made_rec_paym",
+  "made_rec_paym_source": "Global Findex",
+  "made_rec_paym_source_url": null,
+  "made_rec_paym_unit": "fraction-population-15plus",
+  "made_rec_paym_year": "2024",
+  "made_rec_paym_number_format": "0",
+  "benchmark_made_rec_paym_value": 0.47,
+  "benchmark_made_rec_paym_source_sheet": "Sheet1",
+  "benchmark_made_rec_paym_source_book": "data.xlsx",
+  "benchmark_made_rec_paym_source_cell": "Sheet1!VK17",
+  "benchmark_made_rec_paym_source_header": "benchmark_made_rec_paym_value",
+  "benchmark_made_rec_paym_source": "Global Findex",
+  "benchmark_made_rec_paym_source_url": null,
+  "benchmark_made_rec_paym_unit": "fraction-population-15plus",
+  "benchmark_made_rec_paym_year": 2021,
+  "benchmark_made_rec_paym_number_format": "0",
+  "made_rec_paym_year_source_cell": "Sheet1!VI17",
+  "benchmark_made_rec_paym_year_source_cell": "Sheet1!VL17",
+  "benchmark_made_rec_paym_name": "Страны с доходом\nвыше среднего",
+  "digital_metrics_source_sheet": "Sheet1",
+  "digital_metrics_profile": "named-Sheet1-digital-metrics",
+  "digital_metric_sources_template_sha256": "f7be88fa04113c8cab3b6be4a46f5da93ab7666f792a041133a28616a75560fb",
+  "ind_internet_rank": 13,
+  "ind_internet_rank_scope": 24,
+  "price_mob_internet_rank": 10,
+  "price_mob_internet_rank_scope": 24,
+  "pol_leader": "Реджеп Тайип Эрдоган",
+  "pol_leader_latin": "Recep Tayyip Erdoğan",
+  "pol_post": "Президент",
+  "pol_post_date": "2003-03-14T00:00:00",
+  "pol_post_elections": "2028 – очередные президентские и парламентские",
+  "pol_post_years": 23,
+  "pol_post_entry": "Формирование правительства после парламентских выборов",
+  "pol_territory": 94.8,
+  "pol_materials": "https://cdn.tbmm.gov.tr/TbmmWeb/Albumler/Tbmm_Albumu/Cilt3.pdf",
+  "pol_entry_details": "Возглавил 59-е правительство 14.03.2003 как лидер Партии справедливости и развития (AKP). Президент с 28.08.2014. Переизбран во втором туре 28.05.2023.",
+  "pol_source_references": "TUR01, TUR02, TUR03, TUR04, TUR05, A_TUR, W01, W02, V01",
+  "pol_source_changes": "Непрерывный стаж включает годы премьерства. Дата 14.03.2003 – образование кабинета по реестру парламента и WhoGov. Биография президентуры датирует вступление в обязанности премьера 15.03.2003.",
+  "pol_verification_status": "Проверено 20.11.2026",
+  "pol_party": "akp",
+  "pol_finance_minister": "Mehmet Şimşek",
+  "pol_agriculture_minister": "İbrahim Yumaklı",
+  "pol_defence_minister": "Yaşar Güler",
+  "pol_foreign_minister": "Hakan Fidan",
+  "pol_regime_classification": "Civilian dictatorship",
+  "pol_government_form": "Президентская республика",
+  "pol_legacy_elections": "2028, президентские и парламентские",
+  "pol_source_urls": [
+   "https://cdn.tbmm.gov.tr/TbmmWeb/Albumler/Tbmm_Albumu/Cilt3.pdf"
+  ],
+  "pol_source_url": "https://cdn.tbmm.gov.tr/TbmmWeb/Albumler/Tbmm_Albumu/Cilt3.pdf",
+  "pol_source_sheet": "pol",
+  "pol_source_book": "data.xlsx",
+  "pol_territory_year": 2025,
+  "pol_source_row": 18,
+  "pol_source_raw_cells": {
+   "A18": "Turkiye",
+   "B18": "Реджеп Тайип Эрдоган",
+   "C18": "Recep Tayyip Erdoğan",
+   "D18": "Президент",
+   "E18": "2003-03-14T00:00:00",
+   "F18": "2028 – очередные президентские и парламентские",
+   "G18": 23,
+   "H18": "Формирование правительства после парламентских выборов",
+   "I18": 94.8,
+   "K18": "https://cdn.tbmm.gov.tr/TbmmWeb/Albumler/Tbmm_Albumu/Cilt3.pdf",
+   "L18": "Возглавил 59-е правительство 14.03.2003 как лидер Партии справедливости и развития (AKP). Президент с 28.08.2014. Переизбран во втором туре 28.05.2023.",
+   "M18": "TUR01, TUR02, TUR03, TUR04, TUR05, A_TUR, W01, W02, V01",
+   "N18": "Непрерывный стаж включает годы премьерства. Дата 14.03.2003 – образование кабинета по реестру парламента и WhoGov. Биография президентуры датирует вступление в обязанности премьера 15.03.2003.",
+   "O18": "Проверено 20.11.2026",
+   "P18": 22,
+   "Q18": 22,
+   "R18": 19,
+   "S18": 17,
+   "U18": "akp",
+   "V18": 23,
+   "W18": 23,
+   "X18": 4.09523809523809,
+   "Y18": 5.36842105263158,
+   "Z18": 3.88235294117647,
+   "AA18": 56.4090909090909,
+   "AB18": 56.5789473684211,
+   "AC18": 55.6470588235294,
+   "AD18": 1,
+   "AE18": 1,
+   "AF18": 1,
+   "AG18": "Mehmet Şimşek",
+   "AH18": "İbrahim Yumaklı",
+   "AI18": "Yaşar Güler",
+   "AJ18": "Hakan Fidan",
+   "AK18": "Civilian dictatorship",
+   "AL18": "Президентская республика",
+   "AM18": "2028, президентские и парламентские",
+   "AN18": "2026-11-20T00:00:00",
+   "AO18": 2025,
+   "AP18": 2025,
+   "AQ18": "Recep Tayyip Erdogan",
+   "AR18": "Сельское хозяйство – Министерство сельского и лесного хозяйства. Оборона – Министерство национальной обороны. Финансы – Министерство казначейства и финансов.",
+   "AS18": "Опубликовано за 2025 год"
+  },
+  "review_source_sheet": "review",
+  "title": "ПРОМЫШЛЕННО-СЕРВИСНАЯ ЭКОНОМИКА С КРУПНЫМ ВНУТРЕННИМ РЫНКОМ И ИНФЛЯЦИОННЫМИ ОГРАНИЧЕНИЯМИ",
+  "description": "Турция сочетает крупный внутренний рынок с экспортом автомобилей, машин и электрооборудования, а также значительным туристическим сектором. Производственные связи с европейскими рынками и поступления от транспортных и туристических услуг поддерживают внешнюю торговлю и занятость. Дальнейший рост ограничивают высокая инфляция, дорогой кредит и слабая динамика производительности, а зависимость от импортных энергоресурсов и внешнего финансирования усиливает чувствительность к колебаниям валютного курса и мировых цен. Еврокомиссия, МВФ",
+  "fishing_catch_items": [
+   {
+    "sourceIndex": 1,
+    "name": "Сельди, сардины и анчоусы",
+    "tonnes": 189299,
+    "cells": {
+     "name": "fish!H231",
+     "value": "fish!B231"
+    }
+   },
+   {
+    "sourceIndex": 2,
+    "name": "Тунцы и пеламиды",
+    "tonnes": 54038.9,
+    "cells": {
+     "name": "fish!I231",
+     "value": "fish!C231"
+    }
+   },
+   {
+    "sourceIndex": 3,
+    "name": "Карпы, караси и толстолобики",
+    "tonnes": 22747,
+    "cells": {
+     "name": "fish!J231",
+     "value": "fish!D231"
+    }
+   },
+   {
+    "sourceIndex": 4,
+    "name": "Ставриды, каранксы и сериолы",
+    "tonnes": 19841.4,
+    "cells": {
+     "name": "fish!K231",
+     "value": "fish!E231"
+    }
+   },
+   {
+    "sourceIndex": 5,
+    "name": "Мидии, устрицы и двустворчатые моллюски",
+    "tonnes": 18220,
+    "cells": {
+     "name": "fish!L231",
+     "value": "fish!F231"
+    }
+   },
+   {
+    "sourceIndex": 6,
+    "name": "Прочие",
+    "tonnes": 51848.2,
+    "cells": {
+     "name": "fish!M231",
+     "value": "fish!G231"
+    }
+   }
+  ],
+  "fishing_processed_items": [
+   {
+    "sourceIndex": 1,
+    "name": "Морская рыба замороженная",
+    "tonnes": 88000,
+    "cells": {
+     "name": "fish!V231",
+     "value": "fish!P231"
+    }
+   },
+   {
+    "sourceIndex": 2,
+    "name": "Рыбное филе свежее/охлажденное",
+    "tonnes": 86265.921,
+    "cells": {
+     "name": "fish!W231",
+     "value": "fish!Q231"
+    }
+   },
+   {
+    "sourceIndex": 3,
+    "name": "Рыбное филе замороженное",
+    "tonnes": 77086.518,
+    "cells": {
+     "name": "fish!X231",
+     "value": "fish!R231"
+    }
+   },
+   {
+    "sourceIndex": 4,
+    "name": "Рыба готовая/консерв.",
+    "tonnes": 26523,
+    "cells": {
+     "name": "fish!Y231",
+     "value": "fish!S231"
+    }
+   },
+   {
+    "sourceIndex": 5,
+    "name": "Рыбная мука",
+    "tonnes": 23404.488,
+    "cells": {
+     "name": "fish!Z231",
+     "value": "fish!T231"
+    }
+   },
+   {
+    "sourceIndex": 6,
+    "name": "Прочие",
+    "tonnes": 20955.143,
+    "cells": {
+     "name": "fish!AA231",
+     "value": "fish!U231"
+    }
+   }
+  ],
+  "fishing_source_sheet": "fish",
+  "fishing_source_book": "data.xlsx",
+  "fishing_source_unit": "tonnes",
+  "fishing_display_unit": "тыс. тонн",
+  "fishing_value_scale": 0.001,
+  "fishing_year": null,
+  "fishing_source": "FAO FishStat",
+  "fishing_source_authority": "authored user template",
+  "fishing_source_urls": [],
+  "fishing_catch_available": true,
+  "fishing_processed_available": true,
+  "datacenters_rank": 25,
+  "datacenters_rank_scope": "world",
+  "datacenters_rank_source_cell": "Sheet1!UZ17",
+  "datacenters_us_count": 5256,
+  "sov_r_sp": "BB-",
+  "sov_r_moodys": "Ba3",
+  "sov_r_fitch": "BB-",
+  "sov_r_agency_count": 3,
+  "sov_r_status": "Рейтинг есть",
+  "sov_r_sp_source": "S&P, 17.04.2026",
+  "sov_r_moodys_source": "Документ правительства Турции в SEC",
+  "sov_r_fitch_source": "Fitch, 17.07.2026",
+  "sov_r_checked_at": "2026-11-20",
+  "sov_r": "Ba3",
+  "sov_sour": "Fitch",
+  "sov_r_display_source": "Fitch",
+  "sov_r_source_sheet": "sov_r",
+  "sov_r_source_book": "data.xlsx",
+  "sov_r_source_country": "Türkiye, Republic of",
+  "rev": 29.52351107179,
+  "exp": 32.284541607505,
+  "def": -2.761030535715,
+  "tfr_2050": 1.616,
+  "off_lang_1": "турецкий",
+  "off_lang_2": null,
+  "off_lang_3": null,
+  "off_lang_4": null,
+  "local_lang_1": "курдский (курманджи)",
+  "local_lang_2": "зазаки",
+  "local_lang_3": "арабский",
+  "local_lang_4": "армянский",
+  "local_lang_5": "греческий",
+  "local_lang_6": "лазский",
+  "local_lang_7": "грузинский",
+  "lang_source_url": null,
+  "lang_source_sheet": "Sheet1",
+  "rel_name_1": "мусульмане",
+  "rel_name_2": "нерелигиозные",
+  "rel_name_3": null,
+  "rel_name_4": null,
+  "rel_name_5": null,
+  "rel_name_6": "прочие",
+  "rel_value_1": 97.10687255859375,
+  "rel_value_2": 2.5290017127990723,
+  "rel_value_3": null,
+  "rel_value_4": null,
+  "rel_value_5": null,
+  "rel_value_6": 0.36412572860717773,
+  "rel_source_url": null,
+  "rel_source_sheet": "Sheet1",
+  "pr_ru_1": "Росатом реализует проект по строительству АЭС «Аккую» мощностью 4,8 ГВт и стоимостью 20 млрд долл. США. Строительство началось в 2018 г. В 2026 г. идет подготовка к пуску. Начало выработки электроэнергии ожидается в 2027 году.",
+  "pr_ru_1_link": "https://www.reuters.com/business/energy/russias-rosatom-targets-year-end-nuclear-start-up-turkeys-akkuyu-2026-10-16/",
+  "pr_ru_2": "Газпром владеет газопроводами «Турецкий поток» (6,5 млрд долл. США, 31,5 млрд куб. м/г.) и «Голубой поток» (3,2 млрд долл. США, 16 млрд куб. м/г.).",
+  "pr_ru_2_link": "https://enerji.gov.tr/bilgi-merkezi-dogal-gaz-boru-hatkari-en",
+  "pr_ru_3": "ММК владеет металлургическим комплексом MMK Metalurji стоимостью 2,3 млрд долл. США. Производство запущено в 2010 г.",
+  "pr_ru_3_link": "https://mmkturkey.com.tr/",
+  "pr_ru_4": "Татнефть приобрела турецкую топливную компанию Aytemiz Akaryakıt за 336 млн долл. США в 2023 г. В актив входят сеть автозаправочных станций (570 АЗС), нефтепродуктовые терминалы (10 терминалов емкостью 250 тыс. куб. м), хранилища и инфраструктура распределения топлива.",
+  "pr_ru_4_link": "https://interfax.com/newsroom/top-stories/90052/",
+  "pr_ru_5": "Лукойл приобрела Akpet, работающую в сфере розничной и оптовой торговли нефтепродуктами за 500 млн долл. США в 2008 г. В состав приобретенных активов вошли нефтепродуктовые терминалы, хранилища сжиженного газа, терминалы авиационного топлива и предприятие по производству и фасовке моторных масел.",
+  "pr_ru_5_link": "https://www.lukoil.com/PressCenter/Pressreleases/Pressrelease/lukoil-acquires-large-retail-assets-in-turkey",
+  "pr_ru_6": "FESCO планирует реализовывать регулярные контейнерные перевозки между Санкт-Петербургом и Турцией для развития товарооборота между странами. Перевозки запущены в 2026 г., планируется расширение.",
+  "pr_ru_6_link": "https://www.fesco.ru/ru/press-center/news/fesco-otpravila-pervyy-reys-iz-sankt-peterburga-v-turtsiyu/",
+  "pr_ru_7": null,
+  "pr_ru_7_link": null,
+  "pr_ru_8": null,
+  "pr_ru_8_link": null,
+  "urb_2025": 89.494060002186,
+  "eth_name_1": "Турки",
+  "eth_name_2": "Курды",
+  "eth_name_6": "Остальные",
+  "eth_value_1": 77,
+  "eth_value_2": 16,
+  "eth_value_6": 3,
+  "eth_source_sheet": "eth",
+  "eth_value_unit": "percent",
+  "eth_value_unit_evidence": "unformatted-values-above-one",
+  "language_ethnicity_source_book": "data.xlsx",
+  "eth_total_share": 100,
+  "eth_complete_share": 100,
+  "eth_incomplete_pairs": [],
+  "eth_partial": false,
+  "ru_trade_share": 0.07697873953587644,
+  "ru_trade_share_year": 2025,
+  "ru_trade_share_rank": 3,
+  "ru_export_share": 0.024610643150702622,
+  "ru_export_share_rank": 11,
+  "good_from_russia": "Нефтепродукты, кроме сырой нефти",
+  "good_from_russia_share": 0.5604,
+  "good_from_russia_rank": 1,
+  "ru_import_share": 0.11613715101197915,
+  "ru_import_share_rank": 2,
+  "Сельское, лесное и рыбное хозяйство": 5.2,
+  "Добыча": 0.9,
+  "Обрабатывающая промышленность": 15.6,
+  "Электроэнергетика, газо- и водоснабжение": 1.4,
+  "Строительство": 5.9,
+  "Сфера услуг": 71,
+  "name_service_1": "Торговля",
+  "name_service_2": "Логистика",
+  "name_service_3": "Туризм",
+  "name_service_4": "ИКТ",
+  "name_service_5": "Финансы",
+  "name_service_6": "Недвижимость",
+  "name_service_7": "Прочие услуги",
+  "value_service_1": 12.9,
+  "value_service_2": 7.6,
+  "value_service_3": 3.6,
+  "value_service_4": 2.6,
+  "value_service_5": 3.6,
+  "value_service_6": 9.2,
+  "value_service_7": 31.5,
+  "structure": 100.0,
+  "econ_total_share": 100.0,
+  "econ_partial": false,
+  "econ_services_total": 71.0,
+  "econ_services_match": true,
+  "econ_str_source": "https://www.sec.gov/Archives/edgar/data/869687/000119312526397591/d130382dex99d.htm#exd130382_11",
+  "econ_source_name_raw": "https://www.sec.gov/Archives/edgar/data/869687/000119312526397591/d130382dex99d.htm#exd130382_11",
+  "econ_source_sheet": "gdp_str",
+  "econ_source_book": "C:\\Users\\artem\\Desktop\\atlantic\\data.xlsx",
+  "el_access": 100,
+  "el_firms": 32.76435852,
+  "el_firms_year": "2024",
+  "el_losses": 8.273025608690045,
+  "el_losses_year": "2024",
+  "Газ": 0.18544676611083435,
+  "Уголь": 0.35553732086862233,
+  "Нефтепродукты и прочее ископаемое топливо": 0.002871963191981948,
+  "Ветроэнергетика": 0.10705389326846997,
+  "Биоэнергетика": 0.02543738827184011,
+  "Солнечная энергетика": 0.07522785218181287,
+  "Гидроэнергетика": 0.21853295431234065,
+  "Атомная энергетика": 0,
+  "Прочие возобновляемые источники": 0.029891861794097824,
+  "generation_source": "Ember",
+  "generation_source_url": "https://ember-energy.org/data/electricity-data-explorer/",
+  "water_country": 95.9866257794699,
+  "water_sub_africa": 67.5357898711901,
+  "water_world": 91.4529231464627,
+  "water_name_ru": "Турция",
+  "water_year": 2024,
+  "water_world year": 2024,
+  "water_unit": "percent-population",
+  "water_metric": "at-least-basic-drinking-water-services",
+  "water_source": "Всемирный банк",
+  "water_source_url": "https://data.worldbank.org/indicator/SH.H2O.BASW.ZS",
+  "water_indicator_code": "SH.H2O.BASW.ZS",
+  "water_indicator_name": "People using at least basic drinking water services (% of population)",
+  "water_source_sheet": "water",
+  "water_source_book": "data.xlsx",
+  "water_source_cells": {
+   "water_country": "water!S246",
+   "water_world": "water!S261",
+   "water_sub_africa": "water!S219"
+  },
+  "trade_source_sheet": "imp, exp",
+  "trade_source_book": "C:\\Users\\artem\\Desktop\\atlantic\\data.xlsx",
+  "import_p1": "ЕС-27",
+  "import_p2": "Китай",
+  "import_p3": "Россия",
+  "import_p4": "США",
+  "import_p5": "Великобритания",
+  "import_c1": "Топливо и энергия",
+  "import_c2": "Механическое оборудование",
+  "import_c3": "Электрооборудование",
+  "import_c4": "Золото",
+  "import_c5": "Легковые автомобили",
+  "import_c6": "Чёрные металлы",
+  "import_c7": "Пластмассы",
+  "import_c8": "Автомобили и транспорт без легковых автомобилей",
+  "import_c9": "Органическая химия",
+  "import_c10": "Прочее",
+  "import_c1_p1": 0.03125548689637392,
+  "import_c1_p2": 0.000247484901701929,
+  "import_c1_p3": 0.4775439361908616,
+  "import_c1_p4": 0.01748542284463205,
+  "import_c1_p5": 0.0012756989521686306,
+  "import_c1_other": 0.4721919702142619,
+  "import_c1_total": 62527.806317,
+  "import_c2_p1": 0.44214381872772146,
+  "import_c2_p2": 0.2776841111572422,
+  "import_c2_p3": 0.00823722739183267,
+  "import_c2_p4": 0.05479050214708961,
+  "import_c2_p5": 0.05887941700864102,
+  "import_c2_other": 0.1582649235674731,
+  "import_c2_total": 41644.614223,
+  "import_c3_p1": 0.3017876590722792,
+  "import_c3_p2": 0.4238522196272341,
+  "import_c3_p3": 0.006561408386605236,
+  "import_c3_p4": 0.03721322275260281,
+  "import_c3_p5": 0.015693506566371827,
+  "import_c3_other": 0.21489198359490685,
+  "import_c3_total": 29985.149591,
+  "import_c4_p1": 0.02535158290672297,
+  "import_c4_p2": 3.918355162655916e-05,
+  "import_c4_p3": 2.234955698671309e-06,
+  "import_c4_p4": 0.022320011424858014,
+  "import_c4_p5": 0.0012686405969067269,
+  "import_c4_other": 0.951018346564187,
+  "import_c4_total": 23132.002138,
+  "import_c5_p1": 0.7671050600367864,
+  "import_c5_p2": 0.07885398075035098,
+  "import_c5_p3": 3.8150034386945235e-05,
+  "import_c5_p4": 0.00048322573406722936,
+  "import_c5_p5": 0.032860806581211995,
+  "import_c5_other": 0.12065877686319652,
+  "import_c5_total": 22319.481848,
+  "import_c6_p1": 0.29935403199591654,
+  "import_c6_p2": 0.13909531133676567,
+  "import_c6_p3": 0.15461792397977708,
+  "import_c6_p4": 0.065230406263238,
+  "import_c6_p5": 0.04122114117239867,
+  "import_c6_other": 0.30048118525190404,
+  "import_c6_total": 22203.008213,
+  "import_c7_p1": 0.3879372157272384,
+  "import_c7_p2": 0.13513727055059996,
+  "import_c7_p3": 0.02107166300565809,
+  "import_c7_p4": 0.07588671423778852,
+  "import_c7_p5": 0.014835956689901446,
+  "import_c7_other": 0.3651311797888136,
+  "import_c7_total": 15625.163705,
+  "import_c8_p1": 0.6848735142786901,
+  "import_c8_p2": 0.0985893630489979,
+  "import_c8_p3": 0.0010289446342613576,
+  "import_c8_p4": 0.04088952687735869,
+  "import_c8_p5": 0.014735998575558726,
+  "import_c8_other": 0.15988265258513323,
+  "import_c8_total": 14523.443247,
+  "import_c9_p1": 0.21143134014170217,
+  "import_c9_p2": 0.2520868646959841,
+  "import_c9_p3": 0.05295400764648971,
+  "import_c9_p4": 0.13254457247526363,
+  "import_c9_p5": 0.004863243771434812,
+  "import_c9_other": 0.3461199712691256,
+  "import_c9_total": 8933.588165,
+  "import_c10_p1": 0.35463617896163785,
+  "import_c10_p2": 0.11754384473967945,
+  "import_c10_p3": 0.0625364688360564,
+  "import_c10_p4": 0.06946942832040792,
+  "import_c10_p5": 0.0167490335256207,
+  "import_c10_other": 0.3790650456165977,
+  "import_c10_total": 124512.043803,
+  "import_date": 2025,
+  "import_source": null,
+  "export_p1": "ЕС-27",
+  "export_p2": "Китай",
+  "export_p3": "Россия",
+  "export_p4": "США",
+  "export_p5": "Великобритания",
+  "export_c1": "Автомобили и транспорт",
+  "export_c2": "Механическое оборудование",
+  "export_c3": "Электрооборудование",
+  "export_c4": "Топливо и энергия",
+  "export_c5": "Драгоценные металлы и камни",
+  "export_c6": "Пластмассы",
+  "export_c7": "Чёрные металлы",
+  "export_c8": "Изделия из чёрных металлов",
+  "export_c9": "Трикотажная одежда",
+  "export_c10": "Прочее",
+  "export_c1_p1": 72.32042972619345,
+  "export_c1_p2": 0.0945685631267478,
+  "export_c1_p3": 0.8245302862146635,
+  "export_c1_p4": 2.4501756594577753,
+  "export_c1_p5": 10.668029491632932,
+  "export_c1_other": 13.642266273374432,
+  "export_c1_total": 36725.858839,
+  "export_c2_p1": 40.23700745845998,
+  "export_c2_p2": 0.6031063065275114,
+  "export_c2_p3": 4.739865654462502,
+  "export_c2_p4": 8.737375475482832,
+  "export_c2_p5": 4.911498097469546,
+  "export_c2_other": 40.771147007597634,
+  "export_c2_total": 25909.411543,
+  "export_c3_p1": 44.85304162822279,
+  "export_c3_p2": 0.3216827998022439,
+  "export_c3_p3": 1.3896922082971792,
+  "export_c3_p4": 6.644813237852311,
+  "export_c3_p5": 9.148648998305251,
+  "export_c3_other": 37.64212112752023,
+  "export_c3_total": 17752.823289,
+  "export_c4_p1": 54.348274272767306,
+  "export_c4_p2": 0.2589237077324194,
+  "export_c4_p3": 0.5266318462377066,
+  "export_c4_p4": 3.743549624070914,
+  "export_c4_p5": 8.87886623961394,
+  "export_c4_other": 32.24375430957771,
+  "export_c4_total": 15250.686523,
+  "export_c5_p1": 13.879466584871228,
+  "export_c5_p2": 0.09483839984378806,
+  "export_c5_p3": 0.10521124170184527,
+  "export_c5_p4": 8.127494171835952,
+  "export_c5_p5": 5.5883720465588445,
+  "export_c5_other": 72.20461755518835,
+  "export_c5_total": 13367.06969,
+  "export_c6_p1": 43.708291067307975,
+  "export_c6_p2": 0.1797544907114388,
+  "export_c6_p3": 4.37578950062537,
+  "export_c6_p4": 4.743615381048466,
+  "export_c6_p5": 5.379467091591457,
+  "export_c6_other": 41.61308246871529,
+  "export_c6_total": 11213.794949,
+  "export_c7_p1": 43.36822966167816,
+  "export_c7_p2": 0.13756167362771293,
+  "export_c7_p3": 0.3849758962530214,
+  "export_c7_p4": 2.9921513841367298,
+  "export_c7_p5": 3.1192176303594796,
+  "export_c7_other": 49.9978637539449,
+  "export_c7_total": 10729.920341,
+  "export_c8_p1": 48.1093146709545,
+  "export_c8_p2": 0.18994326352969068,
+  "export_c8_p3": 1.3036143761420762,
+  "export_c8_p4": 3.8854595448867753,
+  "export_c8_p5": 6.4096142090788675,
+  "export_c8_other": 40.102053935408094,
+  "export_c8_total": 9695.396224,
+  "export_c9_p1": 60.408285014866095,
+  "export_c9_p2": 0.2976656486420374,
+  "export_c9_p3": 1.48293804653741,
+  "export_c9_p4": 3.567730590569275,
+  "export_c9_p5": 10.54134265215579,
+  "export_c9_other": 23.702038047229394,
+  "export_c9_total": 9614.621348,
+  "export_c10_p1": 36.05412895979293,
+  "export_c10_p2": 2.353405316666324,
+  "export_c10_p3": 3.2946057602436127,
+  "export_c10_p4": 7.119465111483425,
+  "export_c10_p5": 4.295680944760985,
+  "export_c10_other": 46.88271390705272,
+  "export_c10_total": 122974.147101,
+  "export_date": 2025,
+  "export_source": null,
+  "CAGR_w": 4.1522265850150175,
+  "gdp_n_world_rank": 16,
+  "gdp_ppp_world_rank": 11,
+  "gdp_pc_ppp_world_rank": 46,
+  "el_rank": 1,
+  "el_firms_rank": 17,
+  "el_losses_rank": 15,
+  "generation_year": 2025,
+  "pop_2050": 91.25805800000002,
+  "population_fert_rate": 1.48,
+  "population_fert_rate_year": 2024,
+  "top_1_production_name": "Sugar beet",
+  "top_2_production_name": "Wheat",
+  "top_3_production_name": "Tomatoes",
+  "top_4_production_name": "Barley",
+  "top_1_production_value": 25.250213,
+  "top_1_export_value": 9.486e-05,
+  "top_1_processed_value": 20.63221208,
+  "top_1_import_value": 0,
+  "top_1_stock_value": 3.08391512,
+  "top_2_production_value": 22,
+  "top_2_export_value": 1.81462268,
+  "top_2_processed_value": 21.53846154,
+  "top_2_import_value": 11.9046215,
+  "top_2_stock_value": 3.69201751,
+  "top_3_production_value": 13.3,
+  "top_3_export_value": 0.57889719,
+  "top_3_processed_value": 1.37809381,
+  "top_3_import_value": 0.00062665,
+  "top_3_stock_value": 0,
+  "top_4_production_value": 9.2,
+  "top_4_export_value": 0.07585227,
+  "top_4_processed_value": 0.75295845,
+  "top_4_import_value": 1.45736233,
+  "top_4_stock_value": -0.12812259,
+  "others_production_value": 66.83880246,
+  "others_export_value": 7.42681954,
+  "others_processed_value": 16.99303149,
+  "others_import_value": 8.70120881,
+  "others_stock_value": 0.23737735999999998,
+  "agro_year": 2023,
+  "agro_source_unit": "million-tonnes",
+  "agro_value_scale": 1,
+  "agro_display_unit": "million-tonnes",
+  "agro_source": "FAOSTAT SCL",
+  "agro_data_available": true,
+  "agro_source_sheet": "Sheet1",
+  "agro_source_book": "data.xlsx",
+  "rev_av": 27.7132041433928,
+  "exp_av": 31.364390805861596,
+  "def_av": -3.65118666246888,
+  "rev_$_bln": 471.57704339749955,
+  "exp_$_mln": 515.6787972030219,
+  "def_$_mln": -44.10175380552229,
+  "resources_source": "World Mining Data",
+  "resources_source_url": "https://www.bmf.gv.at/en/topics/mining/mineral-resources-policy/wmd.html",
+  "resources_year": 2024,
+  "resources_edition": 2026,
+  "resources_rank_scope": "world",
+  "resources_source_sheet": "Sheet1",
+  "resources_source_book": "C:\\Users\\artem\\Desktop\\atlantic\\data.xlsx",
+  "resources_selected_count": 19,
+  "resources_source_schema": "sheet1-typed-resource-blocks",
+  "com_1": "Борные минералы",
+  "top_1_res_type": "Крупнотоннажное",
+  "top_com_1_share": 0.4486180559413352,
+  "top_com_1_rank": 1,
+  "com_2": "Перлит",
+  "top_2_res_type": "Крупнотоннажное",
+  "top_com_2_share": 0.2720122197341739,
+  "top_com_2_rank": 2,
+  "com_3": "Полевой шпат",
+  "top_3_res_type": "Крупнотоннажное",
+  "top_com_3_share": 0.2471086709818224,
+  "top_com_3_rank": 1,
+  "com_4": "Бентонит",
+  "top_4_res_type": "Крупнотоннажное",
+  "top_com_4_share": 0.133265712233709,
+  "top_com_4_rank": 3,
+  "com_5": "Бурый уголь",
+  "top_5_res_type": "Крупнотоннажное",
+  "top_com_5_share": 0.12331504122627,
+  "top_com_5_rank": 3,
+  "com_6": "Хром",
+  "top_6_res_type": "Крупнотоннажное",
+  "top_com_6_share": 0.07803500959519717,
+  "top_com_6_rank": 4,
+  "com_7": "Магнезит",
+  "top_7_res_type": "Крупнотоннажное",
+  "top_com_7_share": 0.07623473505145645,
+  "top_com_7_rank": 2,
+  "com_8": "Гипс и ангидрит",
+  "top_8_res_type": "Крупнотоннажное",
+  "top_com_8_share": 0.05322960148508446,
+  "top_com_8_rank": 6,
+  "com_9": "Диатомит",
+  "top_9_res_type": "Крупнотоннажное",
+  "top_com_9_share": 0.06,
+  "top_com_9_rank": 6,
+  "com_10": "Тальк, стеатит и пирофиллит",
+  "top_10_res_type": "Крупнотоннажное",
+  "top_com_10_share": 0.04088542346006149,
+  "top_com_10_rank": 7,
+  "com_11": "Каолин",
+  "top_11_res_type": "Крупнотоннажное",
+  "top_com_11_share": 0.04082972361624547,
+  "top_com_11_rank": 9,
+  "com_12": "Сурьма",
+  "top_12_res_type": "Малотоннажное",
+  "top_com_12_share": 0.03220256176052,
+  "top_com_12_rank": 6,
+  "com_13": "Соль",
+  "top_13_res_type": "Крупнотоннажное",
+  "top_com_13_share": 0.0319128348360342,
+  "top_com_13_rank": 8,
+  "com_14": "Барит",
+  "top_14_res_type": "Крупнотоннажное",
+  "top_com_14_share": 0.02779064900302067,
+  "top_com_14_rank": 9,
+  "com_15": "Вермикулит",
+  "top_15_res_type": "Малотоннажное",
+  "top_com_15_share": 0.02461249627950638,
+  "top_com_15_rank": 8,
+  "com_16": "Графит",
+  "top_16_res_type": "Крупнотоннажное",
+  "top_com_16_share": 0.01564167403698029,
+  "top_com_16_rank": 7,
+  "com_17": "Цинк",
+  "top_17_res_type": "Крупнотоннажное",
+  "top_com_17_share": 0.014151221845643389,
+  "top_com_17_rank": 13,
+  "com_18": "Свинец",
+  "top_18_res_type": "Крупнотоннажное",
+  "top_com_18_share": 0.0136622701860251,
+  "top_com_18_rank": 11,
+  "com_19": "Золото",
+  "top_19_res_type": "Малотоннажное",
+  "top_com_19_share": 0.009510254894644209,
+  "top_com_19_rank": 25,
+  "com_20": "Бокситы",
+  "top_20_res_type": "Крупнотоннажное",
+  "top_com_20_share": 0.008839383054897332,
+  "top_com_20_rank": 12,
+  "resources_data_available": true,
+  "health_source_sheet": "Sheet1",
+  "h_spend_sh_gdp": 4.27524424,
+  "h_spend_year": 2023,
+  "fert_rate": 1.48,
+  "fert_rate_year": "2024",
+  "inf_mort": 8,
+  "inf_mort_year": "2024",
+  "basic_sanit": 99.28,
+  "basic_sanit_year": "2024",
+  "out_pocket_exp": 19.04723183,
+  "out_pocket_exp_year": "2023",
+  "beds_per_10000": 30.55,
+  "beds_per_10000_year": "2023",
+  "h_life_exp_value": 65.1,
+  "h_life_exp_year": 2023,
+  "inf_mort_5_value": 9.6,
+  "inf_mort_5_year": 2024,
+  "inf_mort_world": 27.7,
+  "inf_mort_world_year": 2024,
+  "h_spend_sh_gdp_rank": 20,
+  "h_spend_sh_gdp_rank_scope": 24,
+  "fert_rate_rank": 16,
+  "fert_rate_rank_scope": 24,
+  "basic_sanit_rank": 9,
+  "basic_sanit_rank_scope": 24,
+  "out_pocket_exp_rank": 13,
+  "out_pocket_exp_rank_scope": 24,
+  "fert": 1.48,
+  "fert_year": 2024,
+  "fert_rank": 16,
+  "education_source_sheet": "Sheet1",
+  "school_enrollment_primary": 102.43807220459,
+  "school_enrollment_primary_year": "2023",
+  "school_enrollment_secondary": 118.411979675293,
+  "school_enrollment_secondary_year": "2023",
+  "school_enrollment_tertiary": 105.88606262207,
+  "school_enrollment_tertiary_year": "2023",
+  "gov_exp_on_edu_%_gdp": 3.09571003913879,
+  "gov_exp_on_edu_%_gdp_year": "2022",
+  "primary_world": 102.159400939941,
+  "primary_world_year": 2024,
+  "secondary_world": 77.2785720825195,
+  "secondary_world_year": 2024,
+  "tertiary_world": 43.6151390075684,
+  "tertiary_world_year": 2024,
+  "gov_world": 3.569274751380525,
+  "gov_world_year": 2023,
+  "education_benchmark_scope": "world",
+  "edu_source": 0,
+  "news_internal_1": "Турция представила программу стимулирования внутреннего производства на 2027–2029 гг., предусматривающую расширение льготного финансирования высокотехнологичных производств, поддержку локализации критических компонентов, развитие агропромышленной переработки и увеличение кредитных гарантий для МСП.",
+  "news_internal_2": "Турция направит 1 млрд долл. США на развитие промышленных зон в 2027 г.",
+  "news_internal_3": "Правительство выделило 3 млрд долл. США на развитие ИИ и ЦОД. Планируется привлечь 10 млрд долл. США частных инвестиций. В рамках инициативы планируется подготовить 100 тыс. специалистов по ИИ, обучить основам использования ИИ 5 млн граждан и создать специальные зоны развития искусственного интеллекта.",
+  "news_internal_4": "Промышленное производство Турции выросло на 2,6% г./г. в сентябре. Выпуск обрабатывающей промышленности увеличился на 2,6%, добывающей промышленности - на 1,2%, энергетики - на 4%.",
+  "news_internal_5": "Турецкая оборонная компания ASELSAN построит производственный комплекс на участке площадью 66 га. Первый завод планируется завершить в августе 2027 г. Проект должен расширить производство отечественной оборонной электроники и поддержать промышленное развитие восточных регионов страны.",
+  "date_internal_1": "2026-09-07T00:00:00",
+  "date_internal_2": "2026-11-03T00:00:00",
+  "date_internal_3": "2026-06-24T00:00:00",
+  "date_internal_4": "2026-11-10T00:00:00",
+  "date_internal_5": "2026-11-12T00:00:00",
+  "source_internal_1": "https://www.aa.com.tr/en/economy/turkiye-s-3-year-roadmap-outlines-new-incentives-for-domestic-production-investment-strategy/4049672",
+  "source_internal_2": "https://www.hurriyetdailynews.com/turkiye-plans-53-billion-liras-for-industrial-projects-228941",
+  "source_internal_3": "https://www.invest.gov.tr/en/news/news-from-turkey/pages/minister-kacir-announces-usd-3-billion-public-funding-program-accelerate-data-center-ai-investments.aspx",
+  "source_internal_4": "https://veriportali.tuik.gov.tr/en/press/58189",
+  "source_internal_5": "https://ssbulten.com.tr/en/gundem/detay/aselsan-to-build-largest-production-complex-after-ankara-on-66-hectare-site-in-malatya--29358",
+  "news_international_1": "Всемирный банк одобрил кредит на 2 млрд долл. США для строительства новой железнодорожной линии длиной 127 км через Босфор. Общий пакет финансирования от шести международных банков развития должен составить $6,75 млрд. Проект позволит увеличить пропускную способность грузовых и пассажирских перевозок между Европой и Азией и связать два аэропорта Стамбула с национальной железнодорожной сетью.",
+  "news_international_2": "Турция и Китай договорились о привлечении 15 млрд долл. США в проекты солнечной и ветровой энергетики: строительство солнечных и ветровых электростанций общей мощностью 7 ГВт, развитие систем накопления энергии и модернизацию электросетей.",
+  "news_international_3": "Турция намерена расширить сеть соглашений о свободной торговле с Канадой, Японией, странами Персидского залива и Сирией с целью диверсификации экспортных рынков и расширение доступа турецких компаний к зарубежным рынкам..",
+  "news_international_4": "Турция расширяет экспорт вооружений и военной техники, осуществляя поставки в 40 стран мира. Анкара рассчитывает использовать рост оборонных расходов европейских стран для расширения экспорта беспилотников и другой военной продукции, а также для заключения соглашений о совместном производстве.",
+  "news_international_5": "Экспорт Турции в Африку вырос на 12% г./г. до 11 млрд долл. США в I полугодии 2026 г. Марокко стало крупнейшим рынком для турецких товаров в Африке — 2,2 млрд долл. США, далее следовали Египет (2 млрд долл. США) и Ливия (1,3 млрд долл. США).",
+  "date_international_1": "2026-03-31T00:00:00",
+  "date_international_2": "2026-11-13T00:00:00",
+  "date_international_3": "2026-11-03T00:00:00",
+  "date_international_4": "2026-06-08T00:00:00",
+  "date_international_5": "2026-07-08T00:00:00",
+  "source_international_1": "https://www.worldbank.org/en/news/press-release/2026/03/31/world-bank-approves-2-billion-financing-to-strengthen-turkiye-rail-connectivity-across-the-istanbul-strait?trk=article-ssr-frontend-pulse_little-text-block",
+  "source_international_2": "https://www.euronews.com/2026/11/13/china-to-encourage-investment-in-turkish-renewable-energy-with-15bn-solar-and-wind-deal",
+  "source_international_3": "https://www.anadoluajansi.gov.tr/en/economy/turkiye-plans-free-trade-expansions-to-boost-exports-in-2027-trade-roadmap/4110070",
+  "source_international_4": "https://www.ekathimerini.com/IN-DEPTH/ANALYSIS/1305992/TURKEY-TARGETS-MORE-DEFENSE-SALES-AS-WEST-REARMS-ALLIANCES-SHIFT/",
+  "source_international_5": "https://www.aa.com.tr/en/africa/turkiye-s-exports-to-africa-surge-in-h1-as-trade-diplomacy-economic-cooperation-strengthen/3990452",
+  "news_source_sheet": "Sheet1",
+  "news_source_book": "data.xlsx",
+  "ind_internet_source_header": "ind_internet",
+  "ind_internet_number_format": "0",
+  "data_centers_year_source_cell": "Sheet1!VA17",
+  "data_centers_source_header": "datacenters",
+  "data_centers_number_format": "0",
+  "median_speed_fixed_internet_ookla_year_source_cell": "Sheet1!VC17",
+  "fixed_speed_average_ispreview": 32.89,
+  "fixed_speed_average_ispreview_year": 2024,
+  "fixed_speed_average_ispreview_source_sheet": "Sheet1",
+  "fixed_speed_average_ispreview_source_book": "data.xlsx",
+  "fixed_speed_average_ispreview_source_cell": "Sheet1!VD17",
+  "fixed_speed_average_ispreview_year_source_cell": "Sheet1!VE17",
+  "fixed_speed_average_ispreview_source_header": "fixed_speed_average_ispreview",
+  "fixed_speed_average_ispreview_number_format": "0",
+  "fixed_speed_average_ispreview_source": null,
+  "fixed_speed_average_ispreview_unit": "Mbps",
+  "price_mob_internet_year_source_cell": "Sheet1!VG17",
+  "out_pocket_exp_world": 30.26,
+  "out_pocket_exp_world_year": 2023,
+  "h_spend_sh_gdp_world": 10.060446599469854,
+  "h_spend_sh_gdp_world_year": 2023,
+  "basic_sanit_world": 82,
+  "basic_sanit_world_year": 2024,
+  "inv_pr_1": "Росатом строит АЭС «Аккую» в провинции Мерсин из четырёх энергоблоков общей мощностью 4,8 ГВт. Оценка стоимости, озвученная Росатомом в 2024 г., – 24–25 млрд долларов США. в ноябре 2026 г. первый блок проходил подготовку к физическому пуску.",
+  "inv_pr_1_link": "https://interfax.com/newsroom/top-stories/103324/\nhttps://strana-rosatom.ru/lenta-news/2026/11/18/aleksej-lihachev-na-aes-akkuju-pristu/",
+  "inv_pr_2": "ISTANBUL NORTH RAIL CROSSING PROJECT (INRAIL) (транспорт). Оценка полной стоимости по карточке ЕИБ – 6 324 млн евро. Инициатор – REPUBLIC OF TURKEY MINISTRY OF TRANSPORT. ЕИБ проводил оценку заявки на 03.08.2026.",
+  "inv_pr_2_link": "https://www.eib.org/en/projects/all/20260445\nhttps://www.eib.org/provider-eib-plr/app/pipelines/item/20260445?language=EN",
+  "inv_pr_3": "TANAP TRANS-ANATOLIAN NATURAL GAS PIPELINE (энергетика). Оценка полной стоимости по карточке ЕИБ – 5 639 млн евро. Инициатор – TANAP DOGALGAZ ILETIM AS. ЕИБ подписал договор финансирования на 20.12.2018. Последнее событие по траншу – 19.12.2018, средства по траншу полностью перечислены.",
+  "inv_pr_3_link": "https://www.eib.org/en/projects/all/20150676\nhttps://www.eib.org/provider-eib-plr/app/pipelines/item/20150676?language=EN",
+  "inv_pr_4": "Third Bosphorus Bridge and Northern Maramara Highway Project (инфраструктура). В 2014 году при финансовом закрытии объём инвестиционных обязательств составил 2 900 млн долл. США. Участники – IC Holding, Astaldi SpA. В реестре PPI – активный проект на 16.06.2016.",
+  "inv_pr_4_link": "https://ppi.worldbank.org/en/snapshots/project/third-bosphorus-bridge-and-northern-maramara-highway-project-8069",
+  "inv_pr_5": "Malkara- Canakkale Motorway PPP (инфраструктура). В 2018 году при финансовом закрытии объём инвестиционных обязательств составил 2 842,32 млн долл. США. Участники – DL Energy, Limak Holding. В реестре PPI – активный проект на 06.06.2018.",
+  "inv_pr_5_link": "https://ppi.worldbank.org/en/snapshots/project/malkara-canakkale-motorway-ppp-9458",
+  "el_access_year": 2024,
+  "debt": 23.7,
+  "debt_av": 28.779999999999994,
+  "debt_$_bln": 378.5584953410191,
+  "name_UN": "Turkiye",
+  "res_comment": 0,
+  "gdp_str": 100,
+  "Промышленность": 0,
+  "Налоги на продукты за вычетом субсидий": 0,
+  "top_1_res": "Борные минералы",
+  "top_2_res": "Перлит",
+  "top_3_res": "Полевой шпат",
+  "top_4_res": "Бентонит",
+  "top_5_res": "Бурый уголь",
+  "top_6_res": "Хром",
+  "top_7_res": "Магнезит",
+  "top_8_res": "Гипс и ангидрит",
+  "top_9_res": "Диатомит",
+  "top_10_res": "Тальк, стеатит и пирофиллит",
+  "top_11_res": "Каолин",
+  "top_12_res": "Сурьма",
+  "top_13_res": "Соль",
+  "top_14_res": "Барит",
+  "top_15_res": "Вермикулит",
+  "top_16_res": "Графит",
+  "top_17_res": "Цинк",
+  "top_18_res": "Свинец",
+  "top_19_res": "Золото",
+  "top_20_res": "Бокситы",
+  "top_1_share": 44.86180559413352,
+  "top_2_share": 27.20122197341739,
+  "top_3_share": 24.71086709818224,
+  "top__share": 13.3265712233709,
+  "top_5_share": 12.331504122627,
+  "top_6_share": 7.803500959519718,
+  "top_7_share": 7.623473505145645,
+  "top_8_share": 5.322960148508446,
+  "top_9_share": 6,
+  "top_10_share": 4.088542346006149,
+  "top_11_share": 4.082972361624547,
+  "top_12_share": 3.220256176052,
+  "top_13_share": 3.19128348360342,
+  "top_14_share": 2.779064900302067,
+  "top_15_share": 2.461249627950638,
+  "top_16_share": 1.564167403698029,
+  "top_17_share": 1.415122184564339,
+  "top_18_share": 1.36622701860251,
+  "top_19_share": 0.9510254894644208,
+  "top_20_share": 0.8839383054897333,
+  "top_1_rank": 1,
+  "top_2_rank": 2,
+  "top_3_rank": 1,
+  "top_4_rank": 3,
+  "top_5_rank": 3,
+  "top_6_rank": 4,
+  "top_7_rank": 2,
+  "top_8_rank": 6,
+  "top_10_rank": 7,
+  "top_11_rank": 9,
+  "top_12_rank": 6,
+  "top_13_rank": 8,
+  "top_14_rank": 9,
+  "top_15_rank": 8,
+  "top_16_rank": 7,
+  "top_17_rank": 13,
+  "top_18_rank": 11,
+  "top_19_rank": 25,
+  "top_20_rank": 12,
+  "date": 2025,
+  "total_visitors_mln": 0,
+  "water_comment": 0,
+  "datacenters": 87,
+  "fixed_speed_median_ookla": 89.85,
+  "fixed_speed_median_ookla_year": 2026,
+  "price": 0.44,
+  "price_year": 2023,
+  "primary_sub_saharan_africa": 102.159400939941,
+  "secondary_sub_saharan_africa": 77.2785720825195,
+  "tertiary_sub_saharan_africa": 43.6151390075684,
+  "gov_sub_saharan_africa": 3.569274751380525,
+  "value_1_catch": 189.299,
+  "value_2_catch": 54.0389,
+  "value_3_catch": 22.747,
+  "value_4_catch": 19.8414,
+  "value_5_catch": 18.22,
+  "value_others": 51.8482,
+  "name_1_catch": "Сельди, сардины и анчоусы",
+  "name_2_catch": "Тунцы и пеламиды",
+  "name_3_catch": "Карпы, караси и толстолобики",
+  "name_4_catch": "Ставриды, каранксы и сериолы",
+  "name_5_catch": "Мидии, устрицы и двустворчатые моллюски",
+  "name_others": "Прочие",
+  "value_1_processed": 88,
+  "value_2_processed": 86.265921,
+  "value_3_processed": 77.086518,
+  "value_4_others": 70.882631,
+  "name_1_processed": "Морская рыба замороженная",
+  "name_2_processed": "Рыбное филе свежее/охлажденное",
+  "name_3_processed": "Рыбное филе замороженное",
+  "name_others_processed": "Прочие",
+  "eth_value_3": 3,
+  "eth_value_4": 2,
+  "eth_value_5": 0,
+  "Международние": "|",
+  "gg_external_debt_usd": 98982000000,
+  "inv_pr_6": "Gebze-Orhangazi-Izmir Motorway (инфраструктура). В 2013 году при финансовом закрытии объём инвестиционных обязательств составил 2 800 млн долл. США. Участники – Astaldi SpA, Gocay Group. В реестре PPI – активный проект на 10.07.2015.",
+  "inv_pr_6_link": "https://ppi.worldbank.org/en/snapshots/project/gebze-orhangazi-izmir-motorway-8175",
+  "top_1_food_name_ru": "Пшеница",
+  "top_2_food_name_ru": "Молоко и молочные продукты",
+  "top_3_food_name_ru": "Сахар",
+  "top_4_food_name_ru": "Подсолнечное масло",
+  "top_5_food_name_ru": "Пальмовое масло",
+  "top_6_food_name_ru": "Прочее",
+  "top_1_food_value": 1192.93,
+  "top_2_food_value": 395.04,
+  "top_3_food_Value": 271.31,
+  "top_4_food_value": 270.48,
+  "top_5_food_value": 165.92,
+  "top_6_food_value": 1596.55,
+  "food_country_total": 3892.23,
+  "food_world_total": 3016,
+  "food_year": 2023,
+  "food_comment": 0,
+  "food_comment_brief": 0,
+  "food_benchmark_scope": "world",
+  "food_source_unit": "kcal/capita/day",
+  "food_source": "FAOSTAT",
+  "food_data_available": true,
+  "food_source_sheet": "Sheet1",
+  "food_source_book": "data.xlsx",
+  "eth_name_3": "Арабы",
+  "eth_name_4": "Заза"
+ },
+ "text": {
+  "p1-investors_source": [
+   [
+    "Источник: МВФ (IMF DIP), 2024 г."
+   ]
+  ],
+  "p1-investors_russia_note": [
+   [
+    "(по российской юрисдикции, не учитываются вложения через др. страны)"
+   ]
+  ],
+  "p1-gdp_ppp": [
+   [
+    "3889"
+   ]
+  ],
+  "p1-gdp_n": [
+   [
+    "1597"
+   ]
+  ],
+  "p1-pop": [
+   [
+    "85,9"
+   ]
+  ],
+  "p1-sur": [
+   [
+    "785"
+   ]
+  ],
+  "p1-gdp_pc_ppp": [
+   [
+    "45",
+    ",",
+    "3"
+   ]
+  ],
+  "p1-res": [
+   [
+    "4,7"
+   ]
+  ],
+  "p1-tr_b": [
+   [
+    "-0,2%"
+   ]
+  ],
+  "p1-res_year": [
+   [
+    "2024 ",
+    "г."
+   ]
+  ],
+  "p1-tr_b_year": [
+   [
+    "202",
+    "5",
+    " ",
+    "г."
+   ]
+  ],
+  "p1-sources_explanation": [
+   [
+    "X/24 – ",
+    "рейтинг среди стран выборки"
+   ]
+  ],
+  "p2-languages_religions_title": [
+   [
+    "Языки и религии"
+   ]
+  ],
+  "p1-ethnic_groups_title": [
+   [
+    "Этнический состав"
+   ]
+  ],
+  "p2-TextBox 3996": [
+   [
+    "Прямой вклад туризма в занятость, % общей занятости"
+   ]
+  ],
+  "p1-gdp_n_year": [
+   [
+    "2025"
+   ]
+  ],
+  "p1-gdp_note": [
+   [
+    "Среднегодовой темп роста в 2021–2025 гг. – 5,8%."
+   ]
+  ],
+  "p1-fdi_stock": [
+   [
+    "13% ВВП"
+   ]
+  ],
+  "p1-fdi_stock_year": [
+   [
+    "Накопленные ПИИ, 2025 г."
+   ]
+  ],
+  "p1-fdi_year": [
+   [
+    "Накопленные ПИИ, 2025 г."
+   ]
+  ],
+  "p1-gdp_ppp_rank": [
+   [
+    "11",
+    "/34"
+   ]
+  ],
+  "p1-gdp_n_rank": [
+   [
+    "16/34"
+   ]
+  ],
+  "p1-pop_rank": [
+   [
+    "10/24"
+   ]
+  ],
+  "p1-sur_rank": [
+   [
+    "12/24"
+   ]
+  ],
+  "p1-gdp_pc_ppp_rank": [
+   [
+    "46/34"
+   ]
+  ],
+  "p1-investors_title": [
+   [
+    "Ключевые инвесторы"
+   ]
+  ],
+  "p1-investors_info": [
+   [
+    "Основные инвесторы в 2024 г., доля в %"
+   ]
+  ],
+  "p1-investors_caption": [
+   [
+    "Доли партнеров, %"
+   ]
+  ],
+  "p1-inv_others": [
+   [
+    "Другие страны"
+   ]
+  ],
+  "p1-sh_others": [
+   [
+    "47,974%"
+   ]
+  ],
+  "p1-inv_1": [
+   [
+    "Нидерланды"
+   ]
+  ],
+  "p1-sh_inv_1": [
+   [
+    "19,538%"
+   ]
+  ],
+  "p1-inv_2": [
+   [
+    "Германия"
+   ]
+  ],
+  "p1-sh_inv_2": [
+   [
+    "10,36%"
+   ]
+  ],
+  "p1-inv_3": [
+   [
+    "Испания"
+   ]
+  ],
+  "p1-sh_inv_3": [
+   [
+    "9,715%"
+   ]
+  ],
+  "p1-inv_4": [
+   [
+    "Азербайджан"
+   ]
+  ],
+  "p1-sh_inv_4": [
+   [
+    "7,224%"
+   ]
+  ],
+  "p1-inv_5": [
+   [
+    "Люксембург"
+   ]
+  ],
+  "p1-sh_inv_5": [
+   [
+    "5,189%"
+   ]
+  ],
+  "p1-investors_total": [
+   [
+    "169,12"
+   ],
+   [
+    "млрд долл. США"
+   ]
+  ],
+  "p1-debt_title": [
+   [
+    "Финансы"
+   ]
+  ],
+  "p1-debt_caption": [
+   [
+    "Внешний публичный и гарантированный долг в 2024 г. – 12% ВВП"
+   ],
+   [
+    "Риск невыплаты – ",
+    "низкий"
+   ]
+  ],
+  "p1-debt_source": [
+   [
+    "Источник: Всемирный банк IDS"
+   ]
+  ],
+  "p1-debt_note": [
+   [
+    ""
+   ]
+  ],
+  "p2-inbound_arrivals_title": [
+   [
+    "Откуда приезжают туристы"
+   ]
+  ],
+  "p2-tourism_info": [
+   [
+    "Въездные прибытия, доля в %"
+   ]
+  ],
+  "p2-outbound_arrivals_info": [
+   [
+    "Выездные поездки, доля в %"
+   ]
+  ],
+  "p2-outbound_arrivals_text": [
+   [
+    "Греция – 12%"
+   ],
+   [
+    "Болгария – 9%"
+   ],
+   [
+    "Грузия – 9%"
+   ],
+   [
+    "Саудовская Аравия – 7%"
+   ],
+   [
+    "Испания – 6%"
+   ],
+   [
+    "Прочие – 57%"
+   ],
+   [
+    "Источник: WTTC."
+   ]
+  ],
+  "p2-outbound_arrivals_note": [
+   [
+    "Источник: WTTC."
+   ]
+  ],
+  "p2-tour_dir_gdp": [
+   [
+    "5,6%"
+   ]
+  ],
+  "p2-TextBox 3994": [
+   [
+    "2025 г."
+   ]
+  ],
+  "p2-tour_dir_gdp_year": [
+   [
+    "2025 г."
+   ]
+  ],
+  "p2-TextBox 3992": [
+   [
+    ""
+   ]
+  ],
+  "p2-TextBox 3993": [
+   [
+    ""
+   ]
+  ],
+  "p2-tour_dir_empl": [
+   [
+    "4,8%"
+   ]
+  ],
+  "p2-TextBox 3997": [
+   [
+    "2025 г."
+   ]
+  ],
+  "p2-tour_dir_empl_year": [
+   [
+    "2025 г."
+   ]
+  ],
+  "p2-TextBox 3998": [
+   [
+    ""
+   ]
+  ],
+  "p2-TextBox 3999": [
+   [
+    ""
+   ]
+  ],
+  "p2-tourism_source": [
+   [
+    "Источник: ",
+    {
+     "t": "WTTC",
+     "href": "https://researchhub.wttc.org/product/turkiye-economic-impact-report"
+    }
+   ]
+  ],
+  "p2-TextBox 48": [
+   [
+    "млн чел."
+   ]
+  ],
+  "p2-pop_subtitle": [
+   [
+    "Население будет расти"
+   ]
+  ],
+  "p2-pop_source": [
+   [
+    "Слева – млн человек, справа – лет. 2050 г. – прогноз."
+   ]
+  ],
+  "p2-imp_ru_title": [
+   [
+    "Экспорт России, млн долл. США, 2025 г."
+   ]
+  ],
+  "p2-exp_ru_title": [
+   [
+    "Импорт России, млн долл. США, 2025 г."
+   ]
+  ],
+  "p2-tr_ru_source": [
+   [
+    "По данным Турции"
+   ]
+  ],
+  "p2-ind_internet": [
+   [
+    "90%"
+   ]
+  ],
+  "p2-ind_internet_year": [
+   [
+    "2025 г."
+   ]
+  ],
+  "p2-ind_internet_rank": [
+   [
+    "13/24"
+   ]
+  ],
+  "p2-ind_internet_caption": [
+   [
+    "Интернет, 2025 г."
+   ]
+  ],
+  "p2-ind_internet_source": [
+   [
+    "Источник: ",
+    {
+     "t": "Всемирный банк",
+     "href": "https://data.worldbank.org/indicator/IT.NET.USER.ZS"
+    }
+   ]
+  ],
+  "p2-datacenters": [
+   [
+    "87"
+   ]
+  ],
+  "p2-datacenters_caption": [
+   [
+    "ЦОДы в каталоге"
+   ]
+  ],
+  "p2-median_speed_fixed_internet_ookla": [
+   [
+    "90"
+   ]
+  ],
+  "p2-median_speed_fixed_internet_ookla_caption": [
+   [
+    "Медианная скорость загрузки по ШПД, Мбит/с"
+   ]
+  ],
+  "p2-median_speed_fixed_internet_ookla_source": [
+   [
+    "Источник: Ookla"
+   ]
+  ],
+  "p2-price_mob_internet": [
+   [
+    "0,4"
+   ]
+  ],
+  "p2-price_mob_internet_caption": [
+   [
+    "мобильные данные, 1 ГБ"
+   ]
+  ],
+  "p2-price_mob_internet_year": [
+   [
+    "2023 г."
+   ]
+  ],
+  "p2-price_mob_internet_rank": [
+   [
+    "10/24"
+   ]
+  ],
+  "p2-price_mob_internet_source": [
+   [
+    "Источник: Bestbroadbanddeals"
+   ]
+  ],
+  "p2-made_rec_paym": [
+   [
+    "53%"
+   ]
+  ],
+  "p2-made_rec_paym_year": [
+   [
+    "2024 г."
+   ]
+  ],
+  "p2-made_rec_paym_caption": [
+   [
+    "Доля населения 15+, получавшего цифровые платежи, 2024 г."
+   ]
+  ],
+  "p2-made_rec_paym_source": [
+   [
+    "Источник: Global Findex"
+   ]
+  ],
+  "p2-benchmark_made_rec_paym_value": [
+   [
+    "47%"
+   ]
+  ],
+  "p2-benchmark_made_rec_paym_name": [
+   [
+    "Страны с доходом"
+   ],
+   [
+    "выше среднего"
+   ]
+  ],
+  "p2-benchmark_made_rec_paym_year": [
+   [
+    "2021 г."
+   ]
+  ],
+  "p2-benchmark_made_rec_paym_caption": [
+   [
+    "Страны с доходом выше среднего, 2021 г."
+   ]
+  ],
+  "p2-digit_source": [
+   [
+    "Источник: пользователи Интернета – ",
+    {
+     "t": "World Bank",
+     "href": "https://data.worldbank.org/indicator/IT.NET.USER.ZS"
+    },
+    ", цифровые платежи – Global Findex, ЦОДы – Data Center Map,"
+   ],
+   [
+    "Цены – Bestbroadbanddeals, медианная скорость – Ookla"
+   ]
+  ],
+  "p1-pol_text": [
+   [
+    "Фактический лидер"
+   ],
+   [
+    "Президент Реджеп Тайип Эрдоган"
+   ],
+   [
+    "На посту с 28.08.2014 г. У власти с 14.03.2003 г. (23 года)"
+   ],
+   [
+    "",
+    {
+     "t": "Пришел",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://cdn.tbmm.gov.tr/TbmmWeb/Albumler/Tbmm_Albumu/Cilt3.pdf"
+    },
+    " к власти через формирование правительства после парламентских выборов"
+   ],
+   [],
+   [
+    "Следующие выборы"
+   ],
+   [
+    "2028 – очередные президентские и парламентские"
+   ],
+   [],
+   [],
+   []
+  ],
+  "p1-pol_text_brief": [
+   [
+    "Президент Реджеп Тайип Эрдоган. На посту с 28.08.2014 г. У власти с 14.03.2003 г."
+   ],
+   [
+    "",
+    {
+     "t": "Пришел",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://cdn.tbmm.gov.tr/TbmmWeb/Albumler/Tbmm_Albumu/Cilt3.pdf"
+    },
+    " к власти через формирование правительства после парламентских выборов. Следующие выборы: 2028 – очередные президентские и парламентские"
+   ]
+  ],
+  "p1-pol_source": [
+   [
+    "Источники: WhoGov, Allianz Trade, V-Dem"
+   ]
+  ],
+  "p1-pol_territory": [
+   [
+    "95%"
+   ],
+   [
+    "территорий под эффективным контролем государства*"
+   ]
+  ],
+  "p1-pol_note": [
+   [
+    "*Территория, где государство ",
+    "сохраняет",
+    " верховную власть и способно подавить конкурирующие центры контроля"
+   ]
+  ],
+  "p1-title": [
+   [
+    {
+     "t": "ТУРЦИЯ: ",
+     "sz": 26.0
+    },
+    {
+     "t": "ПРОМЫШЛЕННО-СЕРВИСНАЯ ЭКОНОМИКА С КРУПНЫМ ВНУТРЕННИМ РЫНКОМ И ИНФЛЯЦИОННЫМИ ОГРАНИЧЕНИЯМИ",
+     "sz": 26.0
+    }
+   ]
+  ],
+  "p1-description": [
+   [
+    {
+     "t": "Турция сочетает крупный внутренний рынок с экспортом автомобилей, машин и электрооборудования, а также значительным туристическим сектором. Производственные связи с европейскими рынками и поступления от транспортных и туристических услуг поддерживают внешнюю торговлю и занятость. Дальнейший рост ограничивают высокая инфляция, дорогой кредит и слабая динамика производительности, а зависимость от импортных энергоресурсов и внешнего финансирования усиливает чувствительность к колебаниям валютного курса и мировых цен. Еврокомиссия, МВФ",
+     "sz": 11.5
+    }
+   ]
+  ],
+  "p1-fishing_title": [
+   [
+    "Рыболовство"
+   ]
+  ],
+  "p1-fishing_catch_info": [
+   [
+    "Вылов,"
+   ],
+   [
+    "тыс. тонн"
+   ]
+  ],
+  "p1-fishing_processed_info": [
+   [
+    "Переработанная продукция,"
+   ],
+   [
+    "тыс. тонн"
+   ]
+  ],
+  "p1-fishing_catch_chart_source": [
+   [
+    "Источник: FAO FishStat"
+   ]
+  ],
+  "p1-fishing_processed_chart_source": [
+   [
+    "Источник: FAO FishStat"
+   ]
+  ],
+  "p2-datacenters_rank": [
+   [
+    "25-е"
+   ]
+  ],
+  "p1-sov_r": [
+   [
+    "Ba3"
+   ]
+  ],
+  "p1-sov_sour": [
+   [
+    "Fitch"
+   ]
+  ],
+  "p1-off_lang_1": [
+   [
+    "турецкий"
+   ]
+  ],
+  "p1-off_lang_2": [
+   [
+    ""
+   ]
+  ],
+  "p1-off_lang_3": [
+   [
+    ""
+   ]
+  ],
+  "p1-off_lang_4": [
+   [
+    ""
+   ]
+  ],
+  "p1-off_lang": [
+   [
+    "турецкий"
+   ]
+  ],
+  "p1-local_lang_1": [
+   [
+    "курдский (курманджи)"
+   ]
+  ],
+  "p1-local_lang_2": [
+   [
+    "зазаки"
+   ]
+  ],
+  "p1-local_lang_3": [
+   [
+    "арабский"
+   ]
+  ],
+  "p1-local_lang_4": [
+   [
+    "армянский"
+   ]
+  ],
+  "p1-local_lang_5": [
+   [
+    "греческий"
+   ]
+  ],
+  "p1-local_lang_6": [
+   [
+    "лазский"
+   ]
+  ],
+  "p1-local_lang_7": [
+   [
+    "грузинский"
+   ]
+  ],
+  "p1-local_lang": [
+   [
+    "курдский (курманджи), зазаки, арабский, армянский, греческий, лазский, грузинский"
+   ]
+  ],
+  "p2-languages_religions_text": [
+   [
+    "Официальные языки: турецкий"
+   ],
+   [
+    "Местные языки: курдский (курманджи), зазаки, арабский, армянский, греческий, лазский, грузинский"
+   ],
+   [
+    "Религии: мусульмане 97,1%, нерелигиозные 2,5%, прочие 0,4%"
+   ]
+  ],
+  "p1-languages_source": [
+   [
+    ""
+   ]
+  ],
+  "p2-pr_ru_list": [
+   [
+    "Росатом ",
+    {
+     "t": "реализует",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://www.reuters.com/business/energy/russias-rosatom-targets-year-end-nuclear-start-up-turkeys-akkuyu-2026-10-16/"
+    },
+    " проект по строительству АЭС «Аккую» мощностью 4,8 ГВт и стоимостью 20 млрд долл. США. Строительство началось в 2018 г. В 2026 г. идет подготовка к пуску. Начало выработки электроэнергии ожидается в 2027 году."
+   ],
+   [
+    "Газпром ",
+    {
+     "t": "владеет",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://enerji.gov.tr/bilgi-merkezi-dogal-gaz-boru-hatkari-en"
+    },
+    " газопроводами «Турецкий поток» (6,5 млрд долл. США, 31,5 млрд куб. м/г.) и «Голубой поток» (3,2 млрд долл. США, 16 млрд куб. м/г.)."
+   ],
+   [
+    "ММК ",
+    {
+     "t": "владеет",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://mmkturkey.com.tr/"
+    },
+    " металлургическим комплексом MMK Metalurji стоимостью 2,3 млрд долл. США. Производство запущено в 2010 г."
+   ],
+   [
+    "Татнефть ",
+    {
+     "t": "приобрела",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://interfax.com/newsroom/top-stories/90052/"
+    },
+    " турецкую топливную компанию Aytemiz Akaryakıt за 336 млн долл. США в 2023 г. В актив входят сеть автозаправочных станций (570 АЗС), нефтепродуктовые терминалы (10 терминалов емкостью 250 тыс. куб. м), хранилища и инфраструктура распределения топлива."
+   ],
+   [
+    "Лукойл ",
+    {
+     "t": "приобрела",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://www.lukoil.com/PressCenter/Pressreleases/Pressrelease/lukoil-acquires-large-retail-assets-in-turkey"
+    },
+    " Akpet, работающую в сфере розничной и оптовой торговли нефтепродуктами за 500 млн долл. США в 2008 г. В состав приобретенных активов вошли нефтепродуктовые терминалы, хранилища сжиженного газа, терминалы авиационного топлива и предприятие по производству и фасовке моторных масел."
+   ],
+   [
+    "FESCO ",
+    {
+     "t": "планирует",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://www.fesco.ru/ru/press-center/news/fesco-otpravila-pervyy-reys-iz-sankt-peterburga-v-turtsiyu/"
+    },
+    " реализовывать регулярные контейнерные перевозки между Санкт-Петербургом и Турцией для развития товарооборота между странами. Перевозки запущены в 2026 г., планируется расширение."
+   ]
+  ],
+  "p2-ru_projects": [
+   [
+    "Росатом ",
+    {
+     "t": "реализует",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://www.reuters.com/business/energy/russias-rosatom-targets-year-end-nuclear-start-up-turkeys-akkuyu-2026-10-16/"
+    },
+    " проект по строительству АЭС «Аккую» мощностью 4,8 ГВт и стоимостью 20 млрд долл. США. Строительство началось в 2018 г. В 2026 г. идет подготовка к пуску. Начало выработки электроэнергии ожидается в 2027 году."
+   ],
+   [
+    "Газпром ",
+    {
+     "t": "владеет",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://enerji.gov.tr/bilgi-merkezi-dogal-gaz-boru-hatkari-en"
+    },
+    " газопроводами «Турецкий поток» (6,5 млрд долл. США, 31,5 млрд куб. м/г.) и «Голубой поток» (3,2 млрд долл. США, 16 млрд куб. м/г.)."
+   ],
+   [
+    "ММК ",
+    {
+     "t": "владеет",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://mmkturkey.com.tr/"
+    },
+    " металлургическим комплексом MMK Metalurji стоимостью 2,3 млрд долл. США. Производство запущено в 2010 г."
+   ],
+   [
+    "Татнефть ",
+    {
+     "t": "приобрела",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://interfax.com/newsroom/top-stories/90052/"
+    },
+    " турецкую топливную компанию Aytemiz Akaryakıt за 336 млн долл. США в 2023 г. В актив входят сеть автозаправочных станций (570 АЗС), нефтепродуктовые терминалы (10 терминалов емкостью 250 тыс. куб. м), хранилища и инфраструктура распределения топлива."
+   ],
+   [
+    "Лукойл ",
+    {
+     "t": "приобрела",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://www.lukoil.com/PressCenter/Pressreleases/Pressrelease/lukoil-acquires-large-retail-assets-in-turkey"
+    },
+    " Akpet, работающую в сфере розничной и оптовой торговли нефтепродуктами за 500 млн долл. США в 2008 г. В состав приобретенных активов вошли нефтепродуктовые терминалы, хранилища сжиженного газа, терминалы авиационного топлива и предприятие по производству и фасовке моторных масел."
+   ],
+   [
+    "FESCO ",
+    {
+     "t": "планирует",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://www.fesco.ru/ru/press-center/news/fesco-otpravila-pervyy-reys-iz-sankt-peterburga-v-turtsiyu/"
+    },
+    " реализовывать регулярные контейнерные перевозки между Санкт-Петербургом и Турцией для развития товарооборота между странами. Перевозки запущены в 2026 г., планируется расширение."
+   ]
+  ],
+  "p1-inv_pr_list": [
+   [
+    {
+     "t": "Росатом ",
+     "u": false,
+     "color": "#000000",
+     "sz": 6.69
+    },
+    {
+     "t": "строит",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://interfax.com/newsroom/top-stories/103324/",
+     "sz": 6.69
+    },
+    {
+     "t": " АЭС «Аккую» в провинции Мерсин из четырёх энергоблоков общей мощностью 4,8 ГВт. Оценка стоимости, озвученная Росатомом в 2024 г., – 24–25 млрд долларов США. в ноябре 2026 г. первый блок проходил подготовку к физическому пуску.",
+     "u": false,
+     "color": "#000000",
+     "sz": 6.69
+    }
+   ],
+   [
+    {
+     "t": "ISTANBUL NORTH RAIL CROSSING PROJECT (INRAIL) (транспорт). Оценка полной стоимости по карточке ЕИБ – 6 324 млн евро. Инициатор – REPUBLIC OF TURKEY MINISTRY OF TRANSPORT. ЕИБ ",
+     "u": false,
+     "color": "#000000",
+     "sz": 6.69
+    },
+    {
+     "t": "проводил",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://www.eib.org/en/projects/all/20260445",
+     "sz": 6.69
+    },
+    {
+     "t": " оценку заявки на 03.08.2026.",
+     "u": false,
+     "color": "#000000",
+     "sz": 6.69
+    }
+   ],
+   [
+    {
+     "t": "TANAP TRANS-ANATOLIAN NATURAL GAS PIPELINE (энергетика). Оценка полной стоимости по карточке ЕИБ – 5 639 млн евро. Инициатор – TANAP DOGALGAZ ILETIM AS. ЕИБ ",
+     "u": false,
+     "color": "#000000",
+     "sz": 6.69
+    },
+    {
+     "t": "подписал",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://www.eib.org/en/projects/all/20150676",
+     "sz": 6.69
+    },
+    {
+     "t": " договор финансирования на 20.12.2018. Последнее событие по траншу – 19.12.2018, средства по траншу полностью перечислены.",
+     "u": false,
+     "color": "#000000",
+     "sz": 6.69
+    }
+   ],
+   [
+    {
+     "t": "Third Bosphorus Bridge and Northern Maramara Highway Project (инфраструктура). В 2014 году при финансовом закрытии объём инвестиционных обязательств ",
+     "u": false,
+     "color": "#000000",
+     "sz": 6.69
+    },
+    {
+     "t": "составил",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://ppi.worldbank.org/en/snapshots/project/third-bosphorus-bridge-and-northern-maramara-highway-project-8069",
+     "sz": 6.69
+    },
+    {
+     "t": " 2 900 млн долл. США. Участники – IC Holding, Astaldi SpA. В реестре PPI – активный проект на 16.06.2016.",
+     "u": false,
+     "color": "#000000",
+     "sz": 6.69
+    }
+   ],
+   [
+    {
+     "t": "Malkara- Canakkale Motorway PPP (инфраструктура). В 2018 году при финансовом закрытии объём инвестиционных обязательств ",
+     "u": false,
+     "color": "#000000",
+     "sz": 6.69
+    },
+    {
+     "t": "составил",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://ppi.worldbank.org/en/snapshots/project/malkara-canakkale-motorway-ppp-9458",
+     "sz": 6.69
+    },
+    {
+     "t": " 2 842,32 млн долл. США. Участники – DL Energy, Limak Holding. В реестре PPI – активный проект на 06.06.2018.",
+     "u": false,
+     "color": "#000000",
+     "sz": 6.69
+    }
+   ],
+   [
+    {
+     "t": "Gebze-Orhangazi-Izmir Motorway (инфраструктура). В 2013 году при финансовом закрытии объём инвестиционных обязательств ",
+     "u": false,
+     "color": "#000000",
+     "sz": 6.69
+    },
+    {
+     "t": "составил",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://ppi.worldbank.org/en/snapshots/project/gebze-orhangazi-izmir-motorway-8175",
+     "sz": 6.69
+    },
+    {
+     "t": " 2 800 млн долл. США. Участники – Astaldi SpA, Gocay Group. В реестре PPI – активный проект на 10.07.2015.",
+     "u": false,
+     "color": "#000000",
+     "sz": 6.69
+    }
+   ]
+  ],
+  "p1-eth_name_1": [
+   [
+    "Турки"
+   ]
+  ],
+  "p1-eth_value_1": [
+   [
+    "77%"
+   ]
+  ],
+  "p1-eth_name_2": [
+   [
+    "Курды"
+   ]
+  ],
+  "p1-eth_value_2": [
+   [
+    "16%"
+   ]
+  ],
+  "p1-eth_name_3": [
+   [
+    "Арабы"
+   ]
+  ],
+  "p1-eth_value_3": [
+   [
+    "3%"
+   ]
+  ],
+  "p1-eth_name_4": [
+   [
+    "Заза"
+   ]
+  ],
+  "p1-eth_value_4": [
+   [
+    "2%"
+   ]
+  ],
+  "p1-eth_name_5": [
+   [
+    ""
+   ]
+  ],
+  "p1-eth_value_5": [
+   [
+    ""
+   ]
+  ],
+  "p1-eth_name_6": [
+   [
+    "Остальные"
+   ]
+  ],
+  "p1-eth_value_6": [
+   [
+    "3%"
+   ]
+  ],
+  "p1-ethnic_groups_text": [
+   [
+    "Турки – 77%"
+   ],
+   [
+    "Курды – 16%"
+   ],
+   [
+    "Арабы – 3%"
+   ],
+   [
+    "Заза – 2%"
+   ],
+   [
+    "Остальные – 3%"
+   ]
+  ],
+  "p1-ethnic_groups_source": [
+   [
+    "Указанные доли – 101% населения."
+   ]
+  ],
+  "p1-gdp_str_year": [
+   [
+    "Структура экономики, % ВВП"
+   ]
+  ],
+  "p1-TextBox 11": [
+   [
+    "Структура экономики, % ВВП"
+   ]
+  ],
+  "p1-gdp_str_source": [
+   [
+    "Источник: www.sec.gov."
+   ]
+  ],
+  "p1-Прямоугольник 39": [
+   [
+    "Источник: www.sec.gov."
+   ]
+  ],
+  "p1-econ_str_source": [
+   [
+    "Источник: www.sec.gov."
+   ]
+  ],
+  "p1-el_access": [
+   [
+    "100%"
+   ]
+  ],
+  "p1-el_firms": [
+   [
+    "33%"
+   ]
+  ],
+  "p1-el_losses": [
+   [
+    "8%"
+   ]
+  ],
+  "p1-el_firms_year": [
+   [
+    "202",
+    "4",
+    " ",
+    "г."
+   ]
+  ],
+  "p1-el_losses_year": [
+   [
+    "2024 ",
+    "г."
+   ]
+  ],
+  "p1-generation_title": [
+   [
+    {
+     "t": "Основные источники энергии – уголь и гидроэнергетика",
+     "sz": 10.67
+    }
+   ]
+  ],
+  "p2-generation_source": [
+   [
+    "Источник: Ember, 2025 г."
+   ]
+  ],
+  "p1-TextBox 3451": [
+   [
+    "Источник генерации: Ember, 2025 г."
+   ]
+  ],
+  "p2-water_title": [
+   [
+    "Доступ к воде"
+   ]
+  ],
+  "p2-water_caption": [
+   [
+    "Население, использующее как минимум базовые услуги питьевого водоснабжения, %, 2024 г."
+   ]
+  ],
+  "p2-water_info": [
+   [
+    "Население, использующее как минимум базовые услуги питьевого водоснабжения, %, 2024 г."
+   ]
+  ],
+  "p2-water_source": [
+   [
+    "Источник: ",
+    {
+     "t": "Всемирный банк",
+     "href": "https://data.worldbank.org/indicator/SH.H2O.BASW.ZS"
+    }
+   ]
+  ],
+  "p1-import_total": [
+   [
+    "62528"
+   ],
+   [
+    "41645"
+   ],
+   [
+    "29985"
+   ],
+   [
+    "23132"
+   ],
+   [
+    "22319"
+   ],
+   [
+    "22203"
+   ],
+   [
+    "15625"
+   ],
+   [
+    "14523"
+   ],
+   [
+    "8934"
+   ],
+   [
+    "124512"
+   ]
+  ],
+  "p1-import_info": [
+   [
+    "Импорт, 2025 г."
+   ]
+  ],
+  "p1-import_source": [
+   [
+    "Объёмы товарных групп – млн долл. США; доли партнеров – %."
+   ]
+  ],
+  "p1-import_unit": [
+   [
+    "млн долл. США"
+   ]
+  ],
+  "p1-import_subtitle": [
+   [
+    {
+     "t": "Главная группа импорта – топливо и энергетические товары",
+     "sz": 13.33
+    }
+   ]
+  ],
+  "p1-trade_unit": [
+   [
+    "Объём товарной группы, млн долл. США"
+   ]
+  ],
+  "p1-TextBox 3671": [
+   [
+    "Из групп исключены товары, показанные отдельно."
+   ]
+  ],
+  "p1-export_total": [
+   [
+    "36726"
+   ],
+   [
+    "25909"
+   ],
+   [
+    "17753"
+   ],
+   [
+    "15251"
+   ],
+   [
+    "13367"
+   ],
+   [
+    "11214"
+   ],
+   [
+    "10730"
+   ],
+   [
+    "9695"
+   ],
+   [
+    "9615"
+   ],
+   [
+    "122974"
+   ]
+  ],
+  "p1-export_title": [
+   [
+    "Экспорт, 2025 г."
+   ]
+  ],
+  "p1-export_source": [
+   [
+    ""
+   ]
+  ],
+  "p1-export_unit": [
+   [
+    "млн долл. США"
+   ]
+  ],
+  "p1-TextBox 3613": [
+   [
+    {
+     "t": "Главная группа экспорта – автомобили и транспорт",
+     "sz": 13.33
+    }
+   ]
+  ],
+  "p1-export_subtitle": [
+   [
+    {
+     "t": "Главная группа экспорта – автомобили и транспорт",
+     "sz": 13.33
+    }
+   ]
+  ],
+  "p1-el_rank": [
+   [
+    "1/24"
+   ]
+  ],
+  "p1-el_firms_rank": [
+   [
+    "17",
+    "/24"
+   ]
+  ],
+  "p1-el_losses_rank": [
+   [
+    "15/24"
+   ]
+  ],
+  "p1-top_1_production_name": [
+   [
+    "Пшеница"
+   ]
+  ],
+  "p1-top_2_production_name": [
+   [
+    "Сахарная свёкла"
+   ]
+  ],
+  "p1-top_3_production_name": [
+   [
+    "Томаты"
+   ]
+  ],
+  "p1-top_4_production_name": [
+   [
+    "Ячмень"
+   ]
+  ],
+  "p1-agro_others": [
+   [
+    "Остальные"
+   ]
+  ],
+  "p1-agro_info": [
+   [
+    "Топ-4 культуры, 2023 г., млн тонн"
+   ]
+  ],
+  "p1-agro_source": [
+   [
+    "Источник: ФАО, FAOSTAT SCL."
+   ]
+  ],
+  "p1-top_com_1_rank": [
+   [
+    "1-е"
+   ]
+  ],
+  "p1-top_com_2_rank": [
+   [
+    "2-е"
+   ]
+  ],
+  "p1-top_com_3_rank": [
+   [
+    "1-е"
+   ]
+  ],
+  "p1-top_com_4_rank": [
+   [
+    "3-е"
+   ]
+  ],
+  "p1-top_com_5_rank": [
+   [
+    "3-е"
+   ]
+  ],
+  "p1-top_com_6_rank": [
+   [
+    "4-е"
+   ]
+  ],
+  "p1-top_com_7_rank": [
+   [
+    "2-е"
+   ]
+  ],
+  "p1-top_com_8_rank": [
+   [
+    "6-е"
+   ]
+  ],
+  "p1-top_com_9_rank": [
+   [
+    "6-е"
+   ]
+  ],
+  "p1-top_com_10_rank": [
+   [
+    "7-е"
+   ]
+  ],
+  "p1-top_com_11_rank": [
+   [
+    "9-е"
+   ]
+  ],
+  "p1-top_com_12_rank": [
+   [
+    "6-е"
+   ]
+  ],
+  "p1-top_com_13_rank": [
+   [
+    "8-е"
+   ]
+  ],
+  "p1-top_com_14_rank": [
+   [
+    "9-е"
+   ]
+  ],
+  "p1-top_com_15_rank": [
+   [
+    "8-е"
+   ]
+  ],
+  "p1-top_com_16_rank": [
+   [
+    "7-е"
+   ]
+  ],
+  "p1-top_com_17_rank": [
+   [
+    "13-е"
+   ]
+  ],
+  "p1-top_com_18_rank": [
+   [
+    "11-е"
+   ]
+  ],
+  "p1-top_com_19_rank": [
+   [
+    "25-е"
+   ]
+  ],
+  "p1-top_com_20_rank": [
+   [
+    "12-е"
+   ]
+  ],
+  "p1-top_com_info": [
+   [
+    "Доля мировой добычи, %, 2024 г."
+   ]
+  ],
+  "p1-top_com_text": [
+   [
+    "Место в мире"
+   ]
+  ],
+  "p1-top_com_source": [
+   [
+    "Источник: World Mining Data 2026. Добыча за 2024 г."
+   ]
+  ],
+  "p1-fert": [
+   [
+    "1,5"
+   ]
+  ],
+  "p1-fert_rank": [
+   [
+    "16/24"
+   ]
+  ],
+  "p2-h_spend_sh_gdp": [
+   [
+    "4,3%"
+   ]
+  ],
+  "p2-h_spend_year": [
+   [
+    "2023 г."
+   ]
+  ],
+  "p2-h_spend_sh_gdp_rank": [
+   [
+    "20/24"
+   ]
+  ],
+  "p2-fert_rate": [
+   [
+    "1,5"
+   ]
+  ],
+  "p2-fert_rate_year": [
+   [
+    "2024 г."
+   ]
+  ],
+  "p2-fert_rate_rank": [
+   [
+    "16/24"
+   ]
+  ],
+  "p2-inf_mort": [
+   [
+    "8"
+   ]
+  ],
+  "p2-inf_mort_year": [
+   [
+    "2024 г."
+   ]
+  ],
+  "p2-basic_sanit": [
+   [
+    "99%"
+   ]
+  ],
+  "p2-basic_sanit_year": [
+   [
+    "2024 г."
+   ]
+  ],
+  "p2-basic_sanit_rank": [
+   [
+    "9/24"
+   ]
+  ],
+  "p2-out_pocket_exp": [
+   [
+    "19%"
+   ]
+  ],
+  "p2-out_pocket_exp_year": [
+   [
+    "2023 г."
+   ]
+  ],
+  "p2-out_pocket_exp_rank": [
+   [
+    "13/24"
+   ]
+  ],
+  "p2-beds_per_10000": [
+   [
+    "30,6"
+   ]
+  ],
+  "p2-beds_per_10000_year": [
+   [
+    "2023 г."
+   ]
+  ],
+  "p2-h_life_exp_value": [
+   [
+    "65,1"
+   ]
+  ],
+  "p2-h_life_exp_year": [
+   [
+    "2023 г."
+   ]
+  ],
+  "p2-h_life_exp_caption": [
+   [
+    "Ожидаемая продолжительность активной жизни, лет, 2023 г."
+   ]
+  ],
+  "p2-inf_mort_5_value": [
+   [
+    "9,6"
+   ]
+  ],
+  "p2-inf_mort_5_year": [
+   [
+    "2024 г."
+   ]
+  ],
+  "p2-inf_mort_5_caption": [
+   [
+    "Смертность до 5 лет (на 1 000 живорождений), 2024 г."
+   ]
+  ],
+  "p2-edu_subtitle": [
+   [
+    "Валовой коэффициент охвата*"
+   ]
+  ],
+  "p2-school_enrollment_primary": [
+   [
+    "102,4%"
+   ]
+  ],
+  "p2-school_enrollment_primary_year": [
+   [
+    "2023 г."
+   ]
+  ],
+  "p2-primary_sub_saharan_africa": [
+   [
+    "102,2%"
+   ]
+  ],
+  "p2-TextBox 3843": [
+   [
+    "Мир, 2024 г."
+   ]
+  ],
+  "p2-school_enrollment_secondary": [
+   [
+    "118,4%"
+   ]
+  ],
+  "p2-school_enrollment_secondary_year": [
+   [
+    "2023 г."
+   ]
+  ],
+  "p2-secondary_sub_saharan_africa": [
+   [
+    "77,3%"
+   ]
+  ],
+  "p2-TextBox 3839": [
+   [
+    "Мир, 2024 г."
+   ]
+  ],
+  "p2-school_enrollment_tertiary": [
+   [
+    "105,9%"
+   ]
+  ],
+  "p2-school_enrollment_tertiary_year": [
+   [
+    "2023 г."
+   ]
+  ],
+  "p2-tertiary_sub_saharan_africa": [
+   [
+    "43,6%"
+   ]
+  ],
+  "p2-tertiary_sub_saharan_africa_caption": [
+   [
+    "Мир, 2024 г."
+   ]
+  ],
+  "p2-gov_exp_on_edu_%_gdp": [
+   [
+    "3,1% ВВП"
+   ]
+  ],
+  "p2-gov_exp_on_edu_%_gdp_year": [
+   [
+    "2022 г."
+   ]
+  ],
+  "p2-gov_sub_saharan_africa": [
+   [
+    "3,6%"
+   ]
+  ],
+  "p2-gov_sub_saharan_africa_caption": [
+   [
+    "Мир, 2023 г."
+   ]
+  ],
+  "p2-edu_source": [
+   [
+    "Источник: ЮНЕСКО"
+   ]
+  ],
+  "p2-edu_explanation": [
+   [
+    "Валовой охват учитывает учащихся всех возрастов и может превышать 100%."
+   ]
+  ],
+  "p1-news_internal_1": [
+   [
+    "Турция ",
+    {
+     "t": "представила",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://www.aa.com.tr/en/economy/turkiye-s-3-year-roadmap-outlines-new-incentives-for-domestic-production-investment-strategy/4049672"
+    },
+    " программу стимулирования внутреннего производства на 2027–2029 гг., предусматривающую расширение льготного финансирования высокотехнологичных производств, поддержку локализации критических компонентов, развитие агропромышленной переработки и увеличение кредитных гарантий для МСП."
+   ]
+  ],
+  "p1-date_internal_1": [
+   [
+    "07.09.2026"
+   ]
+  ],
+  "p1-news_internal_2": [
+   [
+    "Турция ",
+    {
+     "t": "направит",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://www.hurriyetdailynews.com/turkiye-plans-53-billion-liras-for-industrial-projects-228941"
+    },
+    " 1 млрд долл. США на развитие промышленных зон в 2027 г."
+   ]
+  ],
+  "p1-date_internal_2": [
+   [
+    "03.11.2026"
+   ]
+  ],
+  "p1-news_internal_3": [
+   [
+    "Правительство ",
+    {
+     "t": "выделило",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://www.invest.gov.tr/en/news/news-from-turkey/pages/minister-kacir-announces-usd-3-billion-public-funding-program-accelerate-data-center-ai-investments.aspx"
+    },
+    " 3 млрд долл. США на развитие ИИ и ЦОД. Планируется привлечь 10 млрд долл. США частных инвестиций. В рамках инициативы планируется подготовить 100 тыс. специалистов по ИИ, обучить основам использования ИИ 5 млн граждан и создать специальные зоны развития искусственного интеллекта."
+   ]
+  ],
+  "p1-date_internal_3": [
+   [
+    "24.06.2026"
+   ]
+  ],
+  "p1-news_internal_4": [
+   [
+    "Промышленное производство Турции ",
+    {
+     "t": "выросло",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://veriportali.tuik.gov.tr/en/press/58189"
+    },
+    " на 2,6% г./г. в сентябре. Выпуск обрабатывающей промышленности увеличился на 2,6%, добывающей промышленности - на 1,2%, энергетики - на 4%."
+   ]
+  ],
+  "p1-date_internal_4": [
+   [
+    "10.11.2026"
+   ]
+  ],
+  "p1-news_internal_5": [
+   [
+    "Турецкая оборонная компания ASELSAN ",
+    {
+     "t": "построит",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://ssbulten.com.tr/en/gundem/detay/aselsan-to-build-largest-production-complex-after-ankara-on-66-hectare-site-in-malatya--29358"
+    },
+    " производственный комплекс на участке площадью 66 га. Первый завод планируется завершить в августе 2027 г. Проект должен расширить производство отечественной оборонной электроники и поддержать промышленное развитие восточных регионов страны."
+   ]
+  ],
+  "p1-date_internal_5": [
+   [
+    "12.11.2026"
+   ]
+  ],
+  "p2-domestic_agenda_source": [
+   [
+    ""
+   ]
+  ],
+  "p1-news_international_1": [
+   [
+    "Всемирный банк ",
+    {
+     "t": "одобрил",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://www.worldbank.org/en/news/press-release/2026/03/31/world-bank-approves-2-billion-financing-to-strengthen-turkiye-rail-connectivity-across-the-istanbul-strait?trk=article-ssr-frontend-pulse_little-text-block"
+    },
+    " кредит на 2 млрд долл. США для строительства новой железнодорожной линии длиной 127 км через Босфор. Общий пакет финансирования от шести международных банков развития должен составить $6,75 млрд. Проект позволит увеличить пропускную способность грузовых и пассажирских перевозок между Европой и Азией и связать два аэропорта Стамбула с национальной железнодорожной сетью."
+   ]
+  ],
+  "p1-date_international_1": [
+   [
+    "31.03.2026"
+   ]
+  ],
+  "p1-news_international_2": [
+   [
+    "Турция и Китай ",
+    {
+     "t": "договорились",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://www.euronews.com/2026/11/13/china-to-encourage-investment-in-turkish-renewable-energy-with-15bn-solar-and-wind-deal"
+    },
+    " о привлечении 15 млрд долл. США в проекты солнечной и ветровой энергетики: строительство солнечных и ветровых электростанций общей мощностью 7 ГВт, развитие систем накопления энергии и модернизацию электросетей."
+   ]
+  ],
+  "p1-date_international_2": [
+   [
+    "13.11.2026"
+   ]
+  ],
+  "p1-news_international_3": [
+   [
+    "Турция намерена ",
+    {
+     "t": "расширить",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://www.anadoluajansi.gov.tr/en/economy/turkiye-plans-free-trade-expansions-to-boost-exports-in-2027-trade-roadmap/4110070"
+    },
+    " сеть соглашений о свободной торговле с Канадой, Японией, странами Персидского залива и Сирией с целью диверсификации экспортных рынков и расширение доступа турецких компаний к зарубежным рынкам.."
+   ]
+  ],
+  "p1-date_international_3": [
+   [
+    "03.11.2026"
+   ]
+  ],
+  "p1-news_international_4": [
+   [
+    "Турция ",
+    {
+     "t": "расширяет",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://www.ekathimerini.com/IN-DEPTH/ANALYSIS/1305992/TURKEY-TARGETS-MORE-DEFENSE-SALES-AS-WEST-REARMS-ALLIANCES-SHIFT/"
+    },
+    " экспорт вооружений и военной техники, осуществляя поставки в 40 стран мира. Анкара рассчитывает использовать рост оборонных расходов европейских стран для расширения экспорта беспилотников и другой военной продукции, а также для заключения соглашений о совместном производстве."
+   ]
+  ],
+  "p1-date_international_4": [
+   [
+    "08.06.2026"
+   ]
+  ],
+  "p1-news_international_5": [
+   [
+    "Экспорт Турции в Африку ",
+    {
+     "t": "вырос",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://www.aa.com.tr/en/africa/turkiye-s-exports-to-africa-surge-in-h1-as-trade-diplomacy-economic-cooperation-strengthen/3990452"
+    },
+    " на 12% г./г. до 11 млрд долл. США в I полугодии 2026 г. Марокко стало крупнейшим рынком для турецких товаров в Африке — 2,2 млрд долл. США, далее следовали Египет (2 млрд долл. США) и Ливия (1,3 млрд долл. США)."
+   ]
+  ],
+  "p1-date_international_5": [
+   [
+    "08.07.2026"
+   ]
+  ],
+  "p3-international_agenda_source": [
+   [
+    ""
+   ]
+  ],
+  "p1-el_access_year": [
+   [
+    "2024"
+   ]
+  ],
+  "p1-TextBox 3467": [
+   [
+    "2024 г."
+   ]
+  ],
+  "p1-TextBox 3588": [
+   [
+    "2024 г."
+   ]
+  ],
+  "p1-res_comment": [
+   [
+    "0"
+   ]
+  ],
+  "p1-res_star": [
+   [
+    "*"
+   ]
+  ],
+  "p2-food_title": [
+   [
+    "Основа потребления – пшеница"
+   ]
+  ],
+  "p2-food_info": [
+   [
+    "Калорийность рациона, ккал на человека в сутки, 2023 г."
+   ]
+  ],
+  "p2-food_world_total": [
+   [
+    "3 016"
+   ]
+  ],
+  "p2-food_africa_total": [
+   [
+    "3 016"
+   ]
+  ],
+  "p2-food_country_total": [
+   [
+    "3 892"
+   ]
+  ],
+  "p2-food_source": [
+   [
+    "Источник: ФАО, FAOSTAT."
+   ]
+  ],
+  "p2-food_comment": [
+   [
+    ""
+   ]
+  ],
+  "p2-food_comment_brief": [
+   [
+    ""
+   ]
+  ],
+  "p2-food_comment_full": [
+   [
+    ""
+   ]
+  ],
+  "p2-food_comment_source": [
+   [
+    ""
+   ]
+  ]
+ },
+ "charts": {
+  "p1-gdp_chart": {
+   "categories": [
+    "2021",
+    "2022",
+    "2023",
+    "2024",
+    "2025",
+    "2026",
+    "2027",
+    "2028",
+    "2029",
+    "2030",
+    "2031"
+   ],
+   "series": [
+    {
+     "name": "Турция, МВФ",
+     "values": [
+      11.8,
+      5.4,
+      5.0,
+      3.5,
+      3.7,
+      2.7,
+      3.6,
+      4.0,
+      4.0,
+      4.0,
+      4.0
+     ],
+     "kind": "line",
+     "color": "#4190CB"
+    },
+    {
+     "name": "Мир, МВФ",
+     "values": [
+      6.7,
+      3.8,
+      3.3,
+      3.5,
+      3.5,
+      3.1,
+      3.4,
+      3.3,
+      3.2,
+      3.1,
+      3.1
+     ],
+     "kind": "line",
+     "color": "#112C3F"
+    }
+   ],
+   "valAuto": false
+  },
+  "p1-investors_chart": {
+   "kind": "doughnut",
+   "categories": [
+    "Нидерланды",
+    "Германия",
+    "Испания",
+    "Азербайджан",
+    "Люксембург",
+    "Другие страны"
+   ],
+   "series": [
+    {
+     "name": "Доля накопленных ПИИ",
+     "values": [
+      0.19538,
+      0.1036,
+      0.09715,
+      0.07224,
+      0.05189,
+      0.47973999999999994
+     ],
+     "format": "0%"
+    }
+   ],
+   "sourceIndices": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "sourceYear": 2024,
+   "sourceUnit": "percent",
+   "valueScale": 0.01,
+   "sourceAmountsMln": [
+    33043,
+    17521,
+    16430,
+    12218,
+    8775,
+    81136
+   ],
+   "totalInwardMillionUSD": 169123,
+   "nativeTitle": "Основные инвесторы в 2024 г., доля в %"
+  },
+  "p1-debt_treemap": {
+   "kind": "treemap",
+   "nodes": [
+    {
+     "path": [
+      "Международные организации",
+      "Международные организации"
+     ],
+     "value": 0.01770504763551024,
+     "color": "#80B5DC"
+    },
+    {
+     "path": [
+      "Облигации",
+      "Облигации"
+     ],
+     "value": 0.07988456477810618,
+     "color": "#C0DAEE"
+    },
+    {
+     "path": [
+      "Двусторонние кредиты",
+      "ОАЭ"
+     ],
+     "value": 0.0028350832318056445,
+     "color": "#112C3F"
+    },
+    {
+     "path": [
+      "Двусторонние кредиты",
+      "Япония"
+     ],
+     "value": 0.001705404689442391,
+     "color": "#112C3F"
+    },
+    {
+     "path": [
+      "Двусторонние кредиты",
+      "Другие"
+     ],
+     "value": 0.014808433584642077,
+     "color": "#112C3F"
+    }
+   ],
+   "empty": false,
+   "sourceYear": 2024,
+   "sourceUnit": "percent-gdp",
+   "valueScale": 0.01,
+   "totalShare": 0.11693853391950654,
+   "nativeTitle": "Внешний публичный и гарантированный долг, 2024 г., % ВВП"
+  },
+  "p2-inbound_arrivals_chart": {
+   "categories": [
+    "Россия",
+    "Германия",
+    "Великобритания",
+    "Иран",
+    "Болгария",
+    "Прочие"
+   ],
+   "series": [
+    {
+     "name": "Въездные туристические прибытия",
+     "format": "0%",
+     "values": [
+      0.11,
+      0.11,
+      0.07,
+      0.05,
+      0.05,
+      0.61
+     ]
+    }
+   ],
+   "nativeTitle": "Въездные прибытия, доля в %"
+  },
+  "p2-outbound_arrivals_chart": {
+   "categories": [
+    "Греция",
+    "Болгария",
+    "Грузия",
+    "Саудовская Аравия",
+    "Испания",
+    "Прочие"
+   ],
+   "series": [
+    {
+     "name": "Выездные туристические поездки",
+     "format": "0%",
+     "values": [
+      0.12,
+      0.09,
+      0.09,
+      0.07,
+      0.06,
+      0.57
+     ],
+     "labels": {
+      "showVal": true,
+      "showPercent": false,
+      "numFmt": "0%"
+     }
+    }
+   ],
+   "sourceUnit": "fraction",
+   "valueScale": 1,
+   "sourceYear": null,
+   "sourceBook": "data.xlsx",
+   "sourceSheet": "tour",
+   "sourceSumFraction": 1.0,
+   "preserveSourceFractions": true,
+   "sourceIndices": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    "rest"
+   ],
+   "labelNumFmt": "0%",
+   "nativeTitle": "Выездные поездки, доля в %"
+  },
+  "p2-pop_chart": {
+   "categories": [
+    "2000",
+    "2025",
+    "2050"
+   ],
+   "series": [
+    {
+     "name": "Люди до 15 лет",
+     "values": [
+      19768.6585,
+      18434.022,
+      13614.301
+     ],
+     "color": "#4190CB",
+     "kind": "bar"
+    },
+    {
+     "name": "Люди в возрасте 15–59 лет",
+     "values": [
+      40073.91,
+      55651.965,
+      51327.97800000001
+     ],
+     "color": "#80B5DC",
+     "kind": "bar"
+    },
+    {
+     "name": "Люди старше 60 лет",
+     "values": [
+      5583.393,
+      13599.441,
+      26315.779000000002
+     ],
+     "color": "#C0DAEE",
+     "kind": "bar"
+    },
+    {
+     "name": "Медианный возраст, лет (пр. ось)",
+     "values": [
+      24.017,
+      33.463,
+      44.299
+     ],
+     "kind": "line",
+     "axis": "secondary",
+     "color": "#112C3F"
+    }
+   ],
+   "valAuto": true,
+   "valNumFmt": "#,##0.0",
+   "labelNumFmt": "#,##0.0,",
+   "valUnit": 20000
+  },
+  "p2-imp_ru_chart": {
+   "categories": [
+    "Прочее",
+    "Корма и пищевые отходы",
+    "Жиры и масла",
+    "Алюминий",
+    "Медь",
+    "Злаки",
+    "Каменный уголь",
+    "Чёрные металлы",
+    "Нефтепродукты",
+    "Топливо и энергия без каменного угля и нефтепродуктов"
+   ],
+   "valNumFmt": "#,##0",
+   "valUnit": 5000,
+   "labelNumFmt": "#,##0",
+   "series": [
+    {
+     "values": [
+      3789.443228,
+      718.136904,
+      986.161347,
+      1062.212318,
+      1284.686055,
+      1303.849151,
+      3024.446669,
+      3432.983036,
+      9850.532647,
+      16984.795434
+     ],
+     "name": "2025",
+     "labels": {
+      "points": {
+       "0": {
+        "numFmt": "#,##0"
+       },
+       "1": {
+        "numFmt": "#,##0"
+       },
+       "2": {
+        "numFmt": "#,##0"
+       },
+       "3": {
+        "numFmt": "#,##0"
+       },
+       "4": {
+        "numFmt": "#,##0"
+       },
+       "5": {
+        "numFmt": "#,##0"
+       },
+       "6": {
+        "numFmt": "#,##0"
+       },
+       "7": {
+        "numFmt": "#,##0"
+       },
+       "8": {
+        "numFmt": "#,##0"
+       },
+       "9": {
+        "numFmt": "#,##0"
+       }
+      }
+     }
+    }
+   ],
+   "nativeTitle": "Экспорт России, млн долл. США, 2025 г.",
+   "valAuto": true,
+   "valueScale": 1,
+   "valueUnit": "млн долл. США",
+   "sourceUnit": "million-usd"
+  },
+  "p2-exp_ru_chart": {
+   "categories": [
+    "Прочее",
+    "Одежда",
+    "Красители, краски и лаки",
+    "Электрооборудование",
+    "Автомобили и транспорт",
+    "Фрукты и орехи без цитрусовых",
+    "Цитрусовые",
+    "Рыба и морепродукты",
+    "Пластмассы",
+    "Механическое оборудование"
+   ],
+   "valNumFmt": "#,##0",
+   "valUnit": 1000,
+   "labelNumFmt": "#,##0",
+   "series": [
+    {
+     "values": [
+      2832.581956,
+      163.028356,
+      171.900406,
+      246.709602,
+      302.815829,
+      364.983892,
+      458.213545,
+      465.460875,
+      490.692062,
+      1228.071299
+     ],
+     "name": "2025",
+     "labels": {
+      "points": {
+       "0": {
+        "numFmt": "#,##0"
+       },
+       "1": {
+        "numFmt": "#,##0"
+       },
+       "2": {
+        "numFmt": "#,##0"
+       },
+       "3": {
+        "numFmt": "#,##0"
+       },
+       "4": {
+        "numFmt": "#,##0"
+       },
+       "5": {
+        "numFmt": "#,##0"
+       },
+       "6": {
+        "numFmt": "#,##0"
+       },
+       "7": {
+        "numFmt": "#,##0"
+       },
+       "8": {
+        "numFmt": "#,##0"
+       },
+       "9": {
+        "numFmt": "#,##0"
+       }
+      }
+     }
+    }
+   ],
+   "nativeTitle": "Импорт России, млн долл. США, 2025 г.",
+   "valAuto": true,
+   "valueScale": 1,
+   "valueUnit": "млн долл. США",
+   "sourceUnit": "million-usd"
+  },
+  "p1-ethnic_groups_chart": {
+   "categories": [
+    "Турки",
+    "Курды",
+    "Арабы",
+    "Заза",
+    "Остальные"
+   ],
+   "series": [
+    {
+     "name": "Доля населения",
+     "values": [
+      0.77,
+      0.16,
+      0.03,
+      0.02,
+      0.03
+     ],
+     "kind": "doughnut",
+     "labels": {
+      "showPercent": false,
+      "showVal": false,
+      "numFmt": "0.0%"
+     },
+     "format": "0.0%"
+    }
+   ],
+   "showPercent": false,
+   "showVal": false,
+   "labelNumFmt": "0.0%",
+   "sourceIndices": [
+    1,
+    2,
+    3,
+    4,
+    6
+   ],
+   "ethnicityRawShareLabels": true,
+   "ethnicityTotalShare": 101.0
+  },
+  "p1-gdp_structure_treemap": {
+   "nodes": [
+    {
+     "path": [
+      "Сельское, лесное и рыбное хозяйство"
+     ],
+     "value": 0.052000000000000005,
+     "color": "#173A54"
+    },
+    {
+     "path": [
+      "Промышленность"
+     ],
+     "value": 0.0,
+     "color": "#4190CB"
+    },
+    {
+     "path": [
+      "Добыча"
+     ],
+     "value": 0.009000000000000001,
+     "color": "#112C3F"
+    },
+    {
+     "path": [
+      "Обрабатывающая промышленность"
+     ],
+     "value": 0.156,
+     "color": "#4190CB"
+    },
+    {
+     "path": [
+      "Электроэнергетика, газо- и водоснабжение"
+     ],
+     "value": 0.013999999999999999,
+     "color": "#26587E"
+    },
+    {
+     "path": [
+      "Строительство"
+     ],
+     "value": 0.059000000000000004,
+     "color": "#326F9F"
+    },
+    {
+     "path": [
+      "Налоги на продукты за вычетом субсидий"
+     ],
+     "value": 0.0,
+     "color": "#A6B9C6"
+    },
+    {
+     "path": [
+      "Сфера услуг",
+      "Торговля"
+     ],
+     "value": 0.129,
+     "color": "#80B5DC"
+    },
+    {
+     "path": [
+      "Сфера услуг",
+      "Логистика"
+     ],
+     "value": 0.076,
+     "color": "#80B5DC"
+    },
+    {
+     "path": [
+      "Сфера услуг",
+      "Туризм"
+     ],
+     "value": 0.036000000000000004,
+     "color": "#80B5DC"
+    },
+    {
+     "path": [
+      "Сфера услуг",
+      "ИКТ"
+     ],
+     "value": 0.026000000000000002,
+     "color": "#80B5DC"
+    },
+    {
+     "path": [
+      "Сфера услуг",
+      "Финансы"
+     ],
+     "value": 0.036000000000000004,
+     "color": "#80B5DC"
+    },
+    {
+     "path": [
+      "Сфера услуг",
+      "Недвижимость"
+     ],
+     "value": 0.092,
+     "color": "#80B5DC"
+    },
+    {
+     "path": [
+      "Сфера услуг",
+      "Прочие услуги"
+     ],
+     "value": 0.315,
+     "color": "#80B5DC"
+    }
+   ],
+   "empty": false,
+   "econSharePrecision": 1,
+   "totalShare": 100.0,
+   "partial": false,
+   "coveragePrecision": 1
+  },
+  "p1-generation_chart": {
+   "categories": [
+    "Турция"
+   ],
+   "series": [
+    {
+     "name": "Газ",
+     "values": [
+      0.185447
+     ],
+     "color": "#0C1D2A"
+    },
+    {
+     "name": "Уголь",
+     "values": [
+      0.355537
+     ],
+     "color": "#0F2636"
+    },
+    {
+     "name": "Нефтепродукты и прочее ископаемое топливо",
+     "values": [
+      0.002872
+     ],
+     "color": "#183A53",
+     "labels": {
+      "points": {
+       "0": {
+        "delete": true
+       }
+      }
+     }
+    },
+    {
+     "name": "Ветроэнергетика",
+     "values": [
+      0.107054
+     ],
+     "color": "#3373A3"
+    },
+    {
+     "name": "Биоэнергетика",
+     "values": [
+      0.025437
+     ],
+     "color": "#539BD0",
+     "labels": {
+      "points": {
+       "0": {
+        "delete": true
+       }
+      }
+     }
+    },
+    {
+     "name": "Солнечная энергетика",
+     "values": [
+      0.075228
+     ],
+     "color": "#77B0DA"
+    },
+    {
+     "name": "Гидроэнергетика",
+     "values": [
+      0.218533
+     ],
+     "color": "#9BC5E4"
+    },
+    {
+     "name": "Прочие возобновляемые источники",
+     "values": [
+      0.029892
+     ],
+     "color": "#C0DAEE",
+     "labels": {
+      "points": {
+       "0": {
+        "delete": true
+       }
+      }
+     }
+    }
+   ]
+  },
+  "p2-water_chart": {
+   "categories": [
+    "Африка\nюжнее Сахары",
+    "Мир",
+    "Турция"
+   ],
+   "series": [
+    {
+     "name": "Доступ к питьевой воде",
+     "values": [
+      0.675357898711901,
+      0.914529231464627,
+      0.959866257794699
+     ],
+     "format": "0%",
+     "points": {
+      "0": "#4190CB99",
+      "1": "#4190CB99",
+      "2": "#4190CB"
+     }
+    }
+   ],
+   "categoryKeys": [
+    "water_sub_africa",
+    "water_world",
+    "water_country"
+   ],
+   "countryCategoryIndex": 2,
+   "benchmarkCategoryIndex": 1,
+   "benchmarkScope": "world",
+   "regionalBenchmarkCategoryIndex": 0,
+   "regionalBenchmarkScope": "sub-saharan-africa",
+   "sourceValuesPercent": [
+    67.5357898711901,
+    91.4529231464627,
+    95.9866257794699
+   ],
+   "sourceUnit": "percent-population",
+   "valueScale": 0.01,
+   "sourceYear": 2024,
+   "labelNumFmt": "0%",
+   "sourceUrl": "https://data.worldbank.org/indicator/SH.H2O.BASW.ZS",
+   "indicatorCode": "SH.H2O.BASW.ZS",
+   "nativeTitle": "Население, использующее как минимум базовые услуги питьевого водоснабжения, %, 2024 г."
+  },
+  "p1-import_chart": {
+   "categories": [
+    "Прочее",
+    "Органическая химия",
+    "Автомобили и транспорт без легковых автомобилей",
+    "Пластмассы",
+    "Чёрные металлы",
+    "Легковые автомобили",
+    "Золото",
+    "Электрооборудование",
+    "Механическое оборудование",
+    "Топливо и энергия"
+   ],
+   "series": [
+    {
+     "name": "ЕС-27",
+     "values": [
+      0.35463617896163785,
+      0.21143134014170217,
+      0.6848735142786901,
+      0.3879372157272384,
+      0.29935403199591654,
+      0.7671050600367864,
+      0.02535158290672297,
+      0.3017876590722792,
+      0.44214381872772146,
+      0.03125548689637392
+     ],
+     "color": "#173A54"
+    },
+    {
+     "name": "Китай",
+     "values": [
+      0.11754384473967945,
+      0.2520868646959841,
+      0.0985893630489979,
+      0.13513727055059996,
+      0.13909531133676567,
+      0.07885398075035098,
+      3.918355162655916e-05,
+      0.4238522196272341,
+      0.2776841111572422,
+      0.000247484901701929
+     ],
+     "color": "#4190CB"
+    },
+    {
+     "name": "Россия",
+     "values": [
+      0.0625364688360564,
+      0.05295400764648971,
+      0.0010289446342613576,
+      0.02107166300565809,
+      0.15461792397977708,
+      3.8150034386945235e-05,
+      2.234955698671309e-06,
+      0.006561408386605236,
+      0.00823722739183267,
+      0.4775439361908616
+     ],
+     "color": "#80B5DC"
+    },
+    {
+     "name": "США",
+     "values": [
+      0.06946942832040792,
+      0.13254457247526363,
+      0.04088952687735869,
+      0.07588671423778852,
+      0.065230406263238,
+      0.00048322573406722936,
+      0.022320011424858014,
+      0.03721322275260281,
+      0.05479050214708961,
+      0.01748542284463205
+     ],
+     "color": "#C0DAEE"
+    },
+    {
+     "name": "Великобритания",
+     "values": [
+      0.0167490335256207,
+      0.004863243771434812,
+      0.014735998575558726,
+      0.014835956689901446,
+      0.04122114117239867,
+      0.032860806581211995,
+      0.0012686405969067269,
+      0.015693506566371827,
+      0.05887941700864102,
+      0.0012756989521686306
+     ],
+     "color": "#AD1B66"
+    },
+    {
+     "name": "Прочие",
+     "values": [
+      0.3790650456165977,
+      0.3461199712691256,
+      0.15988265258513323,
+      0.3651311797888136,
+      0.30048118525190404,
+      0.12065877686319652,
+      0.951018346564187,
+      0.21489198359490685,
+      0.1582649235674731,
+      0.4721919702142619
+     ],
+     "color": "#D9D9D9B8"
+    }
+   ],
+   "nativeTitle": "Импорт, 2025 г."
+  },
+  "p1-export_chart": {
+   "categories": [
+    "Прочее",
+    "Трикотажная одежда",
+    "Изделия из чёрных металлов",
+    "Чёрные металлы",
+    "Пластмассы",
+    "Драгоценные металлы и камни",
+    "Топливо и энергия",
+    "Электрооборудование",
+    "Механическое оборудование",
+    "Автомобили и транспорт"
+   ],
+   "series": [
+    {
+     "name": "ЕС-27",
+     "values": [
+      0.36054128959792936,
+      0.6040828501486609,
+      0.48109314670954495,
+      0.4336822966167816,
+      0.43708291067307975,
+      0.13879466584871228,
+      0.543482742727673,
+      0.4485304162822279,
+      0.4023700745845998,
+      0.7232042972619346
+     ],
+     "color": "#173A54"
+    },
+    {
+     "name": "Китай",
+     "values": [
+      0.023534053166663238,
+      0.002976656486420374,
+      0.0018994326352969068,
+      0.0013756167362771294,
+      0.001797544907114388,
+      0.0009483839984378806,
+      0.0025892370773241942,
+      0.0032168279980224392,
+      0.006031063065275114,
+      0.000945685631267478
+     ],
+     "color": "#4190CB"
+    },
+    {
+     "name": "Россия",
+     "values": [
+      0.03294605760243613,
+      0.0148293804653741,
+      0.013036143761420762,
+      0.0038497589625302144,
+      0.0437578950062537,
+      0.0010521124170184528,
+      0.005266318462377066,
+      0.013896922082971792,
+      0.04739865654462502,
+      0.008245302862146635
+     ],
+     "color": "#80B5DC"
+    },
+    {
+     "name": "США",
+     "values": [
+      0.07119465111483425,
+      0.03567730590569275,
+      0.038854595448867754,
+      0.0299215138413673,
+      0.04743615381048466,
+      0.08127494171835953,
+      0.03743549624070914,
+      0.06644813237852311,
+      0.08737375475482832,
+      0.02450175659457775
+     ],
+     "color": "#C0DAEE"
+    },
+    {
+     "name": "Великобритания",
+     "values": [
+      0.04295680944760985,
+      0.10541342652155788,
+      0.06409614209078868,
+      0.031192176303594797,
+      0.05379467091591457,
+      0.05588372046558845,
+      0.0887886623961394,
+      0.09148648998305252,
+      0.04911498097469546,
+      0.10668029491632933
+     ],
+     "color": "#AD1B66"
+    },
+    {
+     "name": "Прочие",
+     "values": [
+      0.4688271390705272,
+      0.23702038047229393,
+      0.40102053935408094,
+      0.499978637539449,
+      0.4161308246871529,
+      0.7220461755518834,
+      0.3224375430957771,
+      0.3764212112752023,
+      0.40771147007597636,
+      0.13642266273374432
+     ],
+     "color": "#D9D9D9B8"
+    }
+   ],
+   "nativeTitle": "Экспорт, 2025 г."
+  },
+  "p1-agro_chart": {
+   "categories": [
+    "Ресурсы",
+    "Использование",
+    "Ресурсы",
+    "Использование",
+    "Ресурсы",
+    "Использование",
+    "Ресурсы",
+    "Использование",
+    "Ресурсы",
+    "Использование"
+   ],
+   "series": [
+    {
+     "name": "Потребление и др.",
+     "color": "#112C3F",
+     "values": [
+      null,
+      51.357537599999986,
+      null,
+      9.70042902,
+      null,
+      11.343635650000001,
+      null,
+      7.7018211800000005,
+      null,
+      14.243554789999997
+     ],
+     "labels": {
+      "points": {}
+     }
+    },
+    {
+     "name": "Переработка ",
+     "color": "#4190CB",
+     "values": [
+      null,
+      16.99303149,
+      null,
+      0.75295845,
+      null,
+      1.37809381,
+      null,
+      20.63221208,
+      null,
+      21.53846154
+     ],
+     "labels": {
+      "points": {
+       "3": {
+        "delete": true
+       },
+       "5": {
+        "delete": true
+       }
+      }
+     }
+    },
+    {
+     "name": "Экспорт",
+     "color": "#C0DAEE",
+     "values": [
+      null,
+      7.42681954,
+      null,
+      0.07585227,
+      null,
+      0.57889719,
+      null,
+      9.486e-05,
+      null,
+      1.81462268
+     ],
+     "labels": {
+      "points": {
+       "3": {
+        "delete": true
+       },
+       "5": {
+        "delete": true
+       },
+       "7": {
+        "delete": true
+       },
+       "9": {
+        "delete": true
+       }
+      }
+     }
+    },
+    {
+     "name": "Производство",
+     "color": "#808080",
+     "values": [
+      66.83880246,
+      null,
+      9.2,
+      null,
+      13.3,
+      null,
+      25.250213,
+      null,
+      22,
+      null
+     ],
+     "labels": {
+      "points": {}
+     }
+    },
+    {
+     "name": "Изменение запасов",
+     "color": "#BFBFBF",
+     "values": [
+      0.23737735999999998,
+      null,
+      -0.12812259,
+      null,
+      null,
+      null,
+      3.08391512,
+      null,
+      3.69201751,
+      null
+     ],
+     "labels": {
+      "points": {
+       "0": {
+        "delete": true
+       },
+       "2": {
+        "delete": true
+       },
+       "6": {
+        "delete": true
+       },
+       "8": {
+        "delete": true
+       }
+      }
+     }
+    },
+    {
+     "name": "Импорт",
+     "color": "#D9D9D9",
+     "values": [
+      8.70120881,
+      null,
+      1.45736233,
+      null,
+      0.00062665,
+      null,
+      null,
+      null,
+      11.9046215,
+      null
+     ],
+     "labels": {
+      "points": {
+       "2": {
+        "delete": true
+       },
+       "4": {
+        "delete": true
+       }
+      }
+     }
+    }
+   ],
+   "valAuto": true,
+   "labelNumFmt": "0",
+   "sourceUnit": "million-tonnes",
+   "valueScale": 1,
+   "valUnit": 20,
+   "valMin": -20,
+   "valMax": 80,
+   "stockLayout": "signed-resource-adjustment",
+   "valueUnit": "млн тонн",
+   "sourceYear": 2023,
+   "cropGroups": [
+    "Пшеница",
+    "Сахарная свёкла",
+    "Томаты",
+    "Ячмень",
+    "Остальные"
+   ],
+   "sourceGroups": [
+    {
+     "prefix": "top_2",
+     "sourceName": "Wheat",
+     "name": "Пшеница",
+     "prod": 22,
+     "imp": 11.9046215,
+     "proc": 21.53846154,
+     "exp": 1.81462268,
+     "stockSupply": 3.69201751,
+     "stockUse": 0,
+     "rest": 14.243554789999997,
+     "rawStock": 3.69201751,
+     "residual": 14.243554789999997,
+     "supply": 37.59663901,
+     "positiveSupply": 37.59663901,
+     "use": 37.59663901
+    },
+    {
+     "prefix": "top_1",
+     "sourceName": "Sugar beet",
+     "name": "Сахарная свёкла",
+     "prod": 25.250213,
+     "imp": 0,
+     "proc": 20.63221208,
+     "exp": 9.486e-05,
+     "stockSupply": 3.08391512,
+     "stockUse": 0,
+     "rest": 7.7018211800000005,
+     "rawStock": 3.08391512,
+     "residual": 7.7018211800000005,
+     "supply": 28.33412812,
+     "positiveSupply": 28.33412812,
+     "use": 28.33412812
+    },
+    {
+     "prefix": "top_3",
+     "sourceName": "Tomatoes",
+     "name": "Томаты",
+     "prod": 13.3,
+     "imp": 0.00062665,
+     "proc": 1.37809381,
+     "exp": 0.57889719,
+     "stockSupply": 0,
+     "stockUse": 0,
+     "rest": 11.343635650000001,
+     "rawStock": 0,
+     "residual": 11.343635650000001,
+     "supply": 13.30062665,
+     "positiveSupply": 13.30062665,
+     "use": 13.300626650000002
+    },
+    {
+     "prefix": "top_4",
+     "sourceName": "Barley",
+     "name": "Ячмень",
+     "prod": 9.2,
+     "imp": 1.45736233,
+     "proc": 0.75295845,
+     "exp": 0.07585227,
+     "stockSupply": -0.12812259,
+     "stockUse": 0,
+     "rest": 9.70042902,
+     "rawStock": -0.12812259,
+     "residual": 9.70042902,
+     "supply": 10.52923974,
+     "positiveSupply": 10.65736233,
+     "use": 10.52923974
+    },
+    {
+     "prefix": "others",
+     "sourceName": "Остальные",
+     "name": "Остальные",
+     "prod": 66.83880246,
+     "imp": 8.70120881,
+     "proc": 16.99303149,
+     "exp": 7.42681954,
+     "stockSupply": 0.23737735999999998,
+     "stockUse": 0,
+     "rest": 51.357537599999986,
+     "rawStock": 0.23737735999999998,
+     "residual": 51.357537599999986,
+     "supply": 75.77738862999999,
+     "positiveSupply": 75.77738862999999,
+     "use": 75.77738862999999
+    }
+   ],
+   "nativeTitle": "Сельское хозяйство, млн тонн, 2023 г."
+  },
+  "p1-top_com_chart": {
+   "categories": [
+    "Золото",
+    "Свинец",
+    "Цинк",
+    "Графит",
+    "Вермикулит",
+    "Барит",
+    "Соль",
+    "Сурьма",
+    "Каолин",
+    "Тальк, стеатит и пирофиллит",
+    "Диатомит",
+    "Гипс и ангидрит",
+    "Магнезит",
+    "Хром",
+    "Бурый уголь",
+    "Бентонит",
+    "Полевой шпат",
+    "Перлит",
+    "Борные минералы"
+   ],
+   "series": [
+    {
+     "name": "Share in %",
+     "values": [
+      0.009510254894644209,
+      0.0136622701860251,
+      0.014151221845643389,
+      0.01564167403698029,
+      0.02461249627950638,
+      0.02779064900302067,
+      0.0319128348360342,
+      0.03220256176052,
+      0.04082972361624547,
+      0.04088542346006149,
+      0.06,
+      0.05322960148508446,
+      0.07623473505145645,
+      0.07803500959519717,
+      0.12331504122627,
+      0.133265712233709,
+      0.2471086709818224,
+      0.2720122197341739,
+      0.4486180559413352
+     ]
+    }
+   ],
+   "valCeiling": 1,
+   "valHeadroom": 0.5,
+   "rankChars": 4,
+   "valNumFmt": "0%",
+   "valUnit": 0.2,
+   "labelNumFmt": "0.0%",
+   "sourceIndices": [
+    19,
+    18,
+    17,
+    16,
+    15,
+    14,
+    13,
+    12,
+    11,
+    10,
+    9,
+    8,
+    7,
+    6,
+    5,
+    4,
+    3,
+    2,
+    1
+   ],
+   "valAuto": true,
+   "rankScope": "world",
+   "nativeTitle": "Доля мировой добычи, %, 2024 г."
+  },
+  "p1-fishing_catch_chart": {
+   "kind": "bar",
+   "barDir": "bar",
+   "grouping": "clustered",
+   "categories": [
+    "Прочие",
+    "Мидии, устрицы и двустворчатые моллюски",
+    "Ставриды, каранксы и сериолы",
+    "Карпы, караси и толстолобики",
+    "Тунцы и пеламиды",
+    "Сельди, сардины и анчоусы"
+   ],
+   "series": [
+    {
+     "name": "Вылов",
+     "values": [
+      51.8482,
+      18.22,
+      19.8414,
+      22.747,
+      54.0389,
+      189.299
+     ],
+     "format": "0",
+     "labels": {
+      "points": {
+       "0": {
+        "numFmt": "0"
+       },
+       "1": {
+        "numFmt": "0"
+       },
+       "2": {
+        "numFmt": "0"
+       },
+       "3": {
+        "numFmt": "0"
+       },
+       "4": {
+        "numFmt": "0"
+       },
+       "5": {
+        "numFmt": "0"
+       }
+      }
+     }
+    }
+   ],
+   "valMin": 0,
+   "valMax": 300,
+   "valUnit": 100,
+   "valAuto": true,
+   "labelNumFmt": "0",
+   "valNumFmt": "0",
+   "sourceUnit": "tonnes",
+   "valueScale": 0.001,
+   "valueUnit": "тыс. тонн",
+   "sourceYear": null,
+   "sourceIndices": [
+    6,
+    5,
+    4,
+    3,
+    2,
+    1
+   ],
+   "nativeTitle": "Вылов, тыс. тонн"
+  },
+  "p1-fishing_processed_chart": {
+   "kind": "bar",
+   "barDir": "bar",
+   "grouping": "clustered",
+   "categories": [
+    "Прочие",
+    "Рыбная мука",
+    "Рыба готовая/консерв.",
+    "Рыбное филе замороженное",
+    "Рыбное филе свежее/охлажденное",
+    "Морская рыба замороженная"
+   ],
+   "series": [
+    {
+     "name": "Переработанная продукция",
+     "values": [
+      20.955143,
+      23.404488,
+      26.523,
+      77.086518,
+      86.265921,
+      88.0
+     ],
+     "format": "0",
+     "labels": {
+      "points": {
+       "0": {
+        "numFmt": "0"
+       },
+       "1": {
+        "numFmt": "0"
+       },
+       "2": {
+        "numFmt": "0"
+       },
+       "3": {
+        "numFmt": "0"
+       },
+       "4": {
+        "numFmt": "0"
+       },
+       "5": {
+        "numFmt": "0"
+       }
+      }
+     }
+    }
+   ],
+   "valMin": 0,
+   "valMax": 100.0,
+   "valUnit": 25.0,
+   "valAuto": true,
+   "labelNumFmt": "0",
+   "valNumFmt": "0",
+   "sourceUnit": "tonnes",
+   "valueScale": 0.001,
+   "valueUnit": "тыс. тонн",
+   "sourceYear": null,
+   "sourceIndices": [
+    6,
+    5,
+    4,
+    3,
+    2,
+    1
+   ],
+   "nativeTitle": "Переработанная продукция, тыс. тонн"
+  },
+  "p2-food_chart": {
+   "categories": [
+    "Мир",
+    "Турция"
+   ],
+   "series": [
+    {
+     "name": "Прочее",
+     "color": "#D9D9D980",
+     "values": [
+      null,
+      1596.55
+     ]
+    },
+    {
+     "name": "Пальмовое масло",
+     "color": "#B3C5CE",
+     "values": [
+      null,
+      165.92
+     ]
+    },
+    {
+     "name": "Подсолнечное масло",
+     "color": "#C0DAEE",
+     "values": [
+      null,
+      270.48
+     ]
+    },
+    {
+     "name": "Сахар",
+     "color": "#80B5DC",
+     "values": [
+      null,
+      271.31
+     ]
+    },
+    {
+     "name": "Молоко и молочные продукты",
+     "color": "#4190CB",
+     "values": [
+      null,
+      395.04
+     ]
+    },
+    {
+     "name": "Пшеница",
+     "color": "#112C3F",
+     "values": [
+      null,
+      1192.93
+     ]
+    },
+    {
+     "name": "",
+     "color": "#C0DAEE",
+     "values": [
+      3016,
+      null
+     ]
+    }
+   ],
+   "benchmarkScope": "world",
+   "benchmarkCategoryIndex": 0,
+   "countryCategoryIndex": 1,
+   "totals": [
+    3016,
+    3892.23
+   ],
+   "sourceUnit": "kcal/capita/day",
+   "sourceYear": 2023,
+   "valAuto": true,
+   "nativeTitle": "Калорийность рациона, ккал на человека в сутки, 2023 г."
+  }
+ },
+ "images": {},
+ "tables": {
+  "p2-domestic_agenda_table": {
+   "cells": [
+    [
+     "Дата",
+     "Событие и контекст"
+    ],
+    [
+     "07.09.2026",
+     "Турция представила программу стимулирования внутреннего производства на 2027–2029 гг., предусматривающую расширение льготного финансирования высокотехнологичных производств, поддержку локализации критических компонентов, развитие агропромышленной переработки и увеличение кредитных гарантий для МСП."
+    ],
+    [
+     "03.11.2026",
+     "Турция направит 1 млрд долл. США на развитие промышленных зон в 2027 г."
+    ],
+    [
+     "24.06.2026",
+     "Правительство выделило 3 млрд долл. США на развитие ИИ и ЦОД. Планируется привлечь 10 млрд долл. США частных инвестиций. В рамках инициативы планируется подготовить 100 тыс. специалистов по ИИ, обучить основам использования ИИ 5 млн граждан и создать специальные зоны развития искусственного интеллекта."
+    ],
+    [
+     "10.11.2026",
+     "Промышленное производство Турции выросло на 2,6% г./г. в сентябре. Выпуск обрабатывающей промышленности увеличился на 2,6%, добывающей промышленности - на 1,2%, энергетики - на 4%."
+    ],
+    [
+     "12.11.2026",
+     "Турецкая оборонная компания ASELSAN построит производственный комплекс на участке площадью 66 га. Первый завод планируется завершить в августе 2027 г. Проект должен расширить производство отечественной оборонной электроники и поддержать промышленное развитие восточных регионов страны."
+    ]
+   ],
+   "cellRuns": [
+    [
+     [
+      "Дата"
+     ],
+     [
+      "Событие и контекст"
+     ]
+    ],
+    [
+     [
+      "07.09.2026"
+     ],
+     [
+      "Турция ",
+      {
+       "t": "представила",
+       "u": true,
+       "color": "#AD1B66",
+       "href": "https://www.aa.com.tr/en/economy/turkiye-s-3-year-roadmap-outlines-new-incentives-for-domestic-production-investment-strategy/4049672"
+      },
+      " программу стимулирования внутреннего производства на 2027–2029 гг., предусматривающую расширение льготного финансирования высокотехнологичных производств, поддержку локализации критических компонентов, развитие агропромышленной переработки и увеличение кредитных гарантий для МСП."
+     ]
+    ],
+    [
+     [
+      "03.11.2026"
+     ],
+     [
+      "Турция ",
+      {
+       "t": "направит",
+       "u": true,
+       "color": "#AD1B66",
+       "href": "https://www.hurriyetdailynews.com/turkiye-plans-53-billion-liras-for-industrial-projects-228941"
+      },
+      " 1 млрд долл. США на развитие промышленных зон в 2027 г."
+     ]
+    ],
+    [
+     [
+      "24.06.2026"
+     ],
+     [
+      "Правительство ",
+      {
+       "t": "выделило",
+       "u": true,
+       "color": "#AD1B66",
+       "href": "https://www.invest.gov.tr/en/news/news-from-turkey/pages/minister-kacir-announces-usd-3-billion-public-funding-program-accelerate-data-center-ai-investments.aspx"
+      },
+      " 3 млрд долл. США на развитие ИИ и ЦОД. Планируется привлечь 10 млрд долл. США частных инвестиций. В рамках инициативы планируется подготовить 100 тыс. специалистов по ИИ, обучить основам использования ИИ 5 млн граждан и создать специальные зоны развития искусственного интеллекта."
+     ]
+    ],
+    [
+     [
+      "10.11.2026"
+     ],
+     [
+      "Промышленное производство Турции ",
+      {
+       "t": "выросло",
+       "u": true,
+       "color": "#AD1B66",
+       "href": "https://veriportali.tuik.gov.tr/en/press/58189"
+      },
+      " на 2,6% г./г. в сентябре. Выпуск обрабатывающей промышленности увеличился на 2,6%, добывающей промышленности - на 1,2%, энергетики - на 4%."
+     ]
+    ],
+    [
+     [
+      "12.11.2026"
+     ],
+     [
+      "Турецкая оборонная компания ASELSAN ",
+      {
+       "t": "построит",
+       "u": true,
+       "color": "#AD1B66",
+       "href": "https://ssbulten.com.tr/en/gundem/detay/aselsan-to-build-largest-production-complex-after-ankara-on-66-hectare-site-in-malatya--29358"
+      },
+      " производственный комплекс на участке площадью 66 га. Первый завод планируется завершить в августе 2027 г. Проект должен расширить производство отечественной оборонной электроники и поддержать промышленное развитие восточных регионов страны."
+     ]
+    ]
+   ]
+  },
+  "p3-international_agenda_table": {
+   "cells": [
+    [
+     "Дата",
+     "Событие и контекст"
+    ],
+    [
+     "31.03.2026",
+     "Всемирный банк одобрил кредит на 2 млрд долл. США для строительства новой железнодорожной линии длиной 127 км через Босфор. Общий пакет финансирования от шести международных банков развития должен составить $6,75 млрд. Проект позволит увеличить пропускную способность грузовых и пассажирских перевозок между Европой и Азией и связать два аэропорта Стамбула с национальной железнодорожной сетью."
+    ],
+    [
+     "13.11.2026",
+     "Турция и Китай договорились о привлечении 15 млрд долл. США в проекты солнечной и ветровой энергетики: строительство солнечных и ветровых электростанций общей мощностью 7 ГВт, развитие систем накопления энергии и модернизацию электросетей."
+    ],
+    [
+     "03.11.2026",
+     "Турция намерена расширить сеть соглашений о свободной торговле с Канадой, Японией, странами Персидского залива и Сирией с целью диверсификации экспортных рынков и расширение доступа турецких компаний к зарубежным рынкам.."
+    ],
+    [
+     "08.06.2026",
+     "Турция расширяет экспорт вооружений и военной техники, осуществляя поставки в 40 стран мира. Анкара рассчитывает использовать рост оборонных расходов европейских стран для расширения экспорта беспилотников и другой военной продукции, а также для заключения соглашений о совместном производстве."
+    ],
+    [
+     "08.07.2026",
+     "Экспорт Турции в Африку вырос на 12% г./г. до 11 млрд долл. США в I полугодии 2026 г. Марокко стало крупнейшим рынком для турецких товаров в Африке — 2,2 млрд долл. США, далее следовали Египет (2 млрд долл. США) и Ливия (1,3 млрд долл. США)."
+    ]
+   ],
+   "cellRuns": [
+    [
+     [
+      "Дата"
+     ],
+     [
+      "Событие и контекст"
+     ]
+    ],
+    [
+     [
+      "31.03.2026"
+     ],
+     [
+      "Всемирный банк ",
+      {
+       "t": "одобрил",
+       "u": true,
+       "color": "#AD1B66",
+       "href": "https://www.worldbank.org/en/news/press-release/2026/03/31/world-bank-approves-2-billion-financing-to-strengthen-turkiye-rail-connectivity-across-the-istanbul-strait?trk=article-ssr-frontend-pulse_little-text-block"
+      },
+      " кредит на 2 млрд долл. США для строительства новой железнодорожной линии длиной 127 км через Босфор. Общий пакет финансирования от шести международных банков развития должен составить $6,75 млрд. Проект позволит увеличить пропускную способность грузовых и пассажирских перевозок между Европой и Азией и связать два аэропорта Стамбула с национальной железнодорожной сетью."
+     ]
+    ],
+    [
+     [
+      "13.11.2026"
+     ],
+     [
+      "Турция и Китай ",
+      {
+       "t": "договорились",
+       "u": true,
+       "color": "#AD1B66",
+       "href": "https://www.euronews.com/2026/11/13/china-to-encourage-investment-in-turkish-renewable-energy-with-15bn-solar-and-wind-deal"
+      },
+      " о привлечении 15 млрд долл. США в проекты солнечной и ветровой энергетики: строительство солнечных и ветровых электростанций общей мощностью 7 ГВт, развитие систем накопления энергии и модернизацию электросетей."
+     ]
+    ],
+    [
+     [
+      "03.11.2026"
+     ],
+     [
+      "Турция намерена ",
+      {
+       "t": "расширить",
+       "u": true,
+       "color": "#AD1B66",
+       "href": "https://www.anadoluajansi.gov.tr/en/economy/turkiye-plans-free-trade-expansions-to-boost-exports-in-2027-trade-roadmap/4110070"
+      },
+      " сеть соглашений о свободной торговле с Канадой, Японией, странами Персидского залива и Сирией с целью диверсификации экспортных рынков и расширение доступа турецких компаний к зарубежным рынкам.."
+     ]
+    ],
+    [
+     [
+      "08.06.2026"
+     ],
+     [
+      "Турция ",
+      {
+       "t": "расширяет",
+       "u": true,
+       "color": "#AD1B66",
+       "href": "https://www.ekathimerini.com/IN-DEPTH/ANALYSIS/1305992/TURKEY-TARGETS-MORE-DEFENSE-SALES-AS-WEST-REARMS-ALLIANCES-SHIFT/"
+      },
+      " экспорт вооружений и военной техники, осуществляя поставки в 40 стран мира. Анкара рассчитывает использовать рост оборонных расходов европейских стран для расширения экспорта беспилотников и другой военной продукции, а также для заключения соглашений о совместном производстве."
+     ]
+    ],
+    [
+     [
+      "08.07.2026"
+     ],
+     [
+      "Экспорт Турции в Африку ",
+      {
+       "t": "вырос",
+       "u": true,
+       "color": "#AD1B66",
+       "href": "https://www.aa.com.tr/en/africa/turkiye-s-exports-to-africa-surge-in-h1-as-trade-diplomacy-economic-cooperation-strengthen/3990452"
+      },
+      " на 12% г./г. до 11 млрд долл. США в I полугодии 2026 г. Марокко стало крупнейшим рынком для турецких товаров в Африке — 2,2 млрд долл. США, далее следовали Египет (2 млрд долл. США) и Ливия (1,3 млрд долл. США)."
+     ]
+    ]
+   ]
+  }
+ },
+ "boxes": {},
+ "hidden": []
+}

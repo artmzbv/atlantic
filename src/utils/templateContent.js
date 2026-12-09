@@ -1,4 +1,5 @@
 import countryList from '../data/countries/list.json';
+import countryFlags from '../data/countryFlags.json';
 import { datacenterRankPositions, digitalMetricStyle, digitalMetricValue, isDigitalBenchmark } from './digitalMetricStyle';
 import { externalDebtText, hasExternalDebtRecord } from './externalDebt';
 import { agroDisplayLabel, agroTextStyle } from './agroTextStyle';
@@ -166,6 +167,12 @@ const educationNumber = (value) => {
   const match = raw.match(/^([+-]?\d+(?:[.,]\d+)?)(?:%(?:ВВП)?)?$/u);
   const number = match ? Number(match[1].replace(',', '.')) : NaN;
   return Number.isFinite(number) && number > 0 ? number : null;
+};
+const educationSourceLabel = (value) => {
+  const text = scalar(value).trim();
+  const provider = text.replace(/^Источники?\s*:\s*/iu, '').trim();
+  if (!usable(provider) || !/\p{L}/u.test(provider) || /^(?:н\/д|n\/a|нет данных|no data)$/iu.test(provider)) return '';
+  return /^Источники?\s*:/iu.test(text) ? text : `Источник: ${provider}`;
 };
 const educationPercent = (number) => `${number.toLocaleString('ru-RU', { maximumFractionDigits: 1 })}%`;
 const educationYear = (value) => {
@@ -513,21 +520,36 @@ const digitalPlatformsTable = (element, input) => {
   const rows = new Map((input?.cells || []).map(row => [digitalPlatformSphere(row?.[0]), row]));
   const mergedSphere = 'госуслуги и цифровой id';
   const authoredRows = element.table?.rows || [];
-  return {
-    rowHeights: authoredRows.map(row => row.h),
-    cells: authoredRows.map(({ cells }, index) => {
-      if (index === 0) return [];
-      const sphere = digitalPlatformSphere(cells[0]?.text?.paragraphs);
-      const supplied = rows.get(sphere);
-      const value = (column) => {
-        const direct = digitalPlatformCell(supplied?.[column]);
-        if (direct || sphere !== mergedSphere) return direct || 'н/д';
-        const legacy = ['госуслуги', 'цифровой id'].map(label => digitalPlatformCell(rows.get(label)?.[column]));
-        return [...new Set(legacy.filter(Boolean))].join(' / ') || 'н/д';
+  const cells = authoredRows.map((row, index) => {
+    if (index === 0) return [];
+    const sphere = digitalPlatformSphere(row.cells[0]?.text?.paragraphs);
+    const supplied = input?.byRow ? input.cells[index - 1] : rows.get(sphere);
+    const value = (column) => {
+      const direct = digitalPlatformCell(supplied?.[column]);
+      if (direct || input?.byRow || sphere !== mergedSphere) return direct || 'н/д';
+      const legacy = ['госуслуги', 'цифровой id'].map(label => digitalPlatformCell(rows.get(label)?.[column]));
+      return [...new Set(legacy.filter(Boolean))].join(' / ') || 'н/д';
+    };
+    const label = input?.byRow && digitalPlatformCell(supplied?.[0]);
+    return [label && digitalPlatformSphere(label) !== sphere ? label : null, value(1), value(2)];
+  });
+  const result = { rowHeights: authoredRows.map(row => row.h), cells };
+  if (input?.byRow) {
+    result.cellScales = cells.map((row, index) => row.map((value, column) => {
+      const cell = authoredRows[index].cells[column];
+      if (!value || !cell.text) return null;
+      const [top, right, bottom, left] = cell.margins || [0, 0, 0, 0];
+      const text = {
+        ...cell.text,
+        pad: [left, top, right, bottom],
+        paragraphs: [{ ...cell.text.paragraphs[0], lineSpacing: 1.2 }],
       };
-      return [null, value(1), value(2)];
-    }),
-  };
+      const box = [0, 0, element.table.cols[column], authoredRows[index].h];
+      const { scale } = fitTemplateText({ box, text }, paragraphs(value));
+      return scale < 1 ? scale : null;
+    }));
+  }
+  return result;
 };
 
 const publicFinancesFields = { доходы: 'rev', расходы: 'exp', балансбюджета: 'def', госдолг: 'debt' };
@@ -922,6 +944,11 @@ export const prepareTemplateContent = (country, canonicalContent, targetLayout, 
     const id = element.id;
     const name = element.semanticName || element.name || id.replace(/^p\d+-/, '');
     if (element.hiddenDuplicate) { local.hidden.push(id); continue; }
+    if (element.kind === 'image' && name === 'country_flag' && countryFlags[country.code]) {
+      const flag = countryFlags[country.code];
+      local.images[id] = { url: (process.env.PUBLIC_URL || '') + '/flags/' + flag + '.png', crop: null };
+      continue;
+    }
     const infraLegend = targetLayout.templateId === 'template_3' && selectedProfile && page === 1
       && (/^infra_legend_/.test(name) || (element.groupPath || []).includes('infra_map_legend'));
     const mapImage = canonical.images?.[WORLD_MAP_ID];
@@ -939,7 +966,10 @@ export const prepareTemplateContent = (country, canonicalContent, targetLayout, 
     let value = source[sourceId];
     const raw = rawValue(data, element, sourceId);
     if ((value === undefined || scalar(value) === '') && raw !== undefined && element.text) value = rawText(raw, name);
-    if (targetLayout.templateId === 'template_3' && name === 'digital_platforms_source' && !scalar(value).trim()) continue;
+    if (targetLayout.templateId === 'template_3' && name === 'digital_platforms_source') {
+      if (raw !== undefined) value = paragraphs(scalar(raw).trim());
+      if (value === undefined) continue;
+    }
     if (targetLayout.templateId === 'template_3' && name === 'consumption_subtitle') {
       value = paragraphs(consumptionSubtitle(consumption));
       result.templateTextStyles[id] = { pad: element.text.pad, anchor: element.text.anchor,
@@ -1100,11 +1130,14 @@ export const prepareTemplateContent = (country, canonicalContent, targetLayout, 
         && (name === 'price_mob_internet_benchmark' || element.semanticName === 'fixed_internet_world_reference');
       value = worldDigitalBenchmark ? element.text.paragraphs : paragraphs(element.referenceLabel);
     }
-    if (selectedProfile && targetLayout.templateId === 'template_3' && name === 'TextBox 6'
-      && data.eth_source_basis === 'citizenship' && /^Этнический состав/u.test(sample)) {
-      value = source['p1-ethnic_groups_title'];
-      const [x, y, width, height] = element.box;
-      local.boxes[id] = [x, y, width + 12, height];
+    if (selectedProfile && targetLayout.templateId === 'template_3' && /^Этнический состав/u.test(sample)
+      && ['ethnic_groups_title', 'TextBox 6'].includes(name)) {
+      value = element.text.paragraphs;
+      if (data.eth_source_basis === 'citizenship') {
+        value = source['p1-ethnic_groups_title'] || paragraphs('Гражданство жителей');
+        const [x, y, width, height] = element.box;
+        local.boxes[id] = [x, y, width + 12, height];
+      }
       result.templateTextStyles[id] = { pad: element.text.pad, anchor: element.text.anchor,
         wrap: element.text.wrap, preserveSize: true };
     }
@@ -1238,6 +1271,12 @@ export const prepareTemplateContent = (country, canonicalContent, targetLayout, 
         value = paragraphs(number === null ? '' : `Мир${year ? `, ${year}` : ''}`);
         result.templateTextStyles[id] = { pad: [0, 4.8, 0, 4.8], wrap: false, anchor: 'flex-start', preserveSize: true };
       }
+    }
+    if (targetLayout.templateId === 'template_3' && name === 'edu_source') {
+      const hasEducationData = Object.entries(educationFields).some(([field, world]) =>
+        educationValue(field) !== null || (educationWorld && educationNumber(data[world]) !== null));
+      const supplied = educationSourceLabel(value) || educationSourceLabel(raw);
+      value = paragraphs(supplied || (hasEducationData ? sample : ''));
     }
     if (selectedProfile && name === 'edu_explanation') {
       const filled = Object.keys(educationFields).some((field) => field.startsWith('school_') && educationValue(field) !== null);
@@ -1601,6 +1640,12 @@ export const prepareTemplateContent = (country, canonicalContent, targetLayout, 
           const right = panel.box[0] + panel.box[2] - 8;
           local.boxes[id] = [x, y, Math.max(width, right - x), height];
         }
+      }
+      if (name === 'gdp_str_year' && replacement) {
+        const [x, y, width, height] = element.box;
+        const [left = 0, , right = 0] = element.text.pad || [];
+        const needed = Math.ceil(measureTemplateTextWidth(element, replacement)) + left + right + 1;
+        if (needed > width) local.boxes[id] = [x, y, needed, height];
       }
       if (name === 'enrollment_title') {
         const [x, y, width, height] = element.box;
@@ -2109,6 +2154,51 @@ export const prepareTemplateContent = (country, canonicalContent, targetLayout, 
         });
         result.templateTextStyles[element.id] = { pad: element.text.pad, anchor: element.text.anchor,
           wrap: element.text.wrap, preserveSize: true, ...(compact ? { projectLineSpacing: .9 } : {}) };
+        continue;
+      }
+      if (targetLayout.templateId === 'template_3' && element.name === 'digital_platforms_source') {
+        const table = entries.find(entry => entry.page === page && entry.element.name === 'digital_platforms_table')?.element;
+        const [x, y, width, height] = element.box;
+        const right = table ? table.box[0] + table.box[2] : x + width;
+        const box = [x, y, Math.max(width, right - x), height];
+        const value = local.text[element.id];
+        const style = { ...element.text, wrap: true };
+        let fitted = fitTemplateText({ box, text: style }, value);
+        if (fitted.scale < 1 && style.pad) {
+          const [left, top, right, bottom] = style.pad;
+          style.pad = [left, Math.min(top, 1), right, Math.min(bottom, 1)];
+          fitted = fitTemplateText({ box, text: style }, value);
+        }
+        local.boxes[element.id] = box;
+        local.text[element.id] = fitted.scale < 1 ? fitted.paragraphs : withoutSizing(value);
+        result.templateTextStyles[element.id] = { pad: style.pad, anchor: style.anchor, wrap: style.wrap, preserveSize: true };
+        continue;
+      }
+      if (targetLayout.templateId === 'template_3' && element.name === 'history_text') {
+        const lines = linesOf(source[element.id] ?? data.history ?? []).map(line => line.trim()).filter(Boolean);
+        if (!lines.length) {
+          local.text[element.id] = [[''], ...element.text.paragraphs.slice(1).map(() => false)];
+          continue;
+        }
+        const [x, y, width, height] = element.box;
+        const panel = entries.find(entry => entry.page === page && entry.element.name === 'history_rect')?.element;
+        const citation = entries.find(entry => entry.page === page && entry.element.name === 'history_source')?.element;
+        const panelBottom = panel ? panel.box[1] + panel.box[3] - 8 : y + height;
+        const bottom = citation && scalar(local.text[citation.id]).trim()
+          ? Math.min(panelBottom, citation.box[1] - 3) : panelBottom;
+        const box = [x, y, width, Math.max(height, bottom - y)];
+        const style = {
+          ...element.text,
+          paragraphs: element.text.paragraphs.map(paragraph => ({
+            ...paragraph, spaceAfter: lines.length > element.text.paragraphs.length
+              ? Math.min(paragraph.spaceAfter, 1.5) : paragraph.spaceAfter,
+          })),
+        };
+        const paragraphs = lines.map(line => ({ runs: [line], bullet: style.paragraphs[0].bullet }));
+        const fitted = fitTemplateText({ ...element, box, text: style }, paragraphs);
+        local.boxes[element.id] = box;
+        local.text[element.id] = [...fitted.paragraphs, ...style.paragraphs.slice(lines.length).map(() => false)];
+        result.templateTextStyles[element.id] = { pad: style.pad, anchor: style.anchor, wrap: style.wrap, preserveSize: true };
         continue;
       }
       if (targetLayout.templateId === 'template_3' && element.name === 'generation_title') {

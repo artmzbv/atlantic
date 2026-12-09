@@ -4,12 +4,13 @@ import './DebtRefresh.css';
 const endpoint = '/__debt-refresh';
 const formatPercent = new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 2 });
 const percent = (value) => Number.isFinite(value) ? formatPercent.format(value) : 'нет данных';
-const stateLabels = { idle: '', running: 'Идёт загрузка…', success: 'Данные обновлены', error: 'Не удалось обновить данные' };
+const stateLabels = { paused: 'Загрузка остановлена', idle: '', running: 'Идёт загрузка…', success: 'Данные обновлены', error: 'Не удалось обновить данные' };
 const pollError = 'Не удалось получить состояние загрузки. Проверьте соединение с локальным сервером.';
 
-async function readStatus(method, signal) {
-  const response = await fetch(endpoint, {
-    method, signal, cache: 'no-store', headers: { Accept: 'application/json', 'X-Debt-Refresh': '1' },
+async function readStatus(method, signal, country, service = 'debt', action = '') {
+  const url = '/__' + service + '-refresh' + action + (country ? '/country/' + encodeURIComponent(country) : '');
+  const response = await fetch(url, {
+    method, signal, cache: 'no-store', headers: { Accept: 'application/json', ['X-' + service + '-Refresh']: '1' },
   });
   const payload = await response.json();
   if (!Object.prototype.hasOwnProperty.call(stateLabels, payload?.state)) {
@@ -21,13 +22,12 @@ async function readStatus(method, signal) {
   return payload;
 }
 
-export default function DebtRefresh({ onSnapshot }) {
+export function useDebtRefresh(onSnapshot, service = 'debt') {
   const [status, setStatus] = useState(null);
   const [posting, setPosting] = useState(false);
   const [error, setError] = useState('');
   const [expanded, setExpanded] = useState(false);
   const submission = useRef(null);
-  const available = status !== null;
 
   useEffect(() => () => submission.current?.abort(), []);
   useEffect(() => {
@@ -37,31 +37,31 @@ export default function DebtRefresh({ onSnapshot }) {
     let timer;
     async function poll() {
       try {
-        const data = await readStatus('GET', controller.signal);
+        const data = await readStatus('GET', controller.signal, null, service);
         if (controller.signal.aborted) return;
         setStatus(data);
         onSnapshot?.(data);
         setError(previous => previous === pollError ? '' : previous);
         timer = window.setTimeout(poll, data.state === 'running' ? 2000 : 60000);
       } catch {
-        if (controller.signal.aborted || !available) return;
+        if (controller.signal.aborted) return;
         setError(pollError);
         timer = window.setTimeout(poll, 5000);
       }
     }
     poll();
     return () => { controller.abort(); clearTimeout(timer); };
-  }, [posting, available, onSnapshot]);
+  }, [posting, onSnapshot, service]);
 
-  async function refresh() {
-    if (submission.current || status?.state === 'running') return;
+  async function refresh(country, action = '') {
+    if (submission.current || (status?.state === 'running' && action !== '/stop')) return;
     const controller = new AbortController();
     submission.current = controller;
     setPosting(true);
     setError('');
     setExpanded(true);
     try {
-      const data = await readStatus('POST', controller.signal);
+      const data = await readStatus('POST', controller.signal, country, service, action);
       if (!controller.signal.aborted) {
         setStatus(data);
         onSnapshot?.(data);
@@ -75,15 +75,20 @@ export default function DebtRefresh({ onSnapshot }) {
     }
   }
 
+  const busy = posting || status?.state === 'running';
+  return { status, busy, error, expanded, setExpanded, posting, refresh };
+}
+
+export default function DebtRefresh({ debt }) {
+  const { status, busy, error, expanded, setExpanded, posting } = debt;
   if (!status) return null;
-  const busy = posting || status.state === 'running';
   const rows = Array.isArray(status.rows) ? status.rows : [];
   const updated = status.updatedAt ? new Date(status.updatedAt) : null;
   return (
     <section className="debt-refresh" aria-label="Внешний долг">
       <div className="debt-refresh__actions">
-        <button type="button" className="header__page" onClick={refresh} disabled={busy}>Обновить внешний долг</button>
-        {status.hasFile && <a href={endpoint + '/file'} download>Скачать Excel</a>}
+        <strong>Внешний долг</strong>
+        {status.hasFile && <a href={endpoint + '/file'} download>Excel последней полной выгрузки</a>}
         {rows.length > 0 && <button type="button" className="debt-refresh__toggle"
           aria-expanded={expanded} aria-controls="debt-refresh-table" onClick={() => setExpanded(!expanded)}>
           {expanded ? 'Скрыть данные' : 'Показать данные'}

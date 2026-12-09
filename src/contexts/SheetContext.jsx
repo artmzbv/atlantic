@@ -4,6 +4,7 @@ import { TEMPLATES, resolveTemplate } from '../utils/templates';
 import { prepareTemplateContent } from '../utils/templateContent';
 import { baseContent } from '../utils/countryContent';
 import { worldMapContent } from '../utils/worldMap';
+import { applyFdiRow } from '../utils/liveFdi';
 import { applyDebtBrief } from '../utils/liveDebt';
 import { loadEdits, saveEdits, clearEdits } from '../utils/edits';
 import { DEFAULT_COUNTRY } from '../utils/constants/constants';
@@ -26,6 +27,13 @@ export const SheetProvider = ({ children }) => {
   const [edits, setEdits] = useState(() => loadEdits(DEFAULT_COUNTRY));
   const [debtSnapshot, storeDebtSnapshot] = useState(null);
   const [tradeRows, storeTradeRows] = useState(new Map());
+  const [fdiSnapshot, storeFdiSnapshot] = useState(null);
+  const setFdiSnapshot = useCallback(({ rows, version }) => {
+    if (!Array.isArray(rows) || !version) return;
+    storeFdiSnapshot(previous => previous?.version === version ? previous : {
+      version, rows: new Map(rows.map(row => [row.code, row])),
+    });
+  }, []);
   const setTradeRows = useCallback(rows => {
     storeTradeRows(new Map(rows.map(row => [row.code, row])));
   }, []);
@@ -76,7 +84,8 @@ export const SheetProvider = ({ children }) => {
       const country = { ...base, ...identity, data: { ...base.data, ...identity } };
       return applyDebtBrief(country, debtSnapshot.briefs.get(country.code));
     });
-    return current.map(country => {
+    return current.map(base => {
+      const country = applyFdiRow(base, fdiSnapshot?.rows.get(base.code));
       const update = tradeRows.get(country.code);
       if (!update) return country;
       const charts = { ...country.charts, ...update.charts };
@@ -84,7 +93,7 @@ export const SheetProvider = ({ children }) => {
       return { ...country, hasContent: true, charts, text: { ...country.text, ...update.text },
         data: { ...country.data, ...update.data } };
     });
-  }, [debtSnapshot, tradeRows]);
+  }, [debtSnapshot, tradeRows, fdiSnapshot]);
   const country = useMemo(() => countries.find(item => item.code === code) || countries[0], [countries, code]);
 
   const content = useMemo(() => baseContent(country, edits), [country, edits]);
@@ -116,6 +125,7 @@ export const SheetProvider = ({ children }) => {
     setCountry: setCode,
     setDebtSnapshot,
     setTradeRows,
+    setFdiSnapshot,
     setPage,
     setIsEditing,
     setSelectedId,
@@ -123,7 +133,7 @@ export const SheetProvider = ({ children }) => {
     resetElement,
     resetAll,
   }), [countries, country, countryName, content, sheetContent, sheetLayout, slideSource, activeTemplate.id,
-    page, printing, isEditing, selectedId, edits, updateText, resetElement, resetAll, setDebtSnapshot, setTradeRows]);
+    page, printing, isEditing, selectedId, edits, updateText, resetElement, resetAll, setDebtSnapshot, setTradeRows, setFdiSnapshot]);
 
   return <SheetContext.Provider value={value}>{children}</SheetContext.Provider>;
 };

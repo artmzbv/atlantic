@@ -148,6 +148,30 @@ test('uses the sector accounts year and sources when available, without inheriti
   expect(flat(run({ data: {} }, 'gdp_str_source', 'Источники: АфБР'))).toBe('');
 });
 
+test('uses the reporting period from the structure source and ignores publication dates and lookup zeros', () => {
+  const chart = { 'p1-gdp_structure_treemap': { nodes: [{ value: 1 }] } };
+  const caption = 'Структура добавленной стоимости, % ВВП';
+  const country = (econ_str_source) => ({ data: { econ_str_source }, charts: chart });
+  expect(flat(run(country('Статотдел ООН, выпуск 2026 года · 2024'), 'gdp_str_year'))).toBe(caption + ', 2024 г.');
+  expect(flat(run(country('Статотдел ООН · 2024/25 фин. год'), 'gdp_str_year'))).toBe(caption + ', 2024/25 фин. год');
+  expect(flat(run(country('https://example.org/report-2026.pdf'), 'gdp_str_year'))).toBe(caption);
+  expect(flat(run(country(0), 'gdp_str_source'))).toBe('');
+});
+
+test('shows only the structure publisher and factual coverage, excluding methodological comments', () => {
+  const treemap = { nodes: [{ value: .88 }], partial: true, totalShare: 88 };
+  const charts = { 'p1-gdp_structure_treemap': treemap };
+  const data = {
+    econ_str_source: 'Всемирный банк, WDI · 2018 · текущие цены. Отраслевая разбивка по национальной статистике.',
+    econ_coverage_note: 'Пояснение к методике расчёта.',
+  };
+  expect(flat(run({ data, charts }, 'gdp_str_source'))).toBe('Источник: Всемирный банк. Показано 88% ВВП.');
+  expect(flat(run({ data, charts: { 'p1-gdp_structure_treemap': { ...treemap, totalShare: 123 } } }, 'gdp_str_source')))
+    .toBe('Источник: Всемирный банк.');
+  expect(flat(run({ data: { econ_str_source: 'https://www.example.org/accounts' }, charts }, 'gdp_str_source')))
+    .toBe('Источник: example.org. Показано 88% ВВП.');
+});
+
 test('binds the two active trade headings, their own years, and the authored units', () => {
   expect(flat(run(vietnam, 'import_title'))).toBe('Главная группа импорта – интегральные схемы');
   expect(flat(run(usa, 'export_title'))).toBe('Главная группа экспорта – механическое оборудование');

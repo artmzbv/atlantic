@@ -78,3 +78,23 @@ test('retains the authored frame and source when country platform data is absent
   expect(result.text[sourceId]).toBeUndefined();
   expect(applyContent(sourceElement, result).text).toEqual(sourceElement.text);
 });
+
+test.each([false, true])('uses all Sheet1 fields in row order, forPowerPoint=%s', (forPowerPoint) => {
+  const values = {
+    digital_platforms_table: { byRow: true, cells: [
+      ['Госуслуги и цифровой ID', 'Портал', 'Доступен'],
+      ['Цифровые платежи', 'Платёжная система', 'Работает'],
+      ['Маркетплейсы', 'Сервис', 'С 2024 года'],
+      ['Городские сервисы', 'Приложение', 'Длинное описание охвата платформы '.repeat(5).trim()],
+    ] },
+    digital_platforms_source: [['Источники – portal.example, payment.example']],
+  };
+  const page = prepareTemplateContent({ ...testCountry, data: values }, {}, target, { forPowerPoint }).pageOverrides[2];
+  expect(renderedRows(page)).toEqual([authoredRows[0], ...values.digital_platforms_table.cells]);
+  expect(page.tables[tableId].cellScales[4][2]).toBeLessThan(1);
+  expect(page.text[sourceId][0].runs?.[0]?.t ?? page.text[sourceId][0][0]).toBe(values.digital_platforms_source[0][0]);
+
+  const blank = prepareTemplateContent({ ...testCountry, data: { digital_platforms_source: [['']] } },
+    {}, target, { forPowerPoint }).pageOverrides[2];
+  expect(blank.text[sourceId]).toEqual([['']]);
+});

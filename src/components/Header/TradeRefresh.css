@@ -1,0 +1,90 @@
+.trade-refresh {
+  grid-area: 1 / 3 / span 2;
+  display: grid;
+  grid-template-rows: subgrid;
+  align-self: stretch;
+  min-width: 0;
+  padding-left: 12px;
+  border-left: 1px solid var(--color-line);
+  font-size: var(--font-size-s);
+}
+
+.trade-refresh__filters, .trade-refresh__starts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+.trade-refresh__filters {
+  position: relative;
+  grid-row: 1;
+  align-self: center;
+  font-size: var(--font-size-m);
+}
+.trade-refresh__picker,
+.trade-refresh__picker .country-select__control,
+.trade-refresh__picker .country-select__field,
+.trade-refresh__start {
+  width: 100%;
+  min-width: 0;
+}
+.trade-refresh__picker .country-select__card {
+  width: 100%;
+  box-sizing: border-box;
+  container: picker-list / inline-size;
+}
+.trade-refresh__picker .country-select__row {
+  grid-template-columns: 1em minmax(0, 1fr);
+  column-gap: 4px;
+  overflow-wrap: anywhere;
+}
+@container picker-list (max-width: 10rem) {
+  .trade-refresh__picker .country-select__row {
+    display: block;
+    padding-inline: 2px;
+    font-size: var(--font-size-s);
+    line-height: 1.4;
+  }
+  .trade-refresh__picker .country-select__check:not(:empty) { margin-right: 3px; }
+}
+.trade-refresh__starts { margin: var(--gap-xs) 0; font-size: var(--font-size-m); }
+.trade-refresh__start { justify-content: center; }
+.trade-refresh__start:disabled { color: var(--color-ink-muted); cursor: default; }
+.trade-refresh__start:enabled:hover { background: var(--color-bg); }
+
+/* Кнопки и журнал загрузки занимают отдельную строку под фильтрами.
+   Длинный ответ Comtrade прокручивается внутри панели. */
+.trade-refresh__activity {
+  grid-row: 2;
+  height: calc(6.5em + var(--gap-xs) + 3lh);
+  overflow: auto;
+  scrollbar-gutter: auto;
+}
+
+.trade-refresh__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+}
+
+.trade-refresh__actions button { white-space: normal; }
+.trade-refresh__actions a { color: inherit; }
+.trade-refresh [role="status"]:not(:empty) { display: block; margin-top: var(--gap-xs); overflow-wrap: anywhere; }
+.trade-refresh progress { width: 36px; height: 6px; margin-right: 5px; vertical-align: middle; }
+
+@media (max-width: 860px) {
+  .trade-refresh {
+    grid-area: 2 / 2 / span 2;
+    padding-left: var(--gap-s);
+  }
+}
+
+@media (max-width: 580px) {
+  .header__controls { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
+  .trade-refresh__activity {
+    margin-top: var(--gap-xs);
+    height: calc(5em + var(--gap-s) + 4lh);
+  }
+}
+
+@media print { .trade-refresh { display: none; } }

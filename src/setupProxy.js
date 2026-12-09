@@ -16,6 +16,7 @@ const path = require('path');
 const { installPdf } = require('./server/exportPdf');
 const { installDebtRefresh } = require('./server/debtRefresh');
 const { installTradeRefresh } = require('./server/tradeRefresh');
+const { installFdiRefresh } = require('./server/fdiRefresh');
 
 const FILE = path.join(__dirname, 'data', 'slide', 'choice.json');
 const ROUTE = '/__slide-choice';
@@ -167,6 +168,7 @@ const install = (app, file = FILE) => {
   installPdf(app);
   installDebtRefresh(app);
   installTradeRefresh(app);
+  installFdiRefresh(app);
   app.post(ROUTE, (request, response) => {
     if (!ownPage(request)) {
       response.status(403).end();

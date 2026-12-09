@@ -206,6 +206,39 @@ def public_finances_columns(headers):
     return {field: normalized.index(field) for field in PUBLIC_FINANCES_FIELDS if normalized.count(field) == 1}
 
 
+HISTORY_FIELDS = tuple(f'hist_{kind}_{index}' for index in range(1, 16) for kind in ('year', 'text'))
+
+
+def history_lines(record):
+    lines = []
+    for index in range(1, 16):
+        year = record.get(f'hist_year_{index}')
+        text = record.get(f'hist_text_{index}')
+        if isinstance(year, (int, float)) and not isinstance(year, bool) and year and float(year).is_integer():
+            year = str(int(year))
+        if not isinstance(year, str) or not year.strip() or year.strip() == '0':
+            continue
+        if not isinstance(text, str) or not text.strip() or text.strip() == '0':
+            continue
+        lines.append(f'{year.strip()} – {text.strip()}'.replace('\u2014', '–'))
+    return lines
+
+
+DIGITAL_PLATFORM_FIELDS = tuple(
+    f'{field}_{index}' for index in range(1, 5) for field in ('sphere', 'platform', 'status')
+)
+
+
+def digital_platform_values(row, start, source_column):
+    def text(index):
+        value = row[index]
+        return value.replace('\u2014', '–') if isinstance(value, str) and value != '0' else ''
+
+    cells = [[text(index + column) for column in range(3)] for index in range(start, start + 12, 3)]
+    return {'digital_platforms_table': {'cells': cells, 'byRow': True},
+            'digital_platforms_source': [[text(source_column) if source_column is not None else '']]}
+
+
 def table_from_workbook(path):
     table = read_workbook_table(path, 'Sheet1')
     wb_values = wb_source_values(path)
@@ -221,6 +254,12 @@ def table_from_workbook(path):
             key = f'{keys[index - 1]} year'
         keys.append(key)
     fiscal_columns = public_finances_columns(keys)
+    has_history = any(key in seen for key in HISTORY_FIELDS)
+    platforms = next((index for index, key in enumerate(keys) if key == 'sphere_1'
+                      and tuple(keys[index:index + len(DIGITAL_PLATFORM_FIELDS)]) == DIGITAL_PLATFORM_FIELDS), None)
+    platforms_source = (platforms + len(DIGITAL_PLATFORM_FIELDS) if platforms is not None else None)
+    if platforms_source is not None and keys[platforms_source:platforms_source + 1] != ['Источник на слайде']:
+        platforms_source = None
     result = {}
     for row in table.rows:
         record = clean_record({key: value for key, value in zip(keys, row) if key not in PUBLIC_FINANCES_ALIASES} |
@@ -228,6 +267,10 @@ def table_from_workbook(path):
         name = record.get('name_IMF')
         if not name:
             continue
+        if has_history:
+            record['history'] = history_lines(record)
+        if platforms is not None:
+            record.update(digital_platform_values(row, platforms, platforms_source))
         # Alias нужен старым builder-функциям; исходный gdp_2022 тоже сохранён.
         if 'gdp_2022_imf' not in record and 'gdp_2022' in record:
             record['gdp_2022_imf'] = record['gdp_2022']
@@ -816,7 +859,12 @@ def run_languages_religions_import(legacy, only=None, *, languages_only=False):
 def build_current_languages_ethnicity(record):
     """Keep source percentages as values; never renormalize a partial composition."""
     text = build_current_languages(record)
-    divisor = 100 if record.get('eth_value_unit') == 'percent' else 1
+    unit = record.get('eth_value_unit')
+    shares = [numeric(record.get(f'eth_value_{index}')) for index in range(1, 7)]
+    # Sheet1 profiles can provide percentage points without carrying unit metadata.
+    percent = unit == 'percent' or (unit not in ('percent', 'fraction')
+                                     and any(share is not None and 1 < share <= 100 for share in shares))
+    divisor = 100 if percent else 1
     pairs, source_indices = [], []
     for index in range(1, 7):
         name, value = record.get(f'eth_name_{index}'), numeric(record.get(f'eth_value_{index}'))

@@ -314,7 +314,7 @@ const applyTable = (table, replacement) => {
           cells: row.cells.map((cell, cellIndex) => (
             cells[cellIndex] === undefined || cells[cellIndex] === null
               ? cell
-              : replaceCellText(cell, cells[cellIndex], replacement.scale)
+              : replaceCellText(cell, cells[cellIndex], replacement.cellScales?.[rowIndex]?.[cellIndex] ?? replacement.scale)
           )),
         };
       }),

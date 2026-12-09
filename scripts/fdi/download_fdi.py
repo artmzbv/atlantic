@@ -348,7 +348,14 @@ def _dip_save(path, payload):
         with NamedTemporaryFile("w", encoding="utf-8", dir=path.parent, delete=False) as stream:
             tmp = Path(stream.name)
             json.dump(envelope, stream, ensure_ascii=False, separators=(",", ":"), allow_nan=False)
-        os.replace(tmp, path)
+        for attempt in range(7):
+            try:
+                os.replace(tmp, path)
+                break
+            except PermissionError as exc:
+                if attempt == 6 or getattr(exc, "winerror", None) not in (5, 32, 33):
+                    raise
+                time.sleep(0.1 * (attempt + 1))
     finally:
         if tmp is not None:
             tmp.unlink(missing_ok=True)
@@ -480,12 +487,14 @@ def _dip_rows(raw, version, countries, first, last, *, totals_only=False):
     return release, values
 
 
-def _dip_results_for_group(cache, countries, year, exact_year, force, version, status):
+def _dip_results_for_group(cache, countries, year, exact_year, force, version, status, *, allow_missing=False, check_release=None):
     first = year if exact_year else DIP_FIRST_YEAR
     status(f"Проверяю доступные публикации за {first}–{year} гг.")
     url = _dip_url(version, countries, first, year, partner="G001")
     release, totals = _dip_rows(_dip_request(url, DIP_XML, status, allow_empty=True),
                                 version, countries, first, year, totals_only=True)
+    if check_release and release:
+        check_release(release)
     selected = {}
     missing = []
     for code in countries:
@@ -495,7 +504,7 @@ def _dip_results_for_group(cache, countries, year, exact_year, force, version, s
             continue
         y, _, basis = max(choices)
         selected[code] = (y, basis, totals[code, y, basis]["G001"]["OBS_VALUE"])
-    if missing:
+    if missing and not allow_missing:
         span = str(year) if exact_year else f"{first}–{year}"
         raise ValueError(f"Для {', '.join(missing)} в IMF DIP отсутствует опубликованный мировой итог (G001) за {span}.")
     results, todo = {}, defaultdict(list)
@@ -525,7 +534,7 @@ def _dip_results_for_group(cache, countries, year, exact_year, force, version, s
             _dip_save(cache / version / code / f"{y}.json",
                       {"stamp": [version, code, y, basis, release, total], "result": result})
             results[code] = result
-    return results, len(countries) - sum(map(len, todo.values()))
+    return results, len(selected) - sum(map(len, todo.values()))
 
 
 def _dip_offline_country(cache, version, code, year, exact_year):
@@ -738,7 +747,7 @@ def _fdi_save_formulas(workbook, folder, cache, target):
     output.replace(target)
 
 
-def write_fdi_workbook(root, rows, dataset):
+def write_fdi_workbook(root, rows, dataset, *, missing=None):
     """Записать лист, совместимый с шаблоном fdi, русскую сводку и данные источника."""
     if not rows:
         raise ValueError("Нет данных для записи в Excel.")
@@ -829,6 +838,12 @@ def write_fdi_workbook(root, rows, dataset):
     for sheet, region in ((fdi, f"A1:T{len(rows)+1}"), (summary, f"A1:T{len(rows)+1}"),
                           (sources, f"A12:J{12+len(rows)}"), (raw, f"A1:L{raw_row}")):
         sheet.auto_filter.ref = region
+    if missing:
+        gaps = book.create_sheet("Нет данных")
+        gaps.append(["ISO-3", "Страна", "Причина"])
+        for code, reason in missing.items():
+            gaps.append([code, FDI_COUNTRY_LABELS.get(code, (code, code))[1], reason])
+        _fdi_header(gaps, 1, ["ISO-3", "Страна", "Причина"], [12, 38, 68], "A2")
     folder = Path(root) / "outputs"
     folder.mkdir(parents=True, exist_ok=True)
     stamp = datetime.now().strftime("%Y%m%d_%H%M%S_%f")
@@ -845,6 +860,234 @@ def write_fdi_workbook(root, rows, dataset):
     finally:
         book.close()
     return target
+
+
+def fdi_dashboard_modules():
+    # Только режим дашборда использует общий словарь и транзакцию Excel.
+    scripts = Path(__file__).resolve().parents[1]
+    if str(scripts) not in sys.path:
+        sys.path.insert(0, str(scripts))
+    from debt.download_debt import COUNTRY_DICTIONARY, country_name, sheet_country_code, single_writer
+    from workbook_update import excel_book, same
+    return COUNTRY_DICTIONARY, country_name, sheet_country_code, single_writer, excel_book, same
+
+
+def fdi_columns(header):
+    columns = {}
+    for key in FDI_HEADERS:
+        if header.count(key) != 1:
+            raise ValueError(f"В листе fdi нужен ровно один столбец {key}.")
+        columns[key] = header.index(key)
+    return columns
+
+
+def fdi_row_values(item):
+    values = [item["name"], item["year"], float(item["world"]),
+              {"O": "official_reported", "SCC": "mirror_derived"}[item["basis"]], item["count"]]
+    for partner in item["top"]:
+        values.extend([partner["name"], float(partner["amount"]),
+                       float(partner["share"]) if partner["share"] is not None else None])
+    return dict(zip(FDI_HEADERS, values + [None] * (len(FDI_HEADERS) - len(values)), strict=True))
+
+
+def sync_fdi(path, items):
+    from itertools import groupby
+    if not items:
+        return 0, []
+    _, country_name, resolve, _, excel_book, same = fdi_dashboard_modules()
+    changed, older = 0, []
+    with excel_book(path, "fdi") as (book, write):
+        sheet = book.Worksheets("fdi")
+        used = sheet.UsedRange
+        last = used.Row + used.Rows.Count - 1
+        width = used.Column + used.Columns.Count - 1
+        headers = list(sheet.Range(sheet.Cells(2, 1), sheet.Cells(2, width)).Value2[0])
+        cols = fdi_columns(headers)
+        grid = sheet.Range(sheet.Cells(2, 1), sheet.Cells(last, max(cols.values()) + 1))
+        old, formulas = grid.Value2, grid.Formula
+        ids = {}
+        for n, row in enumerate(old[1:], 3):
+            name = row[cols["recipient_name"]]
+            if not name:
+                continue
+            code = resolve([name])
+            if not code or code in ids:
+                raise ValueError(f"Страна в fdi, строка {n}, не распознана однозначно: {name}.")
+            ids[code] = n
+        for item in items:
+            code = item["code"]
+            n = ids.get(code)
+            existing = n is not None
+            if not existing:
+                last += 1
+                n = last
+            row = old[n-2] if existing else [None] * len(headers)
+            prior_year = row[cols["year"]]
+            if isinstance(prior_year, (int, float)) and prior_year > item["year"]:
+                older.append(code)
+                continue
+            values = fdi_row_values(item)
+            values["recipient_name"] = row[cols["recipient_name"]] if existing else country_name(code)
+            edits = {}
+            derived = []
+            for key, value in values.items():
+                j = cols[key]
+                formula = formulas[n-2][j] if existing else None
+                if isinstance(formula, str) and formula.startswith("="):
+                    if not key.endswith("_share_pct"):
+                        if same(row[j], value):
+                            continue
+                        raise ValueError(f"Запись прервана: fdi!{get_column_letter(j+1)}{n} содержит формулу.")
+                    # Оставляем собственную формулу Excel при смене сумм.
+                    derived.append((key, j, value))
+                elif not same(row[j], value):
+                    edits[j] = value
+            for _, run in groupby(enumerate(sorted(edits)), lambda pair: pair[1]-pair[0]):
+                columns = [col for _, col in run]
+                area = sheet.Range(sheet.Cells(n, columns[0]+1), sheet.Cells(n, columns[-1]+1))
+                batch = tuple(edits[col] for col in columns)
+                write(area, "Value2", batch[0] if len(batch)==1 else (batch,))
+            dirty = bool(edits)
+            if derived:
+                area = sheet.Range(sheet.Cells(n, 1), sheet.Cells(n, max(cols.values())+1))
+                if dirty:
+                    area.Calculate()
+                for key, j, value in derived:
+                    if same(sheet.Cells(n, j+1).Value2, value):
+                        continue
+                    # Старая формула без проверки знаменателя даёт ошибку при нулевом итоге.
+                    amount = get_column_letter(cols[key.replace("_share_pct", "_usd_mn")]+1) + str(n)
+                    total = "$" + get_column_letter(cols["total_inward_usd_mn"]+1) + str(n)
+                    if value is not None:
+                        raise ValueError(f"Доля МВФ расходится с формулой fdi!{get_column_letter(j+1)}{n}.")
+                    write(sheet.Cells(n, j+1), "Formula", f'=IF(OR({amount}="",{total}<=0),"",ROUND({amount}/{total}*100,3))')
+                    dirty = True
+            if dirty:
+                area = sheet.Range(sheet.Cells(n, 1), sheet.Cells(n, max(cols.values())+1))
+                area.Calculate()
+                actual = area.Value2[0]
+                if any(not same(actual[cols[k]], v) for k,v in values.items()):
+                    raise ValueError(f"Проверка записанной строки fdi для {code} не пройдена.")
+                changed += 1
+    return changed, older
+
+
+def read_fdi_dashboard(path, root):
+    from openpyxl import load_workbook
+    _, _, resolve, _, _, _ = fdi_dashboard_modules()
+    labels = {name: ru for name, ru in FDI_COUNTRY_LABELS.values()}
+    cache = root / ".imf-dip-cache"
+    latest = _dip_read(cache / "latest.json") or {}
+    if latest.get("version"):
+        meta = _dip_read(cache / latest["version"] / "metadata.json") or {}
+        labels.update({name: FDI_COUNTRY_LABELS[code][1] for code,name in meta.get("names", {}).items()
+                       if code in FDI_COUNTRY_LABELS})
+    book = load_workbook(path, read_only=True, data_only=True)
+    try:
+        stream = book["fdi"].iter_rows(min_row=2, values_only=True)
+        cols = fdi_columns(next(stream))
+        result = []
+        seen = set()
+        for row in stream:
+            if row[cols["year"]] is None or row[cols["total_inward_usd_mn"]] is None:
+                continue
+            code = resolve([row[cols["recipient_name"]]])
+            if not code or code in seen:
+                raise ValueError("Неоднозначная строка страны на листе fdi.")
+            seen.add(code)
+            rec = {key:row[col] for key,col in cols.items()}
+            partners = []
+            for i in range(1,6):
+                name = rec[f"investor_{i}"]
+                partners.append(dict(name=name, ru=labels.get(name, name), amount=rec[f"investor_{i}_usd_mn"],
+                                     share=rec[f"investor_{i}_share_pct"]))
+            result.append(dict(code=code, year=rec["year"], total=rec["total_inward_usd_mn"],
+                               basis=rec["total_basis"], count=rec["investors_reported"], partners=partners))
+        return result
+    finally:
+        book.close()
+
+
+def refresh_fdi_dashboard(root, book, country=None, resume=False):
+    dictionary, _, _, single_writer, _, _ = fdi_dashboard_modules()
+    if country is not None and country not in dictionary:
+        raise ValueError("Страны нет в словаре дашборда.")
+    if not book.is_file():
+        raise FileNotFoundError(book)
+    scope = [country] if country else list(dictionary)
+    year = date.today().year
+    cache = root / ".imf-dip-cache"
+    control = cache / "dashboard"
+    key = country or "all"
+    checkpoint = control / (key + ".json")
+    stop_file = control / (key + ".stop")
+
+    def report(message):
+        print("PROGRESS " + message, flush=True)
+
+    with single_writer(control):
+        meta = _dip_metadata(cache, offline=False, force=True, status=report)
+        version, names = meta["version"], meta["names"]
+        _dip_save(cache / "latest.json", {"version":version})
+        state = _dip_read(checkpoint) if resume else None
+        if not state or (state["version"],state["year"],state["scope"]) != (version,year,scope):
+            state = {"version":version, "year":year, "scope":scope, "results":[], "missing":{}, "done":0}
+        _dip_save(checkpoint, state)
+
+        def stopped():
+            if stop_file.exists():
+                print("PAUSED Загрузка ПИИ остановлена. Проверено стран: " + str(state["done"]) + ".", flush=True)
+                return True
+            return False
+
+        for start in range(state["done"], len(scope), 12):
+            if stopped():
+                return
+            group = scope[start:start+12]
+            lookup = {}
+            for iso in group:
+                dip = next((v for v in (iso, dictionary[iso]["imf_code"]) if v in names), None)
+                if dip:
+                    if dip in lookup:
+                        raise ValueError(f"Повтор кода МВФ {dip} в словаре стран.")
+                    lookup[dip] = iso
+                else:
+                    state["missing"][iso] = "Страна отсутствует в справочнике IMF DIP."
+            if lookup:
+                def progress(message):
+                    report(f"{start}/{len(scope)} · {message}")
+                def check_release(release):
+                    if "release" in state and state["release"] != release:
+                        raise RuntimeError("Выпуск МВФ изменился. Нажмите «Обновить», чтобы загрузить единый выпуск.")
+                    state["release"] = release
+                rows, _ = _dip_results_for_group(cache, list(lookup), year, False, True, version, progress,
+                                                 allow_missing=True, check_release=check_release)
+                state["results"].extend(rows.values())
+                for dip, iso in lookup.items():
+                    if dip not in rows:
+                        state["missing"][iso] = "МВФ не опубликовал мировой итог."
+            state["done"] = start + len(group)
+            _dip_save(checkpoint, state)
+            report(f'Проверено стран: {state["done"]} из {len(scope)}.')
+        if stopped():
+            return
+        dataset = {"version":version, "names":names, "results":state["results"], "offline":False}
+        items = prepare_fdi_rows(dataset)
+        by_dip = {next((v for v in (iso, dictionary[iso]["imf_code"]) if v in names), iso):iso for iso in scope}
+        for item in items:
+            item["code"] = by_dip[item["code"]]
+        report("Сравниваю данные МВФ с листом fdi.")
+        changed, older = sync_fdi(book, items)
+        if not country and items:
+            folder = root / "outputs"
+            folder.mkdir(exist_ok=True)
+            with TemporaryDirectory(dir=folder) as temp:
+                output = write_fdi_workbook(Path(temp), items, dataset, missing=state["missing"])
+                os.replace(output, folder / "ПИИ_все_страны.xlsx")
+        checkpoint.unlink(missing_ok=True)
+        stop_file.unlink(missing_ok=True)
+        print(f'ПИИ · проверено {len(scope)}, с данными {len(items)}, обновлено строк {changed}, '
+              f'без публикации {len(state["missing"])}, сохранено более новых строк {len(older)}.', flush=True)
 
 
 def run_export(root, selected, year, exact_year, force, offline, phase, note):
@@ -879,7 +1122,21 @@ def main(argv=None):
     parser.add_argument("--exact-year", action=argparse.BooleanOptionalAction, default=EXACT_YEAR, help="Только указанный год.")
     parser.add_argument("--force", action=argparse.BooleanOptionalAction, default=FORCE_DOWNLOAD, help="Повторно скачать данные.")
     parser.add_argument("--offline", action=argparse.BooleanOptionalAction, default=OFFLINE, help="Собрать книгу из локального кэша.")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--dashboard", type=Path, help="Сверить данные МВФ и обновить лист fdi.")
+    mode.add_argument("--read-dashboard", type=Path, help="Прочитать сохранённый лист fdi для дашборда.")
+    parser.add_argument("--country", metavar="ISO3", help="Одна страна в режиме дашборда.")
+    parser.add_argument("--resume", action="store_true", help="Продолжить прерванное обновление ПИИ.")
     args = parser.parse_args(argv)
+    root = Path(__file__).resolve().parent
+    if args.read_dashboard:
+        print(json.dumps(read_fdi_dashboard(args.read_dashboard.resolve(strict=True), root), ensure_ascii=False, allow_nan=False))
+        return
+    if args.dashboard:
+        refresh_fdi_dashboard(root, args.dashboard.resolve(strict=True), args.country, args.resume)
+        return
+    if args.country or args.resume:
+        parser.error("--country и --resume используются с --dashboard.")
     try:
         selected = validate_fdi_settings(args.countries, args.year, args.exact_year, args.force, args.offline)
     except ValueError as exc:

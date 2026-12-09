@@ -1,5 +1,5 @@
 import React, {
-  useEffect, useLayoutEffect, useMemo, useRef, useState,
+  useEffect, useId, useLayoutEffect, useMemo, useRef, useState,
 } from 'react';
 import { fillStats } from '../../utils/coverage';
 import { slideStats } from '../../utils/slideProgress';
@@ -29,10 +29,15 @@ const CLOSE_DELAY = 280;
 // подпись пробела дашборда: блок, с долей закрытого, если начат
 const gapText = (gap) => (gap.filled === 0 ? gap.name : `${gap.name} ${gap.filled}/${gap.total}`);
 
-const CountrySelect = ({
-  value, countries, onChange, mode = 'sheet',
-}) => {
-  const slide = mode === 'slide';
+export function SearchableSelect({
+  rows, value, onChange, label, ariaLabel, placeholder, searchLabel = ui('search'),
+  className = '', meta, renderOption, optionTitle,
+}) {
+  const listId = useId();
+  const optionId = index => `${listId}-${index}`;
+  const button = useRef(null);
+  const search = useRef(null);
+  const current = rows.find(row => row.code === value);
   const [isOpen, setIsOpen] = useState(false);
   const [query, setQuery] = useState('');
   // строка, выделенная с клавиатуры: стрелки двигают, Enter выбирает
@@ -42,34 +47,22 @@ const CountrySelect = ({
   const card = useRef(null);
   const timer = useRef(null);
 
-  // контент стран статичен в рамках сессии — считаем один раз
-  const sheetStats = useMemo(() => fillStats(countries), [countries]);
-  // готовность слайдов зависит от выбора — пересчёт при каждой его правке;
-  // до первой отрисовки, чтобы в шапке не мелькнул процент дашборда
-  const [slideRows, setSlideRows] = useState(null);
-  useLayoutEffect(() => {
-    if (!slide) return undefined;
-    const update = () => setSlideRows(slideStats(countries));
-    update();
-    window.addEventListener(CHOICE_EVENT, update);
-    return () => window.removeEventListener(CHOICE_EVENT, update);
-  }, [slide, countries]);
-  const stats = slide && slideRows ? slideRows : sheetStats;
-  const current = stats.find((row) => row.code === value);
-
   // поиск по имени или коду; порядок остаётся «по заполненности»
   const needle = query.trim().toLowerCase();
   const visible = needle
-    ? stats.filter((row) => row.name.toLowerCase().includes(needle)
+    ? rows.filter((row) => row.name.toLowerCase().includes(needle)
       || row.code.toLowerCase().includes(needle))
-    : stats;
+    : rows;
 
   const open = () => {
     clearTimeout(timer.current);
-    if (isOpen) return;
+    if (isOpen) {
+      search.current?.focus({ preventScroll: true });
+      return;
+    }
     setQuery('');
     // список открывается с подсветкой на текущей стране
-    setFocusIndex(Math.max(0, stats.findIndex((row) => row.code === value)));
+    setFocusIndex(Math.max(0, rows.findIndex((row) => row.code === value)));
     setIsOpen(true);
   };
 
@@ -98,6 +91,7 @@ const CountrySelect = ({
   const pick = (code) => {
     onChange(code);
     close();
+    button.current?.focus({ preventScroll: true });
   };
 
   // выделенная строка не выходит за край прокрутки
@@ -114,6 +108,7 @@ const CountrySelect = ({
       evt.preventDefault();
       setFocusIndex((index) => Math.max(index - 1, 0));
     } else if (evt.key === 'Enter' && visible[focusIndex]) {
+      evt.preventDefault();
       pick(visible[focusIndex].code);
     }
   };
@@ -125,7 +120,10 @@ const CountrySelect = ({
       if (!anchor.current?.contains(evt.target)) close();
     };
     const onKey = (evt) => {
-      if (evt.key === 'Escape') close();
+      if (evt.key === 'Escape' && anchor.current?.contains(document.activeElement)) {
+        close();
+        button.current?.focus({ preventScroll: true });
+      }
     };
     document.addEventListener('mousedown', onClick);
     document.addEventListener('keydown', onKey);
@@ -136,8 +134,9 @@ const CountrySelect = ({
   }, [isOpen]);
 
   return (
-    <div className={slide ? 'country-select country-select_slide' : 'country-select'} ref={anchor}>
-      <span className="country-select__label">{ui('country')}</span>
+    <div className={`country-select ${className}`} ref={anchor}
+      onBlur={evt => { if (!evt.currentTarget.contains(evt.relatedTarget)) close(); }}>
+      {label && <span className="country-select__label">{label}</span>}
       {/* карточка позиционируется от этой обёртки — прикреплена к полю */}
       <div
         className="country-select__control"
@@ -148,82 +147,132 @@ const CountrySelect = ({
         <button
           type="button"
           className={`country-select__field ${isOpen ? 'country-select__field_open' : ''}`}
+          ref={button}
+          aria-label={ariaLabel && [ariaLabel, current?.name].filter(Boolean).join(' · ')}
+          aria-controls={isOpen ? listId : undefined}
           aria-expanded={isOpen}
           aria-haspopup="listbox"
           onClick={open}
+          onKeyDown={evt => {
+            if (evt.key === 'ArrowDown' || evt.key === 'ArrowUp') {
+              evt.preventDefault();
+              open();
+            }
+          }}
         >
-          <span className="country-select__current">{current?.name || value}</span>
-          <span className="country-select__meta">{current ? `${current.percent}%` : ''}</span>
+          <span className="country-select__current">{current?.name || placeholder || value}</span>
+          {meta}
           <span className="country-select__caret" aria-hidden="true">▾</span>
         </button>
 
         {isOpen && (
-          <div className="country-select__card" role="listbox" ref={card}>
+          <div className="country-select__card" ref={card}>
             <input
               type="text"
               className="country-select__search"
-              placeholder={ui('search')}
+              ref={search}
+              role="combobox"
+              aria-expanded="true"
+              aria-autocomplete="list"
+              aria-label={searchLabel}
+              aria-controls={listId}
+              aria-activedescendant={visible[focusIndex] ? optionId(focusIndex) : undefined}
+              placeholder={searchLabel}
               value={query}
               autoFocus
               onChange={(evt) => { setQuery(evt.target.value); setFocusIndex(0); }}
               onKeyDown={onSearchKey}
             />
-            {visible.length === 0 && (
-              <div className="country-select__empty">{ui('nothing')}</div>
-            )}
-            {visible.map((row, index) => (
-              <button
-                key={row.code}
-                type="button"
-                role="option"
-                data-code={row.code}
-                data-idx={index}
-                aria-selected={row.code === value}
-                className={`country-select__row ${row.code === value ? 'country-select__row_active' : ''}`
-                  + `${index === focusIndex ? ' country-select__row_focus' : ''}`}
-                onMouseEnter={() => setFocusIndex(index)}
-                title={slide
-                  ? `занято мест на слайде: ${row.filled} из ${row.total}\n${row.status}`
-                    + (row.gaps.length ? `\n${row.gaps.join(', ')}` : '')
-                  : `закрыто блоков: ${row.filled} из ${row.total}`
-                    + (row.gaps.length ? `\nНет: ${row.gaps.map(gapText).join(', ')}` : '')}
-                onClick={() => pick(row.code)}
-              >
-                <span className={`country-select__check ${row.complete ? 'country-select__check_done' : ''}`}>
-                  {row.complete ? '✓' : ''}
-                </span>
-                <span className="country-select__name">{row.name}</span>
-                <span className="country-select__bar">
-                  <span
-                    className="country-select__fill"
-                    style={{ width: `${row.percent}%` }}
-                  />
-                </span>
-                <span className="country-select__percent">{`${row.percent}%`}</span>
-                {/* «ДК: есть/нет» — по карточкам листа 3; не нужен (решение
-                    автора, 2026-10-23)
-                {!slide && (
-                  <span className="country-select__roadmap">
-                    {`ДК: ${row.hasRoadmap ? 'есть' : 'нет'}`}
-                  </span>
-                )} */}
-                {slide && !row.complete && (
-                  <span className="country-select__miss">
-                    {[row.status, ...row.gaps].join(' · ')}
-                  </span>
-                )}
-                {!slide && row.gaps.length > 0 && (
-                  <span className="country-select__miss">
-                    {`Нет: ${row.gaps.map(gapText).join(' · ')}`}
-                  </span>
-                )}
-              </button>
-            ))}
+            <div role="listbox" id={listId} aria-label={ariaLabel || label}>
+              {visible.length === 0 && (
+                <div className="country-select__empty">{ui('nothing')}</div>
+              )}
+              {visible.map((row, index) => (
+                <button
+                  key={row.code}
+                  type="button"
+                  role="option"
+                  data-code={row.code}
+                  data-idx={index}
+                  aria-selected={row.code === value}
+                  className={`country-select__row ${row.code === value ? 'country-select__row_active' : ''}`
+                    + `${index === focusIndex ? ' country-select__row_focus' : ''}`}
+                  onMouseEnter={() => setFocusIndex(index)}
+                  title={optionTitle?.(row)}
+                  onClick={() => pick(row.code)}
+                  id={optionId(index)}
+                  tabIndex={-1}
+                >
+                  {renderOption(row)}
+                </button>
+              ))}
+            </div>
           </div>
         )}
       </div>
     </div>
   );
+}
+
+const CountrySelect = ({
+  value, countries, onChange, mode = 'sheet',
+}) => {
+  const slide = mode === 'slide';
+  // контент стран статичен в рамках сессии — считаем один раз
+  const sheetStats = useMemo(() => fillStats(countries), [countries]);
+  // готовность слайдов зависит от выбора — пересчёт при каждой его правке;
+  // до первой отрисовки, чтобы в шапке не мелькнул процент дашборда
+  const [slideRows, setSlideRows] = useState(null);
+  useLayoutEffect(() => {
+    if (!slide) return undefined;
+    const update = () => setSlideRows(slideStats(countries));
+    update();
+    window.addEventListener(CHOICE_EVENT, update);
+    return () => window.removeEventListener(CHOICE_EVENT, update);
+  }, [slide, countries]);
+  const stats = slide && slideRows ? slideRows : sheetStats;
+  const current = stats.find((row) => row.code === value);
+
+  return <SearchableSelect
+    rows={stats} value={value} onChange={onChange} label={ui('country')}
+    className={slide ? 'country-select_slide' : ''}
+    meta={<span className="country-select__meta">{current ? `${current.percent}%` : ''}</span>}
+    optionTitle={row => slide
+        ? `занято мест на слайде: ${row.filled} из ${row.total}\n${row.status}`
+          + (row.gaps.length ? `\n${row.gaps.join(', ')}` : '')
+        : `закрыто блоков: ${row.filled} из ${row.total}`
+          + (row.gaps.length ? `\nНет: ${row.gaps.map(gapText).join(', ')}` : '')}
+    renderOption={row => <>
+      <span className={`country-select__check ${row.complete ? 'country-select__check_done' : ''}`}>
+        {row.complete ? '✓' : ''}
+      </span>
+      <span className="country-select__name">{row.name}</span>
+      <span className="country-select__bar">
+        <span
+          className="country-select__fill"
+          style={{ width: `${row.percent}%` }}
+        />
+      </span>
+      <span className="country-select__percent">{`${row.percent}%`}</span>
+      {/* «ДК: есть/нет» — по карточкам листа 3; не нужен (решение
+          автора, 2026-10-23)
+      {!slide && (
+        <span className="country-select__roadmap">
+          {`ДК: ${row.hasRoadmap ? 'есть' : 'нет'}`}
+        </span>
+      )} */}
+      {slide && !row.complete && (
+        <span className="country-select__miss">
+          {[row.status, ...row.gaps].join(' · ')}
+        </span>
+      )}
+      {!slide && row.gaps.length > 0 && (
+        <span className="country-select__miss">
+          {`Нет: ${row.gaps.map(gapText).join(' · ')}`}
+        </span>
+      )}
+    </>}
+  />;
 };
 
 export default CountrySelect;

@@ -1951,7 +1951,7 @@ const setCategoryLabelSkip = (doc, step, keepEveryLabel = false) => {
 // текстом идёт пустой абзац — он раздувал строку в PowerPoint, и таблицы
 // наезжали друг на друга. Веб заменяет содержимое одним абзацем, выгрузка
 // делает так же. Правило то же в fill_template.py (_set_cell).
-const setTableCell = (cell, value) => {
+const setTableCell = (cell, value, scale) => {
   const body = children(cell, NS.a, 'txBody')[0];
   if (body) {
     children(body, NS.a, 'p').slice(1).forEach((extra) => body.removeChild(extra));
@@ -1959,11 +1959,19 @@ const setTableCell = (cell, value) => {
   const runs = Array.from(cell.getElementsByTagNameNS(NS.a, 't'));
   if (body && !runs.length && String(value).trim()) {
     setParagraphs(body, [[String(value)]]);
-    return;
+  } else {
+    runs.forEach((text, index) => {
+      text.textContent = index === 0 ? value : '';
+    });
   }
-  runs.forEach((text, index) => {
-    text.textContent = index === 0 ? value : '';
-  });
+  if (body && scale) {
+    for (const tag of ['rPr', 'defRPr', 'endParaRPr']) {
+      Array.from(body.getElementsByTagNameNS(NS.a, tag)).forEach((pr) => {
+        const size = pr.getAttribute('sz');
+        if (size) pr.setAttribute('sz', String(Math.round(Number(size) * scale)));
+      });
+    }
+  }
 };
 
 const manualLayoutOf = (node) => {
@@ -3240,7 +3248,9 @@ const walk = (nodes, prefix, seen, content, onChart, onImage, onHyperlink,
           if (cells) {
             children(row, NS.a, 'tc').forEach((cell, cellIndex) => {
               const value = cells[cellIndex];
-              if (value !== undefined && value !== null) setTableCell(cell, value);
+              if (value !== undefined && value !== null) {
+                setTableCell(cell, value, tableValues.cellScales?.[rowIndex]?.[cellIndex]);
+              }
             });
           }
           return;

@@ -1373,15 +1373,11 @@ def build_debt_text(record):
             'p1-debt_source': source_text, 'p1-debt_note': note}
 
 
-SHEET_COLUMNS = {
-    source: key for key, source in SOURCE_COLUMNS.items() if key != "debt_is_zero"
+DEBT_FIELDS = set(SOURCE_COLUMNS.values()) | {
+    "debt_year", "gg_external_debt_usd", "gg_external_debt_gdp_pct", "rating_report_year",
+    "rating_framework", "source_ppg_url", "source_gg_url",
 }
-SHEET_COLUMNS.update({key: key for key in (
-    "isDebtZero", "debt_year", "gg_external_debt_usd", "gg_external_debt_gdp_pct",
-    "rating_report_year", "rating_framework", "source_ppg_url", "source_gg_url",
-)})
-PERCENT_COLUMNS = {*NUMERIC_KEYS, "gg_external_debt_gdp_pct"}
-NUMBER_COLUMNS = {*PERCENT_COLUMNS, "gg_external_debt_usd", "debt_year", "rating_report_year"}
+NUMBER_COLUMNS = {*(SOURCE_COLUMNS[key] for key in NUMERIC_KEYS), "gg_external_debt_gdp_pct", "gg_external_debt_usd", "debt_year", "rating_report_year"}
 
 
 def country_scope():
@@ -1428,7 +1424,8 @@ def make_brief(debt, code):
     return {"data": record, "text": text, "charts": {CHART_ID: chart}}
 
 
-def prepare_payload(path):
+def prepare_payload(path, codes=None):
+    expected = list(COUNTRY_DICTIONARY if codes is None else codes)
     workbook = load_workbook(path, data_only=True, read_only=True)
     try:
         raw_rows = iter(workbook["Данные"].values)
@@ -1462,57 +1459,53 @@ def prepare_payload(path):
                              "wb_code": country["wb_code"], "aliases": country_aliases(code), "debt": values,
                              "source_ppg_url": raw["Источник PPG"],
                              "source_gg_url": raw["Источник долга госуправления"]}
-        if set(records) != COUNTRY_DICTIONARY.keys() or by_name:
-            missing = ", ".join(sorted(COUNTRY_DICTIONARY.keys() - records))
+        if set(records) != set(expected) or by_name:
+            missing = ", ".join(sorted(set(expected) - records.keys()))
             raise ValueError(f"Состав долговой выгрузки расходится со словарём. Отсутствуют: {missing}.")
-        return {"version": 2, "rows": [records[code] for code in COUNTRY_DICTIONARY]}
+        return {"version": 2, "rows": [records[code] for code in expected]}
     finally:
         workbook.close()
 
 
 def sheet_value(cell, column):
     if cell.data_type == "e":
-        raise ValueError(f"Ошибка в Sheet1!{cell.coordinate}: {cell.value}")
+        raise ValueError(f"Ошибка в debt!{cell.coordinate}: {cell.value}")
     value = cell.value
     if value in (None, ""):
         return None
     if column not in NUMBER_COLUMNS:
         if not isinstance(value, str):
-            raise ValueError(f"Ожидался текст в Sheet1!{cell.coordinate}.")
+            raise ValueError(f"Ожидался текст в debt!{cell.coordinate}.")
         return value
     if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value):
-        raise ValueError(f"Ожидалось число в Sheet1!{cell.coordinate}.")
-    if column in PERCENT_COLUMNS:
-        if "%" not in cell.number_format:
-            raise ValueError(f"Ожидался процентный формат в Sheet1!{cell.coordinate}.")
-        return value * 100
+        raise ValueError(f"Ожидалось число в debt!{cell.coordinate}.")
     return value
 
 
 def dashboard_rows(path):
     workbook = load_workbook(path, data_only=True, read_only=True)
     try:
-        rows = iter(workbook["Sheet1"].rows)
+        rows = iter(workbook["debt"].rows)
+        next(rows)
         headers = [cell.value for cell in next(rows)]
-        identities = ("debt_iso3", "ISO", "name_IMF", "name_WB", "name_UN", "name_ru")
-        wanted = {*identities, *SHEET_COLUMNS.values()}
+        wanted = DEBT_FIELDS | {"debt_iso3"}
         if any(headers.count(key) != 1 for key in wanted):
-            raise ValueError("На Sheet1 отсутствуют или повторяются поля внешнего долга. Обновите данные кнопкой.")
+            raise ValueError("На листе debt отсутствуют или повторяются поля внешнего долга. Обновите данные кнопкой.")
         indexes = {key: headers.index(key) for key in wanted}
         records = {}
         for row in rows:
-            code = sheet_country_code(row[indexes[key]].value for key in identities)
+            code = sheet_country_code((row[indexes["debt_iso3"]].value, row[0].value))
             if code is None:
                 continue
-            debt = {key: sheet_value(row[indexes[column]], column) for key, column in SHEET_COLUMNS.items()}
+            debt = {key: sheet_value(row[indexes[key]], key) for key in DEBT_FIELDS}
             if not debt["source"]:
-                raise ValueError(f"В Sheet1 нет рассчитанных данных о долге для {code}. Обновите данные кнопкой.")
+                raise ValueError(f"В debt нет рассчитанных данных о долге для {code}. Обновите данные кнопкой.")
             if code in records and records[code] != debt:
-                raise ValueError(f"Значения долга в строках {code} на Sheet1 расходятся. Обновите данные кнопкой.")
+                raise ValueError(f"Значения долга в строках {code} на debt расходятся. Обновите данные кнопкой.")
             records[code] = debt
         if set(records) != COUNTRY_DICTIONARY.keys():
             missing = ", ".join(sorted(COUNTRY_DICTIONARY.keys() - records))
-            raise ValueError(f"В Sheet1 отсутствуют страны словаря: {missing}. Обновите данные кнопкой.")
+            raise ValueError(f"В debt отсутствуют страны словаря: {missing}. Обновите данные кнопкой.")
         result = []
         for country in country_scope():
             debt = records[country["code"]]
@@ -1526,7 +1519,8 @@ def dashboard_rows(path):
 EXCEL_SYNC_POWERSHELL = r"""param(
     [Parameter(Mandatory)][string]$Workbook,
     [Parameter(Mandatory)][string]$Payload,
-    [Parameter(Mandatory)][string]$DictionaryPath
+    [Parameter(Mandatory)][string]$DictionaryPath,
+    [string]$Country
 )
 # Run with Windows PowerShell 5.1 -STA in the desktop user's session.
 $ErrorActionPreference = 'Stop'
@@ -1535,20 +1529,10 @@ $fullPath = (Resolve-Path -LiteralPath $Workbook).ProviderPath
 $inputData = Get-Content -LiteralPath $Payload -Raw -Encoding UTF8 | ConvertFrom-Json
 $dictionary = @(Import-Csv -LiteralPath $DictionaryPath -Delimiter ([char]9) -Encoding UTF8)
 $countryCodes = @($dictionary | ForEach-Object { $_.'ISO-3' })
-# Existing Sheet1 names use a different prefix for some of the native debt fields.
-$fieldMap = [ordered]@{
-    rating='debt_level'; ppg_debt_to_gdp_pct='ppg_debt_to_gdp_pct'
-    multilateral_gdp='multilateral_gdp'; bonds_gdp='bonds_gdp'
-    top1_debt_country='top1_debt_country'; top1_debt_value='top1_debt_value'
-    top2_debt_country='top2_debt_country'; top2_debt_value='top2_debt_value'
-    others='debt_others'; source='debt_source'; debt_year='debt_year'
-    gg_external_debt_usd='gg_external_debt_usd'; gg_external_debt_gdp_pct='gg_external_debt_gdp_pct'
-    rating_report_year='rating_report_year'; rating_framework='rating_framework'
-    isDebtZero='isDebtZero'; debt_alt_comment='debt_alt_comment'
-    source_ppg_url='source_ppg_url'; source_gg_url='source_gg_url'
+if ($Country) {
+    if ($countryCodes -cnotcontains $Country) { throw 'Код страны отсутствует в словаре.' }
+    $countryCodes = @($Country)
 }
-$percentFields = @('ppg_debt_to_gdp_pct','multilateral_gdp','bonds_gdp','top1_debt_value',
-    'top2_debt_value','others','gg_external_debt_gdp_pct')
 $urls = @('source_ppg_url','source_gg_url')
 $uniqueCodes = @($inputData.rows | ForEach-Object { $_.code } | Sort-Object -Unique)
 if ($inputData.version -ne 2 -or !$countryCodes.Count -or $inputData.rows.Count -ne $countryCodes.Count -or
@@ -1559,12 +1543,14 @@ $aliases = @{}
 function NameKey([string]$name) {
     return ($name.Normalize([Text.NormalizationForm]::FormKD).ToLowerInvariant() -replace '[^\p{L}\p{Nd}]','')
 }
-foreach($row in $inputData.rows) {
-    foreach ($alias in $row.aliases) {
+foreach($entry in $dictionary) {
+    $code = $entry.'ISO-3'
+    foreach ($alias in @($entry.'ISO-3', $entry.'ISO-2', $entry.'Страна или территория', $entry.'Всемирный банк', $entry.'Код WB', $entry.'МВФ DataMapper', $entry.'Код IMF', $entry.'ООН (англ.)')) {
+        if (!$alias -or $alias -eq '-') { continue }
         $key = NameKey $alias
         if (!$key) { continue }
-        if ($aliases.ContainsKey($key) -and $aliases[$key] -ne $row.code) { throw "Неоднозначное название в словаре: $alias." }
-        $aliases[$key] = $row.code
+        if ($aliases.ContainsKey($key) -and $aliases[$key] -ne $code) { throw "Неоднозначное название в словаре: $alias." }
+        $aliases[$key] = $code
     }
 }
 
@@ -1715,6 +1701,7 @@ function SetRangeProperty($range, [string]$property, $value) {
 }
 
 function SetBlock($sheet, [int]$row, [int]$start, [int]$end, $values, [bool]$formula) {
+    if ($sheet.Name -cne 'debt') { throw 'Запись разрешена только в debt.' }
     $range = $sheet.Range("$(ColumnName $start)${row}:$(ColumnName $end)${row}")
     if (!$ownExcel) { $journal.Add(@{ Range=$range; Formula=$range.Formula }) }
     $width = $end - $start + 1
@@ -1747,19 +1734,11 @@ function WriteColumns($sheet, [int]$row, $values, [bool]$formula) {
     SetBlock $sheet $row $start $prev $values $formula
 }
 
-function SheetFormula([int]$row, [int]$source, [int]$summaryKey, [int]$debtKey, [int]$last, [bool]$percent) {
-    $letter = ColumnName $source
-    $ref = ('INDEX(debt!${0}$3:${0}${4},MATCH(${1}{2},debt!${3}$3:${3}${4},0))' -f $letter,(ColumnName $summaryKey),$row,(ColumnName $debtKey),$last)
-    $result = if ($percent) { "$ref/100" } else { $ref }
-    return ('=IF(ISBLANK({0}),"",{1})' -f $ref,$result)
-}
-
 $app = $null
 $book = $null
 $ownExcel = $false
 $lockedUI = $false
 $journal = [Collections.Generic.List[object]]::new()
-$formats = [Collections.Generic.List[object]]::new()
 $saved = $false
 $priorCalculation = $null
 $errorText = ''
@@ -1802,56 +1781,33 @@ try {
     if ($book.FullName -ne $fullPath -or $book.ReadOnly) { throw 'Книга занята или доступна только для чтения. Проверьте data.xlsx в Excel.' }
     if (!$ownExcel -and !$book.Saved) { throw 'Сохраните изменения в открытой data.xlsx (Ctrl+S) и повторите обновление.' }
     $debt = $book.Worksheets.Item('debt')
-    $summary = $book.Worksheets.Item('Sheet1')
-    $localPercentFormat = '0' + $app.International(3) + '00%'
-    if ($debt.ProtectContents -or $summary.ProtectContents) { throw 'Лист debt или Sheet1 защищён от записи.' }
+    if ($debt.ProtectContents) { throw 'Лист debt защищён от записи.' }
     $sourceNames = @($inputData.rows[0].debt.PSObject.Properties.Name)
     if ($sourceNames.Count -lt 15 -or @($sourceNames | Where-Object { $_ -like 'country_name*' }).Count) { throw 'Некорректные поля листа debt.' }
     foreach ($row in $inputData.rows) {
         if (Compare-Object $sourceNames @($row.debt.PSObject.Properties.Name)) { throw "Различный состав полей для $($row.code)." }
     }
     $debtMeta = Headers $debt 2 ($sourceNames + $urls + @('debt_iso3','debt_historical_note'))
-    $summaryMeta = Headers $summary 1 (@($fieldMap.Values) + 'debt_iso3')
     $dc = $debtMeta.Columns
-    $sc = $summaryMeta.Columns
     foreach($key in $sourceNames) { if (!$dc.ContainsKey($key)) { throw "В основной книге отсутствует заголовок debt '$key'." } }
-    foreach($key in $fieldMap.Keys) {
-        if ($key -notin $urls -and $key -notin $sourceNames) { throw "В выгрузке отсутствует поле '$key'." }
-    }
     $debtHeaders = @{}
-    $summaryHeaders = @{}
     $debtIndex = CountryRows $debt 3 1 $dc['debt_iso3']
-    $summaryIndex = CountryRows $summary 2 6 $sc['debt_iso3']
     foreach($key in ($urls + @('debt_iso3','debt_historical_note'))) {
         if (!$dc.ContainsKey($key)) { $debtMeta.Last++; $dc[$key]=$debtMeta.Last; $debtHeaders[$debtMeta.Last]=$key }
     }
-    foreach($key in (@($fieldMap.Values) + 'debt_iso3')) {
-        if (!$sc.ContainsKey($key)) { $summaryMeta.Last++; $sc[$key]=$summaryMeta.Last; $summaryHeaders[$summaryMeta.Last]=$key }
-    }
     $plans = @()
-    $formatPlan = @()
-    $needsCalculate = $false
-    $checks = @{}
     # Keep unmatched rows outside the refresh. New identities go below the used
     # range so template formulas or annotations in otherwise empty rows survive.
     $lastDebt = $debtIndex.Last
-    $lastSummary = $summaryIndex.Last
-    $maxNumber = $summaryIndex.MaxNumber
     $oldHeader = [string]$debt.Range('A2').Value2
     $oldYear = [regex]::Match($oldHeader,'20\d{2}').Value
     $maxYear = ($inputData.rows.debt.debt_year | Measure-Object -Maximum).Maximum
     $title = if ($maxYear) { "country_name, $maxYear (год по каждой стране – debt_year)" } else { 'country_name (год по каждой стране – debt_year)' }
-    $headerChanged = ($oldHeader -cne $title)
-    $missing = @($inputData.rows | Where-Object { !$debtIndex.Rows.ContainsKey($_.code) }).Count
-    $lookupEnd = if ($missing) { $lastDebt + $missing } else { $debtIndex.LastName }
+    $headerChanged = !$Country -and ($oldHeader -cne $title)
     foreach ($row in $inputData.rows) {
         $code = $row.code
         $debtRows = $debtIndex.Rows[$code]
         if (!$debtRows) { $lastDebt++; $debtRows = @($lastDebt) }
-        $summaryRows = $summaryIndex.Rows[$code]
-        if (!$summaryRows) { $lastSummary++; $summaryRows = @($lastSummary) }
-        # MATCH on ISO always points to the first occurrence. Source and summary
-        # may both contain deliberately retained alternate country spellings.
         $primary = $debt.Range("A$($debtRows[0]):$(ColumnName $debtMeta.Last)$($debtRows[0])").Value2
         $effective = @{}
         foreach ($key in ($sourceNames + $urls)) { $effective[$key] = DebtValue $row $key }
@@ -1870,7 +1826,6 @@ try {
                 $effective[$key] = $primary[1,($dc[$key]+$shift)]
             }
         }
-        $checks[$code] = @{ Rows=$summaryRows; Values=$effective }
         foreach ($dr in $debtRows) {
             $debtValues = if ($dr -eq $debtRows[0]) { ,$primary } else { ,$debt.Range("A${dr}:$(ColumnName $debtMeta.Last)$dr").Value2 }
             $changes = @{}
@@ -1900,36 +1855,8 @@ try {
             }
             if ($changes.Count) { $plans += @{ Sheet=$debt; Row=$dr; Values=$changes; Formula=$false } }
         }
-        foreach ($sr in $summaryRows) {
-        $summaryRange = $summary.Range("A${sr}:$(ColumnName $summaryMeta.Last)$sr")
-        $summaryValues = $summaryRange.Value2
-        $summaryFormulas = $summaryRange.Formula
-        $identity = @{}
-        if (!$summaryIndex.Rows.ContainsKey($code)) {
-            $maxNumber++
-            $identity = @{ 1=$maxNumber; 2=$code; 3=$row.imf_name; 4=$row.country; 5=$row.un_name; 6=$row.name_ru }
-        }
-        if ($summaryValues[1,$sc.debt_iso3] -cne $code) { $identity[$sc.debt_iso3] = $code }
-        if ($identity.Count) { $plans += @{ Sheet=$summary; Row=$sr; Values=$identity; Formula=$false } }
-        $formulas = @{}
-        foreach ($key in $fieldMap.Keys) {
-            $c = $sc[$fieldMap[$key]]
-            $isPercent = $percentFields -contains $key
-            $formula = SheetFormula $sr $dc[$key] $sc.debt_iso3 $dc.debt_iso3 $lookupEnd $isPercent
-            if ($formula -cne $summaryFormulas[1,$c]) { $formulas[$c] = $formula }
-            $desired = $effective[$key]
-            if ($null -ne $desired -and $isPercent) { $desired = [double]$desired / 100 }
-            if (!(SameValue $desired $summaryValues[1,$c])) { $needsCalculate = $true }
-            if ($isPercent) {
-                $cell = $summary.Cells.Item($sr,$c)
-                $format = $cell.NumberFormatLocal
-                if ($format -cne $localPercentFormat) { $formatPlan += @{ Range=$cell; Format=$format } }
-            }
-        }
-        if ($formulas.Count) { $plans += @{ Sheet=$summary; Row=$sr; Values=$formulas; Formula=$true } }
-        }
     }
-    if (!$headerChanged -and !$plans.Count -and !$debtHeaders.Count -and !$summaryHeaders.Count -and !$formatPlan.Count -and !$needsCalculate) {
+    if (!$headerChanged -and !$plans.Count -and !$debtHeaders.Count) {
         [Console]::WriteLine('UNCHANGED')
         return
     }
@@ -1944,26 +1871,16 @@ try {
     $priorCalculation = $app.Calculation
     if ($priorCalculation -ne -4135) { $app.Calculation = -4135 }
     WriteColumns $debt 2 $debtHeaders $false
-    WriteColumns $summary 1 $summaryHeaders $false
     foreach ($plan in $plans) {
         WriteColumns $plan.Sheet $plan.Row $plan.Values $plan.Formula
     }
     if ($headerChanged) { SetBlock $debt 2 1 1 @{1=$title} $false }
-    foreach ($entry in $formatPlan) {
-        if (!$ownExcel) { $formats.Add($entry) }
-        $entry.Range.NumberFormatLocal = $localPercentFormat
-    }
-    $null = $summary.Calculate()
-    foreach($row in $inputData.rows) {
-      foreach ($r in $checks[$row.code].Rows) {
-        $actual = $summary.Range("A${r}:$(ColumnName $summaryMeta.Last)$r").Value2
-        foreach($key in $fieldMap.Keys) {
-            $expectedValue = $checks[$row.code].Values[$key]
-            $value = $actual[1,$sc[$fieldMap[$key]]]
-            if ($null -ne $expectedValue -and $percentFields -contains $key) { $expectedValue = [double]$expectedValue / 100 }
-            if (!(SameValue $expectedValue $value)) { throw "Проверка Sheet1 после пересчёта: $($row.code), поле '$key'." }
+    foreach ($plan in $plans) {
+        $r = $plan.Row
+        $actual = $debt.Range("A${r}:$(ColumnName $debtMeta.Last)$r").Value2
+        foreach ($col in $plan.Values.Keys) {
+            if (!(SameValue $plan.Values[$col] $actual[1,$col])) { throw "Проверка debt, строка $r, столбец $col." }
         }
-      }
     }
     if ($priorCalculation -ne -4135) { $app.Calculation = $priorCalculation }
     $priorCalculation = $null
@@ -1972,11 +1889,9 @@ try {
     [Console]::WriteLine('UPDATED')
 } catch {
     $errorText = $_.Exception.Message
-    if (!$ownExcel -and !$saved -and ($journal.Count -or $formats.Count)) {
+    if (!$ownExcel -and !$saved -and $journal.Count) {
         try {
             for ($i=$journal.Count-1; $i -ge 0; $i--) { $entry=$journal[$i]; SetRangeProperty $entry.Range 'Formula' $entry.Formula }
-            for ($i=$formats.Count-1; $i -ge 0; $i--) { $entry=$formats[$i]; $entry.Range.NumberFormatLocal=$entry.Format }
-            $null = $summary.Calculate()
             $book.Saved = $true
         } catch { $errorText += ' Не удалось восстановить ячейки в окне Excel. Закройте книгу без сохранения и откройте сохранённую версию.' }
     }
@@ -2016,23 +1931,26 @@ def single_writer(directory):
             msvcrt.locking(lock.fileno(), msvcrt.LK_UNLCK, 1)
 
 
-def refresh_dashboard(main_book):
+def refresh_dashboard(main_book, country=None):
     if os.name != "nt":
         raise RuntimeError("Для записи в data.xlsx требуется Excel для Windows.")
     root = DEBT_DIRECTORY
+    if country is not None and country not in COUNTRY_DICTIONARY:
+        raise ValueError(f"В словаре нет страны с кодом {country}.")
+    codes = [country] if country else list(COUNTRY_DICTIONARY)
     if not main_book.is_file():
         raise FileNotFoundError(f"Основная книга не найдена: {main_book}")
     cache = root / ".wb-debt-cache"
     with single_writer(cache), TemporaryDirectory(prefix="debt-update-", dir=cache) as temp:
         stage = Path(temp)
-        total = len(COUNTRY_DICTIONARY)
+        total = len(codes)
         def progress(note, done):
             print(f"PROGRESS Проверка Всемирного банка · {done}/{total}. {note}", flush=True)
 
-        dataset = fetch_debt(root, list(COUNTRY_DICTIONARY), datetime.now().year, force=True, progress=progress)
-        print(f"PROGRESS Сверяю записи словаря ({total}) с листом debt и пересчитываю Sheet1.", flush=True)
-        export = write_debt_workbook(stage, prepare_debt_rows(dataset), dataset, latest_file=True)
-        payload = prepare_payload(export)
+        dataset = fetch_debt(root, codes, datetime.now().year, force=True, progress=progress)
+        print(f"PROGRESS Сверяю записи словаря ({total}) с листом debt.", flush=True)
+        export = write_debt_workbook(stage, prepare_debt_rows(dataset), dataset, latest_file=True, output_dir=stage)
+        payload = prepare_payload(export, codes)
         payload_path = stage / "rows.json"
         payload_path.write_text(json.dumps(payload, ensure_ascii=False, allow_nan=False), encoding="utf-8")
         # Windows PowerShell 5.1 reads the Cyrillic Excel labels from UTF-8 with a BOM.
@@ -2042,7 +1960,8 @@ def refresh_dashboard(main_book):
         result = subprocess.run(
             [str(ps), "-NoProfile", "-NonInteractive", "-STA", "-ExecutionPolicy", "RemoteSigned",
              "-File", str(writer), "-Workbook", str(main_book),
-             "-Payload", str(payload_path), "-DictionaryPath", str(root / "debt_countries.tsv")],
+             "-Payload", str(payload_path), "-DictionaryPath", str(root / "debt_countries.tsv"),
+             *(["-Country", country] if country else [])],
             capture_output=True, encoding="utf-8", errors="replace", check=False,
         )
         if result.returncode:
@@ -2050,10 +1969,13 @@ def refresh_dashboard(main_book):
         marker = result.stdout.strip().splitlines()[-1] if result.stdout.strip() else ""
         if marker not in {"UPDATED", "UNCHANGED"}:
             raise RuntimeError("Excel не подтвердил результат сравнения. Проверьте состояние книги.")
-        # Only a saved, readable Sheet1 may be reported as the new dashboard data.
+        # Only a saved, readable debt sheet may be reported as the new dashboard data.
         dashboard_rows(main_book)
+        if country:
+            name = COUNTRY_DICTIONARY[country]["ru"]
+            return f"{name} · " + ("лист debt обновлён." if marker == "UPDATED" else "изменений нет.")
         destination = root / "Внешний_долг_все_страны.xlsx"
-        message = (f"Sheet1 обновлён. Проверено стран и территорий: {total}." if marker == "UPDATED"
+        message = (f"Лист debt обновлён. Проверено стран и территорий: {total}." if marker == "UPDATED"
                    else f"Изменений нет. Проверено стран и территорий: {total}.")
         try:
             if marker == "UNCHANGED" and destination.is_file():
@@ -2106,8 +2028,10 @@ def main(argv=None):
     parser.add_argument("--output-dir", type=Path, default=OUTPUT_DIR, help="Папка для Excel. По умолчанию полная книга лежит рядом со скриптом, выборки – в ~/Downloads.")
     commands = parser.add_subparsers(dest="operation", title="Команды дашборда")
     commands.add_parser("scope", help="Вывести список стран из словаря.")
-    commands.add_parser("read", help="Прочитать карточки из сохранённого Sheet1.").add_argument("workbook", type=Path)
-    commands.add_parser("refresh", help="Обновить debt, пересчитать Sheet1 и сохранить Excel.").add_argument("workbook", type=Path)
+    commands.add_parser("read", help="Прочитать карточки из сохранённого листа debt.").add_argument("workbook", type=Path)
+    refresh_command = commands.add_parser("refresh", help="Обновить только лист debt и сохранить Excel.")
+    refresh_command.add_argument("workbook", type=Path)
+    refresh_command.add_argument("--country", choices=COUNTRY_DICTIONARY, help="Обновить строку указанной страны.")
     payload_command = commands.add_parser("payload", help="Подготовить записи для Excel из полной выгрузки.")
     payload_command.add_argument("export", type=Path)
     payload_command.add_argument("json_file", type=Path)
@@ -2121,7 +2045,7 @@ def main(argv=None):
             elif args.operation == "payload":
                 args.json_file.write_text(json.dumps(prepare_payload(args.export), ensure_ascii=False, allow_nan=False), encoding="utf-8")
             else:
-                print(refresh_dashboard(args.workbook.resolve()), flush=True)
+                print(refresh_dashboard(args.workbook.resolve(), args.country), flush=True)
         except Exception as error:
             parser.exit(1, f"{error}\n")
         return

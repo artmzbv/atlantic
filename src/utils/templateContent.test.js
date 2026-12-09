@@ -855,6 +855,21 @@ test('keeps the existing four-slot generation legend and hides only missing entr
   expect(JSON.stringify(canonical)).toBe(before);
 });
 
+test.each([false, true])('fills the education source from template three when the lookup returns zero, forPowerPoint=%s', (forPowerPoint) => {
+  const layout = prepareTemplateLayout(template3);
+  const slot = layout.sheets[0].elements.find(element => element.name === 'edu_source');
+  const label = (data, content = {}) => plain(prepareTemplateContent(
+    { ...country, data }, content, layout, { forPowerPoint },
+  ).pageOverrides[1].text[slot.id]);
+
+  expect(label({ school_enrollment_primary: 102, edu_source: 0 })).toBe(plain(slot.text.paragraphs));
+  expect(label({ school_enrollment_primary: 102, edu_source: 'Статистическое ведомство' })).toBe('Источник: Статистическое ведомство');
+  expect(label({ school_enrollment_primary: 102, edu_source: 0 }, {
+    text: { [slot.id]: [['Источники: ЮНЕСКО, национальная статистика']] },
+  })).toBe('Источники: ЮНЕСКО, национальная статистика');
+  expect(label({ edu_source: 0 })).toBe('');
+});
+
 const educationData = {
   sourceProfile: 'selected-countries', education_benchmark_scope: 'world', edu_source: 'ЮНЕСКО',
   school_enrollment_primary: 102.3, school_enrollment_primary_year: 2024,

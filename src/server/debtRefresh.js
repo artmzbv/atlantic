@@ -112,7 +112,7 @@ function installDebtRefresh(app, options = {}) {
       const { error, ...file } = await info(scope);
       if (error && state !== 'running' && state !== 'error') {
         if (state === 'idle' && error.includes('Обновите данные кнопкой')) {
-          return { ...file, scope, state, message: `В словаре ${scope.length} стран и территорий. Нажмите «Обновить внешний долг» для загрузки.` };
+          return { ...file, scope, state, message: `В словаре ${scope.length} стран и территорий. Выберите «Внешний долг» в меню «Все страны» и нажмите «Обновить».` };
         }
         return { ...file, scope, state: 'error', message: 'Не удалось прочитать Excel. ' + error };
       }
@@ -122,11 +122,11 @@ function installDebtRefresh(app, options = {}) {
     }
   }
 
-  async function update() {
+  async function update(country = null) {
     state = 'running';
-    message = 'Загружаются данные по всем странам из словаря.';
+    message = country ? 'Обновляется внешний долг · ' + country : 'Загружаются данные по всем странам из словаря.';
     try {
-      const task = runPython(['download_debt.py', 'refresh', mainBook], 90 * 60 * 1000);
+      const task = runPython(['download_debt.py', 'refresh', mainBook, ...(country ? ['--country', country] : [])], 90 * 60 * 1000);
       const log = createInterface({ input: task.child.stdout });
       log.on('line', line => {
         if (line.startsWith('PROGRESS ')) message = line.slice(9, 250);
@@ -136,7 +136,7 @@ function installDebtRefresh(app, options = {}) {
       const file = await info(await countryScope());
       if (file.error) throw new Error(file.error);
       state = 'success';
-      message = stdout.trim().split(/\r?\n/).pop() || 'Данные стран из словаря обновлены из Sheet1.';
+      message = stdout.trim().split(/\r?\n/).pop() || 'Данные стран из словаря обновлены из листа debt.';
     } catch (error) {
       state = 'error';
       message = 'Не удалось обновить внешний долг. ' + errorText(error);
@@ -144,6 +144,19 @@ function installDebtRefresh(app, options = {}) {
   }
 
   app.get(ROUTE, localRequest, async (req, res) => res.json(await snapshot()));
+  app.post(ROUTE + '/country/:code', localRequest, async (req, res) => {
+    try {
+      const code = req.params.code;
+      if (!(await countryScope()).some(entry => entry.code === code)) {
+        return res.status(400).json({message: 'Страна отсутствует в словаре дашборда.'});
+      }
+      if (state === 'running') return res.status(409).json(await snapshot());
+      void update(code);
+      return res.status(202).json(await snapshot());
+    } catch (error) {
+      return res.status(500).json({message: errorText(error)});
+    }
+  });
   app.post(ROUTE, localRequest, async (req, res) => {
     if (state !== 'running') void update();
     res.status(202).json(await snapshot());

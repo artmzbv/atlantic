@@ -1,0 +1,4555 @@
+{
+ "_comment": "Данные страны из текущей выборки Sheet1.",
+ "code": "FRA",
+ "name": "Франция",
+ "data": {
+  "№": 21,
+  "name_IMF": "France",
+  "name_WB": "France",
+  "name_UN": "France",
+  "name_ru": "Франция",
+  "gdp_n": 3366.3159274473287,
+  "gdp_n_year": "2025",
+  "gdp_n_rank": 7,
+  "gdp_ppp": 4396.407858114734,
+  "gdp_ppp_rank": 10,
+  "gdp_pc_ppp": 63975.353585864024,
+  "gdp_pc_ppp_rank": 26,
+  "pop": 68.720337,
+  "sur": 606.41,
+  "sov_r": "Aa3",
+  "sov_sour": "Fitch",
+  "res": 3.4513987205420893,
+  "res_year": "2025",
+  "tr_b": -0.4067322548120562,
+  "tr_b_year": "2025",
+  "gdp_2021_imf_world": 6.7,
+  "gdp_2022_imf_world": 3.8,
+  "gdp_2023_imf_world": 3.3,
+  "gdp_2024_imf_world": 3.5,
+  "gdp_2025_imf_world": 3.5,
+  "gdp_2026_imf_world": 3.1,
+  "gdp_2027_imf_world": 3.4,
+  "gdp_2028_imf_world": 3.3,
+  "gdp_2029_imf_world": 3.2,
+  "gdp_2030_imf_world": 3.1,
+  "gdp_2031_imf_world": 3.1,
+  "gdp_2021_imf": 6.8,
+  "gdp_2022": 2.8,
+  "gdp_2023_imf": 1.8,
+  "gdp_2024_imf": 1.4,
+  "gdp_2025_imf": 0.9,
+  "gdp_2026_imf": 0.4,
+  "gdp_2027_imf": 0.7,
+  "gdp_2028_imf": 1.2,
+  "gdp_2029_imf": 1.1,
+  "gdp_2030_imf": 1.1,
+  "gdp_2031_imf": 1.1,
+  "CAGR": 2.7184017400182947,
+  "CAGR_w": 4.1522265850150175,
+  "rev": 52.167632103472,
+  "def": -5.064853982552,
+  "gdp_2022_imf": 2.8,
+  "gdp_n_world_rank": 7,
+  "gdp_ppp_world_rank": 10,
+  "gdp_pc_ppp_world_rank": 26,
+  "el_access": 100,
+  "el_access_year": 2024,
+  "el_firms": 30.09887505,
+  "el_firms_year": "2025",
+  "el_losses": 6.618484980974906,
+  "el_losses_year": "2024",
+  "sov_r_sp": "A+",
+  "sov_r_moodys": "Aa3",
+  "sov_r_fitch": "A+",
+  "sov_r_agency_count": 3,
+  "sov_r_display_source": "Fitch",
+  "sov_r_source_sheet": "sov_r",
+  "sov_r_source_book": "data.xlsx",
+  "sov_r_source_country": "France",
+  "investors_source": "МВФ",
+  "investors_source_url": null,
+  "investors_russia_note": "(по российской юрисдикции, не учитываются вложения через др. страны)",
+  "sourceProfile": "selected-countries",
+  "sourceSheet": "Sheet1",
+  "rankTotal": 24,
+  "rankScope": "selected-countries",
+  "gdp_forecast_provider": "world-bank",
+  "gdp_forecast_edition": "2026-06",
+  "water_country": 99.9999974759961,
+  "water_world": 91.4529231464627,
+  "water_sub_africa": 67.5357898711901,
+  "water_name_ru": "Франция",
+  "water_year": 2024,
+  "water_world year": 2024,
+  "water_unit": "percent-population",
+  "water_metric": "at-least-basic-drinking-water-services",
+  "water_source": "Всемирный банк",
+  "water_source_url": "https://data.worldbank.org/indicator/SH.H2O.BASW.ZS",
+  "water_indicator_code": "SH.H2O.BASW.ZS",
+  "water_indicator_name": "People using at least basic drinking water services (% of population)",
+  "water_source_sheet": "water",
+  "water_source_book": "data.xlsx",
+  "water_source_cells": {
+   "water_country": "water!S79",
+   "water_world": "water!S261",
+   "water_sub_africa": "water!S219"
+  },
+  "availableSourceProfile": "available-source-rows",
+  "pop_rank": 14,
+  "sur_rank": 13,
+  "el_rank": 1,
+  "el_firms_rank": 15,
+  "el_losses_rank": 11,
+  "trade_source_sheet": "imp, exp",
+  "trade_source_book": "C:\\Users\\artem\\Desktop\\atlantic\\data.xlsx",
+  "import_p1": "ЕС-27",
+  "import_p2": "США",
+  "import_p3": "Китай",
+  "import_p4": "Великобритания",
+  "import_p5": "Швейцария",
+  "import_c1": "Механическое оборудование",
+  "import_c2": "Топливо и энергия",
+  "import_c3": "Электрооборудование",
+  "import_c4": "Легковые автомобили",
+  "import_c5": "Фармацевтика",
+  "import_c6": "Автомобили и транспорт без легковых автомобилей",
+  "import_c7": "Пластмассы",
+  "import_c8": "Приборы и оптика",
+  "import_c9": "Драгоценные металлы и камни",
+  "import_c10": "Прочее",
+  "import_c1_p1": 0.42689165506447496,
+  "import_c1_p2": 0.16772570070318568,
+  "import_c1_p3": 0.16339026694813819,
+  "import_c1_p4": 0.04794661060911611,
+  "import_c1_p5": 0.014440322931175885,
+  "import_c1_other": 0.17960544374390922,
+  "import_c1_total": 99604.162937849,
+  "import_c2_p1": 0.2565098522132982,
+  "import_c2_p2": 0.20499435099520513,
+  "import_c2_p3": 0.005801170872031255,
+  "import_c2_p4": 0.0058683513781554375,
+  "import_c2_p5": 0.002446051566484809,
+  "import_c2_other": 0.5243802229748252,
+  "import_c2_total": 83525.651215362,
+  "import_c3_p1": 0.33326877319342657,
+  "import_c3_p2": 0.039797510443035325,
+  "import_c3_p3": 0.32276345452287614,
+  "import_c3_p4": 0.018709486842443383,
+  "import_c3_p5": 0.011608896677717386,
+  "import_c3_other": 0.27385187832050123,
+  "import_c3_total": 69492.515342778,
+  "import_c4_p1": 0.7434694251876516,
+  "import_c4_p2": 0.006433202372351305,
+  "import_c4_p3": 0.0521576934057741,
+  "import_c4_p4": 0.026552558446733897,
+  "import_c4_p5": 0.0003230554877033008,
+  "import_c4_other": 0.17106406509978583,
+  "import_c4_total": 42399.343804306,
+  "import_c5_p1": 0.5972931751570069,
+  "import_c5_p2": 0.12133782219737106,
+  "import_c5_p3": 0.05111431257424403,
+  "import_c5_p4": 0.06041005994202766,
+  "import_c5_p5": 0.06511541029840025,
+  "import_c5_other": 0.1047292198309502,
+  "import_c5_total": 40166.692831286004,
+  "import_c6_p1": 0.7345305945140054,
+  "import_c6_p2": 0.01141639496910434,
+  "import_c6_p3": 0.05203396512667394,
+  "import_c6_p4": 0.027652069503642285,
+  "import_c6_p5": 0.0060575347150611,
+  "import_c6_other": 0.16830944117151303,
+  "import_c6_total": 37142.936574773,
+  "import_c7_p1": 0.6876831531981376,
+  "import_c7_p2": 0.04138391446832043,
+  "import_c7_p3": 0.08893827039462417,
+  "import_c7_p4": 0.04648393802002263,
+  "import_c7_p5": 0.014091651153532236,
+  "import_c7_other": 0.12141907276536301,
+  "import_c7_total": 28121.518847326,
+  "import_c8_p1": 0.3644262585572173,
+  "import_c8_p2": 0.1880986907864039,
+  "import_c8_p3": 0.1107879006294037,
+  "import_c8_p4": 0.033919581866262954,
+  "import_c8_p5": 0.052011790691542784,
+  "import_c8_other": 0.2507557774691693,
+  "import_c8_total": 24966.710224229,
+  "import_c9_p1": 0.3271271568746442,
+  "import_c9_p2": 0.021140671680702116,
+  "import_c9_p3": 0.026416391064425723,
+  "import_c9_p4": 0.014204143330396955,
+  "import_c9_p5": 0.23567446839239006,
+  "import_c9_other": 0.37543716865744087,
+  "import_c9_total": 17452.174745696,
+  "import_c10_p1": 0.5406211697645816,
+  "import_c10_p2": 0.04155343456732133,
+  "import_c10_p3": 0.09308778229927221,
+  "import_c10_p4": 0.04387989172001476,
+  "import_c10_p5": 0.028617710282092576,
+  "import_c10_other": 0.2522400113667175,
+  "import_c10_total": 356284.941276212,
+  "import_date": 2025,
+  "export_p1": "ЕС-27",
+  "export_p2": "США",
+  "export_p3": "Китай",
+  "export_p4": "Великобритания",
+  "export_p5": "Швейцария",
+  "export_c1": "Механическое оборудование",
+  "export_c2": "Автомобили и транспорт",
+  "export_c3": "Электрооборудование",
+  "export_c4": "Фармацевтика",
+  "export_c5": "Самолёты и вертолёты",
+  "export_c6": "Парфюмерия и косметика",
+  "export_c7": "Топливо и энергия",
+  "export_c8": "Драгоценные металлы и камни",
+  "export_c9": "Пластмассы",
+  "export_c10": "Прочее",
+  "export_c1_p1": 44.543441230653464,
+  "export_c1_p2": 13.607667134636406,
+  "export_c1_p3": 6.976473218005615,
+  "export_c1_p4": 7.5048958418914875,
+  "export_c1_p5": 2.4109009989666834,
+  "export_c1_other": 24.95662157584634,
+  "export_c1_total": 83595.408519338,
+  "export_c2_p1": 69.37137135843108,
+  "export_c2_p2": 1.5256756383738812,
+  "export_c2_p3": 0.23814909235443635,
+  "export_c2_p4": 10.258843445686312,
+  "export_c2_p5": 1.9592646128352103,
+  "export_c2_other": 16.646695852319084,
+  "export_c2_total": 57563.950853935,
+  "export_c3_p1": 60.07028617000575,
+  "export_c3_p2": 6.022990040658938,
+  "export_c3_p3": 1.8049748528125453,
+  "export_c3_p4": 5.2873156829344286,
+  "export_c3_p5": 1.4145076405717796,
+  "export_c3_other": 25.399925613016563,
+  "export_c3_total": 51437.493214450995,
+  "export_c4_p1": 53.44929922998066,
+  "export_c4_p2": 9.951818442602892,
+  "export_c4_p3": 3.6797435699262233,
+  "export_c4_p4": 6.714762009806108,
+  "export_c4_p5": 2.546026844899323,
+  "export_c4_other": 23.658349902784792,
+  "export_c4_total": 44192.765054702,
+  "export_c5_p1": 11.04087820267511,
+  "export_c5_p2": 12.831251325944452,
+  "export_c5_p3": 9.860173883394577,
+  "export_c5_p4": 1.786176689352864,
+  "export_c5_p5": 1.653026681279465,
+  "export_c5_other": 62.82849321735353,
+  "export_c5_total": 34833.45948235501,
+  "export_c6_p1": 43.4951884572113,
+  "export_c6_p2": 9.574519026212975,
+  "export_c6_p3": 7.212481972076973,
+  "export_c6_p4": 5.725329374813202,
+  "export_c6_p5": 1.4441221388492809,
+  "export_c6_other": 32.54835903083627,
+  "export_c6_total": 28778.997218002998,
+  "export_c7_p1": 62.13389152572404,
+  "export_c7_p2": 2.7069096670231407,
+  "export_c7_p3": 0.10220579771880023,
+  "export_c7_p4": 8.79125378220161,
+  "export_c7_p5": 8.7165407820602,
+  "export_c7_other": 17.54919844527221,
+  "export_c7_total": 25923.017702866,
+  "export_c8_p1": 35.16908097346127,
+  "export_c8_p2": 4.582586467811803,
+  "export_c8_p3": 3.8584132019368007,
+  "export_c8_p4": 1.978574822618597,
+  "export_c8_p5": 37.0974746281813,
+  "export_c8_other": 17.31386990599023,
+  "export_c8_total": 25365.715496560002,
+  "export_c9_p1": 68.30604211907763,
+  "export_c9_p2": 3.9670014549409487,
+  "export_c9_p3": 2.1964979046227917,
+  "export_c9_p4": 5.567770592103162,
+  "export_c9_p5": 2.759392616696548,
+  "export_c9_other": 17.20329531255892,
+  "export_c9_total": 23797.39801845,
+  "export_c10_p1": 56.99771721803521,
+  "export_c10_p2": 8.369854508747029,
+  "export_c10_p3": 3.6394174976299163,
+  "export_c10_p4": 6.2650576567991365,
+  "export_c10_p5": 4.108767754160968,
+  "export_c10_other": 20.61918536462774,
+  "export_c10_total": 313681.376229864,
+  "export_date": 2025,
+  "inbound_arrivals_country_1": "Германия",
+  "inbound_arrivals_country_2": "Великобритания",
+  "inbound_arrivals_country_3": "Бельгия",
+  "inbound_arrivals_country_4": "Италия",
+  "inbound_arrivals_country_5": "Испания",
+  "inbound_arrivals_country_rest": "Прочие",
+  "inbound_arrivals_country_1_percent": 0.16,
+  "inbound_arrivals_country_2_percent": 0.13,
+  "inbound_arrivals_country_3_percent": 0.1,
+  "inbound_arrivals_country_4_percent": 0.08,
+  "inbound_arrivals_country_5_percent": 0.08,
+  "inbound_arrivals_country_rest_percent": 0.45,
+  "outbound_departures_country_1": "Испания",
+  "outbound_departures_country_2": "Италия",
+  "outbound_departures_country_3": "Великобритания",
+  "outbound_departures_country_4": "Марокко",
+  "outbound_departures_country_5": "Греция",
+  "outbound_departures_country_rest": "Прочие",
+  "outbound_departures_country_1_percent": 0.22,
+  "outbound_departures_country_2_percent": 0.11,
+  "outbound_departures_country_3_percent": 0.06,
+  "outbound_departures_country_4_percent": 0.06,
+  "outbound_departures_country_5_percent": 0.03,
+  "outbound_departures_country_rest_percent": 0.51,
+  "outbound_departures_source_sheet": "tour",
+  "outbound_departures_source_book": "data.xlsx",
+  "outbound_departures_unit": "fraction",
+  "tour_dir_gdp": 0.04,
+  "tour_dir_gdp_year": 2025,
+  "tour_dir_empl": 0.049,
+  "tour_dir_empl_year": 2025,
+  "tour_source_urls": [
+   "https://researchhub.wttc.org/product/france-economic-impact-report",
+   "https://drive.google.com/file/d/1kbj7UnXFjHo2hdJ24BNXjMlB6Q8qUjll/view"
+  ],
+  "tourism_source": "WTTC",
+  "tourism_metric_unit": "fraction",
+  "tourism_source_url": "https://researchhub.wttc.org/product/france-economic-impact-report",
+  "tourism_source_urls": [
+   "https://researchhub.wttc.org/product/france-economic-impact-report",
+   "https://drive.google.com/file/d/1kbj7UnXFjHo2hdJ24BNXjMlB6Q8qUjll/view"
+  ],
+  "fdi_stock": 34.53,
+  "fdi_stock_year": 2025,
+  "fdi_stock_unit": "percent-gdp",
+  "fdi_stock_source": null,
+  "fdi_stock_source_url": null,
+  "fdi_stock_source_sheet": "fdi_s",
+  "fdi_stock_source_book": "data.xlsx",
+  "fdi_stock_source_cell": "fdi_s!C62",
+  "fdi_stock_year_header": "inward_FDI_stock_GDP_%_2025",
+  "fdi_stock_number_format": "0",
+  "Газ": 0.03206422765955939,
+  "Уголь": 0.0018069343763950595,
+  "Нефтепродукты и прочее ископаемое топливо": 0.016900150932165552,
+  "Ветроэнергетика": 0.0849471737420548,
+  "Биоэнергетика": 0.01891966582343062,
+  "Солнечная энергетика": 0.04439389752201979,
+  "Гидроэнергетика": 0.12598938514629082,
+  "Атомная энергетика": 0.6739688073524513,
+  "Прочие возобновляемые источники": 0.001009757445632533,
+  "generation_source": "Ember",
+  "generation_source_url": "https://ember-energy.org/data/electricity-data-explorer/",
+  "generation_year": 2025,
+  "review_source_sheet": "brief",
+  "title": "ДИВЕРСИФИЦИРОВАННАЯ ЭКОНОМИКА С РАЗВИТЫМИ УСЛУГАМИ И БЮДЖЕТНЫМИ ОГРАНИЧЕНИЯМИ",
+  "description": "Франция сочетает крупный сектор услуг, включая туризм, финансы и транспорт, с конкурентоспособными предприятиями аэрокосмической, фармацевтической, химической и пищевой промышленности, а также производством предметов роскоши. Диверсификация экономики поддерживает устойчивость к внешним потрясениям, но рост доходов на душу населения остаётся сравнительно слабым. Высокий бюджетный дефицит, растущий госдолг и старение населения ограничивают государственные финансовые возможности. Дальнейшее развитие требует повышения эффективности расходов, укрепления промышленной конкурентоспособности, улучшения подготовки кадров и расширения занятости молодых и старших возрастных групп. ОЭСР, 30.06.2026, МВФ, 22.07.2026",
+  "ru_trade_share": 0.0045040541649737234,
+  "ru_trade_share_year": 2025,
+  "ru_trade_share_rank": 38,
+  "ru_import_share": 0.005713703765234484,
+  "ru_import_share_rank": 34,
+  "ru_export_share": 0.003101352210187474,
+  "ru_export_share_rank": 41,
+  "good_from_russia": "Нефтяные газы и прочие газообразные углеводороды",
+  "good_from_russia_share": 0.1567442417553571,
+  "good_from_russia_rank": 3,
+  "ru_trade_source_sheet": "tr_ru",
+  "ru_trade_source_book": "C:\\Users\\artem\\Desktop\\atlantic\\data.xlsx",
+  "imp_ru_name_1": "Нефтяной газ",
+  "imp_ru_name_2": "Неорганическая химия",
+  "imp_ru_name_3": "Удобрения",
+  "imp_ru_name_4": "Прочие недрагоценные металлы",
+  "imp_ru_name_5": "Рыба и морепродукты",
+  "imp_ru_name_6": "Чёрные металлы",
+  "imp_ru_name_7": "Летательные аппараты",
+  "imp_ru_name_8": "Автомобили и транспорт",
+  "imp_ru_name_9": "Никель",
+  "imp_ru_name_10": "Прочее",
+  "imp_ru_value_1": 3523.398707204,
+  "imp_ru_value_2": 313.85579735399995,
+  "imp_ru_value_3": 177.497911004,
+  "imp_ru_value_4": 150.70414384999998,
+  "imp_ru_value_5": 145.81528336000002,
+  "imp_ru_value_6": 77.08431755,
+  "imp_ru_value_7": 42.619085303000006,
+  "imp_ru_value_8": 27.638082697999998,
+  "imp_ru_value_9": 24.246000903000002,
+  "imp_ru_value_10": 83.28501831900007,
+  "exp_ru_name_1": "Лекарства",
+  "exp_ru_name_2": "Приборы и оптика",
+  "exp_ru_name_3": "Органическая химия",
+  "exp_ru_name_4": "Парфюмерия и косметика без смесей душистых веществ для промышленности и производства напитков и косметики и средств ухода за кожей",
+  "exp_ru_name_5": "Косметика и средства ухода за кожей",
+  "exp_ru_name_6": "Смеси душистых веществ для промышленности и производства напитков",
+  "exp_ru_name_7": "Механическое оборудование",
+  "exp_ru_name_8": "Прочая химическая продукция",
+  "exp_ru_name_9": "Фармацевтика без лекарств",
+  "exp_ru_name_10": "Прочее",
+  "exp_ru_value_1": 445.202446337,
+  "exp_ru_value_2": 206.687650525,
+  "exp_ru_value_3": 204.875598621,
+  "exp_ru_value_4": 170.66963096700002,
+  "exp_ru_value_5": 167.081461826,
+  "exp_ru_value_6": 124.57122565099999,
+  "exp_ru_value_7": 94.653017499,
+  "exp_ru_value_8": 79.13575215600001,
+  "exp_ru_value_9": 75.59371367699998,
+  "exp_ru_value_10": 568.887108419,
+  "imp_ru_total_mln": 4566.144347545999,
+  "exp_ru_total_mln": 2137.3576056800002,
+  "tr_ru_year": 2025,
+  "tr_ru_country_source": "Франции",
+  "eth_name_1": "Белые",
+  "eth_name_2": "Арабы или магрибцы",
+  "eth_name_3": "Чернокожие",
+  "eth_name_4": "Смешанное происхождение",
+  "eth_name_5": "Восточно- и южноазиатское происхождение",
+  "eth_name_6": "Прочие и без ответа",
+  "eth_value_1": 65.3,
+  "eth_value_2": 7.1,
+  "eth_value_3": 6.3,
+  "eth_value_4": 3.3,
+  "eth_value_5": 1.2,
+  "eth_value_6": 16.8,
+  "eth_source_url": "https://www.ifopgroup.com/article/racisme-antisemitisme-etats-des-lieux-des-violences-et-des-discriminations-a-caractere-racial-en-france/",
+  "eth_source_sheet": "eth",
+  "eth_value_unit": "percent",
+  "eth_value_unit_evidence": "unformatted-values-above-one",
+  "eth_total_share": 100.0,
+  "eth_complete_share": 100.0,
+  "eth_partial": false,
+  "eth_incomplete_pairs": [],
+  "inv_1": "Luxembourg",
+  "sh_inv_1": 20.134,
+  "inv_2": "Netherlands, The",
+  "sh_inv_2": 13.78,
+  "inv_3": "Switzerland",
+  "sh_inv_3": 13.427,
+  "inv_4": "United Kingdom",
+  "sh_inv_4": 11.139,
+  "inv_5": "Germany",
+  "sh_inv_5": 10.679,
+  "sh_others": 30.840999999999994,
+  "investors_year": 2024,
+  "investors_total_mln": 967449.9610385165,
+  "investors_total_basis": "official_reported",
+  "investors_reported": 123,
+  "investors_amounts_mln": [
+   194785.3901010836,
+   133316.4913480932,
+   129902.4886198355,
+   107761.6747165546,
+   103318.21621931,
+   298365.70003363956
+  ],
+  "investors_russia_share_pct": null,
+  "investors_source_sheet": "fdi",
+  "investors_source_book": "data.xlsx",
+  "investors_share_unit": "percent",
+  "investors_others_source": "Sheet1!OF22",
+  "pr_ru_1": "«Ямал СПГ». TotalEnergies вошла в проект «Новатэка» с долей около 20%. Оператор оценивал капвложения в 27 млрд долл. США. Мощность трёх основных линий — 16,5 млн т СПГ в год. Экспорт начался в 2017 г.",
+  "pr_ru_1_link": "https://totalenergies.com/newsroom/total-annouces-approval-development-yamal-lng-strategic-liquefied-natural-gas-project/?lang=eng",
+  "pr_ru_2": "«Арктик СПГ 2». TotalEnergies получила 10% в проекте «Новатэка» на Гыдане с проектной мощностью 19,8 млн т СПГ в год. В ноябре 2023 г. французская компания запустила процедуру приостановки обязательств по акционерному соглашению.",
+  "pr_ru_2_link": "https://totalenergies.com/system/files/documents/totalenergies_form-20-f-2025_2026_en.pdf",
+  "pr_ru_3": "Renault и «АвтоВАЗ». Renault контролировала 67,69% «АвтоВАЗа» и владела заводом «Рено Россия» в Москве. В мае 2022 г. Renault заключила соглашения о продаже доли институту НАМИ и московского предприятия городу.",
+  "pr_ru_3_link": "https://media.renaultgroup.com/renault-group-signs-agreements-to-sell-renault-russia-and-its-controlling-interest-in-avtovaz/?lang=eng",
+  "pr_ru_4": "Автомагистраль М-11. VINCI Concessions и группа ВТБ участвовали в концессии на строительство и эксплуатацию участков 7 и 8 общей протяжённостью 138 км. Инвестиции на этапе строительства оценивались в 97,8 млрд руб. Оба участка открылись в 2019 г.",
+  "pr_ru_4_link": "https://www.vinci.com/en/newsroom/press-releases/vinci-closes-financing-and-finalises-construction-contract-sections-7-and-8",
+  "pr_ru_5": "«Союз» в Гвианском космическом центре. «Роскосмос» и европейские партнёры создали комплекс для пусков российских ракет с космодрома Куру. С октября 2011 г. по март 2022 г. CNES насчитал 27 пусков.",
+  "pr_ru_5_link": "https://cnes.fr/en/projects/soyouz",
+  "Сельское, лесное и рыбное хозяйство": 1.381408485210858,
+  "Промышленность": 11.98665661848714,
+  "Добыча": 0.07622057481439917,
+  "Обрабатывающая промышленность": 10.00574746864477,
+  "Электроэнергетика, газо- и водоснабжение": 1.904688575027969,
+  "Строительство": 4.964848701089137,
+  "Налоги на продукты за вычетом субсидий": 10.90443344773329,
+  "Сфера услуг": 70.76265274747958,
+  "name_service_1": "Госуправление, образование и здравоохранение",
+  "name_service_2": "Профессиональные и административные услуги",
+  "name_service_3": "Недвижимость",
+  "name_service_4": "Торговля",
+  "name_service_5": "Информация и связь",
+  "name_service_6": "Транспорт и складирование",
+  "name_service_7": "Прочие услуги",
+  "value_service_1": 19.38383030554527,
+  "value_service_2": 12.97596945613755,
+  "value_service_3": 12.59552186904966,
+  "value_service_4": 8.360382030974414,
+  "value_service_5": 4.919393181518272,
+  "value_service_6": 4.128338089568971,
+  "value_service_7": 8.399217814685443,
+  "structure": 100.0,
+  "econ_total_share": 100.0,
+  "econ_partial": false,
+  "econ_industry_breakdown": true,
+  "econ_services_total": 70.76265274747958,
+  "econ_services_match": true,
+  "econ_str_source": "Eurostat · 2025 · предварительно",
+  "econ_str_year": 2025,
+  "econ_source_name_raw": "Eurostat · 2025 · предварительно",
+  "econ_source_url": "https://ec.europa.eu/eurostat/databrowser/view/nama_10_gdp/default/table?lang=en",
+  "econ_source_sheet": "gdp_str",
+  "econ_source_book": "C:\\Users\\artem\\Desktop\\atlantic\\data.xlsx",
+  "pop_0-15_2000": 11257.9755,
+  "pop_0-15_2025": 10814.01,
+  "pop_0-15_2050": 10619.866,
+  "pop_15-59_2000": 36007.87300000001,
+  "pop_15-59_2025": 36621.850000000006,
+  "pop_15-59_2050": 35110.306000000004,
+  "pop_60+_2000": 12217.868,
+  "pop_60+_2025": 19214.947,
+  "pop_60+_2050": 22489.503,
+  "median_2000": 36.651,
+  "median_2025": 42.276,
+  "median_2050": 43.523,
+  "pop_2050": 68.21967500000001,
+  "tfr_2050": 1.647,
+  "urb_2025": 78.8449650563584,
+  "population_fert_rate": 1.61,
+  "population_fert_rate_year": 2024,
+  "top_1_production_name": "Wheat",
+  "top_2_production_name": "Sugar beet",
+  "top_3_production_name": "Maize (corn)",
+  "top_4_production_name": "Barley",
+  "top_1_production_value": 35.99557,
+  "top_1_export_value": 13.47666317,
+  "top_1_processed_value": 8,
+  "top_1_import_value": 0.17272116,
+  "top_1_stock_value": 4.8963458,
+  "top_2_production_value": 30.58068,
+  "top_2_export_value": 0.00582722,
+  "top_2_processed_value": 25.3,
+  "top_2_import_value": 0.0508695,
+  "top_2_stock_value": 0.2485363,
+  "top_3_production_value": 12.8346,
+  "top_3_export_value": 3.75041186,
+  "top_3_processed_value": 2.67831675,
+  "top_3_import_value": 0.45299149,
+  "top_3_stock_value": -0.61953869,
+  "top_4_production_value": 12.14349,
+  "top_4_export_value": 6.82767607,
+  "top_4_processed_value": 1.8775040600000001,
+  "top_4_import_value": 0.05403046,
+  "top_4_stock_value": 0.47743627,
+  "others_production_value": 34.36111294,
+  "others_export_value": 7.58086363,
+  "others_processed_value": 15.63784791,
+  "others_import_value": 9.08882267,
+  "others_stock_value": 0.51649068,
+  "agro_year": 2023,
+  "agro_source_unit": "million-tonnes",
+  "agro_value_scale": 1,
+  "agro_display_unit": "million-tonnes",
+  "agro_source": "FAOSTAT SCL",
+  "agro_data_available": true,
+  "agro_source_sheet": "Sheet1",
+  "agro_source_book": "data.xlsx",
+  "rev_av": 52.251982906557,
+  "exp": 57.232486086025,
+  "exp_av": 57.7673927545408,
+  "def_av": -5.515409847983841,
+  "rev_$_bln": 1756.1273084713039,
+  "exp_$_mln": 1926.6262947879359,
+  "def_$_mln": -170.49898631659832,
+  "resources_source": "World Mining Data",
+  "resources_source_url": "https://www.bmf.gv.at/en/topics/mining/mineral-resources-policy/wmd.html",
+  "resources_year": 2024,
+  "resources_edition": 2026,
+  "resources_rank_scope": "world",
+  "resources_source_sheet": "Sheet1",
+  "resources_source_book": "C:\\Users\\artem\\Desktop\\atlantic\\data.xlsx",
+  "resources_selected_count": 13,
+  "resources_source_schema": "sheet1-typed-resource-blocks",
+  "com_1": "Тальк, стеатит и пирофиллит",
+  "top_1_res_type": "Крупнотоннажное",
+  "top_com_1_share": 0.04034015897787719,
+  "top_com_1_rank": 8,
+  "com_2": "Диатомит",
+  "top_2_res_type": "Крупнотоннажное",
+  "top_com_2_share": 0.02267691965794135,
+  "top_com_2_rank": 11,
+  "com_3": "Индий",
+  "top_3_res_type": "Малотоннажное",
+  "top_com_3_share": 0.02058823529411764,
+  "top_com_3_rank": 5,
+  "com_4": "Соль",
+  "top_4_res_type": "Крупнотоннажное",
+  "top_com_4_share": 0.01728519427231863,
+  "top_com_4_rank": 13,
+  "com_5": "Гипс и ангидрит",
+  "top_5_res_type": "Крупнотоннажное",
+  "top_com_5_share": 0.0142250768953828,
+  "top_com_5_rank": 16,
+  "com_6": "Полевой шпат",
+  "top_6_res_type": "Крупнотоннажное",
+  "top_com_6_share": 0.01237853051163355,
+  "top_com_6_rank": 14,
+  "com_7": "Бентонит",
+  "top_7_res_type": "Крупнотоннажное",
+  "top_com_7_share": 0.009487475004456479,
+  "top_com_7_rank": 17,
+  "com_8": "Каолин",
+  "top_8_res_type": "Крупнотоннажное",
+  "top_com_8_share": 0.00613454066001155,
+  "top_com_8_rank": 18,
+  "com_9": "Алюминий",
+  "top_9_res_type": "Крупнотоннажное",
+  "top_com_9_share": 0.19,
+  "top_com_9_rank": 19,
+  "com_10": "Сера",
+  "top_10_res_type": "Крупнотоннажное",
+  "top_com_10_share": 0.004777206039105014,
+  "top_com_10_rank": 26,
+  "com_11": "Бокситы",
+  "top_11_res_type": "Крупнотоннажное",
+  "top_com_11_share": 0.0002302685364577776,
+  "top_com_11_rank": 25,
+  "com_12": "Нефть",
+  "top_12_res_type": "Крупнотоннажное",
+  "top_com_12_share": 0.0001193023358506888,
+  "top_com_12_rank": 74,
+  "com_13": "Горючие сланцы",
+  "top_13_res_type": "Крупнотоннажное",
+  "top_com_13_share": 9.233971003668934e-05,
+  "top_com_13_rank": 5,
+  "com_14": "Природный газ",
+  "top_14_res_type": "Крупнотоннажное",
+  "top_com_14_share": 2.8626821470974912e-06,
+  "top_com_14_rank": 86,
+  "resources_data_available": true,
+  "health_source_sheet": "Sheet1",
+  "h_spend_sh_gdp": 11.53530598,
+  "h_spend_year": 2023,
+  "fert_rate": 1.61,
+  "fert_rate_year": "2024",
+  "inf_mort": 3.4,
+  "inf_mort_year": "2021",
+  "basic_sanit": 98.64,
+  "basic_sanit_year": "2024",
+  "out_pocket_exp": 9.227425749999998,
+  "out_pocket_exp_year": "2024",
+  "beds_per_10000": 56.47,
+  "beds_per_10000_year": "2022",
+  "h_life_exp_value": 70,
+  "h_life_exp_year": 2023,
+  "inf_mort_5_value": 4.3,
+  "inf_mort_5_year": 2024,
+  "inf_mort_world": 27.7,
+  "inf_mort_world_year": 2024,
+  "h_spend_sh_gdp_rank": 3,
+  "h_spend_sh_gdp_rank_scope": 24,
+  "fert_rate_rank": 11,
+  "fert_rate_rank_scope": 24,
+  "basic_sanit_rank": 12,
+  "basic_sanit_rank_scope": 24,
+  "out_pocket_exp_rank": 22,
+  "out_pocket_exp_rank_scope": 24,
+  "fert": 1.61,
+  "fert_year": 2024,
+  "fert_rank": 11,
+  "education_source_sheet": "Sheet1",
+  "school_enrollment_primary": 103.439743041992,
+  "school_enrollment_primary_year": "2024",
+  "school_enrollment_secondary": 103.78540802002,
+  "school_enrollment_secondary_year": "2024",
+  "school_enrollment_tertiary": 71.5346908569336,
+  "school_enrollment_tertiary_year": "2024",
+  "gov_exp_on_edu_%_gdp": 5.32434988021851,
+  "gov_exp_on_edu_%_gdp_year": "2022",
+  "primary_world": 102.159400939941,
+  "primary_world_year": 2024,
+  "secondary_world": 77.2785720825195,
+  "secondary_world_year": 2024,
+  "tertiary_world": 43.6151390075684,
+  "tertiary_world_year": 2024,
+  "gov_world": 3.569274751380525,
+  "gov_world_year": 2023,
+  "education_benchmark_scope": "world",
+  "edu_source": 0,
+  "news_internal_1": "По уточнённой оценке INSEE, реальный ВВП Франции в III кв. сократился на 0,2% кв./кв. после нулевого роста во II кв.",
+  "news_internal_2": "По предварительной оценке INSEE, годовая инфляция во Франции замедлилась с 3,4% в октябре до 2,9% в ноябре.",
+  "news_internal_3": "На форуме в Париже французские компании представили 273 инвестиционных проекта на 42,5 млрд евро. Из них 81 новый проект на 14,9 млрд евро.",
+  "news_internal_4": "В III кв. безработица во Франции составила 8,2%, увеличившись на 0,4 п. п. за год.",
+  "news_internal_5": "Правительство Франции представило проект бюджета на 2027 г. с целевым дефицитом 5% ВВП и мерами по оздоровлению госфинансов на 54 млрд евро.",
+  "date_internal_1": "2026-11-27T00:00:00",
+  "date_internal_2": "2026-11-27T00:00:00",
+  "date_internal_3": "2026-11-23T00:00:00",
+  "date_internal_4": "2026-11-10T00:00:00",
+  "date_internal_5": "2026-10-01T00:00:00",
+  "source_internal_1": "https://www.insee.fr/fr/statistiques/9165918",
+  "source_internal_2": "https://www.insee.fr/fr/statistiques/9161375",
+  "source_internal_3": "https://www.economie.gouv.fr/actualites/choose-france-edition-france-2026-425-milliards-deuros-dinvestissements-annonces-par-les-entreprises-francaises",
+  "source_internal_4": "https://www.insee.fr/fr/statistiques/9118603",
+  "source_internal_5": "https://www.economie.gouv.fr/actualites/video-presentation-du-projet-de-budget-pour-2027",
+  "news_international_1": "Французское агентство развития объявило о выделении 70 млн евро на три проекта в Камбодже в сфере электроснабжения, исследований ИИ и водоснабжения.",
+  "news_international_2": "Франция и Малайзия объявили о подписании двух меморандумов по критически важным минералам и энергетическому переходу.",
+  "news_international_3": "Из-за опережающего роста импорта дефицит торговли товарами Франции в сентябре вырос на 1,3 млрд евро до 7,3 млрд евро.",
+  "news_international_4": "Франция и Чехия подписали соглашение по ИИ и цифровым технологиям. Договорённости предусматривают участие французской Bull в чешской заявке на финансирование комплекса EuroHPC.",
+  "news_international_5": "На форуме Choose France в Версале объявили об инвестициях во Францию на 93 млрд евро, включая 45 млрд евро от японской SoftBank на инфраструктуру ИИ.",
+  "date_international_1": "2026-11-18T00:00:00",
+  "date_international_2": "2026-11-17T00:00:00",
+  "date_international_3": "2026-11-06T00:00:00",
+  "date_international_4": "2026-10-21T00:00:00",
+  "date_international_5": "2026-06-01T00:00:00",
+  "source_international_1": "https://www.afd.fr/fr/commmuniques-de-presse/sommet-de-la-francophonie-lafd-et-le-cambodge-renforcent-leur-partenariat",
+  "source_international_2": "https://www.elysee.fr/emmanuel-macron/2026/11/17/declaration-conjointe-relative-au-partenariat-strategique-entre-la-republique-francaise-et-la-malaisie",
+  "source_international_3": "https://www.douane.gouv.fr/sites/default/files/2026-11/09/CP_chiffre-comex-septembre_2026.pdf#page=1",
+  "source_international_4": "https://presse.economie.gouv.fr/la-france-et-la-republique-tcheque-signent-un-accord-strategique-sur-lia-et-le-numerique-au-service-de-la-souverainete-europeenne/",
+  "source_international_5": "https://www.elysee.fr/emmanuel-macron/2026/06/01/9e-edition-du-sommet-choose-france",
+  "news_source_sheet": "Sheet1",
+  "news_source_book": "data.xlsx",
+  "pol_leader": "Эмманюэль Макрон",
+  "pol_post": "Президент",
+  "pol_post_date": "2017-05-14T00:00:00",
+  "pol_post_elections": "Президентские выборы назначены на 18 апреля 2027 года, второй тур – на 2 мая. Очередные выборы Национального собрания ожидаются в 2029 году при отсутствии досрочного роспуска.",
+  "pol_post_years": 9,
+  "pol_post_entry": "прямые президентские выборы",
+  "pol_territory": 98.333,
+  "rel_name_1": "христиане",
+  "rel_name_2": "мусульмане",
+  "rel_name_3": "нерелигиозные",
+  "rel_name_4": null,
+  "rel_name_5": null,
+  "rel_name_6": "прочие",
+  "rel_value_1": 46.467613220214844,
+  "rel_value_2": 9.097817420959473,
+  "rel_value_3": 42.645751953125,
+  "rel_value_4": null,
+  "rel_value_5": null,
+  "rel_value_6": 1.7888174057006836,
+  "rel_source_sheet": "Sheet1",
+  "digital_metrics_source_sheet": "Sheet1",
+  "digital_metrics_profile": "named-Sheet1-digital-metrics",
+  "digital_metric_sources_template_sha256": "f7be88fa04113c8cab3b6be4a46f5da93ab7666f792a041133a28616a75560fb",
+  "ind_internet": 88.65381638,
+  "ind_internet_year": "2024",
+  "ind_internet_source_sheet": "Sheet1",
+  "ind_internet_source_book": "data.xlsx",
+  "ind_internet_source_cell": "Sheet1!UW22",
+  "ind_internet_year_source_cell": "Sheet1!UX22",
+  "ind_internet_source_header": "ind_internet",
+  "ind_internet_number_format": "0",
+  "ind_internet_source": "Всемирный банк",
+  "ind_internet_unit": "percent-population",
+  "data_centers": 411,
+  "data_centers_year": 2026,
+  "data_centers_source_sheet": "Sheet1",
+  "data_centers_source_book": "data.xlsx",
+  "data_centers_source_cell": "Sheet1!UY22",
+  "data_centers_year_source_cell": "Sheet1!VA22",
+  "data_centers_source_header": "datacenters",
+  "data_centers_number_format": "0",
+  "data_centers_source": "Data Center Map",
+  "data_centers_unit": "count",
+  "median_speed_fixed_internet_ookla": 361.43,
+  "median_speed_fixed_internet_ookla_year": 2026,
+  "median_speed_fixed_internet_ookla_source_sheet": "Sheet1",
+  "median_speed_fixed_internet_ookla_source_book": "data.xlsx",
+  "median_speed_fixed_internet_ookla_source_cell": "Sheet1!VB22",
+  "median_speed_fixed_internet_ookla_year_source_cell": "Sheet1!VC22",
+  "median_speed_fixed_internet_ookla_source_header": "fixed_speed_median_ookla",
+  "median_speed_fixed_internet_ookla_number_format": "0",
+  "median_speed_fixed_internet_ookla_source": "Ookla",
+  "median_speed_fixed_internet_ookla_unit": "Mbps",
+  "fixed_speed_average_ispreview": 176.97,
+  "fixed_speed_average_ispreview_year": 2024,
+  "fixed_speed_average_ispreview_source_sheet": "Sheet1",
+  "fixed_speed_average_ispreview_source_book": "data.xlsx",
+  "fixed_speed_average_ispreview_source_cell": "Sheet1!VD22",
+  "fixed_speed_average_ispreview_year_source_cell": "Sheet1!VE22",
+  "fixed_speed_average_ispreview_source_header": "fixed_speed_average_ispreview",
+  "fixed_speed_average_ispreview_number_format": "0",
+  "fixed_speed_average_ispreview_source": null,
+  "fixed_speed_average_ispreview_unit": "Mbps",
+  "made_rec_paym": 0.522405987928781,
+  "made_rec_paym_year": "2021",
+  "made_rec_paym_source_sheet": "Sheet1",
+  "made_rec_paym_source_book": "data.xlsx",
+  "made_rec_paym_source_cell": "Sheet1!VH22",
+  "made_rec_paym_year_source_cell": "Sheet1!VI22",
+  "made_rec_paym_source_header": "made_rec_paym",
+  "made_rec_paym_number_format": "0",
+  "made_rec_paym_source": "Global Findex",
+  "made_rec_paym_unit": "fraction-population-15plus",
+  "benchmark_made_rec_paym_value": 0.47,
+  "benchmark_made_rec_paym_year": 2021,
+  "benchmark_made_rec_paym_source_sheet": "Sheet1",
+  "benchmark_made_rec_paym_source_book": "data.xlsx",
+  "benchmark_made_rec_paym_source_cell": "Sheet1!VK22",
+  "benchmark_made_rec_paym_year_source_cell": "Sheet1!VL22",
+  "benchmark_made_rec_paym_source_header": "benchmark_made_rec_paym_value",
+  "benchmark_made_rec_paym_number_format": "0",
+  "benchmark_made_rec_paym_source": "Global Findex",
+  "benchmark_made_rec_paym_unit": "fraction-population-15plus",
+  "ind_internet_source_url": "https://data.worldbank.org/indicator/IT.NET.USER.ZS",
+  "datacenters_year": 2026,
+  "datacenters_source_sheet": "Sheet1",
+  "datacenters_rank": 5,
+  "datacenters_rank_scope": "world",
+  "datacenters_rank_source_cell": "Sheet1!UZ22",
+  "benchmark_made_rec_paym_name": "Страны с доходом\nвыше среднего",
+  "ind_internet_rank": 16,
+  "ind_internet_rank_scope": 24,
+  "datacenters_us_count": 5256,
+  "price_mob_internet": 0.2,
+  "price_mob_internet_year": 2023,
+  "price_mob_internet_source_sheet": "Sheet1",
+  "price_mob_internet_source_book": "data.xlsx",
+  "price_mob_internet_source_cell": "Sheet1!VF22",
+  "price_mob_internet_year_source_cell": "Sheet1!VG22",
+  "price_mob_internet_source_header": "price",
+  "price_mob_internet_number_format": "0.00",
+  "price_mob_internet_source": "Bestbroadbanddeals",
+  "price_mob_internet_unit": "USD-per-GB",
+  "price_mob_internet_rank": 3,
+  "price_mob_internet_rank_scope": 24,
+  "off_lang_1": "французский",
+  "off_lang_2": null,
+  "off_lang_3": null,
+  "off_lang_4": null,
+  "local_lang_1": "окситанский",
+  "local_lang_2": "бретонский",
+  "local_lang_3": "корсиканский",
+  "local_lang_4": "эльзасский",
+  "local_lang_5": "баскский",
+  "local_lang_6": "каталанский",
+  "local_lang_7": "франкопровансальский",
+  "lang_source_sheet": "Sheet1",
+  "out_pocket_exp_world": 30.26,
+  "out_pocket_exp_world_year": 2023,
+  "h_spend_sh_gdp_world": 10.060446599469854,
+  "h_spend_sh_gdp_world_year": 2023,
+  "basic_sanit_world": 82,
+  "basic_sanit_world_year": 2024,
+  "inv_pr_1": "Société des grands projets строит Grand Paris Express – сеть новых автоматических линий метро и продлений в парижском регионе. В материалах Сената к бюджету 2027 года стоимость завершения программы оценена в 37,3 млрд евро в ценах 2012 года. строительство и ввод объектов продолжаются поэтапно.",
+  "inv_pr_1_link": "https://intranet.senat.fr/rap/l26-156-311-2/l26-156-311-27.html\nhttps://www.senat.fr/rap/l26-156-311-2/l26-156-311-2_mono.html",
+  "inv_pr_2": "EDF построила энергоблок EPR Flamanville 3 мощностью около 1,6 ГВт. Стоимость завершения в отчётности, опубликованной в 2026 году, составляет 13,2 млрд евро в ценах 2015 года без процентов периода строительства. блок подключён к сети в декабре 2024 года и достиг номинальной мощности в декабре 2025 года.",
+  "inv_pr_2_link": "https://www.edf.fr/sites/groupe/files/2026-02/annual-results-2025-consolidated-financial-statements.pdf#page=37\nhttps://www.edf.fr/sites/groupe/files/2026-02/annual-results-2025-consolidated-financial-statements.pdf",
+  "inv_pr_3": "STMicroelectronics и GlobalFoundries развивают комплекс производства микросхем на 300-миллиметровых пластинах в Кролле. В отчётности ST за 2025 год общий проектный бюджет оценивается в 7,5 млрд евро, включая капиталовложения, обслуживание и сопутствующие расходы. расширение мощностей проводится поэтапно.",
+  "inv_pr_3_link": "https://www.sec.gov/Archives/edgar/data/932787/000093278726000009/stm-20251231.htm",
+  "inv_pr_4": "Société du Canal Seine-Nord Europe строит грузовой канал Seine-Nord Europe, соединяющий бассейн Сены с североевропейской сетью водных путей. На начало 2026 года целевая стоимость завершения составляет 7,3 млрд евро в текущих ценах, вместо исходной финансовой схемы на 5,1 млрд евро.",
+  "inv_pr_4_link": "https://www.canal-seine-nord-europe.fr/les-acteurs/les-financeurs/",
+  "inv_pr_5": "FRANCE EFFICACITE ENERGETIQUE LOGEMENT SOCIAL (промышленность). Оценка полной стоимости по карточке ЕИБ – 6 500 млн евро. Инициатор – CAISSE DES DEPOTS ET CONSIGNATIONS. ЕИБ подписал договор финансирования на 01.06.2017. Последнее событие по траншу – 20.12.2017, средства по траншу полностью перечислены.",
+  "debt": 115.5,
+  "debt_av": 112.35999999999999,
+  "debt_$_bln": 3888.0948962016646,
+  "res_comment": 0,
+  "gdp_str": 111.98665661848713,
+  "top_1_res": "Тальк, стеатит и пирофиллит",
+  "top_2_res": "Диатомит",
+  "top_3_res": "Индий",
+  "top_4_res": "Соль",
+  "top_5_res": "Гипс и ангидрит",
+  "top_6_res": "Полевой шпат",
+  "top_7_res": "Бентонит",
+  "top_8_res": "Каолин",
+  "top_9_res": "Алюминий",
+  "top_10_res": "Сера",
+  "top_11_res": "Бокситы",
+  "top_12_res": "Нефть",
+  "top_13_res": "Горючие сланцы",
+  "top_14_res": "Природный газ",
+  "top_15_res_type": 0,
+  "top_16_res_type": 0,
+  "top_17_res_type": 0,
+  "top_18_res_type": 0,
+  "top_19_res_type": 0,
+  "top_20_res_type": 0,
+  "top_1_share": 4.034015897787719,
+  "top_2_share": 2.267691965794135,
+  "top_3_share": 2.058823529411764,
+  "top__share": 1.728519427231863,
+  "top_5_share": 1.42250768953828,
+  "top_6_share": 1.237853051163355,
+  "top_7_share": 0.9487475004456478,
+  "top_8_share": 0.6134540660011549,
+  "top_9_share": 19,
+  "top_10_share": 0.4777206039105015,
+  "top_11_share": 0.02302685364577776,
+  "top_12_share": 0.01193023358506888,
+  "top_13_share": 0.009233971003668934,
+  "top_14_share": 0.0002862682147097491,
+  "top_15_share": 0,
+  "top_16_share": 0,
+  "top_17_share": 0,
+  "top_18_share": 0,
+  "top_19_share": 0,
+  "top_20_share": 0,
+  "top_1_rank": 8,
+  "top_2_rank": 11,
+  "top_3_rank": 5,
+  "top_4_rank": 13,
+  "top_5_rank": 16,
+  "top_6_rank": 14,
+  "top_7_rank": 17,
+  "top_8_rank": 18,
+  "top_10_rank": 26,
+  "top_11_rank": 25,
+  "top_12_rank": 74,
+  "top_13_rank": 5,
+  "top_14_rank": 86,
+  "date": 2025,
+  "total_visitors_mln": 0,
+  "water_comment": 0,
+  "datacenters": 411,
+  "fixed_speed_median_ookla": 361.43,
+  "fixed_speed_median_ookla_year": 2026,
+  "price": 0.2,
+  "price_year": 2023,
+  "primary_sub_saharan_africa": 102.159400939941,
+  "secondary_sub_saharan_africa": 77.2785720825195,
+  "tertiary_sub_saharan_africa": 43.6151390075684,
+  "gov_sub_saharan_africa": 3.569274751380525,
+  "value_1_catch": 129.125384,
+  "value_2_catch": 62.787874,
+  "value_3_catch": 54.21484100000001,
+  "value_4_catch": 51.290910000000004,
+  "value_5_catch": 49.063010999999996,
+  "value_others": 134.17105799999996,
+  "name_1_catch": "Тунцы и пеламиды",
+  "name_2_catch": "Треска, хеки и макрурусы",
+  "name_3_catch": "Мидии, устрицы и двустворчатые моллюски",
+  "name_4_catch": "Водоросли и водные растения",
+  "name_5_catch": "Сельди, сардины и анчоусы",
+  "name_others": "Прочие",
+  "value_1_processed": 106.9321,
+  "value_2_processed": 82.73610000000001,
+  "value_3_processed": 77.3459,
+  "value_4_others": 225.61020000000002,
+  "name_1_processed": "Рыбное филе свежее/охлажденное",
+  "name_2_processed": "Рыбное филе в панировке замороженное",
+  "name_3_processed": "Ракообразные готовые/консерв.",
+  "name_others_processed": "Прочие",
+  "Международние": "|",
+  "gg_external_debt_usd": 2001437682325,
+  "inv_pr_5_link": "https://www.eib.org/en/projects/all/20150263\nhttps://www.eib.org/provider-eib-plr/app/pipelines/item/20150263?language=EN",
+  "inv_pr_6": "PLAN HOPITAL AVENIR (здравоохранение). Оценка полной стоимости по карточке ЕИБ – 5 411 млн евро. Инициатор – ACCEPTABLE BANK(S). ЕИБ подписал договор финансирования на 18.12.2013.",
+  "inv_pr_6_link": "https://www.eib.org/en/projects/all/20120467\nhttps://www.eib.org/provider-eib-plr/app/pipelines/item/20120467?language=EN",
+  "fishing_catch_items": [
+   {
+    "sourceIndex": 1,
+    "name": "Тунцы и пеламиды",
+    "tonnes": 129125.384,
+    "cells": {
+     "name": "fish!H82",
+     "value": "fish!B82"
+    }
+   },
+   {
+    "sourceIndex": 2,
+    "name": "Треска, хеки и макрурусы",
+    "tonnes": 62787.874,
+    "cells": {
+     "name": "fish!I82",
+     "value": "fish!C82"
+    }
+   },
+   {
+    "sourceIndex": 3,
+    "name": "Мидии, устрицы и двустворчатые моллюски",
+    "tonnes": 54214.84100000001,
+    "cells": {
+     "name": "fish!J82",
+     "value": "fish!D82"
+    }
+   },
+   {
+    "sourceIndex": 4,
+    "name": "Водоросли и водные растения",
+    "tonnes": 51290.91,
+    "cells": {
+     "name": "fish!K82",
+     "value": "fish!E82"
+    }
+   },
+   {
+    "sourceIndex": 5,
+    "name": "Сельди, сардины и анчоусы",
+    "tonnes": 49063.011,
+    "cells": {
+     "name": "fish!L82",
+     "value": "fish!F82"
+    }
+   },
+   {
+    "sourceIndex": 6,
+    "name": "Прочие",
+    "tonnes": 134171.05799999996,
+    "cells": {
+     "name": "fish!M82",
+     "value": "fish!G82"
+    }
+   }
+  ],
+  "fishing_processed_items": [
+   {
+    "sourceIndex": 1,
+    "name": "Рыбное филе свежее/охлажденное",
+    "tonnes": 106932.1,
+    "cells": {
+     "name": "fish!V82",
+     "value": "fish!P82"
+    }
+   },
+   {
+    "sourceIndex": 2,
+    "name": "Рыбное филе в панировке замороженное",
+    "tonnes": 82736.1,
+    "cells": {
+     "name": "fish!W82",
+     "value": "fish!Q82"
+    }
+   },
+   {
+    "sourceIndex": 3,
+    "name": "Ракообразные готовые/консерв.",
+    "tonnes": 77345.9,
+    "cells": {
+     "name": "fish!X82",
+     "value": "fish!R82"
+    }
+   },
+   {
+    "sourceIndex": 4,
+    "name": "Изделия из сурими",
+    "tonnes": 55452.1,
+    "cells": {
+     "name": "fish!Y82",
+     "value": "fish!S82"
+    }
+   },
+   {
+    "sourceIndex": 5,
+    "name": "Лосось копченый",
+    "tonnes": 20228.2,
+    "cells": {
+     "name": "fish!Z82",
+     "value": "fish!T82"
+    }
+   },
+   {
+    "sourceIndex": 6,
+    "name": "Прочие",
+    "tonnes": 149929.90000000002,
+    "cells": {
+     "name": "fish!AA82",
+     "value": "fish!U82"
+    }
+   }
+  ],
+  "fishing_source_sheet": "fish",
+  "fishing_source_book": "data.xlsx",
+  "fishing_source_unit": "tonnes",
+  "fishing_display_unit": "тыс. тонн",
+  "fishing_value_scale": 0.001,
+  "fishing_year": null,
+  "fishing_source": "FAO FishStat",
+  "fishing_source_authority": "authored user template",
+  "fishing_source_urls": [],
+  "fishing_catch_available": true,
+  "fishing_processed_available": true,
+  "top_1_food_name_ru": "Пшеница",
+  "top_2_food_name_ru": "Молоко и молочные продукты",
+  "top_3_food_name_ru": "Сахар",
+  "top_4_food_name_ru": "Свинина",
+  "top_5_food_name_ru": "Сливочное и топленое масло",
+  "top_6_food_name_ru": "Прочее",
+  "top_1_food_value": 737.49,
+  "top_2_food_value": 402.51,
+  "top_3_food_Value": 332.54,
+  "top_4_food_value": 169.6,
+  "top_5_food_value": 167.92,
+  "top_6_food_value": 1679.49,
+  "food_country_total": 3489.55,
+  "food_world_total": 3016,
+  "food_year": 2023,
+  "food_comment": 0,
+  "food_comment_brief": 0,
+  "food_benchmark_scope": "world",
+  "food_source_unit": "kcal/capita/day",
+  "food_source": "FAOSTAT",
+  "food_data_available": true,
+  "food_source_sheet": "Sheet1",
+  "food_source_book": "data.xlsx"
+ },
+ "text": {
+  "p1-investors_source": [
+   [
+    "Источник: МВФ (IMF DIP), 2024 г."
+   ]
+  ],
+  "p1-investors_russia_note": [
+   [
+    "(по российской юрисдикции, не учитываются вложения через др. страны)"
+   ]
+  ],
+  "p1-gdp_ppp": [
+   [
+    "4396"
+   ]
+  ],
+  "p1-gdp_n": [
+   [
+    "3366"
+   ]
+  ],
+  "p1-pop": [
+   [
+    "68,7"
+   ]
+  ],
+  "p1-sur": [
+   [
+    "606"
+   ]
+  ],
+  "p1-gdp_pc_ppp": [
+   [
+    "64",
+    ",",
+    "0"
+   ]
+  ],
+  "p1-res": [
+   [
+    "3,5"
+   ]
+  ],
+  "p1-tr_b": [
+   [
+    "-0,4%"
+   ]
+  ],
+  "p1-gdp_ppp_rank": [
+   [
+    "10",
+    "/34"
+   ]
+  ],
+  "p1-gdp_n_rank": [
+   [
+    "7/24"
+   ]
+  ],
+  "p1-gdp_pc_ppp_rank": [
+   [
+    "26/34"
+   ]
+  ],
+  "p1-sov_r": [
+   [
+    "Aa3"
+   ]
+  ],
+  "p1-sov_sour": [
+   [
+    "Fitch"
+   ]
+  ],
+  "p1-res_year": [
+   [
+    "2025 ",
+    "г."
+   ]
+  ],
+  "p1-tr_b_year": [
+   [
+    "202",
+    "5",
+    " ",
+    "г."
+   ]
+  ],
+  "p1-sources_explanation": [
+   [
+    "X/24 – ",
+    "рейтинг среди стран выборки"
+   ]
+  ],
+  "p2-languages_religions_title": [
+   [
+    "Языки и религии"
+   ]
+  ],
+  "p1-ethnic_groups_title": [
+   [
+    "Этнический состав"
+   ]
+  ],
+  "p1-el_access": [
+   [
+    "100%"
+   ]
+  ],
+  "p1-el_firms": [
+   [
+    "30%"
+   ]
+  ],
+  "p1-el_losses": [
+   [
+    "7%"
+   ]
+  ],
+  "p1-TextBox 3467": [
+   [
+    "2024 г."
+   ]
+  ],
+  "p1-TextBox 3588": [
+   [
+    "2024 г."
+   ]
+  ],
+  "p1-el_firms_year": [
+   [
+    "202",
+    "5",
+    " ",
+    "г."
+   ]
+  ],
+  "p1-el_losses_year": [
+   [
+    "2024 ",
+    "г."
+   ]
+  ],
+  "p1-el_access_year": [
+   [
+    "2024"
+   ]
+  ],
+  "p1-gdp_n_year": [
+   [
+    "2025"
+   ]
+  ],
+  "p1-gdp_note": [
+   [
+    "Среднегодовой темп роста в 2021–2025 гг. – 2,7%."
+   ]
+  ],
+  "p2-water_title": [
+   [
+    "Доступ к воде"
+   ]
+  ],
+  "p2-water_caption": [
+   [
+    "Население, использующее как минимум базовые услуги питьевого водоснабжения, %, 2024 г."
+   ]
+  ],
+  "p2-water_info": [
+   [
+    "Население, использующее как минимум базовые услуги питьевого водоснабжения, %, 2024 г."
+   ]
+  ],
+  "p2-water_source": [
+   [
+    "Источник: ",
+    {
+     "t": "Всемирный банк",
+     "href": "https://data.worldbank.org/indicator/SH.H2O.BASW.ZS"
+    }
+   ]
+  ],
+  "p1-pop_rank": [
+   [
+    "14/24"
+   ]
+  ],
+  "p1-sur_rank": [
+   [
+    "13/24"
+   ]
+  ],
+  "p1-el_rank": [
+   [
+    "1/24"
+   ]
+  ],
+  "p1-el_firms_rank": [
+   [
+    "15",
+    "/24"
+   ]
+  ],
+  "p1-el_losses_rank": [
+   [
+    "11/24"
+   ]
+  ],
+  "p1-import_total": [
+   [
+    "99604"
+   ],
+   [
+    "83526"
+   ],
+   [
+    "69493"
+   ],
+   [
+    "42399"
+   ],
+   [
+    "40167"
+   ],
+   [
+    "37143"
+   ],
+   [
+    "28122"
+   ],
+   [
+    "24967"
+   ],
+   [
+    "17452"
+   ],
+   [
+    "356285"
+   ]
+  ],
+  "p1-import_info": [
+   [
+    "Импорт, 2025 г."
+   ]
+  ],
+  "p1-import_source": [
+   [
+    "Объёмы товарных групп – млн долл. США; доли партнеров – %."
+   ]
+  ],
+  "p1-import_unit": [
+   [
+    "млн долл. США"
+   ]
+  ],
+  "p1-export_total": [
+   [
+    "83595"
+   ],
+   [
+    "57564"
+   ],
+   [
+    "51437"
+   ],
+   [
+    "44193"
+   ],
+   [
+    "34833"
+   ],
+   [
+    "28779"
+   ],
+   [
+    "25923"
+   ],
+   [
+    "25366"
+   ],
+   [
+    "23797"
+   ],
+   [
+    "313681"
+   ]
+  ],
+  "p1-export_title": [
+   [
+    "Экспорт, 2025 г."
+   ]
+  ],
+  "p1-export_unit": [
+   [
+    "млн долл. США"
+   ]
+  ],
+  "p1-import_subtitle": [
+   [
+    {
+     "t": "Главная группа импорта – механическое оборудование",
+     "sz": 13.33
+    }
+   ]
+  ],
+  "p1-TextBox 3613": [
+   [
+    {
+     "t": "Главная группа экспорта – механическое оборудование",
+     "sz": 13.33
+    }
+   ]
+  ],
+  "p1-export_subtitle": [
+   [
+    {
+     "t": "Главная группа экспорта – механическое оборудование",
+     "sz": 13.33
+    }
+   ]
+  ],
+  "p1-trade_unit": [
+   [
+    "Объём товарной группы, млн долл. США"
+   ]
+  ],
+  "p1-TextBox 3671": [
+   [
+    "Из групп исключены товары, показанные отдельно."
+   ]
+  ],
+  "p2-tourism_source": [
+   [
+    "Источник: ",
+    {
+     "t": "WTTC",
+     "href": "https://researchhub.wttc.org/product/france-economic-impact-report"
+    }
+   ]
+  ],
+  "p2-inbound_arrivals_title": [
+   [
+    "Откуда приезжают туристы"
+   ]
+  ],
+  "p2-tourism_info": [
+   [
+    "Въездные прибытия, доля в %"
+   ]
+  ],
+  "p2-tourism_note": [
+   [
+    "Источник: WTTC."
+   ]
+  ],
+  "p2-tour_dir_gdp": [
+   [
+    "4%"
+   ]
+  ],
+  "p2-TextBox 3994": [
+   [
+    "2025 г."
+   ]
+  ],
+  "p2-tour_dir_empl": [
+   [
+    "4,9%"
+   ]
+  ],
+  "p2-TextBox 3997": [
+   [
+    "2025 г."
+   ]
+  ],
+  "p2-TextBox 3996": [
+   [
+    "Прямой вклад туризма в занятость, % общей занятости"
+   ]
+  ],
+  "p2-outbound_arrivals_info": [
+   [
+    "Выездные поездки, доля в %"
+   ]
+  ],
+  "p2-outbound_arrivals_text": [
+   [
+    "Испания – 22%"
+   ],
+   [
+    "Италия – 11%"
+   ],
+   [
+    "Великобритания – 6%"
+   ],
+   [
+    "Марокко – 6%"
+   ],
+   [
+    "Греция – 3%"
+   ],
+   [
+    "Прочие – 51%"
+   ],
+   [
+    "Источник: WTTC."
+   ],
+   [
+    "Сумма долей – 99% (округление в источнике)."
+   ]
+  ],
+  "p2-outbound_arrivals_note": [
+   [
+    "Источник: WTTC. Сумма долей – 99% (округление в источнике)."
+   ]
+  ],
+  "p1-fdi_stock": [
+   [
+    "35% ВВП"
+   ]
+  ],
+  "p1-fdi_stock_year": [
+   [
+    "Накопленные ПИИ, 2025 г."
+   ]
+  ],
+  "p1-fdi_year": [
+   [
+    "Накопленные ПИИ, 2025 г."
+   ]
+  ],
+  "p1-generation_title": [
+   [
+    {
+     "t": "Основные источники энергии – атомная энергетика и гидроэнергетика",
+     "sz": 8.75
+    }
+   ]
+  ],
+  "p2-generation_source": [
+   [
+    "Источник: Ember, 2025 г."
+   ]
+  ],
+  "p1-TextBox 3451": [
+   [
+    "Источник генерации: Ember, 2025 г."
+   ]
+  ],
+  "p1-title": [
+   [
+    {
+     "t": "ФРАНЦИЯ: ",
+     "sz": 26.0
+    },
+    {
+     "t": "ДИВЕРСИФИЦИРОВАННАЯ ЭКОНОМИКА С РАЗВИТЫМИ УСЛУГАМИ И БЮДЖЕТНЫМИ ОГРАНИЧЕНИЯМИ",
+     "sz": 26.0
+    }
+   ]
+  ],
+  "p1-description": [
+   [
+    {
+     "t": "Франция сочетает крупный сектор услуг, включая туризм, финансы и транспорт, с конкурентоспособными предприятиями аэрокосмической, фармацевтической, химической и пищевой промышленности, а также производством предметов роскоши. Диверсификация экономики поддерживает устойчивость к внешним потрясениям, но рост доходов на душу населения остаётся сравнительно слабым. Высокий бюджетный дефицит, растущий госдолг и старение населения ограничивают государственные финансовые возможности. Дальнейшее развитие требует повышения эффективности расходов, укрепления промышленной конкурентоспособности, улучшения подготовки кадров и расширения занятости молодых и старших возрастных групп. ОЭСР, 30.06.2026, МВФ, 22.07.2026",
+     "sz": 11.0
+    }
+   ]
+  ],
+  "p2-imp_ru_title": [
+   [
+    "Экспорт России, млн долл. США, 2025 г."
+   ]
+  ],
+  "p2-exp_ru_title": [
+   [
+    "Импорт России, млн долл. США, 2025 г."
+   ]
+  ],
+  "p2-tr_ru_source": [
+   [
+    "По данным Франции"
+   ]
+  ],
+  "p1-eth_name_1": [
+   [
+    "Белые"
+   ]
+  ],
+  "p1-eth_value_1": [
+   [
+    "65,3%"
+   ]
+  ],
+  "p1-eth_name_2": [
+   [
+    "Арабы или магрибцы"
+   ]
+  ],
+  "p1-eth_value_2": [
+   [
+    "7,1%"
+   ]
+  ],
+  "p1-eth_name_3": [
+   [
+    "Чернокожие"
+   ]
+  ],
+  "p1-eth_value_3": [
+   [
+    "6,3%"
+   ]
+  ],
+  "p1-eth_name_4": [
+   [
+    "Смешанное происхождение"
+   ]
+  ],
+  "p1-eth_value_4": [
+   [
+    "3,3%"
+   ]
+  ],
+  "p1-eth_name_5": [
+   [
+    "Восточно- и южноазиатское происхождение"
+   ]
+  ],
+  "p1-eth_value_5": [
+   [
+    "1,2%"
+   ]
+  ],
+  "p1-eth_name_6": [
+   [
+    "Прочие и без ответа"
+   ]
+  ],
+  "p1-eth_value_6": [
+   [
+    "16,8%"
+   ]
+  ],
+  "p1-ethnic_groups_text": [
+   [
+    "Белые – 65,3%"
+   ],
+   [
+    "Арабы или магрибцы – 7,1%"
+   ],
+   [
+    "Чернокожие – 6,3%"
+   ],
+   [
+    "Смешанное происхождение – 3,3%"
+   ],
+   [
+    "Восточно- и южноазиатское происхождение – 1,2%"
+   ],
+   [
+    "Прочие и без ответа – 16,8%"
+   ]
+  ],
+  "p1-ethnic_groups_source": [
+   [
+    "Источник: ",
+    {
+     "t": "www.ifopgroup.com",
+     "href": "https://www.ifopgroup.com/article/racisme-antisemitisme-etats-des-lieux-des-violences-et-des-discriminations-a-caractere-racial-en-france/"
+    }
+   ]
+  ],
+  "p1-investors_title": [
+   [
+    "Ключевые инвесторы"
+   ]
+  ],
+  "p1-investors_info": [
+   [
+    "Основные инвесторы в 2024 г., доля в %"
+   ]
+  ],
+  "p1-investors_caption": [
+   [
+    "Доли партнеров, %"
+   ]
+  ],
+  "p1-inv_others": [
+   [
+    "Другие страны"
+   ]
+  ],
+  "p1-sh_others": [
+   [
+    "30,841%"
+   ]
+  ],
+  "p1-inv_1": [
+   [
+    "Люксембург"
+   ]
+  ],
+  "p1-sh_inv_1": [
+   [
+    "20,134%"
+   ]
+  ],
+  "p1-inv_2": [
+   [
+    "Нидерланды"
+   ]
+  ],
+  "p1-sh_inv_2": [
+   [
+    "13,78%"
+   ]
+  ],
+  "p1-inv_3": [
+   [
+    "Швейцария"
+   ]
+  ],
+  "p1-sh_inv_3": [
+   [
+    "13,427%"
+   ]
+  ],
+  "p1-inv_4": [
+   [
+    "Великобритания"
+   ]
+  ],
+  "p1-sh_inv_4": [
+   [
+    "11,139%"
+   ]
+  ],
+  "p1-inv_5": [
+   [
+    "Германия"
+   ]
+  ],
+  "p1-sh_inv_5": [
+   [
+    "10,679%"
+   ]
+  ],
+  "p1-investors_total": [
+   [
+    "967,45"
+   ],
+   [
+    "млрд долл. США"
+   ]
+  ],
+  "p2-pr_ru_list": [
+   [
+    "«Ямал СПГ». TotalEnergies ",
+    {
+     "t": "вошла",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://totalenergies.com/newsroom/total-annouces-approval-development-yamal-lng-strategic-liquefied-natural-gas-project/?lang=eng"
+    },
+    " в проект «Новатэка» с долей около 20%. Оператор оценивал капвложения в 27 млрд долл. США. Мощность трёх основных линий — 16,5 млн т СПГ в год. Экспорт начался в 2017 г."
+   ],
+   [
+    "«Арктик СПГ 2». TotalEnergies ",
+    {
+     "t": "получила",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://totalenergies.com/system/files/documents/totalenergies_form-20-f-2025_2026_en.pdf"
+    },
+    " 10% в проекте «Новатэка» на Гыдане с проектной мощностью 19,8 млн т СПГ в год. В ноябре 2023 г. французская компания запустила процедуру приостановки обязательств по акционерному соглашению."
+   ],
+   [
+    "Renault и «АвтоВАЗ». Renault ",
+    {
+     "t": "контролировала",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://media.renaultgroup.com/renault-group-signs-agreements-to-sell-renault-russia-and-its-controlling-interest-in-avtovaz/?lang=eng"
+    },
+    " 67,69% «АвтоВАЗа» и владела заводом «Рено Россия» в Москве. В мае 2022 г. Renault заключила соглашения о продаже доли институту НАМИ и московского предприятия городу."
+   ],
+   [
+    "Автомагистраль М-11. VINCI Concessions и группа ВТБ ",
+    {
+     "t": "участвовали",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://www.vinci.com/en/newsroom/press-releases/vinci-closes-financing-and-finalises-construction-contract-sections-7-and-8"
+    },
+    " в концессии на строительство и эксплуатацию участков 7 и 8 общей протяжённостью 138 км. Инвестиции на этапе строительства оценивались в 97,8 млрд руб. Оба участка открылись в 2019 г."
+   ],
+   [
+    "«Союз» в Гвианском космическом центре. «Роскосмос» и европейские партнёры ",
+    {
+     "t": "создали",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://cnes.fr/en/projects/soyouz"
+    },
+    " комплекс для пусков российских ракет с космодрома Куру. С октября 2011 г. по март 2022 г. CNES насчитал 27 пусков."
+   ]
+  ],
+  "p2-ru_projects": [
+   [
+    "«Ямал СПГ». TotalEnergies ",
+    {
+     "t": "вошла",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://totalenergies.com/newsroom/total-annouces-approval-development-yamal-lng-strategic-liquefied-natural-gas-project/?lang=eng"
+    },
+    " в проект «Новатэка» с долей около 20%. Оператор оценивал капвложения в 27 млрд долл. США. Мощность трёх основных линий — 16,5 млн т СПГ в год. Экспорт начался в 2017 г."
+   ],
+   [
+    "«Арктик СПГ 2». TotalEnergies ",
+    {
+     "t": "получила",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://totalenergies.com/system/files/documents/totalenergies_form-20-f-2025_2026_en.pdf"
+    },
+    " 10% в проекте «Новатэка» на Гыдане с проектной мощностью 19,8 млн т СПГ в год. В ноябре 2023 г. французская компания запустила процедуру приостановки обязательств по акционерному соглашению."
+   ],
+   [
+    "Renault и «АвтоВАЗ». Renault ",
+    {
+     "t": "контролировала",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://media.renaultgroup.com/renault-group-signs-agreements-to-sell-renault-russia-and-its-controlling-interest-in-avtovaz/?lang=eng"
+    },
+    " 67,69% «АвтоВАЗа» и владела заводом «Рено Россия» в Москве. В мае 2022 г. Renault заключила соглашения о продаже доли институту НАМИ и московского предприятия городу."
+   ],
+   [
+    "Автомагистраль М-11. VINCI Concessions и группа ВТБ ",
+    {
+     "t": "участвовали",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://www.vinci.com/en/newsroom/press-releases/vinci-closes-financing-and-finalises-construction-contract-sections-7-and-8"
+    },
+    " в концессии на строительство и эксплуатацию участков 7 и 8 общей протяжённостью 138 км. Инвестиции на этапе строительства оценивались в 97,8 млрд руб. Оба участка открылись в 2019 г."
+   ],
+   [
+    "«Союз» в Гвианском космическом центре. «Роскосмос» и европейские партнёры ",
+    {
+     "t": "создали",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://cnes.fr/en/projects/soyouz"
+    },
+    " комплекс для пусков российских ракет с космодрома Куру. С октября 2011 г. по март 2022 г. CNES насчитал 27 пусков."
+   ]
+  ],
+  "p1-gdp_str_year": [
+   [
+    "Структура экономики, % ВВП"
+   ]
+  ],
+  "p1-TextBox 11": [
+   [
+    "Структура экономики, % ВВП"
+   ]
+  ],
+  "p1-gdp_str_source": [
+   [
+    "Источник: Eurostat · 2025 · предварительно."
+   ]
+  ],
+  "p1-Прямоугольник 39": [
+   [
+    "Источник: Eurostat · 2025 · предварительно."
+   ]
+  ],
+  "p1-econ_str_source": [
+   [
+    "Источник: Eurostat · 2025 · предварительно."
+   ]
+  ],
+  "p2-TextBox 48": [
+   [
+    "млн чел."
+   ]
+  ],
+  "p2-pop_subtitle": [
+   [
+    "Население будет расти"
+   ]
+  ],
+  "p2-pop_source": [
+   [
+    "Слева – млн человек, справа – лет. 2050 г. – прогноз."
+   ]
+  ],
+  "p1-top_1_production_name": [
+   [
+    "Пшеница"
+   ]
+  ],
+  "p1-top_2_production_name": [
+   [
+    "Сахарная свёкла"
+   ]
+  ],
+  "p1-top_3_production_name": [
+   [
+    "Ячмень"
+   ]
+  ],
+  "p1-top_4_production_name": [
+   [
+    "Кукуруза"
+   ]
+  ],
+  "p1-agro_others": [
+   [
+    "Остальные"
+   ]
+  ],
+  "p1-agro_info": [
+   [
+    "Топ-4 культуры, 2023 г., млн тонн"
+   ]
+  ],
+  "p1-agro_source": [
+   [
+    "Источник: ФАО, FAOSTAT SCL."
+   ]
+  ],
+  "p1-top_com_1_rank": [
+   [
+    "8-е"
+   ]
+  ],
+  "p1-top_com_2_rank": [
+   [
+    "11-е"
+   ]
+  ],
+  "p1-top_com_3_rank": [
+   [
+    "5-е"
+   ]
+  ],
+  "p1-top_com_4_rank": [
+   [
+    "13-е"
+   ]
+  ],
+  "p1-top_com_5_rank": [
+   [
+    "16-е"
+   ]
+  ],
+  "p1-top_com_6_rank": [
+   [
+    "14-е"
+   ]
+  ],
+  "p1-top_com_7_rank": [
+   [
+    "17-е"
+   ]
+  ],
+  "p1-top_com_8_rank": [
+   [
+    "18-е"
+   ]
+  ],
+  "p1-top_com_9_rank": [
+   [
+    "19-е"
+   ]
+  ],
+  "p1-top_com_10_rank": [
+   [
+    "26-е"
+   ]
+  ],
+  "p1-top_com_11_rank": [
+   [
+    "25-е"
+   ]
+  ],
+  "p1-top_com_12_rank": [
+   [
+    "74-е"
+   ]
+  ],
+  "p1-top_com_13_rank": [
+   [
+    "5-е"
+   ]
+  ],
+  "p1-top_com_14_rank": [
+   [
+    "86-е"
+   ]
+  ],
+  "p1-top_com_info": [
+   [
+    "Доля мировой добычи, %, 2024 г."
+   ]
+  ],
+  "p1-top_com_text": [
+   [
+    "Место в мире"
+   ]
+  ],
+  "p1-top_com_source": [
+   [
+    "Источник: World Mining Data 2026. Добыча за 2024 г."
+   ]
+  ],
+  "p1-fert": [
+   [
+    "1,6"
+   ]
+  ],
+  "p1-fert_rank": [
+   [
+    "11/24"
+   ]
+  ],
+  "p2-h_spend_sh_gdp": [
+   [
+    "11,5%"
+   ]
+  ],
+  "p2-h_spend_year": [
+   [
+    "2023 г."
+   ]
+  ],
+  "p2-h_spend_sh_gdp_rank": [
+   [
+    "3/24"
+   ]
+  ],
+  "p2-fert_rate": [
+   [
+    "1,6"
+   ]
+  ],
+  "p2-fert_rate_year": [
+   [
+    "2024 г."
+   ]
+  ],
+  "p2-fert_rate_rank": [
+   [
+    "11/24"
+   ]
+  ],
+  "p2-inf_mort": [
+   [
+    "3,4"
+   ]
+  ],
+  "p2-inf_mort_year": [
+   [
+    "2021 г."
+   ]
+  ],
+  "p2-basic_sanit": [
+   [
+    "99%"
+   ]
+  ],
+  "p2-basic_sanit_year": [
+   [
+    "2024 г."
+   ]
+  ],
+  "p2-basic_sanit_rank": [
+   [
+    "12/24"
+   ]
+  ],
+  "p2-out_pocket_exp": [
+   [
+    "9%"
+   ]
+  ],
+  "p2-out_pocket_exp_year": [
+   [
+    "2024 г."
+   ]
+  ],
+  "p2-out_pocket_exp_rank": [
+   [
+    "22/24"
+   ]
+  ],
+  "p2-beds_per_10000": [
+   [
+    "56,5"
+   ]
+  ],
+  "p2-beds_per_10000_year": [
+   [
+    "2022 г."
+   ]
+  ],
+  "p2-h_life_exp_value": [
+   [
+    "70"
+   ]
+  ],
+  "p2-h_life_exp_year": [
+   [
+    "2023 г."
+   ]
+  ],
+  "p2-h_life_exp_caption": [
+   [
+    "Ожидаемая продолжительность активной жизни, лет, 2023 г."
+   ]
+  ],
+  "p2-inf_mort_5_value": [
+   [
+    "4,3"
+   ]
+  ],
+  "p2-inf_mort_5_year": [
+   [
+    "2024 г."
+   ]
+  ],
+  "p2-inf_mort_5_caption": [
+   [
+    "Смертность до 5 лет (на 1 000 живорождений), 2024 г."
+   ]
+  ],
+  "p2-edu_subtitle": [
+   [
+    "Валовой коэффициент охвата*"
+   ]
+  ],
+  "p2-school_enrollment_primary": [
+   [
+    "103,4%"
+   ]
+  ],
+  "p2-school_enrollment_primary_year": [
+   [
+    "2024 г."
+   ]
+  ],
+  "p2-primary_sub_saharan_africa": [
+   [
+    "102,2%"
+   ]
+  ],
+  "p2-TextBox 3843": [
+   [
+    "Мир, 2024 г."
+   ]
+  ],
+  "p2-school_enrollment_secondary": [
+   [
+    "103,8%"
+   ]
+  ],
+  "p2-school_enrollment_secondary_year": [
+   [
+    "2024 г."
+   ]
+  ],
+  "p2-secondary_sub_saharan_africa": [
+   [
+    "77,3%"
+   ]
+  ],
+  "p2-TextBox 3839": [
+   [
+    "Мир, 2024 г."
+   ]
+  ],
+  "p2-school_enrollment_tertiary": [
+   [
+    "71,5%"
+   ]
+  ],
+  "p2-school_enrollment_tertiary_year": [
+   [
+    "2024 г."
+   ]
+  ],
+  "p2-tertiary_sub_saharan_africa": [
+   [
+    "43,6%"
+   ]
+  ],
+  "p2-tertiary_sub_saharan_africa_caption": [
+   [
+    "Мир, 2024 г."
+   ]
+  ],
+  "p2-gov_exp_on_edu_%_gdp": [
+   [
+    "5,3% ВВП"
+   ]
+  ],
+  "p2-gov_exp_on_edu_%_gdp_year": [
+   [
+    "2022 г."
+   ]
+  ],
+  "p2-gov_sub_saharan_africa": [
+   [
+    "3,6%"
+   ]
+  ],
+  "p2-gov_sub_saharan_africa_caption": [
+   [
+    "Мир, 2023 г."
+   ]
+  ],
+  "p2-edu_source": [
+   [
+    "Источник: ЮНЕСКО"
+   ]
+  ],
+  "p2-edu_explanation": [
+   [
+    "Валовой охват учитывает учащихся всех возрастов и может превышать 100%."
+   ]
+  ],
+  "p1-news_internal_1": [
+   [
+    "По уточнённой оценке INSEE, реальный ВВП Франции в III кв. ",
+    {
+     "t": "сократился",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://www.insee.fr/fr/statistiques/9165918"
+    },
+    " на 0,2% кв./кв. после нулевого роста во II кв."
+   ]
+  ],
+  "p1-date_internal_1": [
+   [
+    "27.11.2026"
+   ]
+  ],
+  "p1-news_internal_2": [
+   [
+    "По предварительной оценке INSEE, годовая инфляция во Франции ",
+    {
+     "t": "замедлилась",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://www.insee.fr/fr/statistiques/9161375"
+    },
+    " с 3,4% в октябре до 2,9% в ноябре."
+   ]
+  ],
+  "p1-date_internal_2": [
+   [
+    "27.11.2026"
+   ]
+  ],
+  "p1-news_internal_3": [
+   [
+    "На форуме в Париже французские компании ",
+    {
+     "t": "представили",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://www.economie.gouv.fr/actualites/choose-france-edition-france-2026-425-milliards-deuros-dinvestissements-annonces-par-les-entreprises-francaises"
+    },
+    " 273 инвестиционных проекта на 42,5 млрд евро. Из них 81 новый проект на 14,9 млрд евро."
+   ]
+  ],
+  "p1-date_internal_3": [
+   [
+    "23.11.2026"
+   ]
+  ],
+  "p1-news_internal_4": [
+   [
+    "В III кв. безработица во Франции ",
+    {
+     "t": "составила",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://www.insee.fr/fr/statistiques/9118603"
+    },
+    " 8,2%, увеличившись на 0,4 п. п. за год."
+   ]
+  ],
+  "p1-date_internal_4": [
+   [
+    "10.11.2026"
+   ]
+  ],
+  "p1-news_internal_5": [
+   [
+    "Правительство Франции ",
+    {
+     "t": "представило",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://www.economie.gouv.fr/actualites/video-presentation-du-projet-de-budget-pour-2027"
+    },
+    " проект бюджета на 2027 г. с целевым дефицитом 5% ВВП и мерами по оздоровлению госфинансов на 54 млрд евро."
+   ]
+  ],
+  "p1-date_internal_5": [
+   [
+    "01.10.2026"
+   ]
+  ],
+  "p2-domestic_agenda_source": [
+   [
+    ""
+   ]
+  ],
+  "p1-news_international_1": [
+   [
+    "Французское агентство развития ",
+    {
+     "t": "объявило",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://www.afd.fr/fr/commmuniques-de-presse/sommet-de-la-francophonie-lafd-et-le-cambodge-renforcent-leur-partenariat"
+    },
+    " о выделении 70 млн евро на три проекта в Камбодже в сфере электроснабжения, исследований ИИ и водоснабжения."
+   ]
+  ],
+  "p1-date_international_1": [
+   [
+    "18.11.2026"
+   ]
+  ],
+  "p1-news_international_2": [
+   [
+    "Франция и Малайзия ",
+    {
+     "t": "объявили",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://www.elysee.fr/emmanuel-macron/2026/11/17/declaration-conjointe-relative-au-partenariat-strategique-entre-la-republique-francaise-et-la-malaisie"
+    },
+    " о подписании двух меморандумов по критически важным минералам и энергетическому переходу."
+   ]
+  ],
+  "p1-date_international_2": [
+   [
+    "17.11.2026"
+   ]
+  ],
+  "p1-news_international_3": [
+   [
+    "Из-за опережающего роста импорта дефицит торговли товарами Франции в сентябре ",
+    {
+     "t": "вырос",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://www.douane.gouv.fr/sites/default/files/2026-11/09/CP_chiffre-comex-septembre_2026.pdf#page=1"
+    },
+    " на 1,3 млрд евро до 7,3 млрд евро."
+   ]
+  ],
+  "p1-date_international_3": [
+   [
+    "06.11.2026"
+   ]
+  ],
+  "p1-news_international_4": [
+   [
+    "Франция и Чехия ",
+    {
+     "t": "подписали",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://presse.economie.gouv.fr/la-france-et-la-republique-tcheque-signent-un-accord-strategique-sur-lia-et-le-numerique-au-service-de-la-souverainete-europeenne/"
+    },
+    " соглашение по ИИ и цифровым технологиям. Договорённости предусматривают участие французской Bull в чешской заявке на финансирование комплекса EuroHPC."
+   ]
+  ],
+  "p1-date_international_4": [
+   [
+    "21.10.2026"
+   ]
+  ],
+  "p1-news_international_5": [
+   [
+    "На форуме Choose France в Версале ",
+    {
+     "t": "объявили",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://www.elysee.fr/emmanuel-macron/2026/06/01/9e-edition-du-sommet-choose-france"
+    },
+    " об инвестициях во Францию на 93 млрд евро, включая 45 млрд евро от японской SoftBank на инфраструктуру ИИ."
+   ]
+  ],
+  "p1-date_international_5": [
+   [
+    "01.06.2026"
+   ]
+  ],
+  "p3-international_agenda_source": [
+   [
+    ""
+   ]
+  ],
+  "p1-pol_text": [
+   [
+    "Фактический лидер"
+   ],
+   [
+    "Президент Эмманюэль Макрон"
+   ],
+   [
+    "На посту с 14.05.2017 г. (9 лет)"
+   ],
+   [
+    "Пришел к власти через прямые президентские выборы"
+   ],
+   [],
+   [
+    "Следующие выборы"
+   ],
+   [
+    "Президентские выборы назначены на 18 апреля 2027 года, второй тур – на 2 мая. Очередные выборы Национального собрания ожидаются в 2029 году при отсутствии досрочного роспуска."
+   ],
+   [],
+   [],
+   []
+  ],
+  "p1-pol_text_brief": [
+   [
+    "Президент Эмманюэль Макрон. На посту с 14.05.2017 г."
+   ],
+   [
+    "Пришел к власти через прямые президентские выборы. Следующие выборы: Президентские выборы назначены на 18 апреля 2027 года, второй тур – на 2 мая. Очередные выборы Национального собрания ожидаются в 2029 году при отсутствии досрочного роспуска."
+   ]
+  ],
+  "p1-pol_source": [
+   [
+    "Источники: WhoGov, Allianz Trade, V-Dem"
+   ]
+  ],
+  "p1-pol_territory": [
+   [
+    "98%"
+   ],
+   [
+    "территорий под эффективным контролем государства*"
+   ]
+  ],
+  "p1-pol_note": [
+   [
+    "*Территория, где государство ",
+    "сохраняет",
+    " верховную власть и способно подавить конкурирующие центры контроля"
+   ]
+  ],
+  "p2-languages_religions_text": [
+   [
+    "Официальные языки: французский"
+   ],
+   [
+    "Местные языки: окситанский, бретонский, корсиканский, эльзасский, баскский, каталанский, франкопровансальский"
+   ],
+   [
+    "Религии: христиане 46,5%, нерелигиозные 42,6%, мусульмане 9,1%, прочие 1,8%"
+   ]
+  ],
+  "p2-ind_internet": [
+   [
+    "89%"
+   ]
+  ],
+  "p2-ind_internet_year": [
+   [
+    "2024 г."
+   ]
+  ],
+  "p2-ind_internet_rank": [
+   [
+    "16/24"
+   ]
+  ],
+  "p2-ind_internet_caption": [
+   [
+    "Интернет, 2024 г."
+   ]
+  ],
+  "p2-ind_internet_source": [
+   [
+    "Источник: ",
+    {
+     "t": "Всемирный банк",
+     "href": "https://data.worldbank.org/indicator/IT.NET.USER.ZS"
+    }
+   ]
+  ],
+  "p2-datacenters": [
+   [
+    "411"
+   ]
+  ],
+  "p2-datacenters_caption": [
+   [
+    "ЦОДы в каталоге"
+   ]
+  ],
+  "p2-datacenters_rank": [
+   [
+    "5-е"
+   ]
+  ],
+  "p2-median_speed_fixed_internet_ookla": [
+   [
+    "361"
+   ]
+  ],
+  "p2-median_speed_fixed_internet_ookla_caption": [
+   [
+    "Медианная скорость загрузки по ШПД, Мбит/с"
+   ]
+  ],
+  "p2-median_speed_fixed_internet_ookla_source": [
+   [
+    "Источник: Ookla"
+   ]
+  ],
+  "p2-made_rec_paym": [
+   [
+    "52%"
+   ]
+  ],
+  "p2-made_rec_paym_year": [
+   [
+    "2021 г."
+   ]
+  ],
+  "p2-made_rec_paym_caption": [
+   [
+    "Доля населения 15+, получавшего цифровые платежи, 2021 г."
+   ]
+  ],
+  "p2-made_rec_paym_source": [
+   [
+    "Источник: Global Findex"
+   ]
+  ],
+  "p2-benchmark_made_rec_paym_value": [
+   [
+    "47%"
+   ]
+  ],
+  "p2-benchmark_made_rec_paym_name": [
+   [
+    "Страны с доходом"
+   ],
+   [
+    "выше среднего"
+   ]
+  ],
+  "p2-benchmark_made_rec_paym_year": [
+   [
+    "2021 г."
+   ]
+  ],
+  "p2-benchmark_made_rec_paym_caption": [
+   [
+    "Страны с доходом выше среднего, 2021 г."
+   ]
+  ],
+  "p2-digit_source": [
+   [
+    "Источник: пользователи Интернета – ",
+    {
+     "t": "World Bank",
+     "href": "https://data.worldbank.org/indicator/IT.NET.USER.ZS"
+    },
+    ", цифровые платежи – Global Findex, ЦОДы – Data Center Map,"
+   ],
+   [
+    "Цены – Bestbroadbanddeals, медианная скорость – Ookla"
+   ]
+  ],
+  "p2-price_mob_internet": [
+   [
+    "0,2"
+   ]
+  ],
+  "p2-price_mob_internet_caption": [
+   [
+    "мобильные данные, 1 ГБ"
+   ]
+  ],
+  "p2-price_mob_internet_year": [
+   [
+    "2023 г."
+   ]
+  ],
+  "p2-price_mob_internet_rank": [
+   [
+    "3/24"
+   ]
+  ],
+  "p2-price_mob_internet_source": [
+   [
+    "Источник: Bestbroadbanddeals"
+   ]
+  ],
+  "p1-off_lang_1": [
+   [
+    "французский"
+   ]
+  ],
+  "p1-off_lang_2": [
+   [
+    ""
+   ]
+  ],
+  "p1-off_lang_3": [
+   [
+    ""
+   ]
+  ],
+  "p1-off_lang_4": [
+   [
+    ""
+   ]
+  ],
+  "p1-local_lang_1": [
+   [
+    "окситанский"
+   ]
+  ],
+  "p1-local_lang_2": [
+   [
+    "бретонский"
+   ]
+  ],
+  "p1-local_lang_3": [
+   [
+    "корсиканский"
+   ]
+  ],
+  "p1-local_lang_4": [
+   [
+    "эльзасский"
+   ]
+  ],
+  "p1-local_lang_5": [
+   [
+    "баскский"
+   ]
+  ],
+  "p1-local_lang_6": [
+   [
+    "каталанский"
+   ]
+  ],
+  "p1-local_lang_7": [
+   [
+    "франкопровансальский"
+   ]
+  ],
+  "p1-off_lang": [
+   [
+    "французский"
+   ]
+  ],
+  "p1-local_lang": [
+   [
+    "окситанский, бретонский, корсиканский, эльзасский, баскский, каталанский, франкопровансальский"
+   ]
+  ],
+  "p1-inv_pr_list": [
+   [
+    {
+     "t": "Société des grands projets ",
+     "u": false,
+     "color": "#000000",
+     "sz": 6.67
+    },
+    {
+     "t": "строит",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://intranet.senat.fr/rap/l26-156-311-2/l26-156-311-27.html",
+     "sz": 6.67
+    },
+    {
+     "t": " Grand Paris Express – сеть новых автоматических линий метро и продлений в парижском регионе. В материалах Сената к бюджету 2027 года стоимость завершения программы оценена в 37,3 млрд евро в ценах 2012 года. строительство и ввод объектов продолжаются поэтапно.",
+     "u": false,
+     "color": "#000000",
+     "sz": 6.67
+    }
+   ],
+   [
+    {
+     "t": "EDF ",
+     "u": false,
+     "color": "#000000",
+     "sz": 6.67
+    },
+    {
+     "t": "построила",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://www.edf.fr/sites/groupe/files/2026-02/annual-results-2025-consolidated-financial-statements.pdf#page=37",
+     "sz": 6.67
+    },
+    {
+     "t": " энергоблок EPR Flamanville 3 мощностью около 1,6 ГВт. Стоимость завершения в отчётности, опубликованной в 2026 году, составляет 13,2 млрд евро в ценах 2015 года без процентов периода строительства. блок подключён к сети в декабре 2024 года и достиг номинальной мощности в декабре 2025 года.",
+     "u": false,
+     "color": "#000000",
+     "sz": 6.67
+    }
+   ],
+   [
+    {
+     "t": "STMicroelectronics и GlobalFoundries ",
+     "u": false,
+     "color": "#000000",
+     "sz": 6.67
+    },
+    {
+     "t": "развивают",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://www.sec.gov/Archives/edgar/data/932787/000093278726000009/stm-20251231.htm",
+     "sz": 6.67
+    },
+    {
+     "t": " комплекс производства микросхем на 300-миллиметровых пластинах в Кролле. В отчётности ST за 2025 год общий проектный бюджет оценивается в 7,5 млрд евро, включая капиталовложения, обслуживание и сопутствующие расходы. расширение мощностей проводится поэтапно.",
+     "u": false,
+     "color": "#000000",
+     "sz": 6.67
+    }
+   ],
+   [
+    {
+     "t": "Société du Canal Seine-Nord Europe ",
+     "u": false,
+     "color": "#000000",
+     "sz": 6.67
+    },
+    {
+     "t": "строит",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://www.canal-seine-nord-europe.fr/les-acteurs/les-financeurs/",
+     "sz": 6.67
+    },
+    {
+     "t": " грузовой канал Seine-Nord Europe, соединяющий бассейн Сены с североевропейской сетью водных путей. На начало 2026 года целевая стоимость завершения составляет 7,3 млрд евро в текущих ценах, вместо исходной финансовой схемы на 5,1 млрд евро.",
+     "u": false,
+     "color": "#000000",
+     "sz": 6.67
+    }
+   ],
+   [
+    {
+     "t": "FRANCE EFFICACITE ENERGETIQUE LOGEMENT SOCIAL (промышленность). Оценка полной стоимости по карточке ЕИБ – 6 500 млн евро. Инициатор – CAISSE DES DEPOTS ET CONSIGNATIONS. ЕИБ ",
+     "u": false,
+     "color": "#000000",
+     "sz": 6.67
+    },
+    {
+     "t": "подписал",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://www.eib.org/en/projects/all/20150263",
+     "sz": 6.67
+    },
+    {
+     "t": " договор финансирования на 01.06.2017. Последнее событие по траншу – 20.12.2017, средства по траншу полностью перечислены.",
+     "u": false,
+     "color": "#000000",
+     "sz": 6.67
+    }
+   ],
+   [
+    {
+     "t": "PLAN HOPITAL AVENIR (здравоохранение). Оценка полной стоимости по карточке ЕИБ – 5 411 млн евро. Инициатор – ACCEPTABLE BANK(S). ЕИБ ",
+     "u": false,
+     "color": "#000000",
+     "sz": 6.67
+    },
+    {
+     "t": "подписал",
+     "u": true,
+     "color": "#AD1B66",
+     "href": "https://www.eib.org/en/projects/all/20120467",
+     "sz": 6.67
+    },
+    {
+     "t": " договор финансирования на 18.12.2013.",
+     "u": false,
+     "color": "#000000",
+     "sz": 6.67
+    }
+   ]
+  ],
+  "p1-res_comment": [
+   [
+    "0"
+   ]
+  ],
+  "p1-res_star": [
+   [
+    "*"
+   ]
+  ],
+  "p1-fishing_title": [
+   [
+    "Рыболовство"
+   ]
+  ],
+  "p1-fishing_catch_info": [
+   [
+    "Вылов,"
+   ],
+   [
+    "тыс. тонн"
+   ]
+  ],
+  "p1-fishing_processed_info": [
+   [
+    "Переработанная продукция,"
+   ],
+   [
+    "тыс. тонн"
+   ]
+  ],
+  "p1-fishing_catch_chart_source": [
+   [
+    "Источник: FAO FishStat"
+   ]
+  ],
+  "p1-fishing_processed_chart_source": [
+   [
+    "Источник: FAO FishStat"
+   ]
+  ],
+  "p2-food_title": [
+   [
+    "Основа потребления – пшеница"
+   ]
+  ],
+  "p2-food_info": [
+   [
+    "Калорийность рациона, ккал на человека в сутки, 2023 г."
+   ]
+  ],
+  "p2-food_world_total": [
+   [
+    "3 016"
+   ]
+  ],
+  "p2-food_africa_total": [
+   [
+    "3 016"
+   ]
+  ],
+  "p2-food_country_total": [
+   [
+    "3 490"
+   ]
+  ],
+  "p2-food_source": [
+   [
+    "Источник: ФАО, FAOSTAT."
+   ]
+  ],
+  "p2-food_comment": [
+   [
+    ""
+   ]
+  ],
+  "p2-food_comment_brief": [
+   [
+    ""
+   ]
+  ],
+  "p2-food_comment_full": [
+   [
+    ""
+   ]
+  ],
+  "p2-food_comment_source": [
+   [
+    ""
+   ]
+  ]
+ },
+ "charts": {
+  "p1-gdp_chart": {
+   "categories": [
+    "2021",
+    "2022",
+    "2023",
+    "2024",
+    "2025",
+    "2026",
+    "2027",
+    "2028",
+    "2029",
+    "2030",
+    "2031"
+   ],
+   "series": [
+    {
+     "name": "Франция, МВФ",
+     "values": [
+      6.8,
+      2.8,
+      1.8,
+      1.4,
+      0.9,
+      0.4,
+      0.7,
+      1.2,
+      1.1,
+      1.1,
+      1.1
+     ],
+     "kind": "line",
+     "color": "#4190CB"
+    },
+    {
+     "name": "Мир, МВФ",
+     "values": [
+      6.7,
+      3.8,
+      3.3,
+      3.5,
+      3.5,
+      3.1,
+      3.4,
+      3.3,
+      3.2,
+      3.1,
+      3.1
+     ],
+     "kind": "line",
+     "color": "#112C3F"
+    }
+   ],
+   "valAuto": false
+  },
+  "p2-water_chart": {
+   "categories": [
+    "Африка\nюжнее Сахары",
+    "Мир",
+    "Франция"
+   ],
+   "series": [
+    {
+     "name": "Доступ к питьевой воде",
+     "values": [
+      0.675357898711901,
+      0.914529231464627,
+      0.9999999747599609
+     ],
+     "format": "0%",
+     "points": {
+      "0": "#4190CB99",
+      "1": "#4190CB99",
+      "2": "#4190CB"
+     }
+    }
+   ],
+   "categoryKeys": [
+    "water_sub_africa",
+    "water_world",
+    "water_country"
+   ],
+   "countryCategoryIndex": 2,
+   "benchmarkCategoryIndex": 1,
+   "benchmarkScope": "world",
+   "regionalBenchmarkCategoryIndex": 0,
+   "regionalBenchmarkScope": "sub-saharan-africa",
+   "sourceValuesPercent": [
+    67.5357898711901,
+    91.4529231464627,
+    99.9999974759961
+   ],
+   "sourceUnit": "percent-population",
+   "valueScale": 0.01,
+   "sourceYear": 2024,
+   "labelNumFmt": "0%",
+   "sourceUrl": "https://data.worldbank.org/indicator/SH.H2O.BASW.ZS",
+   "indicatorCode": "SH.H2O.BASW.ZS",
+   "nativeTitle": "Население, использующее как минимум базовые услуги питьевого водоснабжения, %, 2024 г."
+  },
+  "p1-import_chart": {
+   "categories": [
+    "Прочее",
+    "Драгоценные металлы и камни",
+    "Приборы и оптика",
+    "Пластмассы",
+    "Автомобили и транспорт без легковых автомобилей",
+    "Фармацевтика",
+    "Легковые автомобили",
+    "Электрооборудование",
+    "Топливо и энергия",
+    "Механическое оборудование"
+   ],
+   "series": [
+    {
+     "name": "ЕС-27",
+     "values": [
+      0.5406211697645816,
+      0.3271271568746442,
+      0.3644262585572173,
+      0.6876831531981376,
+      0.7345305945140054,
+      0.5972931751570069,
+      0.7434694251876516,
+      0.33326877319342657,
+      0.2565098522132982,
+      0.42689165506447496
+     ],
+     "color": "#173A54"
+    },
+    {
+     "name": "США",
+     "values": [
+      0.04155343456732133,
+      0.021140671680702116,
+      0.1880986907864039,
+      0.04138391446832043,
+      0.01141639496910434,
+      0.12133782219737106,
+      0.006433202372351305,
+      0.039797510443035325,
+      0.20499435099520513,
+      0.16772570070318568
+     ],
+     "color": "#4190CB"
+    },
+    {
+     "name": "Китай",
+     "values": [
+      0.09308778229927221,
+      0.026416391064425723,
+      0.1107879006294037,
+      0.08893827039462417,
+      0.05203396512667394,
+      0.05111431257424403,
+      0.0521576934057741,
+      0.32276345452287614,
+      0.005801170872031255,
+      0.16339026694813819
+     ],
+     "color": "#80B5DC"
+    },
+    {
+     "name": "Великобритания",
+     "values": [
+      0.04387989172001476,
+      0.014204143330396955,
+      0.033919581866262954,
+      0.04648393802002263,
+      0.027652069503642285,
+      0.06041005994202766,
+      0.026552558446733897,
+      0.018709486842443383,
+      0.0058683513781554375,
+      0.04794661060911611
+     ],
+     "color": "#C0DAEE"
+    },
+    {
+     "name": "Швейцария",
+     "values": [
+      0.028617710282092576,
+      0.23567446839239006,
+      0.052011790691542784,
+      0.014091651153532236,
+      0.0060575347150611,
+      0.06511541029840025,
+      0.0003230554877033008,
+      0.011608896677717386,
+      0.002446051566484809,
+      0.014440322931175885
+     ],
+     "color": "#AD1B66"
+    },
+    {
+     "name": "Прочие",
+     "values": [
+      0.2522400113667175,
+      0.37543716865744087,
+      0.2507557774691693,
+      0.12141907276536301,
+      0.16830944117151303,
+      0.1047292198309502,
+      0.17106406509978583,
+      0.27385187832050123,
+      0.5243802229748252,
+      0.17960544374390922
+     ],
+     "color": "#D9D9D9B8"
+    }
+   ],
+   "nativeTitle": "Импорт, 2025 г."
+  },
+  "p1-export_chart": {
+   "categories": [
+    "Прочее",
+    "Пластмассы",
+    "Драгоценные металлы и камни",
+    "Топливо и энергия",
+    "Парфюмерия и косметика",
+    "Самолёты и вертолёты",
+    "Фармацевтика",
+    "Электрооборудование",
+    "Автомобили и транспорт",
+    "Механическое оборудование"
+   ],
+   "series": [
+    {
+     "name": "ЕС-27",
+     "values": [
+      0.5699771721803522,
+      0.6830604211907763,
+      0.3516908097346127,
+      0.6213389152572404,
+      0.434951884572113,
+      0.1104087820267511,
+      0.5344929922998066,
+      0.6007028617000575,
+      0.6937137135843108,
+      0.44543441230653463
+     ],
+     "color": "#173A54"
+    },
+    {
+     "name": "США",
+     "values": [
+      0.08369854508747028,
+      0.03967001454940949,
+      0.04582586467811803,
+      0.027069096670231406,
+      0.09574519026212976,
+      0.1283125132594445,
+      0.09951818442602893,
+      0.060229900406589376,
+      0.015256756383738811,
+      0.13607667134636406
+     ],
+     "color": "#4190CB"
+    },
+    {
+     "name": "Китай",
+     "values": [
+      0.03639417497629916,
+      0.021964979046227916,
+      0.03858413201936801,
+      0.0010220579771880022,
+      0.07212481972076973,
+      0.09860173883394577,
+      0.036797435699262235,
+      0.018049748528125454,
+      0.0023814909235443634,
+      0.06976473218005615
+     ],
+     "color": "#80B5DC"
+    },
+    {
+     "name": "Великобритания",
+     "values": [
+      0.06265057656799136,
+      0.05567770592103163,
+      0.01978574822618597,
+      0.08791253782201609,
+      0.05725329374813202,
+      0.01786176689352864,
+      0.06714762009806108,
+      0.052873156829344285,
+      0.10258843445686311,
+      0.07504895841891487
+     ],
+     "color": "#C0DAEE"
+    },
+    {
+     "name": "Швейцария",
+     "values": [
+      0.04108767754160968,
+      0.02759392616696548,
+      0.37097474628181304,
+      0.087165407820602,
+      0.014441221388492808,
+      0.01653026681279465,
+      0.02546026844899323,
+      0.014145076405717796,
+      0.0195926461283521,
+      0.024109009989666835
+     ],
+     "color": "#AD1B66"
+    },
+    {
+     "name": "Прочие",
+     "values": [
+      0.2061918536462774,
+      0.17203295312558922,
+      0.1731386990599023,
+      0.1754919844527221,
+      0.32548359030836266,
+      0.6282849321735353,
+      0.23658349902784792,
+      0.2539992561301656,
+      0.16646695852319085,
+      0.2495662157584634
+     ],
+     "color": "#D9D9D9B8"
+    }
+   ],
+   "nativeTitle": "Экспорт, 2025 г."
+  },
+  "p2-inbound_arrivals_chart": {
+   "categories": [
+    "Германия",
+    "Великобритания",
+    "Бельгия",
+    "Италия",
+    "Испания",
+    "Прочие"
+   ],
+   "series": [
+    {
+     "name": "Въездные туристические прибытия",
+     "format": "0%",
+     "values": [
+      0.16,
+      0.13,
+      0.1,
+      0.08,
+      0.08,
+      0.45
+     ]
+    }
+   ],
+   "nativeTitle": "Въездные прибытия, доля в %"
+  },
+  "p2-outbound_arrivals_chart": {
+   "categories": [
+    "Испания",
+    "Италия",
+    "Великобритания",
+    "Марокко",
+    "Греция",
+    "Прочие"
+   ],
+   "series": [
+    {
+     "name": "Выездные туристические поездки",
+     "format": "0%",
+     "values": [
+      0.22,
+      0.11,
+      0.06,
+      0.06,
+      0.03,
+      0.51
+     ],
+     "labels": {
+      "showVal": true,
+      "showPercent": false,
+      "numFmt": "0%"
+     }
+    }
+   ],
+   "sourceUnit": "fraction",
+   "valueScale": 1,
+   "sourceYear": null,
+   "sourceBook": "data.xlsx",
+   "sourceSheet": "tour",
+   "sourceSumFraction": 0.99,
+   "preserveSourceFractions": true,
+   "sourceIndices": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    "rest"
+   ],
+   "labelNumFmt": "0%",
+   "nativeTitle": "Выездные поездки, доля в %"
+  },
+  "p1-generation_chart": {
+   "categories": [
+    "Франция"
+   ],
+   "series": [
+    {
+     "name": "Газ",
+     "values": [
+      0.032064
+     ],
+     "color": "#0C1D2A",
+     "labels": {
+      "points": {
+       "0": {
+        "delete": true
+       }
+      }
+     }
+    },
+    {
+     "name": "Уголь",
+     "values": [
+      0.001807
+     ],
+     "color": "#0E2434",
+     "labels": {
+      "points": {
+       "0": {
+        "delete": true
+       }
+      }
+     }
+    },
+    {
+     "name": "Нефтепродукты и прочее ископаемое топливо",
+     "values": [
+      0.0169
+     ],
+     "color": "#112C3F",
+     "labels": {
+      "points": {
+       "0": {
+        "delete": true
+       }
+      }
+     }
+    },
+    {
+     "name": "Ветроэнергетика",
+     "values": [
+      0.084947
+     ],
+     "color": "#295E85"
+    },
+    {
+     "name": "Биоэнергетика",
+     "values": [
+      0.01892
+     ],
+     "color": "#4190CB",
+     "labels": {
+      "points": {
+       "0": {
+        "delete": true
+       }
+      }
+     }
+    },
+    {
+     "name": "Солнечная энергетика",
+     "values": [
+      0.044394
+     ],
+     "color": "#60A2D4"
+    },
+    {
+     "name": "Гидроэнергетика",
+     "values": [
+      0.125989
+     ],
+     "color": "#80B5DC"
+    },
+    {
+     "name": "Атомная энергетика",
+     "values": [
+      0.673969
+     ],
+     "color": "#A0C8E5"
+    },
+    {
+     "name": "Прочие возобновляемые источники",
+     "values": [
+      0.00101
+     ],
+     "color": "#C0DAEE",
+     "labels": {
+      "points": {
+       "0": {
+        "delete": true
+       }
+      }
+     }
+    }
+   ]
+  },
+  "p2-imp_ru_chart": {
+   "categories": [
+    "Прочее",
+    "Никель",
+    "Автомобили и транспорт",
+    "Летательные аппараты",
+    "Чёрные металлы",
+    "Рыба и морепродукты",
+    "Прочие недрагоценные металлы",
+    "Удобрения",
+    "Неорганическая химия",
+    "Нефтяной газ"
+   ],
+   "valNumFmt": "#,##0",
+   "valUnit": 1000,
+   "labelNumFmt": "#,##0",
+   "series": [
+    {
+     "values": [
+      83.28501831900007,
+      24.246000903000002,
+      27.638082697999998,
+      42.619085303000006,
+      77.08431755,
+      145.81528336000002,
+      150.70414384999998,
+      177.497911004,
+      313.85579735399995,
+      3523.398707204
+     ],
+     "name": "2025",
+     "labels": {
+      "points": {
+       "0": {
+        "numFmt": "#,##0"
+       },
+       "1": {
+        "numFmt": "#,##0"
+       },
+       "2": {
+        "numFmt": "#,##0"
+       },
+       "3": {
+        "numFmt": "#,##0"
+       },
+       "4": {
+        "numFmt": "#,##0"
+       },
+       "5": {
+        "numFmt": "#,##0"
+       },
+       "6": {
+        "numFmt": "#,##0"
+       },
+       "7": {
+        "numFmt": "#,##0"
+       },
+       "8": {
+        "numFmt": "#,##0"
+       },
+       "9": {
+        "numFmt": "#,##0"
+       }
+      }
+     }
+    }
+   ],
+   "nativeTitle": "Экспорт России, млн долл. США, 2025 г.",
+   "valAuto": true,
+   "valueScale": 1,
+   "valueUnit": "млн долл. США",
+   "sourceUnit": "million-usd"
+  },
+  "p2-exp_ru_chart": {
+   "categories": [
+    "Прочее",
+    "Фармацевтика без лекарств",
+    "Прочая химическая продукция",
+    "Механическое оборудование",
+    "Смеси душистых веществ для промышленности и производства напитков",
+    "Косметика и средства ухода за кожей",
+    "Парфюмерия и косметика без смесей душистых веществ для промышленности и производства напитков и косметики и средств ухода за кожей",
+    "Органическая химия",
+    "Приборы и оптика",
+    "Лекарства"
+   ],
+   "valNumFmt": "#,##0",
+   "valUnit": 200,
+   "labelNumFmt": "#,##0",
+   "series": [
+    {
+     "values": [
+      568.887108419,
+      75.59371367699998,
+      79.13575215600001,
+      94.653017499,
+      124.57122565099999,
+      167.081461826,
+      170.66963096700002,
+      204.875598621,
+      206.687650525,
+      445.202446337
+     ],
+     "name": "2025",
+     "labels": {
+      "points": {
+       "0": {
+        "numFmt": "#,##0"
+       },
+       "1": {
+        "numFmt": "#,##0"
+       },
+       "2": {
+        "numFmt": "#,##0"
+       },
+       "3": {
+        "numFmt": "#,##0"
+       },
+       "4": {
+        "numFmt": "#,##0"
+       },
+       "5": {
+        "numFmt": "#,##0"
+       },
+       "6": {
+        "numFmt": "#,##0"
+       },
+       "7": {
+        "numFmt": "#,##0"
+       },
+       "8": {
+        "numFmt": "#,##0"
+       },
+       "9": {
+        "numFmt": "#,##0"
+       }
+      }
+     }
+    }
+   ],
+   "nativeTitle": "Импорт России, млн долл. США, 2025 г.",
+   "valAuto": true,
+   "valueScale": 1,
+   "valueUnit": "млн долл. США",
+   "sourceUnit": "million-usd"
+  },
+  "p1-ethnic_groups_chart": {
+   "categories": [
+    "Белые",
+    "Арабы или магрибцы",
+    "Чернокожие",
+    "Смешанное происхождение",
+    "Восточно- и южноазиатское происхождение",
+    "Прочие и без ответа"
+   ],
+   "series": [
+    {
+     "name": "Доля населения",
+     "values": [
+      0.653,
+      0.071,
+      0.063,
+      0.033,
+      0.012,
+      0.168
+     ],
+     "kind": "doughnut",
+     "labels": {
+      "showPercent": false,
+      "showVal": false,
+      "numFmt": "0.0%"
+     },
+     "format": "0.0%"
+    }
+   ],
+   "showPercent": false,
+   "showVal": false,
+   "labelNumFmt": "0.0%",
+   "sourceIndices": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "ethnicityRawShareLabels": true,
+   "ethnicityTotalShare": 100.0
+  },
+  "p1-investors_chart": {
+   "kind": "doughnut",
+   "categories": [
+    "Люксембург",
+    "Нидерланды",
+    "Швейцария",
+    "Великобритания",
+    "Германия",
+    "Другие страны"
+   ],
+   "series": [
+    {
+     "name": "Доля накопленных ПИИ",
+     "values": [
+      0.20134,
+      0.1378,
+      0.13427,
+      0.11138999999999999,
+      0.10679,
+      0.30840999999999996
+     ],
+     "format": "0%"
+    }
+   ],
+   "sourceIndices": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "sourceYear": 2024,
+   "sourceUnit": "percent",
+   "valueScale": 0.01,
+   "sourceAmountsMln": [
+    194785.3901010836,
+    133316.4913480932,
+    129902.4886198355,
+    107761.6747165546,
+    103318.21621931,
+    298365.70003363956
+   ],
+   "totalInwardMillionUSD": 967449.9610385165,
+   "nativeTitle": "Основные инвесторы в 2024 г., доля в %"
+  },
+  "p1-gdp_structure_treemap": {
+   "nodes": [
+    {
+     "path": [
+      "Сельское, лесное и рыбное хозяйство"
+     ],
+     "value": 0.013814084852108579,
+     "color": "#173A54"
+    },
+    {
+     "path": [
+      "Промышленность",
+      "Добыча"
+     ],
+     "value": 0.0007622057481439917,
+     "color": "#112C3F"
+    },
+    {
+     "path": [
+      "Промышленность",
+      "Обрабатывающая промышленность"
+     ],
+     "value": 0.10005747468644771,
+     "color": "#4190CB"
+    },
+    {
+     "path": [
+      "Промышленность",
+      "Электроэнергетика, газо- и водоснабжение"
+     ],
+     "value": 0.01904688575027969,
+     "color": "#26587E"
+    },
+    {
+     "path": [
+      "Строительство"
+     ],
+     "value": 0.04964848701089137,
+     "color": "#326F9F"
+    },
+    {
+     "path": [
+      "Налоги на продукты за вычетом субсидий"
+     ],
+     "value": 0.1090443344773329,
+     "color": "#A6B9C6"
+    },
+    {
+     "path": [
+      "Сфера услуг",
+      "Госуправление, образование и здравоохранение"
+     ],
+     "value": 0.19383830305545272,
+     "color": "#80B5DC"
+    },
+    {
+     "path": [
+      "Сфера услуг",
+      "Профессиональные и административные услуги"
+     ],
+     "value": 0.1297596945613755,
+     "color": "#80B5DC"
+    },
+    {
+     "path": [
+      "Сфера услуг",
+      "Недвижимость"
+     ],
+     "value": 0.1259552186904966,
+     "color": "#80B5DC"
+    },
+    {
+     "path": [
+      "Сфера услуг",
+      "Торговля"
+     ],
+     "value": 0.08360382030974414,
+     "color": "#80B5DC"
+    },
+    {
+     "path": [
+      "Сфера услуг",
+      "Информация и связь"
+     ],
+     "value": 0.049193931815182716,
+     "color": "#80B5DC"
+    },
+    {
+     "path": [
+      "Сфера услуг",
+      "Транспорт и складирование"
+     ],
+     "value": 0.04128338089568971,
+     "color": "#80B5DC"
+    },
+    {
+     "path": [
+      "Сфера услуг",
+      "Прочие услуги"
+     ],
+     "value": 0.08399217814685443,
+     "color": "#80B5DC"
+    }
+   ],
+   "empty": false,
+   "econSharePrecision": 1,
+   "totalShare": 100.0,
+   "partial": false,
+   "coveragePrecision": 3
+  },
+  "p2-pop_chart": {
+   "categories": [
+    "2000",
+    "2025",
+    "2050"
+   ],
+   "series": [
+    {
+     "name": "Люди до 15 лет",
+     "values": [
+      11257.9755,
+      10814.01,
+      10619.866
+     ],
+     "color": "#4190CB",
+     "kind": "bar"
+    },
+    {
+     "name": "Люди в возрасте 15–59 лет",
+     "values": [
+      36007.87300000001,
+      36621.850000000006,
+      35110.306000000004
+     ],
+     "color": "#80B5DC",
+     "kind": "bar"
+    },
+    {
+     "name": "Люди старше 60 лет",
+     "values": [
+      12217.868,
+      19214.947,
+      22489.503
+     ],
+     "color": "#C0DAEE",
+     "kind": "bar"
+    },
+    {
+     "name": "Медианный возраст, лет (пр. ось)",
+     "values": [
+      36.651,
+      42.276,
+      43.523
+     ],
+     "kind": "line",
+     "axis": "secondary",
+     "color": "#112C3F"
+    }
+   ],
+   "valAuto": true,
+   "valNumFmt": "#,##0.0",
+   "labelNumFmt": "#,##0.0,",
+   "valUnit": 20000
+  },
+  "p1-agro_chart": {
+   "categories": [
+    "Ресурсы",
+    "Использование",
+    "Ресурсы",
+    "Использование",
+    "Ресурсы",
+    "Использование",
+    "Ресурсы",
+    "Использование",
+    "Ресурсы",
+    "Использование"
+   ],
+   "series": [
+    {
+     "name": "Потребление и др.",
+     "color": "#112C3F",
+     "values": [
+      null,
+      20.747714749999997,
+      null,
+      6.23932419,
+      null,
+      3.9697766000000003,
+      null,
+      5.574258580000003,
+      null,
+      19.58797379
+     ],
+     "labels": {
+      "points": {}
+     }
+    },
+    {
+     "name": "Переработка ",
+     "color": "#4190CB",
+     "values": [
+      null,
+      15.63784791,
+      null,
+      2.67831675,
+      null,
+      1.8775040600000001,
+      null,
+      25.3,
+      null,
+      8
+     ],
+     "labels": {
+      "points": {
+       "3": {
+        "delete": true
+       },
+       "5": {
+        "delete": true
+       }
+      }
+     }
+    },
+    {
+     "name": "Экспорт",
+     "color": "#C0DAEE",
+     "values": [
+      null,
+      7.58086363,
+      null,
+      3.75041186,
+      null,
+      6.82767607,
+      null,
+      0.00582722,
+      null,
+      13.47666317
+     ],
+     "labels": {
+      "points": {
+       "7": {
+        "delete": true
+       }
+      }
+     }
+    },
+    {
+     "name": "Производство",
+     "color": "#808080",
+     "values": [
+      34.36111294,
+      null,
+      12.8346,
+      null,
+      12.14349,
+      null,
+      30.58068,
+      null,
+      35.99557,
+      null
+     ],
+     "labels": {
+      "points": {}
+     }
+    },
+    {
+     "name": "Изменение запасов",
+     "color": "#BFBFBF",
+     "values": [
+      0.51649068,
+      null,
+      -0.61953869,
+      null,
+      0.47743627,
+      null,
+      0.2485363,
+      null,
+      4.8963458,
+      null
+     ],
+     "labels": {
+      "points": {
+       "0": {
+        "delete": true
+       },
+       "2": {
+        "delete": true
+       },
+       "4": {
+        "delete": true
+       },
+       "6": {
+        "delete": true
+       }
+      }
+     }
+    },
+    {
+     "name": "Импорт",
+     "color": "#D9D9D9",
+     "values": [
+      9.08882267,
+      null,
+      0.45299149,
+      null,
+      0.05403046,
+      null,
+      0.0508695,
+      null,
+      0.17272116,
+      null
+     ],
+     "labels": {
+      "points": {
+       "2": {
+        "delete": true
+       },
+       "4": {
+        "delete": true
+       },
+       "6": {
+        "delete": true
+       },
+       "8": {
+        "delete": true
+       }
+      }
+     }
+    }
+   ],
+   "valAuto": true,
+   "labelNumFmt": "0",
+   "sourceUnit": "million-tonnes",
+   "valueScale": 1,
+   "valUnit": 20,
+   "valMin": -20,
+   "valMax": 60,
+   "stockLayout": "signed-resource-adjustment",
+   "valueUnit": "млн тонн",
+   "sourceYear": 2023,
+   "cropGroups": [
+    "Пшеница",
+    "Сахарная свёкла",
+    "Ячмень",
+    "Кукуруза",
+    "Остальные"
+   ],
+   "sourceGroups": [
+    {
+     "prefix": "top_1",
+     "sourceName": "Wheat",
+     "name": "Пшеница",
+     "prod": 35.99557,
+     "imp": 0.17272116,
+     "proc": 8,
+     "exp": 13.47666317,
+     "stockSupply": 4.8963458,
+     "stockUse": 0,
+     "rest": 19.58797379,
+     "rawStock": 4.8963458,
+     "residual": 19.58797379,
+     "supply": 41.06463696,
+     "positiveSupply": 41.06463696,
+     "use": 41.06463696
+    },
+    {
+     "prefix": "top_2",
+     "sourceName": "Sugar beet",
+     "name": "Сахарная свёкла",
+     "prod": 30.58068,
+     "imp": 0.0508695,
+     "proc": 25.3,
+     "exp": 0.00582722,
+     "stockSupply": 0.2485363,
+     "stockUse": 0,
+     "rest": 5.574258580000003,
+     "rawStock": 0.2485363,
+     "residual": 5.574258580000003,
+     "supply": 30.880085800000003,
+     "positiveSupply": 30.880085800000003,
+     "use": 30.880085800000003
+    },
+    {
+     "prefix": "top_4",
+     "sourceName": "Barley",
+     "name": "Ячмень",
+     "prod": 12.14349,
+     "imp": 0.05403046,
+     "proc": 1.8775040600000001,
+     "exp": 6.82767607,
+     "stockSupply": 0.47743627,
+     "stockUse": 0,
+     "rest": 3.9697766000000003,
+     "rawStock": 0.47743627,
+     "residual": 3.9697766000000003,
+     "supply": 12.67495673,
+     "positiveSupply": 12.67495673,
+     "use": 12.674956730000002
+    },
+    {
+     "prefix": "top_3",
+     "sourceName": "Maize (corn)",
+     "name": "Кукуруза",
+     "prod": 12.8346,
+     "imp": 0.45299149,
+     "proc": 2.67831675,
+     "exp": 3.75041186,
+     "stockSupply": -0.61953869,
+     "stockUse": 0,
+     "rest": 6.23932419,
+     "rawStock": -0.61953869,
+     "residual": 6.23932419,
+     "supply": 12.6680528,
+     "positiveSupply": 13.28759149,
+     "use": 12.6680528
+    },
+    {
+     "prefix": "others",
+     "sourceName": "Остальные",
+     "name": "Остальные",
+     "prod": 34.36111294,
+     "imp": 9.08882267,
+     "proc": 15.63784791,
+     "exp": 7.58086363,
+     "stockSupply": 0.51649068,
+     "stockUse": 0,
+     "rest": 20.747714749999997,
+     "rawStock": 0.51649068,
+     "residual": 20.747714749999997,
+     "supply": 43.966426289999994,
+     "positiveSupply": 43.966426289999994,
+     "use": 43.96642629
+    }
+   ],
+   "nativeTitle": "Сельское хозяйство, млн тонн, 2023 г."
+  },
+  "p1-top_com_chart": {
+   "categories": [
+    "Горючие сланцы",
+    "Нефть",
+    "Бокситы",
+    "Сера",
+    "Алюминий",
+    "Каолин",
+    "Бентонит",
+    "Полевой шпат",
+    "Гипс и ангидрит",
+    "Соль",
+    "Индий",
+    "Диатомит",
+    "Тальк, стеатит и пирофиллит"
+   ],
+   "series": [
+    {
+     "name": "Share in %",
+     "values": [
+      9.233971003668934e-05,
+      0.0001193023358506888,
+      0.0002302685364577776,
+      0.004777206039105014,
+      0.19,
+      0.00613454066001155,
+      0.009487475004456479,
+      0.01237853051163355,
+      0.0142250768953828,
+      0.01728519427231863,
+      0.02058823529411764,
+      0.02267691965794135,
+      0.04034015897787719
+     ]
+    }
+   ],
+   "valCeiling": 1,
+   "valHeadroom": 0.5,
+   "rankChars": 4,
+   "valNumFmt": "0%",
+   "valUnit": 0.05,
+   "labelNumFmt": "0.00%",
+   "sourceIndices": [
+    13,
+    12,
+    11,
+    10,
+    9,
+    8,
+    7,
+    6,
+    5,
+    4,
+    3,
+    2,
+    1
+   ],
+   "valAuto": true,
+   "rankScope": "world",
+   "nativeTitle": "Доля мировой добычи, %, 2024 г."
+  },
+  "p1-fishing_catch_chart": {
+   "kind": "bar",
+   "barDir": "bar",
+   "grouping": "clustered",
+   "categories": [
+    "Прочие",
+    "Сельди, сардины и анчоусы",
+    "Водоросли и водные растения",
+    "Мидии, устрицы и двустворчатые моллюски",
+    "Треска, хеки и макрурусы",
+    "Тунцы и пеламиды"
+   ],
+   "series": [
+    {
+     "name": "Вылов",
+     "values": [
+      134.17105799999996,
+      49.063010999999996,
+      51.290910000000004,
+      54.21484100000001,
+      62.787874,
+      129.125384
+     ],
+     "format": "0",
+     "labels": {
+      "points": {
+       "0": {
+        "numFmt": "0"
+       },
+       "1": {
+        "numFmt": "0"
+       },
+       "2": {
+        "numFmt": "0"
+       },
+       "3": {
+        "numFmt": "0"
+       },
+       "4": {
+        "numFmt": "0"
+       },
+       "5": {
+        "numFmt": "0"
+       }
+      }
+     }
+    }
+   ],
+   "valMin": 0,
+   "valMax": 200,
+   "valUnit": 50,
+   "valAuto": true,
+   "labelNumFmt": "0",
+   "valNumFmt": "0",
+   "sourceUnit": "tonnes",
+   "valueScale": 0.001,
+   "valueUnit": "тыс. тонн",
+   "sourceYear": null,
+   "sourceIndices": [
+    6,
+    5,
+    4,
+    3,
+    2,
+    1
+   ],
+   "nativeTitle": "Вылов, тыс. тонн"
+  },
+  "p1-fishing_processed_chart": {
+   "kind": "bar",
+   "barDir": "bar",
+   "grouping": "clustered",
+   "categories": [
+    "Прочие",
+    "Лосось копченый",
+    "Изделия из сурими",
+    "Ракообразные готовые/консерв.",
+    "Рыбное филе в панировке замороженное",
+    "Рыбное филе свежее/охлажденное"
+   ],
+   "series": [
+    {
+     "name": "Переработанная продукция",
+     "values": [
+      149.92990000000003,
+      20.2282,
+      55.4521,
+      77.3459,
+      82.73610000000001,
+      106.9321
+     ],
+     "format": "0",
+     "labels": {
+      "points": {
+       "0": {
+        "numFmt": "0"
+       },
+       "1": {
+        "numFmt": "0"
+       },
+       "2": {
+        "numFmt": "0"
+       },
+       "3": {
+        "numFmt": "0"
+       },
+       "4": {
+        "numFmt": "0"
+       },
+       "5": {
+        "numFmt": "0"
+       }
+      }
+     }
+    }
+   ],
+   "valMin": 0,
+   "valMax": 200,
+   "valUnit": 50,
+   "valAuto": true,
+   "labelNumFmt": "0",
+   "valNumFmt": "0",
+   "sourceUnit": "tonnes",
+   "valueScale": 0.001,
+   "valueUnit": "тыс. тонн",
+   "sourceYear": null,
+   "sourceIndices": [
+    6,
+    5,
+    4,
+    3,
+    2,
+    1
+   ],
+   "nativeTitle": "Переработанная продукция, тыс. тонн"
+  },
+  "p2-food_chart": {
+   "categories": [
+    "Мир",
+    "Франция"
+   ],
+   "series": [
+    {
+     "name": "Прочее",
+     "color": "#D9D9D980",
+     "values": [
+      null,
+      1679.49
+     ]
+    },
+    {
+     "name": "Сливочное и топленое масло",
+     "color": "#B3C5CE",
+     "values": [
+      null,
+      167.92
+     ]
+    },
+    {
+     "name": "Свинина",
+     "color": "#C0DAEE",
+     "values": [
+      null,
+      169.6
+     ]
+    },
+    {
+     "name": "Сахар",
+     "color": "#80B5DC",
+     "values": [
+      null,
+      332.54
+     ]
+    },
+    {
+     "name": "Молоко и молочные продукты",
+     "color": "#4190CB",
+     "values": [
+      null,
+      402.51
+     ]
+    },
+    {
+     "name": "Пшеница",
+     "color": "#112C3F",
+     "values": [
+      null,
+      737.49
+     ]
+    },
+    {
+     "name": "",
+     "color": "#C0DAEE",
+     "values": [
+      3016,
+      null
+     ]
+    }
+   ],
+   "benchmarkScope": "world",
+   "benchmarkCategoryIndex": 0,
+   "countryCategoryIndex": 1,
+   "totals": [
+    3016,
+    3489.55
+   ],
+   "sourceUnit": "kcal/capita/day",
+   "sourceYear": 2023,
+   "valAuto": true,
+   "nativeTitle": "Калорийность рациона, ккал на человека в сутки, 2023 г."
+  }
+ },
+ "images": {},
+ "tables": {
+  "p2-domestic_agenda_table": {
+   "cells": [
+    [
+     "Дата",
+     "Событие и контекст"
+    ],
+    [
+     "27.11.2026",
+     "По уточнённой оценке INSEE, реальный ВВП Франции в III кв. сократился на 0,2% кв./кв. после нулевого роста во II кв."
+    ],
+    [
+     "27.11.2026",
+     "По предварительной оценке INSEE, годовая инфляция во Франции замедлилась с 3,4% в октябре до 2,9% в ноябре."
+    ],
+    [
+     "23.11.2026",
+     "На форуме в Париже французские компании представили 273 инвестиционных проекта на 42,5 млрд евро. Из них 81 новый проект на 14,9 млрд евро."
+    ],
+    [
+     "10.11.2026",
+     "В III кв. безработица во Франции составила 8,2%, увеличившись на 0,4 п. п. за год."
+    ],
+    [
+     "01.10.2026",
+     "Правительство Франции представило проект бюджета на 2027 г. с целевым дефицитом 5% ВВП и мерами по оздоровлению госфинансов на 54 млрд евро."
+    ]
+   ],
+   "cellRuns": [
+    [
+     [
+      "Дата"
+     ],
+     [
+      "Событие и контекст"
+     ]
+    ],
+    [
+     [
+      "27.11.2026"
+     ],
+     [
+      "По уточнённой оценке INSEE, реальный ВВП Франции в III кв. ",
+      {
+       "t": "сократился",
+       "u": true,
+       "color": "#AD1B66",
+       "href": "https://www.insee.fr/fr/statistiques/9165918"
+      },
+      " на 0,2% кв./кв. после нулевого роста во II кв."
+     ]
+    ],
+    [
+     [
+      "27.11.2026"
+     ],
+     [
+      "По предварительной оценке INSEE, годовая инфляция во Франции ",
+      {
+       "t": "замедлилась",
+       "u": true,
+       "color": "#AD1B66",
+       "href": "https://www.insee.fr/fr/statistiques/9161375"
+      },
+      " с 3,4% в октябре до 2,9% в ноябре."
+     ]
+    ],
+    [
+     [
+      "23.11.2026"
+     ],
+     [
+      "На форуме в Париже французские компании ",
+      {
+       "t": "представили",
+       "u": true,
+       "color": "#AD1B66",
+       "href": "https://www.economie.gouv.fr/actualites/choose-france-edition-france-2026-425-milliards-deuros-dinvestissements-annonces-par-les-entreprises-francaises"
+      },
+      " 273 инвестиционных проекта на 42,5 млрд евро. Из них 81 новый проект на 14,9 млрд евро."
+     ]
+    ],
+    [
+     [
+      "10.11.2026"
+     ],
+     [
+      "В III кв. безработица во Франции ",
+      {
+       "t": "составила",
+       "u": true,
+       "color": "#AD1B66",
+       "href": "https://www.insee.fr/fr/statistiques/9118603"
+      },
+      " 8,2%, увеличившись на 0,4 п. п. за год."
+     ]
+    ],
+    [
+     [
+      "01.10.2026"
+     ],
+     [
+      "Правительство Франции ",
+      {
+       "t": "представило",
+       "u": true,
+       "color": "#AD1B66",
+       "href": "https://www.economie.gouv.fr/actualites/video-presentation-du-projet-de-budget-pour-2027"
+      },
+      " проект бюджета на 2027 г. с целевым дефицитом 5% ВВП и мерами по оздоровлению госфинансов на 54 млрд евро."
+     ]
+    ]
+   ]
+  },
+  "p3-international_agenda_table": {
+   "cells": [
+    [
+     "Дата",
+     "Событие и контекст"
+    ],
+    [
+     "18.11.2026",
+     "Французское агентство развития объявило о выделении 70 млн евро на три проекта в Камбодже в сфере электроснабжения, исследований ИИ и водоснабжения."
+    ],
+    [
+     "17.11.2026",
+     "Франция и Малайзия объявили о подписании двух меморандумов по критически важным минералам и энергетическому переходу."
+    ],
+    [
+     "06.11.2026",
+     "Из-за опережающего роста импорта дефицит торговли товарами Франции в сентябре вырос на 1,3 млрд евро до 7,3 млрд евро."
+    ],
+    [
+     "21.10.2026",
+     "Франция и Чехия подписали соглашение по ИИ и цифровым технологиям. Договорённости предусматривают участие французской Bull в чешской заявке на финансирование комплекса EuroHPC."
+    ],
+    [
+     "01.06.2026",
+     "На форуме Choose France в Версале объявили об инвестициях во Францию на 93 млрд евро, включая 45 млрд евро от японской SoftBank на инфраструктуру ИИ."
+    ]
+   ],
+   "cellRuns": [
+    [
+     [
+      "Дата"
+     ],
+     [
+      "Событие и контекст"
+     ]
+    ],
+    [
+     [
+      "18.11.2026"
+     ],
+     [
+      "Французское агентство развития ",
+      {
+       "t": "объявило",
+       "u": true,
+       "color": "#AD1B66",
+       "href": "https://www.afd.fr/fr/commmuniques-de-presse/sommet-de-la-francophonie-lafd-et-le-cambodge-renforcent-leur-partenariat"
+      },
+      " о выделении 70 млн евро на три проекта в Камбодже в сфере электроснабжения, исследований ИИ и водоснабжения."
+     ]
+    ],
+    [
+     [
+      "17.11.2026"
+     ],
+     [
+      "Франция и Малайзия ",
+      {
+       "t": "объявили",
+       "u": true,
+       "color": "#AD1B66",
+       "href": "https://www.elysee.fr/emmanuel-macron/2026/11/17/declaration-conjointe-relative-au-partenariat-strategique-entre-la-republique-francaise-et-la-malaisie"
+      },
+      " о подписании двух меморандумов по критически важным минералам и энергетическому переходу."
+     ]
+    ],
+    [
+     [
+      "06.11.2026"
+     ],
+     [
+      "Из-за опережающего роста импорта дефицит торговли товарами Франции в сентябре ",
+      {
+       "t": "вырос",
+       "u": true,
+       "color": "#AD1B66",
+       "href": "https://www.douane.gouv.fr/sites/default/files/2026-11/09/CP_chiffre-comex-septembre_2026.pdf#page=1"
+      },
+      " на 1,3 млрд евро до 7,3 млрд евро."
+     ]
+    ],
+    [
+     [
+      "21.10.2026"
+     ],
+     [
+      "Франция и Чехия ",
+      {
+       "t": "подписали",
+       "u": true,
+       "color": "#AD1B66",
+       "href": "https://presse.economie.gouv.fr/la-france-et-la-republique-tcheque-signent-un-accord-strategique-sur-lia-et-le-numerique-au-service-de-la-souverainete-europeenne/"
+      },
+      " соглашение по ИИ и цифровым технологиям. Договорённости предусматривают участие французской Bull в чешской заявке на финансирование комплекса EuroHPC."
+     ]
+    ],
+    [
+     [
+      "01.06.2026"
+     ],
+     [
+      "На форуме Choose France в Версале ",
+      {
+       "t": "объявили",
+       "u": true,
+       "color": "#AD1B66",
+       "href": "https://www.elysee.fr/emmanuel-macron/2026/06/01/9e-edition-du-sommet-choose-france"
+      },
+      " об инвестициях во Францию на 93 млрд евро, включая 45 млрд евро от японской SoftBank на инфраструктуру ИИ."
+     ]
+    ]
+   ]
+  }
+ },
+ "boxes": {},
+ "hidden": []
+}

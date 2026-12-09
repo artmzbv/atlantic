@@ -30,10 +30,45 @@
 /* Кнопки выгрузки расположены справа от названия, остальные элементы – ниже. */
 .header__controls {
   flex: 1 0 100%;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: max-content fit-content(32%) minmax(0, 1fr) auto;
+  grid-template-rows: auto auto;
+  column-gap: 12px;
+  align-items: center;
+}
+
+.header__navigation,
+.header__secondary {
   display: flex;
   align-items: center;
   gap: 12px;
-  flex-wrap: nowrap;
+}
+
+.header__navigation {
+  grid-area: 1 / 1;
+}
+
+.header__controls > .country-select {
+  grid-area: 1 / 2;
+  min-width: 0;
+}
+
+.header__controls .country-select__control {
+  min-width: 0;
+}
+
+.header__controls .country-select__field {
+  max-width: 100%;
+}
+
+.header__secondary {
+  grid-area: 1 / 4;
+  flex-wrap: wrap;
+}
+
+.header__secondary:empty {
+  display: none;
 }
 
 .header__pages {
@@ -63,4 +98,47 @@
   background: var(--color-ink);
   border-color: var(--color-ink);
   color: #fff;
+}
+
+@media (max-width: 860px) {
+  .header__controls {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    grid-template-rows: auto auto auto;
+    column-gap: var(--gap-s);
+  }
+
+  .header__navigation {
+    grid-area: 1 / 1 / auto / -1;
+    flex-wrap: wrap;
+    /* Высота строки выбора страны в обычной шапке. */
+    min-height: calc(1lh + 22px);
+    margin-bottom: var(--gap-s);
+  }
+
+  .header__controls > .country-select {
+    grid-area: 2 / 1;
+    align-self: start;
+  }
+
+  .header__controls .country-select__control,
+  .header__controls .country-select__field {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .header__controls .country-select__card {
+    left: 0;
+    right: auto;
+  }
+
+  .header__secondary {
+    grid-area: 4 / 1 / auto / -1;
+    margin-top: var(--gap-s);
+  }
+}
+
+@media (max-width: 580px) {
+  .header__controls .country-select__label {
+    display: none;
+  }
 }
